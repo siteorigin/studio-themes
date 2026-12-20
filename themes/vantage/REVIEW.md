@@ -44,7 +44,7 @@ visual prescriptions. D10 and the functional decisions still apply.
 
 ## Round 12 — Foldwell quote links, 20 December 2026
 
-Andrew found the colour change hard to see. After comparing 1 px and 2 px, he chose a 2 px underline on hover for the phone and email on Get a quote and Contact. Both keep their dark text and the 0.2em offset.
+Andrew found the colour change hard to see. After comparing 1 px and 2 px, he chose a 2 px underline on hover for the phone and email on Get a quote and Contact. Both keep their dark text and the 0.2em offset. Removing the old 16 px inset from the day column aligns both rows with Opening hours. The times stay in place.
 
 ## Round 11 — Links across the five sites, 20 December 2026
 

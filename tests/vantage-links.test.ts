@@ -68,3 +68,23 @@ it('keeps the active Vantage menu underline steady and underlines phone and emai
     rendered.dispose();
   }
 });
+
+it('aligns the Vantage opening days with the hours heading', { timeout: 120_000 }, async (ctx) => {
+  if (!browser) return ctx.skip();
+  const project = starterProject('vantage', 'foldwell-press');
+  project.cases = project.cases.filter((c) => c.name === 'contact');
+  const rendered = await renderCases(project);
+  const page = await browser.newPage();
+  try {
+    await page.setContent(rendered.html(0));
+    for (const width of [1280, 768, 360]) {
+      await page.setViewportSize({ width, height: 840 });
+      const start = await page.locator('.visit__hours .visit__title').evaluate((h) => h.getBoundingClientRect().left);
+      const days = await page.locator('.visit__day').evaluateAll((rows) => rows.map((day) => day.getBoundingClientRect().left));
+      expect(days, String(width)).toEqual([start, start]);
+    }
+  } finally {
+    await page.close();
+    rendered.dispose();
+  }
+});

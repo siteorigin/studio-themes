@@ -172,7 +172,7 @@
 	.visit__title { margin: 0 0 var(--so-space-md); font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); }
 	.visit__ledger { margin: 0; padding: 0; list-style: none; }
 	.visit__row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); min-width: 0; }
-	.visit__day-cell { padding-block: var(--visit-row); padding-inline: var(--so-space-md); }
+	.visit__day-cell { padding-block: var(--visit-row); padding-inline-end: var(--so-space-md); }
 	.visit__day { margin: 0; font-weight: var(--so-text-button-weight); overflow-wrap: anywhere; }
 	.visit__times { min-width: 0; padding-block: var(--visit-row); padding-inline: var(--so-space-lg) 0; border-block-end: 1px solid var(--visit-rule); }
 	:where(.visit__row:last-child) > .visit__times { border-block-end-color: transparent; }

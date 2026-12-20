@@ -17,6 +17,12 @@
       "heading": "Each heading level displays the same plain text. The component supplies its own ID. An empty heading drops the label reference and promotes the field group headings one level. The words never set an ID, field name or destination."
     }
   },
+  "contact.visit": {
+    "source": "7101e0738b91f4924cdd7b36996b08a57efe288799406688b4eae135ab2ba32f",
+    "reviewed": {
+      "hours.time": "The time is displayed as plain text. The bdi element isolates its reading direction from the surrounding day and note."
+    }
+  },
   "features.grid": {
     "source": "e3cea6b6de148bbe3f5f00c3210d613f4f73e7b83b727cda6423fef4c20b29cb",
     "reviewed": {
