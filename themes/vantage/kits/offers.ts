@@ -51,6 +51,7 @@ export const SERVICE_FIELDS = {
 // A work page can be just an image and its story. Price lines belong to the work, never to a separate page.
 const WORK_FIELDS = {
   ...BASIC_FIELDS,
+  note: text('Short note', 'A few words under the name in the directory, such as “Posters to A0”. If the entry has no excerpt, the note takes its place.'),
   price: text('Price', 'The price including quantity and unit, for example “25 copies from $9 each”. Leave all price fields blank for a portfolio.'),
   secondPrice: text('Second price', 'Another quantity and its unit price, if applicable.'),
   thirdPrice: text('Third price', 'A further quantity and its unit price, if applicable.'),

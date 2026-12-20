@@ -101,7 +101,7 @@ export const WORK_LAYOUT = collectionLayout(
   },
   (b) => {
     const intro = b.place('intro.page', {
-      eyebrow: { $entry: 'field.note' }, heading: { $entry: 'title' }, headingLevel: 'h1', turn: '',
+      eyebrow: '', heading: { $entry: 'title' }, headingLevel: 'h1', turn: '',
       lead: { $entry: 'excerpt' }, showBreadcrumbs: true, detailFact: { $entry: 'field.fact' }, ...nextStep
     } as never, { variant: { tone: 'muted', layout: 'split' } });
     const prices = ['price', 'secondPrice', 'thirdPrice'].map((key, index) =>

@@ -38,13 +38,13 @@ const TRADES = [
   {
     id: 'en_letterpress', slug: 'letterpress', title: 'Letterpress stationery', note: 'Cards and invitations', fact: 'A6', price: 'From $140 for 100 cards', image: 'foldwell-letterpress',
     excerpt: 'Business cards, wedding stationery and notecards printed on our platen press.',
-    body: ['We print one sheet at a time in one or two colors on thick cotton card. The price includes the plate.'],
+    body: ['We print cards and invitations one sheet at a time in one or two colors on thick cotton card. The price includes the plate.'],
     nextLabel: 'Ask about stationery'
   },
   {
     id: 'en_largeformat', slug: 'large-format', title: 'Large format', note: 'Posters to A0', fact: '', price: 'From $18 for an A1 poster', image: 'foldwell-large-format',
     excerpt: 'We print posters, plans and exhibition artwork on paper or canvas.',
-    body: ['Choose matte paper, satin paper or canvas. Send your file by noon for pickup the next business day.'],
+    body: ['We print posters up to A0 on matte paper, satin paper or canvas. Send your file by noon for pickup the next business day.'],
     nextLabel: 'Ask about a print'
   }
 ];

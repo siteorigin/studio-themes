@@ -36,6 +36,15 @@ visual prescriptions. D10 and the functional decisions still apply.
 | D16 | Size the contact label column to its contents. Keep both values aligned and stack each label above its value on a phone. | Foldwell Contact, round 2. |
 | D17 | Keep the date with the title. Set the article in 19 px Inter in a 42 rem column on larger screens and 17 px on phones. Give each previous and next title a separate direction label. | Foldwell guides, round 5. |
 | D18 | Underline only the breadcrumb under the pointer. Keep the keyboard outline and the 44 px touch targets. | Guide and service pages, round 5. |
+| D19 | Keep the short note in the directory. On a work page, follow the breadcrumb with the title. | Foldwell’s four services, round 6. |
+
+## Round 6 — Foldwell Press services, 20 December 2026
+
+Andrew flagged the two lines above Book printing. At 1280 and 768 px, the breadcrumb and the short note both used 15 px text. The introduction already explained the printed proof.
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 6.1 | Two labels competed with the title | Four service pages at 1280, 768 and 360 | Work and materials | Which line helps visitors navigate | B | D19 | Keep the breadcrumb and put the A0 limit and invitation details in the copy | One line above each title. The directories retain all four notes. |
 
 ## Round 5 — Foldwell Press articles, 20 December 2026
 

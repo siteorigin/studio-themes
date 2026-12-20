@@ -35,3 +35,23 @@ it('keeps the publication date with the Vantage heading and links only to availa
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+it('keeps Foldwell short notes in the directory and puts service titles directly after the breadcrumb', async () => {
+  const state = createStarterState('foldwell-press', 'Foldwell Press', false, 'vantage');
+  const slugs = ['book-printing', 'hand-binding', 'letterpress', 'large-format'];
+  const routes = ['src/routes/services/+page.svelte', ...slugs.map((slug) => `src/routes/services/${slug}/+page.svelte`)];
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), routes);
+  try {
+    const [directory, ...services] = module.pages.map((page) => module.render(page, { props: {} }).body.replace(/<!--.*?-->/g, ''));
+    expect(directory).toContain('A printed proof first');
+    expect(services).toHaveLength(slugs.length);
+    for (const html of services) {
+      expect(html).toContain('href="/services/"');
+      expect(html).toMatch(/<\/nav>\s*<h1\b/);
+      expect(html).not.toContain('intro__eyebrow');
+    }
+    expect(services[3]).toContain('A0');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
