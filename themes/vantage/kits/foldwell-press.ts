@@ -250,9 +250,13 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
             slug: 'preparing-a-file',
             publishedAt: '2026-12-02',
             draft: false,
-            featuredImage: sampleRef('foldwell-spine'),
+            featuredImage: sampleRef('foldwell-proofs'),
             excerpt: 'Check that pictures reach the edge of the page and words stay clear of the fold.',
-            body: ['Extend the background into the bleed so a slight shift when trimming won’t leave a white edge.', 'Leave at least 12 mm between the text and the trimmed edge. Allow more room at the inside margin, called the gutter, because the binding hides part of the page.', 'View the exported file as facing pages to see whether the text sits too close to the fold.'].join('\n\n')
+            body: [
+              'If a picture runs to the edge of the page, extend it 3 mm past the trim line. This extra strip is the bleed. It keeps a white edge from showing if the cut shifts slightly.',
+              'Keep text at least 12 mm from the trimmed edge. Leave more room at the inside margin, called the gutter. A sewn book opens flat, but the pages of a glued book curve into the spine and can hide the ends of lines.',
+              'Open your PDF in a two-page view. Check that the page numbers are clear of the trim and that no words disappear into the fold.'
+            ].join('\n\n')
           },
           {
             title: 'Choosing a paper for a photo book',
