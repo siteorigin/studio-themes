@@ -19,7 +19,7 @@ visual prescriptions. D10 and the functional decisions still apply.
 | ID | Decision and purpose | Where to check |
 | --- | --- | --- |
 | D1 | One field from navigation to the first trade. Use a short gap before the list and larger gaps for changes of task. | Shell, opening and first directory at 1280 and 390. |
-| D2 | Give short headings a side column, names the start of the row and explanations the remaining paper. Centre standalone reading columns at 640 px. | Services, Guides and the article on preparing a file. |
+| D2 | Give short headings a side column, names the start of the row and explanations the remaining paper. Centre standalone reading columns at 640 px. Articles use the measure in D17. | Services, Guides and the article on preparing a file. |
 | D3 | Archivo Variable sets the name, headline and trade at related weights. Use width 94 for a short opening and 87 for Compact. | Foldwell and Kestrel, then a much longer title. |
 | D4 | Inter carries the explanation, navigation and action. Use 17 px for reading and tabular figures for comparisons. | Price and duration side by side, including a phone. |
 | D5 | Crop one photograph in short steps. Turn the cut across the top on a phone. Protect a portrait, artwork or a very wide image by showing it whole. | Split hero and Page introduction, focal position, whole image, no picture. |
@@ -34,6 +34,26 @@ visual prescriptions. D10 and the functional decisions still apply.
 | D14 | Use a quiet change of background between two lists. Keep the strongest colour for the invitation to see paper samples. | Foldwell Home, round 2. |
 | D15 | On hover, mix the colour of a linked heading or contact value with the accent. Keep the background clear and the focus outline visible. Change the fill of primary buttons. | Foldwell service and post titles, header, contact details and quote links, rounds 2 to 4. |
 | D16 | Size the contact label column to its contents. Keep both values aligned and stack each label above its value on a phone. | Foldwell Contact, round 2. |
+| D17 | Keep the date with the title. Set the article in 19 px Inter in a 42 rem column on larger screens and 17 px on phones. Give each previous and next title a separate direction label. | Foldwell guides, round 5. |
+| D18 | Underline only the breadcrumb under the pointer. Keep the keyboard outline and the 44 px touch targets. | Guide and service pages, round 5. |
+
+## Round 5 — Foldwell Press articles, 20 December 2026
+
+### Notes
+
+Andrew questioned the photograph, the 640 px width, the date and the proximity of the navigation to the rule. The original width in `d059ee27` aimed for about 80 characters in 17 px DM Sans. Vantage now uses Inter. Studio also caps paragraphs at 56ch.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 5.1 | Kettle stitches tell a reader little about margins | Preparing a file, 1280, 768 and 360 | Foldwell guide | What a reader should check | B | D5 | Compare the margins in two open books | Spine close-up to the workshop’s binding proofs |
+| 5.2 | The rule extended past the paragraph edge | All guides, 1280 | Article layout | How much of each line is usable | B | D17 | Fit the column to the type | Paragraphs of 601 px inside 640 px to 671 px inside 672 px |
+| 5.3 | The date sat below the photograph and the navigation ran directions into titles | All guides, 1280, 768 and 360 | Page introduction and article links | Which information belongs together | B | D17 | Keep the publication date with the headline and put the directions above the titles | Space below the rule increased from 12 to 32 px |
+| 5.4 | Both breadcrumb links were always underlined | Preparing a file, 1280 | Page introduction | How to keep the trail quiet above the headline | B | D18 | Follow [PrintNinja](https://printninja.com/file-setup-for-full-bleed-printing/) and [Printful](https://www.printful.com/glossary/full-bleed) | Only the hovered link gains a line |
+| 5.5 | The footer underlined Address and hours as if it were a small menu item | Preparing a file, 1280 | Footer | How to signal prominent links on dark ink | B | D15 | Use the same hover colour for all footer text links, including Search and Privacy | Links turn warm cream on hover. Only the current page stays underlined. |
+
+At 1280 px [Lulu](https://blog.lulu.com/how-to-make-a-print-ready-pdf/) set the text in an 820 px column with 18 px type. [Pixartprinting](https://www.pixartprinting.co.uk/blog/formatting-book/) used 800 px with 21.5 px type and grouped the date with the headline. [Better Printing](https://www.betterprinting.co.uk/blog/pvc-banners-a-good-design-is-about-more-than-style/) and [Expressprint](https://www.expressprint.com.sg/bleed-size-and-safe-zone/) separate the direction from the title. Foldwell’s column follows the rendered line length in Inter.
 
 ## Round 4 — Foldwell Press, 19 December 2026, link colours
 

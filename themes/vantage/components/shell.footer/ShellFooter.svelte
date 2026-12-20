@@ -157,6 +157,7 @@
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		--footer-quiet: color-mix(in srgb, currentColor 78%, transparent);
+		--footer-link-hover: color-mix(in srgb, var(--so-color-on-inverse) 75.3%, var(--so-color-accent));
 		--footer-rule: color-mix(in srgb, currentColor 18%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-accent);
@@ -170,6 +171,7 @@
 		--so-surface-ink-secondary: initial;
 		--so-surface-ink-secondary-edge: initial;
 		--footer-quiet: var(--so-color-muted);
+		--footer-link-hover: color-mix(in srgb, var(--so-color-text) 75.3%, var(--so-color-accent));
 		--footer-rule: var(--so-color-border);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
@@ -199,9 +201,6 @@
 	.footer__tagline { margin: 0; max-width: 36ch; font-size: var(--so-text-body-size); }
 	:global(.footer__route) { display: inline-flex; align-items: center; gap: var(--so-space-xs); min-height: 44px; color: inherit; font-weight: var(--so-text-button-weight); text-decoration: none; }
 	:global(.footer__route) svg { flex: none; }
-	@media (hover: hover) {
-		:global(.footer__route:where(:hover)) { text-decoration: underline; text-underline-offset: 0.25em; }
-	}
 	.footer__brand:where(:has(:global(.footer__route))) { gap: 0; }
 	.footer__social { display: flex; flex-wrap: wrap; gap: var(--so-space-2xs); margin: var(--so-space-xs) 0 0; margin-inline-start: -10px; padding: 0; list-style: none; }
 	:global(.footer__social-link) { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--so-radius-button); color: inherit; }
@@ -216,9 +215,13 @@
 		font: var(--so-text-h3-weight) var(--so-text-h3-size)/1.15 var(--so-font-display);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
-	:global(.footer__link:where([aria-current='page'])) { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
+	:global(.footer__route), :global(.footer__link) {
+		--so-plain-link-line: none;
+		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	:global(.footer__link:where([aria-current='page'])) { --so-plain-link-line: underline; color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
 	@media (hover: hover) {
-		@media (hover: hover) { :global(.footer__link:where(:hover)) { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; } }
+		:global(.footer__route:where(a:hover)), :global(.footer__link:where(a:hover)) { color: var(--footer-link-hover); }
 	}
 	/* The small print: one strip under one hairline, the copyright at the start and the policies at the end. */
 	.footer__copyright { display: flex; align-items: center; min-height: 44px; margin: var(--so-space-2xl) 0 0; padding-block-start: var(--so-space-sm); border-block-start: 1px solid var(--footer-rule); color: var(--footer-quiet); }
