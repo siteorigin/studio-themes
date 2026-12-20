@@ -173,8 +173,8 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           caption: '',
           actionLabel: '',
           actionLink: { type: 'none', target: '' },
-          linkLabel: '',
-          link: { type: 'none', target: '' }
+          linkLabel: 'Visit the workshop',
+          link: VISIT
         }, { variant: { layout: 'media-end' }, overrides: { container: { base: { 'var:pictureShare': 6 } } } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'How to reach the workshop, and when it is open.' }, (b) => [

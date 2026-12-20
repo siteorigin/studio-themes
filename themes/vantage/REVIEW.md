@@ -40,6 +40,14 @@ visual prescriptions. D10 and the functional decisions still apply.
 | D20 | End each work page with the enquiry and a link back to the directory. Keep sequential navigation on articles. | Foldwell services, round 7. |
 | D21 | Pair each order size with its price. Show the specification once below the group. | Book printing and Hand binding, round 7. |
 
+## Round 8 — Foldwell Press About, 20 December 2026
+
+Andrew approved a visit link after the letterpress story. The opening invites readers to watch the work, as [Yesterday Creative](https://www.yesterdaycreative.com/about-us/) invites readers into its print studio.
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 8.1 | The workshop story ended without directions | About at 1280, 768 and 360 | Letterpress section | How to follow up on the invitation | B | D11 | Link to the existing visit section | Visit the workshop leads to the address and opening hours on Contact |
+
 ## Round 7 — Foldwell Press prices and navigation, 20 December 2026
 
 Andrew found the rules distracting and the Next link made Book printing look like a post. On Hand binding the minimum order sat on its own under the title.
