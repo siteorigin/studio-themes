@@ -15,16 +15,22 @@ const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '
  * hide the values scrolling under them: a soft, dark or brand ground's own colour, and the page's elsewhere.
  * All four lists match with no specificity, in this order: light, soft, dark, brand.
  */
-const SURFACES = `:where(
+const SURFACES = `:root {
+  --so-inverse-link-hover: color-mix(in srgb, var(--so-color-on-inverse) 75.3%, var(--so-color-accent));
+  --so-link-hover: var(--so-color-brand-strong);
+}
+:where(
   [class*='--tone-'], .so-surface,
   .so-form, .so-overlay
 ) {
+  --so-link-hover: var(--so-color-brand-strong);
   --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; --so-table-pin-fill: initial;
   --so-surface-ink-secondary: initial; --so-surface-ink-secondary-edge: initial;
 }
 :where(${ends('--tone-muted')}) { --so-table-pin-fill: var(--so-color-surface-alt); }
 /* Use the accent on the inverse ground. */
 :where(${ends('--tone-inverse')}) {
+  --so-link-hover: var(--so-inverse-link-hover);
   --so-surface-ink: var(--so-color-accent);
   --so-surface-ink-text: var(--so-color-inverse);
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-accent) 84%, var(--so-color-on-inverse));
@@ -33,6 +39,7 @@ const SURFACES = `:where(
   --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 }
 :where(${ends('--tone-brand')}) {
+  --so-link-hover: var(--so-surface-ink-hover);
   --so-surface-ink: var(--so-color-on-brand);
   --so-surface-ink-text: var(--so-color-brand-strong);
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
@@ -192,7 +199,7 @@ ${SURFACES}
 .so-rich :where(p) > a:where(:only-child:not(article *)) { display: inline-flex; min-height: 44px; align-items: center; max-width: 100%; overflow-wrap: anywhere; }
 .so-rich > :where(p + p:has(> a:only-child)) { margin-block-start: 0; }
 .so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
-@media (hover: hover) { .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); } }
+@media (hover: hover) { .so-rich a:hover, a:is(.so-map__directions, .so-embed__open):hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); } }
 .so-rich h2 { font-size: calc(var(--so-text-h3-size) * 1.2); line-height: 1.2; }
 /* A heading inside an article marks a passage, so it stays well under the title. The site's own rule for an article's
    headings gives them a section's size; so it is outweighed here. */
@@ -208,8 +215,10 @@ body .so-rich.so-article-body h2 { margin-top: 1.5em; font-size: calc(var(--so-t
 /* A text link answers the pointer with a fuller, thicker underline, scaled with the text it sits in. */
 @media (hover: hover) { :is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); } }
 
+/* Set the default offset before hover so a menu's own underline never moves. */
+:where(.so-plain-link) { text-underline-offset: 3px; }
 .so-plain-link { background: var(--so-btn-bg, none); text-decoration: none; }
-@media (hover: hover) { :where(a, button).so-plain-link:hover { text-decoration-line: var(--so-plain-link-line, underline); text-underline-offset: 3px; } }
+@media (hover: hover) { :where(a, button).so-plain-link:hover { text-decoration-line: var(--so-plain-link-line, underline); } }
 /* A button that changes what a component shows (a tab, a disclosure) while looking like a link. */
 :where(button:is(.so-link, .so-plain-link)) { padding: 0; border: 0; font: inherit; text-align: inherit; cursor: pointer; }
 :where(button.so-plain-link) { color: inherit; }
@@ -221,7 +230,7 @@ body .so-rich.so-article-body h2 { margin-top: 1.5em; font-size: calc(var(--so-t
 /* A whole card as one link: it keeps the card's own layout and colours (any rule on the card wins). */
 :where(.so-card-link) { display: block; color: inherit; text-decoration: none; }
 .so-entry-nav.so-card-link { transition: color 150ms cubic-bezier(0.2, 0, 0, 1); }
-@media (hover: hover) { .so-entry-nav.so-card-link:hover { color: color-mix(in srgb, currentColor 75.3%, var(--so-color-accent)); } }
+@media (hover: hover) { .so-entry-nav.so-card-link:hover { color: var(--so-link-hover); } }
 /* A thumbnail that opens full size (a gallery photo): a badge in its corner says so, on touch screens too. */
 .so-action--image { position: relative; cursor: zoom-in; }
 .so-action--image::after {
@@ -362,7 +371,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-btn--text:not(:has(.so-link__icon)) { display: inline-block; padding-inline-end: var(--so-btn-arrow-room, 1.4em); text-align: start; align-content: center; }
 @media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; } }
 .so-btn--text::after { content: '→'; content: '→' / ''; display: inline-block; contain: inline-size; text-indent: 0.4em; white-space: nowrap; transition: text-indent 150ms cubic-bezier(0.2, 0, 0, 1); }
-@media (hover: hover) { :is(a, button).so-btn--text:hover:where(:not(:disabled, [aria-disabled='true'])) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; } }
+@media (hover: hover) { :is(a, button).so-btn--text:hover:where(:not(:disabled, [aria-disabled='true'])) { color: var(--so-link-hover); } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { :is(a, button).so-btn--text:hover:where(:not(:disabled, [aria-disabled='true']))::after { text-indent: calc(0.4em + 3px); } }
 /* Right to left, the arrow points the way the text runs and moves that way. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }

@@ -429,7 +429,7 @@
 		text-decoration: none;
 	}
 	@media (hover: hover) {
-		:global(.features__title-link:where(a:hover)), :global(.features__choice:where(a:hover)) { color: color-mix(in srgb, currentColor 75.3%, var(--so-color-accent)); }
+		:global(.features__title-link:where(a:hover)), :global(.features__choice:where(a:hover)) { color: var(--so-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
 	}
 	:global(.features__choice)::after { content: '↗' / ''; margin-inline-start: 0.25em; font: 450 0.77em var(--so-font-body); }
 	@media (max-width: 767.98px) {

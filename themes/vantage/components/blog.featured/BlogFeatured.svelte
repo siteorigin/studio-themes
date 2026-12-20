@@ -157,7 +157,10 @@
 	:where(.featured-post--tone-inverse) .featured-post__category { color: color-mix(in srgb, currentColor 78%, transparent); }
 	.featured-post__title-heading { margin: 0; max-width: 20em; font-family: var(--so-text-h2-family); font-size: calc(var(--so-text-h2-size) * 0.86); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; overflow-wrap: break-word; }
 	/* The whole card answers to the title's link, so a visitor need not aim at the words. */
-	:global(.featured-post__title) { color: inherit; }
+	:global(.featured-post__title) { --so-plain-link-line: none; transition: color 150ms cubic-bezier(0.2, 0, 0, 1); color: inherit; }
+	@media (hover: hover) {
+		:global(.featured-post__title:where(a:hover)) { color: var(--so-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
+	}
 	:global(.featured-post__title)::after { content: ''; position: absolute; z-index: 2; inset: 0; }
 	.featured-post__meta { display: flex; flex-wrap: wrap; gap: 0 var(--so-space-md); margin: 0; color: var(--so-color-muted); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	:where(.featured-post--tone-inverse) .featured-post__meta { color: color-mix(in srgb, currentColor 78%, transparent); }

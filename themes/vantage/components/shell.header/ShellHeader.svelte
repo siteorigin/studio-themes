@@ -611,11 +611,12 @@
 	:where(.so-header__sub) :global(.so-header__link) { padding-block: var(--so-space-2xs); white-space: normal; }
 	:where(.so-header__sub .so-header__item--current) > :global(.so-header__link) { color: var(--so-color-brand); box-shadow: inset 3px 0 0 var(--so-color-brand); }
 	@media (hover: hover) {
-		:where(.so-header__sub) :global(.so-header__link:where(:hover)) { background: var(--so-color-surface-alt); }
+		:where(.so-header__sub) :global(.so-header__link:where(:hover)) { background: color-mix(in srgb, currentColor 8%, transparent); }
 	}
 
 	/* Search: at the band's far end, in the band's light blue. */
 	.so-header__search-icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+	@media (hover: hover) { :where(.so-header__search:hover) .so-header__search-icon { stroke-width: 2.5; } }
 	.so-header__menu { display: none; }
 	.so-header__toggle {
 		display: inline-flex;

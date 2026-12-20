@@ -380,12 +380,11 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
-		text-decoration: underline;
-		text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-		text-underline-offset: 0.18em;
+		text-decoration: none;
+		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	@media (hover: hover) {
-		.site-search__link:where(:hover) { text-decoration-color: currentColor; }
+		.site-search__link:where(:hover) { color: var(--so-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
 	}
 	.site-search__excerpt { margin: var(--so-space-xs) 0 0; color: var(--so-color-muted); text-wrap: pretty; }
 	:where(.site-search--tone-inverse) .site-search__excerpt { color: color-mix(in srgb, currentColor 80%, transparent); }

@@ -326,6 +326,7 @@
 			text-wrap: balance;
 		}
 		:scope :global(:where(.shop-card__link)) {
+			transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 			display: block;
 			align-content: center;
 		}
@@ -343,10 +344,9 @@
 			z-index: 1;
 		}
 		@media (hover: hover) {
-			:scope :global(:where(.shop-card:hover .shop-card__link)) {
-				text-decoration: underline;
-				text-decoration-thickness: max(1px, 0.0625em);
-				text-underline-offset: 0.18em;
+			:scope :global(:where(.shop-card__link:hover)) {
+				text-decoration: none;
+				color: var(--so-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong)));
 			}
 		}
 		:scope :global(:where(.shop-card .shop-price)) {

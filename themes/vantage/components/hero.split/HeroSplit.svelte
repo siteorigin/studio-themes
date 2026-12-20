@@ -91,6 +91,7 @@
 		background: var(--paper);
 		color: var(--ink);
 	}
+	.hero:where(.hero--tone-muted) { --so-link-hover: color-mix(in srgb, var(--ink) 82%, var(--paper)); }
 	.hero:where(.hero--tone-default) { --paper: var(--so-color-background); --ink: var(--so-color-text); }
 	.hero:where(.hero--tone-inverse) { --paper: var(--so-color-inverse); --ink: var(--so-color-on-inverse); }
 	.hero__container {
@@ -133,7 +134,7 @@
 	:where(.hero) :global(.hero__action) {
 		--so-btn-bg: var(--ink);
 		--so-btn-fg: var(--paper);
-		--so-btn-bg-hover: color-mix(in srgb, var(--ink) 82%, var(--paper));
+		--so-btn-bg-hover: var(--so-link-hover, color-mix(in srgb, var(--ink) 82%, var(--paper)));
 		display: inline-flex;
 		gap: clamp(1rem, 2.8cqw, 2.5rem);
 		align-items: center;
@@ -151,8 +152,7 @@
 		min-height: 44px;
 		padding: 0;
 		font-weight: var(--so-text-button-weight);
-		text-decoration: underline;
-		text-underline-offset: 0.25em;
+		text-decoration: none;
 	}
 	:global(.hero__action--text)::after { content: none; }
 	.hero__figure { min-width: 0; margin: 0; }

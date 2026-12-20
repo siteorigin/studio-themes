@@ -157,7 +157,7 @@
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		--footer-quiet: color-mix(in srgb, currentColor 78%, transparent);
-		--footer-link-hover: color-mix(in srgb, var(--so-color-on-inverse) 75.3%, var(--so-color-accent));
+		--so-link-hover: var(--so-inverse-link-hover, var(--so-color-on-inverse));
 		--footer-rule: color-mix(in srgb, currentColor 18%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-accent);
@@ -171,7 +171,7 @@
 		--so-surface-ink-secondary: initial;
 		--so-surface-ink-secondary-edge: initial;
 		--footer-quiet: var(--so-color-muted);
-		--footer-link-hover: color-mix(in srgb, var(--so-color-text) 75.3%, var(--so-color-accent));
+		--so-link-hover: var(--so-color-brand-strong);
 		--footer-rule: var(--so-color-border);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
@@ -221,7 +221,7 @@
 	}
 	:global(.footer__link:where([aria-current='page'])) { color: inherit; font-weight: var(--so-text-eyebrow-weight); }
 	@media (hover: hover) {
-		:global(.footer__route:where(a:hover)), :global(.footer__link:where(a:hover)) { color: var(--footer-link-hover); }
+		:global(.footer__route:where(a:hover)), :global(.footer__link:where(a:hover)) { color: var(--so-link-hover); }
 	}
 	/* The small print: one strip under one hairline, the copyright at the start and the policies at the end. */
 	.footer__copyright { display: flex; align-items: center; min-height: 44px; margin: var(--so-space-2xl) 0 0; padding-block-start: var(--so-space-sm); border-block-start: 1px solid var(--footer-rule); color: var(--footer-quiet); }

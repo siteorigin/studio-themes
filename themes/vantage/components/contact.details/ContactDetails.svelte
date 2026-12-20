@@ -144,7 +144,7 @@
 		text-wrap: pretty;
 	}
 	@media (hover: hover) {
-		:global(.contact__value:where(a:hover)) { color: color-mix(in srgb, currentColor 75.3%, var(--so-color-accent)); }
+		:global(.contact__value:where(a:hover)) { color: var(--so-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
 	}
 	:where(.contact--ruled .contact__method:not(:last-child)) > :global(.contact__value) { border-block-end: 1px solid var(--contact-rule); }
 

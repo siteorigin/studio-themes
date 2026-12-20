@@ -108,7 +108,7 @@
 	.team__name { margin: 0; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); text-wrap: balance; }
 	:global(.team__link) { --so-plain-link-line: none; transition: color 150ms cubic-bezier(0.2, 0, 0, 1); color: inherit; text-decoration: none; }
 	@media (hover: hover) {
-		:global(.team__link:where(a:hover)) { color: color-mix(in srgb, currentColor 75.3%, var(--so-color-accent)); }
+		:global(.team__link:where(a:hover)) { color: var(--so-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
 	}
 	/* A linked name opens the profile from anywhere on the person. */
 	:global(.team__link)::after { position: absolute; z-index: 2; inset: 0; content: ''; }

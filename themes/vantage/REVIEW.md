@@ -32,7 +32,7 @@ visual prescriptions. D10 and the functional decisions still apply.
 | D12 | Keep a turnaround and its cutoff together on the service. Use the directory to describe the work. | Foldwell Home, Services and Large format, round 1. |
 | D13 | Keep the eyebrow close to the title. Give the action room below the description. | Foldwell Home and Services, round 2. |
 | D14 | Use a quiet change of background between two lists. Keep the strongest colour for the invitation to see paper samples. | Foldwell Home, round 2. |
-| D15 | On hover, mix the colour of a linked heading or contact value with the accent. Keep the background clear and the focus outline visible. Change the fill of primary buttons. | Foldwell service and post titles, header, contact details and quote links, rounds 2 to 4. |
+| D15 | Use the action hover colour for prominent links and contact values. Keep a clear background and the keyboard outline. Primary buttons change fill. | All five sites and sample shop cards, rounds 2 to 4 and 11. |
 | D16 | Size the contact label column to its contents. Keep both values aligned and stack each label above its value on a phone. | Foldwell Contact, round 2. |
 | D17 | Keep the date with the title. Set the article in 19 px Inter in a 42 rem column on larger screens and 17 px on phones. Give each previous and next title a separate direction label. | Foldwell guides, round 5. |
 | D18 | Underline only the breadcrumb under the pointer. Keep the keyboard outline and the 44 px touch targets. | Guide and service pages, round 5. |
@@ -41,6 +41,18 @@ visual prescriptions. D10 and the functional decisions still apply.
 | D21 | Pair each order size with its price. Show the specification once below the group. | Book printing and Hand binding, round 7. |
 | D22 | Give the current footer link the full text colour and a heavier weight. Keep the keyboard outline and the header underline. | Foldwell About, Guides and news, Search and Privacy, round 9. |
 | D23 | Use boxes for Foldwell’s quote fields. Put each instruction with its question and show how to reach the printer before the fields. | Get a quote, round 10. |
+
+## Round 11 — Links across the five sites, 20 December 2026
+
+Andrew spotted the moving menu underline and asked for one hover treatment for prominent links. [PrintPlace](https://www.printplace.com/) changes the phone number’s colour on hover. [MOO](https://www.moo.com/us/) changes the colour of a linked title. Foldwell’s yellow has only 1.36 to 1 contrast on the page, so the phone, email and titles use the same dark hover colour as the primary action. The dark footer keeps yellow links and a cream hover. Links in prose keep a visible underline. Breadcrumbs gain one on hover.
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 11.1 | A shared rule moved the selected underline | About and Book printing at 1280, 768 and 360 | Header and plain links | What stays fixed | B | D22 | Set the default offset before hover | The line moved from 5.25 or 5.95 px to 3 px. The two captures of each current link now match pixel for pixel. |
+| 11.2 | Contact values looked yellow on hover and several large titles gained a line | Contact, Quote, search results, Workshop and shop cards | Contact, listings and text actions | Which colour to use | B | D15 | Follow the action colour for the background | Foldwell’s phone and email now turn from #171912 to #37382d on paper. Titles use the same change. |
+| 11.3 | Four palettes gave primary buttons the same fill on hover | Each 404 page at 1280 | Variations | How to show the pointer is over a button | B | D15 | Set a distinct action hover colour in each palette | All four home buttons change fill and keep the label steady. |
+
+Checked 66 pages, five populated searches and a linked quote at each of three widths. The 4,662 link checks include repeated navigation. No link moved or lost its focus outline. Sample product and collection destinations in the separate showcase remain open under R50. Gate B awaits Andrew.
 
 ## Round 10 — Foldwell Press quote form, 20 December 2026
 

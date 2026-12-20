@@ -223,6 +223,7 @@
 		border-block-start: 2px solid currentColor;
 	}
 	.collection-grid__title {
+		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 		color: inherit;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -240,9 +241,7 @@
 	}
 	@media (hover: hover) {
 		:where(.collection-grid__card:hover) .collection-grid__title {
-			text-decoration: underline;
-			text-decoration-thickness: max(1px, 0.0625em);
-			text-underline-offset: 0.18em;
+			color: var(--so-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong)));
 		}
 	}
 	.collection-grid__text {

@@ -165,6 +165,7 @@
 		background: var(--paper);
 		color: var(--ink);
 	}
+	.intro:where(.intro--tone-muted) { --so-link-hover: color-mix(in srgb, var(--ink) 82%, var(--paper)); }
 	.intro:where(.intro--tone-default) { --paper: var(--so-color-background); --ink: var(--so-color-text); }
 	.intro:where(.intro--tone-inverse) { --paper: var(--so-color-inverse); --ink: var(--so-color-on-inverse); }
 	.intro__container {
@@ -213,7 +214,7 @@
 	:where(.intro) :global(.intro__action) {
 		--so-btn-bg: var(--ink);
 		--so-btn-fg: var(--paper);
-		--so-btn-bg-hover: color-mix(in srgb, var(--ink) 82%, var(--paper));
+		--so-btn-bg-hover: var(--so-link-hover, color-mix(in srgb, var(--ink) 82%, var(--paper)));
 		display: inline-flex;
 		gap: clamp(1rem, 2.8cqw, 2.5rem);
 		align-items: center;
@@ -231,13 +232,9 @@
 		min-height: 44px;
 		padding: 0;
 		font-weight: var(--so-text-button-weight);
-		text-decoration: underline;
-		text-underline-offset: 0.25em;
+		text-decoration: none;
 	}
 	:global(.intro__action--text)::after { content: none; }
-	@media (hover: hover) {
-		:where(.intro--action) :global(.intro__action--text:where(a:hover)) { color: color-mix(in srgb, var(--ink) 75.3%, var(--so-color-accent)); }
-	}
 	.intro__figure { min-width: 0; margin: 0; }
 	:global(.intro__media) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
 	:where(.intro--whole) :global(.intro__media) { height: auto; max-height: min(46rem, 65svh); object-fit: contain; object-position: center; }

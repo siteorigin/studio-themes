@@ -229,12 +229,11 @@
 		padding-block-start: max(0px, calc(44px - 1lh));
 		margin-block-start: min(0px, calc(1lh - 44px));
 		color: inherit;
-		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-underline-offset: 0.2em;
+		--so-plain-link-line: none;
+		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	@media (hover: hover) {
-		:global(.menu__name-link:where(:hover)) { text-decoration-thickness: 2px; }
+		:global(.menu__name-link:where(a:hover)) { color: var(--so-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
 	}
 	.menu__name { display: flex; align-items: baseline; gap: var(--so-space-sm); grid-column: 1; margin: 0; font-weight: var(--so-text-button-weight); overflow-wrap: anywhere; }
 	:where(.menu--style-display, .menu--style-compact) .menu__name { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: 1.16; letter-spacing: var(--so-text-h3-tracking); }

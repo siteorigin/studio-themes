@@ -27,6 +27,7 @@ export const VANTAGE_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'light-button', use: 'Light button text', fg: 'color.brand-strong', bg: 'color.on-brand', state: 'rest', group: 'light-button', fixable: false, varyingGround: true },
   { id: 'light-button-hover', use: 'Light button text on hover', fg: 'color.brand-strong', bg: { mix: ['color.on-brand', 88, 'color.brand'] }, state: 'hover', group: 'light-button', fixable: false, varyingGround: true },
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `brand-text-${bg.slice(6)}`, use: `Brand-colored links on ${label}`, fg: 'color.brand', bg, state: 'rest', group: 'brand-text', fixable: false })),
+  ...grounds.map(([bg, label]): ContrastPair => ({ id: `brand-text-hover-${bg.slice(6)}`, use: `Links on hover on ${label}`, fg: 'color.brand-strong', bg, state: 'hover', group: 'brand-text', fixable: false })),
   // The secondary button: its text at rest and over its hover tint, and its edge (3:1, as a field's edge), on the three
   // light grounds. Untouched its text is the text around it (Primary text on these grounds) and its edge a shade of its
   // text, which Studio measures as such (BUTTON_INK in its contrast.ts). On dark and brand grounds they follow the

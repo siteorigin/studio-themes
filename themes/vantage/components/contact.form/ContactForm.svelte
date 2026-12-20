@@ -767,7 +767,7 @@
 		overflow-wrap: anywhere;
 	}
 	@media (hover: hover) {
-		:global(.so-form__direct-link:where(a:hover)) { color: color-mix(in srgb, currentColor 75.3%, var(--so-color-accent)); }
+		:global(.so-form__direct-link:where(a:hover)) { color: var(--so-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
 	}
 	:where(.so-form__direct--answer) .so-form__direct-heading { color: inherit; font-size: var(--so-text-body-size); }
 	:where(.so-form__direct--answer) :global(.so-form__direct-link) {

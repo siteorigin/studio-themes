@@ -203,7 +203,10 @@
 	.page-list__name { display: flex; flex-direction: column; gap: var(--so-space-2xs); min-width: 0; }
 	.page-list__group { margin: 0; color: var(--so-color-muted); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); line-height: var(--so-text-eyebrow-line-height); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
 	:where(.page-list--tone-inverse) .page-list__group { color: color-mix(in srgb, currentColor 78%, transparent); }
-	:global(.page-list__title) { color: inherit; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); text-wrap: balance; overflow-wrap: break-word; }
+	:global(.page-list__title) { --so-plain-link-line: none; transition: color 150ms cubic-bezier(0.2, 0, 0, 1); color: inherit; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); text-wrap: balance; overflow-wrap: break-word; }
+	@media (hover: hover) {
+		:global(.page-list__title:where(a:hover)) { color: var(--so-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
+	}
 	:where(.page-list--whole) :global(.page-list__title)::after { content: ''; position: absolute; z-index: 2; inset: 0; }
 	.page-list__body { min-width: 0; }
 	.page-list__text { margin: 0; max-width: 36em; text-wrap: pretty; }

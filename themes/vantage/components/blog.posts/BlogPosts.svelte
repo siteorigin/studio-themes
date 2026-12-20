@@ -233,7 +233,7 @@
 	/* The whole card answers to the title's link, so a visitor need not aim at the words. */
 	:global(.posts__title) { --so-plain-link-line: none; transition: color 150ms cubic-bezier(0.2, 0, 0, 1); display: block; min-height: 44px; color: inherit; }
 	@media (hover: hover) {
-		:global(.posts__title:where(a:hover)) { color: color-mix(in srgb, currentColor 75.3%, var(--so-color-accent)); }
+		:global(.posts__title:where(a:hover)) { color: var(--so-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
 	}
 	:global(.posts__title)::after { content: ''; position: absolute; z-index: 2; inset: 0; }
 	.posts__meta { display: flex; flex-wrap: wrap; gap: 0 var(--so-space-md); margin: 0; color: var(--so-color-muted); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
