@@ -49,6 +49,7 @@
 		redirect = null,
 		directHeading = '',
 		direct = [],
+		underlineDirect = false,
 		brief = [],
 		detail = null,
 		fieldStyle = 'boxed',
@@ -508,7 +509,7 @@
 
 {#snippet channels()}
 	{#if directLinks.length}
-		<div class={['so-form__direct', !ready && 'so-form__direct--answer', so_o?.direct]}>
+		<div class={['so-form__direct', !ready && 'so-form__direct--answer', underlineDirect && 'so-form__direct--underline', so_o?.direct]}>
 			{#if has(directHeading)}<p data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</p>{/if}
 			<ul class="so-form__direct-list">
 				{#each directLinks as item (item.id)}
@@ -766,8 +767,13 @@
 		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 		overflow-wrap: anywhere;
 	}
+	:where(.so-form__direct--underline) :global(.so-form__direct-link) {
+		--so-plain-link-line: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.2em;
+	}
 	@media (hover: hover) {
-		:global(.so-form__direct-link:where(a:hover)) { color: var(--so-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
+		:where(.so-form__direct:not(.so-form__direct--underline)) :global(.so-form__direct-link:where(a:hover)) { color: var(--so-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
 	}
 	:where(.so-form__direct--answer) .so-form__direct-heading { color: inherit; font-size: var(--so-text-body-size); }
 	:where(.so-form__direct--answer) :global(.so-form__direct-link) {

@@ -28,7 +28,7 @@ it('gives every Vantage variation a distinct action hover colour', () => {
   }
 });
 
-it('keeps the active Vantage menu underline in place and uses the action hover colour for direct links', { timeout: 120_000 }, async (ctx) => {
+it('keeps the active Vantage menu underline steady and underlines phone and email links on hover', { timeout: 120_000 }, async (ctx) => {
   if (!browser) return ctx.skip();
   const project = starterProject('vantage', 'foldwell-press');
   project.cases = project.cases.filter((c) => c.name === 'contact' || c.name === 'quote');
@@ -53,19 +53,14 @@ it('keeps the active Vantage menu underline in place and uses the action hover c
       expect(await direct.count()).toBe(2);
       for (const link of await direct.all()) {
         const resting = await link.evaluate((a) => getComputedStyle(a).color);
+        expect(await link.evaluate((a) => getComputedStyle(a).textDecorationLine)).toBe('none');
         await link.hover();
-        const style = await link.evaluate(async (a) => {
+        const hovered = await link.evaluate(async (a) => {
           await Promise.all(a.getAnimations().map((animation) => animation.finished));
-          const swatch = document.createElement('span');
-          swatch.style.color = 'var(--so-color-brand-strong)';
-          a.appendChild(swatch);
-          const hover = getComputedStyle(swatch).color;
-          swatch.remove();
-          return { color: getComputedStyle(a).color, line: getComputedStyle(a).textDecorationLine, hover };
+          const s = getComputedStyle(a);
+          return [s.color, s.textDecorationLine, s.textDecorationThickness, s.textDecorationColor];
         });
-        expect(style.color).not.toBe(resting);
-        expect(style.color).toBe(style.hover);
-        expect(style.line).toBe('none');
+        expect(hovered).toEqual([resting, 'underline', '2px', resting]);
       }
     }
   } finally {

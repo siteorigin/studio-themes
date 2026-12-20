@@ -143,8 +143,13 @@
 		overflow-wrap: anywhere;
 		text-wrap: pretty;
 	}
+	:global(.contact__value:where([href^="tel:" i], [href^="mailto:" i])) {
+		--so-plain-link-line: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.2em;
+	}
 	@media (hover: hover) {
-		:global(.contact__value:where(a:hover)) { color: var(--so-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
+		:global(.contact__value:where(a:hover:not([href^="tel:" i], [href^="mailto:" i]))) { color: var(--so-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
 	}
 	:where(.contact--ruled .contact__method:not(:last-child)) > :global(.contact__value) { border-block-end: 1px solid var(--contact-rule); }
 

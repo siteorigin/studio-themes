@@ -217,6 +217,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           heading: 'Talk to the printer',
           lead: '',
           direct: direct(EMAIL, PHONE),
+          underlineDirect: true,
           fieldStyle: 'boxed',
           messageRows: 3,
           fields: [

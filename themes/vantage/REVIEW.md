@@ -42,6 +42,10 @@ visual prescriptions. D10 and the functional decisions still apply.
 | D22 | Give the current footer link the full text colour and a heavier weight. Keep the keyboard outline and the header underline. | Foldwell About, Guides and news, Search and Privacy, round 9. |
 | D23 | Use boxes for Foldwell’s quote fields. Put each instruction with its question and show how to reach the printer before the fields. | Get a quote, round 10. |
 
+## Round 12 — Foldwell quote links, 20 December 2026
+
+Andrew found the colour change hard to see. After comparing 1 px and 2 px, he chose a 2 px underline on hover for the phone and email on Get a quote and Contact. Both keep their dark text and the 0.2em offset.
+
 ## Round 11 — Links across the five sites, 20 December 2026
 
 Andrew spotted the moving menu underline and asked for one hover treatment for prominent links. [PrintPlace](https://www.printplace.com/) changes the phone number’s colour on hover. [MOO](https://www.moo.com/us/) changes the colour of a linked title. Foldwell’s yellow has only 1.36 to 1 contrast on the page, so the phone, email and titles use the same dark hover colour as the primary action. The dark footer keeps yellow links and a cream hover. Links in prose keep a visible underline. Breadcrumbs gain one on hover.

@@ -6,13 +6,13 @@
     }
   },
   "contact.details": {
-    "source": "ae4bd300c2f19fa0e162083008a564dbf3218c254e5d9557e0dea03d31446eb0",
+    "source": "5e36ae4bd4941665f3a259f017f5f33e65865535a01dccfcffa905214947e7de",
     "reviewed": {
       "items.value": "The value is displayed as text. A word break before the at sign lets a long address wrap. The separate link field supplies the destination."
     }
   },
   "contact.form": {
-    "source": "e2531320fe22ecff12f89bbc32b4f6e955cebe35bb8f0d06a2ccd68f3e9442b8",
+    "source": "1230f8371a77c95dd393c111012cb2b2c69e6d0e5c306912b99ad0aa3be6f719",
     "reviewed": {
       "heading": "Each heading level displays the same plain text. The component supplies its own ID. An empty heading drops the label reference and promotes the field group headings one level. The words never set an ID, field name or destination."
     }

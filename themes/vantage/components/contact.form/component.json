@@ -316,6 +316,12 @@
 			],
 			"group": "Display"
 		},
+		"underlineDirect": {
+			"type": "boolean",
+			"label": "Underline direct contact links on hover",
+			"default": false,
+			"group": "Display"
+		},
 		"pairFields": {
 			"type": "boolean",
 			"label": "Pair short fields when they fit",
