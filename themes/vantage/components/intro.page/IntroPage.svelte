@@ -27,6 +27,7 @@
 		actionLabel = '',
 		actionLink = null,
 		showBreadcrumbs = false,
+		slot_metadata = undefined,
 		variant_tone = 'muted',
 		variant_layout = 'default',
 		titleSize = 'regular',
@@ -52,7 +53,7 @@
 	// The page's next step sits with its description, so the arrival answers and offers the way on in one screen.
 	const alternative = $derived(has(otherLabel) && (has(otherLink) || so_editing));
 	const acting = $derived(has(actionLabel) && (has(actionLink) || so_editing));
-	const hasContent = $derived(steps.length > 0 || has(eyebrow) || titled || has(lead) || acting || alternative || factLine);
+	const hasContent = $derived(steps.length > 0 || has(eyebrow) || titled || has(lead) || acting || alternative || factLine || slot_metadata);
 	const pictured = $derived(!!detail?.src);
 	const whole = $derived(pictured && (pictureFit === 'contain' || (pictureFit === 'auto' && detail.width && detail.height && (detail.height > detail.width || detail.width > 2 * detail.height))));
 	const long = $derived((heading?.length ?? 0) + (turn?.length ?? 0) > 48);
@@ -81,7 +82,7 @@
 </script>
 
 <section
-	class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, `intro--size-${titleSize}`, inverseEdge && 'intro--inverse-edge', pictured && 'intro--pictured', whole && 'intro--whole', !pictured && !titled && !has(lead) && !has(eyebrow) && !factLine && !steps.length && acting && 'intro--action', long && 'intro--long', so_o?.root, className]}
+	class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, `intro--size-${titleSize}`, inverseEdge && 'intro--inverse-edge', pictured && 'intro--pictured', whole && 'intro--whole', slot_metadata && 'intro--metadata', !pictured && !titled && !has(lead) && !has(eyebrow) && !factLine && !slot_metadata && !steps.length && acting && 'intro--action', long && 'intro--long', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -89,7 +90,7 @@
 	<div class={['intro__container', so_o?.container]}>
 		{#if hasContent}
 			<div class={['intro__content', so_o?.content]}>
-				{#if steps.length || has(eyebrow) || titled || factLine}
+				{#if steps.length || has(eyebrow) || titled || factLine || slot_metadata}
 					<div class={['intro__title', so_o?.title]}>
 						{#if steps.length}
 							<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
@@ -116,6 +117,7 @@
 								{#if has(heading)}<span data-so-text={so_text?.('heading')} class="intro__statement">{heading}</span>{/if}{' '}{#if has(turn)}<strong data-so-text={so_text?.('turn')} class={['intro__turn', so_o?.turn]}>{turn}</strong>{/if}
 							</svelte:element>
 						{/if}
+						{@render slot_metadata?.()}
 						{#if has(session) || has(fee)}
 							<p class="intro__session">
 								{#if has(session)}<span data-so-text={so_text?.('session')}>{session}</span>{/if}
@@ -279,6 +281,7 @@
 	@container (max-width: 767.98px) {
 		.intro__container { padding-block: var(--so-space-xl) var(--so-space-2xl); }
 		:where(.intro--pictured:not(.intro--whole)) .intro__container { padding-block-end: 0; }
+		:where(.intro--metadata.intro--pictured:not(.intro--whole)) .intro__container { gap: var(--so-space-md); }
 		.intro__heading { font-size: min(11.6cqw, 4.235em); }
 		:where(.intro--size-large) .intro__heading { font-size: min(17.8cqw, 6.024em); }
 		:where(.intro--size-compact, .intro--long) .intro__heading { font-size: min(10cqw, 3.765em); line-height: 1; }
@@ -297,7 +300,10 @@
 	.intro:where(.intro--action)::after { content: none; }
 	:where(.intro--action) .intro__container { padding: 0; }
 	.intro__crumbs { display: flex; flex-wrap: wrap; list-style: none; margin: 0 0 var(--so-space-sm); padding: 0; }
-	.intro__crumb-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: inherit; font-size: var(--so-text-small-size); text-underline-offset: 4px; }
+	.intro__crumb-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: inherit; font-size: var(--so-text-small-size); text-decoration: none; text-underline-offset: 4px; }
+	@media (hover: hover) {
+		.intro__crumb-link:where(:hover) { text-decoration: underline; }
+	}
 	.intro__crumb { display: flex; align-items: center; }
 	.intro__separator { margin-inline: var(--so-space-sm); }
 	.intro__rule { margin: 0; border: 0; border-block-start: 2px solid; }

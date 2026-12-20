@@ -6,14 +6,14 @@
  */
 import type { CollectionLayout } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
-import { collectionLayout, pageLink } from '@catalogue/content-dsl';
+import { collectionLayout, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
 import { connectList, TIMETABLE_ROW } from '../kits/offers';
-import { archiveLoop, neighbours, TAP_TARGET } from './parts';
+import { archiveLoop, ARTICLE_WIDTH, neighbours, TAP_TARGET } from './parts';
 
-const column = (b: Parameters<Parameters<typeof collectionLayout>[1]>[0], children: string[]) =>
+const column = (b: ContentBuilder, children: string[], width: string | ReturnType<typeof tok> = tok('container.reading')) =>
   b.el('content', 'div', { name: 'Content', collapseEmpty: true, styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
     b.el('measure', 'div', { name: 'Content width', collapseEmpty: true, styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
-      b.el('column', 'div', { name: 'Reading column', collapseEmpty: true, styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.reading'), marginInline: 'auto', gap: tok('space.md') } } }, children)
+      b.el('column', 'div', { name: 'Reading column', collapseEmpty: true, styles: { base: { layout: 'stack', width: 'fill', maxWidth: width, marginInline: 'auto', gap: tok('space.md') } } }, children)
     ])
   ]);
 
@@ -27,11 +27,20 @@ export const ARTICLE_LAYOUT = collectionLayout(
     kind: 'editorial'
   },
   (b) => {
-    const intro = b.place('intro.page', { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, showBreadcrumbs: true }, { variant: { tone: 'muted', layout: 'default' } });
+    const date = b.text('date', 'p', { $entry: 'publishedAt' }, {
+      name: 'Publication date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' },
+      styles: { textStyle: tok('text.eyebrow'), marginBlockStart: tok('space.md'), customCss: 'font-variant-numeric: tabular-nums' }
+    });
+    const intro = b.place('intro.page', {
+      eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1',
+      lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, showBreadcrumbs: true
+    }, { variant: { tone: 'muted', layout: 'default' }, slots: { metadata: [date] } });
     const content = column(b, [
-      b.text('date', 'p', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') } } }),
-      b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } })
-    ]);
+      b.rich('body', { $entry: 'body' }, {
+        name: 'Text', when: { $entry: 'body' },
+        styles: { base: { customCss: 'font-size: 1.1875rem; line-height: 1.58' }, phone: { textStyle: tok('text.body') } }
+      })
+    ], ARTICLE_WIDTH);
     return [b.el('article', 'article', { name: 'Article' }, [intro, content, neighbours(b)])];
   }
 );

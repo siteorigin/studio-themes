@@ -220,6 +220,8 @@ body .so-rich.so-article-body h2 { margin-top: 1.5em; font-size: calc(var(--so-t
 :not(.so-btn) > .so-link__icon--end { margin-inline-start: 0.35em; }
 /* A whole card as one link: it keeps the card's own layout and colours (any rule on the card wins). */
 :where(.so-card-link) { display: block; color: inherit; text-decoration: none; }
+.so-entry-nav.so-card-link { transition: color 150ms cubic-bezier(0.2, 0, 0, 1); }
+@media (hover: hover) { .so-entry-nav.so-card-link:hover { color: color-mix(in srgb, currentColor 75.3%, var(--so-color-accent)); } }
 /* A thumbnail that opens full size (a gallery photo): a badge in its corner says so, on touch screens too. */
 .so-action--image { position: relative; cursor: zoom-in; }
 .so-action--image::after {

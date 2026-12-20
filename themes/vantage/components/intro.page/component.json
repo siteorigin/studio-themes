@@ -281,6 +281,14 @@
 		"actionLabel",
 		"otherLabel"
 	],
+	"slots": {
+		"metadata": {
+			"label": "Below the title",
+			"description": "A publication date or byline that belongs with the heading.",
+			"primitives": ["text"],
+			"max": 1
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
