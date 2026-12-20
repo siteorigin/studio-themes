@@ -1,0 +1,8 @@
+{
+  "contact.form": {
+    "source": "e2531320fe22ecff12f89bbc32b4f6e955cebe35bb8f0d06a2ccd68f3e9442b8",
+    "reviewed": {
+      "heading": "Each heading level displays the same plain text. The component supplies its own ID. An empty heading drops the label reference and promotes the field group headings one level. The words never set an ID, field name or destination."
+    }
+  }
+}

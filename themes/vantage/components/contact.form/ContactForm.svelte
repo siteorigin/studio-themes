@@ -752,6 +752,7 @@
 
 	/* The direct ways in: a quiet line under the introduction, or, while the form cannot send, the answer itself. */
 	.so-form__direct { display: flex; flex-direction: column; gap: var(--so-space-2xs); margin-block-start: var(--so-space-sm); }
+	.so-form__direct:where(:not(:has(.so-form__direct-heading))) { margin-block-start: 0; }
 	.so-form__direct-heading { margin: 0; color: var(--form-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	.so-form__direct-list { display: flex; flex-direction: column; gap: var(--so-space-2xs); margin: 0; padding: 0; list-style: none; }
 	:global(.so-form__direct-link) {
@@ -760,10 +761,13 @@
 		min-height: 44px;
 		color: var(--so-surface-ink, var(--so-color-brand));
 		font-weight: var(--so-text-button-weight);
-		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-underline-offset: 0.2em;
+		--so-plain-link-line: none;
+		text-decoration: none;
+		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 		overflow-wrap: anywhere;
+	}
+	@media (hover: hover) {
+		:global(.so-form__direct-link:where(a:hover)) { color: color-mix(in srgb, currentColor 75.3%, var(--so-color-accent)); }
 	}
 	:where(.so-form__direct--answer) .so-form__direct-heading { color: inherit; font-size: var(--so-text-body-size); }
 	:where(.so-form__direct--answer) :global(.so-form__direct-link) {
@@ -772,11 +776,6 @@
 		font-weight: var(--so-text-button-weight);
 		line-height: 1.2;
 		letter-spacing: var(--so-text-h3-tracking);
-	}
-
-	:where(.so-form__direct--answer) :global(.so-form__direct-link:where([href^="tel:"])) {
-		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-h3-weight);
 		font-variant-numeric: tabular-nums;
 	}
 	.so-form__note:where(.so-form__note--long) { grid-template-columns: minmax(0, 1fr); gap: var(--so-space-2xs); }
@@ -809,6 +808,7 @@
 		padding-block-start: var(--so-space-sm);
 		border-block-start: 2px solid currentColor;
 	}
+	:where(.so-form--fields-boxed) .so-form__group { border: 0; padding-block-start: 0; }
 	.so-form__group:where(:not(:first-of-type)) { margin-block-start: var(--so-space-sm); }
 	/* The form: two columns that short answers share, everything else across both. */
 	.so-form__body { container: so-form-body / inline-size; display: flex; flex-direction: column; gap: var(--so-space-md); min-width: 0; }
@@ -843,7 +843,8 @@
 	:where(.so-form--tone-inverse) .so-form__control { border-color: color-mix(in srgb, var(--so-color-on-inverse) 55%, transparent); }
 	:where(.so-form--fields-underline) .so-form__control { padding-inline: 0; border-width: 0 0 1.5px; border-radius: 0; background-color: transparent; color: inherit; }
 	:where(.so-form--fields-underline.so-form--tone-inverse) .so-form__control { border-color: color-mix(in srgb, currentColor 60%, transparent); }
-	.so-form__control:where(textarea) { min-height: 9rem; resize: vertical; }
+	.so-form__control:where(textarea) { resize: vertical; }
+	:where(.so-form--fields-underline) .so-form__control:where(textarea) { min-height: 9rem; }
 	/* The browser draws its calendar and clock in black, which a dark field hides: the same signs in the field's own ink. */
 	.so-form__control:where([type='date'], [type='time'])::-webkit-calendar-picker-indicator { background: currentColor; mask: var(--picker-sign) center / 1.25rem no-repeat; opacity: 1; }
 	.so-form__control:where([type='date']) { --picker-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M4 5h16v16H4zM4 10h16M8 2v5M16 2v5'/%3E%3C/svg%3E"); }
@@ -857,7 +858,7 @@
 	/* An underlined field on charcoal has no fill of its own: its hint and its error are drawn on the charcoal itself. */
 	:where(.so-form--fields-underline.so-form--tone-inverse) .so-form__control::placeholder { color: var(--form-quiet); }
 	:where(.so-form--fields-underline.so-form--tone-inverse) .so-form__control:where([aria-invalid='true']) { border-color: var(--form-error); box-shadow: none; }
-	.so-form__hint { margin: 0; max-width: 34em; color: var(--form-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
+	.so-form__hint { margin: 0; max-width: 34em; text-wrap: balance; color: var(--form-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	.so-form__error { margin: 0; color: var(--form-error); font-size: var(--so-text-small-size); font-weight: var(--so-text-button-weight); line-height: var(--so-text-small-line-height); }
 
 	/* Choices: each answer a whole row to press; checks in small squares, radios round. */
@@ -913,24 +914,24 @@
 
 	/* The privacy notice, the send button and what the form says of itself. */
 	:where(.so-form__form) > :global(.so-form__privacy) { max-width: 40em; color: var(--form-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
+	:where(.so-form--fields-boxed) :global(.so-form__privacy:where(:has(> p:only-child > a:only-child))) {
+		margin-block: calc(-1 * var(--so-space-sm));
+	}
 	.so-form__actions { display: flex; justify-content: flex-start; }
 	:where(.so-form--button-center, .so-form--layout-centered.so-form--button-auto) .so-form__actions { justify-content: center; }
 	:where(.so-form--button-end) .so-form__actions { justify-content: flex-end; }
 	.so-form__send { min-height: 3rem; }
 	:where(.so-form--button-fill) .so-form__send { flex: 1 1 auto; }
 	.so-form__send:where([aria-disabled='true']) { cursor: progress; }
-	/* A form that cannot send: no fill, a dashed edge in the quiet text, so it never reads as a live button. */
 	.so-form__send:where(:disabled) {
-		--so-btn-bg: transparent;
-		--so-btn-bg-hover: transparent;
+		--so-btn-bg: color-mix(in srgb, var(--form-quiet) 12%, var(--form-ground));
 		--so-btn-fg: var(--form-quiet);
-		border: 1.5px dashed var(--form-quiet);
 		cursor: not-allowed;
 	}
 	.so-form__messages:where(:not(:has(.so-form__status:not(:empty)))) { position: absolute; }
 	.so-form__status { margin: 0; max-width: 40em; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	.so-form__status:where(:not(:empty)) { padding-block: var(--so-space-sm); padding-inline: var(--so-space-md); border-inline-start: 3px solid var(--so-surface-ink, var(--so-color-brand)); background: var(--form-panel); }
-	.so-form__status:where(.so-form__status--alternative) { background: none; padding: 0; border: 0; color: var(--form-quiet); text-wrap: pretty; }
+	.so-form__status:where(.so-form__status--alternative) { background: none; padding: 0; border: 0; color: var(--form-quiet); text-wrap: balance; }
 	.so-form__status:where(.so-form__status--setup) { background: none; padding: 0 0 var(--so-space-sm); border: 0; border-block-end: 1px solid var(--form-rule); color: var(--form-quiet); }
 	.so-form__status:where(.so-form__status--error) { border-inline-start-color: var(--form-error); color: var(--form-error); font-weight: var(--so-text-button-weight); }
 	.so-form__status:where(.so-form__status--sent) { font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); }
