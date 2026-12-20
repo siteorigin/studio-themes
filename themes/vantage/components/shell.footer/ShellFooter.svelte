@@ -219,7 +219,7 @@
 		--so-plain-link-line: none;
 		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
-	:global(.footer__link:where([aria-current='page'])) { --so-plain-link-line: underline; color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
+	:global(.footer__link:where([aria-current='page'])) { color: inherit; font-weight: var(--so-text-eyebrow-weight); }
 	@media (hover: hover) {
 		:global(.footer__route:where(a:hover)), :global(.footer__link:where(a:hover)) { color: var(--footer-link-hover); }
 	}

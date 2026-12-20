@@ -39,6 +39,15 @@ visual prescriptions. D10 and the functional decisions still apply.
 | D19 | Keep the short note in the directory. On a work page, follow the breadcrumb with the title. | Foldwell’s four services, round 6. |
 | D20 | End each work page with the enquiry and a link back to the directory. Keep sequential navigation on articles. | Foldwell services, round 7. |
 | D21 | Pair each order size with its price. Show the specification once below the group. | Book printing and Hand binding, round 7. |
+| D22 | Give the current footer link the full text colour and a heavier weight. Keep the keyboard outline and the header underline. | Foldwell About, Guides and news, Search and Privacy, round 9. |
+
+## Round 9 — Foldwell Press footer, 20 December 2026
+
+Andrew approved semibold for the current footer link. [BMS Print](https://www.bmsprint.co.nz/services) leaves the current service link unlined. Foldwell keeps a visible distinction in weight and marks the link with `aria-current="page"`.
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 9.1 | The current footer link kept its underline after the hover changes | About at 1280, 768 and 360 | Footer | How to distinguish the current page | B | D22 | Use the same treatment in the directory and copyright row | Regular underlined text to semibold text in full yellow |
 
 ## Round 8 — Foldwell Press About, 20 December 2026
 
