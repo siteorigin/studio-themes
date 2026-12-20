@@ -63,3 +63,24 @@ it('keeps Foldwell short notes in the directory and puts service titles directly
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+it('opens the Foldwell quote with direct contact and clearly bounded print fields before personal details', async () => {
+  const state = createStarterState('foldwell-press', 'Foldwell Press', false, 'vantage');
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), ['src/routes/quote/+page.svelte']);
+  try {
+    const html = module.render(module.pages[0], { props: {} }).body.replace(/<!--.*?-->/g, '');
+    const [intro, form] = html.split('<form ');
+    expect(intro).toContain('so-form--fields-boxed');
+    expect(intro).toContain('href="tel:+15550119"');
+    expect(intro).toContain('href="mailto:hello@foldwell.example"');
+    expect(intro).toContain('so-form__status--alternative');
+    expect(intro).not.toContain('so-form__notes');
+    expect([...form.matchAll(/<(?:input|textarea)\b[^>]*\bname="([^"]+)"/g)].map((m) => m[1]).slice(0, 5))
+      .toEqual(['kind', 'copies', 'message', 'name', 'email']);
+    expect(form).toMatch(/<textarea\b[^>]*\brows="3"/);
+    expect(form).toMatch(/<button\b[^>]*\bdisabled/);
+    expect(form).toContain('href="/privacy/"');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

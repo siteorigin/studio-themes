@@ -1,4 +1,5 @@
 /** The bench opens the site. The sewing frame introduces Services. A proof and the finished book share one picture on Book printing. */
+import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct } from './shared';
@@ -209,30 +210,32 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
         }, { ...muted, anchor: 'visit' })
       ]),
       kitPage({ key: 'quote', title: 'Get a quote', route: '/quote/', inMenu: false, description: 'Ask the workshop for a price and a date.' }, (b) => [
-        intro(b, { heading: 'Get a quote.', turn: '', lead: 'We’ll send a price and suggest paper and finishing options within three business days. We’ll wait for your approval before printing.' }),
+        intro(b, { heading: 'Get a quote.', turn: '', lead: 'We’ll send a quote within three business days. We won’t print until you approve it.' }),
         b.place('contact.form', {
-          brief: [
-            { id: 'note-1', label: 'Run', detail: 'Number of copies and delivery date.' },
-            { id: 'note-2', label: 'Stock', detail: 'Finished size and how the paper should feel in the hand.' },
-            { id: 'note-3', label: 'File', detail: 'Wait for our reply, then email the PDF or bring it to the workshop.' }
-          ],
           enquiryField: 'kind',
           eyebrow: '',
-          heading: 'Your print brief',
+          heading: 'Talk to the printer',
           lead: '',
-          directHeading: 'Talk to the printer',
           direct: direct(EMAIL, PHONE),
-          fieldStyle: 'underline',
+          fieldStyle: 'boxed',
+          messageRows: 3,
           fields: [
-            field('What are you printing?', 'kind', 'text', { groupHeading: 'The print run', hint: 'Name a service or describe the job.' }),
+            field('What are you printing?', 'kind', 'text', { groupHeading: 'Print details' }),
             field('How many copies?', 'copies', 'text'),
-            field('Paper, size and deadline', 'message', 'textarea', { required: true, hint: 'For a book, include the page count and binding.' }),
+            field('Paper, finished size and deadline', 'message', 'textarea', {
+              required: true, hint: 'For books, include the page count and binding. Send your PDF after we reply.'
+            }),
             field('Your name', 'name', 'text', { groupHeading: 'Your contact details', required: true }),
             field('Email', 'email', 'email', { required: true })
           ],
           submitLabel: 'Ask for a quote',
           successMessage: '',
-          privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to reply about this job.' }] }, { type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
+          privacyNotice: [{ type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
+        }, {
+          overrides: {
+            root: { base: { paddingBlock: tok('space.2xl') }, phone: { paddingBlock: tok('space.xl') } },
+            heading: { base: { textStyle: tok('text.h3') } }
+          }
         })
       ]),
       ...visitorPages({

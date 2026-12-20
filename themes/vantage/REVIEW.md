@@ -40,6 +40,17 @@ visual prescriptions. D10 and the functional decisions still apply.
 | D20 | End each work page with the enquiry and a link back to the directory. Keep sequential navigation on articles. | Foldwell services, round 7. |
 | D21 | Pair each order size with its price. Show the specification once below the group. | Book printing and Hand binding, round 7. |
 | D22 | Give the current footer link the full text colour and a heavier weight. Keep the keyboard outline and the header underline. | Foldwell About, Guides and news, Search and Privacy, round 9. |
+| D23 | Use boxes for Foldwell’s quote fields. Put each instruction with its question and show how to reach the printer before the fields. | Get a quote, round 10. |
+
+## Round 10 — Foldwell Press quote form, 20 December 2026
+
+Andrew found the email and phone underlines too heavy and the area for paper, size and deadline looked empty. [Print Nation](https://printnation.com/get-a-quote/) asks for print specifications before contact details. [Print Zone](https://printzonenyc.com/request-a-quote/) gives the caller a phone number alongside the quote route.
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 10.1 | The contact links had different sizes and both were underlined | Quote at 1280, 768 and 360 | Contact form | How to show direct alternatives | B | D15 | Match the type and change ink on hover | No underline at rest or on hover. Both keep 44 px targets and keyboard focus. |
+| 10.2 | The message field looked like open space | Quote at 1280, 768 and 360 | Field edges and row count | Where to type | B | D23 | Outline every control and respect the row count | The 144 px area with a single line became an 89 px box with three lines |
+| 10.3 | The run, stock and file list pushed the selected job below the phone screen | Quote at 360 by 740 | Book printing enquiry | How soon the customer can check the job | B | D23 | Keep the printing questions together and put PDF instructions under the long answer | The field starts at 571 px instead of 993 px. It stays editable and preserves changes and deliberate clearing on Back. |
 
 ## Round 9 — Foldwell Press footer, 20 December 2026
 
