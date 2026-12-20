@@ -37,6 +37,19 @@ visual prescriptions. D10 and the functional decisions still apply.
 | D17 | Keep the date with the title. Set the article in 19 px Inter in a 42 rem column on larger screens and 17 px on phones. Give each previous and next title a separate direction label. | Foldwell guides, round 5. |
 | D18 | Underline only the breadcrumb under the pointer. Keep the keyboard outline and the 44 px touch targets. | Guide and service pages, round 5. |
 | D19 | Keep the short note in the directory. On a work page, follow the breadcrumb with the title. | Foldwell’s four services, round 6. |
+| D20 | End each work page with the enquiry and a link back to the directory. Keep sequential navigation on articles. | Foldwell services, round 7. |
+| D21 | Pair each order size with its price. Show the specification once below the group. | Book printing and Hand binding, round 7. |
+
+## Round 7 — Foldwell Press prices and navigation, 20 December 2026
+
+Andrew found the rules distracting and the Next link made Book printing look like a post. On Hand binding the minimum order sat on its own under the title.
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 7.1 | The directory order gave no reason to visit the next service | All four services at 1280, 768 and 360 | Work and materials | Where should a visitor go after the description | B | D20 | Pair the enquiry with All services | Removed the previous and next row and its rule |
+| 7.2 | Three rules split a short price list and the minimum order was far from the price | Book printing and Hand binding at 1280, 768 and 360 | Work and materials | Which details belong together | B | D21 | Put quantities and prices on shared baselines | No price rules. A single copy sits beside its price. |
+
+[Blanco Negro](https://blanconegro.com.au/darkroom-services/fine-art-printing/) offers a route back to all services with the booking action. [Imprint Digital](https://imprintdigital.com/book-printing-services/paperback-books) pairs print runs with per-copy prices. Foldwell has just three runs for one specification, so two aligned columns suffice.
 
 ## Round 6 — Foldwell Press services, 20 December 2026
 

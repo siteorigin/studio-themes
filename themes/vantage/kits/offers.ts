@@ -50,12 +50,16 @@ export const SERVICE_FIELDS = {
 
 // A work page can be just an image and its story. Price lines belong to the work, never to a separate page.
 const WORK_FIELDS = {
-  ...BASIC_FIELDS,
   note: text('Short note', 'A few words under the name in the directory, such as “Posters to A0”. If the entry has no excerpt, the note takes its place.'),
-  price: text('Price', 'The price including quantity and unit, for example “25 copies from $9 each”. Leave all price fields blank for a portfolio.'),
-  secondPrice: text('Second price', 'Another quantity and its unit price, if applicable.'),
-  thirdPrice: text('Third price', 'A further quantity and its unit price, if applicable.'),
-  basis: text('Price basis', 'Describe the specification these prices cover and what costs extra.')
+  fact: text('Practical fact', 'A size or minimum order for the directory. The first price also uses this when its quantity is blank.'),
+  quantity: text('Quantity or size', 'What the first price covers, such as “25 copies”. Leave blank if the practical fact already says it.'),
+  price: text('Price', 'The price for that quantity, such as “From $9 each”. Leave prices blank for a portfolio.'),
+  secondQuantity: text('Second quantity or size', 'Shown beside the second price, such as “100 copies”.'),
+  secondPrice: text('Second price', 'The price for the second quantity. Leave blank to omit this option.'),
+  thirdQuantity: text('Third quantity or size', 'Shown beside the third price, such as “500 copies”.'),
+  thirdPrice: text('Third price', 'The price for the third quantity. Leave blank to omit this option.'),
+  basis: text('Price basis', 'Describe the specification these prices cover and what costs extra.'),
+  ...next
 };
 
 export const COURSE_FIELDS = {

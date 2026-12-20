@@ -49,8 +49,16 @@ it('keeps Foldwell short notes in the directory and puts service titles directly
       expect(html).toContain('href="/services/"');
       expect(html).toMatch(/<\/nav>\s*<h1\b/);
       expect(html).not.toContain('intro__eyebrow');
+      expect(html).not.toContain('intro__fact');
+      expect(html).toMatch(/<a [^>]*href="\/services\/"[^>]*>All services<\/a>/);
+      expect(html.match(/href="\/services\//g)).toHaveLength(2);
+      expect(html.match(/href="\/quote\/\?enquiry=/g)).toHaveLength(2);
     }
-    expect(services[3]).toContain('A0');
+    const text = services.map((html) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' '));
+    expect(text[0]).toContain('25 copies From $9 each 100 copies From $6 each 500 copies From $4 each');
+    expect(text[1]).toContain('1 copy From $65');
+    expect(text[2]).toContain('100 A6 cards From $140');
+    expect(text[3]).toContain('A0');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

@@ -102,16 +102,32 @@ export const WORK_LAYOUT = collectionLayout(
   (b) => {
     const intro = b.place('intro.page', {
       eyebrow: '', heading: { $entry: 'title' }, headingLevel: 'h1', turn: '',
-      lead: { $entry: 'excerpt' }, showBreadcrumbs: true, detailFact: { $entry: 'field.fact' }, ...nextStep
+      lead: { $entry: 'excerpt' }, showBreadcrumbs: true, ...nextStep
     } as never, { variant: { tone: 'muted', layout: 'split' } });
-    const prices = ['price', 'secondPrice', 'thirdPrice'].map((key, index) =>
-      b.text('price-' + index, 'p', { $entry: 'field.' + key } as never, {
-        name: 'Price ' + (index + 1), when: { $entry: 'field.' + key } as never,
-        styles: { base: { textStyle: tok('text.h3'), paddingBlock: tok('space.md'), borderBlockEnd: tok('border.default'), customCss: 'margin: 0; font-variant-numeric: tabular-nums' } }
-      })
+    const prices = [['quantity', 'price'], ['secondQuantity', 'secondPrice'], ['thirdQuantity', 'thirdPrice']].map(([quantity, price], index) =>
+      b.el('option-' + index, 'p', {
+        name: 'Price option ' + (index + 1), when: { $entry: 'field.' + price } as never,
+        styles: { base: {
+          customCss: 'margin: 0; display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; font-variant-numeric: tabular-nums'
+        } }
+      }, [
+        b.text(quantity, 'span', { $entry: 'field.' + quantity } as never, {
+          name: 'Quantity or size ' + (index + 1), when: { $entry: 'field.' + quantity } as never,
+          styles: { textStyle: tok('text.body'), customCss: 'font-weight: 600' }
+        }),
+        ...(index === 0 ? [b.text('price-fact', 'span', { $entry: 'field.fact' }, {
+          name: 'Practical fact', unless: { $entry: 'field.quantity' },
+          styles: { textStyle: tok('text.body'), customCss: 'font-weight: 600' }
+        })] : []),
+        b.text('price-' + index, 'span', { $entry: 'field.' + price } as never, {
+          name: 'Price ' + (index + 1), styles: { textStyle: tok('text.h3'), customCss: 'grid-column-end: -1' }
+        })
+      ])
     );
-    const copy = b.el('copy', 'div', { name: 'Terms', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.lg'), maxWidth: tok('container.reading'), customCss: 'min-width: 0' } } }, [
-      b.el('prices', 'div', { name: 'Prices', collapseEmpty: true }, prices),
+    const copy = b.el('copy', 'div', { name: 'Terms', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.md'), width: 'fill', maxWidth: tok('container.reading'), customCss: 'min-width: 0' } } }, [
+      b.el('prices', 'div', { name: 'Prices', collapseEmpty: true, styles: { base: {
+        layout: 'grid', customCss: 'grid-template-columns: fit-content(45%) minmax(0, 1fr)', columnGap: tok('space.lg'), rowGap: tok('space.sm')
+      } } }, prices),
       b.text('basis', 'p', { $entry: 'field.basis' }, { name: 'Price basis', when: { $entry: 'field.basis' }, styles: { textStyle: tok('text.small'), customCss: 'margin: 0' } })
     ]);
     const picture = b.image('work-picture', { $entry: 'featuredImage' }, {
@@ -121,7 +137,8 @@ export const WORK_LAYOUT = collectionLayout(
     // Read the same action again after the proof and the complete picture.
     const ask = b.el('enquire', 'div', { name: 'Enquiry after the work', when: { $entry: 'field.next' } }, [
       b.place('intro.page', {
-        heading: '', subject: { $entry: 'title' }, headingLevel: 'h2', showRule: false, ...nextStep
+        heading: '', subject: { $entry: 'title' }, headingLevel: 'h2', showRule: false,
+        otherLabel: 'All services', otherLink: pageLink('services'), ...nextStep
       }, { variant: { tone: 'default', layout: 'default' } })
     ]);
     const work = b.el('work', 'div', { name: 'Work and materials', collapseEmpty: true, styles: {
@@ -138,7 +155,7 @@ export const WORK_LAYOUT = collectionLayout(
         ask
       ])
     ])]);
-    return [b.el('piece', 'article', { name: 'Work' }, [intro, work, neighbours(b, true)])];
+    return [b.el('piece', 'article', { name: 'Work' }, [intro, work])];
   }
 );
 

@@ -235,6 +235,9 @@
 		text-underline-offset: 0.25em;
 	}
 	:global(.intro__action--text)::after { content: none; }
+	@media (hover: hover) {
+		:where(.intro--action) :global(.intro__action--text:where(a:hover)) { color: color-mix(in srgb, var(--ink) 75.3%, var(--so-color-accent)); }
+	}
 	.intro__figure { min-width: 0; margin: 0; }
 	:global(.intro__media) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
 	:where(.intro--whole) :global(.intro__media) { height: auto; max-height: min(46rem, 65svh); object-fit: contain; object-position: center; }
@@ -299,6 +302,7 @@
 
 	.intro:where(.intro--action)::after { content: none; }
 	:where(.intro--action) .intro__container { padding: 0; }
+	:where(.intro--action) .intro__description { flex-flow: row wrap; align-items: center; row-gap: var(--so-space-xs); }
 	.intro__crumbs { display: flex; flex-wrap: wrap; list-style: none; margin: 0 0 var(--so-space-sm); padding: 0; }
 	.intro__crumb-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: inherit; font-size: var(--so-text-small-size); text-decoration: none; text-underline-offset: 4px; }
 	@media (hover: hover) {

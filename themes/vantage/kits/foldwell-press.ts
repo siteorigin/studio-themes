@@ -18,8 +18,8 @@ const EMPTY = 'Nothing is listed here just now. Tell us about the job on the Get
  */
 const TRADES = [
   {
-    id: 'en_bookprinting', slug: 'book-printing', title: 'Book printing', note: 'A printed proof first', fact: '', image: 'foldwell-proofs',
-    price: '25 copies from $9 each', secondPrice: '100 copies from $6 each', thirdPrice: '500 copies from $4 each',
+    id: 'en_bookprinting', slug: 'book-printing', title: 'Book printing', note: 'A printed proof first', fact: '', quantity: '25 copies', image: 'foldwell-proofs',
+    price: 'From $9 each', secondQuantity: '100 copies', secondPrice: 'From $6 each', thirdQuantity: '500 copies', thirdPrice: 'From $4 each',
     basis: 'For a plain 120-page A5 paperback on cream paper. Ask for a separate quote for color printing, cloth covers or specialty paper.',
     excerpt: 'We check your PDF and bind a proof so you can see how your paperback or hardback will open.',
     body: [
@@ -30,19 +30,19 @@ const TRADES = [
     nextLabel: 'Get a quote'
   },
   {
-    id: 'en_handbinding', slug: 'hand-binding', title: 'Hand binding', note: 'Cloth, leather, Coptic', fact: '1 copy', price: 'From $65 a copy', image: 'foldwell-sewing',
+    id: 'en_handbinding', slug: 'hand-binding', title: 'Hand binding', note: 'Cloth, leather, Coptic', fact: '1 copy', price: 'From $65', image: 'foldwell-sewing',
     excerpt: 'We bind theses, journals and small editions by hand. We also repair worn books.',
     body: ['Choose a cloth or leather cover, or leave the stitching visible along the spine with a Coptic binding.', 'A cloth-bound thesis takes a week.'],
     nextLabel: 'Ask about a binding'
   },
   {
-    id: 'en_letterpress', slug: 'letterpress', title: 'Letterpress stationery', note: 'Cards and invitations', fact: 'A6', price: 'From $140 for 100 cards', image: 'foldwell-letterpress',
+    id: 'en_letterpress', slug: 'letterpress', title: 'Letterpress stationery', note: 'Cards and invitations', fact: 'A6', quantity: '100 A6 cards', price: 'From $140', image: 'foldwell-letterpress',
     excerpt: 'Business cards, wedding stationery and notecards printed on our platen press.',
     body: ['We print cards and invitations one sheet at a time in one or two colors on thick cotton card. The price includes the plate.'],
     nextLabel: 'Ask about stationery'
   },
   {
-    id: 'en_largeformat', slug: 'large-format', title: 'Large format', note: 'Posters to A0', fact: '', price: 'From $18 for an A1 poster', image: 'foldwell-large-format',
+    id: 'en_largeformat', slug: 'large-format', title: 'Large format', note: 'Posters to A0', fact: '', quantity: 'A1 poster', price: 'From $18', image: 'foldwell-large-format',
     excerpt: 'We print posters, plans and exhibition artwork on paper or canvas.',
     body: ['We print posters up to A0 on matte paper, satin paper or canvas. Send your file by noon for pickup the next business day.'],
     nextLabel: 'Ask about a print'
@@ -69,7 +69,11 @@ const SERVICES = offerCollection({
     draft: false,
     excerpt: t.excerpt,
     featuredImage: sampleRef(t.image),
-    values: { note: t.note, fact: t.fact, price: t.price, secondPrice: t.secondPrice ?? '', thirdPrice: t.thirdPrice ?? '', basis: t.basis ?? '', carry: true, next: pageLink('quote'), nextLabel: t.nextLabel },
+    values: {
+      note: t.note, fact: t.fact, quantity: t.quantity ?? '', price: t.price, secondQuantity: t.secondQuantity ?? '', secondPrice: t.secondPrice ?? '',
+      thirdQuantity: t.thirdQuantity ?? '', thirdPrice: t.thirdPrice ?? '', basis: t.basis ?? '',
+      carry: true, next: pageLink('quote'), nextLabel: t.nextLabel
+    },
     body: t.body
   }))
 });
