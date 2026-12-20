@@ -1,9 +1,7 @@
 <script>
 	/**
-	 * Vantage's site search: an eyebrow, a light heading and a sentence, then the search box and its button joined as
-	 * one object with 4 px corners (a button that clears the box shows inside it while something is typed), a status
-	 * line that says what the search found, and the pages it found as a ruled list on the reading width, each a link
-	 * with a passage, the searched words marked in light blue.
+	 * The heading introduces the field. Keep the default label for screen readers and show a custom one in full.
+	 * Put the count next to the list and mark the matching words in each title and passage.
 	 *
 	 * It searches through the runtime: the site's pages that are not hidden from site search, indexed each time the site
 	 * is generated, or the search service the site's settings name. It runs a search a link sends in the address (?q=),
@@ -12,11 +10,11 @@
 	 * so search services that index the site leave them out (data-search-ignore).
 	 */
 	import { onDestroy, onMount } from 'svelte';
-	import { page } from '$app/state';
+	import { navigating, page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import SoLink from '../runtime/Link.svelte';
 	import { has } from '../runtime/util.js';
-	import { searchSite, searchWords } from '../runtime/site-search.js';
+	import { loadPages, searchPages, searchSite, searchWords } from '../runtime/site-search.js';
 	import { rememberSearch } from '../runtime/search-history.js';
 	import { fill, fillParts, visitorLanguage, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
@@ -77,6 +75,30 @@
 		found = null;
 	}
 
+	// The address names the search sent, so a reload or a copied link runs that one, and none once it is cleared. The
+	// entry is replaced, never added to, so Back stays as it was.
+	function address(searched) {
+		// During Back or Forward, or once a link has put another page's entry in place, the address is not this search's.
+		if (navigating.type === 'popstate' || (navigating.type && location.pathname !== page.url.pathname)) return;
+		const url = new URL(location.href);
+		if (searched) url.searchParams.set('q', searched);
+		else url.searchParams.delete('q');
+		// The history's own method, keeping the entry's state: done at once, on whatever page or jump the router is on.
+		history.replaceState(history.state, '', url);
+	}
+
+	// The index includes navigation and form labels, one block per line. Keep a matching passage together
+	// instead of joining unrelated blocks. Let the search runtime handle language, punctuation and marking.
+	function passage(item, result, words) {
+		if (item.description && item.description.length <= 180 && result.title.some((part) => part.mark)) return [{ text: item.description, mark: false }];
+		const lines = (item.text || '').split('\n').filter((line) => line.length >= 36);
+		const sentences = Intl.Segmenter && new Intl.Segmenter(item.language || undefined, { granularity: 'sentence' });
+		const passages = lines.flatMap((line) => !sentences || line.length <= 180 ? [line] : Array.from(sentences.segment(line), (s) => s.segment.trim()));
+		// A title keeps all matching parts intact. The runtime would trim an excerpt around its first match.
+		const candidates = passages.filter((text) => text.length <= 180).map((title) => ({ route: item.route, title }));
+		return searchPages(candidates, words, 1).results[0]?.title ?? result.excerpt;
+	}
+
 	async function search(words = query.trim()) {
 		const mine = ++run;
 		stopAsking();
@@ -92,6 +114,15 @@
 		try {
 			const answer = await searchSite(words, { signal: mineAsking.signal, language: language() });
 			if (mine !== run) return;
+			// Service results carry a hash (possibly empty) and their own excerpts. Only local results use the index.
+			if (answer.results.length && !('hash' in answer.results[0])) {
+				const pages = await loadPages();
+				if (mine !== run) return;
+				for (const result of answer.results) {
+					const item = pages.find((p) => p.route === result.route);
+					if (item) result.excerpt = passage(item, result, words);
+				}
+			}
 			found = { words, ...answer };
 			status = 'done';
 		} catch {
@@ -103,6 +134,7 @@
 
 	function submit(event) {
 		event.preventDefault();
+		address(query.trim());
 		search();
 	}
 
@@ -113,12 +145,14 @@
 		event.preventDefault();
 		query = '';
 		reset();
+		address('');
 	}
 
 	// The clear button empties the box and hands the focus back to it.
 	function clear() {
 		query = '';
 		reset();
+		address('');
 		input?.focus();
 	}
 
@@ -201,7 +235,7 @@
 			data-search-ignore
 			onsubmit={submit}
 		>
-			<label class={['site-search__label', so_o?.label]} for={uid + '-q'}>{label || text().searchLabel}</label>
+			<label class={[has(heading) && !has(label) ? 'so-visually-hidden' : 'site-search__label', so_o?.label]} for={uid + '-q'}>{label || text().searchLabel}</label>
 			<div class={['site-search__field', so_o?.field]}>
 				<input
 					bind:this={input}
@@ -219,7 +253,9 @@
 				/>
 				<!-- Only while there is something to clear; Escape does the same from the keyboard. -->
 				{#if query}
-					<button class="site-search__clear" type="button" onclick={clear}>{String(clearLabel ?? '').trim() || text().searchClear}</button>
+					<button class="site-search__clear" type="button" onclick={clear} aria-label={String(clearLabel ?? '').trim() || text().searchClear}>
+						<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
+					</button>
 				{/if}
 				<button class={['so-btn', 'so-btn--primary', 'site-search__button', so_o?.submit]} type="submit">{buttonLabel || text().searchButton}</button>
 			</div>
@@ -252,7 +288,7 @@
 <style>
 	.site-search {
 		--search-rule: var(--so-color-border);
-		--search-mark: color-mix(in srgb, var(--so-color-accent) 16%, transparent);
+		--search-mark: color-mix(in srgb, var(--so-color-accent) 35%, transparent);
 		padding-block: var(--so-space-section);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -260,18 +296,14 @@
 	.site-search:where(.site-search--tone-muted) { background-color: var(--so-color-surface-alt); }
 	.site-search:where(.site-search--tone-inverse) {
 		--search-rule: color-mix(in srgb, var(--so-color-on-inverse) 20%, transparent);
-		--search-mark: color-mix(in srgb, var(--so-color-accent) 16%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
 
 	.site-search__inner {
-		max-width: calc(var(--so-container-reading) + 2 * var(--so-container-gutter));
+		max-width: calc(45rem + 2 * var(--so-container-gutter));
+		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
-	}
-	/* The column keeps to the reading width at the content's start edge. */
-	@media (min-width: 768px) {
-		.site-search__inner { margin-inline-start: max(0px, calc((100% - var(--so-container-content)) / 2 - var(--so-container-gutter))); }
 	}
 	.site-search__eyebrow {
 		margin: 0 0 var(--so-space-xs);
@@ -302,7 +334,7 @@
 	}
 	.site-search__unavailable { margin: var(--so-space-lg) 0 0; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 
-	.site-search__form { margin-block-start: var(--so-space-xl); }
+	.site-search__form { margin-block-start: var(--so-space-lg); }
 	.site-search__form:where(:first-child) { margin-block-start: 0; }
 	.site-search__label {
 		display: block;
@@ -317,7 +349,7 @@
 	.site-search__field {
 		display: flex;
 		align-items: stretch;
-		min-height: 3rem;
+		min-height: 3.375rem;
 		overflow: hidden;
 		border: 1px solid color-mix(in srgb, var(--so-color-text) 55%, transparent);
 		border-radius: var(--so-radius-md);
@@ -345,33 +377,32 @@
 	.site-search__input::placeholder { color: var(--so-color-muted); opacity: 1; }
 	.site-search__input::-webkit-search-cancel-button { appearance: none; }
 	.site-search__clear {
-		flex: none;
-		margin: 0;
-		padding-block: 0;
-		padding-inline: var(--so-space-sm);
+		display: grid;
+		place-items: center;
+		flex: 0 0 44px;
+		padding: 0;
 		border: 0;
 		background: none;
-		color: var(--so-color-muted);
-		font: inherit;
-		font-size: var(--so-text-small-size);
+		color: inherit;
 		cursor: pointer;
 	}
+	@media (hover: hover) { .site-search__clear:hover svg { stroke-width: 2.5; } }
 	.site-search__clear:where(:focus-visible) { outline-color: currentColor; outline-offset: -4px; }
 	.site-search__button { flex: none; max-width: 45%; min-height: 0; margin: 0; border-radius: 0; white-space: normal; text-align: center; }
 	/* The ring inside the button is drawn in its own text colour, which stands out from its fill. */
 	.site-search__button:where(:focus-visible) { outline-color: currentColor; outline-offset: -4px; }
 
 	.site-search__status {
-		margin: var(--so-space-sm) 0 0;
-		color: var(--so-color-muted);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
+		margin: var(--so-space-xl) 0 0;
+		font-size: inherit;
+		line-height: 1.5;
+		overflow-wrap: anywhere;
 	}
+	.site-search__status bdi { font-weight: 650; }
 	.site-search__status:where(:empty) { margin: 0; }
-	:where(.site-search--tone-inverse) .site-search__status { color: color-mix(in srgb, currentColor 78%, transparent); }
-
+	.site-search__status:has(+ :global(a)) { margin-block-end: var(--so-space-sm); }
 	/* The pages found: a ruled list, each title a link and a passage under it. */
-	.site-search__results { margin: var(--so-space-xl) 0 0; padding: 0; list-style: none; border-block-start: 1px solid var(--search-rule); }
+	.site-search__results { margin: var(--so-space-sm) 0 0; padding: 0; list-style: none; border-block-start: 1px solid var(--search-rule); }
 	.site-search__result { padding-block: var(--so-space-lg); border-block-end: 1px solid var(--search-rule); }
 	.site-search__link {
 		color: var(--so-surface-ink, var(--so-color-brand));
@@ -381,12 +412,11 @@
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-decoration: none;
-		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	@media (hover: hover) {
-		.site-search__link:where(:hover) { color: var(--so-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
+		.site-search__link:where(:hover) { text-decoration: underline 2px; text-underline-offset: 0.18em; }
 	}
 	.site-search__excerpt { margin: var(--so-space-xs) 0 0; color: var(--so-color-muted); text-wrap: pretty; }
 	:where(.site-search--tone-inverse) .site-search__excerpt { color: color-mix(in srgb, currentColor 80%, transparent); }
-	.site-search__result :global(mark) { padding-inline: 0.1em; background: var(--search-mark); color: inherit; }
+	.site-search__result :global(mark) { padding: 0; background: var(--search-mark); color: inherit; }
 </style>

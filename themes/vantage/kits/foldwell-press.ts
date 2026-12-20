@@ -240,7 +240,8 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
         })
       ]),
       ...visitorPages({
-        search: 'Find a service, a guide to preparing your file or a piece of workshop news.',
+        search: '',
+        browse: { label: 'Browse all services', page: 'services', advice: 'Search for “binding”, “posters” or “cards”.' },
         purpose: 'When you ask for a quote we use the details of the job to work out a price, and your email address or phone number to send it.',
         email: EMAIL
       })

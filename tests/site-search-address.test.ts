@@ -25,6 +25,8 @@ const STUBS: Record<string, string> = {
   '$app/paths': `export const resolve = (route) => route;`,
   '../runtime/util.js': `export const has = (value) => String(value ?? '').trim() !== '';`,
   '../runtime/site-search.js': `export const searchWords = (words) => String(words).match(/[\\p{L}\\p{N}]+/gu) ?? [];
+    export async function loadPages() { throw new Error('Service results must keep their own passages'); }
+    export function searchPages() { throw new Error('Service results must keep their own order'); }
     export async function searchSite(words) {
       window.searched.push(words);
       return { total: 1, results: [{ route: '/found/', title: [{ text: words }], excerpt: [], hash: '', lang: 'en', dir: 'ltr' }] };
@@ -298,6 +300,29 @@ describe.each(sources)("%s's site search", (theme, file) => {
     expect(await address(page)).toEqual(onScreen('shelter'));
     expect(errors).toEqual([]);
   });
+});
+
+it('keeps Vantage search labelled, with a clear icon and an underline on result hover', async (ctx) => {
+  if (!browser) return ctx.skip();
+  const { page, errors } = await open('vantage', '/search/?q=book', { lead: '', clearLabel: 'Clear search' });
+  const box = page.getByRole('searchbox', { name: 'searchLabel' });
+  const clear = page.getByRole('button', { name: 'Clear search' });
+  expect(await box.getAttribute('placeholder')).toBeNull();
+  expect(await page.locator('label.so-visually-hidden').count()).toBe(1);
+  expect(await clear.textContent()).toBe('');
+  const icon = clear.locator('svg');
+  expect(await icon.evaluate((svg) => getComputedStyle(svg).strokeWidth)).toBe('2px');
+  await clear.hover();
+  expect(await icon.evaluate((svg) => getComputedStyle(svg).strokeWidth)).toBe('2.5px');
+  expect(await clear.evaluate((button) => getComputedStyle(button).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+  const link = page.locator('.site-search__link');
+  await link.hover();
+  expect(await link.evaluate((a) => getComputedStyle(a).textDecorationLine)).toBe('underline');
+  expect(await link.evaluate((a) => getComputedStyle(a).textDecorationThickness)).toBe('2px');
+  await clear.click();
+  expect(await box.inputValue()).toBe('');
+  expect(await box.evaluate((input) => document.activeElement === input)).toBe(true);
+  expect(errors).toEqual([]);
 });
 
 describe("Stator's search as you type", () => {

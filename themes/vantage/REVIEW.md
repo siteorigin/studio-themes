@@ -41,6 +41,11 @@ visual prescriptions. D10 and the functional decisions still apply.
 | D21 | Pair each order size with its price. Show the specification once below the group. | Book printing and Hand binding, round 7. |
 | D22 | Give the current footer link the full text colour and a heavier weight. Keep the keyboard outline and the header underline. | Foldwell About, Guides and news, Search and Privacy, round 9. |
 | D23 | Use boxes for Foldwell’s quote fields. Put each instruction with its question and show how to reach the printer before the fields. | Get a quote, round 10. |
+| D24 | Put the field under the search heading, keep the default label for screen readers and group the count with the results. | Foldwell Search, round 13. |
+
+## Round 13 — Foldwell Search, 20 December 2026
+
+Andrew wanted an empty field without a suggested query. The clear button uses the header search icon’s heavier stroke on hover and keeps its background clear. The 45 rem column holds the field and results. Each title gets a 2 px underline on hover. A short description or matching passage keeps form labels out of the summaries. With no matches, visitors can browse the services instead.
 
 ## Round 12 — Foldwell quote links, 20 December 2026
 
