@@ -1,8 +1,63 @@
 {
+  "blog.posts": {
+    "source": "e1898e098f9e9b95b97ba8613154936d329dabc87386ad158b1ef7105c1e8f54",
+    "reviewed": {
+      "readMoreLabel": "The label repeats the post link in words. The title supplies the keyboard stop and both links use the stored page destination."
+    }
+  },
+  "contact.details": {
+    "source": "ae4bd300c2f19fa0e162083008a564dbf3218c254e5d9557e0dea03d31446eb0",
+    "reviewed": {
+      "items.value": "The value is displayed as text. A word break before the at sign lets a long address wrap. The separate link field supplies the destination."
+    }
+  },
   "contact.form": {
     "source": "e2531320fe22ecff12f89bbc32b4f6e955cebe35bb8f0d06a2ccd68f3e9442b8",
     "reviewed": {
       "heading": "Each heading level displays the same plain text. The component supplies its own ID. An empty heading drops the label reference and promotes the field group headings one level. The words never set an ID, field name or destination."
+    }
+  },
+  "features.grid": {
+    "source": "e3cea6b6de148bbe3f5f00c3210d613f4f73e7b83b727cda6423fef4c20b29cb",
+    "reviewed": {
+      "items.description": "The description determines whether the row needs a body. Its words are escaped text with clock ranges isolated for reading direction.",
+      "items.duration": "The duration appears as text alongside the fee. Its presence selects the session layout and rules out a title-only shortcut.",
+      "items.fee": "The fee is displayed as text in the terms. Its presence selects the session layout and rules out a title-only shortcut.",
+      "items.fact": "The fact appears as text beside the name or as a session date. Presence affects the layout of the note and shortcuts.",
+      "items.image": "SoImage displays the picture. Passing a row to the list, layout and link helpers does not use its picture to choose the destination.",
+      "items.linkLabel": "The label supplies visible words. Its presence moves the link from the title to a separate action. Both use the same stored destination.",
+      "items.note": "The note is plain text. The other details determine whether it appears beside the name or in the description column.",
+      "items.title": "The title appears as plain text or the label of the stored link. Its length adjusts the layout. The related entry and kicker settings control which rows appear."
+    }
+  },
+  "hero.split": {
+    "source": "52e1ee94bd1d57f7ebe8e031b21ab86cd5210ef14b951f58d4a3dd2fe02a6c81",
+    "reviewed": {
+      "turn": "The second line is plain text. Its length contributes to the long title style. Only the first line can supply the enquiry.",
+      "image": "The picture goes to SoImage. Source presence and dimensions decide whether to show the frame and fit the whole picture."
+    }
+  },
+  "intro.page": {
+    "source": "752476d1f9014f0f778e5cbbb8181908925486059ba01fd39fec0f173260fdd1",
+    "reviewed": {
+      "turn": "The second line is plain text. Its length contributes to the long title style. It does not supply the enquiry.",
+      "eyebrow": "Checking for an eyebrow keeps the short action layout for introductions without text. The eyebrow itself is plain text.",
+      "lead": "The lead is plain text. Its presence rules out the short action layout.",
+      "detail": "Source presence and image proportions choose the frame and fit for the picture displayed by SoImage."
+    }
+  },
+  "pricing.menu": {
+    "source": "f2dcc703ef134066fcc7de5c5210f60fe45ac0ebfff7444d1713b60c56aaeb75",
+    "reviewed": {
+      "items.name": "The name keeps a nonempty row visible and labels its stored link or appears as plain text. Category alone groups the rows.",
+      "items.price": "The price is displayed as text in its own reading direction. The filter keeps a zero price visible and the category groups the rows.",
+      "items.description": "A description keeps the row visible and appears as a paragraph. The separate category groups rows."
+    }
+  },
+  "shell.footer": {
+    "source": "8422a670a101a1efcbade3ff0497732d1d71a41438b2b32d93db0169f9df0f04",
+    "reviewed": {
+      "links.label": "The column setting groups the rows. The label is the visible link text and the destination comes from the separate link field."
     }
   }
 }
