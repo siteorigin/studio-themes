@@ -323,19 +323,26 @@
 															},
 															"children": [
 																{
-																	"kind": "link",
+																	"kind": "element",
 																	"id": "md-title",
+																	"tag": "div",
 																	"link": {
 																		"$item": "link"
 																	},
-																	"label": {
-																		"$item": "title"
-																	},
-																	"appearance": "plain",
 																	"when": {
 																		"$prop": "heading"
 																	},
-																	"itemHeading": true
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-title-title",
+																			"tag": "h3",
+																			"text": {
+																				"$item": "title"
+																			},
+																			"itemHeading": true
+																		}
+																	]
 																},
 																{
 																	"kind": "element",

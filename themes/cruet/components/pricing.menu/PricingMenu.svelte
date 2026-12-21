@@ -32,10 +32,9 @@
 	 *
 	 * Items that name the same category are listed together under it, in the order each is first named; items that name
 	 * none come first, under the section's own heading. An item's badges are the words between the commas of its
-	 * Badges field. A menu with no heading of its own gives its course names the heading level it was set to, Heading 2
-	 * at the highest, so the outline skips no level under the page's title. Up to two optional links close the menu
-	 * under its note, such as to the full menus page when one sample is set on another page (in an excerpt they are its
-	 * foot).
+	 * Badges field. A menu with no heading of its own gives its course names the heading level it was set to, so the
+	 * outline skips no level under the page's title. Up to two optional links close the menu under its note, such as to
+	 * the full menus page when one sample is set on another page (in an excerpt they are its foot).
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -74,11 +73,8 @@
 
 	/** The heading level the menu was given, as a number from 1 to 6. */
 	const level = $derived(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2));
-	/**
-	 * Course names sit one level below the menu's heading (Heading 6 at most), or at its level when it has none, never
-	 * above Heading 2: with no heading of its own the menu follows the page's title.
-	 */
-	const courseHeading = $derived(`h${has(heading) ? Math.min(level + 1, 6) : Math.max(level, 2)}`);
+	/** Course names sit one level below the menu's heading (Heading 6 at most), or at its level when it has none. */
+	const courseHeading = $derived(`h${has(heading) ? Math.min(level + 1, 6) : level}`);
 	/** A value's words, a number a collection's field gives among them. */
 	const words = (value) => (typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '');
 	/** A price in words rather than figures ("Market price"), or a long one, goes under the name on a phone. */

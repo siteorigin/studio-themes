@@ -21,22 +21,23 @@ import { loadedRelease } from './helpers/release';
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
 
-/** By theme and kit: the page with the section, and the titles of its items, in order. */
-const UNTITLED: Array<[theme: string, kit: string, route: string, titles: string[]]> = [
-  ['cruet', 'gather-catering', '/menus/', ['A summer garden table', 'A working lunch', 'A standing reception']],
-  ['cruet', 'gather-catering', '/process/', ['First', 'In two working days', 'Before the event', 'On the day']],
-  ['cruet', 'rolling-ember', '/menu/', ['Wraps', 'Sides', 'Drinks and sweets']],
-  ['pavilion', 'preschool-daycare', '/age-groups/', ['Acorns', 'Saplings', 'Oaks']],
-  ['pavilion', 'conference', '/speakers/', ['Elena Voss', 'Imani Adeyemi', 'Priya Raman', 'Tomas Brandt']],
+/** By theme and kit: the page with the section, the page's title, and the titles of the section's items, in order. */
+const UNTITLED: Array<[theme: string, kit: string, route: string, title: string, items: string[]]> = [
+  ['cruet', 'gather-catering', '/menus/', 'Menus', ['A summer garden table', 'A working lunch', 'A standing reception']],
+  ['cruet', 'gather-catering', '/process/', 'One plate, two places', ['First', 'In two working days', 'Before the event', 'On the day']],
+  ['cruet', 'rolling-ember', '/menu/', 'Menu', ['Wraps', 'Sides', 'Drinks and sweets']],
+  ['pavilion', 'preschool-daycare', '/age-groups/', 'Age groups', ['Acorns', 'Saplings', 'Oaks']],
+  ['pavilion', 'conference', '/speakers/', 'Speakers', ['Elena Voss', 'Imani Adeyemi', 'Priya Raman', 'Tomas Brandt']],
   [
     'rondo',
     'freelance-designer',
     '/services/',
+    'Books, brands and screens',
     ['A cover and an interior that belong together', 'The same name on a tin, a stall and a site', 'An app drawn with the people who will use it']
   ],
-  ['rondo', 'video-production', '/services/', ['Documentaries', 'Brand films', 'Shorter cuts']],
-  ['waypost', 'open-trail', '/about/', ['Maren Holt', 'Idris Vane']],
-  ['waypost', 'stonewater', '/progress/', ['Cladding begins on the lower floors', 'The frame is rising', 'Groundworks have started']]
+  ['rondo', 'video-production', '/services/', 'One shot, three frames', ['Documentaries', 'Brand films', 'Shorter cuts']],
+  ['waypost', 'open-trail', '/about/', 'The people who lead the days', ['Maren Holt', 'Idris Vane']],
+  ['waypost', 'stonewater', '/progress/', 'Progress', ['Cladding begins on the lower floors', 'The frame is rising', 'Groundworks have started']]
 ];
 
 const previous = listThemes();
@@ -52,7 +53,7 @@ afterAll(() => {
 });
 
 describe('a section with no heading of its own', () => {
-  it.each(UNTITLED)('%s %s %s has its items at Heading 2 under the page’s title', async (theme, kit, route, titles) => {
+  it.each(UNTITLED)('%s %s %s has its items at Heading 2 under the page’s title', async (theme, kit, route, title, items) => {
     const state = createStarterState(kit, 'Outline', false, theme);
     const generated = generateProject(state, { shopSamples: true });
     // A collection's index is no page of the site's own: it is given a record at its address once the site is generated.
@@ -65,6 +66,14 @@ describe('a section with no heading of its own', () => {
     }
     const headings = pageHeadings((await renderSitePages(generated, pages, [id]))[0]);
     expect(outlineProblems(route, headings)).toEqual([]);
-    expect(headings.slice(1, titles.length + 1)).toEqual(titles.map((title) => [2, title]));
+    expect(headings.slice(0, items.length + 1)).toEqual([[1, title], ...items.map((item) => [2, item])]);
+  });
+
+  it('is held to an outline that finds each fault it is there for', () => {
+    expect(outlineProblems('/', [[1, 'Menu'], [2, 'Wraps'], [3, 'Fillings'], [2, 'Sides']])).toEqual([]);
+    expect(outlineProblems('/', [[2, 'Wraps']])).toEqual(['/: not one leading h1']);
+    expect(outlineProblems('/', [[1, 'Menu'], [1, 'Wraps']])).toEqual(['/: not one leading h1']);
+    expect(outlineProblems('/', [[1, 'Menu'], [3, 'Wraps']])).toEqual(['/: h3 "Wraps" after h1']);
+    expect(outlineProblems('/', [[1, '']])).toEqual(['/: h1 with no words']);
   });
 });

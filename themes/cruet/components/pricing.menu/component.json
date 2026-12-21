@@ -66,7 +66,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Course headings sit one level below this heading, up to Heading 6. If you clear the heading, the courses use this level, or Heading 2 when it is Heading 1.",
+			"description": "Course headings sit one level below this heading, up to Heading 6. If you clear the heading, the courses use this level.",
 			"group": "Text"
 		},
 		"lead": {
@@ -831,16 +831,39 @@
 															"tag": "li",
 															"children": [
 																{
-																	"kind": "text",
+																	"kind": "element",
 																	"id": "category",
-																	"tag": "h3",
-																	"text": {
-																		"$item": "category"
-																	},
-																	"itemHeading": true,
+																	"tag": "div",
 																	"when": {
 																		"$item": "category"
-																	}
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-category",
+																			"tag": "h3",
+																			"text": {
+																				"$item": "category"
+																			},
+																			"itemHeading": true,
+																			"when": {
+																				"$prop": "heading"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-category-untitled",
+																			"tag": {
+																				"$prop": "headingLevel"
+																			},
+																			"text": {
+																				"$item": "category"
+																			},
+																			"unless": {
+																				"$prop": "heading"
+																			}
+																		}
+																	]
 																},
 																{
 																	"kind": "text",

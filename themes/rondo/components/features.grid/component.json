@@ -333,6 +333,9 @@
 													"kind": "element",
 													"id": "cardTitle",
 													"tag": "div",
+													"when": {
+														"$item": "title"
+													},
 													"children": [
 														{
 															"kind": "text",

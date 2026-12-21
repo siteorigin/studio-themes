@@ -65,7 +65,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks. If you clear the heading, the days use this level, or Heading 2 when it is Heading 1.",
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
 			"group": "Text"
 		},
 		"lead": {
@@ -440,16 +440,39 @@
 											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "day",
-													"tag": "h3",
-													"text": {
-														"$item": "day"
-													},
-													"itemHeading": true,
+													"tag": "div",
 													"when": {
 														"$item": "day"
-													}
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-day",
+															"tag": "h3",
+															"text": {
+																"$item": "day"
+															},
+															"itemHeading": true,
+															"when": {
+																"$prop": "heading"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-day-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$item": "day"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
 													"kind": "text",

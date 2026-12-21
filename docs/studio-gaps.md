@@ -46,19 +46,26 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
 - **A component's declared outline.** Studio's
   [shipped outlines](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/generator/shipped-outlines.ts)
   distinguish first-party release content from development or changed code. Markdown and Project health's
-  heading outline can read more themes than search and button checks. Keep labels and destinations together in every kit. Test
-  missing targets by looking at the real page even when the automated check passes.
+  heading outline can read more themes than search and button checks. Keep labels and destinations together in every
+  kit. Test missing targets by looking at the real page even when the automated check passes.
 - **Items under a section with no heading.** Studio reads an `itemHeading` title one level below the section's
   Heading level ([`itemHeadingFor`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/shared/item-heading.ts#L10-L13)) even
   when the section's heading is empty, where the themes draw it at that level. Project health then reports a skipped
   level the page does not have (`HEADING_LEVEL_SKIP`), which fails [the kit check](../shared/kit-health.ts). An
-  outline can say both cases, and those of Rondo's `features.grid` and `features.alternating`, Pavilion's `team.grid`
-  and `routes.growing`, and Waypost's `team.grid` and `blog.posts` do ([SVELTE](SVELTE.md#the-manifest)). Studio reads
-  a `pricing.menu` and a `content.schedule` with code of its own, not their outline. Cruet's three untitled ones
-  are set to Heading 1, which Studio reads as items at Heading 2, and draw their items no higher than Heading 2. That
-  setting goes once Studio reads an empty heading as the page does. The smallest change upstream is for
-  `itemHeadingFor` to know whether the section has a heading. No upstream issue is filed yet.
-  [The untitled section tests](../tests/untitled-sections.test.ts) hold what the pages themselves serve.
+  outline can say both cases ([SVELTE](SVELTE.md#the-manifest)). Those of Cruet's `pricing.menu` and
+  `content.schedule`, Rondo's `features.grid` and `features.alternating`, Pavilion's `team.grid` and `routes.growing`,
+  and Waypost's `team.grid` and `blog.posts` do. Any other theme's section needs the same before a kit leaves its
+  heading empty. The smallest change upstream is for `itemHeadingFor` to know whether the section has a heading. No
+  upstream issue is filed yet. [The untitled section tests](../tests/untitled-sections.test.ts) hold what the pages
+  themselves serve.
+- **A heading level the markup limits.** An outline names a level or the property that holds it, never a calculation.
+  Waypost's `blog.posts` draws its posts no higher than Heading 2, so with its heading empty and Heading level set to
+  Heading 1, Project health reports posts at Heading 1 that the page draws at Heading 2. No kit sets that. Choosing
+  Heading 2, as the message advises, clears it and draws the same.
+- **Grouped lists in the Markdown copy.** Studio groups a menu's courses and a schedule's days itself only for
+  Foundation's sections ([`rendersAsShipped`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/shipped-copy.ts#L325-L327)).
+  Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's Markdown copy and
+  the heading outline Project health reads name the course or day again on every item.
 - **A query container whose parent changes layout.** The
   [container check](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/pipeline/validate.ts#L3486)
   reads a parent's rules across every screen size together. A grid aligned to its end on a desktop that becomes a
@@ -71,8 +78,8 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   ([`ENTRY_QUERY_PROPS`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/shared/entry-feed.ts#L43)).
   It has no offset. A connected list's query applies its category clause before its offset
   ([`collection-query.ts`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/shared/collection-query.ts#L521-L547)).
-  `skipShown` with a category can list "this topic's stories after the lead group". No theme uses it yet. Octavo's `blog.posts` does it in its code: a skip,
-  then a topic by its label (`topic`) ([Octavo's front pages](../themes/octavo/BRIEF.md#front-pages)). That costs four
+  `skipShown` with a category can list "this topic's stories after the lead group". No theme uses it yet. Octavo's
+  `blog.posts` does it in its code: a skip, then a topic by its label (`topic`) ([Octavo's front pages](../themes/octavo/BRIEF.md#front-pages)). That costs four
   things:
   - The lead group's count is restated as each section's skip.
   - Studio keeps a feed's own `category` choice through a rename. `topic` is outside that.
@@ -80,19 +87,20 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   - The Markdown copy reads the outline over the feed's rows before Octavo's own selection, so it can't show the
     selection. Octavo's outline leaves out a list with a `topic` or a `skip`, keeping its heading and links.
 
-  A list that leaves an entry out by its link (`leaveOut`) or caps what it shows (`limit`) is still listed as fetched.
-  Author's Also by names the featured book in the Markdown. An Octavo entry page's related list can name its previous
-  or next entry. Leaving those lists out would cost the related reading of the entry pages that have them. The same
-  gap means Author's featured book is chosen in two places, `book.feature` and Also by's leave-out.
+  Studio leaves out the entry `leaveOut` links to before it counts, so Author's Also by no longer names the featured
+  book in the Markdown. A list Octavo caps (`limit`) or leaves a second entry out of (`leaveOutAlso`) is still listed
+  as fetched, so an entry page's related list can name its next entry or one more than it shows. Leaving those lists out
+  would cost the related reading of the entry pages that have them. Author's featured book is still chosen in two
+  places, `book.feature` and Also by's leave-out.
 
-  Content has no control for a collection's own order. The assistant's `reorder_collection_entries` sets it, as a
-  synced source's own order does. Without one, while the collection keeps date order, an owner changes dates. The
-  next step here is to try `skipShown` with a category ID in place of Octavo's `skip` and `topic`, and compare the page,
+  An owner sets a collection's own order in Content with Move up, Move down and Move to first, and the assistant with
+  `reorder_collection_entries`. The next step here is to try `skipShown` with a category ID in place of Octavo's `skip` and `topic`, and compare the page,
   the Markdown and the editor's previews.
 - **Source and site responsibilities.** The component ships its own Svelte. Its host supplies core
   classes, fonts and tokens. The editor supplies part styles. A theme-wide CSS selector that reaches
   into one component breaks this division. See [portability](SVELTE.md#portability-the-theme-contract).
-  A release must define even the custom `--so-*` variables its own code reads with fallbacks.
+  A component reads any `--so-*` variable outside the core with a fallback, even one its own theme defines
+  ([release requirements](../shared/builder-requirements.ts)).
 
 ## Resolved limitations and what to use now
 

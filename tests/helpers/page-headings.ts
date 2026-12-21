@@ -13,11 +13,12 @@ export function pageHeadings(html: string): Heading[] {
   ]);
 }
 
-/** What is wrong with a page's outline: not one Heading 1, and first, or a level skipped. */
+/** What is wrong with a page's outline: not one Heading 1, and first, a heading with no words, or a level skipped. */
 export function outlineProblems(route: string, headings: Heading[]): string[] {
   const found: string[] = [];
   if (headings[0]?.[0] !== 1 || headings.filter(([level]) => level === 1).length !== 1) found.push(`${route}: not one leading h1`);
   headings.forEach(([level, text], i) => {
+    if (!text) found.push(`${route}: h${level} with no words`);
     if (i && level > headings[i - 1][0] + 1) found.push(`${route}: h${level} "${text}" after h${headings[i - 1][0]}`);
   });
   return found;

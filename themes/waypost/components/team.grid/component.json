@@ -259,6 +259,9 @@
 									"kind": "element",
 									"id": "card",
 									"tag": "li",
+									"when": {
+										"$item": "name"
+									},
 									"children": [
 										{
 											"kind": "text",

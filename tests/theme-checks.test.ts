@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { ComponentDefinition } from '@shared/types';
+import type { ComponentDefinition, ProjectState } from '@shared/types';
 import type { AuthoredPack, ThemePack } from '@catalogue/pack';
 import { createPack } from '@catalogue/dsl';
 import { kitPage, pageLayout, pattern, siteKit, styleVariation } from '@catalogue/content-dsl';
@@ -18,6 +18,7 @@ import { FOUNDATION_PACK } from '@themes/index';
 import { loadedRelease } from './helpers/release';
 import { createStarterState } from '@catalogue/starters';
 import { generateProject } from '@generator/index';
+import { validateState } from '@pipeline/validate';
 import { kitHealthProblems, kitStartProblems, kitStarts, NEW_SITE_NAME, newSiteHealth, releaseKitHealthProblems, THEME_WARNINGS, withOnly } from '../shared/kit-health';
 import { descriptionProblems, formProblems, kitProblems, layoutProblems, patternProblems, sampleDefaultProblems, variationProblems } from './helpers/theme-checks';
 
@@ -67,8 +68,23 @@ const healthKit = (id: string, description: string, home: (b: ContentBuilder) =>
     { header: (b) => [b.place('shell.header', { siteName: '{siteName}' })], footer: (b) => [b.place('shell.footer', { siteName: '{siteName}' })] }
   );
 
+/** Every warning that fails a kit, written out here so that a code dropped from THEME_WARNINGS fails these tests. */
+const FAILING_WARNINGS = [
+  'CONTAINER_COLLAPSE',
+  'EMPTY_HEADING',
+  'HEADING_LEVEL_SKIP',
+  'HEADING_MISSING_H1',
+  'HEADING_MULTIPLE_H1',
+  'LAYOUT_ABSOLUTE_UNANCHORED',
+  'LAYOUT_SPAN_OVERFLOW',
+  'LAYOUT_STICKY_CLIPPED'
+];
+
+/** Every error and warning Studio's validator gives a site, by code. */
+const reported = (s: ProjectState) => validateState(s).filter((d) => d.severity !== 'info').map((d) => d.code).sort();
+
 /**
- * A kit with no error and every warning that is the theme's to answer for (THEME_WARNINGS), each once: a home page with
+ * A kit with no error and every warning that is the theme's to answer for (FAILING_WARNINGS), each once: a home page with
  * the faults of a heading outline and of a layout, and a page with no title. Its form is the owner's to connect.
  */
 const misbuiltKit = siteKit(
@@ -200,15 +216,20 @@ describe('a broken theme', () => {
 
   it.each([true, false])('fails a kit whose new site starts with a warning about its headings or layout, sample pictures %s', (samples) => {
     const run = `${BROKEN}: the misbuilt kit ${samples ? 'with' : 'without'} sample pictures: `;
-    const { problems, warnings } = newSiteHealth(createStarterState('misbuilt', NEW_SITE_NAME, samples, BROKEN));
+    const s = createStarterState('misbuilt', NEW_SITE_NAME, samples, BROKEN);
+    const { problems, warnings } = newSiteHealth(s);
     // Each code on the list is one the pinned Studio gives, as a warning: a code it renames is found here.
+    expect([...THEME_WARNINGS].sort()).toEqual(FAILING_WARNINGS);
     expect(problems.map((d) => d.severity)).toEqual(problems.map(() => 'warning'));
-    expect(problems.map((d) => d.code).sort()).toEqual([...THEME_WARNINGS].sort());
+    expect(problems.map((d) => d.code).sort()).toEqual(FAILING_WARNINGS);
+    // Nothing Studio reports is lost between the two.
+    expect([...problems, ...warnings].map((d) => d.code).sort()).toEqual(reported(s));
     // The form that sends nowhere yet is still the owner's.
     expect(warnings.map((d) => d.code)).toContain('FORM_UNCONNECTED');
     const lines = kitHealthProblems(loaded, [{ id: 'misbuilt' }]).filter((p) => p.startsWith(run));
-    expect(lines).toHaveLength(THEME_WARNINGS.size);
-    // The kit, the place and Studio's message.
+    expect(lines).toHaveLength(FAILING_WARNINGS.length);
+    // The kit, the place and Studio's message, whole.
+    for (const d of problems) expect(lines.filter((p) => p.startsWith(`${run}reports ${d.code} (page /`) && p.endsWith(`): ${d.message}`)), d.code).toHaveLength(1);
     expect(lines).toContainEqual(expect.stringMatching(new RegExp(`^${run}reports HEADING_LEVEL_SKIP \\(page /, #[\\w-]+\\): Home: “What a repair costs” is a Heading 3 right after a Heading 1`)));
     expect(lines).toContainEqual(expect.stringMatching(new RegExp(`^${run}reports HEADING_MISSING_H1 \\(page /contact/[^)]*\\): Contact: no heading is a Heading 1`)));
     expect(lines).toContainEqual(expect.stringMatching(new RegExp(`^${run}reports CONTAINER_COLLAPSE \\(page /, #`)));
@@ -222,6 +243,7 @@ describe('a broken theme', () => {
     const { problems, warnings } = newSiteHealth(s);
     expect(problems).toEqual([]);
     expect(warnings.map((d) => d.code)).toContain('FORM_UNCONNECTED');
+    expect(warnings.map((d) => d.code).sort()).toEqual(reported(s));
     expect(kitProblems(loaded).filter((p) => p.includes('the setup-only kit'))).toEqual([]);
     expect(kitHealthProblems(loaded, [{ id: 'setup-only' }])).toEqual([]);
   });
@@ -231,7 +253,7 @@ describe('a broken theme', () => {
     for (const run of ['with', 'without']) {
       expectFaults(problems.filter((p) => p.startsWith(`${BROKEN}: the bad-binding kit ${run} `)), `${run} sample pictures: reports BINDING_SCOPE (page /, ${BROKEN}.intro.page #`, `${run} sample pictures: reports LINK_SECTION_MISSING (page /, #`);
       expectFaults(problems.filter((p) => p.startsWith(`${BROKEN}: the stranded kit ${run} `)), `${run} sample pictures: reports STYLE_STATE_PROPERTY (page /`);
-      expectFaults(problems.filter((p) => p.startsWith(`${BROKEN}: the misbuilt kit ${run} `)), ...[...THEME_WARNINGS].map((code) => `${run} sample pictures: reports ${code} (page /`));
+      expectFaults(problems.filter((p) => p.startsWith(`${BROKEN}: the misbuilt kit ${run} `)), ...FAILING_WARNINGS.map((code) => `${run} sample pictures: reports ${code} (page /`));
     }
     expect(problems.filter((p) => p.includes('setup-only'))).toEqual([]);
     expect(listThemes()).toEqual([loaded]);
@@ -264,6 +286,7 @@ describe('a broken theme', () => {
       expect(listThemes()).toEqual([other, loaded]);
       // Beside the others, as the themes are registered.
       expectFaults(kitStartProblems(loaded, [{ id: 'bad-binding' }]), 'reports BINDING_SCOPE', 'reports LINK_SECTION_MISSING');
+      expectFaults(kitStartProblems(loaded, [{ id: 'misbuilt' }]), ...FAILING_WARNINGS.map((code) => `reports ${code} (page /`));
       expect(listThemes()).toEqual([other, loaded]);
     } finally {
       registerPacks([loaded]);

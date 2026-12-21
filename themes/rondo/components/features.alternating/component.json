@@ -314,6 +314,9 @@
 															"kind": "element",
 															"id": "rowTitle",
 															"tag": "div",
+															"when": {
+																"$item": "title"
+															},
 															"children": [
 																{
 																	"kind": "text",

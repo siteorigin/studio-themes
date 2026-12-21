@@ -273,8 +273,6 @@ export const CATERER_KIT: SiteKit = siteKit(
         b.place('pricing.menu', {
           eyebrow: '',
           heading: '',
-          // With no heading of its own, the menus’ names sit next below the page’s title, which is where Studio reads them at Heading 1.
-          headingLevel: 'h1',
           lead: '',
           showNav: true,
           showPrices: false,
@@ -355,8 +353,6 @@ export const CATERER_KIT: SiteKit = siteKit(
         b.place('content.schedule', {
           eyebrow: '',
           heading: '',
-          // With no heading of its own, the steps sit next below the page’s title, which is where Studio reads them at Heading 1.
-          headingLevel: 'h1',
           lead: '',
           items: [
             { day: 'First', time: '', title: 'you write to us', details: 'with the date, the number of guests, where it is and what you have in mind. Say if anyone has allergies.', place: '' },
