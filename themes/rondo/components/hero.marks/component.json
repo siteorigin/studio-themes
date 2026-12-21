@@ -386,10 +386,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Picture beside the marks, cropped to fill its space"
+					"label": "Picture beside the marks (below on phones), cropped to fill its space"
 				},
 				"standing": {
-					"label": "Tall cut-out standing beside the last mark, shown whole"
+					"label": "Cut-out standing beside the last mark, shown whole if narrower than 3:4"
 				}
 			}
 		},
