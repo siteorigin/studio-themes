@@ -21,6 +21,7 @@ Work from the repository root. Use the paths below even if your client has no sl
 | “Make the pricing table editable” or “design a new hero” | [theme-component](../theme-component/SKILL.md) | A portable, insertable contract, states and evidence |
 | “Redesign Home”, “build a kit”, “add a session archive” or “replace this picture” | [theme-page](../theme-page/SKILL.md) | A working path through the site, including missing data |
 | “Start or resume an entire new theme” | [new-theme](../new-theme/SKILL.md) | A staged theme with the author's decisions and handover |
+| “Take a published theme through my review” or “here are my notes on this theme” | [new-theme](../new-theme/SKILL.md), from [Reviewing a published theme](../new-theme/references/owner-review.md#reviewing-a-published-theme) | The author's decisions at A1, A2 and B, each note traced to one |
 | “Review and improve this design” | The installed global `/design-review` plus the brief below | The requested review, scoped to one named surface |
 | “Rate this theme or kit”, “which businesses can use it?” | [theme-rating](../theme-rating/SKILL.md) | Evidence and a comparable rating or the missing checks |
 | “Click through this theme” or “does it work inside Studio?” | [theme-audit](../theme-audit/SKILL.md) or [studio-test](../studio-test/SKILL.md), respectively | Browser or editor evidence, classified by cause |

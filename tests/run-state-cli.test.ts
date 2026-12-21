@@ -916,6 +916,41 @@ describe('a new-theme run, held to its steps', () => {
     }
   });
 
+  it('takes a published theme with no approvals through Gate A1 to its foundations, never the scaffold', () => {
+    const start = sh('git', ['rev-parse', 'HEAD']).trim();
+    const stateDir = join(dir, '.git/new-theme', T);
+    renameSync(stateDir, `${stateDir}-saved`);
+    rmSync(join(dir, MARKER));
+    try {
+      // Built and published with a brief, and never reviewed: no REVIEW.md, no gate on record.
+      rmSync(join(dir, `themes/${T}/REVIEW.md`));
+      const published = commit('as published');
+      expect(cli('start', T, '--at', 'review').out).toMatch(/needs the revision Gate A1 approved/);
+      let r = cli('start', T);
+      expect(r.code, r.out).toBe(0);
+      expect(state()).toMatchObject({ step: 'brief', round: 0, approvals: {} });
+      r = cli('next', T);
+      expect(r.code, r.out).toBe(0);
+      expect(state().step).toBe('gate-A1');
+      r = auditAndPacket();
+      expect(r.code, r.out).toBe(0);
+      gateAnswer('Approve', 'q-published');
+      r = cli('next', T);
+      expect(r.code, r.out).toBe(0);
+      expect(state().step).toBe('foundations');
+      expect(state().approvals.A1).toMatchObject({ commit: published, provenance: 'dialog' });
+      expect(state().approvals.A2).toBeUndefined();
+      // The usage map comes next: a round of notes and Gate A2 both wait for it.
+      expect(cli('next', T, 'notes').out).toMatch(/foundations moves to gate-A2, not notes/);
+      expect(cli('next', T).out).toMatch(/REVIEW\.md has no Decisions: write the usage map/);
+    } finally {
+      rmSync(stateDir, { recursive: true, force: true });
+      renameSync(`${stateDir}-saved`, stateDir);
+      write(MARKER, `${T}\n`);
+      sh('git', ['reset', '-q', '--hard', start]);
+    }
+  });
+
   it('refuses git and shell commands that would bring in other run-state code or carry the state off', () => {
     const branch = sh('git', ['rev-parse', '--abbrev-ref', 'HEAD']).trim();
     sh('git', ['checkout', '-q', '-b', 'old-tooling']);

@@ -3,8 +3,8 @@ name: new-theme
 description: >-
   Start, resume, check status or run one stage of a whole new SiteOrigin Studio theme. Turn a goal
   and vision into a spec, scaffold, foundations, components, working site kits, reviewed design and
-  handover, with author decisions at the brief, foundations and finished sites. For an existing
-  component or page use theme-component or theme-page.
+  handover, with author decisions at the brief, foundations and finished sites. Also take a published
+  theme through its author's review. For an existing component or page use theme-component or theme-page.
 ---
 
 # Create a whole theme
@@ -40,6 +40,9 @@ One theme can have many reviewed surfaces without opening a PR for each.
 - **Single stage** runs only that stage or family. Check its prerequisites against the actual branch.
   Name a missing prerequisite if it blocks the stage. A pre-existing approved spec can supply A1.
   Do not manufacture missing records or silently redo accepted work.
+- **A published theme's owner review** starts at A1 with no approvals, unless its records give the author's own.
+  Follow [Reviewing a published theme](references/owner-review.md#reviewing-a-published-theme) for the brief,
+  the usage map and the order of the gates.
 
 ## Run state
 
@@ -82,8 +85,8 @@ The normal sequence is **A1** for the brief, **A2** for materials on a real page
 sites and showcase. Honour the user's explicit approvals, changes to the process and scope. Never approve
 on their behalf or treat silence as consent. Resolve routine implementation choices between gates.
 
-Every value is settled before a gate, by reference synthesis or by the brief with the reason given, and
-written in the usage map. A gate never asks the author to choose a value. Where candidates were drawn, the
+Every value is settled before a gate, by a DESIGN.md range, by reference synthesis or by the brief with the
+reason given, and written in the usage map. A gate never asks the author to choose a value. Where candidates were drawn, the
 packet shows the settled one beside the others ([owner review](references/owner-review.md), step 4).
 
 At a gate:

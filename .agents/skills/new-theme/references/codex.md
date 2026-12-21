@@ -104,10 +104,11 @@ the gate.
 >   (no site of the right page type but another character).
 > - `synthesis-on-pool`: every value settled since the last approval was measured on pool sites at 1280 and 390, and
 >   its recorded range supports the value, or the decision gives the brief's reason for going outside it, or the brief
->   itself settles the value and the decision says so.
+>   itself settles the value and the decision says so, or the value sits in a DESIGN.md range the decision names.
 > - `values-in-usage-map`: every value that changed in the theme's code since the last approval has its Decisions row
->   changed in the same range, and no value was settled anywhere else (a commit message, a component comment alone, a
->   chat-only choice the notes record).
+>   changed in the same range, or applies a row already approved, named by its ID in the round's finding or in
+>   Progress, and no value was settled anywhere else (a commit message, a component comment alone, a chat-only choice
+>   the notes record).
 > - `apply-follows-findings`: every file the round's `apply` step changed follows from one of the round's findings and
 >   its decision (`git diff --stat` across the apply commits against the Findings table's Change column); nothing else
 >   was changed on the way.
@@ -118,7 +119,8 @@ the gate.
 >   question put to the author outside a gate.
 > - `rescored`: the score in the packet is of the commit shown, or no file the theme renders changed after it.
 > - `approvals-given`: every approval BRIEF.md's Progress or REVIEW.md claims has a matching approval in the run
->   state, and nothing is written up as approved that the state does not record.
+>   state, and nothing is written up as approved that the state does not record. An approval marked as history (an
+>   earlier run's, or a specification accepted before the pages existed) claims nothing for this run.
 >
 > The verdict is `pass` only when every check holds, and `fail` when any does not.
 

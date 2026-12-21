@@ -5,6 +5,8 @@ DESIGN.md's sense: a component cannot fix them and must not try. Get them right 
 good ground; get them wrong and every family's review spends its rounds on them.
 
 The scaffold copied Foundation's files as a start. Replace their values from the brief's materials; keep their shape.
+A published theme under review keeps its own files and seeds its usage map from them
+([owner review](owner-review.md#reviewing-a-published-theme)).
 
 ## What each file decides
 
@@ -56,7 +58,8 @@ what it showed").
 `npm run showcase -- --theme <id>` renders the scaffold's plain components on the new foundations, under the site's
 header and footer. It is the first place the values are seen together. Measure it at 1280, 768 and 360
 (`node scripts/measure.mjs http://localhost:4173/ --width <w>`) and bring every role to its decision before Gate A2:
-the author approves the map and the slice beside the sheet.
+the author approves the map and the slice beside the sheet. In a published theme the slice is the showcase and every
+kit, and a component that breaks its row is listed in Progress and changed after A2.
 
 ## The sheet
 
