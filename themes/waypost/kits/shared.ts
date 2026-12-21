@@ -67,7 +67,7 @@ export const planList = (label: string) => {
 function cardFacts(names: FactNames): NonNullable<Fields> {
   const slots = [1, 2, 3, 4] as const;
   return Object.fromEntries([
-    ...slots.map((n) => [`fact${n}`, text(names[n - 1] ?? `Card fact ${n}`, { description: 'The value alone: cards show it under its label.' })]),
+    ...slots.map((n) => [`fact${n}`, text(names[n - 1] ?? `Card fact ${n}`, { description: 'The value alone: cards show it under its label. The entry’s own page reads its Facts list instead, so change the same measurement there too.' })]),
     ...slots.map((n) => [
       `factLabel${n}`,
       text(`Label for ${names[n - 1] ?? `card fact ${n}`}`, {
