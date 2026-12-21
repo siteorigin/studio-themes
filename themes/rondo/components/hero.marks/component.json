@@ -642,5 +642,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "524dafbfb8e0114dbe72827c0ed1d051eef189b06e704a6f2003343dbd0b5845",
+		"refused": "grows each mark from the last and fits the closing picture by its shape and file type, which a design of your own can’t work out."
 	}
 }

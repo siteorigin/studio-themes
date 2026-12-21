@@ -469,5 +469,9 @@
 	"fullListingOnly": true,
 	"clippedPictures": [
 		"picture"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "bfd25d3bfa6790705a4697201628917adb192850068e9a6951f5dda88d804293",
+		"refused": "brings the step a visitor opens back into view when the one above it closes, which a design of your own can’t do."
+	}
 }

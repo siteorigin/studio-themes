@@ -583,5 +583,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "8c8f2bb3de5fec85fa12ca1578ccd0682952c0771c4e1b908d34d7fd6ebf3dd6",
+		"refused": "breaks a long email address only at its dots and after the @, which a design of your own can’t do as it changes."
 	}
 }

@@ -623,5 +623,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "bbd27fb113cbb1df52434da88b3a6e26d7f9639cd2c23cf86fd7b8b0572678b3",
+		"refused": "sets its heading a size smaller once the words are long, or one of them is, which a design of your own can’t work out."
 	}
 }

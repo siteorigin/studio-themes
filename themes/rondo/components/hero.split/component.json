@@ -676,5 +676,9 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "1472566473ae9a78a4e82901471173c8cea5996e86a530499f3c3071aaf5f36b",
+		"refused": "fits its heading to the longest word and the length of the sentence, which a design of your own can’t do as the words change."
 	}
 }

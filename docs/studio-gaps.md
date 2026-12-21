@@ -66,8 +66,10 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   level to Heading 2, which draws the same, and give the page a title of its own.
 - **Grouped lists in the Markdown copy.** Studio groups a menu's courses and a schedule's days itself only for
   Foundation's sections ([`rendersAsShipped`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/shipped-copy.ts#L325-L327)).
-  Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's Markdown copy and
-  the heading outline Project health reads name the course or day again on every item.
+  Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's and Rondo's
+  Markdown copy and the heading outline Project health reads name the course or day again on every item.
+  Studio also writes `pricing.compare`'s table for Foundation alone, so any other theme's comparison is left out of the
+  copy. No kit of Rondo's has one.
 - **What an outline can't ask.** An outline's node takes one `when` and one `unless`, and each reads whether a property
   or an item's field has a value. They can't read a layout option, another choice, a heading level, a slot, or whether
   any row of a list shows or has a link, though `shownWhen` can read a layout, and a node can't hold two of either. An empty list can be asked about
@@ -91,6 +93,10 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   - Mullion's `hero.split` second picture and `intro.page` keep a caption, its work's name and its link in a layout that
     hides them, and they still reach the copy. `faq.list`'s questions are headings on the page in its Columns and Labels
     layouts, but not in its outline.
+  - Rondo's `pricing.toggle` is read with both prices under each plan, where the page's switch shows one at a time.
+    `media.gallery` and `block.download` are read by their heading or their files' names before one has a picture or
+    a file. `media.carousel` and `media.gallery` name a picture that opens larger without a link, since it goes to no
+    page. A step or picture with no title is called by its place in the list on the page alone.
 - **A form's choices from a collection.** A site kit can connect a list to a collection (`listSources`), but not a form
   question's choices: the pinned [theme content reader](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/theme-content.ts#L246)
   drops `choiceSources` ([siteorigin/studio#7041](https://github.com/siteorigin/studio/issues/7041)). Gather Catering's

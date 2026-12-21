@@ -460,5 +460,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "6d7567305c9950217517d032869c6da6f8fbfd0a3351c23871b9d3d5cd295224",
+		"refused": "changes the portrait it holds in view to the person being read as the page scrolls, which a design of your own can’t do."
 	}
 }

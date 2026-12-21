@@ -759,5 +759,9 @@
 	},
 	"clippedPictures": [
 		"planImage"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "65d11625746b3042e54e438a18323838aa099a26222239ed305fdfc476e6d95c",
+		"refused": "sizes each price to its longest word and opens every plan on a picture once one has it, which a design of your own can’t work out."
+	}
 }

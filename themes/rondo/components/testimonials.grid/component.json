@@ -606,5 +606,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "b0d2f95f134b4247aad727826a97203286ffe8963564a5cb2a180ee4a1919306",
+		"refused": "pairs its quotations around the featured ones, whatever their order, which a design of your own can’t reproduce."
 	}
 }

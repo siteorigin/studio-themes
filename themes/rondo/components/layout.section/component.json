@@ -246,5 +246,9 @@
 				"slot": "content"
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "a83daf6d8203a7bad2f1709ef23ab101026859670dfaa07f1c0c1a406c162a4a",
+		"refused": "has six options for its ground, room, width, height, place and arrangement, more than a design of your own can have."
 	}
 }

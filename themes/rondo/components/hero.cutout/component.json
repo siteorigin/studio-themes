@@ -580,5 +580,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "b443838d623feca6075b57d2f767f7586651b6a955368b144635abef1b5246f6",
+		"refused": "sets its statement as wide as the screen from the number of letters in it, which a design of your own can’t work out."
 	}
 }

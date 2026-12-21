@@ -819,5 +819,9 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "53bd29d129bbc62dd1c100985f54971ba5230c1fc956445ef652cd0cd99ba26e",
+		"refused": "sizes and colours its tiles by their order and widens the last ones so no row is left short, which a design of your own can’t work out."
 	}
 }

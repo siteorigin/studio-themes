@@ -915,5 +915,9 @@
 	},
 	"clippedPictures": [
 		"media"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "25b9ada0065515a1b574f74477b7bea8f91b55d784bd63b784e5536a2d2ca29d",
+		"refused": "sizes its heading from the longest word so it holds the narrow step beside the picture, which a design of your own can’t work out."
+	}
 }

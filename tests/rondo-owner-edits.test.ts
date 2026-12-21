@@ -2,6 +2,7 @@
  * Rondo's owner edits (#292), one in each kit: an agency replaces a square mark with a wordmark, renames the project
  * and credits who else made it; another changes the picture its opening is built around; a designer adds a variation to
  * a series and drops the first; a film studio recuts a project's stills and credits; a planner sells one more package.
+ * Two of them add a line to a timetable.
  *
  * Each site is made from the loaded release as the app makes it, edited through the operations the editor sends, saved
  * and opened again (a JSON round trip), drawn as the export draws it and read as the site's Markdown copy reads it. How
@@ -231,4 +232,32 @@ describe('Gathered Days: a fourth package', () => {
     // Full Planning still says it includes the package taken off: those are the owner's own words to change.
     expect(md).not.toContain(`**${tiers[1].name}`);
   }, 120_000);
+});
+
+describe('A timetable', () => {
+  // The two sites with one: a planning calendar by season, a treatment's shoot by day and a film's transcript by time.
+  it.each([
+    ['wedding-planner', '/process/'],
+    ['video-production', '/treatment/'],
+    ['video-production', '/kiln-season-transcript/']
+  ])('reaches the Markdown copy whole, one more line with it: %s %s', (id, route) => {
+    let s = kit(id);
+    const pageId = pageAt(s, route);
+    const at = placed(s, pageId, 'content.schedule');
+    const items = at.node.props.items as Array<Record<string, string>>;
+    const added = { ...items[0], id: 'added', time: '18:45', title: 'A walk to the harbour', speaker: '', details: 'With the band, if it is dry.' };
+    s = edit(s, [{ type: 'instance.setProp', owner: at.owner, nodeId: at.nodeId, prop: 'items', value: [...items, added] as never }]);
+    expect(errors(s)).toEqual([]);
+    // Without the marks the copy adds, so that a line is found however it is set.
+    const plain = (text: string) => text.replace(/[\\*]/g, '').replace(/\s+/g, ' ').trim();
+    const md = plain(markdown(s, pageId));
+    let from = 0;
+    for (const item of [...items, added])
+      for (const field of ['day', 'time', 'title', 'speaker', 'details', 'place']) {
+        if (!item[field]?.trim()) continue;
+        const found = md.indexOf(plain(item[field]), from);
+        expect(found, `${item.title}: ${field}`).toBeGreaterThanOrEqual(0);
+        from = found;
+      }
+  });
 });

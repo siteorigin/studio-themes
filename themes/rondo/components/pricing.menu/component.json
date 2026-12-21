@@ -687,5 +687,9 @@
 				}
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "8a3c51a4a79b856de067358fc59487b8cf7266827a786fc897e99809d3887eb3",
+		"refused": "gathers its services under each category and makes a badge of each word between commas, which a design of your own can’t do."
 	}
 }

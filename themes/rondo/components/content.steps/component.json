@@ -623,5 +623,9 @@
 	},
 	"clippedPictures": [
 		"stepImage"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "0fcca544262d111f22155750fd44742afb89ca5b57d83aa673fc4f1d9a04af7c",
+		"refused": "stands each step a tread lower than the last, by how many there are, which a design of your own can’t work out."
+	}
 }

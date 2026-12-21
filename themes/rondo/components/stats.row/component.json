@@ -606,5 +606,9 @@
 				"items.value"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "1215ca813251f1bba4b6d122793bb2e10e36b5d79890793f53d89871ce68c8e3",
+		"refused": "sizes each figure to the longest run of characters in it, which a design of your own can’t work out."
 	}
 }

@@ -293,5 +293,9 @@
 			}
 		]
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "eb2dc5f7a226a442152d13388dd35b1c02ede4b6f26a2d3e3b77bb374bbc0c57",
+		"refused": "has six options for its columns, line, pinning and ground, more than a design of your own can have."
+	}
 }

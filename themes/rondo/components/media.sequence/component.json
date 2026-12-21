@@ -462,5 +462,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "14fa67193d40c9c9190327aae56269551b05fcb82dc146b053d373bd7f9cf7a4",
+		"refused": "gives a frame with a long caption more room and sizes its time to the longest word, which a design of your own can’t work out."
 	}
 }

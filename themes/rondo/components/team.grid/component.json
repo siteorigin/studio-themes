@@ -545,5 +545,9 @@
 	},
 	"clippedPictures": [
 		"portrait"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "51b2b42d4172a29e6b7672b85a2848dd4aa144620fe9edca25e2f8cfc365cd55",
+		"refused": "makes a monogram from a person’s name where there is no portrait, which a design of your own can’t do."
+	}
 }

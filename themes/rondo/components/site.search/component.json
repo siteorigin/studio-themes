@@ -341,5 +341,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "0731cfdc530006f47b365b4363e867466894c4bb64cd2965d96abd446ce2b87c",
+		"refused": "searches the site’s pages for a visitor’s words, which a design of your own can’t do."
 	}
 }

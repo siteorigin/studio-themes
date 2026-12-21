@@ -897,5 +897,9 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "8b01fd7a124d3b182efc6132c680bda738f8ee6d5451f51293507d10899b5bdd",
+		"refused": "offers its billing switch only when both periods have a price and sizes each price to its words, which a design of your own can’t work out."
 	}
 }
