@@ -60,13 +60,16 @@ const people = (full: boolean) => [
   }
 ];
 
-/** Fills the stair with the projects' marks, the newest last and largest, each leading to its project. */
+/**
+ * Fills the stair with the marks of the studio's first four projects, the latest of them last and largest, each leading to
+ * its project. A fifth leaves them as they are: the bag beside them is printed with the last, and is changed with it.
+ */
 const stair = (id: string, b: ContentBuilder) => {
   Object.assign(b.nodes[id], {
     listSources: {
       marks: {
         query: { collectionId: 'projects', limit: 4, sort: [{ field: 'publishedAt', direction: 'asc' }] },
-        fields: { label: 'title', image: 'field.mark', link: 'entryLink' }
+        fields: { label: 'title', image: 'field.mark', whole: 'field.wholeMark', link: 'entryLink' }
       }
     }
   });
@@ -398,6 +401,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             clientLabel: { type: 'string', label: 'Client', default: '', description: 'The client, or a demonstration label for a fictional one.' },
             sector: { type: 'string', label: 'Sector', default: '' },
             year: { type: 'string', label: 'Year', default: '' },
+            credits: { type: 'richtext', label: 'Credits (optional)', default: [], description: 'Who else made it, a line each: the photographer, the printer, the signwriter. A name can be a link. They stand under the client on the case study. Left empty, nothing shows.' },
             brief: { type: 'string', label: 'The brief', default: '', multiline: true, description: 'What was asked, in a sentence or two. It opens the text.' },
             approach: { type: 'string', label: 'Approach', default: '', multiline: true, description: 'The idea, in a sentence. It stands under the name, beside the mark.' },
             outcome: {
@@ -408,6 +412,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               description: 'What the work came to, in your own words. Leave it empty and the section is left out. Add only what you can stand behind.'
             },
             mark: { type: 'image', label: 'The mark (optional)', default: { assetId: null, alt: '' }, description: 'The mark alone on the client’s own colour, as a square. It opens the case study at three sizes.' },
+            wholeMark: { type: 'boolean', label: 'Show the whole mark', default: false, description: 'For a wordmark, or any mark that is not square. On Home, Work and the case study it stands whole on a quiet square, instead of being cropped to fill it.' },
             made: { type: 'image', label: 'The mark on its surface (optional)', default: { assetId: null, alt: '' }, description: 'The mark printed, painted or cut on the thing it was made for, as a square. It takes the place of the largest of the three.' },
             detail: { type: 'image', label: 'Detail picture', default: { assetId: null, alt: '' }, description: 'A second picture of the work in use, shown across the page under the mark.' },
             detailCaption: { type: 'string', label: 'Detail caption', default: '' },

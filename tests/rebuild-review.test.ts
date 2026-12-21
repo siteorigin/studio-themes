@@ -129,6 +129,20 @@ const VERDICTS: Record<string, { offered: string[]; refused: string[] }> = {
       'pricing.estimate', 'data.table', 'faq.list', 'media.jobs', 'media.annotated', 'media.before-after',
       'contact.details', 'contact.areas', 'site.search'
     ]
+  },
+  rondo: {
+    offered: [
+      'content.media', 'tabs.showcase', 'content.text', 'data.table', 'portfolio.brief', 'media.map', 'media.embed',
+      'cta.banner'
+    ],
+    refused: [
+      'hero.centered', 'hero.split', 'hero.screenshot', 'hero.marks', 'hero.cutout', 'hero.fold', 'hero.turn',
+      'intro.page', 'logos.strip', 'features.grid', 'features.bento', 'features.alternating', 'content.steps-media',
+      'content.schedule', 'content.checklist', 'content.steps', 'stats.row', 'testimonials.grid', 'team.grid',
+      'team.focus', 'pricing.plans', 'pricing.tiers', 'pricing.toggle', 'pricing.compare', 'pricing.menu', 'faq.list',
+      'portfolio.index', 'portfolio.palette', 'media.gallery', 'media.sequence', 'media.frames', 'media.variants',
+      'media.compare', 'media.carousel', 'contact.details', 'site.search', 'layout.section', 'layout.split'
+    ]
   }
 };
 const READ = Object.keys(VERDICTS);

@@ -69,8 +69,11 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
 - **Grouped lists in the Markdown copy.** Studio groups a menu's courses and a schedule's days itself only for
   Foundation's sections
   ([`rendersAsShipped`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/shipped-copy.ts#L325-L327)).
-  Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's and Purlin's
-  Markdown copy and the heading outline Project health reads name the course or day again on every item.
+  Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's, Purlin's and
+  Rondo's Markdown copy and the heading outline Project health reads name the course or day again on every item.
+- **A comparison table in the Markdown copy.** An outline has no node for a table, so in every theme but Foundation,
+  whose table Studio writes itself, `pricing.compare` declares its buttons alone and the copy holds none of its prices.
+  Put the prices that matter on a page with `pricing.plans` too.
 - **What an outline can't ask.** An outline's node takes one `when` and one `unless`, and each reads whether a property
   or an item's field has a value. They can't read a layout option, another choice, a heading level, a slot, or whether
   any row of a list shows or has a link, though `shownWhen` can read a layout, and a node can't hold two of either. An empty list can be asked about
@@ -107,10 +110,14 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
     calendar's marked days out, so say how often in the choice's own words, as Clear Day does. `hero.screenshot` reads
     its picture's title in the plain frame, which hides it, and `pricing.menu` reads its categories as headings where
     the Groups layout makes them the labels of its folds.
-  - Purlin's `pricing.compare` writes nothing into the copy: an outline has no node for a table, so it declares its
-    buttons alone. Put the prices that matter on a page with `pricing.plans` too.
-  - In `content.scope` hiding Lists side leaves the eyebrow and heading out of the copy, which the page keeps in the
+  - In Purlin's `content.scope` hiding Lists side leaves the eyebrow and heading out of the copy, which the page keeps in the
     Shutter layout alone.
+  - Rondo's `pricing.toggle` is read with both prices under each plan, where the page's switch shows one at a time, and
+    without the "Not offered" the page prints for a period only the other plans have. `tabs.showcase` is always read by
+    its first tab, whichever its Open on tab setting starts on. `media.gallery` and `block.download` are read by their
+    heading or their files' names before one has a picture or a file. `media.carousel` and `media.gallery` name a
+    picture that opens larger without a link, since it goes to no page. A step or picture with no title is called by
+    its place in the list on the page alone.
 - **A form's choices from a collection.** A site kit can connect a list to a collection (`listSources`), but not a form
   question's choices: the pinned [theme content reader](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/theme-content.ts#L246)
   drops `choiceSources` ([siteorigin/studio#7041](https://github.com/siteorigin/studio/issues/7041)). Gather Catering's

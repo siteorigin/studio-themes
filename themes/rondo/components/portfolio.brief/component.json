@@ -499,6 +499,173 @@
 			}
 		}
 	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "story",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "body",
+									"tag": "div",
+									"when": {
+										"$prop": "body"
+									},
+									"children": [
+										{
+											"kind": "rich",
+											"id": "md-body",
+											"text": {
+												"$prop": "body"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "evidence",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "slot",
+											"id": "md-story",
+											"slot": "story"
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "credits",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "facts",
+									"tag": "ul",
+									"when": {
+										"$prop": "items"
+									},
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "item",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "label",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "value",
+															"tag": "span",
+															"when": {
+																"$item": "value"
+															},
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-value-link",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "value"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$item": "link"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-value",
+																	"tag": "span",
+																	"text": {
+																		"$item": "value"
+																	},
+																	"unless": {
+																		"$item": "link"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "extra",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "slot",
+											"id": "md-credits",
+											"slot": "credits"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
 	"paint": {
 		"tag": "section",
 		"classes": [
@@ -705,5 +872,8 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "60ec16b23538ee6a6d69d65adf4162a7d658742c665972e2c2f5b05997ded59b"
 	}
 }

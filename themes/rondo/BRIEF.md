@@ -122,7 +122,17 @@ Past the Home each kit is arranged for its trade, and no two open, tell or close
 
 Each kit has a closing it mostly uses: Form & Signal the violet field, stepped or straight; Good Measure a lime strip that says how long the call is and ends in its button; Alex Rowan the vermilion back cover, with the address to write to at display size; Frame Current a still seen whole with the ask climbing into it, or a plain line, over a credits footer; Gathered Days a photograph, the emerald field or a plain line, over a footer tied with a ribbon. A picture an owner removes takes its frame, number and offset with it: rows and openings become words under a rule.
 
+An owner's edits hold the arrangement: at Form & Signal a project whose mark is a wordmark is set to **Show the whole mark**, and the mark stands whole on a tint of its own step, in the stair on Home, on Work and on its case, where a square one still fills its step to the edge. Fit, Background and Corners on the canvas are set for every mark of the stair together, since the projects fill it. The stair is the four oldest projects by date and Selected work the three newest, so a new project joins Selected work and Work, and takes a step only when it is dated before one of those four. The bag beside the stair is a picture of its own. **Credits** on a project run under its client, in the same column. A long project name takes a smaller size in a print's margin before it breaks a word.
+
 Not to bring back: a contact form written as a letter, or a phone layout that drops the opening's idea. Add no more clock times at display size, small labels over headings that explain themselves, or pairs of matching buttons.
+
+## Make it my own
+
+What each section says Studio can rebuild as a design of the owner's own (`rebuildReview` in its `component.json`; `npm run check:rebuild -- dist/packs/rondo` lists them with the reasons). A design has no script and can't place an item by its order, so it can't keep a stair.
+
+- **Offered, 8:** `content.media`, `content.text`, `tabs.showcase`, `data.table`, `portfolio.brief`, `media.map`, `media.embed`, `cta.banner`.
+- **Kept in code, 38:** every opening (type sized to its words, a picture that turns or folds), everything that climbs or steps by its place in a list, what a visitor works (the ticker, the checklist, the comparison, the search), what is grouped or worked out from the owner's words, and `layout.section` and `layout.split`, which have more options than a design can.
+- **Never offered by Studio, 30:** the shell, forms, players, store sections, blocks, and lists of pages and posts.
 
 ## Fonts
 

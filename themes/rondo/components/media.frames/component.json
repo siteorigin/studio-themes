@@ -411,5 +411,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "1b346a831cbdab3584317a9a992a2ad1712bf6cf26fe73a1ecc822b096ed64ac",
+		"refused": "draws each crop, and its guide on the whole picture, from the shape you give it, which a design of your own can’t work out."
 	}
 }

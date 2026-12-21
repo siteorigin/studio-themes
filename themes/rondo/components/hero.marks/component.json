@@ -81,6 +81,12 @@
 						"alt": ""
 					}
 				},
+				"whole": {
+					"type": "boolean",
+					"label": "Show the whole mark",
+					"default": false,
+					"description": "For a wordmark, or any mark that is not square. It stands whole on a square of a quiet ground, instead of being cropped to fill it. To match the ground to the artwork, set the Mark part’s Background."
+				},
 				"link": {
 					"type": "link",
 					"label": "Link",
@@ -212,6 +218,44 @@
 									"when": {
 										"$prop": "heading"
 									}
+								},
+								{
+									"kind": "element",
+									"id": "stair",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-marks",
+											"list": "marks",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-step",
+													"tag": "li",
+													"when": {
+														"$item": "image"
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-mark",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "label"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
 								}
 							]
 						},
@@ -240,6 +284,20 @@
 							},
 							"when": {
 								"$prop": "note"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "actionLabel"
 							}
 						}
 					]
@@ -318,6 +376,7 @@
 			"label": "Mark",
 			"list": "marks",
 			"styleControls": [
+				"background",
 				"borderRadius",
 				"objectFit",
 				"objectPosition"
@@ -621,5 +680,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "16d60e5764f5b79d560609705e1fd592a9ed9c1dcfe3cd36887f589ff21489e4",
+		"refused": "grows each mark from the last and fits the closing picture by its shape and file type, which a design of your own can’t work out."
 	}
 }

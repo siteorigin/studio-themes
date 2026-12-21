@@ -374,7 +374,7 @@
 												},
 												{
 													"kind": "link",
-													"id": "md-link",
+													"id": "cardAction",
 													"link": {
 														"$item": "link"
 													},
@@ -868,5 +868,9 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "09c5d48b17d69284694dc5a6fe41cd39f82c34b552b1f354f0c397942c8d8eb0",
+		"refused": "tells a photograph from a logo by its shape and lays out its stair by how many services show, which a design of your own can’t work out."
 	}
 }
