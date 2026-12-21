@@ -11,6 +11,9 @@ import { NO_LINK, type NavLink, shellFor, choices, paragraph, facts, projectFiel
 /** The project the opening picture comes from, which its caption leads to. */
 const COLD_WATER = 'en_mullioncoldwater';
 
+/** The series the Prints page opens on, which that picture's caption leads to. */
+const LOW_WATER = 'en_mullionlowwater';
+
 const DESCRIPTION = '{siteName} photographs people and the places where they work, in natural light on the north coast.';
 
 const NAV: NavLink[] = [['Work', collectionLink('work')], ['Services', pageLink('services')], ['Before a session', pageLink('before'), 'sub'], ['Prints', pageLink('prints'), 'sub'], ['About', pageLink('about')], ['Contact', pageLink('contact')]];
@@ -246,7 +249,9 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           heading: 'Prints on cotton paper',
           lead: 'Choose a picture from your private gallery or a view from Low Water. Mira makes each print to order, with a margin of bare paper all the way round.',
           image: sampleImage('ph-estuary-pano'),
-          caption: 'Last light, from Low Water',
+          captionTitle: 'Low Water',
+          captionLink: entryLink(LOW_WATER),
+          caption: 'Last light on the estuary',
           showRule: false
         }, { variant: { layout: 'picture' }, overrides: { root: { base: { paddingBlockStart: tok('space.opening') } } } }),
         b.place('pricing.editions', {
@@ -495,7 +500,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             },
             body: 'I’d set up for a picture of the counter. In the reflection on the coffee machine I saw the door swing open behind me.'
           },
-          {
+          entry(LOW_WATER, {
             title: 'Low Water',
             terms: { categories: ['landscape'] },
             publishedAt: '2026-06-20',
@@ -518,7 +523,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               ])
             },
             body: 'I walk out as far as the mud allows and take a picture looking back. There are days when the whole distance between one season and the next is a few steps.\n\nPrints are made to order on matte cotton paper.'
-          },
+          }),
           entry(COLD_WATER, {
             title: 'Cold Water',
             terms: { categories: ['portrait'] },

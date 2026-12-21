@@ -9,6 +9,7 @@
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
@@ -20,6 +21,8 @@
 		showRule = true,
 		image = undefined,
 		imageFit = 'whole',
+		captionTitle = '',
+		captionLink = null,
 		caption = '',
 		variant_layout = 'default',
 		variant_tone = 'default',
@@ -72,8 +75,11 @@
 				<div class="intro__frame">
 					<SoImage {image} eager={so_eager} sizes="100vw" class={['intro__picture', so_o?.picture]} />
 				</div>
-				{#if has(image) && has(caption)}
-					<figcaption class={['intro__caption', so_o?.caption]} data-so-text={so_text?.('caption')}>{caption}</figcaption>
+				{#if has(image) && (has(captionTitle) || has(caption))}
+					<figcaption class={['intro__caption', so_o?.label]}>
+						{#if has(captionTitle)}<SoLink data-so-text={so_text?.('captionTitle')} link={captionLink} appearance="plain" class={['intro__work', so_o?.captionTitle]}>{captionTitle}</SoLink>{/if}
+						{#if has(caption)}<span data-so-text={so_text?.('caption')} class={['intro__note', so_o?.caption]}>{caption}</span>{/if}
+					</figcaption>
 				{/if}
 			</figure>
 		{/if}
@@ -173,7 +179,12 @@
 	:where(.intro__figure--crop) :global(.intro__picture) {
 		object-fit: cover;
 	}
+	/* The label: the work's name in the page's ink, a link when it leads somewhere, then what it is in the quiet one. */
 	.intro__caption {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0 var(--so-space-md);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -181,6 +192,46 @@
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--intro-muted);
 		text-wrap: pretty;
+	}
+	/* The room above a linked name is the link's own, so the words stand where an unlinked caption's do. */
+	.intro__caption:where(:has(:global(a.intro__work))) {
+		margin-block-start: calc(-1 * var(--so-space-xs));
+	}
+	:where(.intro__caption) :global(.intro__work) {
+		font-size: 1.0714em;
+		font-weight: var(--so-text-button-weight);
+		color: var(--so-surface-ink, var(--so-color-text));
+	}
+	:where(.intro--tone-inverse .intro__caption) :global(.intro__work) {
+		color: var(--so-color-on-inverse);
+	}
+	/* The arrow stays with the last word if the name wraps, outside the hover underline, in room the link keeps for it. */
+	:where(.intro__caption) :global(.intro__work:where(a)) {
+		display: inline-block;
+		align-content: center;
+		min-width: min(100%, 44px);
+		min-height: 44px;
+		max-width: 100%;
+		padding-inline-end: calc(var(--so-space-xs) + 1em);
+	}
+	:where(.intro__caption) :global(.intro__work:where(a))::after {
+		content: '→';
+		content: '→' / '';
+		display: inline-block;
+		contain: inline-size;
+		white-space: nowrap;
+		text-indent: var(--so-space-xs);
+	}
+	:where(.intro__caption) :global(.intro__work:where(a:dir(rtl)))::after {
+		content: '←';
+		content: '←' / '';
+	}
+	@media (hover: hover) {
+		:where(.intro__caption) :global(.intro__work:where(a:hover)) {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.25em;
+		}
 	}
 
 	/* The Copy part: a column on a phone (or in a narrow column), title first; from 42rem wide the site's twelve columns, the title across the

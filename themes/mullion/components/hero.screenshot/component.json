@@ -373,15 +373,36 @@
 									"tag": "figcaption",
 									"children": [
 										{
-											"kind": "link",
+											"kind": "element",
 											"id": "captionTitle",
-											"link": {
-												"$prop": "captionLink"
-											},
-											"label": {
-												"$prop": "captionTitle"
-											},
-											"appearance": "plain",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "link",
+													"id": "md-work-link",
+													"link": {
+														"$prop": "captionLink"
+													},
+													"label": {
+														"$prop": "captionTitle"
+													},
+													"appearance": "plain",
+													"when": {
+														"$prop": "captionLink"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-work",
+													"tag": "span",
+													"text": {
+														"$prop": "captionTitle"
+													},
+													"unless": {
+														"$prop": "captionLink"
+													}
+												}
+											],
 											"when": {
 												"$prop": "captionTitle"
 											}
