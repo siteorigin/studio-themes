@@ -234,6 +234,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "1d66084722da8b97a31c1dc1e859cd413ec25c5dacd8cec83ab0276ec32c3e6e"
+		"implementation": "1d66084722da8b97a31c1dc1e859cd413ec25c5dacd8cec83ab0276ec32c3e6e",
+		"refused": "has six sets of options for its background, spacing, width, height, position and frame, more than a design of your own can have."
 	}
 }

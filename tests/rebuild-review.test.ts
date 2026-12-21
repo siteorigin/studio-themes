@@ -108,8 +108,7 @@ const VERDICTS: Record<string, { offered: string[]; refused: string[] }> = {
     offered: [
       'hero.centered', 'hero.screenshot', 'features.grid', 'content.media',
       'features.alternating', 'tabs.showcase', 'content.text', 'stats.row',
-      'media.gallery', 'media.carousel', 'media.map', 'media.embed', 'contact.details', 'layout.section',
-      'layout.split', 'info.panel'
+      'media.gallery', 'media.carousel', 'media.map', 'media.embed', 'contact.details', 'info.panel'
     ],
     refused: [
       'hero.split', 'hero.bands', 'hero.activities', 'hero.footprints', 'hero.shelves', 'hero.clock',
@@ -117,7 +116,7 @@ const VERDICTS: Record<string, { offered: string[]; refused: string[] }> = {
       'hero.circle', 'intro.page', 'logos.strip', 'features.bento', 'content.steps-media', 'content.schedule',
       'content.steps', 'content.checklist', 'content.story', 'content.wall', 'content.worked', 'testimonials.grid', 'team.grid',
       'pricing.plans', 'pricing.toggle', 'pricing.compare', 'pricing.menu', 'data.table', 'faq.list', 'cta.banner',
-      'contact.arrival', 'contact.hours', 'site.search', 'routes.audience', 'routes.doors', 'routes.growing'
+      'contact.arrival', 'contact.hours', 'site.search', 'layout.section', 'layout.split', 'routes.audience', 'routes.doors', 'routes.growing'
     ]
   }
 };
