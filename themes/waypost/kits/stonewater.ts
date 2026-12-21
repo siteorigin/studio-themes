@@ -204,12 +204,12 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           note: 'Thursday to Sunday, 10am to 4pm, if it is dry.',
           image: sampleImage('sr-chalk')
         }),
-        // Then all four, a choice away from each other and all at one scale.
+        // Then all of them, a choice away from each other and all at one scale.
         listFrom(
           b,
           b.place('hero.plans', {
             eyebrow: '',
-            heading: 'Four homes, drawn to one scale',
+            heading: 'The homes, drawn to one scale',
             headingLevel: 'h2',
             lead: 'Choose one to see its plan. The larger the drawing, the larger the home.',
             homes: [],
@@ -309,7 +309,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
         // The four homes on one drawing, at one scale: what 54 m² is beside 117 m², before any of them is read about. The
         // drawing is on the page's own ground and is always shown whole, so no edge of it is cut and no home is resized.
         b.place('hero.split', {
-          eyebrow: 'Homes', heading: 'Four homes, one scale', headingLevel: 'h1', lead: 'Side by side, so you can see what each size means. Drawings are illustrative and prices are on request.',
+          eyebrow: 'Homes', heading: 'The homes, at one scale', headingLevel: 'h1', lead: 'Side by side, so you can see what each size means. Drawings are illustrative and prices are on request.',
           image: sampleImage('sr-homes-scale'), primaryLabel: 'Ask about a home', primaryLink: pageLink('book'), secondaryLabel: ''
         }, { overrides: { container: { base: { 'var:copyShare': 4 } }, figure: { base: { aspectRatio: '7/5' } }, media: { base: { objectFit: 'contain' } } } }),
         listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h2', lead: '', columns: '2', cardCue: 'See the home and plan', imageLabel: 'Illustrative rendering', factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside', leadWith: 'plan' }, { variant: { layout: 'rows' } }), 'homes', { fields: PLAN_CARD_FIELDS }),
