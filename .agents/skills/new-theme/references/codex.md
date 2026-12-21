@@ -105,13 +105,15 @@ the gate.
 > - `synthesis-on-pool`: every value settled since the last approval was measured on pool sites at 1280 and 390, and
 >   its recorded range supports the value, or the decision gives the brief's reason for going outside it, or the brief
 >   itself settles the value and the decision says so, or DESIGN.md sets a range to design to for that role (not §7's
->   wider limits), the decision names it, and each rendered page measures inside it or is listed under the Decisions
->   table as not there yet. A value the author's notes call wrong is never settled by a range alone.
+>   wider limits), the decision names it and the value sits inside it. A value the author's notes call wrong is never
+>   settled by a range alone. A page that doesn't keep a settled value may be listed under the Decisions table at A2,
+>   and none may be left unmet there at B.
 > - `values-in-usage-map`: every value that changed in the theme's code since the last approval has its Decisions row
 >   changed in the same range, and no value was settled anywhere else (a commit message, a component comment alone, a
 >   chat-only choice the notes record). A component, kit or style variation may instead be brought to a usage-map row
 >   exactly as Gate A2 approved it: the finding, or the list under the Decisions table, names the row, the file and
->   the measurement before and after, and the role and value are the row's. A changed token always needs its row changed.
+>   the measurement before and after, and the role and value are the row's. A changed base token always
+>   needs its row changed.
 > - `apply-follows-findings`: every file the round's `apply` step changed follows from one of the round's findings and
 >   its decision (`git diff --stat` across the apply commits against the Findings table's Change column); nothing else
 >   was changed on the way.

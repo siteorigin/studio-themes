@@ -78,23 +78,23 @@ seeing its pages. It still goes through A1, then A2, then B. Most of what those 
 `run-state` goes from A1 to `foundations` without the scaffold.
 
 1. **Start with no approvals:** `npm run run-state -- start <id>`. Publishing a theme doesn't approve its brief, and
-   nor does a specification the author accepted before there were pages to see. A1 is asked either way, for the
-   reference pool. If the theme's records give the author's own A1, with its date and commit, keep it with
-   `start <id> --at foundations --approved A1=<sha>`. That run opens at A1, so do step 2 there. Adopt a recorded A2 as
-   well ([run state](../SKILL.md#run-state)) only if the foundations and usage map are still as it approved them. If
-   they moved, that run goes from A1 straight to A2, with no step in which to correct them.
+   nor does a specification the author accepted before there were pages to see. Start the same way when the records do
+   give the author's own A1 or A2, and leave out `--approved`: A1 is asked again anyway, for the reference pool, and an
+   adopted A2 that has moved goes from A1 straight back to A2, with no step in which to correct the map.
 2. **At `brief`, make the records true.** Correct the brief where the theme has moved away from it. List A1, A2 and B
    as pending in its `## Progress`, adding that section if there is none. An earlier approval stays only as history,
    wherever the brief states it: the author's own with its date and commit, a specification as a specification.
-   `REVIEW.md` can't change at this step. If it claims an approval too, correct it at A1, before the packet. Then build
-   [the pool](#the-pool-built-from-the-brief).
+   Then build [the pool](#the-pool-built-from-the-brief). `REVIEW.md` can't change until the run is at A1. If it claims
+   an approval or leaves a value open, correct it there, before the packet: an open row says what ships until step 3
+   settles it.
 3. **At `foundations`, seed the usage map from the theme as it ships.** Measure every kit's home at 1280, 768 and 360
    with `measure.mjs`, and a page or showcase section for each role no home has, such as prose or a form. Count
-   [line lengths](../../theme-design/references/captures.md#check-line-length-by-role) from a capture at 1280 and 390,
-   since `measure.mjs` gives only pixel widths. Write each relation in [the usage map](foundations.md#the-usage-map) as
-   a row, with `Seeded, <commit>` in its From cell. Rows `REVIEW.md` already has keep their IDs. That a value ships is
-   not a reason for it: each row gives the brief's reason or the range DESIGN.md sets for that role, and a value with
-   neither is settled by [reference synthesis](#step-4-reference-synthesis) before A2.
+   [line lengths](../../theme-design/references/captures.md#check-line-length-by-role) from a capture of every kit page
+   at 1280 and 390, since `measure.mjs` gives only pixel widths. Write each relation in
+   [the usage map](foundations.md#the-usage-map) as a row, with `Seeded, <commit>` in its From cell. Rows `REVIEW.md`
+   already has keep their IDs. That a value ships is not a reason for it: each row gives the brief's reason or the range
+   DESIGN.md sets for that role, and a value with neither is settled by
+   [reference synthesis](#step-4-reference-synthesis) before A2.
 4. **Settle the rule even where the theme doesn't keep it yet.** The base tokens, fonts, contrast pairs, base CSS and
    default motion change in this step, and the row says what shipped. A component, kit or style variation can't change
    until `components`, after A2. List each one under the Decisions table, where the author sees it with the map: the
@@ -105,9 +105,9 @@ seeing its pages. It still goes through A1, then A2, then B. Most of what those 
    against a map they have seen. Starting at B isn't possible: its packet fails until A1 and A2 are approved. Keep notes
    the author gave earlier in `.tmp/new-theme/<id>/` and add them to the round that A2's Change opens. If the author
    approves A2, open the round from the next step with `npm run run-state -- next <id> notes`.
-6. **Go on to B.** `components`, `content` and `review` change only what the map and the notes ask for. Measure each
-   listed page again before B. At handover the theme keeps its registration and launch date, and a
-   [release](../../release/SKILL.md) raises its version.
+6. **Go on to B.** `components` and `content` change only what the map and the notes ask for. Measure each listed page
+   again, so none is left unmet at B. At handover the theme keeps its registration and launch date. Its version rises
+   with the next [release](../../release/SKILL.md), after the run.
 
 A review that began before run state starts the same way, and its rounds keep their numbers. Its last round needs its
 Findings table before A1's packet passes.

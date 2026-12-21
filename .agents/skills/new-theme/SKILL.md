@@ -40,7 +40,7 @@ One theme can have many reviewed surfaces without opening a PR for each.
 - **Single stage** runs only that stage or family. Check its prerequisites against the actual branch.
   Name a missing prerequisite if it blocks the stage. A spec the author approved can supply A1.
   Do not manufacture missing records or silently redo accepted work.
-- **A published theme's owner review** starts at A1 with no approvals, unless its records give the author's own.
+- **A published theme's owner review** starts with `npm run run-state -- start <id>` and no adopted approvals.
   Follow [Reviewing a published theme](references/owner-review.md#reviewing-a-published-theme) for the brief,
   the usage map and the order of the gates.
 
