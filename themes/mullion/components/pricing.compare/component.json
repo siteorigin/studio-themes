@@ -979,5 +979,9 @@
 				"note": "Every dog gets a quiet room and a break between stages."
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "a4facc8b5986220d743790f7b3810f7a6c328f94332c90c03ecca0b7886ccbec",
+		"refused": "builds its comparison from the plans and features, and lets visitors show only the differences, which a design of your own can’t reproduce."
+	}
 }

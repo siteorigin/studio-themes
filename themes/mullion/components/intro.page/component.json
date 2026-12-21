@@ -134,6 +134,42 @@
 				}
 			]
 		},
+		"captionTitle": {
+			"type": "string",
+			"label": "Work title",
+			"maxLength": 144,
+			"default": "",
+			"description": "The name of the pictured work, at the start of its caption.",
+			"group": "Picture",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "picture"
+					}
+				}
+			]
+		},
+		"captionLink": {
+			"type": "link",
+			"label": "Work link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Where the work's name leads, such as its own page.",
+			"group": "Picture",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "picture"
+					}
+				}
+			]
+		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
@@ -157,9 +193,29 @@
 		"heading",
 		"lead",
 		"image",
+		"captionTitle",
 		"caption"
 	],
 	"shownWhen": {
+		"captionTitle": {
+			"variant": {
+				"layout": [
+					"picture"
+				]
+			},
+			"has": [
+				"image"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"figure",
+					"label",
+					"captionTitle"
+				]
+			]
+		},
 		"caption": {
 			"variant": {
 				"layout": [
@@ -174,6 +230,7 @@
 					"root",
 					"container",
 					"figure",
+					"label",
 					"caption"
 				]
 			]
@@ -199,15 +256,57 @@
 							"tag": "figure",
 							"children": [
 								{
-									"kind": "text",
-									"id": "caption",
+									"kind": "element",
+									"id": "label",
 									"tag": "figcaption",
-									"text": {
-										"$prop": "caption"
-									},
-									"when": {
-										"$prop": "caption"
-									}
+									"children": [
+										{
+											"kind": "element",
+											"id": "captionTitle",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "link",
+													"id": "md-work-link",
+													"link": {
+														"$prop": "captionLink"
+													},
+													"label": {
+														"$prop": "captionTitle"
+													},
+													"appearance": "plain",
+													"when": {
+														"$prop": "captionLink"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-work",
+													"tag": "span",
+													"text": {
+														"$prop": "captionTitle"
+													},
+													"unless": {
+														"$prop": "captionLink"
+													}
+												}
+											],
+											"when": {
+												"$prop": "captionTitle"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "caption",
+											"tag": "span",
+											"text": {
+												"$prop": "caption"
+											},
+											"when": {
+												"$prop": "caption"
+											}
+										}
+									]
 								}
 							],
 							"when": {
@@ -412,6 +511,21 @@
 				"transitionEasing"
 			]
 		},
+		"label": {
+			"nodeId": "label",
+			"label": "Caption line",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"captionTitle": {
+			"nodeId": "captionTitle",
+			"label": "Work title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"caption": {
 			"nodeId": "caption",
 			"label": "Picture caption",
@@ -479,5 +593,9 @@
 				"lead": "Illustrations for books, magazines and walls, drawn and painted by hand."
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "1cf230be3d791ed740a50e3fc6b14d9bd6df9547b7b3ce1403822adb0cd8a3e8",
+		"refused": "shows breadcrumbs that follow where each page sits in the site, which a design of your own can’t reproduce."
+	}
 }

@@ -6,7 +6,7 @@
 	 * take more columns (its split), and stand at the end with Picture first.
 	 *
 	 * A second picture hangs beside the first as a pair: the first keeps the larger share, the second stands on the
-	 * same line, smaller, with its own caption. An upright picture or a panorama alone keeps its own shape. On a mat,
+	 * same line, smaller, with its own caption, its work's title a link of its own. An upright picture or a panorama alone keeps its own shape. On a mat,
 	 * the work is shown whole in the middle of a field of the theme's mat colour, uncropped.
 	 *
 	 * Edge to edge, the plate leaves the page's margin on its own side and starts right under the header, the caption
@@ -41,6 +41,8 @@
 		captionLink = null,
 		caption = 'Corner House, garden elevation.',
 		detail = { src: null, alt: '' },
+		detailTitle = '',
+		detailLink = null,
 		detailCaption = '',
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -153,7 +155,12 @@
 							<div class={['hero__figure', 'hero__figure--detail', so_o?.detailFigure]}>
 								<SoImage image={detail} eager={so_eager} sizes={`${cropped(detail, 5 / 6, '(min-width: 1024px) 440px, (min-width: 768px) 42vw')}, ${cropped(detail, 5 / 6, '50vw')}`} class={['hero__media', so_o?.detailMedia]} />
 							</div>
-							{#if has(detailCaption)}<figcaption data-so-text={so_text?.('detailCaption')} class={['hero__caption', 'hero__caption--detail', so_o?.detailCaption]}>{detailCaption}</figcaption>{/if}
+							{#if has(detailTitle) || has(detailCaption)}
+								<figcaption class={['hero__caption', 'hero__caption--detail', so_o?.detailLabel]}>
+									{#if has(detailTitle)}<SoLink data-so-text={so_text?.('detailTitle')} link={detailLink} appearance="plain" class={['hero__work', so_o?.detailTitle]}>{detailTitle}</SoLink>{/if}
+									{#if has(detailCaption)}<span data-so-text={so_text?.('detailCaption')} class={['hero__detail-note', so_o?.detailCaption]}>{detailCaption}</span>{/if}
+								</figcaption>
+							{/if}
 						</figure>
 					{/if}
 				</div>

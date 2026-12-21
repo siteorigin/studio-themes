@@ -88,6 +88,20 @@ const VERDICTS: Record<string, { offered: string[]; refused: string[] }> = {
       'pricing.compare', 'pricing.menu', 'data.table', 'faq.list', 'content.changelog', 'media.gallery',
       'contact.details', 'site.search'
     ]
+  },
+  mullion: {
+    offered: [
+      'hero.centered', 'hero.screenshot', 'logos.strip', 'features.grid', 'features.bento', 'content.media',
+      'features.alternating', 'tabs.showcase', 'content.steps', 'content.text', 'stats.row', 'team.grid',
+      'data.table', 'media.carousel', 'media.map', 'media.embed', 'cta.banner', 'contact.details', 'layout.section',
+      'layout.split', 'media.room'
+    ],
+    refused: [
+      'hero.split', 'hero.strip', 'intro.page', 'content.steps-media', 'content.schedule', 'content.checklist',
+      'testimonials.grid', 'pricing.plans', 'pricing.toggle', 'pricing.compare', 'pricing.menu', 'pricing.editions',
+      'faq.list', 'media.gallery', 'media.proofs', 'media.detail', 'media.mount', 'site.search', 'media.wall',
+      'media.finishes', 'media.work', 'media.sequel'
+    ]
   }
 };
 const READ = Object.keys(VERDICTS);
@@ -186,7 +200,9 @@ describe('Make it my own reviews', () => {
     ['stator', 'hero.split', 'a space more in its markup', (c) => ({ source: c.source!.replace('</section>', '</section> ') })],
     ['stator', 'hero.split', 'another default', (c) => ({ properties: { ...c.properties, heading: { ...c.properties.heading, default: 'Another heading' } as ComponentDefinition['properties'][string] } })],
     ['stator', 'hero.split', 'no outline', () => ({ outline: undefined })],
-    ['stator', 'hero.install', 'a space more, though it is refused', (c) => ({ source: `${c.source} ` })]
+    ['stator', 'hero.install', 'a space more, though it is refused', (c) => ({ source: `${c.source} ` })],
+    ['mullion', 'cta.banner', 'other code', (c) => ({ source: `${c.source}\n<!-- changed -->` })],
+    ['mullion', 'content.text', 'another property', (c) => ({ properties: { ...c.properties, added: { type: 'string', label: 'Added', default: '' } } })]
   ])('stop holding once %s %s has %s', (id, componentId, _what, change) => {
     const pack = changed(id, componentId, change);
     const now = rebuildRows(pack).find((r) => r.componentId === componentId)!;
@@ -213,7 +229,8 @@ describe('Make it my own reviews', () => {
   it.each([
     ['octavo', 'blog.posts'],
     ['cruet', 'contact.form'],
-    ['stator', 'shell.header']
+    ['stator', 'shell.header'],
+    ['mullion', 'shell.header']
   ])('can’t say that %s offers %s', (id, componentId) => {
     expect(rebuildExclusion(packs.get(id)!.components.find((c) => c.componentId === componentId)!)).toBeTruthy();
     expect(rebuildReviewsUnheld(changed(id, componentId, (c) => ({ rebuildReview: { implementation: rebuildImplementation(c) } })))).toEqual([

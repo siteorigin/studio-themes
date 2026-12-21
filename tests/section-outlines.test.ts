@@ -57,8 +57,9 @@ const HELD: Record<string, string[]> = {
     'team.grid',
     'contact.details'
   ],
-  // Plans repeated as list items, each titled one level below the section's heading, with its own button.
-  mullion: ['pricing.plans'],
+  // Plans repeated as list items, each titled one level below the section's heading, with its own button; and pictures
+  // whose captions name a work, as a link where the work has a page.
+  mullion: ['pricing.plans', 'hero.split', 'intro.page'],
   // Facts in rows, and the words the outline holds itself for a fact with no value.
   purlin: ['block.facts'],
   // A guide whose panels a visitor chooses, the first shown as the page opens; a block in a slot, after two buttons.
@@ -107,6 +108,14 @@ type Settings = Record<string, unknown>;
 const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => boolean }> = {
   'broadsheet / hero.split / wide-no-image / caption: the page shows it, the outline does not':
     'the stylesheet hides the figure, its caption with it, while it holds no picture, as the outline does',
+  'mullion / hero.split / pair-after-switch / detailTitle: the outline shows it, the page does not':
+    'the second picture is kept while a layout without one is chosen, and an outline cannot read the layout',
+  'mullion / hero.split / pair-after-switch / detailCaption: the outline shows it, the page does not':
+    'the second picture is kept while a layout without one is chosen, and an outline cannot read the layout',
+  'mullion / intro.page / title-after-switch / captionTitle: the outline shows it, the page does not':
+    'the picture is kept while a layout without one is chosen, and an outline cannot read the layout',
+  'mullion / intro.page / title-after-switch / caption: the outline shows it, the page does not':
+    'the picture is kept while a layout without one is chosen, and an outline cannot read the layout',
   'stator / hero.screenshot / * / frameTitle: the page shows it, the outline does not': {
     why: 'the title of the window drawn around the picture is decoration, which an outline leaves out',
     when: (set) => set.frame !== 'plain'
@@ -329,6 +338,20 @@ describe('section outlines read as their sections render', () => {
     expect([...page('', '').fields]).toEqual(['heading', 'lead']);
     expect([...page('', ' hidden=""').fields]).toEqual(['heading', 'lead']);
     expect(page(' hidden=""', '')).toMatchObject({ marked: [], runs: [] });
+  });
+
+  // Sections whose other cases differ in ways the outline cannot say, held for what each of these cases hides.
+  it.each([
+    ['content.pages', 'whole-prints', 'items.description', 'its descriptions are turned off'],
+    ['media.detail', 'missing-image', 'caption', 'there is no picture for it'],
+    ['faq.list', 'unfinished-answers', 'items.question', 'an answer or a question is not written yet'],
+    ['blog.posts', 'no-matches', 'lead', 'the empty note stands in its place'],
+    ['hero.screenshot', 'named-caption', 'captionTitle', 'the work has no page, and its name still shows']
+  ])('mullion %s %s leaves %s as the page has it: %s', async (id, name, field) => {
+    const project = outlineProject(root, packs.get('mullion')!, [id]);
+    expect(project.cases.map((c) => c.name)).toContain(name);
+    const lines = (await outlineFindings('mullion', project)).map(findingLine);
+    expect(lines.filter((l) => l.startsWith(`mullion / ${id} / ${name} / ${field}: the `) && !l.includes('puts it in'))).toEqual([]);
   });
 
   it('reads the words the Markdown copy writes, in its order', () => {

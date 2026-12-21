@@ -187,6 +187,56 @@
 				}
 			]
 		},
+		"detailTitle": {
+			"type": "string",
+			"label": "Second work title",
+			"maxLength": 144,
+			"default": "",
+			"description": "The name of the work in the second picture, at the start of its caption.",
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-start"
+					}
+				}
+			]
+		},
+		"detailLink": {
+			"type": "link",
+			"label": "Second work link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Where the second work's name leads, such as its own page.",
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-start"
+					}
+				}
+			]
+		},
 		"detailCaption": {
 			"type": "string",
 			"label": "Second caption",
@@ -222,6 +272,7 @@
 		"captionTitle",
 		"caption",
 		"detail",
+		"detailTitle",
 		"detailCaption"
 	],
 	"shownWhen": {
@@ -279,6 +330,28 @@
 				]
 			]
 		},
+		"detailTitle": {
+			"variant": {
+				"layout": [
+					"default",
+					"media-start"
+				]
+			},
+			"has": [
+				"detail",
+				"image"
+			],
+			"parts": [
+				[
+					"root",
+					"measure",
+					"container",
+					"plate",
+					"detailLabel",
+					"detailTitle"
+				]
+			]
+		},
 		"detailCaption": {
 			"variant": {
 				"layout": [
@@ -296,6 +369,7 @@
 					"measure",
 					"container",
 					"plate",
+					"detailLabel",
 					"detailCaption"
 				]
 			]
@@ -404,15 +478,36 @@
 													"tag": "figcaption",
 													"children": [
 														{
-															"kind": "link",
+															"kind": "element",
 															"id": "captionTitle",
-															"link": {
-																"$prop": "captionLink"
-															},
-															"label": {
-																"$prop": "captionTitle"
-															},
-															"appearance": "plain",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-work-link",
+																	"link": {
+																		"$prop": "captionLink"
+																	},
+																	"label": {
+																		"$prop": "captionTitle"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$prop": "captionLink"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-work",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "captionTitle"
+																	},
+																	"unless": {
+																		"$prop": "captionLink"
+																	}
+																}
+															],
 															"when": {
 																"$prop": "captionTitle"
 															}
@@ -438,15 +533,57 @@
 											"tag": "figure",
 											"children": [
 												{
-													"kind": "text",
-													"id": "detailCaption",
+													"kind": "element",
+													"id": "detailLabel",
 													"tag": "figcaption",
-													"text": {
-														"$prop": "detailCaption"
-													},
-													"when": {
-														"$prop": "detailCaption"
-													}
+													"children": [
+														{
+															"kind": "element",
+															"id": "detailTitle",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-second-link",
+																	"link": {
+																		"$prop": "detailLink"
+																	},
+																	"label": {
+																		"$prop": "detailTitle"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$prop": "detailLink"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-second",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "detailTitle"
+																	},
+																	"unless": {
+																		"$prop": "detailLink"
+																	}
+																}
+															],
+															"when": {
+																"$prop": "detailTitle"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "detailCaption",
+															"tag": "span",
+															"text": {
+																"$prop": "detailCaption"
+															},
+															"when": {
+																"$prop": "detailCaption"
+															}
+														}
+													]
 												}
 											],
 											"when": {
@@ -762,6 +899,21 @@
 				"radius"
 			]
 		},
+		"detailLabel": {
+			"nodeId": "detailLabel",
+			"label": "Second caption line",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"detailTitle": {
+			"nodeId": "detailTitle",
+			"label": "Second work title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"detailCaption": {
 			"nodeId": "detailCaption",
 			"label": "Second caption",
@@ -859,5 +1011,9 @@
 				"caption": "Estuary at first light, 2024."
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "3f8580c901d858cb69419d235828c4e9335daac9e1b049a4a8206637d9839343",
+		"refused": "lays itself out by the shape of its photograph, upright or panoramic, which a design of your own can’t reproduce."
+	}
 }

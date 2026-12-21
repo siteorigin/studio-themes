@@ -416,7 +416,31 @@
 					"tag": "p",
 					"text": {
 						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "items"
 					}
+				},
+				{
+					"kind": "element",
+					"id": "md-lead",
+					"tag": "div",
+					"unless": {
+						"$prop": "items"
+					},
+					"children": [
+						{
+							"kind": "text",
+							"id": "md-lead-alone",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"unless": {
+								"$prop": "emptyNote"
+							}
+						}
+					]
 				},
 				{
 					"kind": "text",
@@ -427,6 +451,9 @@
 					},
 					"when": {
 						"$prop": "emptyNote"
+					},
+					"unless": {
+						"$prop": "items"
 					}
 				},
 				{

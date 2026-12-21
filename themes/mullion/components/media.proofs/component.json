@@ -414,5 +414,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "5991aef02bee9cffe859053bb3df3c569aec3a20a57561162c817bb1cf452d8b",
+		"refused": "lets visitors choose photographs, see only those and copy their references, which a design of your own can’t do."
 	}
 }

@@ -436,5 +436,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "04d9e22b289e1030e47c1de6cba500ed567111ccf89aba66e24b66704ef1bbc5",
+		"refused": "lists its items under a heading for each day as it shows them, which a design of your own can’t reproduce."
 	}
 }

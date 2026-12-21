@@ -868,5 +868,9 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "4dcbe88261faa9cf222171167dd6d1ce27904a7f464bbea3d6644e1b11c88c97",
+		"refused": "hangs a work above furniture at one scale, worked out from their measurements, which a design of your own can’t reproduce."
 	}
 }

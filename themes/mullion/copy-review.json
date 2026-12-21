@@ -12,5 +12,33 @@
 			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it or by the words of its button.",
 			"privacyNotice": "Only ever the notice’s text, under the questions. No part of the form’s sending reads it."
 		}
+	},
+	"hero.split": {
+		"source": "25bf06b8ab341a33de31eca58b7d1cb15e3805a7e23cd061a733666e8f462cd6",
+		"reviewed": {
+			"image": "The picture itself. Its width and height only decide how its frame is set and which size of it is loaded.",
+			"detail": "The second picture itself. Its width and height only decide which size of it is loaded."
+		}
+	},
+	"intro.page": {
+		"source": "a0fcaea6a328611864dd838c630843f7bb3bbfcaacfbdf538e7e42f6b937a297",
+		"reviewed": {
+			"image": "The picture itself. Its width and height only decide the shape of its frame."
+		}
+	},
+	"media.detail": {
+		"source": "d1c819ecc0a9eacf653eae1e64bad7c94de764d610b7e04f333e3deaad818925",
+		"reviewed": {
+			"heading": "The heading’s text, which also names the row of detail buttons to a screen reader.",
+			"caption": "Only ever the caption’s text. It stands inside the picture’s link, whose destination is the picture’s own file.",
+			"details.title": "The words of the detail’s title and of its button. Whether there are any decides if the detail is shown, and its IDs are made from the item’s own.",
+			"details.note": "Only ever the detail’s text. Whether there is any decides if the detail is shown, and its IDs are made from the item’s own."
+		}
+	},
+	"media.gallery": {
+		"source": "cddf1ca77259a9ff0bba554d233ecc5e43956b88dbb4bc78d1aafdeaae322608",
+		"reviewed": {
+			"eyebrow": "Only ever the eyebrow’s text. Whether there is one also decides where the lead starts beside it."
+		}
 	}
 }

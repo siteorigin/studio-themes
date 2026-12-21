@@ -1126,12 +1126,15 @@ describe("Broadsheet's footer", () => {
  */
 describe("Mullion's opening works", () => {
   const entriesOf = (s: ProjectState) => Object.values(s.collections).flatMap((c) => Object.values(c.entries).map((entry) => ({ entry, collection: c })));
-  /** Every placement on every page that names a work in its caption, with the link it gives it. */
+  /** Every picture on every page that names a work in its caption, a pair's second included, with the link it gives it. */
   const captions = (s: ProjectState) =>
     Object.values(s.pages).flatMap((page) =>
       Object.values(page.nodes).flatMap((n) => {
         const props = n.kind === 'instance' ? (n as InstanceNode).props : undefined;
-        return typeof props?.captionTitle === 'string' && props.captionTitle ? [{ page, title: props.captionTitle, link: props.captionLink as LinkValue }] : [];
+        return ([['captionTitle', 'captionLink'], ['detailTitle', 'detailLink']] as const).flatMap(([named, prop]) => {
+          const title = props?.[named];
+          return typeof title === 'string' && title ? [{ page, title, prop, link: props![prop] as LinkValue }] : [];
+        });
       })
     );
   /** The entries Home's Recent work lists, as the generated page hands them to it. */
@@ -1141,21 +1144,21 @@ describe("Mullion's opening works", () => {
   };
 
   it.each([
-    ['mullion-photographer', ['Cold Water']],
+    ['mullion-photographer', ['Cold Water', 'Low Water']],
     ['mullion-architect', ['Meadow House', 'Moor House', 'Moor House', 'Moor House', 'Orchard Pavilion']],
-    ['mullion-interiors', ['Blue Landing']],
+    ['mullion-interiors', ['Blue Landing', 'Reading Room']],
     ['mullion-artist', ['Long Shore', 'Night Garden I', 'The Greenhouse at Night']]
   ] as const)('links each work an opening names to that work’s page in %s', (kit, titles) => {
     const s = createStarterState(kit, 'Harbor Studio', false, 'mullion');
     const files = generateProject(s);
     const named = captions(s).filter((c) => entriesOf(s).some(({ entry }) => entry.title === c.title));
     expect(named.map((c) => c.title).sort(), kit).toEqual([...titles]);
-    for (const { page, title, link } of named) {
+    for (const { page, title, prop, link } of named) {
       const found = entriesOf(s).find(({ entry }) => entry.title === title)!;
       expect(link, `${kit} ${page.route} ${title}`).toEqual({ type: 'entry', target: found.entry.id });
       const route = entryRoute(found.collection, found.entry)!;
       const source = String(files.get(`src/routes${page.route}+page.svelte`));
-      expect(source, `${kit} ${page.route}`).toContain(`captionLink={{"href":"${route}"}}`);
+      expect(source, `${kit} ${page.route}`).toContain(`${prop}={{"href":"${route}"}}`);
     }
   });
 

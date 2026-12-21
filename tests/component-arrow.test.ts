@@ -38,8 +38,10 @@ const FIXTURES: Record<string, Record<string, string[]>> = {
   mullion: {
     'blog.posts': ['sequence', 'sequence-no-pictures'],
     'hero.screenshot': ['linked-caption'],
-    'hero.split': ['linked-caption'],
+    'hero.split': ['linked-caption', 'pair-linked-works'],
+    'intro.page': ['picture-linked-work'],
     'media.carousel': ['links'],
+    'media.detail': ['linked-work'],
     'media.work': ['row']
   },
   pavilion: {

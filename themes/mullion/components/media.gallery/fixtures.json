@@ -2560,7 +2560,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"large": true
 				},
 				{
 					"id": "s-4",
@@ -2783,8 +2784,7 @@
 						"target": ""
 					}
 				}
-			],
-			"pick": 3
+			]
 		},
 		"overrides": {
 			"grid": {
@@ -2838,7 +2838,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"large": true
 				},
 				{
 					"id": "s-4",
@@ -2906,7 +2907,6 @@
 					}
 				}
 			],
-			"pick": 3,
 			"heading": "On the harbour wall",
 			"lead": "Notes from the first afternoon."
 		}
@@ -2932,7 +2932,6 @@
 					}
 				}
 			],
-			"pick": 7,
 			"heading": "The harbour wall"
 		}
 	},
@@ -2954,7 +2953,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"large": true
 				},
 				{
 					"id": "item-2",
@@ -3022,7 +3022,6 @@
 					}
 				}
 			],
-			"pick": 1,
 			"heading": "Small editions"
 		}
 	},
@@ -3108,7 +3107,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"large": true
 				},
 				{
 					"id": "item-4",
@@ -3123,8 +3123,7 @@
 						"target": ""
 					}
 				}
-			],
-			"pick": 3
+			]
 		}
 	},
 	"unlinked": {
@@ -3289,7 +3288,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"large": true
 				},
 				{
 					"id": "s-4",
@@ -3357,8 +3357,125 @@
 					}
 				}
 			],
-			"pick": 3,
 			"heading": "On the harbour wall",
+			"lead": "Notes from the first afternoon.",
+			"sheetCaptions": "viewer"
+		}
+	},
+	"contact-large-moved": {
+		"variants": {
+			"layout": "contact",
+			"tone": "inverse"
+		},
+		"props": {
+			"images": [
+				{
+					"id": "s-1",
+					"image": {
+						"assetId": "@media:ph-sheet-01",
+						"alt": "Two friends, small and far off, walking away along a harbour wall"
+					},
+					"caption": "The end of the harbour wall, an hour before the tide turns.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-2",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "A woman in an indigo jacket holding wind-blown hair out of her face"
+					},
+					"caption": "A break in the clouds.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-4",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Both friends laughing, one of them bent double"
+					},
+					"caption": "Old names cut into the stone, just legible under the lichen.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-5",
+					"image": {
+						"assetId": "@media:ph-sheet-05",
+						"alt": "Two pairs of worn boots on wet stone"
+					},
+					"caption": "Boots, after the walk.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-6",
+					"image": {
+						"assetId": "@media:ph-sheet-06",
+						"alt": "A man in a knitted hat looking straight at the camera"
+					},
+					"caption": "Fraser.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-3",
+					"image": {
+						"assetId": "@media:ph-sheet-03",
+						"alt": "One of the friends from behind, hood up, looking out to sea"
+					},
+					"caption": "The wind picks up.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"large": true
+				},
+				{
+					"id": "s-7",
+					"image": {
+						"assetId": "@media:ph-sheet-07",
+						"alt": "The two friends sitting on the wall with a wide gap between them"
+					},
+					"caption": "A quiet minute, watching the boats leave the harbour.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-8",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Hands around a steel flask, its steam blown sideways"
+					},
+					"caption": "The last cup of tea.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "The large frame, moved to sixth",
 			"lead": "Notes from the first afternoon.",
 			"sheetCaptions": "viewer"
 		}
@@ -3407,7 +3524,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"large": true
 				},
 				{
 					"id": "s-4",
@@ -3475,7 +3593,6 @@
 					}
 				}
 			],
-			"pick": 3,
 			"heading": "On the harbour wall",
 			"lead": "Notes from the first afternoon.",
 			"sheetCaptions": "viewer"
@@ -3572,7 +3689,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"large": true
 				},
 				{
 					"id": "item-3",
@@ -3601,7 +3719,6 @@
 					}
 				}
 			],
-			"pick": 2,
 			"heading": "على الساحل"
 		}
 	}

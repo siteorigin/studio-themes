@@ -70,7 +70,7 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   the heading outline Project health reads name the course or day again on every item.
 - **What an outline can't ask.** An outline's node takes one `when` and one `unless`, and each reads whether a property
   or an item's field has a value. They can't read a layout option, another choice, a heading level, a slot, or whether
-  any row of a list shows or has a link, and a node can't hold two of either. An empty list can be asked about
+  any row of a list shows or has a link, though `shownWhen` can read a layout, and a node can't hold two of either. An empty list can be asked about
   (`when: {"$prop": "items"}`). The smallest change upstream is a condition that compares a choice or a variant with a
   value. No upstream issue is filed yet. The cases the tests hold are listed, with their reasons, in
   [the outline test](../tests/section-outlines.test.ts). So the Markdown copy differs from the page in these:
@@ -88,6 +88,9 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
     and `media.carousel` are read by their heading before they hold a picture, `blog.posts` and `blog.featured` by
     theirs before the site has an entry, and `tabs.showcase` always by its first tab, whichever its Open tab setting
     starts on.
+  - Mullion's `hero.split` second picture and `intro.page` keep a caption, its work's name and its link in a layout that
+    hides them, and they still reach the copy. `faq.list`'s questions are headings on the page in its Columns and Labels
+    layouts, but not in its outline.
 - **A form's choices from a collection.** A site kit can connect a list to a collection (`listSources`), but not a form
   question's choices: the pinned [theme content reader](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/theme-content.ts#L246)
   drops `choiceSources` ([siteorigin/studio#7041](https://github.com/siteorigin/studio/issues/7041)). Gather Catering's

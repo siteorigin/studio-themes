@@ -435,5 +435,8 @@
 				"note": "Commissions open for the spring."
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "20dafb09d21617db00613e4f41ef507463e997d6581569911d6e2602d227d6df"
+	}
 }

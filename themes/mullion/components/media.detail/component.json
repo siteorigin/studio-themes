@@ -99,6 +99,21 @@
 			"label": "Open the original at full size",
 			"description": "The whole picture opens in the image viewer without its guide. The details stay on the page."
 		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Link under the picture",
+			"maxLength": 90,
+			"default": "",
+			"description": "Lead to the project the picture belongs to. The picture itself opens at full size."
+		},
+		"link": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		},
 		"details": {
 			"type": "list",
 			"label": "Details",
@@ -277,9 +292,40 @@
 		"heading",
 		"lead",
 		"caption",
+		"linkLabel",
 		"details.title",
 		"details.note"
 	],
+	"shownWhen": {
+		"linkLabel": [
+			{
+				"has": [
+					"image"
+				],
+				"parts": [
+					[
+						"root",
+						"container",
+						"pair",
+						"plate",
+						"link"
+					]
+				]
+			},
+			{
+				"lacks": [
+					"image"
+				],
+				"parts": [
+					[
+						"root",
+						"container",
+						"link"
+					]
+				]
+			}
+		]
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -353,8 +399,25 @@
 											"when": {
 												"$prop": "caption"
 											}
+										},
+										{
+											"kind": "link",
+											"id": "link",
+											"link": {
+												"$prop": "link"
+											},
+											"label": {
+												"$prop": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "linkLabel"
+											}
 										}
-									]
+									],
+									"when": {
+										"$prop": "image"
+									}
 								},
 								{
 									"kind": "element",
@@ -413,6 +476,30 @@
 											]
 										}
 									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-link",
+							"tag": "div",
+							"unless": {
+								"$prop": "image"
+							},
+							"children": [
+								{
+									"kind": "link",
+									"id": "md-link-alone",
+									"link": {
+										"$prop": "link"
+									},
+									"label": {
+										"$prop": "linkLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "linkLabel"
+									}
 								}
 							]
 						}
@@ -530,6 +617,14 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Link under the picture",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"rail": {
@@ -704,5 +799,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "c1bd7b5b469d8a48e9cb678396065689744100905122f1cdebb02fe8510185ea",
+		"refused": "enlarges the parts of a photograph you choose and marks them on the original, which a design of your own can’t reproduce."
 	}
 }

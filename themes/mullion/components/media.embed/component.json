@@ -283,5 +283,8 @@
 			"label": "Below the frame",
 			"description": "Booking terms, a contact link or a note about the service."
 		}
+	},
+	"rebuildReview": {
+		"implementation": "78913a31c963b0ce4f35201ae7716b541165fcd50ff6baf9fd3e00736e7451f2"
 	}
 }

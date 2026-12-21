@@ -138,6 +138,46 @@
 			"lead": "A glazed room brings daylight back into the centre of a narrow terrace."
 		}
 	},
+	"picture-linked-work": {
+		"variants": {
+			"layout": "picture"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ph-estuary-pano",
+				"alt": "A wide estuary at low tide in the last light"
+			},
+			"captionTitle": "Low Water",
+			"captionLink": {
+				"type": "url",
+				"target": "https://example.com/work/low-water"
+			},
+			"caption": "Last light on the estuary",
+			"heading": "Prints on cotton paper",
+			"lead": "Choose a picture from your private gallery or a view from Low Water.",
+			"showRule": false
+		}
+	},
+	"picture-named-work": {
+		"variants": {
+			"layout": "picture",
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-2",
+				"alt": "Gulls over the chalk cliffs"
+			},
+			"captionTitle": "Strata",
+			"captionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"caption": "Gouache and linocut on paper, 2026. A long credit stands under the picture beside or below the name of the work, never on the picture itself. Photograph: the studio",
+			"heading": "Tide Lines",
+			"lead": ""
+		}
+	},
 	"wide-picture": {
 		"variants": {
 			"layout": "picture",
@@ -239,7 +279,12 @@
 			"caption": "Court House, the new garden room seen from the lawn.",
 			"eyebrow": "Renovations",
 			"heading": "Court House",
-			"lead": "A glazed room brings daylight back into the centre of a narrow terrace."
+			"lead": "A glazed room brings daylight back into the centre of a narrow terrace.",
+			"captionTitle": "Garden Room",
+			"captionLink": {
+				"type": "url",
+				"target": "https://example.org/garden-room"
+			}
 		}
 	},
 	"plate-only": {
@@ -273,6 +318,29 @@
 			"caption": "واجهة الحديقة بعد انتهاء العمل.",
 			"imageFit": "crop",
 			"showBreadcrumbs": true
+		}
+	},
+	"rtl-linked-work": {
+		"lang": "ar",
+		"variants": {
+			"layout": "picture",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "بيت الفناء",
+			"lead": "غرفة زجاجية تطل على الحديقة وتعيد ضوء النهار إلى قلب البيت.",
+			"image": {
+				"assetId": "@media:ar-court-1",
+				"alt": "غرفة زجاجية تطل على حديقة"
+			},
+			"caption": "واجهة الحديقة بعد انتهاء العمل.",
+			"imageFit": "crop",
+			"showBreadcrumbs": true,
+			"captionTitle": "بيت الفناء",
+			"captionLink": {
+				"type": "url",
+				"target": "https://example.com/work/court-house"
+			}
 		}
 	},
 	"long-credit": {

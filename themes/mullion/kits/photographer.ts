@@ -11,6 +11,9 @@ import { NO_LINK, type NavLink, shellFor, choices, paragraph, facts, projectFiel
 /** The project the opening picture comes from, which its caption leads to. */
 const COLD_WATER = 'en_mullioncoldwater';
 
+/** The series the Prints page opens on, which that picture's caption leads to. */
+const LOW_WATER = 'en_mullionlowwater';
+
 const DESCRIPTION = '{siteName} photographs people and the places where they work, in natural light on the north coast.';
 
 const NAV: NavLink[] = [['Work', collectionLink('work')], ['Services', pageLink('services')], ['Before a session', pageLink('before'), 'sub'], ['Prints', pageLink('prints'), 'sub'], ['About', pageLink('about')], ['Contact', pageLink('contact')]];
@@ -113,9 +116,8 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           heading: 'Twenty pictures, two hours',
           headingLevel: 'h1',
           lead: 'A portrait session makes a set of twenty photographs. Mira also works by the day for businesses and by commission for longer projects.',
-          // The one that gets printed, third in the first row: seven frames across leave exactly its room.
-          pick: 3,
-          images: SHEET_ORDER.map((i) => [SHEET[i], i] as const).map(([alt, i]) => ({ id: `s-${i + 1}`, image: sampleImage(`ph-sheet-${String(i + 1).padStart(2, '0')}`, alt), caption: '', action: 'image' }))
+          // The one that gets printed is set large, third in the first row: seven frames across leave exactly its room.
+          images: SHEET_ORDER.map((i) => [SHEET[i], i] as const).map(([alt, i]) => ({ id: `s-${i + 1}`, image: sampleImage(`ph-sheet-${String(i + 1).padStart(2, '0')}`, alt), caption: '', action: 'image', large: i === SHEET_ORDER[2] }))
         }, { variant: { layout: 'contact' }, overrides: { root: { base: { paddingBlockEnd: tok('space.xl') } }, grid: { base: { 'var:sheetColumns': 7 } } } }),
         // What comes through your door for each: one hall, three times.
         b.place('pricing.plans', {
@@ -246,7 +248,9 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           heading: 'Prints on cotton paper',
           lead: 'Choose a picture from your private gallery or a view from Low Water. Mira makes each print to order, with a margin of bare paper all the way round.',
           image: sampleImage('ph-estuary-pano'),
-          caption: 'Last light, from Low Water',
+          captionTitle: 'Low Water',
+          captionLink: entryLink(LOW_WATER),
+          caption: 'Last light on the estuary',
           showRule: false
         }, { variant: { layout: 'picture' }, overrides: { root: { base: { paddingBlockStart: tok('space.opening') } } } }),
         b.place('pricing.editions', {
@@ -294,7 +298,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: '',
           lead: '',
-          images: [{ id: 'g-1', image: sampleImage('ph-days', 'Twelve narrow strips of one estuary set side by side, the horizon and one post level through all of them: fog, low tide, high water, rain, snow, stillness, storm, dusk, sun, mist, summer and a full moon'), caption: 'One post in the estuary, on twelve days. From Low Water, 2025 to now.', action: 'none' }]
+          images: [{ id: 'g-1', image: sampleImage('ph-days', 'Twelve narrow strips of one estuary set side by side, the horizon and one post level through all of them: fog, low tide, high water, rain, snow, stillness, storm, dusk, sun, mist, summer and a full moon'), caption: 'One post in the estuary, on twelve days. From Low Water, 2025 to now.', action: 'link', link: entryLink(LOW_WATER) }]
         }, { variant: { layout: 'sequence' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } }),
         b.place('content.steps', {
           eyebrow: '',
@@ -495,7 +499,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             },
             body: 'I’d set up for a picture of the counter. In the reflection on the coffee machine I saw the door swing open behind me.'
           },
-          {
+          entry(LOW_WATER, {
             title: 'Low Water',
             terms: { categories: ['landscape'] },
             publishedAt: '2026-06-20',
@@ -518,7 +522,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               ])
             },
             body: 'I walk out as far as the mud allows and take a picture looking back. There are days when the whole distance between one season and the next is a few steps.\n\nPrints are made to order on matte cotton paper.'
-          },
+          }),
           entry(COLD_WATER, {
             title: 'Cold Water',
             terms: { categories: ['portrait'] },

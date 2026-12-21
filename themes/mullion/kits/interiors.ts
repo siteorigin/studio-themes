@@ -8,8 +8,11 @@ import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { FINISHES, finishes, NO_LINK, type NavLink, shellFor, choices, paragraph, facts, projectFields, shots, statusValue, entry, entryLink } from './common';
 
-/** The room the opening picture shows, which its caption leads to. */
+/** The two rooms the opening pictures show, each of which its own caption leads to. */
 const BLUE_LANDING = 'en_mullionbluelanding';
+const READING_ROOM = 'en_mullionreadingroom';
+/** The room the Materials page looks at closely. */
+const OAK_KITCHEN = 'en_mullionoakkitchen';
 
 const DESCRIPTION = '{siteName} is an independent interior design studio making calm, practical rooms. The projects shown are concept interiors.';
 
@@ -53,7 +56,9 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           captionLink: entryLink(BLUE_LANDING),
           caption: 'Concept interior, 2026',
           detail: sampleImage('in-pink-seat', 'A worn dark green armchair against a rose pink wall, half in sun'),
-          detailCaption: 'Reading Room, a green armchair against a pink wall'
+          detailTitle: 'Reading Room',
+          detailLink: entryLink(READING_ROOM),
+          detailCaption: 'A green armchair against a pink wall'
         }, {
           // The blue room leads; the pink one is clearly the second.
           overrides: {
@@ -231,6 +236,8 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           lead: 'Most of the room is oak. Every time you come in you reach for a piece of brass.',
           image: sampleImage('in-kitchen-1'),
           caption: 'The Oak Kitchen in morning light',
+          linkLabel: 'See the Oak Kitchen',
+          link: entryLink(OAK_KITCHEN),
           selector: 'titles',
           details: [
             { id: 'table', title: 'Table', x: 13, y: 75, zoom: 2.6, note: 'The morning sun lands here. We tried the oil on an offcut in that patch of light before settling on it for the whole room.' },
@@ -408,7 +415,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             },
             body: 'The garden is narrow and the room is small, so we gave them one floor. The paint goes through the doors and stops at the wall. With the doors shut, the green still goes on outside.'
           },
-          {
+          entry(OAK_KITCHEN, {
             title: 'The Oak Kitchen',
             terms: { categories: ['kitchens'] },
             publishedAt: '2026-08-12',
@@ -428,8 +435,8 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               ])
             },
             body: 'We ran oak across the floor, up the walls and over the ceiling. The grain continues across the cupboard doors. A line of limestone catches the light under the long window.'
-          },
-          {
+          }),
+          entry(READING_ROOM, {
             title: 'Reading Room',
             terms: { categories: ['living'] },
             publishedAt: '2026-10-20',
@@ -450,7 +457,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               ])
             },
             body: 'A study for a room whose only job is to be sat in. The shelves, the ceiling and the floor are one colour, so the corners disappear and the room feels larger than it is. There is one chair because there is one reader.'
-          },
+          }),
           {
             title: 'Studio Office',
             terms: { categories: ['working'] },

@@ -427,5 +427,9 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "951548e66296af72fb0c2614343a2fb025f0d1eaab6ef5f7b47caba97bb818cd",
+		"refused": "moves its pictures between one shared place and the steps themselves, by which steps have one, which a design of your own can’t reproduce."
+	}
 }

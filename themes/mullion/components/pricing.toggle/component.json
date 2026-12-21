@@ -871,5 +871,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "9bc175483b1cd8bf2f68403215d3621ee3959b324b2fbd6a381794b5ba28af13",
+		"refused": "shows its billing switch only when both periods are filled in, which a design of your own can’t reproduce."
+	}
 }

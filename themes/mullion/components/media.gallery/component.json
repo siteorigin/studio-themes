@@ -114,6 +114,12 @@
 						"target": ""
 					},
 					"description": "Used when the picture follows a link."
+				},
+				"large": {
+					"type": "boolean",
+					"label": "Set large",
+					"default": false,
+					"description": "On a contact sheet, give this frame up to three columns, or two on a sheet with captions. It stays large wherever it moves."
 				}
 			},
 			"default": [
@@ -128,7 +134,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"large": false
 				},
 				{
 					"id": "item-2",
@@ -141,7 +148,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"large": false
 				},
 				{
 					"id": "item-3",
@@ -154,7 +162,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"large": false
 				},
 				{
 					"id": "item-4",
@@ -167,7 +176,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"large": false
 				}
 			],
 			"max": 24,
@@ -189,24 +199,6 @@
 				}
 			],
 			"description": "How the images come in the first time they scroll into view. Settle in brings each one in, one after another when several come into view together. Images already on screen when the page opens simply show."
-		},
-		"pick": {
-			"type": "number",
-			"label": "Picked picture",
-			"default": 0,
-			"min": 0,
-			"max": 24,
-			"step": 1,
-			"description": "Count from the first frame. The chosen picture takes up to three columns, or two on a sheet with captions. Set 0 for even frames.",
-			"rules": [
-				{
-					"effect": "show",
-					"when": {
-						"axis": "layout",
-						"equals": "contact"
-					}
-				}
-			]
 		},
 		"sheetCaptions": {
 			"type": "enum",
@@ -565,5 +557,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "ee08c518e686b2672f69cd2131423aa6b9bd162e8b135ea3748a347838b95fb7",
+		"refused": "pairs photographs by their shapes, so two share one height and neither is cropped, which a design of your own can’t reproduce."
 	}
 }

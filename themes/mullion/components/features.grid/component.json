@@ -527,5 +527,8 @@
 	},
 	"clippedPictures": [
 		"cardImage"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "ac633f9d6e53552d167b54095fd35feafc10d3e62247a2f90e1e65dfc207f6d3"
+	}
 }

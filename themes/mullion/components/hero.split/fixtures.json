@@ -338,6 +338,101 @@
 			}
 		}
 	},
+	"pair-linked-works": {
+		"props": {
+			"image": {
+				"assetId": "@media:in-landing-1",
+				"alt": "A stair landing with a cobalt blue wall, an oxblood red stair and one bentwood chair"
+			},
+			"captionTitle": "Blue Landing",
+			"captionLink": {
+				"type": "url",
+				"target": "https://example.com/work/blue-landing"
+			},
+			"caption": "Concept interior, 2026",
+			"detail": {
+				"assetId": "@media:in-pink-seat",
+				"alt": "A worn dark green armchair against a rose pink wall, half in sun"
+			},
+			"detailTitle": "Reading Room",
+			"detailLink": {
+				"type": "url",
+				"target": "https://example.com/work/reading-room"
+			},
+			"detailCaption": "A green armchair against a pink wall",
+			"eyebrow": "Interior design",
+			"heading": "Colour, light, a place to sit",
+			"lead": "Rooms for homes and workplaces, built from one strong colour and very few things.",
+			"primaryLabel": "Arrange a consultation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"pair-named-works": {
+		"props": {
+			"image": {
+				"assetId": "@media:in-landing-1",
+				"alt": "A stair landing with a cobalt blue wall, an oxblood red stair and one bentwood chair"
+			},
+			"captionTitle": "Blue Landing",
+			"captionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"caption": "Concept interior, 2026",
+			"detail": {
+				"assetId": "@media:in-pink-seat",
+				"alt": "A worn dark green armchair against a rose pink wall, half in sun"
+			},
+			"detailTitle": "Reading Room",
+			"detailLink": {
+				"type": "none",
+				"target": ""
+			},
+			"detailCaption": "",
+			"eyebrow": "Interior design",
+			"heading": "Colour, light, a place to sit",
+			"lead": "Rooms for homes and workplaces, built from one strong colour and very few things.",
+			"primaryLabel": "Arrange a consultation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"pair-long-second-credit": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "media-start"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:in-landing-1",
+				"alt": "A stair landing with a cobalt blue wall, an oxblood red stair and one bentwood chair"
+			},
+			"captionTitle": "Blue Landing",
+			"captionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"caption": "",
+			"detail": {
+				"assetId": "@media:in-pink-seat",
+				"alt": "A worn dark green armchair against a rose pink wall, half in sun"
+			},
+			"detailTitle": "The Reading Room at the top of the printing works",
+			"detailLink": {
+				"type": "url",
+				"target": "https://example.com/work/reading-room"
+			},
+			"detailCaption": "The room a week after the last coat dried, seen from the landing with the door taken off its hinges. The chair was here before the paint was. Photograph: a visitor to the studio",
+			"eyebrow": "",
+			"heading": "Two rooms, one stair between them",
+			"lead": ""
+		}
+	},
 	"on-the-wall": {
 		"props": {
 			"image": {
@@ -553,7 +648,12 @@
 				"assetId": "@media:in-landing-2",
 				"alt": "The red handrail cutting across the curved back of a chair"
 			},
-			"detailCaption": "The rail."
+			"detailCaption": "The rail.",
+			"detailTitle": "Garden Room",
+			"detailLink": {
+				"type": "url",
+				"target": "https://example.org/garden-room"
+			}
 		}
 	},
 	"rtl-pair": {
@@ -580,6 +680,43 @@
 				"alt": "شجرة صغيرة في فناء تحت المطر"
 			},
 			"detailCaption": "من المطبخ في يوم ممطر."
+		}
+	},
+	"rtl-pair-linked-works": {
+		"lang": "ar",
+		"variants": {
+			"layout": "media-start",
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ar-long-2",
+				"alt": "غرفة معيشة طويلة بسقف خشبي"
+			},
+			"eyebrow": "مشروع حديث",
+			"heading": "بيت الزاوية، منزل عائلي يفتح على حديقته",
+			"lead": "مبنى من الطوب مع غرفة حديقة من الخشب في الجنوب.",
+			"caption": "غرفة الحديقة من العشب، ٢٠٢٤",
+			"primaryLabel": "عرض المشروع",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"detail": {
+				"assetId": "@media:ar-court-rain",
+				"alt": "شجرة صغيرة في فناء تحت المطر"
+			},
+			"detailCaption": "من المطبخ في يوم ممطر",
+			"captionTitle": "بيت الزاوية",
+			"captionLink": {
+				"type": "url",
+				"target": "https://example.com/work/corner-house"
+			},
+			"detailTitle": "بيت الفناء",
+			"detailLink": {
+				"type": "url",
+				"target": "https://example.com/work/court-house"
+			}
 		}
 	},
 	"no-main-picture": {

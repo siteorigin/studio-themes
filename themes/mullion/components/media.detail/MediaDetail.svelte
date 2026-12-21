@@ -18,6 +18,8 @@
 		image,
 		caption = '',
 		openImage = true,
+		linkLabel = '',
+		link = null,
 		details,
 		guide = true,
 		selector = 'numbers',
@@ -44,7 +46,7 @@
 	const filled = (item) => has(item.title) || has(item.note) || has(item.image);
 	const notes = $derived((details ?? []).filter(filled));
 	const picture = $derived(has(image));
-	const empty = $derived(!picture && !intro && !notes.length);
+	const empty = $derived(!picture && !intro && !notes.length && !(has(linkLabel) && has(link)));
 	const switchable = $derived(notes.length > 1 && variant_layout !== 'open' && (picture || notes.some((item) => has(item.image))));
 
 	let chosen = $state(null);
@@ -115,6 +117,8 @@
 								{/if}
 							</figure>
 						</SoAction>
+						<!-- Beside the picture's own link, never inside it: the picture opens at full size, this leads to the project. -->
+						{#if has(linkLabel)}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['study__link', so_o?.link]}>{linkLabel}</SoLink>{/if}
 					</div>
 				{/if}
 				{#if notes.length}
@@ -184,6 +188,8 @@
 				{/if}
 			</div>
 		{/if}
+		<!-- With no picture to stand under, it follows the details. -->
+		{#if !picture && !so_editing && has(linkLabel)}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['study__link', so_o?.link]}>{linkLabel}</SoLink>{/if}
 	</div>
 </section>
 
@@ -328,6 +334,10 @@
 	.study__caption {
 		max-width: 50em;
 		margin-block-start: var(--so-space-sm);
+	}
+
+	:where(.study__plate) > :global(.study__link) {
+		margin-block-start: var(--so-space-xs);
 	}
 
 	/* The index stays above the selected detail, so a longer explanation

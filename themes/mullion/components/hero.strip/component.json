@@ -389,5 +389,9 @@
 				}
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "40551417c069f501b3534a4e3228ab2f3b21c6cd0caf874d09ddc090743a36f4",
+		"refused": "works out how many exposures its test strip shows, and how light or dark each one is, which a design of your own can’t reproduce."
 	}
 }
