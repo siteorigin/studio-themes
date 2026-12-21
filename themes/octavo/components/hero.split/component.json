@@ -768,5 +768,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "1928f65b14381fd3347c776648617af6a212548c8333a95313c742ff6d470a4d",
+		"refused": "takes its headline off the picture once the words are too long to share it, which a design of your own can’t work out."
 	}
 }

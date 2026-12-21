@@ -131,6 +131,19 @@ describe('a signed release', () => {
     expect(await placementProblems({ ...pack, signed: false })).toEqual([`${theme.id} is not loaded as signed, so Studio takes none of its attestations.`]);
   });
 
+  it('is not signed with a Make it my own review of other code than the section it is beside', async () => {
+    const { dir } = await build();
+    const manifest = JSON.parse(readFileSync(join(dir, PACK_MANIFEST), 'utf8')) as PackManifest;
+    manifest.components.find((c) => c.componentId === 'hero.split')!.rebuildReview = { implementation: '0'.repeat(64) };
+    const bytes = Buffer.from(JSON.stringify(manifest));
+    const own = temp('so-sopack-review-');
+    writeFileSync(join(own, PACK_MANIFEST), bytes);
+    const digest = createHash('sha256').update(bytes).digest('hex');
+    await expect(checkedManifests([{ dir: own, digest }], attestations, copy)).rejects.toThrow(
+      /^pass 1: its Make it my own reviews do not hold:\n {4}foundation's hero\.split changed since its rebuildReview/
+    );
+  });
+
   it('is signed only when every pass attests what the reviewed baseline holds, and only once Studio’s check holds', async () => {
     const { dir, digest, version } = await build();
     const passes = [{ dir, digest }];

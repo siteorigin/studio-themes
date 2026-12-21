@@ -1114,5 +1114,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "e19fd08a920165c9415007215a2d8bc90ec6d1183b90370e01ef9df91ec465b5",
+		"refused": "opens on the book you choose, numbers the books and prints a jacket for one with no cover, which a design of your own can’t do."
+	}
 }

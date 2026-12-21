@@ -80,24 +80,26 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   ([`ENTRY_QUERY_PROPS`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/shared/entry-feed.ts#L43)).
   It has no offset. A connected list's query applies its category clause before its offset
   ([`collection-query.ts`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/shared/collection-query.ts#L521-L547)).
-  `skipShown` with a category can list "this topic's stories after the lead group". No theme uses it yet. Octavo's
-  `blog.posts` does it in its code: a skip, then a topic by its label (`topic`) ([Octavo's front pages](../themes/octavo/BRIEF.md#front-pages)). That costs four
-  things:
-  - The lead group's count is restated as each section's skip.
-  - Studio keeps a feed's own `category` choice through a rename. `topic` is outside that.
-  - Content mode treats `topic` as editable text, not a query setting.
-  - The Markdown copy reads the outline over the feed's rows before Octavo's own selection, so it can't show the
-    selection. Octavo's outline leaves out a list with a `topic` or a `skip`, keeping its heading and links.
-
-  Studio leaves out the entry `leaveOut` links to before it counts, so Author's Also by no longer names the featured
-  book in the Markdown. A list Octavo caps (`limit`) or leaves a second entry out of (`leaveOutAlso`) is still listed
-  as fetched, so an entry page's related list can name its next entry or one more than it shows. Leaving those lists out
-  would cost the related reading of the entry pages that have them. Author's featured book is still chosen in two
-  places, `book.feature` and Also by's leave-out.
-
-  An owner sets a collection's own order in Content with Move up, Move down and Move to first, and the assistant with
-  `reorder_collection_entries`. The next step here is to try `skipShown` with a category ID in place of Octavo's `skip` and `topic`, and compare the page,
-  the Markdown and the editor's previews.
+  `skipShown` with a category lists "this topic's stories after the lead group", on the page, in the Markdown copy and
+  in the Inspector. Octavo's front pages use it ([Octavo's front pages](../themes/octavo/BRIEF.md#front-pages)). What is
+  left is what a feed can't say to Studio:
+  - It counts the entries a list above was given, not those its code goes on to show. A list capped in its own code
+    (Octavo's `limit`), or with its list hidden as a part, holds back entries no one sees, so cap with `count`
+    wherever another list follows, and hide the whole section.
+  - `leaveOut` takes one entry. Octavo's entry pages also leave out the next entry, which they link to
+    (`leaveOutAlso`), and ask for one more to make it up. Studio's Markdown lists them as fetched, so a related list
+    can name its next entry or one more than it shows, or be there when the page has none left and drops it. Leaving those lists out would cost the related reading.
+  - Author's featured book is chosen in two places, `book.feature` and Also by's leave-out.
+- **One condition on an outline's node.** A node takes one `when` and one `unless`, so it can't say "while the list has
+  entries, or isn't hidden when it has none". Octavo's `blog.posts` writes the words over its list twice, once
+  for each. A part's ID belongs to one node, so one of those parts hidden on an empty list that still shows is read as
+  shown in the Markdown. Nor can a condition read a layout: the line an empty front page shows as its Heading 1 is read
+  as a paragraph, since the other layouts draw it as one.
+- **An FAQ's structured data in every theme but Foundation.** Studio tells search engines a page's questions and
+  answers, and a contact section's details, from Foundation's `faq.list` and `contact.details` alone
+  ([`structuredContent`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/generator/checks.ts#L1188-L1194)
+  reads them through `shippedOutline`, which answers only for Foundation). Another theme's Include in FAQ structured
+  data changes nothing on the site. Keep the property, which Studio reads by name, and rely on the visible questions.
 - **Source and site responsibilities.** The component ships its own Svelte. Its host supplies core
   classes, fonts and tokens. The editor supplies part styles. A theme-wide CSS selector that reaches
   into one component breaks this division. See [portability](SVELTE.md#portability-the-theme-contract).

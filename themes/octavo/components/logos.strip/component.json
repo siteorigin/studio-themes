@@ -387,5 +387,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "779c648630051710af1f4f91c830f538a1f94d9b738c43da424cdd39b4b8130d",
+		"refused": "prints the name beside a mark set as decorative, which a design of your own can’t tell from the others."
 	}
 }

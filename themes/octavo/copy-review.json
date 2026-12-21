@@ -1,4 +1,13 @@
 {
+	"blog.posts": {
+		"source": "199456e940388e011ec1a25181366951d99ce447cbfd93a0e80c588d9212fc8d",
+		"reviewed": {
+			"heading": "Only ever the heading’s text. Whether there is a heading decides which level the stories’ own headlines take.",
+			"readMoreLabel": "Only ever the words of the cue under a story, hidden from screen readers. Whether it is set decides if the cue shows and if three jackets sit side by side on a phone.",
+			"leadLabel": "Only ever the line of words over the lead story’s headline, in the snippet every card is drawn with.",
+			"railLabel": "The words are the rail’s label. The ID is made from the section’s own, and whether there is a label decides if the rail is named by it."
+		}
+	},
 	"contact.form": {
 		"source": "2f2821b58a6557f58197b758fec1da2611f6f8dcafb4bfeb2867625217e9d727",
 		"reviewed": {

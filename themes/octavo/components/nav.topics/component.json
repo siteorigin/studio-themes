@@ -486,5 +486,9 @@
 				"allLabel": "All entries"
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "0a1010afdfc1bf6fcc87c8a0e2cc78cb3c2ee3b0ddc51d8f6621e5b0670def52",
+		"refused": "marks the topic of the page a visitor is on, which a design of your own can’t work out."
+	}
 }

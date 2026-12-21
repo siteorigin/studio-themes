@@ -899,5 +899,9 @@
 				}
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "af53129d390db358361acc7de506fc532001db7acde5a63b3371e18bf48603bb",
+		"refused": "sets a large first letter only where the opening paragraph suits one, which a design of your own can’t work out."
 	}
 }

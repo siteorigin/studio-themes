@@ -65,7 +65,7 @@ export const AUTHOR_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'landscape' }, overrides: { jacket: { base: { 'var:coverFocus': 70 } } } }),
         // The other books, whatever order the collection is in: the list leaves out the book featured above by its link, so
         // featuring another book means choosing it here too.
-        b.place('blog.posts', { collection: '@collection:books', heading: 'Also by Mara Linden', eyebrow: '', columns: '2', count: 3, leaveOut: entryLink(BOOKS.ledger), limit: 2, hideWhenEmpty: true, showWholeImages: true, showExcerpt: true, showDate: true, showAuthor: false, actionLabel: 'Browse all books', actionLink: collectionLink('books') }, { variant: { layout: 'grid', thumbnail: 'portrait' } }),
+        b.place('blog.posts', { collection: '@collection:books', heading: 'Also by Mara Linden', eyebrow: '', columns: '2', count: 2, leaveOut: entryLink(BOOKS.ledger), hideWhenEmpty: true, showWholeImages: true, showExcerpt: true, showDate: true, showAuthor: false, actionLabel: 'Browse all books', actionLink: collectionLink('books') }, { variant: { layout: 'grid', thumbnail: 'portrait' } }),
         // A whole piece from the journal (author-data.ts), drawn: one coast made of the three places it names.
         b.place('hero.split', {
           eyebrow: '',
