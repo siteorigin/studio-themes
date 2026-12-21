@@ -8,12 +8,17 @@
  * Charity: a route on Home is the placement's own copy, so its audience label and its destination change there alone,
  * and the routes beside it keep theirs. A programme's own "Who it is for" is one field, read by the programmes page and
  * by the programme's page, so it is never typed twice.
+ *
+ * Every kit: one edit an owner makes to the details of an event, a class or a group, saved and opened again (a JSON
+ * round trip), then read on every page the site exports and in its Markdown copy, with nothing of the old detail left.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import type { EditOperation } from '@shared/ops';
 import type { InstanceNode, ProjectState } from '@shared/types';
+import { examplesFor } from '@agent/examples';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
 import { applyOperations } from '@pipeline/apply';
@@ -23,6 +28,7 @@ import { documentMarkdown } from '@generator/llms';
 import { entryFile } from '@generator/routes';
 import { entryRoute } from '@shared/collections';
 import { PAVILION_PACK } from '../themes/pavilion';
+import { renderCases } from '../scripts/capture-project';
 import { loadedRelease } from './helpers/release';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
@@ -222,4 +228,162 @@ describe("Pavilion's Charity kit", () => {
       expect(without, heading).toContain('](./programmes/shared-table/)');
     }
   });
+});
+
+/** The project after `ops`, as Studio saves it and opens it again. A refused operation throws. */
+const edit = (s: ProjectState, ops: EditOperation[]): ProjectState => JSON.parse(JSON.stringify(applyOperations(s, ops).state));
+const collectionOf = (s: ProjectState, name: string) => Object.values(s.collections).find((c) => c.settings.name === name)!;
+const entryOf = (s: ProjectState, collection: string, title: string) => Object.values(collectionOf(s, collection).entries).find((e) => e.title === title)!;
+const setValues = (s: ProjectState, collection: string, title: string, values: Record<string, unknown>) =>
+  ({ type: 'entry.update', collectionId: collectionOf(s, collection).settings.id, entryId: entryOf(s, collection, title).id, values }) as EditOperation;
+const pageAt = (s: ProjectState, route: string) => Object.values(s.pages).find((p) => p.route === route)!.id;
+/** The Markdown copy of each page and entry of the site, by route. */
+function copies(s: ProjectState): Map<string, string> {
+  const out = new Map(Object.values(s.pages).map((p) => [p.route, documentMarkdown(s, { kind: 'page', pageId: p.id }, '/')]));
+  for (const c of Object.values(s.collections))
+    for (const e of Object.values(c.entries)) {
+      const route = entryRoute(c, e);
+      if (route) out.set(route, documentMarkdown(s, { kind: 'entry', collectionId: c.settings.id, entryId: e.id }, '/'));
+    }
+  return out;
+}
+/** The routes whose Markdown copy says `words`, whatever is escaped in it. */
+const saying = (md: Map<string, string>, words: string) => [...md].filter(([, text]) => text.replace(/\\/g, '').includes(words)).map(([route]) => route).sort();
+/** The generated pages whose text says `words`. */
+const exported = (s: ProjectState, words: string) =>
+  [...generateProject(s)].filter(([path, text]) => path.startsWith('src/routes/') && String(text).includes(words)).map(([path]) => path).sort();
+async function html(s: ProjectState, pageId: string) {
+  const rendered = await renderCases({ state: s, cases: [{ name: 'page', pageId }] });
+  try {
+    return rendered.html(0).replace(/<!--[\s\S]*?-->/g, '');
+  } finally {
+    rendered.dispose();
+  }
+}
+const words = (markup: string) => markup.replace(/<[^>]+>/g, ' ').replace(/\u2060/g, '').replace(/\s+/g, ' ').trim();
+
+describe('one edit in each of Pavilion’s kits, saved and opened again', () => {
+  it('Charity: a programme that moves says its new place, and a role its new hours, wherever each is shown', () => {
+    const s = createStarterState('charity', 'Open Hands Initiative', false, 'pavilion');
+    const place = 'The workshop room, Millbrook Community Hall, 12 Cedar Lane';
+    const role = Object.values(s.collections).flatMap((c) => Object.values(c.entries).map((e) => ({ c, e }))).find(({ e }) => e.values?.commitment === 'One Saturday morning a month, 09:30 to 13:30')!;
+    expect(saying(copies(s), place)).toContain('/programmes/repair-workshop/');
+    const after = edit(s, [
+      setValues(s, 'Programmes', 'Repair workshop', { location: 'The Old Library, 3 Mill Street' }),
+      { type: 'entry.update', collectionId: role.c.settings.id, entryId: role.e.id, values: { commitment: 'One Sunday afternoon a month, 13:00 to 16:00' } }
+    ]);
+    expect(errors(after)).toEqual([]);
+    const md = copies(after);
+    expect(saying(md, 'The Old Library, 3 Mill Street')).toContain('/programmes/repair-workshop/');
+    // The role that serves the workshop names a place of its own, which the owner changes with it.
+    expect(saying(md, place)).toEqual(['/get-involved/roles/repair-workshop-fixer/']);
+    expect(exported(after, place)).toHaveLength(1);
+    expect(saying(md, 'One Sunday afternoon a month, 13:00 to 16:00')).toContain(entryRoute(role.c, role.e));
+    expect(saying(md, 'One Saturday morning a month, 09:30 to 13:30')).toEqual([]);
+    expect(exported(after, 'One Saturday morning a month, 09:30 to 13:30')).toEqual([]);
+  });
+
+  it('Community: a gathering at another hour reads so on the Gatherings page, the Visit page and its own', () => {
+    const s = createStarterState('community-faith', 'Cedar Hall', false, 'pavilion');
+    const before = 'Every Wednesday, 6:30 pm to 8:00 pm';
+    const now = 'Every Wednesday, 7:00 pm to 8:30 pm';
+    const routes = ['/gatherings/', '/gatherings/midweek-shared-meal/', '/visit/'];
+    expect(saying(copies(s), before)).toEqual(routes);
+    const after = edit(s, [setValues(s, 'Gatherings', 'Midweek shared meal', { schedule: now })]);
+    expect(errors(after)).toEqual([]);
+    expect(saying(copies(after), now)).toEqual(routes);
+    expect(saying(copies(after), before)).toEqual([]);
+    // Its page says no other hour, its summary included.
+    expect(copies(after).get('/gatherings/midweek-shared-meal/')).not.toMatch(/6:30|8:00/);
+    // The door is the one drawn from the collection, and still leads to the gathering.
+    expect(copies(after).get('/gatherings/')).toContain('](./gatherings/midweek-shared-meal/)');
+  });
+
+  it('Tutor: a programme that goes online says so in the directory and on its own page', () => {
+    const s = createStarterState('tutor-coach', 'Nadia Rahman', false, 'pavilion');
+    const own = entryRoute(collectionOf(s, 'Programmes'), entryOf(s, 'Programmes', 'Reading and writing club'))!;
+    expect(copies(s).get(own)).toContain('Small group');
+    const after = edit(s, [setValues(s, 'Programmes', 'Reading and writing club', { format: 'online' })]);
+    expect(errors(after)).toEqual([]);
+    const md = copies(after);
+    expect(md.get(own)).toContain('Online');
+    expect(md.get(own)).not.toContain('Small group');
+    const id = entryOf(after, 'Programmes', 'Reading and writing club').id;
+    expect(rowOf(String(generateProject(after).get('src/routes/programmes/+page.svelte')), id, 'Reading and writing club')).toContain('"Online"');
+  });
+
+  it('Preschool: an age group’s new range follows it to every page, and its row keeps its page when the list is disconnected', () => {
+    const s = createStarterState('preschool-daycare', 'Little Acorns', false, 'pavilion');
+    const before = 'About 6 to 18 months';
+    const now = 'About 9 to 20 months';
+    const own = entryRoute(collectionOf(s, 'Age groups'), entryOf(s, 'Age groups', 'Acorns'))!;
+    const shown = saying(copies(s), before);
+    expect(shown).toEqual(expect.arrayContaining(['/', own]));
+    const after = edit(s, [setValues(s, 'Age groups', 'Acorns', { ageRange: now })]);
+    expect(errors(after)).toEqual([]);
+    expect(saying(copies(after), now)).toEqual(shown);
+    expect(saying(copies(after), before)).toEqual([]);
+
+    // Taken off the collection, Home's list is the placement's own copy, and each row still leads to its group.
+    const home = pageAt(s, '/');
+    const [nodeId] = Object.entries(s.pages[home].nodes).find(([, n]) => (n as InstanceNode).definitionId?.endsWith('routes.audience') && (n as InstanceNode).listSources?.items)!;
+    const typed = edit(s, [{ type: 'instance.setListSource', owner: { kind: 'page', id: home }, nodeId, prop: 'items', source: null } as EditOperation]);
+    expect(errors(typed)).toEqual([]);
+    for (const title of ['Acorns', 'Saplings', 'Oaks'])
+      expect(copies(typed).get('/')).toContain(`](.${entryRoute(collectionOf(typed, 'Age groups'), entryOf(typed, 'Age groups', title))})`);
+  });
+
+  it('Conference: a session on another day and in another room reads so everywhere, with its date once', () => {
+    const s = createStarterState('conference', 'Common Ground Forum', false, 'pavilion');
+    const sessions = Object.values(sessionsOf(s).entries).sort((a, b) => String(a.values!.start).localeCompare(String(b.values!.start)));
+    const [first, last] = [sessions[0], sessions.at(-1)!];
+    const day = String(last.values!.start).slice(0, 10);
+    expect(String(first.values!.start).slice(0, 10)).not.toBe(day);
+    const after = edit(s, [{ type: 'entry.update', collectionId: sessionsOf(s).settings.id, entryId: first.id, values: { start: `${day}T08:40`, room: OTHER_ROOM[String(first.values!.room)] } }]);
+    expect(errors(after)).toEqual([]);
+    const home = copies(after).get('/')!.replace(/\\/g, '');
+    const row = home.split(/\n(?=- )/).find((item) => item.includes(first.title))!;
+    expect(row.match(/8:40/g)).toHaveLength(1);
+    expect(row).toContain(OTHER_ROOM[String(first.values!.room)]);
+    expect(row).toContain(entryRoute(sessionsOf(after), sessionsOf(after).entries[first.id])!);
+    // It is the last day's first session now, on the page and in the copy.
+    const at = (session: { title: string }) => home.indexOf(session.title);
+    const lastDay = sessions.filter((e) => e !== first && String(e.values!.start).startsWith(day));
+    for (const e of lastDay) expect(at(first), e.title).toBeLessThan(at(e));
+    for (const e of sessions.filter((x) => x !== first && !lastDay.includes(x))) expect(at(first), e.title).toBeGreaterThan(at(e));
+    // Its own page says who speaks, as links to their pages.
+    expect(copies(after).get(entryRoute(sessionsOf(after), sessionsOf(after).entries[first.id])!)).toMatch(/\]\(\.\/speakers\/[a-z-]+\/\)/);
+  });
+});
+
+describe('the assistant’s week at a glance', () => {
+  it('is offered for Charity’s week, and reads the same on the page and in Markdown once it stands there', async () => {
+    const s = createStarterState('charity', 'Open Hands Initiative', false, 'pavilion');
+    const pageId = s.site.homePageId;
+    const owner = { kind: 'page' as const, id: pageId };
+    const example = examplesFor(s, 'routes.audience').find((e) => e.id === 'routes-audience-week')!;
+    expect(example).toBeDefined();
+    const [nodeId] = Object.entries(s.pages[pageId].nodes).find(([, n]) => (n as InstanceNode).definitionId?.endsWith('routes.audience') && (n as InstanceNode).variants?.layout === 'week')!;
+    // Its destinations stand for the site's own pages, which the assistant fills in.
+    const programmes = ['repair-workshop', 'garden-days', 'shared-table'].map((slug) => Object.values(collectionOf(s, 'Programmes').entries).find((e) => e.slug === slug)!.id);
+    const own = { ...example.props, items: (example.props!.items as object[]).map((row, i) => ({ ...row, link: { type: 'entry', target: programmes[i] } })) };
+    const after = edit(s, Object.entries(own).map(([prop, value]) => ({ type: 'instance.setProp', owner, nodeId, prop, value }) as EditOperation));
+    expect(errors(after)).toEqual([]);
+    const page = await html(after, pageId);
+    const section = page.slice(page.indexOf(String(example.props!.heading)));
+    const md = copies(after).get('/')!.replace(/\\/g, '');
+    const rows = example.props!.items as Array<Record<string, string>>;
+    let at = -1;
+    for (const row of rows)
+      for (const text of [row.day, row.schedule, row.audience, row.title, row.description, row.joining]) {
+        expect(words(section), text).toContain(text);
+        expect(md, text).toContain(text);
+      }
+    // In the order of the week it was given.
+    for (const row of rows) {
+      const next = md.indexOf(row.title);
+      expect(next, row.title).toBeGreaterThan(at);
+      at = next;
+    }
+  }, 60_000);
 });

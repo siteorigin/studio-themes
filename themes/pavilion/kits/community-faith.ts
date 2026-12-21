@@ -135,7 +135,7 @@ const gatherings: KitCollection = {
       slug: 'weekly-gathering',
       publishedAt: demoDate(-119),
       draft: false,
-      excerpt: 'Sundays, 10:30 am to 11:45 am at Cedar Hall. Everyone is welcome and no booking is needed.',
+      excerpt: 'A few songs, a short talk, then tea and coffee at Cedar Hall. Everyone is welcome and no booking is needed.',
       featuredImage: sampleRef('community-faith-tea'),
       values: {
         arrangement: 'facing',
@@ -158,7 +158,7 @@ const gatherings: KitCollection = {
       slug: 'midweek-shared-meal',
       publishedAt: demoDate(-120),
       draft: false,
-      excerpt: 'Wednesdays, 6:30 pm to 8:00 pm. A simple meal at long tables, with time to talk. Nobody needs to bring anything.',
+      excerpt: 'A simple meal at long tables, with time to talk. Nobody needs to bring anything.',
       featuredImage: sampleRef('community-faith-lunch'),
       values: {
         arrangement: 'supper',
