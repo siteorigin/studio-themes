@@ -916,4 +916,3 @@ describe('a theme whose pictures are in a previews file', () => {
     }
   }, 60_000);
 });
-
