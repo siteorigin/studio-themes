@@ -632,7 +632,6 @@
 	.so-header__toggle::-webkit-details-marker { display: none; }
 	/* Three lines that turn into a cross. */
 	.so-header__toggle::after { content: ''; width: 16px; height: 2px; background: currentColor; box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor; }
-	:where(.so-header__menu[open]) .so-header__toggle { background: var(--so-header-on-band); color: var(--so-header-band); }
 	:where(.so-header__menu[open]) .so-header__toggle::after { height: 16px; box-shadow: none; rotate: 45deg; background: linear-gradient(currentColor 0 0) center / 2px 100% no-repeat, linear-gradient(currentColor 0 0) center / 100% 2px no-repeat; }
 	.so-header__toggle:where(:focus-visible) { outline-color: currentColor; }
 
@@ -664,7 +663,6 @@
 		.so-header__item { flex-wrap: wrap; border-block-end: 1px solid color-mix(in srgb, var(--so-header-on-band) 14%, transparent); }
 		:global(.so-header__link) { flex: 1; min-height: 52px; padding-inline: 0; font-size: var(--so-text-body-size); white-space: normal; }
 		:where(.so-header__list > .so-header__item) > :global(.so-header__link) { margin: 0; border-radius: 0; }
-		:where(.so-header__list > .so-header__item--current) > :global(.so-header__link) { background: none; color: inherit; box-shadow: inset 3px 0 0 var(--so-color-accent); padding-inline-start: var(--so-space-sm); }
 		.so-header__sub-toggle { width: 44px; margin: 4px 0 0; }
 		.so-header__sub { position: static; flex-basis: 100%; min-width: 0; padding: 0 0 var(--so-space-xs); padding-inline-start: var(--so-space-md); border-radius: 0; background: none; color: inherit; box-shadow: none; }
 		:where(.so-header__sub) :global(.so-header__link) { min-height: 44px; }

@@ -88,3 +88,35 @@ it('aligns the Vantage opening days with the hours heading', { timeout: 120_000 
     rendered.dispose();
   }
 });
+
+it('keeps the current mobile menu link aligned and the open toggle clear', { timeout: 120_000 }, async (ctx) => {
+  if (!browser) return ctx.skip();
+  const project = starterProject('vantage', 'foldwell-press');
+  project.cases = project.cases.filter((c) => c.name === 'contact');
+  const rendered = await renderCases(project, { shell: true });
+  const page = await browser.newPage();
+  try {
+    await page.setContent(rendered.html(0));
+    // Static captures have no hydration to reveal the native menu.
+    await page.locator('.so-header__menu').evaluate((menu) => menu.removeAttribute('hidden'));
+    for (const width of [768, 360]) {
+      await page.setViewportSize({ width, height: 840 });
+      const toggle = page.locator('.so-header__toggle');
+      await toggle.click({ timeout: 3000 });
+      const current = page.locator('.so-header__item--current > .so-header__link');
+      const first = page.locator('.so-header__link').first();
+      const textLeft = (link: typeof first) => link.evaluate((a) => {
+        const range = document.createRange();
+        range.selectNodeContents(a);
+        return range.getBoundingClientRect().left;
+      });
+      expect(await textLeft(current)).toBe(await textLeft(first));
+      expect(await current.evaluate((a) => getComputedStyle(a).textDecorationLine)).toBe('underline');
+      expect(await toggle.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+      await toggle.click();
+    }
+  } finally {
+    await page.close();
+    rendered.dispose();
+  }
+});

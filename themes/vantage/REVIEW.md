@@ -43,6 +43,14 @@ visual prescriptions. D10 and the functional decisions still apply.
 | D23 | Use boxes for Foldwell’s quote fields. Put each instruction with its question and show how to reach the printer before the fields. | Get a quote, round 10. |
 | D24 | Put the field under the search heading, keep the default label for screen readers and group the count with the results. | Foldwell Search, round 13. |
 
+## Round 16 — Foldwell mobile menu, 21 December 2026
+
+Andrew chose the aligned menu at 360 and 768 px. The current page keeps its 2 px underline. Removing the side rule and its 12 px indent lines up the link text. The menu icon changes to a cross on the same background when open. Search and the quote link stay in place.
+
+## Round 15 — Foldwell missing page, 21 December 2026
+
+Andrew passed the existing page. The home link worked at all three widths.
+
 ## Round 14 — Foldwell Privacy, 21 December 2026
 
 Andrew chose prompts under real headings so site owners can describe their own practices before publishing. The examples cover the quote form and print files. The workshop email stays on its own line.
