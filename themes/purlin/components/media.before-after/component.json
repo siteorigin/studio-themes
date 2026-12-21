@@ -557,18 +557,79 @@
 							]
 						},
 						{
-							"kind": "link",
+							"kind": "element",
 							"id": "action",
-							"link": {
-								"$prop": "actionLink"
-							},
-							"label": {
-								"$prop": "actionLabel"
-							},
-							"appearance": "text",
+							"tag": "div",
 							"when": {
 								"$prop": "actionLabel"
-							}
+							},
+							"children": [
+								{
+									"kind": "link",
+									"id": "md-action-1",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "before"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "md-action-other",
+									"tag": "div",
+									"unless": {
+										"$prop": "before"
+									},
+									"children": [
+										{
+											"kind": "link",
+											"id": "md-action-2",
+											"link": {
+												"$prop": "actionLink"
+											},
+											"label": {
+												"$prop": "actionLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "after"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-action-notes",
+											"tag": "div",
+											"when": {
+												"$prop": "afterNote"
+											},
+											"unless": {
+												"$prop": "after"
+											},
+											"children": [
+												{
+													"kind": "link",
+													"id": "md-action-3",
+													"link": {
+														"$prop": "actionLink"
+													},
+													"label": {
+														"$prop": "actionLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$prop": "beforeNote"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
 						}
 					]
 				}
@@ -740,7 +801,7 @@
 		"afterImage"
 	],
 	"rebuildReview": {
-		"implementation": "dc16f3a7bbceda5371103fd9c7d27ac0ef9c0b72c493e925750f36a782e6d3bd",
+		"implementation": "fc9687543fdd6f52b1e688cd86d32f353b43ad7359cbe067248871972a5307fc",
 		"refused": "lets a visitor slide one photograph across the other to compare the same spot, which a design of your own can’t do."
 	}
 }

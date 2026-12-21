@@ -106,15 +106,15 @@ const VERDICTS: Record<string, { offered: string[]; refused: string[] }> = {
   purlin: {
     offered: [
       'hero.centered', 'hero.screenshot', 'features.grid', 'features.bento', 'content.media',
-      'features.alternating', 'tabs.showcase', 'content.steps', 'content.text', 'content.scope', 'stats.row',
-      'testimonials.grid', 'pricing.plans', 'media.gallery', 'media.carousel', 'media.map', 'media.embed',
-      'cta.banner', 'contact.callout', 'layout.section', 'layout.split', 'layout.job-sheet'
+      'features.alternating', 'content.steps', 'content.text', 'content.scope', 'stats.row', 'testimonials.grid',
+      'pricing.plans', 'media.gallery', 'media.carousel', 'media.map', 'media.embed', 'cta.banner',
+      'contact.callout', 'layout.section', 'layout.split', 'layout.job-sheet'
     ],
     refused: [
-      'hero.split', 'intro.page', 'logos.strip', 'content.routes', 'content.steps-media', 'content.schedule',
-      'content.checklist', 'team.grid', 'pricing.toggle', 'pricing.compare', 'pricing.menu', 'pricing.estimate',
-      'data.table', 'faq.list', 'media.jobs', 'media.annotated', 'media.before-after', 'contact.details',
-      'contact.areas', 'site.search'
+      'hero.split', 'intro.page', 'logos.strip', 'content.routes', 'tabs.showcase', 'content.steps-media',
+      'content.schedule', 'content.checklist', 'team.grid', 'pricing.toggle', 'pricing.compare', 'pricing.menu',
+      'pricing.estimate', 'data.table', 'faq.list', 'media.jobs', 'media.annotated', 'media.before-after',
+      'contact.details', 'contact.areas', 'site.search'
     ]
   }
 };

@@ -20,6 +20,7 @@ import type { ComponentDefinition, InstanceNode, OutlineNode, ProjectState } fro
 import type { ThemePack } from '@catalogue/pack';
 import { documentMarkdown } from '@generator/llms';
 import { THEMES } from '../themes/index';
+import { renderCases } from '../scripts/capture-project';
 import { packOf } from '../shared/release';
 import { keptReleases, listThemes, registerPacks } from '@catalogue/index';
 import {
@@ -132,7 +133,7 @@ const HELD: Record<string, string[]> = {
 /** The sections held whose defaults are cleared one thing at a time as well. */
 const CLEARED: [theme: string, id: string][] = [
   ...HELD.cruet.map((id): [string, string] => ['cruet', id]),
-  ...['block.facts', 'contact.callout', 'content.checklist', 'content.steps', 'features.alternating', 'features.bento', 'features.grid', 'media.annotated', 'pricing.plans', 'team.grid'].map(
+  ...['block.facts', 'contact.callout', 'content.checklist', 'content.routes', 'content.steps', 'features.alternating', 'features.bento', 'features.grid', 'media.annotated', 'pricing.plans', 'team.grid'].map(
     (id): [string, string] => ['purlin', id]
   )
 ];
@@ -143,8 +144,8 @@ const EMPTY_AT_FIRST = ['stator / media.gallery', 'stator / media.carousel', 'pu
 /** What a case's placement sets: its properties, and the option of each variant axis it chooses. */
 type Settings = Record<string, unknown>;
 
-/** Rows kept with nothing in them, which an outline takes for a list that shows something (docs/studio-gaps.md). */
-const BLANK_ROWS = 'every row is kept with nothing in it, which an outline can’t tell from a list that shows something (docs/studio-gaps.md)';
+/** Rows kept with nothing that shows, which an outline takes for a list that shows something (docs/studio-gaps.md). */
+const BLANK_ROWS = 'every row left holds nothing the page shows by itself, which an outline can’t tell from a list that shows something (docs/studio-gaps.md)';
 /** Purlin's comparison and quotes: one part around each of two things. */
 const SHARED_PART = 'one part styles it in both places, and an outline gives a part to one node';
 
@@ -153,9 +154,9 @@ const SHARED_PART = 'one part styles it in both places, and an outline gives a p
  * every case whose settings make it (`when`), and those alone: found on any other, it is a mistake in the outline.
  */
 const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => boolean }> = {
-  'purlin / hero.screenshot / * / frameTitle: the page shows it, the outline does not': {
-    why: 'the title of the window drawn around the picture is decoration, which an outline leaves out',
-    when: (set) => set.frame !== 'plain'
+  'purlin / hero.screenshot / * / frameTitle: the outline shows it, the page does not': {
+    why: 'the plain frame leaves the picture’s title out, which an outline can’t test',
+    when: (set) => set.frame === 'plain' && has(set.frameTitle)
   },
   'purlin / content.media / * / caption: the outline reads it before eyebrow, the page after': {
     why: 'a layout puts the picture last, which an outline can’t test: its caption is read where the picture first stands',
@@ -168,7 +169,7 @@ const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => 
   'purlin / media.gallery / all-missing / heading: the outline shows it, the page does not': BLANK_ROWS,
   'purlin / media.gallery / * / images.caption: the outline reads not a heading, a list item, the page not a heading, a list item, a link': {
     why: 'a picture that opens larger links to its own file, which is no page to read',
-    when: (set) => Array.isArray(set.images) && set.images.some((i: Settings) => i.action === 'image')
+    when: (set) => Array.isArray(set.images) && set.images.some((i: Settings) => i.action === 'image' && has(i.caption))
   },
   'purlin / media.jobs / missing / items.place: the outline shows it, the page does not':
     'the job has a place and nothing else, and an outline can’t ask for any one of several fields',
@@ -177,7 +178,7 @@ const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => 
   'purlin / pricing.plans / cleared / lead: the outline shows it, the page does not': BLANK_ROWS,
   'purlin / pricing.estimate / * / items.rate: the outline shows it, the page does not': {
     why: 'the page writes the rate and its currency as one sum ($8.50), which the outline reads as the two fields',
-    when: () => true
+    when: (set) => Array.isArray(set.items) && set.items.some((i: Settings) => typeof i.rate === 'number' && has(i.title))
   },
   'purlin / pricing.estimate / * / currency: the outline shows it, the page does not': {
     why: 'the page writes the rate and its currency as one sum ($8.50), which the outline reads as the two fields',
@@ -187,15 +188,15 @@ const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => 
   'purlin / testimonials.grid / missing-quote / lead: the outline shows it, the page does not': BLANK_ROWS,
   'purlin / testimonials.grid / * / items.name: the outline puts it in container, featuredCard, grid, root, the page in container, featuredCard, grid, name, root': {
     why: SHARED_PART,
-    when: (set) => Array.isArray(set.items) && set.items.some((i: Settings) => i.featured && has(i.name))
+    when: (set) => Array.isArray(set.items) && set.items.some((i: Settings) => i.featured && has(i.quote) && has(i.name))
   },
   'purlin / testimonials.grid / * / items.role: the outline puts it in container, featuredCard, grid, root, the page in container, featuredCard, grid, role, root': {
     why: SHARED_PART,
-    when: (set) => Array.isArray(set.items) && set.items.some((i: Settings) => i.featured && has(i.role))
+    when: (set) => Array.isArray(set.items) && set.items.some((i: Settings) => i.featured && has(i.quote) && has(i.role))
   },
   'purlin / testimonials.grid / * / items.disclosure: the outline puts it in container, featuredCard, grid, root, the page in container, disclosure, featuredCard, grid, root': {
     why: SHARED_PART,
-    when: (set) => Array.isArray(set.items) && set.items.some((i: Settings) => i.featured && has(i.disclosure))
+    when: (set) => Array.isArray(set.items) && set.items.some((i: Settings) => i.featured && has(i.quote) && has(i.disclosure))
   },
   'purlin / media.before-after / * / beforeLabel: the outline puts it in board, container, root, the page in board, container, label, root': {
     why: SHARED_PART,
@@ -215,15 +216,15 @@ const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => 
   },
   'purlin / contact.details / * / actionLabel: the outline reads not a heading, a link, the page not a heading, a list item, a link': {
     why: 'on the call card the action follows the first method, which an outline can’t test: it is read after the opening words',
-    when: (set) => set.layout === 'desk'
+    when: (set) => set.layout === 'desk' && Array.isArray(set.items) && set.items.some((i: Settings) => has(i.value))
   },
   'purlin / contact.details / * / actionLabel: the outline puts it in action, container, content, root, the page in action, container, list, root': {
     why: 'on the call card the action follows the first method, which an outline can’t test: it is read after the opening words',
-    when: (set) => set.layout === 'desk'
+    when: (set) => set.layout === 'desk' && Array.isArray(set.items) && set.items.some((i: Settings) => has(i.value))
   },
   'purlin / contact.details / * / actionLabel: the outline reads it before items.label, the page after': {
     why: 'on the call card the action follows the first method, which an outline can’t test: it is read after the opening words',
-    when: (set) => set.layout === 'desk'
+    when: (set) => set.layout === 'desk' && Array.isArray(set.items) && set.items.some((i: Settings) => has(i.value))
   },
   'broadsheet / hero.split / wide-no-image / caption: the page shows it, the outline does not':
     'the stylesheet hides the figure, its caption with it, while it holds no picture, as the outline does',
@@ -305,7 +306,7 @@ const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => 
   },
   'stator / media.gallery / * / images.caption: the outline reads not a heading, a list item, the page not a heading, a list item, a link': {
     why: 'a picture that opens larger links to its own file, which is no page to read',
-    when: (set) => Array.isArray(set.images) && set.images.some((i: Settings) => i.action === 'image')
+    when: (set) => Array.isArray(set.images) && set.images.some((i: Settings) => i.action === 'image' && has(i.caption))
   },
   'stator / media.gallery / * / images.caption: the outline puts it in caption, container, grid, item, root, the page in caption, container, grid, item, root, strip': {
     why: 'the scrolling strip alone wraps the pictures in a part that scrolls them',
@@ -388,6 +389,37 @@ function hidingPart(project: OutlineProject, name: string, part: string): string
   return pageId;
 }
 
+/** Adds a copy of the project's first case with `props` changed. */
+function addCase(project: ReturnType<typeof outlineProject>, name: string, props: (now: Settings) => Settings): string {
+  const [first] = project.cases;
+  const pageId = `${first.pageId}x${project.cases.length}`;
+  const page = structuredClone(project.state.pages[first.pageId]);
+  const node = page.nodes[page.rootIds[0]] as InstanceNode;
+  node.props = { ...node.props, ...props(node.props) } as InstanceNode['props'];
+  project.state.pages[pageId] = { ...page, id: pageId, route: `/${pageId.toLowerCase()}/` };
+  project.state.site.pageOrder.push(pageId);
+  project.cases.push({ ...first, name, pageId });
+  return pageId;
+}
+
+/** A section's defaults, and again with each one thing cleared and at another heading level. */
+function cleared(theme: string, id: string) {
+  const project = outlineProject(root, packs.get(theme)!, [id], { [id]: ['default'] });
+  const def = packs.get(theme)!.components.find((c) => c.componentId === id)!;
+  const EMPTY: Settings = { string: '', text: '', richtext: [], link: { type: 'none', target: '' }, list: [] };
+  for (const [key, schema] of Object.entries(def.properties)) {
+    if (Object.hasOwn(EMPTY, schema.type)) addCase(project, `${key} cleared`, () => ({ [key]: structuredClone(EMPTY[schema.type]) }));
+    if (schema.type !== 'list') continue;
+    for (const [field, { type }] of Object.entries(schema.fields))
+      if (Object.hasOwn(EMPTY, type)) addCase(project, `${key}.${field} cleared`, (now) => ({ [key]: (now[key] as unknown[]).map((row, i) => (i ? row : { ...(row as object), [field]: structuredClone(EMPTY[type]) })) }));
+  }
+  expect(def.properties).toHaveProperty('headingLevel');
+  addCase(project, 'at Heading 4', () => ({ headingLevel: 'h4' }));
+  addCase(project, 'at Heading 4 with no heading', () => ({ headingLevel: 'h4', heading: '' }));
+  expect(project.cases.length).toBeGreaterThan(6);
+  return project;
+}
+
 describe('section outlines read as their sections render', () => {
   it('lists only sections their themes read through an outline', () => {
     for (const [theme, ids] of Object.entries(HELD)) {
@@ -419,30 +451,7 @@ describe('section outlines read as their sections render', () => {
   // An owner clears one thing at a time: a property, a list, a field of the first row. And a section stands at another
   // heading level, with its heading and without, where a title's level is told from one written into the outline.
   it.each(CLEARED)('%s %s still reads alike with any one thing cleared, at any heading level', async (theme, id) => {
-    const project = outlineProject(root, packs.get(theme)!, [id], { [id]: ['default'] });
-    const def = packs.get(theme)!.components.find((c) => c.componentId === id)!;
-    const [first] = project.cases;
-    const add = (name: string, props: (now: Record<string, unknown>) => Record<string, unknown>) => {
-      const pageId = `${first.pageId}x${project.cases.length}`;
-      const page = structuredClone(project.state.pages[first.pageId]);
-      const node = page.nodes[page.rootIds[0]] as InstanceNode;
-      node.props = { ...node.props, ...props(node.props) };
-      project.state.pages[pageId] = { ...page, id: pageId, route: `/${pageId.toLowerCase()}/` };
-      project.state.site.pageOrder.push(pageId);
-      project.cases.push({ ...first, name, pageId });
-    };
-    const EMPTY: Record<string, unknown> = { string: '', text: '', richtext: [], link: { type: 'none', target: '' }, list: [] };
-    for (const [key, schema] of Object.entries(def.properties)) {
-      if (Object.hasOwn(EMPTY, schema.type)) add(`${key} cleared`, () => ({ [key]: structuredClone(EMPTY[schema.type]) }));
-      if (schema.type !== 'list') continue;
-      for (const [field, { type }] of Object.entries(schema.fields))
-        if (Object.hasOwn(EMPTY, type)) add(`${key}.${field} cleared`, (now) => ({ [key]: (now[key] as unknown[]).map((row, i) => (i ? row : { ...(row as object), [field]: structuredClone(EMPTY[type]) })) }));
-    }
-    expect(def.properties).toHaveProperty('headingLevel');
-    add('at Heading 4', () => ({ headingLevel: 'h4' }));
-    add('at Heading 4 with no heading', () => ({ headingLevel: 'h4', heading: '' }));
-    expect(project.cases.length).toBeGreaterThan(6);
-    expect(await check(theme, project)).toEqual([]);
+    expect(await check(theme, cleared(theme, id))).toEqual([]);
   });
 
   it('says when the outline reads the same words more often than the page shows them', () => {
@@ -482,15 +491,59 @@ describe('section outlines read as their sections render', () => {
     ['tabs.showcase', { 'purlin / tabs.showcase / single-title / tabs.label: the outline shows it, the page does not': 'a tab alone that repeats its panel’s title shows it once' }]
   ])('purlin %s reads the words the page shows, as the same headings and links, whatever its layout', async (id, known) => {
     const project = outlineProject(root, packs.get('purlin')!, [id]);
-    const lines = (await outlineFindings('purlin', project)).map(findingLine).filter((l) => !l.includes(': the outline puts it in '));
-    expect(lines).toEqual(Object.keys(known));
+    const lines = async (p: typeof project) => (await outlineFindings('purlin', p)).map(findingLine).filter((l) => !l.includes(': the outline puts it in '));
+    expect(await lines(project)).toEqual(Object.keys(known));
+    // Its defaults with one thing cleared: a list left with one blank row is the limit already named.
+    const blank = 'purlin / content.scope / excluded.text cleared / excludedHeading: the outline shows it, the page does not';
+    expect((await lines(cleared('purlin', id))).filter((l) => l !== blank)).toEqual([]);
   });
 
-  it('purlin writes its prices and hours into the Markdown copy, each with its category or day', () => {
+  // What an owner leaves when the rest of a row, or of a section, is cleared. Each reads the same on the page.
+  const NONE = { type: 'none', target: '' };
+  it.each<[id: string, what: string, props: Settings, says: string[], leaves: string[]]>([
+    ['pricing.toggle', 'keeps the badge of a package with one yearly price and no name', { plans: [{ id: 'a', name: '', monthlyPrice: '', annualPrice: '$880', badge: 'For the summer' }] }, ['For the summer', '$880'], []],
+    ['pricing.plans', 'keeps the badge of a package that only has a description', { plans: [{ id: 'a', name: '', price: '', badge: 'Ask first', description: 'Priced once seen.' }] }, ['Ask first', 'Priced once seen.'], []],
+    ['features.bento', 'keeps its heading over a lead card with a description alone', { heading: 'What we do', items: [], featuredTitle: '', featuredDescription: 'Every repair is tested.' }, ['What we do', 'Every repair is tested.'], []],
+    ['media.before-after', 'drops its action with the comparison', { before: { assetId: null, alt: '' }, after: { assetId: null, alt: '' }, beforeNote: 'Bare boards.', afterNote: '', actionLabel: 'See the loft', actionLink: { type: 'url', target: 'https://example.com/loft' } }, [], ['See the loft', 'Bare boards.']],
+    ['media.before-after', 'keeps its action beside two descriptions', { before: { assetId: null, alt: '' }, after: { assetId: null, alt: '' }, beforeNote: 'Bare boards.', afterNote: 'A bedroom.', actionLabel: 'See the loft', actionLink: { type: 'url', target: 'https://example.com/loft' } }, ['Bare boards.', 'A bedroom.', '[See the loft](https://example.com/loft)'], []],
+    ['block.download', 'drops its heading with its last file', { heading: 'Price lists', files: [] }, [], ['Price lists']],
+    ['pricing.menu', 'names no category for a row with nothing else in it', { items: [{ id: 'a', category: 'Drains', name: '', price: '', description: '', tags: '' }, { id: 'b', category: 'Hot water', name: '', price: '$90', description: '', tags: '' }] }, ['Hot water', '$90'], ['Drains']],
+    ['content.schedule', 'names no day for a row with nothing else in it', { items: [{ id: 'a', day: 'Sunday', time: '', title: '', details: '', place: '', link: NONE }, { id: 'b', day: 'Monday', time: '', title: '', details: '', place: 'The yard', link: NONE }] }, ['Monday', 'The yard'], ['Sunday']],
+    ['tabs.showcase', 'names no tab with nothing to open', { tabs: [{ id: 'a', label: 'Kitchen', heading: '', copy: [], image: { assetId: null, alt: '' }, actionLabel: '', actionLink: NONE }, { id: 'b', label: 'Bathroom', heading: 'Taps and tiles', copy: [], image: { assetId: null, alt: '' }, actionLabel: '', actionLink: NONE }] }, ['Taps and tiles'], ['Kitchen']]
+  ])('purlin %s %s', async (id, _what, props, says, leaves) => {
+    const project = outlineProject(root, packs.get('purlin')!, [id], { [id]: ['default'] });
+    const pageId = addCase(project, 'left', () => props);
+    const md = documentMarkdown(project.state, { kind: 'page', pageId }, '/');
+    const rendered = await renderCases({ state: project.state, cases: [{ name: 'left', pageId }] });
+    try {
+      const html = rendered.html(0);
+      const page = html.slice(html.indexOf('<main')).replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]*>/g, ' ');
+      for (const copy of says) {
+        expect(md).toContain(copy);
+        expect(page).toContain(/^\[(.*)\]\(/.exec(copy)?.[1] ?? copy);
+      }
+      for (const copy of leaves) for (const where of [md, page]) expect(where).not.toContain(copy);
+    } finally {
+      rendered.dispose();
+    }
+  });
+
+  it('purlin writes every line of its prices and hours into the Markdown copy, each with its category or day', () => {
     const project = outlineProject(root, packs.get('purlin')!, ['pricing.menu', 'content.schedule'], { 'pricing.menu': ['default'], 'content.schedule': ['default'] });
-    const [menu, hours] = project.cases.map((c) => documentMarkdown(project.state, { kind: 'page', pageId: c.pageId }, '/'));
-    expect(menu).toContain('- **Taps and sinks**\n  Replace a washer\n  From $45');
-    expect(hours).toContain('**Monday to Friday**\n   7:30–17:00');
+    for (const [i, group, fields] of [[0, 'category', ['name', 'price', 'description', 'tags']], [1, 'day', ['time', 'title', 'details', 'place']]] as const) {
+      const { pageId } = project.cases[i];
+      const page = project.state.pages[pageId];
+      const md = documentMarkdown(project.state, { kind: 'page', pageId }, '/');
+      const items = (page.nodes[page.rootIds[0]] as InstanceNode).props.items as Array<Record<string, string>>;
+      expect(items.length).toBeGreaterThan(1);
+      const lines = md.split('\n').map((l) => l.replace(/^\s*(?:-|\d+\.)?\s+/, ''));
+      let at = -1;
+      for (const item of items)
+        for (const words of [`**${item[group]}**`, ...fields.map((f) => item[f])].filter(Boolean)) {
+          at = lines.indexOf(words, at + 1);
+          expect(at, words).toBeGreaterThan(-1);
+        }
+    }
   });
 
   it('reads the words the Markdown copy writes, in its order', () => {

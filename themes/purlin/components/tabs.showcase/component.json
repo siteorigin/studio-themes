@@ -319,12 +319,64 @@
 											"tag": "dt",
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "md-label",
 													"tag": "span",
-													"text": {
-														"$item": "label"
-													}
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-label-1",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															},
+															"when": {
+																"$item": "heading"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-md-label-2-only",
+															"tag": "div",
+															"unless": {
+																"$item": "heading"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-label-2",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	},
+																	"when": {
+																		"$item": "copy"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-md-label-3-only",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "copy"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-label-3",
+																			"tag": "span",
+																			"text": {
+																				"$item": "label"
+																			},
+																			"when": {
+																				"$item": "image"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
 												}
 											]
 										}
@@ -640,6 +692,7 @@
 		"image"
 	],
 	"rebuildReview": {
-		"implementation": "0030617a8235bb18e21ada14b15bc87c0a210012e16f25941b5a18e98aa2a8a4"
+		"implementation": "dbedc1626ea90cda583690f8f412031768e75c76910581a00dd2ff1a9c718ce3",
+		"refused": "opens on the tab you choose from those that still have something to show, so it never starts on an empty one, which a design of your own can’t do."
 	}
 }

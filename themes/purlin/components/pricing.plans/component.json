@@ -403,18 +403,88 @@
 															}
 														},
 														{
-															"kind": "text",
-															"id": "md-badge-2",
-															"tag": "span",
-															"text": {
-																"$item": "badge"
-															},
-															"when": {
-																"$item": "price"
-															},
+															"kind": "element",
+															"id": "md-badge-2-only",
+															"tag": "div",
 															"unless": {
 																"$item": "name"
-															}
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-badge-2",
+																	"tag": "span",
+																	"text": {
+																		"$item": "badge"
+																	},
+																	"when": {
+																		"$item": "price"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-badge-3-only",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "price"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-badge-3",
+																			"tag": "span",
+																			"text": {
+																				"$item": "badge"
+																			},
+																			"when": {
+																				"$item": "priceNote"
+																			}
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-badge-4-only",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "priceNote"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-badge-4",
+																					"tag": "span",
+																					"text": {
+																						"$item": "badge"
+																					},
+																					"when": {
+																						"$item": "description"
+																					}
+																				},
+																				{
+																					"kind": "element",
+																					"id": "md-badge-5-only",
+																					"tag": "div",
+																					"unless": {
+																						"$item": "description"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-badge-5",
+																							"tag": "span",
+																							"text": {
+																								"$item": "badge"
+																							},
+																							"when": {
+																								"$item": "features"
+																							}
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
 														}
 													]
 												},
@@ -711,6 +781,6 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "c97ca8e7aa5d29978853ba0ac2e32673b2074109fd25d139504fca0a233c931e"
+		"implementation": "3d0fd5f88537e6ac4f1e8415e3364b448005e6a3f3f82c22ab29f80a90ea1a2b"
 	}
 }

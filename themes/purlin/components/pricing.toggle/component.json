@@ -444,18 +444,88 @@
 															}
 														},
 														{
-															"kind": "text",
-															"id": "md-badge-2",
-															"tag": "span",
-															"text": {
-																"$item": "badge"
-															},
-															"when": {
-																"$item": "monthlyPrice"
-															},
+															"kind": "element",
+															"id": "md-badge-2-only",
+															"tag": "div",
 															"unless": {
 																"$item": "name"
-															}
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-badge-2",
+																	"tag": "span",
+																	"text": {
+																		"$item": "badge"
+																	},
+																	"when": {
+																		"$item": "monthlyPrice"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-badge-3-only",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "monthlyPrice"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-badge-3",
+																			"tag": "span",
+																			"text": {
+																				"$item": "badge"
+																			},
+																			"when": {
+																				"$item": "annualPrice"
+																			}
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-badge-4-only",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "annualPrice"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-badge-4",
+																					"tag": "span",
+																					"text": {
+																						"$item": "badge"
+																					},
+																					"when": {
+																						"$item": "description"
+																					}
+																				},
+																				{
+																					"kind": "element",
+																					"id": "md-badge-5-only",
+																					"tag": "div",
+																					"unless": {
+																						"$item": "description"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-badge-5",
+																							"tag": "span",
+																							"text": {
+																								"$item": "badge"
+																							},
+																							"when": {
+																								"$item": "features"
+																							}
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
 														}
 													]
 												},
@@ -850,7 +920,7 @@
 	},
 	"fullListingOnly": true,
 	"rebuildReview": {
-		"implementation": "2a2fa9adce8143e9be55dc85ff630f5637b42fdc04c6de0d25857aadc8b2a5b3",
+		"implementation": "6d5d6356ede62d6af68d0755e3c26b51ef9dd8cfc0d552e31fd0daec811a2df3",
 		"refused": "offers its billing switch only while a package has two prices, and keeps a package with one price in view, which a design of your own can’t work out."
 	}
 }

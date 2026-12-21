@@ -253,29 +253,174 @@
 															},
 															"children": [
 																{
-																	"kind": "text",
-																	"id": "md-day",
-																	"tag": "h3",
-																	"text": {
-																		"$item": "day"
-																	},
+																	"kind": "element",
+																	"id": "md-day-by-1",
+																	"tag": "div",
 																	"when": {
-																		"$prop": "heading"
+																		"$item": "time"
 																	},
-																	"itemHeading": true
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-day-1",
+																			"tag": "h3",
+																			"text": {
+																				"$item": "day"
+																			},
+																			"when": {
+																				"$prop": "heading"
+																			},
+																			"itemHeading": true
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-day-1-untitled",
+																			"tag": {
+																				"$prop": "headingLevel"
+																			},
+																			"text": {
+																				"$item": "day"
+																			},
+																			"unless": {
+																				"$prop": "heading"
+																			}
+																		}
+																	]
 																},
 																{
-																	"kind": "text",
-																	"id": "md-day-untitled",
-																	"tag": {
-																		"$prop": "headingLevel"
-																	},
-																	"text": {
-																		"$item": "day"
-																	},
+																	"kind": "element",
+																	"id": "md-day-2-only",
+																	"tag": "div",
 																	"unless": {
-																		"$prop": "heading"
-																	}
+																		"$item": "time"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-day-by-2",
+																			"tag": "div",
+																			"when": {
+																				"$item": "title"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-day-2",
+																					"tag": "h3",
+																					"text": {
+																						"$item": "day"
+																					},
+																					"when": {
+																						"$prop": "heading"
+																					},
+																					"itemHeading": true
+																				},
+																				{
+																					"kind": "text",
+																					"id": "md-day-2-untitled",
+																					"tag": {
+																						"$prop": "headingLevel"
+																					},
+																					"text": {
+																						"$item": "day"
+																					},
+																					"unless": {
+																						"$prop": "heading"
+																					}
+																				}
+																			]
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-day-3-only",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "title"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-day-by-3",
+																					"tag": "div",
+																					"when": {
+																						"$item": "details"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-day-3",
+																							"tag": "h3",
+																							"text": {
+																								"$item": "day"
+																							},
+																							"when": {
+																								"$prop": "heading"
+																							},
+																							"itemHeading": true
+																						},
+																						{
+																							"kind": "text",
+																							"id": "md-day-3-untitled",
+																							"tag": {
+																								"$prop": "headingLevel"
+																							},
+																							"text": {
+																								"$item": "day"
+																							},
+																							"unless": {
+																								"$prop": "heading"
+																							}
+																						}
+																					]
+																				},
+																				{
+																					"kind": "element",
+																					"id": "md-day-4-only",
+																					"tag": "div",
+																					"unless": {
+																						"$item": "details"
+																					},
+																					"children": [
+																						{
+																							"kind": "element",
+																							"id": "md-day-by-4",
+																							"tag": "div",
+																							"when": {
+																								"$item": "place"
+																							},
+																							"children": [
+																								{
+																									"kind": "text",
+																									"id": "md-day-4",
+																									"tag": "h3",
+																									"text": {
+																										"$item": "day"
+																									},
+																									"when": {
+																										"$prop": "heading"
+																									},
+																									"itemHeading": true
+																								},
+																								{
+																									"kind": "text",
+																									"id": "md-day-4-untitled",
+																									"tag": {
+																										"$prop": "headingLevel"
+																									},
+																									"text": {
+																										"$item": "day"
+																									},
+																									"unless": {
+																										"$prop": "heading"
+																									}
+																								}
+																							]
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
 																}
 															]
 														},
@@ -548,7 +693,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "7bc0b44ba2f19001b5b0f8d7caf80825e6bb497e74cb7e487a0d8efc98141c87",
+		"implementation": "3976c8fce9373bdc00cf0e8e2d19ab6b4dd469a30d27c4d5997100ff56fcc3ea",
 		"refused": "puts entries in a row for one day under a single heading and splits them again when they move, which a design of your own can’t work out."
 	}
 }

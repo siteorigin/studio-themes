@@ -314,29 +314,174 @@
 													},
 													"children": [
 														{
-															"kind": "text",
-															"id": "md-category",
-															"tag": "h3",
-															"text": {
-																"$item": "category"
-															},
+															"kind": "element",
+															"id": "md-category-by-1",
+															"tag": "div",
 															"when": {
-																"$prop": "heading"
+																"$item": "name"
 															},
-															"itemHeading": true
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-category-1",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "category"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-category-1-untitled",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "category"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
-															"kind": "text",
-															"id": "md-category-untitled",
-															"tag": {
-																"$prop": "headingLevel"
-															},
-															"text": {
-																"$item": "category"
-															},
+															"kind": "element",
+															"id": "md-category-2-only",
+															"tag": "div",
 															"unless": {
-																"$prop": "heading"
-															}
+																"$item": "name"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-category-by-2",
+																	"tag": "div",
+																	"when": {
+																		"$item": "price"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-category-2",
+																			"tag": "h3",
+																			"text": {
+																				"$item": "category"
+																			},
+																			"when": {
+																				"$prop": "heading"
+																			},
+																			"itemHeading": true
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-category-2-untitled",
+																			"tag": {
+																				"$prop": "headingLevel"
+																			},
+																			"text": {
+																				"$item": "category"
+																			},
+																			"unless": {
+																				"$prop": "heading"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "element",
+																	"id": "md-category-3-only",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "price"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-category-by-3",
+																			"tag": "div",
+																			"when": {
+																				"$item": "description"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-category-3",
+																					"tag": "h3",
+																					"text": {
+																						"$item": "category"
+																					},
+																					"when": {
+																						"$prop": "heading"
+																					},
+																					"itemHeading": true
+																				},
+																				{
+																					"kind": "text",
+																					"id": "md-category-3-untitled",
+																					"tag": {
+																						"$prop": "headingLevel"
+																					},
+																					"text": {
+																						"$item": "category"
+																					},
+																					"unless": {
+																						"$prop": "heading"
+																					}
+																				}
+																			]
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-category-4-only",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "description"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-category-by-4",
+																					"tag": "div",
+																					"when": {
+																						"$item": "tags"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-category-4",
+																							"tag": "h3",
+																							"text": {
+																								"$item": "category"
+																							},
+																							"when": {
+																								"$prop": "heading"
+																							},
+																							"itemHeading": true
+																						},
+																						{
+																							"kind": "text",
+																							"id": "md-category-4-untitled",
+																							"tag": {
+																								"$prop": "headingLevel"
+																							},
+																							"text": {
+																								"$item": "category"
+																							},
+																							"unless": {
+																								"$prop": "heading"
+																							}
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
 														}
 													]
 												},
@@ -612,7 +757,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "f2da0e823a7f12c9f5e57be3b9bf600c2f817c1be78bd512efc99aea758f3a4e",
+		"implementation": "92929406f921599cea3d4b5e8bc628183c24d7de94ad7c17a7e7a88c7635efb3",
 		"refused": "gathers its prices under their categories and makes a badge of each phrase between commas, which a design of your own can’t do."
 	}
 }

@@ -62,7 +62,8 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
 - **A heading level the markup limits.** An outline names a level or the property that holds it, never a calculation.
   Waypost's `blog.posts` draws its posts no higher than Heading 2, so with its heading empty and Heading level set to
   Heading 1, Project health reads posts at Heading 1 that the page draws at Heading 2. It then reports page titles that
-  are not there, or, with one post and no other title, misses that the page has none. No kit sets that. Set Heading
+  are not there, or, with one post and no other title, misses that the page has none. Purlin's sections with titled items
+  have the same limit. No kit sets that. Set Heading
   level to Heading 2, which draws the same, and give the page a title of its own.
 - **Grouped lists in the Markdown copy.** Studio groups a menu's courses and a schedule's days itself only for
   Foundation's sections ([`rendersAsShipped`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/shipped-copy.ts#L325-L327)).
@@ -93,8 +94,12 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
     layouts, but not in its outline.
   - Purlin's `content.media` reads its caption where the picture stands in the first layout, and `contact.details` reads
     its action after the opening words, where the call card puts it under the first method. `content.routes` leaves its
-    calendar's marked days out, so say how often in the choice's own words, as Clear Day does. `pricing.compare` gives
-    its buttons but not its table, which an outline has no node for.
+    calendar's marked days out, so say how often in the choice's own words, as Clear Day does. `hero.screenshot` reads
+    its picture's title in the plain frame, which hides it, and `pricing.menu` reads its categories as headings where
+    the Groups layout makes them the labels of its folds.
+  - `pricing.compare` writes nothing into the copy in any theme but Foundation: an outline has no node for a table, so
+    each theme's names its buttons alone, which Studio's button check reads. Put the prices that matter on a page with
+    `pricing.plans` too.
 - **A form's choices from a collection.** A site kit can connect a list to a collection (`listSources`), but not a form
   question's choices: the pinned [theme content reader](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/theme-content.ts#L246)
   drops `choiceSources` ([siteorigin/studio#7041](https://github.com/siteorigin/studio/issues/7041)). Gather Catering's

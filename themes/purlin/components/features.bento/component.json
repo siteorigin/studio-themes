@@ -285,18 +285,67 @@
 											}
 										},
 										{
-											"kind": "text",
-											"id": "md-eyebrow-2",
-											"tag": "p",
-											"text": {
-												"$prop": "eyebrow"
-											},
-											"when": {
-												"$prop": "featuredTitle"
-											},
+											"kind": "element",
+											"id": "md-md-eyebrow-2-only",
+											"tag": "div",
 											"unless": {
 												"$prop": "items"
-											}
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-eyebrow-2",
+													"tag": "p",
+													"text": {
+														"$prop": "eyebrow"
+													},
+													"when": {
+														"$prop": "featuredTitle"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-md-eyebrow-3-only",
+													"tag": "div",
+													"unless": {
+														"$prop": "featuredTitle"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-eyebrow-3",
+															"tag": "p",
+															"text": {
+																"$prop": "eyebrow"
+															},
+															"when": {
+																"$prop": "featuredDescription"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-md-eyebrow-4-only",
+															"tag": "div",
+															"unless": {
+																"$prop": "featuredDescription"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-eyebrow-4",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "eyebrow"
+																	},
+																	"when": {
+																		"$prop": "featuredImage"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
 										}
 									]
 								},
@@ -322,20 +371,73 @@
 											}
 										},
 										{
-											"kind": "text",
-											"id": "md-heading-2",
-											"tag": {
-												"$prop": "headingLevel"
-											},
-											"text": {
-												"$prop": "heading"
-											},
-											"when": {
-												"$prop": "featuredTitle"
-											},
+											"kind": "element",
+											"id": "md-heading-2-only",
+											"tag": "div",
 											"unless": {
 												"$prop": "items"
-											}
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-heading-2",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$prop": "heading"
+													},
+													"when": {
+														"$prop": "featuredTitle"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-heading-3-only",
+													"tag": "div",
+													"unless": {
+														"$prop": "featuredTitle"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-heading-3",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$prop": "heading"
+															},
+															"when": {
+																"$prop": "featuredDescription"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-heading-4-only",
+															"tag": "div",
+															"unless": {
+																"$prop": "featuredDescription"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-heading-4",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$prop": "heading"
+																	},
+																	"when": {
+																		"$prop": "featuredImage"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
 										}
 									]
 								},
@@ -356,18 +458,67 @@
 											}
 										},
 										{
-											"kind": "text",
-											"id": "md-lead-2",
-											"tag": "p",
-											"text": {
-												"$prop": "lead"
-											},
-											"when": {
-												"$prop": "featuredTitle"
-											},
+											"kind": "element",
+											"id": "md-lead-2-only",
+											"tag": "div",
 											"unless": {
 												"$prop": "items"
-											}
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-lead-2",
+													"tag": "p",
+													"text": {
+														"$prop": "lead"
+													},
+													"when": {
+														"$prop": "featuredTitle"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-lead-3-only",
+													"tag": "div",
+													"unless": {
+														"$prop": "featuredTitle"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-lead-3",
+															"tag": "p",
+															"text": {
+																"$prop": "lead"
+															},
+															"when": {
+																"$prop": "featuredDescription"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-lead-4-only",
+															"tag": "div",
+															"unless": {
+																"$prop": "featuredDescription"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-lead-4",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "lead"
+																	},
+																	"when": {
+																		"$prop": "featuredImage"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -743,6 +894,6 @@
 		"featuredImage"
 	],
 	"rebuildReview": {
-		"implementation": "68e70cc8c4a98d12fbfbca9705a8779be865054cede3efcd8a7f11ea976bdcc3"
+		"implementation": "b7a542670749381fb7c610746c5fd30486abadc9d4647901b45788b2ada5ba2a"
 	}
 }
