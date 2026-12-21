@@ -340,6 +340,37 @@
 																	"when": {
 																		"$prop": "featuredImage"
 																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-md-eyebrow-5-only",
+																	"tag": "div",
+																	"unless": {
+																		"$prop": "featuredImage"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-md-eyebrow-5-action",
+																			"tag": "div",
+																			"when": {
+																				"$prop": "featuredLinkLabel"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-eyebrow-5",
+																					"tag": "p",
+																					"text": {
+																						"$prop": "eyebrow"
+																					},
+																					"when": {
+																						"$prop": "featuredLink"
+																					}
+																				}
+																			]
+																		}
+																	]
 																}
 															]
 														}
@@ -432,6 +463,39 @@
 																	"when": {
 																		"$prop": "featuredImage"
 																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-heading-5-only",
+																	"tag": "div",
+																	"unless": {
+																		"$prop": "featuredImage"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-heading-5-action",
+																			"tag": "div",
+																			"when": {
+																				"$prop": "featuredLinkLabel"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-heading-5",
+																					"tag": {
+																						"$prop": "headingLevel"
+																					},
+																					"text": {
+																						"$prop": "heading"
+																					},
+																					"when": {
+																						"$prop": "featuredLink"
+																					}
+																				}
+																			]
+																		}
+																	]
 																}
 															]
 														}
@@ -513,6 +577,37 @@
 																	"when": {
 																		"$prop": "featuredImage"
 																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-lead-5-only",
+																	"tag": "div",
+																	"unless": {
+																		"$prop": "featuredImage"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-lead-5-action",
+																			"tag": "div",
+																			"when": {
+																				"$prop": "featuredLinkLabel"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-lead-5",
+																					"tag": "p",
+																					"text": {
+																						"$prop": "lead"
+																					},
+																					"when": {
+																						"$prop": "featuredLink"
+																					}
+																				}
+																			]
+																		}
+																	]
 																}
 															]
 														}
@@ -894,6 +989,6 @@
 		"featuredImage"
 	],
 	"rebuildReview": {
-		"implementation": "b7a542670749381fb7c610746c5fd30486abadc9d4647901b45788b2ada5ba2a"
+		"implementation": "68da222e43013b7b6b35347bb68c850a10d5b4bc27e67125ef85cfff98f45a75"
 	}
 }

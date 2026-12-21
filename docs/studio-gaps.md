@@ -98,8 +98,9 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
     its picture's title in the plain frame, which hides it, and `pricing.menu` reads its categories as headings where
     the Groups layout makes them the labels of its folds.
   - `pricing.compare` writes nothing into the copy in any theme but Foundation: an outline has no node for a table, so
-    each theme's names its buttons alone, which Studio's button check reads. Put the prices that matter on a page with
-    `pricing.plans` too.
+    each theme declares its buttons alone. Put the prices that matter on a page with `pricing.plans` too.
+  - In `content.scope` hiding Lists side leaves the eyebrow and heading out of the copy, which the page keeps in the
+    Shutter layout alone.
 - **A form's choices from a collection.** A site kit can connect a list to a collection (`listSources`), but not a form
   question's choices: the pinned [theme content reader](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/theme-content.ts#L246)
   drops `choiceSources` ([siteorigin/studio#7041](https://github.com/siteorigin/studio/issues/7041)). Gather Catering's

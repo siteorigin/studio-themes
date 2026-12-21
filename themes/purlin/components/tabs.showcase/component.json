@@ -337,7 +337,7 @@
 														{
 															"kind": "element",
 															"id": "md-md-label-2-only",
-															"tag": "div",
+															"tag": "span",
 															"unless": {
 																"$item": "heading"
 															},
@@ -356,7 +356,7 @@
 																{
 																	"kind": "element",
 																	"id": "md-md-label-3-only",
-																	"tag": "div",
+																	"tag": "span",
 																	"unless": {
 																		"$item": "copy"
 																	},
@@ -371,6 +371,37 @@
 																			"when": {
 																				"$item": "image"
 																			}
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-md-label-4-only",
+																			"tag": "span",
+																			"unless": {
+																				"$item": "image"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-md-label-4-action",
+																					"tag": "span",
+																					"when": {
+																						"$item": "actionLabel"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-label-4",
+																							"tag": "span",
+																							"text": {
+																								"$item": "label"
+																							},
+																							"when": {
+																								"$item": "actionLink"
+																							}
+																						}
+																					]
+																				}
+																			]
 																		}
 																	]
 																}
@@ -692,7 +723,7 @@
 		"image"
 	],
 	"rebuildReview": {
-		"implementation": "dbedc1626ea90cda583690f8f412031768e75c76910581a00dd2ff1a9c718ce3",
+		"implementation": "013dd83b0b75ff751d5e043bb45f6641dbe2e6399233c2fdd02960ad49e91264",
 		"refused": "opens on the tab you choose from those that still have something to show, so it never starts on an empty one, which a design of your own can’t do."
 	}
 }

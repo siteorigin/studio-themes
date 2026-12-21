@@ -518,6 +518,37 @@
 																							"when": {
 																								"$item": "features"
 																							}
+																						},
+																						{
+																							"kind": "element",
+																							"id": "md-badge-6-only",
+																							"tag": "div",
+																							"unless": {
+																								"$item": "features"
+																							},
+																							"children": [
+																								{
+																									"kind": "element",
+																									"id": "md-badge-6-action",
+																									"tag": "div",
+																									"when": {
+																										"$item": "actionLabel"
+																									},
+																									"children": [
+																										{
+																											"kind": "text",
+																											"id": "md-badge-6",
+																											"tag": "span",
+																											"text": {
+																												"$item": "badge"
+																											},
+																											"when": {
+																												"$item": "actionLink"
+																											}
+																										}
+																									]
+																								}
+																							]
 																						}
 																					]
 																				}
@@ -920,7 +951,7 @@
 	},
 	"fullListingOnly": true,
 	"rebuildReview": {
-		"implementation": "6d5d6356ede62d6af68d0755e3c26b51ef9dd8cfc0d552e31fd0daec811a2df3",
+		"implementation": "a914c48e9160d8e2df5907c0ac5a64553607c6ee2cc9bd0bbcd4685d383132b9",
 		"refused": "offers its billing switch only while a package has two prices, and keeps a package with one price in view, which a design of your own can’t work out."
 	}
 }

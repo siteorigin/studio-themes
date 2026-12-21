@@ -354,7 +354,10 @@ describe('an owner’s edit on each kit, on the page and in its Markdown copy', 
     expect(words(calendar)).toContain('2, 16, 30');
     expect(options.md).toContain('Every two weeks or monthly.');
     for (const copy of [words(options.html), options.md]) expect(copy).not.toContain('Weekly, every two weeks');
-    expect(calendar).toMatch(/<a\b[^>]*href="\/[^"]+"[^>]*>(?:(?!<\/a>)[\s\S])*Ask for regular visits/);
+    const asks = (months.node.props.routes as Array<{ id: string; link: { target: string } }>).find((r) => r.id === regular)!;
+    const { route } = s.pages[asks.link.target];
+    expect(calendar).toMatch(new RegExp(`<a\\b[^>]*href="${route}"[^>]*>(?:(?!</a>)[\\s\\S])*Ask for regular visits`));
+    expect(options.md).toContain(`[Ask for regular visits](..${route})`);
     const work = await shown(s, '/commercial-cleaning/');
     expect(sameRows(work, 'intro__choices', '/commercial-cleaning/').map((r) => r.says)).toEqual(['Offices Desks, floors and kitchens', 'Shops and studios Before or after you open', 'Halls and stairwells Stairs, halls and entrances']);
     expect(work.md).toContain('- Halls and stairwells\n  Stairs, halls and entrances');
@@ -405,6 +408,7 @@ describe('an owner’s edit on each kit, on the page and in its Markdown copy', 
       expect(copy).not.toContain('$60');
       expect(copy).not.toContain('a visit Matted');
       expect(copy).not.toMatch(/From Matted|From a visit/);
+      expect(copy).not.toMatch(/Full groom\W+From\b/);
     }
   }, 120_000);
 
@@ -428,7 +432,7 @@ describe('an owner’s edit on each kit, on the page and in its Markdown copy', 
       const order = ['A fault or a warning light', 'A warning light has come on', 'Call the workshop', NOTE, 'A service or a check', 'Request a booking'].map((w) => copy.indexOf(w));
       expect(order.every((x, i) => x > (order[i - 1] ?? -1)), order.join()).toBe(true);
     }
-    expect(html).toContain('href="tel:+15550100136"');
+    expect(html).toMatch(/<a\b[^>]*\shref="tel:\+15550100136"[^>]*>(?:(?!<\/a>)[\s\S])*Call the workshop/);
     expect(html).toMatch(/<a\b[^>]*\shref="\/request-a-booking\/"[^>]*>(?:(?!<\/a>)[\s\S])*Request a booking/);
     expect(md).toContain('[Call the workshop](tel:+15550100136)');
     expect(md.slice(md.indexOf('Something wrong, or due a service?'))).toContain('[Request a booking](../request-a-booking/)');
@@ -461,8 +465,9 @@ describe('an owner’s edit on each kit, on the page and in its Markdown copy', 
           const digits = words(inside).replace(/\D/g, '');
           if (digits) expect(digits, name).toBe(`555010${last}`);
         }
-        // Nothing on the page shows another of the kits' numbers.
-        for (const [number] of words(html.slice(html.indexOf('<body'))).matchAll(/\(555\) 010-\d{4}/g)) expect(number, name).toBe(`(555) 010-${last}`);
+        // A number shown is a number that can be called: none is left as words alone.
+        const unlinked = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '').replace(/<a\b[\s\S]*?<\/a>/g, '').replace(/<[^>]*>/g, ' ');
+        expect(unlinked.match(/\(555\) 010-\d{4}/g), name).toBeNull();
       }
     } finally {
       rendered.dispose();

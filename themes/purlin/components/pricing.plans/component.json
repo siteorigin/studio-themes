@@ -477,6 +477,37 @@
 																							"when": {
 																								"$item": "features"
 																							}
+																						},
+																						{
+																							"kind": "element",
+																							"id": "md-badge-6-only",
+																							"tag": "div",
+																							"unless": {
+																								"$item": "features"
+																							},
+																							"children": [
+																								{
+																									"kind": "element",
+																									"id": "md-badge-6-action",
+																									"tag": "div",
+																									"when": {
+																										"$item": "actionLabel"
+																									},
+																									"children": [
+																										{
+																											"kind": "text",
+																											"id": "md-badge-6",
+																											"tag": "span",
+																											"text": {
+																												"$item": "badge"
+																											},
+																											"when": {
+																												"$item": "actionLink"
+																											}
+																										}
+																									]
+																								}
+																							]
 																						}
 																					]
 																				}
@@ -781,6 +812,6 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "3d0fd5f88537e6ac4f1e8415e3364b448005e6a3f3f82c22ab29f80a90ea1a2b"
+		"implementation": "53df076ad7e25f564c2b8c52c1a67483f189ffef06b54d76e1a4ee2a088818aa"
 	}
 }
