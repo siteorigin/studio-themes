@@ -93,6 +93,11 @@
 	const shape = $derived(Object.hasOwn(SHAPES, layout) ? (SHAPE_CHOICES.includes(imageShape) ? imageShape : SHAPES[layout]) : '');
 	const more = $derived(showReadMore && has(readMoreLabel));
 	const sizes = (first) => (first || layout === 'prints' ? SIZES.lead : beside ? SIZES.side : layout === 'standard' ? SIZES.column : SIZES[across]);
+	/**
+	 * The letters of a title's longest word, which its size in a narrow column is fitted to (a print's margin, a phone's half beside
+	 * a picture), so a long name is set smaller and never cut in two. Chinese, Japanese and Korean break between letters, so they have none to fit.
+	 */
+	const longest = (title) => Math.max(1, ...(String(title).match(/[^\s\-–—/\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]+/g) ?? []).map((word) => word.length));
 	/** The tile's index, in the label face: 01, 02 … */
 	const ordinal = (index) => String(index + 1).padStart(2, '0');
 </script>
@@ -135,7 +140,7 @@
 					{@const meta = credits || (showCategories && has(item.category))}
 					{@const paired = image && index > 0 && layout !== 'masonry'}
 					{@const details = credits || (showCategories && String(item.category ?? '').length > 16)}
-					<li class={['posts__item', first && 'posts__item--lead', pictured && !image && 'posts__item--bare', paired && 'posts__item--paired', paired && details && 'posts__item--details']}>
+					<li class={['posts__item', first && 'posts__item--lead', pictured && !image && 'posts__item--bare', paired && 'posts__item--paired', paired && details && 'posts__item--details']} style:--posts-longest={pictured ? longest(item.title) : undefined}>
 						<article
 							class={[
 								'posts__card',
@@ -860,6 +865,8 @@
 			gap: var(--so-space-section) var(--so-grid-gutter);
 		}
 		.posts__item:where(.posts--layout-prints *) {
+			/* The width its words have. */
+			--posts-room: calc(100cqi * 5 / 12);
 			grid-column: 1 / span 5;
 			align-self: end;
 		}
@@ -868,9 +875,14 @@
 			border-block-start: 0;
 		}
 		.posts__item:where(.posts--layout-prints *):where(:nth-child(3n + 1)) {
+			--posts-room: 100cqi;
 			grid-column: 1 / -1;
 		}
+		.posts__item:where(.posts--layout-prints *):where(:nth-child(3n + 1):not(.posts__item--bare)) {
+			--posts-room: calc((100cqi - var(--so-space-xl)) * (25 - var(--posts-picture-adjust)) / 100);
+		}
 		.posts__item:where(.posts--layout-prints *):where(:nth-child(3n + 3)) {
+			--posts-room: calc(100cqi / 2 - var(--so-grid-gutter));
 			grid-column: 7 / -1;
 			margin-block-start: var(--so-space-2xl);
 		}
@@ -902,8 +914,9 @@
 			inset-inline: 50% calc(-1 * max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2));
 			background: var(--so-color-field, var(--so-color-brand));
 		}
+		/* A letter of a heading is about 0.6em wide at its widest looks. */
 		:where(.posts--layout-prints .posts__card) :global(.posts__title) {
-			font-size: var(--so-text-h2-size);
+			font-size: clamp(var(--so-text-body-size), var(--posts-room) / (var(--posts-longest, 1) * 0.6), var(--so-text-h2-size));
 		}
 		/* Featured first: the picture takes seven columns of twelve and the words start level with its top, one step in. */
 		.posts__card--split {
@@ -1340,7 +1353,7 @@
 			display: none;
 		}
 		:where(.posts__item--paired) :global(.posts__title) {
-			font-size: min(calc(var(--so-text-h2-size) * 0.76), 7.2cqi);
+			font-size: clamp(var(--so-text-body-size), (100cqi - var(--so-space-sm)) / 2 / (var(--posts-longest, 1) * 0.6), min(calc(var(--so-text-h2-size) * 0.76), 7.2cqi));
 		}
 	}
 	/* On the narrowest phones the labels need the arrow's place to keep their words whole. */
