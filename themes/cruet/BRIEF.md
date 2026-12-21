@@ -170,6 +170,7 @@ a market price, one signature dish with no picture, 7 opening days and 6 questio
 questions; Gather Catering, 4 event types (a structured collection listed at `/events/`), 3 sample menus, 3 service
 formats, a gallery told as one lunch, a running order of 4 and 6 questions; Rolling Ember, 10 menu items in 3 categories, 5 stops, 3 event
 services, 5 pictures and 5 questions. Rolling Ember's home opens on its week (`content.schedule`, `painted` layout: the title lettered beside the truck itself, the week on paper under its wheels),
+its stops are the Stops collection, which Home and Find us both read, so a stop moves or is cancelled once;
 and `content.schedule` says "Schedule to be announced", with a way to ask, when it has no stops; `visit.strip`'s
 `stop` layout stays for a single next stop.
 
@@ -179,7 +180,7 @@ The four openings differ in composition as well as colour, so no two read as one
 | --- | --- | --- | --- |
 | Juniper Table | Cruet default | A forkful: the fork comes in from the window's edge with the pappardelle wound round it, the heading under its handle, the dish and its price below; tomato strip | The menu as a paper sheet beside the fish, the hours and the invitation on the table linen, questions |
 | Morning Crumb | Neighbourhood Bakery | Gold; centred header and heading, the facts, then bread across the whole width | A small menu, the bread bag with its order and address, notes |
-| Gather Catering | Garden Party | A laid table from above, edge to edge, with the words and three menus to follow on its bare green cloth | The four events on a stack of plates, a set menu in three columns on green, the area, questions |
+| Gather Catering | Garden Party | A laid table from above, edge to edge, with the words and three menus to follow on its bare green cloth | The events on a stack of plates, a set menu in three columns on green, the area, questions |
 | Rolling Ember | Street Corner | Mustard; a painted sign and the truck standing on the week, beside the hatch; a quiet dark strip | The flatbreads on near-black, a space to park at yours, coming to a stop |
 
 Past Home, every kit carries its own composition:
@@ -287,3 +288,7 @@ one-way overlap contract still win where they conflict.
   page with reduced motion on.
 - Inner pages and openings, 2026-12-13: a menu only each kitchen would print; Juniper Table opens on a forkful and Rolling
   Ember on the truck itself; event types stand on a dresser; an idea for each location page; the bakery's order as a tag.
+- Owner edits, 2026-12-21 (#289, after the menu's own in #324): Gather Catering's comparison reads the event types and
+  links to each, and its sample menus send a reader to them for numbers and notice; Rolling Ember's week is one
+  collection, and its specials name their stop; the Markdown copies carry the featured dish, the counter cards' labels and the comparison's gaps, and leave
+  out what an owner clears or hides. Every section is reviewed for Make it my own: 25 offered, 13 kept in code.

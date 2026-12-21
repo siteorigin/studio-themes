@@ -1096,5 +1096,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "7b18fdc4c550f1403063f87f8fe882334c6c46e9c19682851090a05cbaf6c916",
+		"refused": "prints the back of a form around the words, from the lines you give it, which a design of your own can’t reproduce."
 	}
 }

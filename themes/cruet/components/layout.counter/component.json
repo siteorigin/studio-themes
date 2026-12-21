@@ -17,6 +17,82 @@
 		"notices"
 	],
 	"icon": "columns-3",
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "first",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "firstLabel",
+									"tag": "p",
+									"text": {
+										"$prop": "firstLabel"
+									}
+								},
+								{
+									"kind": "slot",
+									"id": "md-first",
+									"slot": "first"
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "second",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "secondLabel",
+									"tag": "p",
+									"text": {
+										"$prop": "secondLabel"
+									}
+								},
+								{
+									"kind": "slot",
+									"id": "md-second",
+									"slot": "second"
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "third",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "thirdLabel",
+									"tag": "p",
+									"text": {
+										"$prop": "thirdLabel"
+									}
+								},
+								{
+									"kind": "slot",
+									"id": "md-third",
+									"slot": "third"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
 	"properties": {
 		"firstLabel": {
 			"type": "string",
@@ -410,5 +486,8 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "afc192783819bb89a800fbd6eda849b1da8b514350bd3cac157bd99c68b5b37f"
 	}
 }

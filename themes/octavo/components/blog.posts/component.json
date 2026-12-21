@@ -148,27 +148,18 @@
 		},
 		"count": {
 			"type": "number",
-			"label": "Entries to fetch",
+			"label": "Entries to show",
 			"default": 6,
 			"min": 1,
 			"max": 24,
-			"description": "How many entries to take from the collection, in its order (newest first unless you have put it in an order of your own). Include any entries you plan to skip.",
+			"description": "The most entries to show, in the collection’s order (newest first unless you have put it in an order of your own).",
 			"group": "Entries shown"
 		},
-		"skip": {
-			"type": "number",
-			"label": "Leave out the first",
-			"default": 0,
-			"min": 0,
-			"max": 23,
-			"description": "Skip entries you have already shown higher up the page. To show the next three after a lead group of seven, fetch ten and skip seven.",
-			"group": "Entries shown"
-		},
-		"topic": {
-			"type": "string",
-			"label": "Then only this topic",
-			"default": "",
-			"description": "After skipping, keep only entries filed first under this category, by its name (read up to any comma in it). For a topic's section under a lead group, leave Category empty and skip as many as the group shows: the section then holds that topic's stories the group leaves out, whichever story leads.",
+		"skipShown": {
+			"type": "boolean",
+			"label": "Leave out entries shown above",
+			"default": false,
+			"description": "Leave out the entries the lists above this one on the page already show, and fill the list with the next ones. A topic’s section under a lead group then holds that topic’s other stories, whichever story leads.",
 			"group": "Entries shown"
 		},
 		"limit": {
@@ -177,7 +168,7 @@
 			"default": 0,
 			"min": 0,
 			"max": 24,
-			"description": "Cap the list after skipping and excluding entries. Set to zero to show everything left.",
+			"description": "Cap the list after leaving out a second entry, for a list that asks for one more than it shows. Set to zero to show everything left.",
 			"group": "Entries shown"
 		},
 		"leaveOut": {
@@ -187,7 +178,7 @@
 				"type": "none",
 				"target": ""
 			},
-			"description": "An entry the page already links to (the next entry, on an entry's own page), left out of the list.",
+			"description": "An entry the page already links to (the previous entry, on an entry's own page), left out of the list.",
 			"group": "Entries shown"
 		},
 		"leaveOutAlso": {
@@ -197,7 +188,7 @@
 				"type": "none",
 				"target": ""
 			},
-			"description": "A second entry the page already links to (the previous entry), left out of the list.",
+			"description": "A second entry the page already links to (the next entry), left out of the list.",
 			"group": "Entries shown"
 		},
 		"hideWhenEmpty": {
@@ -576,147 +567,228 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "list",
-					"tag": "ul",
-					"unless": {
-						"$prop": "topic"
-					},
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
-							"unless": {
-								"$prop": "skip"
+							"kind": "element",
+							"id": "md-listed",
+							"tag": "div",
+							"when": {
+								"$prop": "items"
 							},
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-item",
-									"tag": "li",
+									"id": "headingRail",
+									"tag": "div",
 									"children": [
 										{
-											"kind": "element",
-											"id": "card",
-											"tag": "article",
-											"when": {
-												"$item": "pageLink"
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
 											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "list",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
 											"children": [
 												{
-													"kind": "text",
-													"id": "cardCategory",
-													"tag": "p",
-													"text": {
-														"$item": "category"
-													},
-													"when": {
-														"$prop": "showCategories"
-													}
-												},
-												{
-													"kind": "link",
-													"id": "cardTitle",
-													"link": {
-														"$item": "pageLink"
-													},
-													"label": {
-														"$item": "title"
-													},
-													"appearance": "plain",
-													"itemHeading": true
-												},
-												{
-													"kind": "text",
-													"id": "cardText",
-													"tag": "p",
-													"text": {
-														"$item": "excerpt"
-													},
-													"when": {
-														"$prop": "showExcerpt"
-													}
-												},
-												{
 													"kind": "element",
-													"id": "cardMeta",
-													"tag": "p",
+													"id": "md-item",
+													"tag": "li",
 													"children": [
 														{
-															"kind": "text",
-															"id": "cardMeta-byline",
-															"tag": "span",
-															"text": {
-																"$item": "byline"
-															},
+															"kind": "element",
+															"id": "card",
+															"tag": "article",
 															"when": {
-																"$prop": "showAuthor"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "cardMeta-date",
-															"tag": "span",
-															"text": {
-																"$item": "dateLabel"
+																"$item": "pageLink"
 															},
-															"when": {
-																"$prop": "showDate"
-															}
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "cardCategory",
+																	"tag": "p",
+																	"text": {
+																		"$item": "category"
+																	},
+																	"when": {
+																		"$prop": "showCategories"
+																	},
+																	"unless": {
+																		"$prop": "category"
+																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "cardTitle",
+																	"link": {
+																		"$item": "pageLink"
+																	},
+																	"label": {
+																		"$item": "title"
+																	},
+																	"appearance": "plain",
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "cardText",
+																	"tag": "p",
+																	"text": {
+																		"$item": "excerpt"
+																	},
+																	"when": {
+																		"$prop": "showExcerpt"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "cardMeta",
+																	"tag": "p",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "cardMeta-byline",
+																			"tag": "span",
+																			"text": {
+																				"$item": "byline"
+																			},
+																			"when": {
+																				"$prop": "showAuthor"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "cardMeta-date",
+																			"tag": "span",
+																			"text": {
+																				"$item": "dateLabel"
+																			},
+																			"when": {
+																				"$prop": "showDate"
+																			}
+																		}
+																	]
+																}
+															]
 														}
 													]
 												}
 											]
 										}
 									]
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-unlisted",
+							"tag": "div",
+							"unless": {
+								"$prop": "items"
+							},
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-kept",
+									"tag": "div",
+									"unless": {
+										"$prop": "hideWhenEmpty"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow-unlisted",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading-unlisted",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead-unlisted",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "emptyText",
+											"tag": "p",
+											"text": {
+												"$prop": "emptyText"
+											},
+											"when": {
+												"$prop": "emptyText"
+											}
+										}
+									]
 								}
 							]
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "text",
-					"when": {
-						"$prop": "actionLabel"
-					}
 				}
 			]
 		}

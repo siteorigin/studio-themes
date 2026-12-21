@@ -288,6 +288,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "tabs"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -346,12 +349,95 @@
 											"tag": "dt",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-label",
+													"kind": "element",
+													"id": "md-label-if",
 													"tag": "span",
-													"text": {
-														"$item": "label"
-													}
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-label-1",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															},
+															"when": {
+																"$item": "heading"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-label-not-1",
+															"tag": "span",
+															"unless": {
+																"$item": "heading"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-label-2",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	},
+																	"when": {
+																		"$item": "copy"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-label-not-2",
+																	"tag": "span",
+																	"unless": {
+																		"$item": "copy"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-label-3",
+																			"tag": "span",
+																			"text": {
+																				"$item": "label"
+																			},
+																			"when": {
+																				"$item": "image"
+																			}
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-label-not-3",
+																			"tag": "span",
+																			"unless": {
+																				"$item": "image"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-label-link",
+																					"tag": "span",
+																					"when": {
+																						"$item": "actionLink"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-label-4",
+																							"tag": "span",
+																							"text": {
+																								"$item": "label"
+																							},
+																							"when": {
+																								"$item": "actionLabel"
+																							}
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
 												}
 											]
 										}
@@ -374,16 +460,39 @@
 													"tag": "div",
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "title",
-															"tag": "h3",
-															"text": {
-																"$item": "heading"
-															},
+															"tag": "div",
 															"when": {
 																"$item": "heading"
 															},
-															"itemHeading": true
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-title",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "heading"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-title-untitled",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "heading"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "rich",
@@ -683,5 +792,8 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "5c7d7dbdc0d9192e99a5a22d13c38f52c49639da1b8b3add6f5d66dded96631c"
 	}
 }

@@ -1319,5 +1319,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "6d6e0df8947af168b207a85a25a28bf2aebd299c83ffc17b96370572e53fe934",
+		"refused": "builds its comparison table from the plans and features as it shows them, which a design of your own can’t reproduce."
 	}
 }

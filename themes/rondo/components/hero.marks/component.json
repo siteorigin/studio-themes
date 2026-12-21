@@ -149,7 +149,7 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "The last mark in use, large. As the last step, a picture narrower than 3:4 is shown whole, as a cut-out needs, unless it is a JPEG. Any other picture fills the space. To show that one whole, set its Image fit to Contain.",
+			"description": "The last mark in use, large. In the cut-out layout, a picture narrower than 3:4 is shown whole, unless it is a JPEG. Any other picture is cropped to fill the space. To show that one whole, set its Image fit to Contain.",
 			"group": "Pictures"
 		},
 		"note": {
@@ -164,7 +164,7 @@
 			"label": "Link label",
 			"default": "",
 			"group": "Strip",
-			"description": "Appears with a destination, beside the description or under the heading when the picture stands on the last step."
+			"description": "Appears with a destination, beside the short description. In the cut-out layout, both sit under the heading."
 		},
 		"actionLink": {
 			"type": "link",
@@ -308,7 +308,7 @@
 		},
 		"stair": {
 			"nodeId": "stair",
-			"label": "Stair",
+			"label": "Row of marks",
 			"styleControls": [
 				"columnGap"
 			]
@@ -386,10 +386,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Picture beside the stair"
+					"label": "Picture beside the marks (below on phones), cropped to fill its space"
 				},
 				"standing": {
-					"label": "Picture as the last step"
+					"label": "Cut-out standing beside the last mark, shown whole if narrower than 3:4"
 				}
 			}
 		},

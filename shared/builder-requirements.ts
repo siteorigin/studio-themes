@@ -26,7 +26,7 @@ import { restrictsKinds } from '@engine/slots';
 import { slotIdent } from '@shared/component-names';
 import { codeContractNames, packManifestProblems } from '@builder/main/codecheck';
 import { buildFont, buildPack, packKitProblems, packTokenProblems } from '@builder/main/packs/build';
-import { rebuildReviewStops } from '@builder-scripts/packs/rebuild-reviews';
+import { rebuildReviewsUnheld } from './rebuild-review';
 
 type Kind = PropSchema['type'];
 /** A list Studio writes items into, with the fields it writes in each item (any other starts as its default). */
@@ -246,7 +246,7 @@ export async function siteThemeProblems(theme: Pick<AuthoredPack, 'components' |
  */
 export async function releaseProblems(authored: AuthoredPack, root: string): Promise<string[]> {
   const { pack } = buildPack(authored, root);
-  return [...packKitProblems(pack), ...(await packManifestProblems(pack.components)), ...packTokenProblems(pack), ...rebuildReviewStops(pack)];
+  return [...packKitProblems(pack), ...(await packManifestProblems(pack.components)), ...packTokenProblems(pack), ...rebuildReviewsUnheld(pack)];
 }
 
 type Listed = Pick<AuthoredPack, 'id' | 'license' | 'devOnly'>;

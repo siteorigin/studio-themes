@@ -776,5 +776,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "62d6c96f6c7ce9c144999cc44a5d41f695c5d23aa9d7ec3e4c5bf58171d8d052",
+		"refused": "picks out the opening words of each quote to set them large, which a design of your own can’t do."
 	}
 }

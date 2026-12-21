@@ -568,5 +568,9 @@
 	},
 	"clippedPictures": [
 		"image"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "4580641887df85090f1a96920054a4b05c4c8cbd697f11ec6bfa3821baf5b7ee",
+		"refused": "measures itself so a wide photograph can be moved along from the keyboard, which a design of your own can’t do."
+	}
 }

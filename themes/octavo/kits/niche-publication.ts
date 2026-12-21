@@ -46,18 +46,16 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
         b.place('nav.topics', { label: 'Everyday design, by topic', links: topics, allLabel: 'All stories', allLink: collectionLink('articles') }, { variant: { rule: 'none' } }),
         // The lead story's headline is the front page's one Heading 1; the rest sit under it. The rail holds the stories
         // after the lead and the two beside it, so it is named for what it holds rather than for being newest. An editor
-        // promotes another lead by asking the assistant to put it first in Articles (an order of the collection's own,
-        // which Content has no control for yet) or, while Articles keeps date order, by giving it the newest date.
+        // promotes another lead by moving it to first in Articles or, while Articles keeps date order, by giving it the
+        // newest date.
         b.place('blog.posts', { collection: ARTICLES, heading: '', eyebrow: '', headingLevel: 'h1', railLabel: 'More stories', count: FRONT }, { variant: { layout: 'lead' } }),
         // Topic sections pass over the stories the front page already shows (its lead group and the rail beside it), so a
-        // reader meets each story at most once. Each reads up to 24 of Articles in the same order, skips the front
-        // page's stories and keeps those filed first under its topic, so no story shows twice whichever story leads. A
-        // story of a topic with no section here (Objects) that falls below the front page leaves Home, which is a bounded
-        // front page (see BRIEF.md), and is reached from the topics bar, its topic's archive and All stories. Each
-        // repeats the front page's two levels, one large story and a rail, the second with its picture right across the
-        // page.
-        b.place('blog.posts', { collection: ARTICLES, count: 24, skip: FRONT, topic: 'Streets', limit: 3, heading: 'Streets', eyebrow: '', railLabel: 'Also in Streets', hideWhenEmpty: true, actionLabel: 'More in Streets', actionLink: termLink('articles', 'categories', 'streets') }, { variant: { layout: 'feature', tone: 'muted' } }),
-        b.place('blog.posts', { collection: ARTICLES, count: 24, skip: FRONT, topic: 'Rooms', limit: 3, heading: 'Rooms', eyebrow: '', railLabel: 'Also in Rooms', hideWhenEmpty: true, actionLabel: 'More in Rooms', actionLink: termLink('articles', 'categories', 'rooms') }, { variant: { layout: 'feature', side: 'across' } }),
+        // reader meets each story at most once, whichever story leads. A story of a topic with no section here (Objects)
+        // that falls below the front page leaves Home, which is a bounded front page (see BRIEF.md), and is reached from
+        // the topics bar, its topic's archive and All stories. Each repeats the front page's two levels, one large story
+        // and a rail, the second with its picture right across the page.
+        b.place('blog.posts', { collection: ARTICLES, category: 'streets', count: 3, skipShown: true, heading: 'Streets', eyebrow: '', railLabel: 'Also in Streets', hideWhenEmpty: true, actionLabel: 'More in Streets', actionLink: termLink('articles', 'categories', 'streets') }, { variant: { layout: 'feature', tone: 'muted' } }),
+        b.place('blog.posts', { collection: ARTICLES, category: 'rooms', count: 3, skipShown: true, heading: 'Rooms', eyebrow: '', railLabel: 'Also in Rooms', hideWhenEmpty: true, actionLabel: 'More in Rooms', actionLink: termLink('articles', 'categories', 'rooms') }, { variant: { layout: 'feature', side: 'across' } }),
         // One sentence for each writer, their face at the front of it. What each one writes is on their own page.
         b.place('team.grid', { eyebrow: '', heading: 'Who writes here', lead: '', people: CONTRIBUTORS.map((p) => ({ ...p, bio: '' })) }, { variant: { tone: 'muted', layout: 'lines' } }),
         signupSection(b, { eyebrow: '', heading: 'Cut here for the next issue', lead: 'One email on the day each quarterly issue comes out.', endpoint: '', accessKey: '', privacyNotice: ['Your address is used only to announce new issues, and every email has a link to unsubscribe. To join by email instead, write to [subscribe@fieldnotes.example](mailto:subscribe@fieldnotes.example).'] }, 'cover-3', 'subscribe', 'coupon')

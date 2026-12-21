@@ -22,7 +22,7 @@ function setPicture(img, shot, phone) {
 const cards = all('.theme').map(card => {
   const kits = JSON.parse(card.dataset.kits);
   for (const kit of kits) kit.keywords = fold(kit.keywords);
-  return { card, kits, link: one('a.cover', card), text: fold(card.dataset.search) };
+  return { card, kits, more: card.dataset.more, link: one('a.cover', card), text: fold(card.dataset.search) };
 });
 const view = () => one('input[name=view]:checked')?.value || 'themes';
 const kitList = one('.kits');
@@ -150,6 +150,27 @@ const status = one('[role=status]', stage);
 const notice = one('#ends');
 const details = one('#details');
 let kits;
+// The theme whose preview is open, or was last.
+let current;
+
+// A theme's kits come with their covers alone. The rest (each home page whole, and in every style) is asked for when one
+// of its previews is opened. The preview waits for it. When it can't be had, the preview shows the covers it has with why
+// (showPicture), and asks again the next time it is opened.
+function loadMore(entry) {
+  if (!entry.more || entry.loading) return;
+  entry.problem = '';
+  entry.loading = fetch(entry.more, { signal: AbortSignal.timeout(15000) })
+    .then(answer => answer.ok ? answer.json() : Promise.reject(answer.status))
+    .then(list => {
+      for (const kit of entry.kits) kit.styles = list.find(k => k.id === kit.id)?.styles || kit.styles;
+      entry.more = '';
+    })
+    .catch(why => { entry.problem = why === 404 ? replaced : missing; })
+    .then(() => {
+      entry.loading = undefined;
+      if (dialog.open && current === entry) kit.onchange();
+    });
+}
 
 document.addEventListener('keydown', event => {
   if (dialog.open || event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || event.target === search) return;
@@ -163,6 +184,8 @@ const extents = {
   cut: 'Preview ends here. The page continues.',
   cover: 'This preview shows only the first screen.'
 };
+const missing = 'The full page and other styles could not be loaded. Close this preview and open it again to retry.';
+const replaced = 'This theme has changed since you opened this page. Reload the page to see it as it is now.';
 function setNotice(text) {
   notice.textContent = text || '';
   notice.hidden = !text;
@@ -186,7 +209,7 @@ function showPicture() {
   img.alt = shot.alt || chosen.name + ' home page in ' + look.name + ' on ' + (phone ? 'mobile' : 'desktop');
   img.onload = () => {
     if (img !== picture || !dialog.open) return;
-    status.textContent = '';
+    status.textContent = current.problem || '';
     img.hidden = false;
     img.classList.toggle('cut', shot.extent === 'cut');
     setNotice(extents[shot.extent]);
@@ -195,14 +218,15 @@ function showPicture() {
     if (img !== picture || !dialog.open) return;
     img.hidden = true;
     setNotice('');
-    status.textContent = 'This preview is unavailable.';
+    status.textContent = ('This preview is unavailable. ' + (current.problem || '')).trim();
   };
   picture.replaceWith(img);
   picture = img;
   setNotice('');
   status.textContent = 'Loading preview…';
-  setPicture(img, shot, phone);
   stage.scrollTop = 0;
+  // The rest of the theme's pictures are still on their way, and show the one chosen by then (loadMore).
+  if (!current.loading) setPicture(img, shot, phone);
 }
 for (const input of all('input[name=preview]')) input.onchange = showPicture;
 style.onchange = showPicture;
@@ -224,7 +248,9 @@ function preview(link, entry, chosen) {
     const { card } = entry;
     const theme = one('h2', card).textContent;
     kits = previews;
+    current = entry;
     opener = link;
+    loadMore(entry);
     one('#preview-title').textContent = theme;
     one('#action').replaceChildren(one('.download', card).cloneNode(true));
     one('#installs').textContent = 'The download installs the whole ' + theme + ' theme: ' + one('.caption p', card).textContent.replace(' · ', ' and ') + '.';

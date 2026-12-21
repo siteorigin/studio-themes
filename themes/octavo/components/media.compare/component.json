@@ -862,5 +862,9 @@
 				"start": 40
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "95cdc5d3e6053774172b5264ae24ad48166f608e3182b1bcdd5147943d5b2829",
+		"refused": "uncovers one picture over the other as visitors drag its handle, which a design of your own can’t reproduce."
+	}
 }

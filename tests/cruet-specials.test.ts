@@ -92,7 +92,9 @@ describe('Rolling Ember', () => {
     expect([...rows.keys()].sort()).toEqual(['/specials/brewery-supper/', '/specials/lunch-tray/', '/specials/market-breakfast/']);
     for (const r of rows.values()) expect(r.slice(r.indexOf('>') + 1)).not.toMatch(/<(a|button|input|select|textarea)\b/);
     const tray = rows.get('/specials/lunch-tray/')!;
-    expect(tray).toContain('aria-label="Dockside lunch tray"');
+    expect(tray).toContain('aria-label="Hot chicken tray"');
+    // Its stop, by the name the week has for it.
+    expect(tray).toMatch(/<p\b[^>]*>Dockside lunch<\/p>/);
     expect(tray).toMatch(/<p\b[^>]*>\s*<span\b[^>]*>\$15<\/span>\s*<span\b[^>]*>Per tray<\/span>\s*<\/p>/);
     const supper = rows.get('/specials/brewery-supper/')!;
     expect(supper).toMatch(/<p\b[^>]*>\s*<span\b[^>]*>\$29<\/span>\s*<\/p>/);
@@ -103,5 +105,18 @@ describe('Rolling Ember', () => {
     expect(bare).not.toContain('$');
     expect(bare.match(/<div\b/g)).toHaveLength(1);
     expect(html).not.toContain('stat__');
+
+    // A stop given another name is called by it on the board.
+    Object.values(s.collections.stops.entries).find((e) => e.title === 'Dockside lunch')!.title = 'Quayside lunch';
+    const renamed = await render(s, '/specials/');
+    expect(renamed).toMatch(/<p\b[^>]*>Quayside lunch<\/p>/);
+    expect(renamed).not.toContain('Dockside lunch');
+
+    // Taken off the site, it is named nowhere, and the dish still leads to its own page.
+    Object.values(s.collections.stops.entries).find((e) => e.title === 'Quayside lunch')!.draft = true;
+    const off = await render(s, '/specials/');
+    expect(off).not.toContain('Quayside lunch');
+    const unplaced = off.match(/<a\b[^>]*\bhref="\/specials\/lunch-tray\/"[^>]*>([\s\S]*?)<\/a>/)![1];
+    expect(unplaced.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()).toMatch(/^Hot chicken tray .*\$15 Per tray$/);
   });
 });

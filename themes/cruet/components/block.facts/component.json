@@ -201,6 +201,18 @@
 															"text": {
 																"$item": "label"
 															}
+														},
+														{
+															"kind": "text",
+															"id": "md-no-label",
+															"tag": "span",
+															"text": "—",
+															"when": {
+																"$item": "value"
+															},
+															"unless": {
+																"$item": "label"
+															}
 														}
 													]
 												},
@@ -216,6 +228,9 @@
 															"text": "—",
 															"unless": {
 																"$item": "value"
+															},
+															"when": {
+																"$item": "label"
 															}
 														},
 														{

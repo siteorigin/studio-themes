@@ -933,5 +933,9 @@
 				"items.link"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "9419d5f67c45f99908094532d643cd156892e2bb415cb9fa4f91a92d299eb38a",
+		"refused": "lists its items under a heading for each day as it shows them, which a design of your own can’t reproduce."
 	}
 }
