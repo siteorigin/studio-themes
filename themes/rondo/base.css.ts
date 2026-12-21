@@ -630,4 +630,9 @@ section.so-not-found .so-not-found__links { border-block-start: var(--so-space-r
     font-size: min(18vw, calc(3 * var(--so-text-display-size)));
   }
 }
+/* Form & Signal's joined service sheets (collections/branding-agency.ts): the sheets of a row grow to fill it, and the
+   middle one of a full row of three takes the room they leave over, for a 4:5:4 row. Neither rule has any weight, so a
+   Grow the owner sets on the sheets holds for all of them. */
+:where([data-rondo-sheets] > *) { flex-grow: 1; }
+:where([data-rondo-sheets] > :nth-child(3n + 2):not(:last-child)) { flex-grow: 999; }
 `;

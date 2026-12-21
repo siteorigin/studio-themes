@@ -6,11 +6,15 @@
  * laid on the site's twelve columns and step: each block starts further in, or further out, than the one before it.
  *
  * A project's custom fields (declared by the kit): clientLabel, sector, year, brief, approach, mark, made, outcome, detail, detailCaption, process, processCaption, gallery.
- * A service's: scope, deliverables, bestFor, timescale.
+ * A service's: scope, deliverables, bestFor, timescale, sampleHeading, sampleText, sampleImage, sampleCredit.
+ *
+ * A service has an example when it has the example's headline or its picture, on its own page and on the index alike; the
+ * example's text and whose it is only add to one.
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
+import type { StyleProps } from '@shared/types';
 import { ROW_LINK, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowTitle } from './parts';
 
 /** The page's twelve columns, which collapse to one on a phone. */
@@ -24,11 +28,12 @@ const at = (start: number, span: number, extra: Record<string, unknown> = {}) =>
 /**
  * A band of the page: padded to the gutters, its content held to the content width. Its twelve columns hold from tablet
  * up, where its children's places on them apply, and collapse to one on a phone. A `railed` band (a label in the
- * rail beside its content) keeps the label close over its content once the columns collapse.
+ * rail beside its content) keeps the label close over its content once the columns collapse. With nothing in it, it goes,
+ * its padding with it.
  */
 function band(b: ContentBuilder, id: string, name: string, children: string[], opts: { outer?: Record<string, unknown>; inner?: Record<string, unknown>; tag?: string; when?: { $entry: string }; unless?: { $entry: string }; railed?: boolean } = {}): string {
   const collapsed = opts.railed ? RAILED_COLUMN : ONE_COLUMN;
-  const inner = b.el(`${id}-inner`, 'div', { name: `${name} (content)`, styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, ...opts.inner }, phone: collapsed } }, children);
+  const inner = b.el(`${id}-inner`, 'div', { name: `${name} (content)`, collapseEmpty: true, styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, ...opts.inner }, phone: collapsed } }, children);
   return b.el(id, (opts.tag ?? 'div') as 'div', { name, ...(opts.when ? { when: opts.when } : {}), ...(opts.unless ? { unless: opts.unless } : {}), collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), ...opts.outer } } }, [inner]);
 }
 
@@ -173,9 +178,12 @@ export const SERVICE_LAYOUT = collectionLayout(
     );
 
     // What the service hands over, made for one client and shown on the kit's field: a sheet with its words, its picture, or
-    // both side by side. Filled with the same client on every service, the pages follow one job from start to finish.
-    const sample = b.el('sample', 'section', { name: 'An example of the work', when: { $entry: 'field.sampleCredit' }, styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.2xl'), background: tok('color.field'), color: tok('color.on-field') }, phone: { paddingBlock: tok('space.lg') } } }, [
-      b.el('sample-inner', 'div', { name: 'Example (content)', styles: { base: { layout: 'stack', gap: tok('space.md'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+    // both side by side. Filled with the same client on every service, the pages follow one job from start to finish. It is
+    // there when the example has a headline or a picture, as on the index: the sheet collapses with neither, and whose it is
+    // stands under each case of its own, so it never shows alone.
+    const credit = (id: string) => b.text(id, 'p', { $entry: 'field.sampleCredit' }, { name: 'Whose it is', when: { $entry: 'field.sampleCredit' }, styles: { textStyle: tok('text.small') } });
+    const sample = b.el('sample', 'section', { name: 'An example of the work', collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.2xl'), background: tok('color.field'), color: tok('color.on-field') }, phone: { paddingBlock: tok('space.lg') } } }, [
+      b.el('sample-inner', 'div', { name: 'Example (content)', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.md'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
         b.el('sample-sheet', 'div', { name: 'Sheet', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, align: 'stretch', width: '84%', background: tok('color.background'), color: tok('color.text') }, tablet: { width: 'fill' }, phone: { width: 'fill' } } }, [
           b.el('sample-words', 'div', { name: 'Words', when: { $entry: 'field.sampleHeading' }, styles: { base: { layout: 'stack', justify: 'space-between', gap: tok('space.xl'), minWidth: '0', paddingBlock: tok('space.xl'), paddingInline: tok('space.xl'), containerType: 'inline-size', customCss: 'flex: 1 1 22rem' }, phone: { paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), gap: tok('space.lg'), customCss: 'flex: 1 1 100%' } } }, [
             // Measured against its own column, so its longest word holds beside a picture and on a small phone.
@@ -186,13 +194,14 @@ export const SERVICE_LAYOUT = collectionLayout(
             b.image('sample-image', { $entry: 'field.sampleImage' }, { name: 'Picture', styles: { width: 'fill', height: '100%', aspectRatio: '3 / 2', objectFit: 'cover' } })
           ])
         ]),
-        b.text('sample-credit', 'p', { $entry: 'field.sampleCredit' }, { name: 'Whose it is', styles: { textStyle: tok('text.small') } })
+        b.el('sample-foot', 'div', { name: 'Under a headline', when: { $entry: 'field.sampleHeading' }, collapseEmpty: true }, [credit('sample-credit')]),
+        b.el('sample-picture-foot', 'div', { name: 'Under a picture alone', when: { $entry: 'field.sampleImage' }, unless: { $entry: 'field.sampleHeading' }, collapseEmpty: true }, [credit('sample-picture-credit')])
       ])
     ]);
 
     // A service with no example keeps its picture.
-    const picture = b.el('picture', 'div', { name: 'Picture', when: { $entry: 'featuredImage' }, unless: { $entry: 'field.sampleCredit' }, collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.2xl') } } }, [
-      b.el('picture-frame', 'div', { name: 'Picture frame', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+    const picture = b.el('picture', 'div', { name: 'Picture', when: { $entry: 'featuredImage' }, unless: { $entry: 'field.sampleHeading' }, collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.2xl') } } }, [
+      b.el('picture-frame', 'div', { name: 'Picture frame', unless: { $entry: 'field.sampleImage' }, styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
         b.image('picture-image', { $entry: 'featuredImage' }, { name: 'Picture', styles: { width: 'fill', aspectRatio: '16 / 9', objectFit: 'cover' } })
       ])
     ]);
@@ -269,58 +278,92 @@ export const WORK_INDEX_LAYOUT = collectionLayout(
 );
 
 /**
- * One service as something it made: its name and summary, then its example (the line, the picture, or both), and at the
- * foot the bakery's own rule obeyed: a quarter circle in a bottom corner. Without an example it shows its cover.
+ * How the joined sheets share a row: three to a row on a wide screen, two on a tablet and one on a phone. A sheet starts at
+ * four thirteenths of a wide row and grows (`data-rondo-sheets`, base.css): the middle one of three takes the thirteenth
+ * left over, which makes the row 4:5:4, and those of a short last row fill it, so any number of services leaves no gap.
+ */
+const SHEET_SHARE = {
+  base: { customCss: 'flex-basis: 30.769%' },
+  tablet: { customCss: 'flex-basis: 50%' },
+  phone: { customCss: 'flex-basis: 100%' }
+};
+
+/**
+ * One service as something it made: its name and summary, then its example (the picture with its line under it, or the line
+ * alone on the field's colour), and at the foot the bakery's own rule obeyed: a quarter circle in a bottom corner. Without an
+ * example it shows its cover, and with neither its name and summary take the field themselves, so a service just added is a
+ * whole sheet beside the others.
+ *
+ * Each case is a column of its own that fills the sheet down to the foot, and shows only where it has something in it: a
+ * layout's loop can't collapse an empty container (`collapseEmpty`), and an empty one would take a share of the height.
  */
 function serviceSheet(b: ContentBuilder): string {
-  return b.el('row', 'article', { name: 'Service', ...ROW_LINK, styles: { base: { layout: 'stack', minWidth: '0', background: tok('color.surface') } } }, [
-    b.el('row-words', 'div', { name: 'Service', styles: { base: { layout: 'stack', gap: tok('space.sm'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg') }, phone: { paddingInline: tok('space.md') } } }, [
-      rowTitle(b, 'row-title', 'h2', 'text.h3'),
-      b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted') } } })
+  const FILL = { layout: 'stack', minWidth: '0', customCss: 'flex: 1 1 auto' };
+  const INSET = { paddingBlock: tok('space.lg'), paddingInline: tok('space.lg') };
+  const INSET_PHONE = { paddingInline: tok('space.md') };
+  const LINE = { textStyle: tok('text.h1'), fontSize: 'min(var(--so-text-h1-size), 12.4cqi)', overflowWrap: 'break-word' };
+  const FIELD = { ...FILL, ...INSET, containerType: 'inline-size', background: tok('color.field'), color: tok('color.on-field') };
+
+  const excerpt = (id: string, styles: StyleProps) => b.text(id, 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { base: styles } });
+  const words = (id: string) =>
+    b.el(id, 'div', { name: 'Service', styles: { base: { layout: 'stack', gap: tok('space.sm'), ...INSET }, phone: INSET_PHONE } }, [rowTitle(b, `${id}-title`, 'h2', 'text.h3'), excerpt(`${id}-excerpt`, { color: tok('color.muted') })]);
+  // It takes the height its row leaves it; alone in a row, where nothing sets one, it is a band half as high as it is wide.
+  const picture = (id: string, name: string, ref: string) =>
+    b.el(id, 'div', { name, styles: { base: { minHeight: '20rem', customCss: 'flex: 1 1 auto' }, phone: { minHeight: '0' } } }, [
+      b.image(`${id}-image`, { $item: ref }, { name, styles: { base: { width: 'fill', height: '100%', aspectRatio: '2 / 1', objectFit: 'cover' }, phone: { height: 'auto', aspectRatio: '4 / 3' } } })
+    ]);
+  const line = (id: string) => b.text(id, 'p', { $item: 'field.sampleHeading' }, { name: 'Example: line', styles: { base: LINE } });
+
+  return b.el('row', 'article', { name: 'Service', ...ROW_LINK, styles: { base: { layout: 'stack', minWidth: '0', background: tok('color.surface'), ...SHEET_SHARE.base }, tablet: SHEET_SHARE.tablet, phone: SHEET_SHARE.phone } }, [
+    b.el('row-pictured', 'div', { name: 'With an example picture', when: { $item: 'field.sampleImage' }, styles: { base: FILL } }, [
+      words('row-pictured-words'),
+      picture('row-sample-picture', 'Example: picture', 'field.sampleImage'),
+      b.el('row-sample', 'div', { name: 'Example: words', when: { $item: 'field.sampleHeading' }, styles: { base: { containerType: 'inline-size', ...INSET }, phone: INSET_PHONE } }, [line('row-sample-line')])
     ]),
-    b.el('row-sample-picture', 'div', { name: 'Example: picture', when: { $item: 'field.sampleImage' }, styles: { base: { minHeight: '20rem', customCss: 'flex: 1 1 auto' }, phone: { minHeight: '0' } } }, [
-      b.image('row-sample-image', { $item: 'field.sampleImage' }, { name: 'Example: picture', styles: { base: { width: 'fill', height: '100%', objectFit: 'cover' }, phone: { height: 'auto', aspectRatio: '4 / 3' } } })
-    ]),
-    b.el('row-cover', 'div', { name: 'Cover, without an example', unless: { $item: 'field.sampleHeading' }, styles: { base: { customCss: 'flex: 1 1 auto' } } }, [
-      b.el('row-cover-picture', 'div', { name: 'Cover', unless: { $item: 'field.sampleImage' }, when: { $item: 'featuredImage' } }, [
-        b.image('row-cover-image', { $item: 'featuredImage' }, { name: 'Cover', styles: { width: 'fill', aspectRatio: '1 / 1', objectFit: 'cover' } })
-      ])
-    ]),
-    // Words with no picture take its place: they stand on the field's colour, which runs down into the quarter circle.
-    b.el('row-words-only', 'div', { name: 'Example: words alone', when: { $item: 'field.sampleHeading' }, unless: { $item: 'field.sampleImage' }, styles: { base: { layout: 'stack', justify: 'end', minHeight: '16rem', containerType: 'inline-size', background: tok('color.field'), color: tok('color.on-field'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), customCss: 'flex: 1 1 auto' }, phone: { paddingInline: tok('space.md') } } }, [
-      b.text('row-words-line', 'p', { $item: 'field.sampleHeading' }, { name: 'Example: line', styles: { base: { textStyle: tok('text.h1'), fontSize: 'min(var(--so-text-h1-size), 12.4cqi)', overflowWrap: 'break-word' } } })
-    ]),
-    b.el('row-sample-under', 'div', { name: 'Under the picture', when: { $item: 'field.sampleImage' } }, [
-      b.el('row-sample', 'div', { name: 'Example: words', when: { $item: 'field.sampleHeading' }, styles: { base: { containerType: 'inline-size', paddingBlock: tok('space.lg'), paddingInline: tok('space.lg') }, phone: { paddingInline: tok('space.md') } } }, [
-        b.text('row-sample-line', 'p', { $item: 'field.sampleHeading' }, { name: 'Example: line', styles: { base: { textStyle: tok('text.h1'), fontSize: 'min(var(--so-text-h1-size), 12.4cqi)', overflowWrap: 'break-word' } } })
+    b.el('row-unpictured', 'div', { name: 'Without an example picture', unless: { $item: 'field.sampleImage' }, styles: { base: FILL } }, [
+      // Words with no picture take its place: they stand on the field's colour, which runs down into the quarter circle.
+      b.el('row-worded', 'div', { name: 'With an example line', when: { $item: 'field.sampleHeading' }, styles: { base: FILL } }, [
+        words('row-worded-words'),
+        b.el('row-words-only', 'div', { name: 'Example: words alone', styles: { base: { ...FIELD, justify: 'end', minHeight: '16rem' }, phone: INSET_PHONE } }, [line('row-words-line')])
+      ]),
+      b.el('row-no-example', 'div', { name: 'Without an example', unless: { $item: 'field.sampleHeading' }, styles: { base: FILL } }, [
+        b.el('row-covered', 'div', { name: 'With a cover', when: { $item: 'featuredImage' }, styles: { base: FILL } }, [words('row-covered-words'), picture('row-cover', 'Cover', 'featuredImage')]),
+        b.el('row-plain', 'div', { name: 'Name and summary alone', unless: { $item: 'featuredImage' }, styles: { base: { ...FIELD, justify: 'space-between', gap: tok('space.xl') }, phone: INSET_PHONE } }, [
+          b.text('row-plain-title', 'h2', { $item: 'title' }, { name: 'Title', styles: { base: LINE } }),
+          excerpt('row-plain-excerpt', { textStyle: tok('text.lead'), maxWidth: '30em' })
+        ])
       ])
     ]),
     b.el('row-foot', 'div', { name: 'Foot', styles: { base: { layout: 'row', justify: 'space-between', align: 'end', gap: tok('space.md') } } }, [
       b.el('row-quarter', 'span', { name: 'Quarter circle', styles: { base: { width: '8rem', height: '8rem', flexShrink: 0, background: tok('color.field'), customCss: 'border-radius: 0 100% 0 0; transition: scale 280ms cubic-bezier(0.2, 0, 0, 1); transform-origin: 0 100%' }, phone: { width: '6rem', height: '6rem' }, 'base:groupHover': { scale: '1.15' } } }, []),
-      b.el('row-cue', 'div', { name: 'Cue', styles: { base: { paddingBlockEnd: tok('space.lg'), paddingInlineEnd: tok('space.lg'), customCss: 'white-space: nowrap' }, phone: { paddingInlineEnd: tok('space.md') } } }, [rowCue(b, 'row-link', 'See the service')])
+      b.el('row-cue', 'div', { name: 'Cue', styles: { base: { paddingBlockEnd: tok('space.lg'), paddingInlineEnd: tok('space.lg') }, phone: { paddingInlineEnd: tok('space.md') } } }, [rowCue(b, 'row-link', 'See the service')])
     ])
   ]);
 }
 
 /**
- * The services index: a lead, then three joined sheets of unequal width, each with what that service made for the same
- * example client and the quarter circle its guidelines ask for; the whole sheet is one link to the service. On a phone
- * the sheets stack.
+ * The services index: a lead, then joined sheets, each with what that service made for the same example client and the
+ * quarter circle its guidelines ask for; the whole sheet is one link to the service. They stand three to a row with the
+ * middle one wider, two on a tablet, and stack on a phone.
  */
 export const SERVICES_INDEX_LAYOUT = collectionLayout(
   {
     id: 'branding-agency-services',
     name: 'Services index (Form & Signal)',
-    description: 'The index of services: a stepped lead, then joined sheets of unequal width, one for each service: its name and summary, what it made for an example client and a quarter circle in the bottom corner; the whole sheet is one link to the service.',
+    description: 'The index of services: a stepped lead, then joined sheets, one for each service, a short last row filled across and the middle one of three wider on a wide screen: its name and summary, what it made for an example client (else its cover, else its words on a solid field) and a quarter circle in the bottom corner; the whole sheet is one link to the service.',
     tags: ['services', 'index', 'branding', 'agency'],
     target: 'archive',
     kind: 'editorial'
   },
-  (b) => [
-    archiveLead(b, 'One bakery, Kettle & Fold, and what each service gives it.', { note: 'The bakery is fictional. The services are stages of one process; start at yours.' }),
-    archiveList(b, 'Services on this page', serviceSheet(b), { base: { layout: 'grid', gridTemplate: '4fr 5fr 4fr', gap: '0', customCss: 'border: 0' }, tablet: { gridTemplate: '1fr 1fr' }, phone: { gridTemplate: '1fr' } }),
-    archiveClose(b, 'Not sure which comes first?', 'Start a project', pageLink('start'), 'field')
-  ]
+  (b) => {
+    const list = archiveList(b, 'Services on this page', serviceSheet(b), { base: { layout: 'row', wrap: true, gap: '0' } });
+    Object.assign(b.nodes['rows-list'], { dataAttributes: { 'data-rondo-sheets': '' } });
+    return [
+      archiveLead(b, 'One bakery, Kettle & Fold, and what each service gives it.', { note: 'The bakery is fictional. The services are stages of one process; start at yours.' }),
+      list,
+      archiveClose(b, 'Not sure which comes first?', 'Start a project', pageLink('start'), 'field')
+    ];
+  }
 );
 
 export const BRANDING_AGENCY_COLLECTION_LAYOUTS = [CASE_LAYOUT, SERVICE_LAYOUT, WORK_INDEX_LAYOUT, SERVICES_INDEX_LAYOUT];

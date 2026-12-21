@@ -539,10 +539,10 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             deliverables: { type: 'richtext', label: 'What you receive', default: [], description: 'A short list of what the client receives at the end.' },
             bestFor: { type: 'string', label: 'Best for', default: '', multiline: true },
             timescale: { type: 'string', label: 'Timescale', default: '' },
-            sampleHeading: { type: 'string', label: 'Example: its headline', default: '', description: 'A line from something this service made, set large on a sheet.' },
-            sampleText: { type: 'richtext', label: 'Example: its text', default: [] },
-            sampleImage: { type: 'image', label: 'Example: its picture', default: { assetId: null, alt: '' } },
-            sampleCredit: { type: 'string', label: 'Example: whose it is', default: '', description: 'Shown under the example. With none, the page shows the service’s picture instead.' }
+            sampleHeading: { type: 'string', label: 'Example: its headline', default: '', description: 'A line from something this service made, set large on the service’s page and on its sheet on the Services index. With no headline or picture there is no example: both show the service’s featured image, and with none its sheet sets the name and summary on the solid colour.' },
+            sampleText: { type: 'richtext', label: 'Example: its text', default: [], description: 'Shown under the example’s headline on the service’s page only.' },
+            sampleImage: { type: 'image', label: 'Example: its picture', default: { assetId: null, alt: '' }, description: 'Shown on the service’s page and on its sheet on the Services index, in place of the service’s featured image.' },
+            sampleCredit: { type: 'string', label: 'Example: whose it is', default: '', description: 'Shown under the example on the service’s page only. It needs a headline or a picture to stand under.' }
           },
           authorArchives: false,
           rss: false,
