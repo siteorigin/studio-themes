@@ -17,7 +17,7 @@
 			"eyebrow": "Only ever the eyebrow’s text. The opening is one snippet, drawn once in each layout.",
 			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it.",
 			"lead": "Only ever the lead’s text. The opening is one snippet, drawn once in each layout.",
-			"whatNext": "Only ever the paragraph beside the button, shown once the form can send.",
+			"whatNext": "Only ever the paragraph beside the button, shown once the form is set up to send.",
 			"stepsHeading": "Only ever the heading’s text. Its level comes from the form’s heading level.",
 			"steps.title": "Steps with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
 			"steps.text": "Steps with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",

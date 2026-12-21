@@ -129,21 +129,28 @@ describe.skipIf(!browserInstalled)('required answers that are only spaces or lin
     await withForm(path, async (page, sent) => {
       await field(page, 'email').fill('visitor@example.com');
       await field(page, 'rooms').selectOption('  ');
-      await send(page);
-      const empty = await errors(page);
-      expect(empty).toHaveLength(3);
-      expect(empty.every((words) => /browser: \S/.test(words))).toBe(true);
-
+      // The visitor's first attempt, with no error showing yet.
       await field(page, 'name').fill('    ');
       await field(page, 'message').fill(' \n  ');
       await field(page, 'phone').fill('   ');
       await field(page, 'company').fill('  ');
       await send(page);
-      expect(await errors(page)).toEqual(empty);
+      const blank = await errors(page);
+      expect(blank).toHaveLength(3);
+      expect(blank.every((words) => /browser: \S/.test(words))).toBe(true);
       expect(await focused(page)).toBe('name');
       expect(await field(page, 'name').inputValue()).toBe('    ');
       expect(await field(page, 'message').inputValue()).toBe(' \n  ');
+      expect(await field(page, 'phone').inputValue()).toBe('   ');
       expect(await field(page, 'email').inputValue()).toBe('visitor@example.com');
+
+      // The same words as an empty answer gets, and line breaks alone are as empty.
+      for (const name of ['name', 'message', 'phone']) await field(page, name).fill('');
+      await send(page);
+      expect(await errors(page)).toEqual(blank);
+      await field(page, 'message').fill('\n\n');
+      await send(page);
+      expect(await errors(page)).toEqual(blank);
       expect(sent).toEqual([]);
 
       // Each error goes with the first character that is not a space, and line breaks within an answer are sent.

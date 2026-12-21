@@ -4,7 +4,7 @@
 		"reviewed": {
 			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it.",
 			"note": "Only ever the paragraph over the questions. No part of the form’s sending reads it.",
-			"offlineMessage": "Only ever the notice’s text while the form is not connected. Left blank, the site’s own words stand in. The notice’s ID is fixed."
+			"offlineMessage": "Only ever the notice’s text while the form is not connected or has no questions to show. Left blank, the site’s own words stand in. The notice’s ID is fixed."
 		}
 	}
 }
