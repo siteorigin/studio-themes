@@ -432,5 +432,8 @@
 	"copyFields": [
 		"eyebrow",
 		"lead"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "b26d4bcc115e052c6b10913789fa655468662b19f1f39e5244c10a492ff9cd82"
+	}
 }

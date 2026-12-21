@@ -6,8 +6,8 @@
 	},
 	"hero.split": {
 		"check": "static",
-		"shipped": "2626d588394be63f1cd18a841275a16189729330e8db1cac6420c2de22531101",
-		"unmarked": "2674d9292782e6cc783ba98193d94df0b50fd3034ac0e348da26c0f2d334108f"
+		"shipped": "1731f1d780d588471ce945b28f7edefed76732a0930f4eef4202e863fb027d2e",
+		"unmarked": "68cf172f8d282b8278d602043f8c25c5bdfa4d87dd050a3b5aad723dc4cea41c"
 	},
 	"hero.screenshot": {
 		"check": "static",
@@ -151,8 +151,8 @@
 	},
 	"block.facts": {
 		"check": "static",
-		"shipped": "dbc4a9e7ef338d408e2de071bac9dcd6cea178bef8ed1af87be344e56237b311",
-		"unmarked": "1118f4b4ef4104e6a3bcd3766d17e0ca9a460da1f72bb38101e72dfb93c4f126"
+		"shipped": "084ef8514d1a9df9ee63ec1bd23a7546b934b2d076196eb83307d507ff5c3965",
+		"unmarked": "30d9c89b6512836b42cbe195cb69adb2101eb78ab9bf51c11dd4345f25984e9d"
 	},
 	"block.table": {
 		"check": "static",

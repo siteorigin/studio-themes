@@ -187,7 +187,7 @@ describe("Foundation's splits on the site grid", () => {
       `:where(.split--side-end > .split__inner) > .split__secondary { ${at('split', 'start')} }`
     ],
     'hero.split': [
-      '.hero__inner { --hero-split: 5; display: flex;',
+      '.hero__inner { --hero-split: 5; container: opening / inline-size; display: flex;',
       `.hero__inner { ${columns('hero')} ${span('hero', 'var(--hero-split)')} ${tracks('hero')} }`,
       `:where(.hero--layout-media-start) .hero__inner { ${flipped('hero')} }`,
       `.hero__content { grid-row: 1; ${at('hero', 'start')} }`,

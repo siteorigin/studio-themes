@@ -627,5 +627,8 @@
 				"actionLabel": "Book a first visit"
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "a571226dd126492679ec6f9052a84d70209524520054b0a784f867998b6756c3"
+	}
 }

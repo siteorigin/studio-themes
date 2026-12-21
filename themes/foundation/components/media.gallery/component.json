@@ -373,5 +373,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "7a097df7be9f0b158ed3806dbef7850fc4e62b88c77c1048a9ab7b6b6d7a83c4",
+		"refused": "says a linked photograph’s caption only once when it repeats the picture’s description, which a design of your own can’t work out."
 	}
 }

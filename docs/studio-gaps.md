@@ -82,6 +82,14 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
     words over its list twice, once for each. A part's ID belongs to one node, so one of those parts hidden on an empty
     list that still shows is read as shown. The line an empty front page shows as its Heading 1 is read as a paragraph,
     since the other layouts draw it as one.
+  - Foundation's `tabs.showcase` reads each label with the panel it opens, and `pricing.toggle` names the period with
+    every price, where the page lists the tabs and the two periods once. `shop.search` and `shop.collection-grid` are
+    read by their heading before the site has a store. A block hidden in `hero.split`'s Supporting block leaves its room
+    above it, since a section can't ask whether what fills a slot is shown. `contact.visit` reads a captioned map
+    before its address, though with no introduction or no hours the page shows the address first. `content.roles`
+    reads its column labels over a stage with no words in it, and `blog.posts` reads an excerpt under each title
+    Featured first lists alone. Project health reads the first tab's heading, though the Opening tab setting opens
+    another.
   - Stator's second action is read with the first where the owner has moved it over the picture (`hero.split`) or the
     sample output (`hero.install`), or to a line of its own (`hero.screenshot`). The note under `hero.device`'s and
     `block.stores`'s store buttons is read before any store has a link, when the page leaves both out. `media.gallery`
