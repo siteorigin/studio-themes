@@ -91,8 +91,10 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
     can name its next entry or one more than it shows, or be there when the page has none left and drops it. Leaving those lists out would cost the related reading.
   - Author's featured book is chosen in two places, `book.feature` and Also by's leave-out.
 - **One condition on an outline's node.** A node takes one `when` and one `unless`, so it can't say "while the list has
-  entries, or isn't hidden when it has none". Octavo's `blog.posts` writes its heading twice, once for each. A part's
-  ID belongs to one node, so a Heading part hidden on an empty list that still shows is read as shown in the Markdown.
+  entries, or isn't hidden when it has none". Octavo's `blog.posts` writes the words over its list twice, once
+  for each. A part's ID belongs to one node, so one of those parts hidden on an empty list that still shows is read as
+  shown in the Markdown. Nor can a condition read a layout: the line an empty front page shows as its Heading 1 is read
+  as a paragraph, since the other layouts draw it as one.
 - **An FAQ's structured data in every theme but Foundation.** Studio tells search engines a page's questions and
   answers, and a contact section's details, from Foundation's `faq.list` and `contact.details` alone
   ([`structuredContent`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/generator/checks.ts#L1188-L1194)

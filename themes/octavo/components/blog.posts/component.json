@@ -178,7 +178,7 @@
 				"type": "none",
 				"target": ""
 			},
-			"description": "An entry the page already links to (the next entry, on an entry's own page), left out of the list.",
+			"description": "An entry the page already links to (the previous entry, on an entry's own page), left out of the list.",
 			"group": "Entries shown"
 		},
 		"leaveOutAlso": {
@@ -188,7 +188,7 @@
 				"type": "none",
 				"target": ""
 			},
-			"description": "A second entry the page already links to (the previous entry), left out of the list.",
+			"description": "A second entry the page already links to (the next entry), left out of the list.",
 			"group": "Entries shown"
 		},
 		"hideWhenEmpty": {
@@ -775,40 +775,14 @@
 										},
 										{
 											"kind": "text",
-											"id": "emptyTitle",
-											"tag": {
-												"$prop": "headingLevel"
-											},
+											"id": "emptyText",
+											"tag": "p",
 											"text": {
 												"$prop": "emptyText"
-											},
-											"unless": {
-												"$prop": "heading"
 											},
 											"when": {
 												"$prop": "emptyText"
 											}
-										},
-										{
-											"kind": "element",
-											"id": "md-titled",
-											"tag": "div",
-											"when": {
-												"$prop": "heading"
-											},
-											"children": [
-												{
-													"kind": "text",
-													"id": "emptyText",
-													"tag": "p",
-													"text": {
-														"$prop": "emptyText"
-													},
-													"when": {
-														"$prop": "emptyText"
-													}
-												}
-											]
 										}
 									]
 								}

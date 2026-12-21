@@ -250,16 +250,19 @@ describe('Field Notes Quarterly’s Home after a change of lead', () => {
   });
 
   it.each([
-    ['takes fewer stories', 4, (nodeId: string) => ({ type: 'instance.setProp', nodeId, prop: 'count', value: 4 })],
-    ['is hidden at every size', 0, (nodeId: string) => ({ type: 'node.setStyle', nodeId, scope: 'base', property: 'hidden', value: true })],
-    ['is deleted', 0, (nodeId: string) => ({ type: 'node.remove', nodeId })]
-  ])('fills the topic sections with what the lead group leaves when it %s', async (_name, taken, edit) => {
+    ['takes fewer stories', 4, 3, (nodeId: string) => ({ type: 'instance.setProp', nodeId, prop: 'count', value: 4 })],
+    ['is hidden at every size', 0, 3, (nodeId: string) => ({ type: 'node.setStyle', nodeId, scope: 'base', property: 'hidden', value: true })],
+    ['is deleted', 0, 2, (nodeId: string) => ({ type: 'node.remove', nodeId })]
+  ])('fills the topic sections with what the lead group leaves when it %s', async (_name, taken, count, edit) => {
     const page = start.pages[homeId(start)];
     const lead = Object.values(page.nodes).find((n) => n.kind === 'instance' && n.props.headingLevel === 'h1' && n.props.count === 7)!;
     const s = applyOperations(start, [{ owner: { kind: 'page', id: page.id }, ...edit(lead.id) }] as never).state;
     // A lead group hidden at every size is still in the page, before the sections, and the topics start over as if it were not.
-    const [streets, rooms] = lists(await home(s)).slice(-2);
+    const sections = lists(await home(s));
+    expect(sections).toHaveLength(count);
+    const [streets, rooms] = sections.slice(-2);
     const rest = ordered.slice(taken).map((e) => route(collection, e));
+    if (taken) expect(entryLinks(sections[0], routes)).toEqual(ordered.slice(0, taken).map((e) => route(collection, e)));
     expect(entryLinks(streets, routes)).toEqual(rest.filter((r) => topicOf(r) === 'streets').slice(0, 3));
     expect(entryLinks(rooms, routes)).toEqual(rest.filter((r) => topicOf(r) === 'rooms').slice(0, 3));
   });
@@ -311,8 +314,8 @@ describe('an article’s related stories', () => {
     const collection = articles(s);
     const ordered = byDate(collection);
     const routes = new Set(ordered.map((e) => route(collection, e)));
-    // The newest (nothing newer to link to), one in the middle, and the oldest.
-    const at = [0, 5, ordered.length - 1];
+    // The newest (nothing newer to link to), the one after it, one in the middle, and the oldest.
+    const at = [0, 1, 5, ordered.length - 1];
     const rendered = await renderCases({
       state: s,
       cases: at.map((i) => ({ name: `story-${i}`, pageId: homeId(s), entry: { collectionId: collection.settings.id, entryId: ordered[i].id } }))
@@ -452,10 +455,10 @@ describe('the Markdown copy of a front page', () => {
   });
 
   it.each([
-    ['author', '/books/', 'Also by Mara Linden', 2],
-    ['small-press', '/books/', 'More by Mara Linden', 2],
-    ['newsletter-creator', '/editions/', 'More Fridays', 3]
-  ])('lists on %s what the page lists beside the entry it features', async (kit, at, heading, most) => {
+    ['author', '/books/', 'Also by Mara Linden', 2, 'The Salt Ledger'],
+    ['small-press', '/books/', 'More by Mara Linden', 2, 'The Salt Ledger'],
+    ['newsletter-creator', '/editions/', 'More Fridays', 3, 'Which key opens the blue door?']
+  ])('lists on %s what the page lists beside the entry it features', async (kit, at, heading, most, featured) => {
     // One more entry than the kit has, so the list has more to choose from than it shows.
     const start = createStarterState(kit, 'A site', false, 'octavo');
     const collection = Object.values(start.collections).find((c) => c.settings.route === at)!;
@@ -470,10 +473,8 @@ describe('the Markdown copy of a front page', () => {
     // The first `most` of the collection, in its order, without the entry the page features.
     const now = s.collections[collection.settings.id];
     const order = now.settings.entryOrder ?? byDate(now).map((e) => e.id);
-    const placed = Object.values(s.pages[pageId].nodes).find((n) => n.kind === 'instance' && n.props.heading === heading)! as { props: Record<string, unknown> };
-    const featured = order.filter((id) => JSON.stringify(placed.props.leaveOut).includes(id));
-    expect(featured).toHaveLength(1);
-    expect(shown).toEqual(order.filter((id) => id !== featured[0]).slice(0, most).map((id) => route(now, now.entries[id])));
+    expect(order.map((id) => now.entries[id].title)).toContain(featured);
+    expect(shown).toEqual(order.filter((id) => now.entries[id].title !== featured).slice(0, most).map((id) => route(now, now.entries[id])));
     expect(shown).toHaveLength(most);
     const copy = markdown(s, pageId);
     expect(linked(under(copy.md, heading), copy.at, routes)).toEqual(shown);

@@ -48,6 +48,7 @@ describe('Make it my own reviews', () => {
       const loaded = await loadedRelease(OCTAVO_PACK, root);
       const manifest = JSON.parse(readFileSync(join(root, 'octavo', PACK_MANIFEST), 'utf8')) as PackManifest;
       expect(rebuildReviewsUnheld(manifest)).toEqual([]);
+      expect(rebuildRows(loaded)).toEqual(rebuildRows(manifest));
       const hashes = (components: readonly ComponentDefinition[]) => Object.fromEntries(components.map((c) => [c.componentId, rebuildImplementation(c)]));
       expect(hashes(manifest.components)).toEqual(hashes(loaded.components));
     } finally {

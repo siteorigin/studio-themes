@@ -119,13 +119,13 @@ twice. Every story need not stay on Home: the topics bar, each topic's archive a
   leaves Home and stays on Objects and page 2 of All stories.
 - A story leads by being put first in Articles, in Content (Move to first) or through the assistant, or, while Articles
   keeps date order, by having the newest date.
-- A story filed under two topics shows once, in the first of their sections down the page with room for it. Renaming a topic keeps its
-  section: the category is chosen by ID, and Studio's rename carries the section's choice and its archive link along.
-  The section's own heading and link words are the owner's to change.
+- A story filed under two topics shows once, in the first of their sections down the page with room for it. Renaming a
+  topic keeps its section: the category is chosen by ID, and Studio's rename carries the section's choice and its
+  archive link along. The section's own heading and link words are the owner's to change.
 - A topic section leaves out what Studio chose for the lists above it, whether or not visitors see all of it. A lead
-  group whose Most stories to show is below its count, or with only its Stories part hidden, holds back stories no one
-  sees, and one hidden on phones alone holds them back there. Set the count, or hide the whole section at every size,
-  which holds back none.
+  group whose Maximum to show is below its Entries to show, or with only its Story group hidden, holds back stories no
+  one sees, and one hidden on phones alone holds them back there. Set Entries to show, or hide the whole section at
+  every size, which holds back none.
 - Mara Linden's Also by leaves out the featured book by its link. Featuring another book means choosing it in both
   `book.feature` and Also by.
 - The Markdown copy lists what each section shows. An entry page's related list can name its next entry there, or be
@@ -136,11 +136,11 @@ twice. Every story need not stay on Home: the topics bar, each topic's archive a
 Each section Studio could rebuild as a design of the owner's own has been read, and says in its `component.json`
 (`rebuildReview`) whether one can be it. `npm run check:rebuild -- dist/packs/octavo` lists them with the reasons.
 
-- **A design can**: the centred and screenshot openings, logos, the feature grid, tabs, figures, plans, the
-  table, gallery, carousel, map, embed, call to action, the two layout sections and the issue's contents.
-- **Only the code can**: what is worked out from the words, the pictures or the list (the split opening, the matrix,
-  alternating rows, form backs, first letters, quote openings, initials, numbering from a chosen start, the billing switch, comparison
-  and rate card, schedule, FAQ, contact details, book feature and shelf), what reads the page a visitor is on
+- **A design can**: the centred and screenshot openings, the feature grid, tabs, figures, plans, the table, gallery,
+  carousel, map, embed, call to action, the two layout sections and the issue's contents.
+- **Only the code can**: what is worked out from the words, the pictures or the list (the split opening, logos, the
+  matrix, alternating rows, form backs, first letters, quote openings, initials, numbering from a chosen start, the
+  billing switch, comparison and rate card, schedule, FAQ, contact details, book feature and shelf), what reads the page a visitor is on
   (breadcrumbs, topics), and what runs (search, picture comparison, the measured tour, page turning).
 
 A change to one of these sections ends its review: read it again, then declare the new hash.
