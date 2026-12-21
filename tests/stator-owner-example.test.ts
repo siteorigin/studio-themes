@@ -272,7 +272,7 @@ describe("Stator's Install hero", () => {
           if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) broken.push(word[0]);
         }
       }
-      return { words: aside.textContent!.replace(/\s+/g, ' ').trim(), seen: box.width > 0 && box.height > 0 && getComputedStyle(aside).visibility === 'visible', broken, beside: box.top < table.bottom && table.top < box.bottom, start: Math.round(table.left - box.left), overflow: document.documentElement.scrollWidth - innerWidth };
+      return { words: aside.textContent!.replace(/\s+/g, ' ').trim(), seen: box.width > 0 && box.height > 0 && aside.checkVisibility({ opacityProperty: true, visibilityProperty: true }), broken, beside: box.top < table.bottom && table.top < box.bottom, start: Math.round(table.left - box.left), overflow: document.documentElement.scrollWidth - innerWidth };
     });
     expect(errors).toEqual([]);
     return read;

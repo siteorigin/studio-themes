@@ -320,6 +320,32 @@ describe('section outlines read as their sections render', () => {
     expect(keys('no-link')).not.toContain('secondaryLabel');
   });
 
+  it('reads where a picture leads beside pictures that open larger', () => {
+    const project = outlineProject(root, packs.get('stator')!, ['media.gallery'], { 'media.gallery': ['mixed-actions'] });
+    const [c] = project.cases;
+    const { images } = settingsOf(project, 'media.gallery', c.name) as { images: Array<{ id: string; action?: string; link?: { target?: string }; caption?: string }> };
+    const reads = new Map(outlineReads(project.state, c.pageId)!.map((r) => [r.key, r.link]));
+    const leads = images.filter((i) => i.action === 'link' && has(i.link?.target)).map((i) => `images.caption#${i.id}`);
+    expect(leads.length).toBeGreaterThan(0);
+    expect([...reads].filter(([, link]) => link).map(([key]) => key)).toEqual(leads);
+  });
+
+  it("reads an example's label and link only while the example holds something they are for", () => {
+    const project = outlineProject(root, packs.get('stator')!, ['demo.example'], { 'demo.example': ['default'] });
+    const [c] = project.cases;
+    const page = project.state.pages[c.pageId];
+    const node = page.nodes[page.rootIds[0]] as { props: Settings };
+    const link = { type: 'url', target: 'https://example.com/' };
+    const filled = { ...node.props, exampleLabel: 'Example', provenance: 'Written by hand.', moreLabel: 'More', moreLink: link };
+    const reads = (set: Settings) => {
+      node.props = { ...filled, input: '', output: [], transcript: '', check: '', checkQuote: '', ...set };
+      return outlineReads(project.state, c.pageId)!.map((r) => r.key).filter((k) => ['exampleLabel', 'provenance', 'moreLabel'].includes(k));
+    };
+    expect(reads({})).toEqual([]);
+    expect(reads({ input: 'A brief' })).toEqual(['exampleLabel', 'provenance']);
+    for (const set of [{ transcript: 'A line' }, { output: filled.output }, { check: 'Check it' }, { checkQuote: 'A claim' }]) expect(reads(set), Object.keys(set)[0]).toEqual(['exampleLabel', 'provenance', 'moreLabel']);
+  });
+
   it('knows each panel a visitor reveals', () => {
     const project = outlineProject(root, packs.get('foundation')!, ['media.guide'], { 'media.guide': ['default'] });
     const reads = outlineReads(project.state, project.cases[0].pageId)!.filter((r) => r.key.startsWith('notes.description#'));

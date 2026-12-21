@@ -349,26 +349,208 @@
 									"tag": "div",
 									"children": [
 										{
-											"kind": "text",
+											"kind": "element",
 											"id": "tab",
-											"tag": "p",
-											"text": {
-												"$prop": "exampleLabel"
-											},
-											"when": {
-												"$prop": "exampleLabel"
-											}
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-tab-input",
+													"tag": "p",
+													"text": {
+														"$prop": "exampleLabel"
+													},
+													"when": {
+														"$prop": "input"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-tab-no-input",
+													"tag": "div",
+													"unless": {
+														"$prop": "input"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-tab-transcript",
+															"tag": "p",
+															"text": {
+																"$prop": "exampleLabel"
+															},
+															"when": {
+																"$prop": "transcript"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-tab-no-transcript",
+															"tag": "div",
+															"unless": {
+																"$prop": "transcript"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-tab-output",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "exampleLabel"
+																	},
+																	"when": {
+																		"$prop": "output"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-tab-no-output",
+																	"tag": "div",
+																	"unless": {
+																		"$prop": "output"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-tab-checkQuote",
+																			"tag": "p",
+																			"text": {
+																				"$prop": "exampleLabel"
+																			},
+																			"when": {
+																				"$prop": "checkQuote"
+																			}
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-tab-no-checkQuote",
+																			"tag": "div",
+																			"unless": {
+																				"$prop": "checkQuote"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-tab-check",
+																					"tag": "p",
+																					"text": {
+																						"$prop": "exampleLabel"
+																					},
+																					"when": {
+																						"$prop": "check"
+																					}
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
 										},
 										{
-											"kind": "text",
+											"kind": "element",
 											"id": "provenance",
-											"tag": "p",
-											"text": {
-												"$prop": "provenance"
-											},
-											"when": {
-												"$prop": "provenance"
-											}
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-provenance-input",
+													"tag": "p",
+													"text": {
+														"$prop": "provenance"
+													},
+													"when": {
+														"$prop": "input"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-provenance-no-input",
+													"tag": "div",
+													"unless": {
+														"$prop": "input"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-provenance-transcript",
+															"tag": "p",
+															"text": {
+																"$prop": "provenance"
+															},
+															"when": {
+																"$prop": "transcript"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-provenance-no-transcript",
+															"tag": "div",
+															"unless": {
+																"$prop": "transcript"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-provenance-output",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "provenance"
+																	},
+																	"when": {
+																		"$prop": "output"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-provenance-no-output",
+																	"tag": "div",
+																	"unless": {
+																		"$prop": "output"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-provenance-checkQuote",
+																			"tag": "p",
+																			"text": {
+																				"$prop": "provenance"
+																			},
+																			"when": {
+																				"$prop": "checkQuote"
+																			}
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-provenance-no-checkQuote",
+																			"tag": "div",
+																			"unless": {
+																				"$prop": "checkQuote"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-provenance-check",
+																					"tag": "p",
+																					"text": {
+																						"$prop": "provenance"
+																					},
+																					"when": {
+																						"$prop": "check"
+																					}
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
 										}
 									]
 								},
@@ -549,18 +731,100 @@
 											]
 										},
 										{
-											"kind": "link",
+											"kind": "element",
 											"id": "more",
-											"link": {
-												"$prop": "moreLink"
-											},
-											"label": {
-												"$prop": "moreLabel"
-											},
-											"appearance": "text",
+											"tag": "div",
 											"when": {
 												"$prop": "moreLabel"
-											}
+											},
+											"children": [
+												{
+													"kind": "link",
+													"id": "md-more-transcript",
+													"link": {
+														"$prop": "moreLink"
+													},
+													"label": {
+														"$prop": "moreLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$prop": "transcript"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-more-no-transcript",
+													"tag": "div",
+													"unless": {
+														"$prop": "transcript"
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-more-output",
+															"link": {
+																"$prop": "moreLink"
+															},
+															"label": {
+																"$prop": "moreLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$prop": "output"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-more-no-output",
+															"tag": "div",
+															"unless": {
+																"$prop": "output"
+															},
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-more-checkQuote",
+																	"link": {
+																		"$prop": "moreLink"
+																	},
+																	"label": {
+																		"$prop": "moreLabel"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$prop": "checkQuote"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-more-no-checkQuote",
+																	"tag": "div",
+																	"unless": {
+																		"$prop": "checkQuote"
+																	},
+																	"children": [
+																		{
+																			"kind": "link",
+																			"id": "md-more-check",
+																			"link": {
+																				"$prop": "moreLink"
+																			},
+																			"label": {
+																				"$prop": "moreLabel"
+																			},
+																			"appearance": "text",
+																			"when": {
+																				"$prop": "check"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -1384,7 +1648,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "3d80434beb998ab0c9fe697c01f1f05c9ccdf8c5a10b618012766d6c9335a1ba",
+		"implementation": "90a9a83fc3142d1da670b61299938f8200ad963bc60903a16327ab67b3249df7",
 		"refused": "adjusts its cut to keep the marked words in an example legible as the text and screen change, which a design of your own can’t reproduce."
 	}
 }

@@ -188,6 +188,9 @@
 											"kind": "element",
 											"id": "fileRow",
 											"tag": "div",
+											"link": {
+												"$item": "file"
+											},
 											"children": [
 												{
 													"kind": "element",
@@ -198,9 +201,6 @@
 															"kind": "element",
 															"id": "md-title-linked",
 															"tag": "div",
-															"link": {
-																"$item": "file"
-															},
 															"when": {
 																"$item": "file"
 															},
