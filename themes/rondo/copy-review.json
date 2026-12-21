@@ -11,7 +11,7 @@
 		}
 	},
 	"hero.marks": {
-		"source": "da591e6bd9660ee91138d010cc81f050cf8f3ef4795924b697584052b884a9fd",
+		"source": "d89d999439ed3cfeb46c4b8b2d0673f16af3e8c8cebcb6e70971e9f12c5b409a",
 		"reviewed": {
 			"heading": "The heading's words. Their length and longest word only choose a smaller size, so a long one holds its column.",
 			"marks.label": "The mark's name, read out as the name of the link around its artwork, or the artwork's own description when it is blank. With neither, the artwork is shown without its link.",

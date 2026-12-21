@@ -45,14 +45,8 @@
 	const action = $derived(has(actionLabel));
 	const strip = $derived(has(note) || (action && (so_editing === true || has(actionLink))));
 	const words = $derived(has(heading) || shown.length > 0 || (strip && variant_layout === 'standing'));
-	/** How wide the picture is drawn beside the words, and on a phone. Standing, a wide photo is as tall as its frame and wider
-	 *  than its column before it is cropped, so it needs a larger copy. */
-	const drawn = $derived.by(() => {
-		if (variant_layout !== 'standing' || !fills || !(ratio > 1)) return ['67vw', '100vw'];
-		const [tall, most] = shown.length ? [56, 800] : [38, 512];
-		const across = `${Math.ceil(tall * ratio)}vw`;
-		return [`max(67vw, min(${across}, ${Math.ceil(most * ratio)}px))`, shown.length ? `max(100vw, ${across})` : '100vw'];
-	});
+	/** Standing, a wide photo is as tall as its frame before it is cropped, so it is drawn nearly as wide as the page. */
+	const broad = $derived(variant_layout === 'standing' && fills && ratio > 1);
 	const linkName = (mark) => has(mark.label) ? mark.label : mark.image?.decorative ? '' : mark.image?.alt;
 </script>
 
@@ -92,7 +86,7 @@
 		{/if}
 		{#if pictured}
 			<div class={['marks__figure', fills && 'marks__figure--fills', so_o?.figure]} style:--marks-ratio={ratio}>
-				<SoImage {image} eager={so_eager} sizes={words ? `(min-width: 768px) ${drawn[0]}, ${drawn[1]}` : '100vw'} class={['marks__picture', so_o?.picture]} />
+				<SoImage {image} eager={so_eager} sizes={words && !broad ? '(min-width: 768px) 67vw, 100vw' : '100vw'} class={['marks__picture', so_o?.picture]} />
 			</div>
 		{/if}
 	</div>

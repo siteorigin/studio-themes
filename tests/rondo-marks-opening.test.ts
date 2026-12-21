@@ -113,15 +113,9 @@ const readOpening = () =>
     const left = r.left + offset(x, r.width - w);
     const top = r.top + offset(y, r.height - h);
     const lost = [r.top - top, top + h - r.bottom, r.left - left, left + w - r.right].map((side) => Math.max(0, side));
-    // Only a picture with copies has sizes. The comma between its two lengths is the one with a whole length on either side.
-    let offered = null;
-    if (img.sizes) {
-      const lengths = img.sizes.replace('(min-width: 768px) ', '');
-      const pair = [...lengths.matchAll(/, /g)].map((m) => [lengths.slice(0, m.index), lengths.slice(m.index + 2)]).find((two) => two.every((v) => CSS.supports('width', v)));
-      const probe = document.body.appendChild(Object.assign(document.createElement('div'), { style: 'position:absolute;width:' + pair[innerWidth >= 768 ? 0 : 1] }));
-      offered = probe.getBoundingClientRect().width;
-      probe.remove();
-    }
+    // Only a picture with copies has sizes: one share of the page's width, or two about 768 px.
+    const shares = [...img.sizes.matchAll(/([\\d.]+)vw/g)].map((m) => (Number(m[1]) / 100) * innerWidth);
+    const offered = shares.length ? shares[innerWidth >= 768 ? 0 : shares.length - 1] : null;
     return {
       section: box(s.getBoundingClientRect()),
       heading: letters(s.querySelector('.marks__heading')),
