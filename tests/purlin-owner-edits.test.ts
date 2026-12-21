@@ -408,7 +408,7 @@ describe('an owner’s edit on each kit, on the page and in its Markdown copy', 
       expect(copy).not.toContain('$60');
       expect(copy).not.toContain('a visit Matted');
       expect(copy).not.toMatch(/From Matted|From a visit/);
-      expect(copy).not.toMatch(/Full groom\W+From\b/);
+      expect(copy).not.toMatch(/\bFrom\W+Matted/);
     }
   }, 120_000);
 
@@ -465,9 +465,10 @@ describe('an owner’s edit on each kit, on the page and in its Markdown copy', 
           const digits = words(inside).replace(/\D/g, '');
           if (digits) expect(digits, name).toBe(`555010${last}`);
         }
-        // A number shown is a number that can be called: none is left as words alone.
-        const unlinked = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '').replace(/<a\b[\s\S]*?<\/a>/g, '').replace(/<[^>]*>/g, ' ');
-        expect(unlinked.match(/\(555\) 010-\d{4}/g), name).toBeNull();
+        // A number shown is a number that can be called: with the links that call taken out, none is left, in words or
+        // in a link to somewhere else.
+        const rest = calls(html).reduce((page, [link]) => page.replace(link, ' '), html).replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '');
+        expect(words(rest).match(/\(555\) 010-\d{4}/g), name).toBeNull();
       }
     } finally {
       rendered.dispose();

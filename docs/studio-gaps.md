@@ -97,8 +97,8 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
     calendar's marked days out, so say how often in the choice's own words, as Clear Day does. `hero.screenshot` reads
     its picture's title in the plain frame, which hides it, and `pricing.menu` reads its categories as headings where
     the Groups layout makes them the labels of its folds.
-  - `pricing.compare` writes nothing into the copy in any theme but Foundation: an outline has no node for a table, so
-    each theme declares its buttons alone. Put the prices that matter on a page with `pricing.plans` too.
+  - Purlin's `pricing.compare` writes nothing into the copy: an outline has no node for a table, so it declares its
+    buttons alone. Put the prices that matter on a page with `pricing.plans` too.
   - In `content.scope` hiding Lists side leaves the eyebrow and heading out of the copy, which the page keeps in the
     Shutter layout alone.
 - **A form's choices from a collection.** A site kit can connect a list to a collection (`listSources`), but not a form
