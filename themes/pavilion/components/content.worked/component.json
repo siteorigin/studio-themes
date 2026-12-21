@@ -388,6 +388,18 @@
 															"tag": "p",
 															"text": {
 																"$prop": "solutionLabel"
+															},
+															"when": {
+																"$prop": "solutionLabel"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-solution-label-own",
+															"tag": "p",
+															"text": "Answer",
+															"unless": {
+																"$prop": "solutionLabel"
 															}
 														},
 														{
@@ -488,6 +500,18 @@
 															"id": "md-line-solution-label",
 															"tag": "p",
 															"text": {
+																"$prop": "solutionLabel"
+															},
+															"when": {
+																"$prop": "solutionLabel"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-line-solution-label-own",
+															"tag": "p",
+															"text": "Answer",
+															"unless": {
 																"$prop": "solutionLabel"
 															}
 														},
@@ -756,7 +780,7 @@
 		}
 	],
 	"rebuildReview": {
-		"implementation": "0404b1c898816e4d531770f8c3ff8c1738c23d8d8639d0df5c36f514da957aa2",
+		"implementation": "f3ef784d75e76d92c94ec6b295027b58d35684e2a7fa838c32f71f7f8ea9b58c",
 		"refused": "turns written working into boxes, fractions, highlights and marked mistakes, which a design of your own can’t reproduce."
 	}
 }

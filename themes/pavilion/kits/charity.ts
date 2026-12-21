@@ -78,6 +78,7 @@ const PROGRAMMES: KitCollection = {
       purpose: { type: 'string', label: 'Purpose', default: '', description: 'One sentence: what the programme is for.' },
       audience: { type: 'string', label: 'Who it is for', default: '', description: 'Shown on the programmes page, and first among the visit details on its own page.' },
       location: { type: 'string', label: 'Location', default: '' },
+      schedule: { type: 'string', label: 'When', default: '', description: 'The day and the times, shown on the programmes page and among the visit details on its own page.' },
       participation: {
         type: 'enum',
         label: 'How to take part',
@@ -133,19 +134,20 @@ const PROGRAMMES: KitCollection = {
       terms: { categories: ['growing'] },
       publishedAt: demoDate(-60),
       draft: false,
-      excerpt: 'Saturday mornings in the community garden: planting, weeding, composting and a shared break. Drop in for as long as you like.',
+      excerpt: 'Planting, weeding, composting and a shared break in the community garden. Drop in for as long as you like.',
       featuredImage: sampleRef('charity-garden'),
       body: [
         'Garden days are open sessions in the garden behind the hall. There is always a job that suits the time and energy you have, from sowing seed trays to turning the compost.',
         '**What a session looks like**',
         'Someone from the garden team gives a short welcome and shows where the tools are. People choose a job, work at their own pace and stop for a shared break halfway through.',
         '**Who comes**',
-        'Neighbours of every age and experience. Nobody needs to know anything about growing first. Children come with an adult who stays with them.'
+        'Nobody needs to know anything about growing first. Children come with an adult who stays with them.'
       ].join('\n\n'),
       values: {
         purpose: 'Grow vegetables with your neighbours and take home a share of the harvest.',
         audience: 'Neighbours of every age and experience',
         location: 'The community garden behind Millbrook Community Hall',
+        schedule: 'Saturdays, 10:00 to 13:00',
         participation: 'drop-in',
         participationLabel: 'Ask us a question',
         participationLink: pageLink('contact'),
@@ -156,7 +158,6 @@ const PROGRAMMES: KitCollection = {
           { text: 'Sharing out the harvest', drawing: 'carrot' }
         ],
         practical: rows(
-          ['When', 'Saturdays, 10:00 to 13:00'],
           ['How to take part', 'Drop in. No booking is needed.'],
           ['Provided', 'Tools and gloves'],
           ['Cost', NOT_SET],
@@ -175,19 +176,20 @@ const PROGRAMMES: KitCollection = {
       terms: { categories: ['eating'] },
       publishedAt: demoDate(-61),
       draft: false,
-      excerpt: 'A midweek meal cooked and eaten together in the hall. Tell us you are coming so we can plan the cooking.',
+      excerpt: 'A meal cooked and eaten together at one long table. Tell us you are coming so we can plan the cooking.',
       featuredImage: sampleRef('charity-meal'),
       body: [
-        'The shared table is a weekly meal at one long table. A small team cooks from 10:00, the hall is set up, and everyone eats together at 12:00.',
+        'The shared table is a weekly meal at one long table. A small team cooks in the morning, the tables are set, and everyone eats together.',
         '**What a session looks like**',
         'Doors open half an hour before the meal. People sit wherever there is a space, serve themselves from shared dishes and help clear up afterwards if they would like to.',
         '**Who comes**',
-        'Anyone who would like a meal and some company. Some people also come early to cook or set the tables, and are welcome to.'
+        'Some people come on their own, others with a friend. Some come early to cook or set the tables, and are welcome to.'
       ].join('\n\n'),
       values: {
         purpose: 'A regular meal where anyone in the neighbourhood can sit down with others.',
         audience: 'Anyone who would like a meal and company',
         location: 'Millbrook Community Hall, 12 Cedar Lane',
+        schedule: 'Wednesdays, 12:00 to 14:00. Cooking starts at 10:00.',
         participation: 'register',
         participationLabel: 'Tell us you are coming',
         participationLink: pageLink('contact'),
@@ -198,7 +200,6 @@ const PROGRAMMES: KitCollection = {
           { text: 'Clearing up as a team', drawing: 'bubbles' }
         ],
         practical: rows(
-          ['When', 'Wednesdays, 12:00 to 14:00. Cooking starts at 10:00.'],
           ['How to take part', 'Tell us you are coming so we can plan the cooking.'],
           ['Cost', NOT_SET],
           ['Food information', NOT_SET],
@@ -212,19 +213,20 @@ const PROGRAMMES: KitCollection = {
       terms: { categories: ['repairing'] },
       publishedAt: demoDate(-62),
       draft: false,
-      excerpt: 'Thursday evenings at the hall: bring a broken household item and mend it beside a volunteer who can show you how.',
+      excerpt: 'Bring a broken household item and mend it beside a volunteer who can show you how.',
       featuredImage: sampleRef('charity-repair'),
       body: [
         'At the repair workshop people bring things that have stopped working and try to mend them with help from volunteers who like fixing things.',
         '**What a session looks like**',
         'A volunteer looks at what you have brought and says honestly whether it is likely to be mendable. You then work on it together, or they guide you while you do it.',
         '**Who comes**',
-        'Anyone with something worth mending, and anyone who enjoys fixing things and would like to share the skill.'
+        'Some people bring a lamp to mend. Others enjoy fixing things and stay to share the skill.'
       ].join('\n\n'),
       values: {
         purpose: 'Keeping household things in use, and passing on the skills to mend them.',
         audience: 'Anyone with something to mend, and anyone who likes fixing things',
         location: 'The workshop room, Millbrook Community Hall, 12 Cedar Lane',
+        schedule: 'Thursdays, 18:00 to 20:30',
         participation: 'drop-in',
         participationLabel: 'Offer to help as a fixer',
         participationLink: { ...pageLink('get-involved'), anchor: 'volunteer-form' },
@@ -235,7 +237,6 @@ const PROGRAMMES: KitCollection = {
           { text: 'Sharing repair skills', drawing: 'speech' }
         ],
         practical: rows(
-          ['When', 'Thursdays, 18:00 to 20:30'],
           ['How to take part', 'Drop in with the item. Some things cannot be mended safely, and we will say so.'],
           ['Cost', NOT_SET],
           ['Access', NOT_SET]
@@ -368,14 +369,14 @@ const ROLES: KitCollection = {
       terms: { categories: ['outdoors'] },
       publishedAt: demoDate(-30),
       draft: false,
-      excerpt: 'Welcome people to Saturday garden days, hand out tools and keep the break table going.',
+      excerpt: 'Welcome people to garden days, hand out tools and keep the break table going.',
       featuredImage: sampleRef('charity-hands'),
       body: 'A host is the first person someone meets at a garden day. You do not need to know about gardening. You do need to be happy to say hello, explain how the day works and point people to a job.',
       values: {
         commitment: 'One Saturday morning a month, 09:30 to 13:30',
         tasks: ['- Greet people and explain how the day works', '- Hand out the tools and put them away again', '- Keep the break table going', '- Pass on anything that needs the coordinator’s attention'],
         practical: rows(
-          ['Where', 'The community garden behind Millbrook Community Hall'],
+          ['Where', 'At the community garden days. Their page says where to meet.'],
           ['What helps', 'Being friendly and organised. Gardening knowledge is not needed.'],
           ['Support', 'A welcome conversation, then your first session alongside an experienced host.'],
           ['Checks and references', NOT_SET]
@@ -395,7 +396,7 @@ const ROLES: KitCollection = {
         commitment: 'One Thursday evening a month, 17:30 to 21:00',
         tasks: ['- Look over what people bring and say what is likely to be mendable', '- Mend it, or guide the owner while they do it', '- Say so when something cannot be mended safely', '- Keep the tools and spare parts tidy'],
         practical: rows(
-          ['Where', 'The workshop room, Millbrook Community Hall, 12 Cedar Lane'],
+          ['Where', 'At the repair workshop. Its page says where to meet.'],
           ['What helps', 'Skill in at least one kind of repair, and patience in explaining it.'],
           ['Support', 'A welcome conversation, then your first session alongside an experienced fixer.'],
           ['Checks and references', NOT_SET]
@@ -458,7 +459,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
                 day: 'Thursdays',
                 schedule: '18:00 to 20:30',
                 joining: 'Drop in with your item',
-                description: 'Mend a broken household item in the workshop room, beside a volunteer who can show you how.',
+                description: 'Mend a broken household item beside a volunteer who can show you how.',
                 link: entryLink(PROGRAMME.repair)
               },
               {

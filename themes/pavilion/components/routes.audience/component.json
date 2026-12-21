@@ -367,6 +367,9 @@
 															"kind": "element",
 															"id": "routeTitle",
 															"tag": "div",
+															"when": {
+																"$item": "title"
+															},
 															"children": [
 																{
 																	"kind": "element",
@@ -809,7 +812,7 @@
 		"routeImage"
 	],
 	"rebuildReview": {
-		"implementation": "75ef46bc4cf5a152ef522d8cde1d777f12148a23868c25b86379d7444f314d71",
+		"implementation": "7c746f441ad16b0f9fd7783e9bb8d90daba20049bb7a54b34557bc8d62b985cb",
 		"refused": "draws a thing beside each route in its Things layout, which a design of your own can’t hold."
 	}
 }

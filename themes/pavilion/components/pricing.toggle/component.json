@@ -500,6 +500,18 @@
 															"tag": "span",
 															"text": {
 																"$prop": "monthlyLabel"
+															},
+															"when": {
+																"$prop": "monthlyLabel"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-monthly-label-own",
+															"tag": "span",
+															"text": "Monthly",
+															"unless": {
+																"$prop": "monthlyLabel"
 															}
 														},
 														{
@@ -533,6 +545,18 @@
 															"id": "md-annual-label",
 															"tag": "span",
 															"text": {
+																"$prop": "annualLabel"
+															},
+															"when": {
+																"$prop": "annualLabel"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-annual-label-own",
+															"tag": "span",
+															"text": "Annual",
+															"unless": {
 																"$prop": "annualLabel"
 															}
 														},
@@ -791,7 +815,7 @@
 	},
 	"fullListingOnly": true,
 	"rebuildReview": {
-		"implementation": "9ef6b323ea4113ee4eefb1b3495bd97dfb388a8a007555e6083e58d920dd2ec1",
+		"implementation": "0c4c4857d656494e089579a6b5fe6701e894be507f531f4b6843642ddd2cbb9c",
 		"refused": "offers its billing switch only when a plan has both kinds of price, which a design of your own can’t work out."
 	}
 }

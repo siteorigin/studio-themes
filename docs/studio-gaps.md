@@ -66,8 +66,9 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   level to Heading 2, which draws the same, and give the page a title of its own.
 - **Grouped lists in the Markdown copy.** Studio groups a menu's courses and a schedule's days itself only for
   Foundation's sections ([`rendersAsShipped`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/shipped-copy.ts#L325-L327)).
-  Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's and Pavilion's
-  Markdown copy and the heading outline Project health reads name the course or day again on every item.
+  Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's Markdown copy and
+  the heading outline Project health reads name the course or day again on every item. Pavilion's copy does too, as a
+  line of each item, so its days and categories are headings on the page that Project health doesn't list.
 - **What an outline can't ask.** An outline's node takes one `when` and one `unless`, and each reads whether a property
   or an item's field has a value. They can't read a layout option, another choice, a heading level, a slot, or whether
   any row of a list shows or has a link, though `shownWhen` can read a layout, and a node can't hold two of either. An empty list can be asked about
@@ -93,8 +94,18 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
     layouts, but not in its outline.
   - Pavilion's `hero.credential` leaves out the sessions of a connected speaker, which only its code can match to the
     speaker's address, and `hero.slide` names a session's speakers by the session's own links, without the role and
-    organisation their cards show. `stats.row`, `media.gallery` and `media.carousel` are read by their heading while no
-    row has a value or a picture.
+    organisation their cards show, the ones with no page or not in the directory included, who have no card. A title in
+    two parts (`hero.handover`, `hero.marked`) is one heading on the page. An outline's heading holds one property, and
+    two would count as two page titles, so the second part is read as the words after it.
+  - Pavilion's sections whose rows are all unusable leave the page, or their list, before their words leave the copy:
+    `stats.row`, `media.gallery`, `media.carousel`, `logos.strip`, `content.pages` and `contact.hours` keep a heading,
+    and `hero.credential`, `block.download` and `content.checklist` the label or hint of their list. `tabs.showcase` is
+    read by its first tab, a blank one included. `content.pages` keeps the descriptions its Titles layout hides, and
+    `blog.posts` the summaries its Featured first layout leaves out beside the lead. `content.worked` keeps an answer
+    whose question was cleared.
+  - Where a part appears twice on Pavilion's page, its ID is on one of the two: a price for each period
+    (`pricing.toggle`), a step without its number (`content.worked`), an attribution (`testimonials.grid`) and a column
+    (`hero.split`). A part hidden there is still read at the other.
 - **A form's choices from a collection.** A site kit can connect a list to a collection (`listSources`), but not a form
   question's choices: the pinned [theme content reader](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/theme-content.ts#L246)
   drops `choiceSources` ([siteorigin/studio#7041](https://github.com/siteorigin/studio/issues/7041)). Gather Catering's
@@ -102,8 +113,10 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   volunteer roles, and an owner connects the question in Studio.
 - **One detail of an entry outside a list.** On an ordinary page a whole list connects to a collection (`listSources`).
   One word, line or cell can't, so a time an opening, a notice, a banner or the footer repeats is the page's own copy.
-  Pavilion's Charity and Community kits write their weekly times on Home as well as in each programme and gathering, and
-  an owner who moves one changes both. Keep such copy to the first screen, and connect every list that can be.
+  Pavilion's Charity and Community kits write their weekly times into Home's opening and week, Get involved, Visit, the
+  notice and the footer as well as into each programme and gathering, and an owner who moves one changes them all.
+  Community's week also lists gatherings and groups together, which are two collections, and a list connects to one.
+  Leave a time out of a page's own copy where a link to the entry will do, and connect every list that can be.
 - **A term by its ID.** A condition compares a category's name, not its ID. Renaming a track in Pavilion's Conference
   leaves out its sessions' "More on" lists until the condition is given the new name.
 - **Structured data for a theme's FAQ and contact details.** Studio tells search engines a page's questions and answers,

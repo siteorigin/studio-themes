@@ -135,7 +135,7 @@ const gatherings: KitCollection = {
       slug: 'weekly-gathering',
       publishedAt: demoDate(-119),
       draft: false,
-      excerpt: 'A few songs, a short talk, then tea and coffee at Cedar Hall. Everyone is welcome and no booking is needed.',
+      excerpt: 'A few songs, a short talk, then tea and coffee. Everyone is welcome and no booking is needed.',
       featuredImage: sampleRef('community-faith-tea'),
       values: {
         arrangement: 'facing',
@@ -148,7 +148,7 @@ const gatherings: KitCollection = {
         contact: `If you would like someone to meet you at the door, email ${EMAIL} or call ${PHONE}.`
       },
       body: paragraphs(
-        'There’s no need to book. Some Sundays we sit in rows, other weeks we gather around tables.',
+        'There’s no need to book. Some weeks we sit in rows, others we gather around tables.',
         'Join in as much or as little as you like. If you can, stay for a drink and a chat afterwards.'
       )
     }),
@@ -278,7 +278,7 @@ const groups: KitCollection = {
       },
       body: paragraphs(
         'We sit at tables of six for soup, a main course and pudding. Volunteers cook and clear up.',
-        `To book, call ${PHONE}, email ${GROUPS_EMAIL} or tell a welcomer on Sunday. If you need a lift, ask when you book. We can sometimes arrange one.`
+        `To book, call ${PHONE}, email ${GROUPS_EMAIL} or tell a welcomer at a gathering. If you need a lift, ask when you book. We can sometimes arrange one.`
       )
     } as Entry),
     entry({
@@ -777,7 +777,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
             headingLevel: 'h1',
             lead: 'Start wherever feels comfortable. There is nothing to sign.',
             items: [
-              { audience: '', title: 'Visit a gathering', description: 'Sunday mornings and Wednesday evenings.', drawing: 'cup', link: pageLink('gatherings') },
+              { audience: '', title: 'Visit a gathering', description: 'Come once, as a visitor, and see how it feels.', drawing: 'cup', link: pageLink('gatherings') },
               { audience: '', title: 'Join a group', description: 'Meet the same few people through the week.', drawing: 'chair', link: collectionLink('groups') },
               { audience: '', title: 'Lend a hand', description: 'For an hour once, or a few hours each month.', drawing: 'towel', link: pageLink('contact') },
               { audience: '', title: 'Share an idea', description: 'Tell us what the hall could do next.', drawing: 'pencil', link: pageLink('contact') }

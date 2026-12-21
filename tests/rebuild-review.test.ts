@@ -106,17 +106,17 @@ const VERDICTS: Record<string, { offered: string[]; refused: string[] }> = {
   // Its drawings take their colours from the theme, which a design's pictures and one-colour icons can't: those are refused.
   pavilion: {
     offered: [
-      'hero.centered', 'hero.handover', 'hero.screenshot', 'features.grid', 'content.media',
-      'features.alternating', 'tabs.showcase', 'content.story', 'content.text', 'stats.row', 'pricing.plans',
+      'hero.centered', 'hero.screenshot', 'features.grid', 'content.media',
+      'features.alternating', 'tabs.showcase', 'content.text', 'stats.row',
       'media.gallery', 'media.carousel', 'media.map', 'media.embed', 'contact.details', 'layout.section',
       'layout.split', 'info.panel'
     ],
     refused: [
       'hero.split', 'hero.bands', 'hero.activities', 'hero.footprints', 'hero.shelves', 'hero.clock',
-      'hero.mobile', 'hero.marked', 'hero.notice', 'hero.slide', 'hero.credential', 'hero.stage', 'hero.passes',
+      'hero.mobile', 'hero.handover', 'hero.marked', 'hero.notice', 'hero.slide', 'hero.credential', 'hero.stage', 'hero.passes',
       'hero.circle', 'intro.page', 'logos.strip', 'features.bento', 'content.steps-media', 'content.schedule',
-      'content.steps', 'content.checklist', 'content.wall', 'content.worked', 'testimonials.grid', 'team.grid',
-      'pricing.toggle', 'pricing.compare', 'pricing.menu', 'data.table', 'faq.list', 'cta.banner',
+      'content.steps', 'content.checklist', 'content.story', 'content.wall', 'content.worked', 'testimonials.grid', 'team.grid',
+      'pricing.plans', 'pricing.toggle', 'pricing.compare', 'pricing.menu', 'data.table', 'faq.list', 'cta.banner',
       'contact.arrival', 'contact.hours', 'site.search', 'routes.audience', 'routes.doors', 'routes.growing'
     ]
   }

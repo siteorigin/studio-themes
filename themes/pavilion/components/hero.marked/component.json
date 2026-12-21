@@ -382,17 +382,38 @@
 									}
 								},
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "addition",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "addition"
-									},
+									"tag": "div",
 									"when": {
 										"$prop": "addition"
-									}
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-addition",
+											"tag": "p",
+											"text": {
+												"$prop": "addition"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-addition-alone",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "addition"
+											},
+											"unless": {
+												"$prop": "heading"
+											}
+										}
+									]
 								}
 							]
 						},
@@ -775,7 +796,7 @@
 		}
 	],
 	"rebuildReview": {
-		"implementation": "34468f45bc89233d2aff2120225bec44719b25a9cec078bdc45c15e58bbf31dd",
+		"implementation": "cbf85fe5a938da85bd4bb1bb3f8a4e5675018912c8a92eff70c23974330f07c3",
 		"refused": "sets the fractions in a written exercise and fits the correction around them, which a design of your own can’t reproduce as the words change."
 	}
 }

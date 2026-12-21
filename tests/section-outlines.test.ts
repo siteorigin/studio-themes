@@ -145,25 +145,39 @@ const HELD: Record<string, string[]> = {
 /** The sections held that say nothing until the owner adds pictures, so whose defaults read nothing. */
 const EMPTY_AT_FIRST = ['stator / media.gallery', 'stator / media.carousel', 'pavilion / media.gallery', 'pavilion / media.carousel'];
 
-/** The sections held that head each group once on the page where the Markdown copy names it with every item, so whose levels differ as ACCEPTED says. */
-const GROUPED = ['pavilion / content.schedule', 'pavilion / pricing.menu'];
+/** The sections held whose heading levels differ as ACCEPTED says: a heading over each group, and one title in two parts. */
+const LEVELS_DIFFER = ['pavilion / content.schedule', 'pavilion / pricing.menu', 'pavilion / hero.handover', 'pavilion / hero.marked'];
+
+/** The sections held that name no heading level: a strip or a block whose title is no heading. */
+const NO_LEVEL = ['pavilion / logos.strip', 'pavilion / block.stat', 'pavilion / block.testimonial'];
 
 /** What a case's placement sets: its properties, and the option of each variant axis it chooses. */
 type Settings = Record<string, unknown>;
 
+/** Whether a difference found on `keys` (`items.time#f1`) in a case set as `set` is the one accepted. */
+type When = (set: Settings, keys: string[]) => boolean;
 /** The differences one setting of `section` makes, each accepted for every case set so. */
-const whenSet = (section: string, why: string, when: (set: Settings) => boolean, lines: string[]) =>
+const whenSet = (section: string, why: string, when: When, lines: string[]) =>
   Object.fromEntries(lines.map((line) => [`${section} / * / ${line}`, { why, when }]));
 const rowsOf = (set: Settings, list: string) => (Array.isArray(set[list]) ? (set[list] as Settings[]) : []);
-/** Whether a schedule names a day, and whether each is a date and time written out as one. */
-const daysNamed = (set: Settings) => rowsOf(set, 'items').some((i) => has(i.day));
-const datesNamed = (set: Settings) => rowsOf(set, 'items').some((i) => has(i.day) && (!has(i.time) || i.time === i.day));
+/** Whether the difference was found on rows of `list` alone, each of them as `test` says: no other row's is accepted. */
+const onRows = (list: string, test: (row: Settings) => boolean): When => (set, keys) => {
+  const rows = new Map(rowsOf(set, list).map((row) => [row.id, row]));
+  return keys.length > 0 && keys.every((key) => {
+    const row = rows.get(key.split('#')[1]);
+    return row !== undefined && test(row);
+  });
+};
+const both = (...tests: When[]): When => (set, keys) => tests.every((test) => test(set, keys));
+/** A session under a day, and one whose day is a date and time written out as one. */
+const daysNamed = onRows('items', (i) => has(i.day));
+const datesNamed = onRows('items', (i) => /\p{Nd}{4}/u.test(String(i.day)) && /\p{Nd}[:.]\p{Nd}{2}/u.test(String(i.day)) && (!has(i.time) || i.time === i.day));
 
 /**
  * Differences that are the design's, not the outline's, each as the line it is found as, and why. `*` for the case is
  * every case whose settings make it (`when`), and those alone: found on any other, it is a mistake in the outline.
  */
-const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => boolean }> = {
+const ACCEPTED: Record<string, string | { why: string; when: When }> = {
   'broadsheet / hero.split / wide-no-image / caption: the page shows it, the outline does not':
     'the stylesheet hides the figure, its caption with it, while it holds no picture, as the outline does',
   'mullion / hero.split / pair-after-switch / detailTitle: the outline shows it, the page does not':
@@ -254,17 +268,26 @@ const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => 
     why: 'the Open layout shows every answer, so its questions open nothing',
     when: (set) => set.layout === 'open'
   },
-  ...whenSet('pavilion / hero.screenshot', 'the title of the window drawn around the picture is decoration, which an outline leaves out', (set) => set.frame !== 'plain', [
+  ...Object.assign({}, ...([['hero.handover', 'headingEnd'], ['hero.marked', 'addition']] as const).map(([id, part]) =>
+    whenSet(`pavilion / ${id}`, 'the title is one heading in two parts, and an outline’s heading holds one: as two, Project health would count two page titles, so the second is read after it as words (docs/studio-gaps.md)', (set) => has(set.heading) && has(set[part]), [
+      `${part}: the outline reads not a heading, the page h1`
+    ]))),
+  ...whenSet('pavilion / hero.screenshot', 'the title of the window drawn around the picture is decoration, which an outline leaves out', (set) => (set.frame ?? 'window') === 'window' && has((set.image as Settings | undefined)?.assetId), [
     'frameTitle: the page shows it, the outline does not'
   ]),
-  ...whenSet('pavilion / hero.slide', 'the page draws the directory’s cards for the speakers the session links to; an outline can’t match the two lists, so it reads the session’s own links to them', (set) => set.onlyListed === true, [
-    'speakerLinks: the outline shows it, the page does not',
+  ...whenSet('pavilion / hero.slide', 'the page draws the directory’s cards for the speakers the session links to; an outline can’t match the two lists, so it reads the session’s own links to them (docs/studio-gaps.md)', (set) => set.onlyListed === true && rowsOf(set, 'speakers').some((p) => linked(set.speakerLinks, p)), [
+    'speakerLinks: the outline shows it, the page does not'
+  ]),
+  ...whenSet('pavilion / hero.slide', 'the page draws the directory’s cards for the speakers the session links to; an outline can’t match the two lists (docs/studio-gaps.md)', both((set) => set.onlyListed === true, (set, keys) => onRows('speakers', (p) => linked(set.speakerLinks, p))(set, keys)), [
     'speakers.name: the page shows it, the outline does not',
     'speakers.role: the page shows it, the outline does not',
     'speakers.organisation: the page shows it, the outline does not'
   ]),
+  'pavilion / hero.slide / no-profile / speakerLinks: the outline shows it, the page does not': 'a speaker with no page of their own has no card, and an outline can’t look for one: the copy still names them (docs/studio-gaps.md)',
   ...whenSet('pavilion / hero.credential', 'the page keeps the sessions that name this speaker, which an outline can’t match (docs/studio-gaps.md): it leaves them out rather than list every session', (set) => has(set.speakerSlug), [
-    'talksLabel: the page shows it, the outline does not',
+    'talksLabel: the page shows it, the outline does not'
+  ]),
+  ...whenSet('pavilion / hero.credential', 'the page keeps the sessions that name this speaker, which an outline can’t match (docs/studio-gaps.md): it leaves them out rather than list every session', (set, keys) => has(set.speakerSlug) && onRows('talks', (t) => JSON.stringify(t.speakers ?? '').includes(`/${String(set.speakerSlug).trim()}`))(set, keys), [
     'talks.title: the page shows it, the outline does not',
     'talks.when: the page shows it, the outline does not',
     'talks.room: the page shows it, the outline does not'
@@ -279,17 +302,17 @@ const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => 
     'items.day: the outline puts it in body, container, day, item, panel, root, the page in body, container, day, panel, root',
     'items.day: the outline shows it, the page does not'
   ]),
-  ...whenSet('pavilion / content.schedule', 'the page’s day is a heading over its sessions, whose titles stand a level below it', (set) => daysNamed(set) && has(set.heading), [
+  ...whenSet('pavilion / content.schedule', 'the page’s day is a heading over its sessions, whose titles stand a level below it', both(daysNamed, (set) => has(set.heading)), [
     'items.day: the outline reads not a heading, a list item, the page h3',
     'items.title: the outline reads h3, a list item, the page h4, a list item',
     'items.title: the outline reads h3, a list item, a link, the page h4, a list item, a link'
   ]),
-  ...whenSet('pavilion / content.schedule', 'the page’s day is a heading over its sessions, whose titles stand a level below it', (set) => daysNamed(set) && !has(set.heading), [
+  ...whenSet('pavilion / content.schedule', 'the page’s day is a heading over its sessions, whose titles stand a level below it', both(daysNamed, (set) => !has(set.heading)), [
     'items.day: the outline reads not a heading, a list item, the page h2',
     'items.title: the outline reads h2, a list item, the page h3, a list item',
     'items.title: the outline reads h2, a list item, a link, the page h3, a list item, a link'
   ]),
-  ...whenSet('pavilion / content.schedule', 'the buttons that filter the days are controls, which say nothing of the programme', (set) => set.filterDays === true, [
+  ...whenSet('pavilion / content.schedule', 'the buttons that filter the days are controls, which say nothing of the programme', (set) => set.filterDays === true && new Set(rowsOf(set, 'items').map((i) => i.day).filter(has)).size > 1, [
     'allDaysLabel: the page shows it, the outline does not',
     'items.day: the outline puts it in body, container, day, item, panel, root, the page in body, container, filters, root',
     'items.day: the outline reads not a heading, a list item, the page not a heading'
@@ -301,26 +324,28 @@ const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => 
   'pavilion / stats.row / all-blank-values / eyebrow: the outline shows it, the page does not': 'no figure has a value yet, which an outline can’t tell from a list with one (docs/studio-gaps.md)',
   'pavilion / stats.row / all-blank-values / heading: the outline shows it, the page does not': 'no figure has a value yet, which an outline can’t tell from a list with one (docs/studio-gaps.md)',
   'pavilion / stats.row / all-blank-values / note: the outline shows it, the page does not': 'no figure has a value yet, which an outline can’t tell from a list with one (docs/studio-gaps.md)',
-  ...whenSet('pavilion / team.grid', 'one person alone stands beside the introduction, in columns of their own', (set) => rowsOf(set, 'people').filter((p) => has(p.name)).length === 1, [
+  ...whenSet('pavilion / team.grid', 'one person alone stands beside the introduction, in columns of their own', (set) => rowsOf(set, 'people').filter((p) => has(p.name)).length === 1 && [set.eyebrow, set.heading, set.lead].some(has), [
     'heading: the outline puts it in container, heading, intro, root, the page in container, heading, intro, introColumn, profile, root',
     'lead: the outline puts it in container, intro, lead, root, the page in container, intro, introColumn, lead, profile, root',
     'people.name: the outline puts it in card, container, grid, name, root, the page in card, container, grid, name, profile, profileColumn, root',
     'people.role: the outline puts it in card, container, grid, role, root, the page in card, container, grid, profile, profileColumn, role, root',
     'people.bio: the outline puts it in bio, card, container, grid, root, the page in bio, card, container, grid, profile, profileColumn, root'
   ]),
-  ...whenSet('pavilion / pricing.menu', 'the page gathers the items under each category once and takes their badges apart; the Markdown copy says both with every item', (set) => rowsOf(set, 'items').some((i) => has(i.category) || has(i.tags)), [
+  ...whenSet('pavilion / pricing.menu', 'the page gathers the items under each category once; the Markdown copy says it with every item', onRows('items', (i) => has(i.category)), [
     'items.category: the outline puts it in board, category, container, group, item, root, the page in category, container, group, root',
     'items.category: the outline shows it, the page does not',
     'items.category: the outline reads not a heading, a list item, the page h3',
-    'items.category: the outline reads not a heading, a list item, the page h2',
+    'items.category: the outline reads not a heading, a list item, the page h2'
+  ]),
+  ...whenSet('pavilion / pricing.menu', 'the page takes an item’s badges apart at the commas between them; the Markdown copy keeps the words whole', onRows('items', (i) => /[,،，、]/.test(String(i.tags))), [
     'items.tags: the outline shows it, the page does not'
   ]),
   'pavilion / pricing.menu / mixed-categories / items.name: the outline reads it before items.name, the page after': 'items of one category stand together on the page wherever the list has them',
-  ...whenSet('pavilion / media.gallery', 'a picture that opens larger links to its own file, which is no page to read', (set) => rowsOf(set, 'images').some((i) => i.action === 'image'), [
+  ...whenSet('pavilion / media.gallery', 'a picture that opens larger links to its own file, which is no page to read', onRows('images', (i) => i.action === 'image'), [
     'images.caption: the outline reads not a heading, a list item, the page not a heading, a list item, a link'
   ]),
   'pavilion / media.gallery / no-images / heading: the outline shows it, the page does not': 'no row has a picture yet, which an outline can’t tell from a list with one (docs/studio-gaps.md)',
-  ...whenSet('pavilion / media.carousel', 'a picture that opens larger links to its own file, which is no page to read', (set) => set.expand !== false, [
+  ...whenSet('pavilion / media.carousel', 'a picture that opens larger links to its own file, which is no page to read', both((set) => set.expand !== false, onRows('slides', (i) => !leads(i.link))), [
     'slides.caption: the outline reads not a heading, a list item, the page not a heading, a list item, a link'
   ]),
   'pavilion / media.carousel / no-images / heading: the outline shows it, the page does not': 'no row has a picture yet, which an outline can’t tell from a list with one (docs/studio-gaps.md)',
@@ -333,7 +358,7 @@ const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => 
     'items.joining: the outline puts it in container, list, root, route, routeFacts, the page in container, list, root, route, routeFacts, thingsList',
     'items.linkLabel: the outline puts it in container, list, root, route, routeAction, the page in container, list, root, route, routeAction, thingsList'
   ]),
-  ...whenSet('pavilion / routes.doors', 'the page sets a day and its hours apart at the comma between them; the Markdown copy keeps the words whole', (set) => rowsOf(set, 'items').some((i) => /[,\n،、，]/.test(String(i.when))), [
+  ...whenSet('pavilion / routes.doors', 'the page sets a day and its hours apart at the comma between them; the Markdown copy keeps the words whole', onRows('items', (i) => /[,\n،、，]/.test(String(i.when))), [
     'items.when: the outline shows it, the page does not',
     'items.when: the outline reads not a heading, a list item, a link, the page not a heading, a list item'
   ]),
@@ -353,6 +378,9 @@ beforeAll(() => {
 afterAll(() => registerPacks(previous.packs, previous.kept));
 
 const has = (value: unknown) => typeof value === 'string' && value.trim() !== '';
+/** Whether a link goes somewhere, and whether a session's links hold a person's own page. */
+const leads = (link: unknown) => has((link as { target?: unknown } | undefined)?.target);
+const linked = (links: unknown, person: Settings) => leads(person.link) && JSON.stringify(links ?? '').includes(JSON.stringify((person.link as Settings).target));
 
 /** What the placement of the case `name` of `component` sets. */
 function settingsOf(project: OutlineProject, component: string, name: string): Settings {
@@ -365,7 +393,7 @@ function settingsOf(project: OutlineProject, component: string, name: string): S
 const acceptedAs = (f: OutlineFinding, project: OutlineProject) =>
   [findingLine(f), findingLine({ ...f, case: '*' })].find((line) => {
     const accepted = Object.hasOwn(ACCEPTED, line) ? ACCEPTED[line] : undefined;
-    return accepted !== undefined && (typeof accepted === 'string' || accepted.when(settingsOf(project, f.component, f.case)));
+    return accepted !== undefined && (typeof accepted === 'string' || accepted.when(settingsOf(project, f.component, f.case), f.keys));
   });
 
 /** The findings for `project`, not accepted, as lines. */
@@ -465,12 +493,21 @@ describe('section outlines read as their sections render', () => {
       for (const [field, { type }] of Object.entries(schema.fields))
         if (Object.hasOwn(EMPTY, type)) add(`${key}.${field} cleared`, (now) => ({ [key]: (now[key] as unknown[]).map((row, i) => (i ? row : { ...(row as object), [field]: structuredClone(EMPTY[type]) })) }));
     }
-    if (def.properties.headingLevel && !GROUPED.includes(`${theme} / ${id}`)) {
+    expect(!!def.properties.headingLevel).toBe(!NO_LEVEL.includes(`${theme} / ${id}`));
+    if (def.properties.headingLevel) {
       add('at Heading 4', () => ({ headingLevel: 'h4' }));
       add('at Heading 4 with no heading', () => ({ headingLevel: 'h4', heading: '' }));
     }
     expect(project.cases.length).toBeGreaterThan(3);
-    expect(await check(theme, project)).toEqual([]);
+    if (!LEVELS_DIFFER.includes(`${theme} / ${id}`)) return expect(await check(theme, project)).toEqual([]);
+    // Its differences at Heading 4 are those it has at its own level, as many levels further down.
+    const down = 4 - Number(String(settingsOf(project, id, 'default').headingLevel).slice(1));
+    const found = await outlineFindings(theme, project);
+    const problems = (name: string, by = 0) => found.filter((f) => f.case === name).map((f) => f.problem.replace(/\bh([1-6])\b/g, (_, l) => `h${Number(l) + by}`)).sort();
+    expect(problems('default').length).toBeGreaterThan(0);
+    expect(problems('at Heading 4')).toEqual(problems('default', down));
+    expect(problems('at Heading 4 with no heading')).toEqual(problems('heading cleared', down));
+    expect(found.filter((f) => !f.case.startsWith('at Heading 4') && !acceptedAs(f, project)).map(findingLine)).toEqual([]);
   });
 
   it('says when the outline reads the same words more often than the page shows them', () => {

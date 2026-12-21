@@ -191,9 +191,10 @@ dates. Avoid a small label above a heading that needs none, a conventional form 
 numbers, panels of labels and values where the opening already says it, and one closing band for every kit.
 
 **One place for each fact.** An owner who moves an event changes its entry, and every connected list follows: a session's
-start (a date and time in Day, which `content.schedule` splits), a programme's `location`, a role's `commitment`, a
-gathering's `schedule`, an age group's `ageRange`. An entry's summary and its practical rows never say them again. The
-weekly times in a kit's opening, notice and closing band are that page's own copy, as is Charity's week on Home, so its
-routes keep their own words and destinations.
+start (a date and time in Day, which `content.schedule` splits), a programme's `location` and `schedule`, a role's `commitment`, a
+gathering's `schedule`, an age group's `ageRange`. An entry's summary, text and practical rows leave them to the field.
+A page's own copy can't follow an entry (docs/studio-gaps.md). Charity types its weekly times on Home, Get involved and
+Visit, in its notice and in its footer, and Community types them in Home's opening and week, in its contact details and
+in its footer. Charity's week on Home is typed on purpose, so its routes keep their own words and destinations there.
 
 Route plans are in each kit file's header comment. Demo dates anchor in `kits/dates.ts`; refresh them before a release.

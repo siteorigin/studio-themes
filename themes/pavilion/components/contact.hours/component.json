@@ -1216,6 +1216,6 @@
 	],
 	"rebuildReview": {
 		"implementation": "292fa8d4d262f1c05181471186c837bc9b46c441875acdf8930d348a8e66fd4b",
-		"refused": "marks today’s hours by the clock where you are, which a design of your own can’t reproduce."
+		"refused": "marks today’s hours by your venue’s own clock, which a design of your own can’t reproduce."
 	}
 }
