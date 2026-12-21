@@ -76,8 +76,10 @@ interface Opening {
   frame: Box;
   /** The picture as drawn: its own shape inside the frame when it is contained, the part of it that shows when it covers. */
   picture: Box;
-  /** Whether any of the picture is cut away. */
-  cropped: boolean;
+  /** How much of the picture is cut away, above and below it and in all. */
+  hidden: { top: number; bottom: number; all: number };
+  /** Which way the section reads. */
+  dir: string;
   overflow: number;
 }
 
@@ -90,12 +92,15 @@ const readOpening = () =>
     if (!img.naturalWidth) throw new Error('The opening picture did not load.');
     const r = img.getBoundingClientRect();
     const style = getComputedStyle(img);
-    const [x, y] = style.objectPosition.split(' ').map((v) => parseFloat(v) / 100);
     const scales = [r.width / img.naturalWidth, r.height / img.naturalHeight];
+    if (!['cover', 'contain'].includes(style.objectFit)) throw new Error('The picture is drawn with object-fit: ' + style.objectFit);
     const scale = style.objectFit === 'cover' ? Math.max(...scales) : Math.min(...scales);
     const [w, h] = [img.naturalWidth * scale, img.naturalHeight * scale];
-    const left = r.left + (r.width - w) * x;
-    const top = r.top + (r.height - h) * y;
+    // A percentage is of the room left over, which is below zero for a picture that is cropped.
+    const [, x, y] = /^(\\S+) (.+)$/.exec(style.objectPosition);
+    const offset = (value, room) => Function('return ' + value.replace(/([\\d.]+)%/g, (_, n) => '(' + (n / 100) * room + ')').replace(/px/g, '').replace(/max\\(/g, 'Math.max('))();
+    const left = r.left + offset(x, r.width - w);
+    const top = r.top + offset(y, r.height - h);
     return {
       section: box(s.getBoundingClientRect()),
       heading: letters(s.querySelector('.marks__heading')),
@@ -103,7 +108,8 @@ const readOpening = () =>
       marks: [...s.querySelectorAll('.marks__mark')].map((el) => box(el.getBoundingClientRect())),
       frame: box(s.querySelector('.marks__figure').getBoundingClientRect()),
       picture: { left: Math.max(left, r.left), right: Math.min(left + w, r.right), top: Math.max(top, r.top), bottom: Math.min(top + h, r.bottom) },
-      cropped: w > r.width + 1 || h > r.height + 1,
+      hidden: { top: Math.max(0, r.top - top), bottom: Math.max(0, top + h - r.bottom), all: Math.max(0, w - r.width) + Math.max(0, h - r.height) },
+      dir: getComputedStyle(s).direction,
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   })()`) as Promise<Opening>;
@@ -135,6 +141,7 @@ const fixtures = (only: string[]) => componentProject(root, rondo.pack, 'rondo',
 function expectNoGap(where: string, o: Opening, width: number) {
   expect(o.marks, `${where}: no mark is drawn`).toHaveLength(0);
   expect(o.overflow, `${where}: the page scrolls sideways`).toBe(0);
+  expect(o.link.top - o.heading.bottom, `${where}: ground between the heading and the link`).toBeLessThanOrEqual(48);
   if (width < 768) {
     expect(o.picture.top - o.link.bottom, `${where}: ground between the link and the picture`).toBeLessThanOrEqual(80);
     expect(o.picture.right - o.picture.left, `${where}: the picture is small on the page`).toBeGreaterThanOrEqual(width * 0.8);
@@ -160,7 +167,7 @@ describe('Rondo’s marks opening, its picture standing as the last step', () =>
     if (!page) return ctx.skip();
     for (const { width, where, opening } of await openings(fixtures(['standing-no-marks']))) {
       expectNoGap(where, opening, width);
-      expect(opening.cropped, `${where}: the cut-out is cropped`).toBe(false);
+      expect(opening.hidden.all, `${where}: the cut-out is cropped`).toBeLessThanOrEqual(1);
     }
   });
 
@@ -175,36 +182,61 @@ describe('Rondo’s marks opening, its picture standing as the last step', () =>
     }
     expect(cleared, 'the kit’s projects start with marks').toBe(4);
     project.cases = project.cases.filter((c) => c.name === 'home');
+    expect(project.cases).toHaveLength(1);
     for (const { width, where, opening } of await openings(project)) expectNoGap(where, opening, width);
   });
 
   it('fills its side with a photo in place of the cut-out, with marks and without', async (ctx) => {
     if (!page) return ctx.skip();
-    for (const { name, width, where, opening } of await openings(fixtures(['standing-photo', 'standing-photo-no-marks']))) {
+    for (const { name, width, where, opening } of await openings(fixtures(['standing-photo', 'standing-photo-no-marks', 'standing-upright-photo']))) {
       expectFilled(where, opening);
-      if (name === 'standing-photo-no-marks') expectNoGap(where, opening, width);
-      else expect(opening.frame.top, `${where}: the photo is shorter than the last mark`).toBeLessThan(opening.marks.at(-1)!.top);
+      if (name === 'standing-photo-no-marks') {
+        expectNoGap(where, opening, width);
+        if (width < 768) expect(opening.hidden.all, `${where}: a photo with the page's width to itself is cropped`).toBeLessThanOrEqual(1);
+      } else {
+        expect(opening.marks, where).toHaveLength(4);
+        expect(opening.frame.top, `${where}: the photo is shorter than the last mark`).toBeLessThan(opening.marks.at(-1)!.top);
+      }
     }
   });
 
-  it('fills it with an upright JPEG too, which cannot be a cut-out', async (ctx) => {
+  it('fills it with a JPEG of any shape, which cannot be a cut-out, cropped about its middle', async (ctx) => {
     if (!page) return ctx.skip();
-    const project = fixtures(['standing-upright-photo']);
-    const asJpeg = project.state.assets.assets[sampleAssetId('rondo', 'gm-pieces-tall')];
+    const project = fixtures(['standing-no-marks']);
+    const asJpeg = project.state.assets.assets[sampleAssetId('rondo', 'fs-kettle-bag')];
     Object.assign(asJpeg, { file: asJpeg.file.replace(/\.webp$/, '.jpg'), mime: 'image/jpeg' });
-    for (const { where, opening } of await openings(project)) expectFilled(where, opening);
+    for (const { where, opening } of await openings(project)) {
+      expectFilled(where, opening);
+      expect(opening.hidden.top, `${where}: the narrow picture is cropped above and below`).toBeGreaterThan(20);
+      expect(Math.abs(opening.hidden.top - opening.hidden.bottom), `${where}: the crop is off its middle`).toBeLessThanOrEqual(1);
+    }
   });
 
-  it('keeps an upright picture that may be a cut-out whole, on the marks’ line and with little ground above it', async (ctx) => {
+  it('stands a photo on the marks’ line when its owner sets it to Contain', async (ctx) => {
     if (!page) return ctx.skip();
-    for (const { name, width, where, opening: o } of await openings(fixtures(['bag', 'last-step-five', 'last-step-rtl', 'standing-upright-photo']))) {
+    const project = fixtures(['standing-photo']);
+    for (const node of Object.values(project.state.pages[project.cases[0].pageId].nodes))
+      if (node.kind === 'instance') node.overrides = { ...node.overrides, picture: { base: { objectFit: 'contain' } } };
+    for (const { where, opening: o } of await openings(project)) {
+      expect(o.hidden.all, `${where}: the photo is cropped`).toBeLessThanOrEqual(1);
+      expect(Math.abs(o.picture.bottom - o.marks.at(-1)!.bottom), `${where}: the photo is off the marks' line`).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('keeps a tall cut-out whole, on the marks’ line and as tall as its frame', async (ctx) => {
+    if (!page) return ctx.skip();
+    const marks: Record<string, number> = { bag: 4, 'last-step-five': 5, 'last-step-rtl': 3 };
+    for (const { name, where, opening: o } of await openings(fixtures(Object.keys(marks)))) {
+      expect(o.marks, where).toHaveLength(marks[name]);
+      expect(o.dir, where).toBe(name === 'last-step-rtl' ? 'rtl' : 'ltr');
       const last = o.marks.at(-1)!;
-      expect(o.cropped, `${where}: the picture is cropped`).toBe(false);
+      expect(o.hidden.all, `${where}: the picture is cropped`).toBeLessThanOrEqual(1);
       expect(Math.abs(o.picture.bottom - last.bottom), `${where}: the picture is off the marks' line`).toBeLessThanOrEqual(1);
-      const seam = name === 'last-step-rtl' ? last.left - o.picture.right : o.picture.left - last.right;
+      const seam = o.dir === 'rtl' ? last.left - o.picture.right : o.picture.left - last.right;
       expect(seam, `${where}: ground shows between the last mark and the picture`).toBeLessThanOrEqual(0);
+      expect(seam, `${where}: the picture covers the last mark`).toBeGreaterThanOrEqual(-3);
       expect(o.picture.top, `${where}: the picture is shorter than the last mark`).toBeLessThan(last.top);
-      expect(o.picture.top - o.frame.top, `${where}: ground above the picture`).toBeLessThanOrEqual(width / 12);
+      expect(o.picture.top - o.frame.top, `${where}: ground above the picture`).toBeLessThanOrEqual(1);
       expect(o.overflow, `${where}: the page scrolls sideways`).toBe(0);
     }
   });

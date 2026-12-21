@@ -853,7 +853,7 @@
 				{
 					"id": "marrow",
 					"label": "Marrow Health Co-op",
-					"image": { "assetId": "@media:fs-marrow-mark", "alt": "Three overlapping circles on navy" },
+					"image": { "assetId": "@media:fs-marrow-mark", "alt": "Three overlapping circles in teal, red and violet on near-black" },
 					"link": { "type": "url", "target": "https://example.com/work" }
 				},
 				{
@@ -902,7 +902,7 @@
 				{
 					"id": "marrow",
 					"label": "Marrow Health Co-op",
-					"image": { "assetId": "@media:fs-marrow-mark", "alt": "Three overlapping circles on navy" },
+					"image": { "assetId": "@media:fs-marrow-mark", "alt": "Three overlapping circles in teal, red and violet on near-black" },
 					"link": { "type": "url", "target": "https://example.com/work" }
 				},
 				{
