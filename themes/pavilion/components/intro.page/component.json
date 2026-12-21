@@ -421,5 +421,9 @@
 				"tone": "default"
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "8fb765263e0572f39795dc6cbf076d5b4e9ebfad6b3a2a46d1c7d7c32a07d6ec",
+		"refused": "shows breadcrumbs that follow each page’s place in the site, which a design of your own can’t reproduce."
+	}
 }

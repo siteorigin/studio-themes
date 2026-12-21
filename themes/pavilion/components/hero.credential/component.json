@@ -667,5 +667,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "5ec2799ab818afc44831750e0b93926927d81ce741eedc846701587852ec70a2",
+		"refused": "finds the sessions that name its speaker, which a design of your own can’t work out."
+	}
 }

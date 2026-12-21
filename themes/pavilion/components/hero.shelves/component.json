@@ -517,5 +517,9 @@
 				}
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "35f829da89bb56b214a5b8b57a2543df54de11f9f758839b480f50df12207b4e",
+		"refused": "stocks each shelf with a drawing in the theme’s own colours, which a design of your own can’t hold."
+	}
 }

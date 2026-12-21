@@ -651,5 +651,9 @@
 	},
 	"clippedPictures": [
 		"portrait"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "30450f9453d774b1aefd2373f9137660721c8c139500499aae3aaa1be761d7d3",
+		"refused": "draws initials from a person’s name where there is no portrait, which a design of your own can’t work out."
+	}
 }

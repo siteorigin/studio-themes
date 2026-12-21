@@ -954,5 +954,9 @@
   ],
   "clippedPictures": [
     "picture"
-  ]
+  ],
+  "rebuildReview": {
+    "implementation": "01943521916e9ecd93c9f548e87583346fbb2b182325382a00b815f2df6c1366",
+    "refused": "groups sessions under each day, takes the time from a written date and lets visitors choose a day, which a design of your own can’t reproduce."
+  }
 }

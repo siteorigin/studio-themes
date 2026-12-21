@@ -773,5 +773,9 @@
 				"lead": "A small group, a shared book and a few pages to take home."
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "34468f45bc89233d2aff2120225bec44719b25a9cec078bdc45c15e58bbf31dd",
+		"refused": "sets the fractions in a written exercise and fits the correction around them, which a design of your own can’t reproduce as the words change."
+	}
 }

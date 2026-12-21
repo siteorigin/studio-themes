@@ -792,5 +792,9 @@
 	],
 	"clippedPictures": [
 		"picture"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "e4176e180d7b892ed5c340e7120045b94a348a513a1dddc910c7b0f09ea04162",
+		"refused": "arranges all its bands by the longest of their names, which a design of your own can’t work out."
+	}
 }

@@ -816,5 +816,9 @@
 	"clippedPictures": [
 		"cardImage",
 		"featuredImage"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "ad920117ac577e0e20a45f3951a66819b8224b17cbe5093a395c656043365cf1",
+		"refused": "works out which tiles stand beside the featured one and how the rest fill their rows, which a design of your own can’t reproduce."
+	}
 }

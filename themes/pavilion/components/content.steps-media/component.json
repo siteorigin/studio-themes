@@ -522,5 +522,9 @@
 	],
 	"clippedPictures": [
 		"picture"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "429e0b043704f6fce4c346dd7ed2db438bc24752fb28194f7f437dfc97b193f1",
+		"refused": "tours only the steps with something to show and keeps the chosen one in view, which a design of your own can’t reproduce."
+	}
 }

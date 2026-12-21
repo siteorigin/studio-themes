@@ -807,5 +807,9 @@
 	],
 	"clippedPictures": [
 		"routeImage"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "75ef46bc4cf5a152ef522d8cde1d777f12148a23868c25b86379d7444f314d71",
+		"refused": "draws a thing beside each route in its Things layout, which a design of your own can’t hold."
+	}
 }

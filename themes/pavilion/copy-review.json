@@ -11,5 +11,74 @@
 			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it or by the words of its button.",
 			"nextStep": "Only ever the paragraph under the button, shown once the form is set up to send, or while it is edited."
 		}
+	},
+	"hero.shelves": {
+		"source": "68da6c48134f962b8a274aea397f5d35b8f0b84fe421b44f1ef78f189df58769",
+		"reviewed": {
+			"shelves.title": "The words on the shelf’s edge. Whether there are any decides if the title shows, and with the description, if the shelf does.",
+			"shelves.description": "The words under the title. Whether there are any decides if the line shows, and with the title, if the shelf does."
+		}
+	},
+	"hero.credential": {
+		"source": "9697db3e5c3c9dccbcbfaaa696b31e03c104ce5b7fc71525e64ac3264b47edab",
+		"reviewed": {
+			"heading": "The speaker’s name as the badge prints it. How long it is only sets its size, and whether there is one decides the level of the sessions’ heading. Sessions are found by the speaker’s address, never by this name.",
+			"portrait": "The picture itself. Whether there is one only decides if its place on the badge is drawn.",
+			"talksLabel": "Only ever the heading over the sessions.",
+			"talks.title": "The session’s name as printed on the badge. Whether there is one decides if the session shows. Which sessions are the speaker’s is told from their speakers’ links, and where the name leads is a field of its own.",
+			"talks.when": "Only ever the line that says when the session is.",
+			"talks.room": "Only ever the line that says where the session is."
+		}
+	},
+	"content.steps-media": {
+		"source": "9fd7f702138a9bc795419fdd4dd8dae004fdcec9c6b0e7c0af9047de66cb3542",
+		"reviewed": {
+			"steps.title": "The words of the step’s button, or of its line, and of the plate that stands for a missing picture. With none, the step’s number is said instead. The button and what it opens are tied by the step’s ID.",
+			"steps.description": "The words the step opens. Whether there are any decides if the step has something to open. The ID on the paragraph is made from the step’s own.",
+			"steps.image": "The picture the step opens. Whether there is one decides if the step has something to open and if a plate stands in its place."
+		}
+	},
+	"content.schedule": {
+		"source": "d661d000b35dba86a7aa90aa36fee891e4301cf82784a859434a2163a5acf941",
+		"reviewed": {
+			"items.time": "Shown as the session’s time, a range kept in order and, in the picture book, its first figures set large. Where a connected list writes the whole date and time in both the day and here, the date is taken from the day.",
+			"items.length": "Only ever the words that say how long the session is.",
+			"items.label": "Only ever the words over the title. The buttons choose by day, not by this.",
+			"items.title": "The session’s name. Whether there is one decides if it shows. Where it leads is a field of its own.",
+			"items.people": "Only ever the line that says who leads the session.",
+			"items.details": "Only ever the words under the title.",
+			"items.place": "Only ever the line that says where the session is."
+		}
+	},
+	"contact.arrival": {
+		"source": "a8b8e18c6900ddfcecce4b26616ee489e1cd68634ea3e828fefe37c148d23288",
+		"reviewed": {
+			"items.title": "The words of the row’s heading. A row shows by its detail, whether it has a heading or not.",
+			"items.detail": "The words of the row. Whether there are any decides if the row shows.",
+			"items.linkLabel": "The words of the row’s link, shown only with somewhere to go, which is a field of its own."
+		}
+	},
+	"routes.audience": {
+		"source": "20c54444f231cb21833c151652a0b9012e644e375803b6e27ac7e9c0cb2430e5",
+		"reviewed": {
+			"items.audience": "The words that say who the route is for. Whether there are any decides if the line shows and how the row is set.",
+			"items.title": "The route’s name. Whether there is one decides if it shows and how the row is set. Where the route leads is a field of its own.",
+			"items.day": "The words that say which day. Whether there are any decides if the rail shows and how the row is set.",
+			"items.schedule": "The words that say at what time, a range kept in order. Whether there are any decides if they show and how the row is set.",
+			"items.joining": "Only ever the words that say whether to just come.",
+			"items.description": "Only ever the sentence under the route’s name.",
+			"items.linkLabel": "The words of the cue to the route’s link, shown only with somewhere to go, which is a field of its own.",
+			"items.image": "The picture itself. Whether there is one decides if a drawing or the words stand in its place."
+		}
+	},
+	"routes.growing": {
+		"source": "20d5bfb3158a3698dd613c8792a190efaba5a266029715aa68dcd8083dd39e57",
+		"reviewed": {
+			"items.label": "The words over the group’s name, its age range. Whether there are any decides if the line shows, and with the others, if the group does.",
+			"items.title": "The group’s name. Whether there is one decides if it shows and which words carry the link. Where it leads is a field of its own.",
+			"items.description": "The words under the group’s name. Whether there are any decides if they show, and with the others, if the group does.",
+			"items.image": "The picture itself. Whether there is one only decides if its place is drawn.",
+			"items.linkLabel": "The words of the group’s link, shown only with somewhere to go, which is a field of its own."
+		}
 	}
 }

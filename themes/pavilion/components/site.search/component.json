@@ -460,5 +460,9 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "e40612d03e1c6b82aa6d2deb526ae6b2db9231ec25b60b1f903ab3319ff639d4",
+		"refused": "searches the site and brings a visitor’s search back when they return to it, which a design of your own can’t reproduce."
+	}
 }

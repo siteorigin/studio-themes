@@ -643,5 +643,9 @@
         ]
       }
     }
-  ]
+  ],
+  "rebuildReview": {
+    "implementation": "f71e209dad05632d90ab1e49e76a0094d136eb7f6102cf8578d72a7b5fa8916b",
+    "refused": "can open its first answer as the page opens and keep one open at a time, which a design of your own can’t reproduce."
+  }
 }

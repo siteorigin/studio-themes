@@ -376,5 +376,9 @@
 				}
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "ada0e95bdcc1d7e35b2564ac7a1f776394c8f17eb3538051b8844c49a7fa603b",
+		"refused": "reads the hours you write and shades them on a clock face, which a design of your own can’t work out."
+	}
 }

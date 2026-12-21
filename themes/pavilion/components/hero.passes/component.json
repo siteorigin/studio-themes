@@ -759,5 +759,9 @@
 				}
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "8a40a1263d359a5e312b4995bff7031a2e7ec1a2ace03a0120a59be0e75c4eff",
+		"refused": "turns its hanging passes upright when their words grow long, which a design of your own can’t work out."
+	}
 }

@@ -591,5 +591,9 @@
         }
       ]
     }
+  },
+  "rebuildReview": {
+    "implementation": "a5db8f20a4a60439082820d76f571e94e991e3b386d07bc1e4938dc1d731c67b",
+    "refused": "groups its prices by category and splits their badges as it shows them, which a design of your own can’t reproduce."
   }
 }

@@ -514,5 +514,9 @@
 				}
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "57f1cbef4e02972e09943d2a9589564e7f57cb8555a24bf7a9c0e10a41c05d18",
+		"refused": "draws open doors or a row of pegs in two of its layouts, which a design of your own can’t hold."
+	}
 }

@@ -384,5 +384,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "b93879fc99cbdbae73f4d4afcb10032e1da5d4b16f42a30dbd47c61e1454a7a4",
+		"refused": "moves its label above the logos once the words are too long to stand beside them, which a design of your own can’t work out."
 	}
 }

@@ -789,5 +789,9 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "9ef6b323ea4113ee4eefb1b3495bd97dfb388a8a007555e6083e58d920dd2ec1",
+		"refused": "offers its billing switch only when a plan has both kinds of price, which a design of your own can’t work out."
+	}
 }

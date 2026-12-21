@@ -754,5 +754,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "0404b1c898816e4d531770f8c3ff8c1738c23d8d8639d0df5c36f514da957aa2",
+		"refused": "turns written working into boxes, fractions, highlights and marked mistakes, which a design of your own can’t reproduce."
+	}
 }

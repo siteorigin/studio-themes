@@ -985,5 +985,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "5c38df58c3a35b05253c8b07e57a35f493de16d98c6856db4682c729553afb8d",
+		"refused": "lets visitors tick off what they have packed, which a design of your own can’t do."
+	}
 }

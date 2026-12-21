@@ -657,5 +657,9 @@
 			}
 		}
 	},
-	"examples": []
+	"examples": [],
+	"rebuildReview": {
+		"implementation": "d6cdcac1e574111115e31e1fa7a9f761f44c47baa7ae4a2cb4448a518fe24258",
+		"refused": "hangs a drawing on a peg for each item, which a design of your own can’t hold."
+	}
 }

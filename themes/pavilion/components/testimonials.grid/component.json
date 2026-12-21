@@ -701,5 +701,9 @@
 	},
 	"clippedPictures": [
 		"portrait"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "96110a38fa341591349e9a115a72a84e501ba9c759b79b3c0f291cf1c5f66b45",
+		"refused": "works out how the other quotations fill their rows around the featured ones, which a design of your own can’t reproduce."
+	}
 }

@@ -619,5 +619,9 @@
   "examples": [],
   "clippedPictures": [
     "picture"
-  ]
+  ],
+  "rebuildReview": {
+    "implementation": "ab07b6c3c792c2bb54f4952e4493303a8a6939a8ecc3ed156a108464743144b1",
+    "refused": "sets the day and the hours of each written time apart, which a design of your own can’t work out."
+  }
 }

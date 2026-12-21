@@ -1266,5 +1266,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "d785e8505481a4c46b87af6e964403c5c07ca0dc59eafa5e80f5231eda55bce9",
+		"refused": "draws a map with the way to the door in a colour you choose, which a design of your own can’t hold."
+	}
 }

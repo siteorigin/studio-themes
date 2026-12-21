@@ -782,5 +782,9 @@
         ]
       }
     }
-  ]
+  ],
+  "rebuildReview": {
+    "implementation": "ce0f252c62386ed85cd239d562a35daec5c69885e867b60cadce451c79346799",
+    "refused": "finds the speakers a session links to in your directory, which a design of your own can’t work out."
+  }
 }

@@ -555,5 +555,8 @@
 				"layout": "split"
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "5210dd1c8e9d593337bc0e64c425190652894e92779c0e60359a7f68a8db686e"
+	}
 }
