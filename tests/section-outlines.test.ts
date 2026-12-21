@@ -16,7 +16,7 @@
  *   npx vitest run tests/section-outlines.test.ts -t 'broadsheet hero.split'
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { ComponentDefinition, OutlineNode, ProjectState } from '@shared/types';
+import type { ComponentDefinition, InstanceNode, OutlineNode, ProjectState } from '@shared/types';
 import type { ThemePack } from '@catalogue/pack';
 import { documentMarkdown } from '@generator/llms';
 import { THEMES } from '../themes/index';
@@ -142,11 +142,10 @@ describe('section outlines read as their sections render', () => {
 
   it('reads the words the Markdown copy writes, in its order', () => {
     let read = 0;
-    // Without the Markdown's escapes and hard line breaks (a backslash at a line's end).
-    const squeeze = (s: string) => s.replace(/\\(?=\S|\n)/g, '').replace(/\s+/g, '');
-    // The Markdown's own marks at the start of a line (headings, list and checklist items, quotes, nested) and its bold
-    // item titles.
-    const unmarked = (md: string) => md.replace(/^(?:[ \t]*(?:#{1,6}|[-*+](?:[ \t]+\[[ xX]\])?|\d+[.)]|>)[ \t]+)+/gm, '').replace(/\*\*/g, '');
+    const squeeze = (s: string) => s.replace(/\\(?=[^\s])/g, '').replace(/\s+/g, '');
+    // The Markdown's own marks at the start of a line (headings, list and checklist items, quotes, nested), its bold
+    // item titles and its hard line breaks (a backslash at a line's end).
+    const unmarked = (md: string) => md.replace(/\\\n/g, '\n').replace(/^(?:[ \t]*(?:#{1,6}|[-*+](?:[ \t]+\[[ xX]\])?|\d+[.)]|>)[ \t]+)+/gm, '').replace(/\*\*/g, '');
     const words = (state: ProjectState, pageId: string) => {
       // The page's body: past its title, which a section's heading could otherwise be found in.
       const md = squeeze(unmarked(documentMarkdown(state, { kind: 'page', pageId }, '/').replace(/^# [^\n]*\n/, '')));
@@ -189,12 +188,37 @@ describe('section outlines read as their sections render', () => {
     const reads = (name: string) => outlineReads(project.state, project.cases.find((c) => c.name === name)!.pageId)!;
     const filled = reads('supporting-facts');
     const placed = filled.filter((r) => r.slot === 'supplement');
-    // The hero's heading and the block's are two texts, not one field read twice.
-    expect(placed.map((r) => r.key)).toContain('supplement/heading');
-    expect(filled.map((r) => r.key)).toContain('heading');
-    expect(filled.slice(-placed.length)).toEqual(placed);
+    const { nodes } = project.state.pages[project.cases.find((c) => c.name === 'supporting-facts')!.pageId];
+    const block = Object.values(nodes).find((n) => n.kind === 'instance' && Array.isArray(n.props.items)) as InstanceNode;
+    const facts = (block.props.items as { id: string }[]).map((f) => f.id);
+    expect(new Set(facts).size).toBe(3);
+    // Every text once, the hero's heading and the block's apart, each fact by its own ID.
+    expect(filled.map((r) => r.key)).toEqual([
+      ...['eyebrow', 'heading', 'lead', 'primaryLabel', 'secondaryLabel', 'supplement/heading'],
+      ...facts.flatMap((id) => [`supplement/items.label#${id}`, `supplement/items.value#${id}`])
+    ]);
+    expect(placed.map((r) => r.words)).toEqual([
+      ...['A first visit at a glance', 'Fee', '$350, fixed', 'Time in your home', 'Two hours'],
+      ...['Studio', '14 Mill Lane, Tuesday to Saturday']
+    ]);
+    expect(placed.filter((r) => r.link).map((r) => r.key)).toEqual([`supplement/items.value#${facts[2]}`]);
+    expect(placed.map((r) => r.heading)).toEqual([2, 0, 0, 0, 0, 0, 0]);
     for (const r of placed) expect(r.parts, r.key).toEqual(['container', 'content', 'root']);
     expect(reads('photo').filter((r) => r.slot !== undefined)).toEqual([]);
+  });
+
+  it('tells two blocks placed in one slot apart', () => {
+    const project = outlineProject(root, packs.get('foundation')!, ['hero.split'], { 'hero.split': ['supporting-facts'] });
+    const { pageId } = project.cases.find((c) => c.name === 'supporting-facts')!;
+    const { nodes, rootIds } = project.state.pages[pageId];
+    const slots = (nodes[rootIds[0]] as { slots: Record<string, string[]> }).slots;
+    // One more than the slot takes, as a slot with room for several would hold them.
+    nodes.second = { ...structuredClone(nodes[slots.supplement[0]]), id: 'second' };
+    slots.supplement.push('second');
+    const keys = outlineReads(project.state, pageId)!.flatMap((r) => (r.slot ? [r.key] : []));
+    const first = keys.slice(0, keys.length / 2);
+    expect(first).toContain('supplement/heading');
+    expect(keys.slice(first.length)).toEqual(first.map((k) => k.replace('supplement/', 'supplement(2)/')));
   });
 
   it('knows each panel a visitor reveals', () => {
@@ -328,6 +352,17 @@ describe('comparing a reading with a page', () => {
     expect(differences([title, lead, placed], page([title, lead], [title, onPage, lead]))).toEqual([
       'aside/heading: the outline reads it after lead, the page before'
     ]);
+    // Its own words are held to their order too.
+    const [fee, time] = [read('aside/label#a', 'Fee', { slot: 'aside' }), read('aside/label#b', 'Time', { slot: 'aside' })];
+    const shown = (words: string) => ({ ...read('', words), key: undefined });
+    expect(differences([title, fee, time], page([title], [title, shown('Fee'), shown('Time')]))).toEqual([]);
+    expect(differences([title, fee, time], page([title], [title, shown('Time'), shown('Fee')]))).toEqual([
+      'aside/label: the outline reads it before aside/label, the page after',
+      'aside/label: the outline reads it after aside/label, the page before'
+    ]);
+    // A copy of the section's words for the eye alone is not where a reader meets them.
+    const copy = { ...title, decorative: true };
+    expect(differences([placed, title], page([copy, title], [copy, onPage, title]))).toEqual([]);
     // The section's own heading, in the same words, is not the slot's.
     const same = { ...title, words: 'Hours' };
     expect(differences([same, placed], page([same]))).toEqual(['aside/heading: the outline shows it, the page does not']);

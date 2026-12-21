@@ -81,6 +81,10 @@ jobs:
       - name: Rondo marks opening in Chromium
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: MARKS_OPENING_REQUIRE_BROWSER=1 npx vitest run tests/rondo-marks-opening.test.ts
+      # Foundation's Split hero with a block beside its picture (tests/foundation-hero-slot.test.ts), in the same shell.
+      - name: Split hero's supporting block in Chromium
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: SUPPORTING_BLOCK_REQUIRE_BROWSER=1 npx vitest run tests/foundation-hero-slot.test.ts
       - name: Release build without thumbnails
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run build:fast

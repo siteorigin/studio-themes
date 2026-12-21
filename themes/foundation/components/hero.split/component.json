@@ -426,7 +426,7 @@
 	"slots": {
 		"supplement": {
 			"label": "Supporting block",
-			"description": "One block under the words and buttons, beside the picture: Key facts, or a Feature card for a project.",
+			"description": "One block under the words and buttons, beside the picture: Key facts, or a Feature card for a project. Set its Heading level one below the hero’s.",
 			"componentIds": [
 				"block.facts",
 				"block.feature"

@@ -269,10 +269,10 @@ For each family, and once for the IDs that share a decision, check and record in
    ([#284](https://github.com/siteorigin/studio-themes/issues/284)). Read every use it reports, pending ones
    included, then change the markup, narrow the declaration, or record in `copy-review.json` why the use is copy
    all the same ([SVELTE](SVELTE.md)). Copy the section does not mean to offer stays undeclared.
-   Where the section has an outline (a section with slots has none), it matches the rendering in fixtures
-   that hide a part, repeat a list or change a heading level
-   ([#283](https://github.com/siteorigin/studio-themes/issues/283)); record why a section with words and no
-   slots has none. `shownWhen` covers exactly the marked text the markup shows only in some states, under
+   Where the section has an outline, it matches the rendering in fixtures that hide a part, repeat a list,
+   change a heading level or fill a slot, and places each slot once
+   ([#283](https://github.com/siteorigin/studio-themes/issues/283)); record why a section with words has
+   none. `shownWhen` covers exactly the marked text the markup shows only in some states, under
    the same conditions. The rules are in [SVELTE](SVELTE.md) and the pinned `studio/docs/themes.md`.
 3. **Assistant examples.** Open a project from a kit that has the route, collection or host slot each
    example in `ai-examples.ts` needs, and record whether Studio's `examplesFor` returns it for that

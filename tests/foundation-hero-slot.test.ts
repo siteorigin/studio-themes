@@ -283,6 +283,16 @@ describe('the Supporting block in the browser', () => {
   ];
   /** The cases whose buttons the block must follow; the others have none. */
   const WITH_ACTIONS = new Set(CASES.filter((c) => !['supporting-heading-no-image', 'supporting-block-alone', 'photo'].includes(c)));
+  /** The hero's own classes that make a case what its name says. */
+  const LOOKS: Record<string, string[]> = {
+    'supporting-project-picture-first': ['hero--layout-media-start', 'hero--pictured'],
+    'supporting-long-copy-wide-start': ['hero--layout-wide-start', 'hero--pictured'],
+    'supporting-facts-no-image': ['hero--grounded'],
+    'supporting-heading-no-image': ['hero--grounded'],
+    'supporting-project-panorama': ['hero--format-panorama', 'hero--pictured'],
+    'supporting-portrait-inverse': ['hero--format-portrait', 'hero--tone-inverse', 'hero--pictured'],
+    'supporting-block-alone': ['hero--grounded']
+  };
   let browser: Browser | undefined;
   let rendered: Rendered | undefined;
   const names: string[] = [];
@@ -293,8 +303,9 @@ describe('the Supporting block in the browser', () => {
     try {
       browser = await chromium.launch();
     } catch (err) {
-      // PR CI runs without `npx playwright install chromium`: the browser tests are skipped there.
-      if (!String(err).includes("Executable doesn't exist")) throw err;
+      // Skipped where Chromium is not installed, as in the first run of pull request CI: a later step installs it and
+      // runs this file with SUPPORTING_BLOCK_REQUIRE_BROWSER.
+      if (!String(err).includes("Executable doesn't exist") || process.env.SUPPORTING_BLOCK_REQUIRE_BROWSER) throw err;
       return;
     }
     const project = componentProject(process.cwd(), pack, 'foundation', 'hero.split', { only: CASES });
@@ -325,6 +336,7 @@ describe('the Supporting block in the browser', () => {
         const text = (el: Element) => (el as HTMLElement).innerText.trim();
         return {
           section: box(document.querySelector('section.hero')),
+          classes: [...document.querySelector('section.hero')!.classList],
           block: box(block),
           inContent: block?.parentElement?.classList.contains('hero__content') ?? null,
           actions: box(document.querySelector('.hero__actions')),
@@ -356,6 +368,7 @@ describe('the Supporting block in the browser', () => {
       const m = await measure(name, width);
       const where = `${name} at ${width}`;
       expect(m.section!.height, where).toBeGreaterThan(0);
+      expect(m.classes, where).toEqual(expect.arrayContaining(LOOKS[name] ?? []));
       if (name === 'photo') {
         // An existing placement with nothing in the slot has no wrapper for it.
         expect(m.block, where).toBeNull();
@@ -382,7 +395,9 @@ describe('the Supporting block in the browser', () => {
       }
       // Focus reaches the buttons, then what the block links to, as the page reads.
       expect(m.tabbed, where).toEqual(m.focusable);
-      if (m.inBlock.length) expect(m.focusable.slice(-m.inBlock.length), where).toEqual(m.inBlock);
+      // Every block here holds one link, reached last.
+      expect(m.inBlock, where).toHaveLength(1);
+      expect(m.focusable.slice(-1), where).toEqual(m.inBlock);
     }
   });
 });
