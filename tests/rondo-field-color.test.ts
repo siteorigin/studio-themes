@@ -40,21 +40,35 @@ describe('Rondo solid field', () => {
     expect(shown(over(look(id), SITE_BRAND))).toEqual(['#1f5a4c', '#1f5a4c', '#123d33']);
   });
 
-  it.each(['volt', 'mono', 'warm'])('keeps the colour %s gives it when Brand changes', (id) => {
-    expect(shown(over(look(id), SITE_BRAND))).toEqual(shown(look(id)));
+  // Signal gives its opening's field and its button's text colours of their own, and the field itself none.
+  it('follows a Brand the site sets in signal, apart from the opening’s field and the button’s text', () => {
+    expect(shown(over(look('signal'), SITE_BRAND))).toEqual(['#1f5a4c', '#1b0b4b', '#1b0b4b']);
   });
 
-  it('can be set apart from Brand', () => {
-    const own = over(RONDO_TOKENS, { ...SITE_BRAND, 'color.field': '#161616', 'color.on-field-action': '#161616' });
-    expect(shown(own)).toEqual(['#161616', '#161616', '#161616']);
+  it.each(['volt', 'mono', 'warm'])('keeps the colour %s gives it when Brand changes', (id) => {
+    const site = over(look(id), SITE_BRAND);
+    expect(shown(site, Object.keys(SITE_BRAND))).toEqual(Object.values(SITE_BRAND));
+    expect(shown(site)).toEqual(shown(look(id)));
+  });
+
+  it('can be set apart from Brand, the field and its button’s text each alone', () => {
+    const site = over(RONDO_TOKENS, SITE_BRAND);
+    expect(shown(over(site, { 'color.field': '#161616' }))).toEqual(['#161616', '#161616', '#123d33']);
+    expect(shown(over(site, { 'color.on-field-action': '#2b2b2b' }))).toEqual(['#1f5a4c', '#1f5a4c', '#2b2b2b']);
   });
 
   // A dark brand the palette keeps, and a light one it has to darken before white text reads on it.
-  it.each(['rondo', 'proof'].flatMap((id) => ['#1f5a4c', '#f2c230'].map((brand) => [id, brand])))(
-    'takes the palette made from a brand, and still reads, in %s from %s',
-    (id, brand) => {
+  it.each([
+    { id: 'rondo', brand: '#1f5a4c', darkened: false },
+    { id: 'rondo', brand: '#f2c230', darkened: true },
+    { id: 'proof', brand: '#1f5a4c', darkened: false },
+    { id: 'proof', brand: '#f2c230', darkened: true }
+  ])(
+    'takes the palette made from a brand, and still reads, in $id from $brand',
+    ({ id, brand, darkened }) => {
       const palette = harmonizePalette({ brand, mood: 'neutral', tokens: look(id), pairs: RONDO_CONTRAST_PAIRS });
       expect(palette.unreadable).toEqual([]);
+      expect(palette.brand !== brand).toBe(darkened);
       const [field, openingField, buttonText] = shown(over(look(id), palette.values));
       expect([field, openingField]).toEqual([palette.brand, palette.brand]);
       expect(buttonText).toBe(palette.values['color.brand-strong']);
