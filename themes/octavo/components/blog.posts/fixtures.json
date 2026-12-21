@@ -845,5 +845,26 @@
 		"variants": {
 			"layout": "grid"
 		}
+	},
+	"topic-after-lead": {
+		"props": {
+			"heading": "Streets",
+			"eyebrow": "",
+			"railLabel": "Also in Streets",
+			"count": 24,
+			"skip": 7,
+			"topic": "Streets",
+			"limit": 3,
+			"hideWhenEmpty": true,
+			"actionLabel": "More in Streets",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/articles/category/streets/"
+			}
+		},
+		"variants": {
+			"layout": "feature",
+			"tone": "muted"
+		}
 	}
 }

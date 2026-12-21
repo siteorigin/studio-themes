@@ -1,12 +1,16 @@
 /**
  * A new site made from each of a theme's site kits, held to Studio's Project health: the site the editor opens on
- * starts with no error its owner would have to repair before the first edit. The site is made as the app makes it
+ * starts with nothing its owner would have to repair before the first edit. The site is made as the app makes it
  * (`createStarterState`), from the release registered under the theme's ID, and checked by the pinned Studio's own
  * validator (`validateState`), so there is no second set of rules here and no list of kits allowed to fail.
  *
- * Only errors fail. A new site's warnings are its owner's first jobs, not faults of the theme: a form that sends
- * nowhere until its owner names where (`FORM_UNCONNECTED`), a shop not yet connected, sample text and pictures to
- * replace. They are kept apart, and a release never needs a service address to pass.
+ * Every error fails, and so does a warning about the theme's own structure (`THEME_WARNINGS`): a heading outline or a
+ * layout its owner did not make. A new site's other warnings are its owner's first jobs, not faults of the theme: a
+ * form that sends nowhere until its owner names where (`FORM_UNCONNECTED`), a shop not yet connected, sample text and
+ * pictures to replace. They are kept apart, and a release never needs a service address to pass.
+ *
+ * A warning that misreads the theme is put right where it is wrong, in Studio, and the `studio` pin moved past it, or
+ * in the outline a component declares (docs/studio-gaps.md): never by leaving its code off the list.
  *
  * The tests run it on every theme's loaded release (tests/helpers/theme-checks.ts, `kitProblems`), and a published
  * theme's release build runs it on the release it staged, before anything is signed (scripts/sopack-run.ts).
@@ -93,10 +97,38 @@ export const describeDiagnostic = (s: ProjectState, d: Diagnostic) => {
   return `${d.code}${place ? ` (${place})` : ''}: ${d.message}`;
 };
 
-/** What Project health shows on a new site: the errors that fail a kit, and the warnings left as its owner's setup. */
-export function newSiteHealth(s: ProjectState): { errors: Diagnostic[]; warnings: Diagnostic[] } {
-  const found = validateState(s);
-  return { errors: found.filter((d) => d.severity === 'error'), warnings: found.filter((d) => d.severity === 'warning') };
+/**
+ * The warnings that are the theme's to answer for, by Studio's codes: those about a site's structure, which its owner
+ * did not cause and often cannot put right without knowing how the layout is built. Any other warning is the owner's
+ * setup. Studio's validator gives them in studio/src/pipeline/validate.ts and accessibility.ts (headings) and in
+ * studio/src/engine/layout-guardrails.ts (layout).
+ */
+export const THEME_WARNINGS: ReadonlySet<string> = new Set([
+  // The heading outline: a page title missing or given twice, a level skipped, a heading with no words.
+  'HEADING_MISSING_H1',
+  'HEADING_MULTIPLE_H1',
+  'HEADING_LEVEL_SKIP',
+  'EMPTY_HEADING',
+  // The layout guards: a query container that can shrink to nothing, a sticky box that cannot stick, a box placed
+  // against the whole page, a grid child wider than its grid.
+  'CONTAINER_COLLAPSE',
+  'LAYOUT_STICKY_CLIPPED',
+  'LAYOUT_ABSOLUTE_UNANCHORED',
+  'LAYOUT_SPAN_OVERFLOW'
+]);
+
+/**
+ * What Project health shows on a new site: the problems that fail a kit (every error, and the theme's own warnings,
+ * `THEME_WARNINGS`), and the warnings left as its owner's setup.
+ */
+export function newSiteHealth(s: ProjectState): { problems: Diagnostic[]; warnings: Diagnostic[] } {
+  const problems: Diagnostic[] = [];
+  const warnings: Diagnostic[] = [];
+  for (const d of validateState(s)) {
+    if (d.severity === 'error' || (d.severity === 'warning' && THEME_WARNINGS.has(d.code))) problems.push(d);
+    else if (d.severity === 'warning') warnings.push(d);
+  }
+  return { problems, warnings };
 }
 
 /**
@@ -116,22 +148,22 @@ export function withOnly<T>(pack: ThemePack, check: () => T): T {
 }
 
 /**
- * The errors a new site from each kit of the registered release `pack` starts with, each naming its kit and place,
+ * The problems a new site from each kit of the registered release `pack` starts with, each naming its kit and place,
  * with the themes registered as the caller has them: beside others, Studio may lend a kit's collection another
  * theme's layout.
  */
-export function kitStartErrors(pack: ThemePack, kits?: readonly Pick<SiteKit, 'id'>[]): string[] {
+export function kitStartProblems(pack: ThemePack, kits?: readonly Pick<SiteKit, 'id'>[]): string[] {
   return kitStarts(pack, kits).flatMap(({ label, state, wrong }) =>
-    wrong ? [`${label}: ${wrong}`] : newSiteHealth(state!).errors.map((d) => `${label}: reports ${describeDiagnostic(state!, d)}`)
+    wrong ? [`${label}: ${wrong}`] : newSiteHealth(state!).problems.map((d) => `${label}: reports ${describeDiagnostic(state!, d)}`)
   );
 }
 
-/** The errors a new site from each kit of the release `pack` starts with, registered alone (`withOnly`). */
+/** The problems a new site from each kit of the release `pack` starts with, registered alone (`withOnly`). */
 export function kitHealthProblems(pack: ThemePack, kits?: readonly Pick<SiteKit, 'id'>[]): string[] {
-  return withOnly(pack, () => kitStartErrors(pack, kits));
+  return withOnly(pack, () => kitStartProblems(pack, kits));
 }
 
-/** The errors a new site from each kit of the release in `dir` starts with, loaded as the app loads a theme. */
+/** The problems a new site from each kit of the release in `dir` starts with, loaded as the app loads a theme. */
 export async function releaseKitHealthProblems(dir: string, parent: string): Promise<string[]> {
   const { pack } = await loadPackDir(dir, { dir: parent, source: 'bundled' });
   return kitHealthProblems(pack);

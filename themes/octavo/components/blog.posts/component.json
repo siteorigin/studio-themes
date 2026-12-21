@@ -152,16 +152,23 @@
 			"default": 6,
 			"min": 1,
 			"max": 24,
-			"description": "How many entries to take from the collection, newest first. Include any entries you plan to skip.",
+			"description": "How many entries to take from the collection, in its order (newest first unless you have put it in an order of your own). Include any entries you plan to skip.",
 			"group": "Entries shown"
 		},
 		"skip": {
 			"type": "number",
-			"label": "Leave out the newest",
+			"label": "Leave out the first",
 			"default": 0,
 			"min": 0,
 			"max": 23,
 			"description": "Skip entries you have already shown higher up the page. To show the next three after a lead group of seven, fetch ten and skip seven.",
+			"group": "Entries shown"
+		},
+		"topic": {
+			"type": "string",
+			"label": "Then only this topic",
+			"default": "",
+			"description": "After skipping, keep only entries filed first under this category, by its name (read up to any comma in it). For a topic's section under a lead group, leave Category empty and skip as many as the group shows: the section then holds that topic's stories the group leaves out, whichever story leads.",
 			"group": "Entries shown"
 		},
 		"limit": {
@@ -601,11 +608,17 @@
 					"kind": "element",
 					"id": "list",
 					"tag": "ul",
+					"unless": {
+						"$prop": "topic"
+					},
 					"children": [
 						{
 							"kind": "repeat",
 							"id": "md-items",
 							"list": "items",
+							"unless": {
+								"$prop": "skip"
+							},
 							"children": [
 								{
 									"kind": "element",

@@ -221,6 +221,9 @@ export function pageReads(html: string): PageText {
     };
   };
   const wrapped = new RegExp(`\\s${CASE_ATTR}[\\s=>]`).test(body);
+  /** The link each marked text's words are in, while they are all in the same one; the rest go in `unlinked`. */
+  const anchors = new Map<Read, Open>();
+  const unlinked = new Set<Read>();
   for (const m of body.matchAll(/<(\/?)([a-zA-Z][\w:-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>|([^<]+)/g)) {
     if (done) break;
     if (m[4] !== undefined) {
@@ -228,7 +231,15 @@ export function pageReads(html: string): PageText {
       const words = decode(m[4]);
       const mark = stack.findLast((e) => e.mark)?.mark;
       runs.push({ words, ...context(), block: stack.at(-1)?.block ?? 0, ...(mark ? { key: mark.key } : {}) });
-      for (const e of stack) if (e.mark) e.mark.words += words;
+      const anchor = stack.findLast((e) => e.tag === 'a' && e.attrs.has('href'));
+      for (const e of stack) {
+        if (!e.mark) continue;
+        e.mark.words += words;
+        if (!words.trim()) continue;
+        const seen = anchors.get(e.mark);
+        if (!anchor || (seen && seen !== anchor)) unlinked.add(e.mark);
+        else anchors.set(e.mark, anchor);
+      }
       continue;
     }
     const tag = m[2].toLowerCase();
@@ -249,6 +260,9 @@ export function pageReads(html: string): PageText {
     if (key && (section || !wrapped)) marked.push((open.mark = { key, words: '', ...context() }));
   }
   const shown = marked.filter((r) => r.words.trim());
+  // A heading or a term whose words are one link inside it (`<h3><a>…</a></h3>`) reads as linked, as it does with the
+  // link around it. Words in two links, or some outside any, do not.
+  for (const r of shown) if (anchors.has(r) && !unlinked.has(r)) r.link = true;
   return { marked: shown, runs, fields: new Set(shown.map((r) => fieldOf(r.key))) };
 }
 

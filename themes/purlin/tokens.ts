@@ -20,8 +20,9 @@ export const PURLIN_TOKENS: TokenDef[] = [
   { id: 'color.on-inverse', label: 'Text on dark sections', group: 'color', value: '#f1f4ec' },
   { id: 'color.border', label: 'Border', group: 'color', value: '#c3ccbf' },
   // Purlin's own: the sign (the opening's ground, its ink and its filled action) and the ink on the highlight. A look can
-  // paint the sign without moving the brand colour. Components read each with a core token as its fallback.
-  { id: 'color.sign', label: 'Sign', group: 'color', value: '#174e40', description: 'The ground of the opening sign at the top of a page.' },
+  // paint the sign without moving the brand colour; until one does, the sign and the job sheet's marks follow Brand.
+  // Components read each with a core token as its fallback.
+  { id: 'color.sign', label: 'Sign', group: 'color', value: { token: 'color.brand' }, description: 'The ground of the opening sign at the top of a page.' },
   { id: 'color.on-sign', label: 'Text on the sign', group: 'color', value: '#f6f8f1' },
   { id: 'color.sign-action', label: 'Sign button', group: 'color', value: '#f7b52c', description: 'The filled button on the sign, and its small label.' },
   { id: 'color.on-sign-action', label: 'Sign button text', group: 'color', value: '#13211d' },
@@ -31,7 +32,7 @@ export const PURLIN_TOKENS: TokenDef[] = [
   { id: 'color.sign-mark', label: 'Sign mark', group: 'color', value: '#f7b52c', description: 'The small square that starts the label on the opening sign.' },
   { id: 'color.sheet', label: 'Job sheet', group: 'color', value: '#fcfdf9', description: 'The strip of services that closes the opening sign.' },
   { id: 'color.on-sheet', label: 'Text on the job sheet', group: 'color', value: '#13211d' },
-  { id: 'color.sheet-mark', label: 'Job sheet marks', group: 'color', value: '#174e40', description: 'The squared marks that start each service on the strip.' },
+  { id: 'color.sheet-mark', label: 'Job sheet marks', group: 'color', value: { token: 'color.brand' }, description: 'The squared marks that start each service on the strip.' },
   { id: 'color.on-accent', label: 'Text on the accent', group: 'color', value: '#13211d', description: 'The ink on the highlight: the phone number at the top of every page, and the squared keys.' },
   { id: 'color.focus', label: 'Keyboard focus outline', group: 'color', value: '#1d5fd0' },
   { id: 'color.error', label: 'Errors', group: 'color', value: '#b3261e' },

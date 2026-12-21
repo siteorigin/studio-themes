@@ -3,7 +3,8 @@
 	 * An invitation at reading width (REVIEW.md D25). One field joins its button along a square ink edge.
 	 * A wider spread can pair a signed letter with a two-ink print. The form measures its own column.
 	 *
-	 * Standard form submission works before hydration unless the service needs a visitor check.
+	 * Standard form submission works before hydration unless the service needs a visitor check. The browser takes spaces
+	 * alone as an answer to a required question there, so the form service has to refuse those.
 	 * After hydration the service response, focus, redirect and announcements belong to this page visit.
 	 * Draft events coordinate Back navigation with an in-flight submission. The analytics event carries
 	 * the form name only. Never put answers in the event or the redirect.
@@ -269,6 +270,13 @@
 		// A group of checkboxes is answered by any one of them. The browser would require every box, so none is marked
 		// required and the form checks the group, in the page's own words.
 		if (fields?.[i]?.type === 'checkboxes') return fields[i].required && control && !control.closest('fieldset').querySelector(':checked') ? text().formChooseSome : '';
+		// The browser takes spaces and line breaks for an answer. A required question does not, and says what the browser
+		// says of an empty one: a copy of the control, emptied, has those words.
+		if (control?.willValidate && control.required && ['text', 'tel', 'textarea'].includes(control.type) && control.value && !control.value.trim()) {
+			const blank = control.cloneNode();
+			blank.value = '';
+			return blank.validationMessage;
+		}
 		return control && !control.validity.valid ? control.validationMessage : '';
 	}
 	// The ids of what describes a field's control: its hint, then what is wrong with it.

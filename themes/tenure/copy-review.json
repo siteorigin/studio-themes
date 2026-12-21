@@ -1,0 +1,10 @@
+{
+	"contact.form": {
+		"source": "0dcba3344f6842d0d610790cff8f8131f3e46d7f8c1d554455e90bc63a6301da",
+		"reviewed": {
+			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it.",
+			"contacts.label": "The value and the link decide which rows show, and where. The label is only shown.",
+			"contacts.value": "Whether a row has a value, and what its link is, decide where it shows while the form cannot send. The link has its own field, so the words are only shown."
+		}
+	}
+}

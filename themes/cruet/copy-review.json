@@ -1,0 +1,8 @@
+{
+	"contact.form": {
+		"source": "f879ad38f33938b0dc27b02db740347855b6e6517ea4cbbc61b29f564315b997",
+		"reviewed": {
+			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it or by the words of its button. It also sets the level of the group headings under it."
+		}
+	}
+}

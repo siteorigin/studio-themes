@@ -9,7 +9,7 @@ import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { sampleImage } from '@catalogue/content-dsl';
-import { FLOORPLANS, GARDEN, HOUSE, PEOPLE, REACH, ROOMS, TOURS, TOUR_DAY, TOUR_LABELS, VALLEY } from '../samples';
+import { FLOORPLANS, GARDEN, HOUSE, PEOPLE, REACH, ROOMS, TOURS, TOUR_DAY, VALLEY } from '../samples';
 
 /** A page's own title over its introduction, with nothing else said yet. */
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
@@ -58,7 +58,7 @@ export const WAYPOST_LAYOUTS: PageLayout[] = [
       },
       { variant: { layout: 'index' } }
     ),
-    b.place('listing.cards', { eyebrow: 'Tours', heading: 'Choose your day', lead: 'Each tour says how long it takes, how hard it is and how many go. Prices shown are illustrative.', ...TOUR_LABELS, items: TOURS }),
+    b.place('listing.cards', { eyebrow: 'Tours', heading: 'Choose your day', lead: 'Each tour says how long it takes, how hard it is and how many go. Prices shown are illustrative.', items: TOURS }),
     b.place('trip.itinerary', { eyebrow: 'A day with us', heading: 'How the Headland Walk runs', lead: 'Times are a guide: weather and tides decide the rest.', items: TOUR_DAY, note: '' }, muted),
     b.place('booking.panel', { eyebrow: '', heading: 'Ask about a day out', lead: 'Tell us who is coming and when. We reply with the dates we run it.', details: [{ id: 'g1', label: 'Meeting point', value: 'Harbour car park' }, { id: 'g2', label: 'Groups', value: '10 or fewer' }], note: 'An enquiry is not a booking.', phone: '+44 1632 960371', email: 'hello@opentrail.example', primaryLabel: 'Make an enquiry', primaryLink: pageLink('contact') })
   ]),

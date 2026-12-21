@@ -27,7 +27,7 @@ import { checkExample, retrieveExamples } from '@agent/examples';
 import { FOUNDATION_PACK, THEMES } from '@themes/index';
 import { MULLION_PACK } from '@themes/mullion/index';
 import { loadedRelease } from './helpers/release';
-import { kitStartErrors } from '../shared/kit-health';
+import { kitStartProblems } from '../shared/kit-health';
 import { instances, kitProblems, layoutProblems, leftovers, pageAt, patternProblems, siteWithPages, strandedIn, variationProblems } from './helpers/theme-checks';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
@@ -141,8 +141,8 @@ describe.each(THEMES.map((t) => [t.id, t] as const))('%s content', (themeId, the
     expect(kitProblems(pack(themeId), theme.siteKits ?? [], theme.pageLayouts ?? [])).toEqual([]);
   });
 
-  it('starts each kit’s new site with no error in Project health beside every other theme, which may lend it layouts', () => {
-    expect(kitStartErrors(pack(themeId), theme.siteKits ?? [])).toEqual([]);
+  it('starts each kit’s new site with no error, heading or layout warning in Project health beside every other theme, which may lend it layouts', () => {
+    expect(kitStartProblems(pack(themeId), theme.siteKits ?? [])).toEqual([]);
   });
 });
 

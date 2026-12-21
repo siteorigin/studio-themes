@@ -1,0 +1,14 @@
+{
+	"block.signup": {
+		"source": "e366ab40a67a7c5212c41a40635927c2f8eb100cabb6cae1948808c38ad76433",
+		"reviewed": {
+			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it or by the words of its button."
+		}
+	},
+	"contact.form": {
+		"source": "40225d562b56e7578d05f2aadb64190f381537241aba6fb9b1cd526abb69bb1a",
+		"reviewed": {
+			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it or by the words of its button."
+		}
+	}
+}

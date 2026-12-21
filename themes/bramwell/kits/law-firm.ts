@@ -24,7 +24,7 @@
  */
 import { privacyNotice, privacyPage } from './privacy';
 import type { SiteKit } from '@catalogue/content';
-import { connect, entry, known } from './entries';
+import { connect, entry, keptRows, known } from './entries';
 import { pictureOverForm, wordsOnPicture } from './openings';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
@@ -120,6 +120,122 @@ function theThree(b: ContentBuilder): string {
   ]);
 }
 
+/** The practice areas: the collection's entries, and the rows Home's list of them keeps for when it is disconnected. */
+const PRACTICE_AREAS = [
+  known('en_property', {
+    title: 'Property purchases, leases and tenancy disputes',
+    slug: 'property-and-tenancy',
+    draft: false,
+    publishedAt: '2026-06-04',
+    excerpt: 'Help with buying or selling a home, taking or granting a lease, and disagreements between landlords and tenants.',
+    featuredImage: sampleRef('side-gate'),
+    values: {
+      solicitors: ['en_helen'],
+      ending: 'the flat.',
+      door: sampleRef('door-flat'),
+      sight: 'There is one gate into the gardens. Both houses have always had a key. One of them is now for sale.',
+      forWhom: 'Home owners, landlords, tenants and small businesses that rent premises',
+      typicalMatters: 'Purchases and sales, residential and commercial leases, deposits, repairs, rent and service charge disagreements',
+      firstStep: 'A short call to confirm what you hold or want to sign, and any dates that cannot move'
+    },
+    body: [
+      'Property matters usually run to a calendar: a completion date, a lease start, a notice period. We start by finding out which dates are fixed and which can move, because that decides how the work is planned.',
+      '## Buying and selling',
+      'We read the contract and the documents behind it, raise questions with the other side, and explain in plain words what you are agreeing to before you sign. If something in the title or the terms needs a decision from you, we tell you early, not on the day.',
+      '## Leases and tenancies',
+      'For landlords and tenants alike, we review proposed leases, negotiate terms that are unclear or one-sided, and prepare the paperwork that follows. If you already hold a lease, we can explain what it requires of you, including repairs, rent reviews and what happens at the end of the term.',
+      '## When there is a disagreement',
+      'Many disagreements about deposits, repairs or service charges can be settled by a clear letter and a realistic proposal. We try that first, tell you honestly what the alternatives would involve, and take formal steps only when you have chosen to.',
+      '## What we ask of you',
+      'Bring every document you have, including emails and anything you have signed. A rough timeline on one page helps more than you would expect.'
+    ].join('\n\n')
+  }),
+  known('en_employment', {
+    title: 'Employment agreements and workplace disputes',
+    slug: 'employment',
+    draft: false,
+    publishedAt: '2026-06-03',
+    excerpt: 'Advice for employees and for owners of small businesses on contracts, changes to terms, and disagreements at work.',
+    featuredImage: sampleRef('factory-bus-stop'),
+    values: {
+      solicitors: ['en_seun'],
+      ending: 'my job.',
+      door: sampleRef('door-job'),
+      sight: 'The new shift starts at six. The first bus gets in at ten past.',
+      forWhom: 'Employees, and owners of small businesses who employ staff',
+      typicalMatters: 'Employment contracts and handbooks, changes to terms, redundancy and settlement agreements, disciplinary and grievance processes',
+      firstStep: 'A call to set out what has happened, what is in writing and what you would like to change'
+    },
+    body: [
+      'Work disagreements are rarely just legal. They involve people who will still see each other on Monday. We keep that in view, and we start with the question that decides most of the advice: what do you want to happen next?',
+      '## For employees',
+      'We help you read a contract or offer before you sign it, understand a proposed change to your terms, and prepare for a disciplinary or grievance meeting. If you are offered a settlement agreement, we explain what you would be giving up and what you would receive, and whether there is room to ask for more.',
+      '## For employers',
+      'We help owners put clear contracts and policies in place, handle a difficult conversation fairly and record it properly, and follow a sensible process when a role changes or ends. Getting the steps right early is usually cheaper than correcting them later.',
+      '## Agreements and settlements',
+      'Where both sides want to part on agreed terms, we draft or review the agreement and make sure each term does what you think it does, including references, confidentiality and any payments.',
+      '## Before you act',
+      'If a deadline is running, tell us first. Some steps are time-limited, and we would rather you heard that on the first call than after it has passed.'
+    ].join('\n\n')
+  }),
+  known('en_wills', {
+    title: 'Wills, powers of attorney and estate administration',
+    slug: 'wills-and-estates',
+    draft: false,
+    publishedAt: '2026-06-02',
+    excerpt: 'Planning ahead with a will or a power of attorney, and practical help when you are dealing with the estate of someone who has died.',
+    featuredImage: sampleRef('landing-piano'),
+    values: {
+      solicitors: ['en_ingrid'],
+      ending: 'the piano to Jo.',
+      door: sampleRef('door-piano'),
+      sight: 'The piano goes to Jo. Nobody has said who gets it down the stairs.',
+      forWhom: 'Individuals and families planning ahead, and people dealing with the estate of someone who has died',
+      typicalMatters: 'Wills, powers of attorney, trusts, applying for authority to deal with an estate, collecting and distributing what is left',
+      firstStep: 'A conversation about who and what is involved, in your own words, without forms'
+    },
+    body: [
+      'This work is personal, and it is rarely urgent until it suddenly is. We take it at your pace, and we write everything in language you can read back to your family.',
+      '## Planning ahead',
+      'A will says who receives what and who looks after it. We ask about your family, your property and any worries, such as a child with particular needs or a second marriage, then draft a will that deals with them. We explain each clause before you sign.',
+      '## Powers of attorney',
+      'A power of attorney lets someone you trust make decisions if you cannot. We explain the choices, help you decide whom to appoint and what limits to set, and make sure the document is completed correctly so that it can be used when needed.',
+      '## When someone has died',
+      'Dealing with an estate means finding out what there is, who is owed and who inherits, and then following the steps in the right order. We handle the paperwork and the correspondence, keep you informed, and tell you which decisions are yours to make.',
+      '## Taking your time',
+      'There is usually less hurry than it feels like. We will tell you which dates matter and leave the rest for when you are ready.'
+    ].join('\n\n')
+  }),
+  known('en_business', {
+    title: 'Business formation, contracts and shareholder agreements',
+    slug: 'business-agreements',
+    draft: false,
+    publishedAt: '2026-06-01',
+    excerpt: 'Setting up a business, agreeing terms between owners, and the contracts a small business signs with its customers and suppliers.',
+    featuredImage: sampleRef('shared-van'),
+    values: {
+      solicitors: ['en_helen', 'en_seun'],
+      ending: 'the business.',
+      door: sampleRef('door-business'),
+      sight: 'The van belongs to both of you. One of you is leaving.',
+      forWhom: 'Founders, partners and owners of small and medium-sized businesses',
+      typicalMatters: 'Choosing a structure, founder and shareholder agreements, customer and supplier terms, buying into, selling or leaving a business',
+      firstStep: 'A call on what the business does, who owns it and what is about to change'
+    },
+    body: [
+      'Small businesses tend to run on handshakes until a handshake is no longer enough. Our work is to put the important agreements on paper, early, while everyone still agrees what they meant.',
+      '## Setting up',
+      'We explain the usual ways to set up a business, what each means for your liability, tax filing and control, and help you choose. We then prepare the documents that bring it into being and the records you will need to keep.',
+      '## Agreements between owners',
+      'Owners should agree in writing how decisions are made, what happens if one wants to leave, and how the business is valued if someone sells. We help you talk through those questions before they are urgent, then record the answers.',
+      '## Contracts with customers and suppliers',
+      'We prepare and review the terms you rely on every day, so that payment, delivery, responsibility and ending the arrangement are clear to both sides. We read what you are being asked to sign as carefully as what you are sending.',
+      '## Changing ownership',
+      'Buying into, selling or leaving a business involves many documents and a fixed order of events. We map the steps, deal with the other side and keep you informed throughout.'
+    ].join('\n\n')
+  })
+];
+
 export const LAW_FIRM_KIT: SiteKit = siteKit(
   {
     id: 'law-firm',
@@ -145,7 +261,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           b,
           b.place(
             'features.grid',
-            { eyebrow: '', heading: 'What we act on', lead: 'Four practice areas. If yours is not among them we will tell you, and who to ask instead.' },
+            { eyebrow: '', heading: 'What we act on', lead: 'Four practice areas. If yours is not among them we will tell you, and who to ask instead.', items: keptRows(PRACTICE_AREAS, 'desc', { en_property: 'house', en_employment: 'briefcase', en_wills: 'file-text', en_business: 'handshake' }) },
             { variant: { layout: 'two-columns', tone: 'muted' } }
           ),
           { collectionId: 'practice-areas', sort: [{ field: 'publishedAt', direction: 'desc' }] },
@@ -469,120 +585,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
         entryLayout: 'law-firm-practice-entry',
         archiveLayout: 'law-firm-practice-archive',
         inMenu: true,
-        entries: [
-          known('en_property', {
-            title: 'Property purchases, leases and tenancy disputes',
-            slug: 'property-and-tenancy',
-            draft: false,
-            publishedAt: '2026-06-04',
-            excerpt: 'Help with buying or selling a home, taking or granting a lease, and disagreements between landlords and tenants.',
-            featuredImage: sampleRef('side-gate'),
-            values: {
-              solicitors: ['en_helen'],
-              ending: 'the flat.',
-              door: sampleRef('door-flat'),
-              sight: 'There is one gate into the gardens. Both houses have always had a key. One of them is now for sale.',
-              forWhom: 'Home owners, landlords, tenants and small businesses that rent premises',
-              typicalMatters: 'Purchases and sales, residential and commercial leases, deposits, repairs, rent and service charge disagreements',
-              firstStep: 'A short call to confirm what you hold or want to sign, and any dates that cannot move'
-            },
-            body: [
-              'Property matters usually run to a calendar: a completion date, a lease start, a notice period. We start by finding out which dates are fixed and which can move, because that decides how the work is planned.',
-              '## Buying and selling',
-              'We read the contract and the documents behind it, raise questions with the other side, and explain in plain words what you are agreeing to before you sign. If something in the title or the terms needs a decision from you, we tell you early, not on the day.',
-              '## Leases and tenancies',
-              'For landlords and tenants alike, we review proposed leases, negotiate terms that are unclear or one-sided, and prepare the paperwork that follows. If you already hold a lease, we can explain what it requires of you, including repairs, rent reviews and what happens at the end of the term.',
-              '## When there is a disagreement',
-              'Many disagreements about deposits, repairs or service charges can be settled by a clear letter and a realistic proposal. We try that first, tell you honestly what the alternatives would involve, and take formal steps only when you have chosen to.',
-              '## What we ask of you',
-              'Bring every document you have, including emails and anything you have signed. A rough timeline on one page helps more than you would expect.'
-            ].join('\n\n')
-          }),
-          known('en_employment', {
-            title: 'Employment agreements and workplace disputes',
-            slug: 'employment',
-            draft: false,
-            publishedAt: '2026-06-03',
-            excerpt: 'Advice for employees and for owners of small businesses on contracts, changes to terms, and disagreements at work.',
-            featuredImage: sampleRef('factory-bus-stop'),
-            values: {
-              solicitors: ['en_seun'],
-              ending: 'my job.',
-              door: sampleRef('door-job'),
-              sight: 'The new shift starts at six. The first bus gets in at ten past.',
-              forWhom: 'Employees, and owners of small businesses who employ staff',
-              typicalMatters: 'Employment contracts and handbooks, changes to terms, redundancy and settlement agreements, disciplinary and grievance processes',
-              firstStep: 'A call to set out what has happened, what is in writing and what you would like to change'
-            },
-            body: [
-              'Work disagreements are rarely just legal. They involve people who will still see each other on Monday. We keep that in view, and we start with the question that decides most of the advice: what do you want to happen next?',
-              '## For employees',
-              'We help you read a contract or offer before you sign it, understand a proposed change to your terms, and prepare for a disciplinary or grievance meeting. If you are offered a settlement agreement, we explain what you would be giving up and what you would receive, and whether there is room to ask for more.',
-              '## For employers',
-              'We help owners put clear contracts and policies in place, handle a difficult conversation fairly and record it properly, and follow a sensible process when a role changes or ends. Getting the steps right early is usually cheaper than correcting them later.',
-              '## Agreements and settlements',
-              'Where both sides want to part on agreed terms, we draft or review the agreement and make sure each term does what you think it does, including references, confidentiality and any payments.',
-              '## Before you act',
-              'If a deadline is running, tell us first. Some steps are time-limited, and we would rather you heard that on the first call than after it has passed.'
-            ].join('\n\n')
-          }),
-          known('en_wills', {
-            title: 'Wills, powers of attorney and estate administration',
-            slug: 'wills-and-estates',
-            draft: false,
-            publishedAt: '2026-06-02',
-            excerpt: 'Planning ahead with a will or a power of attorney, and practical help when you are dealing with the estate of someone who has died.',
-            featuredImage: sampleRef('landing-piano'),
-            values: {
-              solicitors: ['en_ingrid'],
-              ending: 'the piano to Jo.',
-              door: sampleRef('door-piano'),
-              sight: 'The piano goes to Jo. Nobody has said who gets it down the stairs.',
-              forWhom: 'Individuals and families planning ahead, and people dealing with the estate of someone who has died',
-              typicalMatters: 'Wills, powers of attorney, trusts, applying for authority to deal with an estate, collecting and distributing what is left',
-              firstStep: 'A conversation about who and what is involved, in your own words, without forms'
-            },
-            body: [
-              'This work is personal, and it is rarely urgent until it suddenly is. We take it at your pace, and we write everything in language you can read back to your family.',
-              '## Planning ahead',
-              'A will says who receives what and who looks after it. We ask about your family, your property and any worries, such as a child with particular needs or a second marriage, then draft a will that deals with them. We explain each clause before you sign.',
-              '## Powers of attorney',
-              'A power of attorney lets someone you trust make decisions if you cannot. We explain the choices, help you decide whom to appoint and what limits to set, and make sure the document is completed correctly so that it can be used when needed.',
-              '## When someone has died',
-              'Dealing with an estate means finding out what there is, who is owed and who inherits, and then following the steps in the right order. We handle the paperwork and the correspondence, keep you informed, and tell you which decisions are yours to make.',
-              '## Taking your time',
-              'There is usually less hurry than it feels like. We will tell you which dates matter and leave the rest for when you are ready.'
-            ].join('\n\n')
-          }),
-          known('en_business', {
-            title: 'Business formation, contracts and shareholder agreements',
-            slug: 'business-agreements',
-            draft: false,
-            publishedAt: '2026-06-01',
-            excerpt: 'Setting up a business, agreeing terms between owners, and the contracts a small business signs with its customers and suppliers.',
-            featuredImage: sampleRef('shared-van'),
-            values: {
-              solicitors: ['en_helen', 'en_seun'],
-              ending: 'the business.',
-              door: sampleRef('door-business'),
-              sight: 'The van belongs to both of you. One of you is leaving.',
-              forWhom: 'Founders, partners and owners of small and medium-sized businesses',
-              typicalMatters: 'Choosing a structure, founder and shareholder agreements, customer and supplier terms, buying into, selling or leaving a business',
-              firstStep: 'A call on what the business does, who owns it and what is about to change'
-            },
-            body: [
-              'Small businesses tend to run on handshakes until a handshake is no longer enough. Our work is to put the important agreements on paper, early, while everyone still agrees what they meant.',
-              '## Setting up',
-              'We explain the usual ways to set up a business, what each means for your liability, tax filing and control, and help you choose. We then prepare the documents that bring it into being and the records you will need to keep.',
-              '## Agreements between owners',
-              'Owners should agree in writing how decisions are made, what happens if one wants to leave, and how the business is valued if someone sells. We help you talk through those questions before they are urgent, then record the answers.',
-              '## Contracts with customers and suppliers',
-              'We prepare and review the terms you rely on every day, so that payment, delivery, responsibility and ending the arrangement are clear to both sides. We read what you are being asked to sign as carefully as what you are sending.',
-              '## Changing ownership',
-              'Buying into, selling or leaving a business involves many documents and a fixed order of events. We map the steps, deal with the other side and keep you informed throughout.'
-            ].join('\n\n')
-          })
-        ]
+        entries: PRACTICE_AREAS
       },
       {
         key: 'insights',

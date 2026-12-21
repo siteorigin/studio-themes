@@ -2099,6 +2099,59 @@
 			]
 		}
 	},
+	"contacts-and-steps-half-filled": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Ask about a project",
+			"lead": "A few lines are enough. We reply within two working days.",
+			"contactsHeading": "Prefer to write or call?",
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "mail",
+					"label": "Email",
+					"value": "projects@example.com",
+					"link": {
+						"type": "email",
+						"target": "projects@example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "map-pin",
+					"label": "Office",
+					"value": "4 Mill Yard, Harbour Street",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "",
+					"link": {
+						"type": "tel",
+						"target": "+15550100"
+					}
+				}
+			],
+			"stepsHeading": "What happens next",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "One person reads it",
+					"text": ""
+				},
+				{
+					"id": "s2",
+					"title": "",
+					"text": "If we are not the right firm, we say so and suggest who to ask."
+				}
+			]
+		}
+	},
 	"sheet-one-column": {
 		"variants": {
 			"layout": "sheet",

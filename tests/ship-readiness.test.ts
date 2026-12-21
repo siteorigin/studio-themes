@@ -79,7 +79,8 @@ describe("a ready theme through Studio's engine", () => {
     let s = createStarterState('blank', 'Harbor Studio', false, id);
     expect(s.site.themeId).toBe(id);
     const home = s.site.homePageId;
-    for (const part of ['header', 'footer'] as const) expect(menu(s, part), part).toEqual([['Home', { type: 'page', target: home }]]);
+    // A site of one page has nowhere else to go: its menus are empty until the first page joins them, and Home with it.
+    for (const part of ['header', 'footer'] as const) expect(menu(s, part), part).toEqual([]);
     for (const layoutId of BUILDER_PAGE_LAYOUTS) {
       // A page's title as long as Studio allows, where a WordPress import writes it into the introduction.
       const title = layoutId === 'intro' ? 'An introduction to the studio, its people, and how they work with every client'.padEnd(TEXT_LIMITS.pageTitle, '.') : `Our ${layoutId}`;
@@ -96,7 +97,7 @@ describe("a ready theme through Studio's engine", () => {
         expect(titleOnlyPage(s, s.pages[pageId])).toBe(true);
       }
       if (layoutId === 'services')
-        for (const part of ['header', 'footer'] as const) expect(menu(s, part).at(-1), part).toEqual([title, { type: 'page', target: pageId }]);
+        for (const part of ['header', 'footer'] as const) expect(menu(s, part), part).toEqual([['Home', { type: 'page', target: home }], [title, { type: 'page', target: pageId }]]);
     }
     for (const part of ['header', 'footer'] as const) expect(menu(s, part), part).toHaveLength(2);
   });

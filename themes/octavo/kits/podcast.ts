@@ -76,7 +76,7 @@ export const PODCAST_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'scene' }, overrides: { figure: { base: { 'var:pictureFocus': 6 } }, media: { base: { aspectRatio: '1536 / 518' }, phone: { aspectRatio: '3 / 2' } } } }),
         // The people on the show, as large as the stories they brought.
         b.place('blog.posts', { collection: '@collection:guests', heading: 'Whose notebook was it?', eyebrow: '', columns: '3', count: 3, hideWhenEmpty: true, showAuthor: false, showDate: false, showCategories: false, actionLabel: 'All guests', actionLink: collectionLink('guests') }, { variant: { layout: 'grid', thumbnail: 'portrait', tone: 'muted' } }),
-        signupSection(b, { eyebrow: 'Episode 7', heading: 'A note when it’s out', lead: 'One idea to a card, one email to an episode. Get the notes and a link to each new conversation.', ...signup }, 'cover', 'subscribe', 'card')
+        signupSection(b, { eyebrow: 'The next episode', heading: 'A note when it’s out', lead: 'One idea to a card, one email to an episode. Get the notes and a link to each new conversation.', ...signup }, 'cover', 'subscribe', 'card')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}.' }, (b) => [
         // The show is one question and the different ways people answer it, so About asks it. Each answer is the one on that

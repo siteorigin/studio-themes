@@ -257,39 +257,185 @@
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									},
-									"when": {
-										"$prop": "eyebrow"
-									}
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-eyebrow-with-rows",
+											"tag": "div",
+											"when": {
+												"$prop": "items"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-eyebrow-listed",
+													"tag": "p",
+													"text": {
+														"$prop": "eyebrow"
+													},
+													"when": {
+														"$prop": "eyebrow"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "md-eyebrow-without-rows",
+											"tag": "div",
+											"unless": {
+												"$prop": "items"
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-eyebrow-kept",
+													"tag": "div",
+													"unless": {
+														"$prop": "hideEmpty"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-eyebrow-alone",
+															"tag": "p",
+															"text": {
+																"$prop": "eyebrow"
+															},
+															"when": {
+																"$prop": "eyebrow"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
 								},
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-heading-with-rows",
+											"tag": "div",
+											"when": {
+												"$prop": "items"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-heading-listed",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$prop": "heading"
+													},
+													"when": {
+														"$prop": "heading"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "md-heading-without-rows",
+											"tag": "div",
+											"unless": {
+												"$prop": "items"
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-heading-kept",
+													"tag": "div",
+													"unless": {
+														"$prop": "hideEmpty"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-heading-alone",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$prop": "heading"
+															},
+															"when": {
+																"$prop": "heading"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
 								},
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									},
-									"when": {
-										"$prop": "lead"
-									}
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-lead-with-rows",
+											"tag": "div",
+											"when": {
+												"$prop": "items"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-lead-listed",
+													"tag": "p",
+													"text": {
+														"$prop": "lead"
+													},
+													"when": {
+														"$prop": "lead"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "md-lead-without-rows",
+											"tag": "div",
+											"unless": {
+												"$prop": "items"
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-lead-kept",
+													"tag": "div",
+													"unless": {
+														"$prop": "hideEmpty"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-lead-alone",
+															"tag": "p",
+															"text": {
+																"$prop": "lead"
+															},
+															"when": {
+																"$prop": "lead"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
 								}
 							]
 						},
@@ -309,13 +455,48 @@
 											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "cardTitle",
-													"tag": "h3",
-													"text": {
+													"tag": "div",
+													"when": {
 														"$item": "title"
 													},
-													"itemHeading": true
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-title-destination",
+															"tag": "div",
+															"link": {
+																"$item": "link"
+															},
+															"unless": {
+																"$item": "linkLabel"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-title-linked",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"itemHeading": true
+																}
+															]
+														},
+														{
+															"kind": "text",
+															"id": "md-title-plain",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"itemHeading": true,
+															"when": {
+																"$item": "linkLabel"
+															}
+														}
+													]
 												},
 												{
 													"kind": "text",

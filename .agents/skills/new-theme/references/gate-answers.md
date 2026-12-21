@@ -139,6 +139,14 @@ tool use"`, and the turn ends. Nothing is recorded, the gate stays open, and the
 
 ## What #103 should rely on
 
+**Adopted (#103).** The run state takes the drift level, with the typed-label rule changed as recommended: an answer
+that is exactly `Approve` approves, exactly `Stop here` stops, and anything else is Change notes. The four steps below
+are `scripts/run-state-hook.ts` (entered through `run-state-hook.mjs`), except that the receipt goes into the local run state
+(`<git-dir>/new-theme/<id>/state.json`), where `npm run run-state -- next` consumes it, rather than a committed
+`GATES.json`. Each receipt is keyed by session and `tool_use_id` and stored once. A run holds one outstanding gate
+call, and one lock covers every read and write. A committed ledger, and the signed level, remain open.
+
+
 The hook can tell the author's answer from the one realistic slip, a run writing its own answer into the question, and
 can't tell it from an answer another process supplies: an SDK host, injected keystrokes, a hook the run added. #103
 agreed that "if a hook can't tell the author's answer from one the run supplies, the ledger proves nothing", so a

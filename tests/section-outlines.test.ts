@@ -30,6 +30,7 @@ import {
   outlineProject,
   outlineReads,
   outlinedComponents,
+  pageReads,
   type OutlineProject,
   type PageText,
   type Read
@@ -299,6 +300,15 @@ describe('comparing a reading with a page', () => {
     ]);
     // A link around the first run of rich text alone is the author's too.
     expect(differences([read('body', 'Buy now', { rich: true })], page([], [free('Buy ', { link: true }), free('now')]))).toEqual([]);
+  });
+
+  it('reads a heading whose words are one link inside it as linked, and no other', () => {
+    const linked = (inside: string) => pageReads(`<h3 data-so-text="items.title#a">${inside}</h3>`).marked[0].link;
+    expect(linked('<a href="/one/">Operating review</a>')).toBe(true);
+    expect(linked('<a href="/one/">Operating review</a>&nbsp; ')).toBe(true);
+    expect(linked('<a href="/one/">Operating</a> <a href="/two/">review</a>')).toBe(false);
+    expect(linked('<a href="/one/">Operating</a> review')).toBe(false);
+    expect(linked('Operating review')).toBe(false);
   });
 
   it('names a part on either side alone, and a heading read as plain words', () => {

@@ -8,7 +8,8 @@
 	 * is how an enquiry gets made before the form is connected), the form in a raised panel, and a numbered "what
 	 * happens next" under the routes on a wide screen and under the form on a phone.
 	 *
-	 * Without JavaScript it is an ordinary form post, checked by the browser. With JavaScript it checks the fields
+	 * Without JavaScript it is an ordinary form post, checked by the browser, which takes spaces alone as an answer to a
+	 * required question: the form service has to refuse those. With JavaScript it checks the fields
 	 * itself, shows what is wrong under each one and moves to the first, then sends in the background and reports
 	 * the result in place. A hidden honeypot field catches most spam bots. Until the form is connected to a
 	 * service it says so and cannot be sent: it never pretends to send. The same goes for two fields that share
@@ -314,6 +315,13 @@
 		// A group of checkboxes is answered by any one of them. The browser would require every box, so none is marked
 		// required and the form checks the group, in the page's own words.
 		if (fields?.[i]?.type === 'checkboxes') return fields[i].required && control && !control.closest('fieldset').querySelector(':checked') ? text().formChooseSome : '';
+		// The browser takes spaces and line breaks for an answer. A required question does not, and says what the browser
+		// says of an empty one: a copy of the control, emptied, has those words.
+		if (control?.willValidate && control.required && ['text', 'tel', 'textarea'].includes(control.type) && control.value && !control.value.trim()) {
+			const blank = control.cloneNode();
+			blank.value = '';
+			return blank.validationMessage;
+		}
 		return control && !control.validity.valid ? control.validationMessage : '';
 	}
 	// The line under a visible field's control that says what it takes ("Weekdays only"), or '' for none.

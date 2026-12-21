@@ -5,7 +5,8 @@
 	 * marks and the picture make one block with no ground left over. Each mark can open a page. A solid strip under it all
 	 * says what the business does and holds the one action. A phone keeps the stair whole, across the page under the
 	 * heading, and the picture follows it. Standing, the picture is a cut-out on the stair's own line, its last and tallest
-	 * step, at every width, and there is no strip: the link follows the heading.
+	 * step, at every width, and there is no strip: the link follows the heading. A photo fills that step. Without marks the
+	 * opening is shorter, and the words stand level with the middle of the picture.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -35,11 +36,17 @@
 	/** The editor keeps an empty picture's place, to be filled; the published page closes it. */
 	const shown = $derived(marks.filter((mark) => so_editing === true || has(mark.image)));
 	const pictured = $derived(so_editing === true || has(image));
+	const ratio = $derived(image?.width > 0 && image?.height > 0 ? image.width / image.height : undefined);
+	/** Standing, a picture narrower than 3:4 may be a cut-out and is kept whole, as tall as its frame. A wider one would leave
+	 *  empty ground over it, and a JPEG has no see-through ground to keep, so those fill the frame. */
+	const fills = $derived(has(image) && (ratio > 0.745 || /\.jpe?g$/i.test(image.src)));
 	/** A long heading, or one with a long word, takes a smaller size so that it holds its column. */
 	const long = $derived(String(heading ?? '').length > 44 || /\S{12,}/.test(String(heading ?? '')));
 	const action = $derived(has(actionLabel));
 	const strip = $derived(has(note) || (action && (so_editing === true || has(actionLink))));
 	const words = $derived(has(heading) || shown.length > 0 || (strip && variant_layout === 'standing'));
+	/** Standing, a wide photo is as tall as its frame before it is cropped, so it is drawn nearly as wide as the page. */
+	const broad = $derived(variant_layout === 'standing' && fills && ratio > 1);
 	const linkName = (mark) => has(mark.label) ? mark.label : mark.image?.decorative ? '' : mark.image?.alt;
 </script>
 
@@ -78,8 +85,8 @@
 			</div>
 		{/if}
 		{#if pictured}
-			<div class={['marks__figure', so_o?.figure]}>
-				<SoImage {image} eager={so_eager} sizes={words ? '(min-width: 768px) 67vw, 100vw' : '100vw'} class={['marks__picture', so_o?.picture]} />
+			<div class={['marks__figure', fills && 'marks__figure--fills', so_o?.figure]} style:--marks-ratio={ratio}>
+				<SoImage {image} eager={so_eager} sizes={words && !broad ? '(min-width: 768px) 67vw, 100vw' : '100vw'} class={['marks__picture', so_o?.picture]} />
 			</div>
 		{/if}
 	</div>
@@ -209,17 +216,31 @@
 	.marks__container:where(.marks--layout-standing *) {
 		row-gap: var(--so-space-lg);
 	}
+	/* Where a picture sits along each side of its frame. With room to spare it goes to that end, and cropped it keeps its
+	   middle: a percentage is of the room left over, which is below zero for a cropped picture and turns the comparison round.
+	   The lengths keep Chromium from comparing the percentages before it knows the room. */
+	.marks__figure:where(.marks--layout-standing *) {
+		--marks-to-start: min(0%, 50% - 0.01px);
+		--marks-to-end: max(100%, 50% + 0.01px);
+	}
 	:where(.marks--layout-standing .marks__figure) :global(.marks__picture) {
 		/* A hair over the last square, so no line of the ground shows between them. */
 		inset-inline-start: -2px;
+		inline-size: calc(100% + 2px);
+		max-inline-size: none;
 		object-fit: contain;
-		object-position: 0 100%;
+		object-position: var(--marks-to-start) var(--marks-to-end);
 	}
 	:where(:global([dir='rtl']) .marks--layout-standing .marks__figure) :global(.marks__picture) {
-		object-position: 100% 100%;
+		object-position: var(--marks-to-end) var(--marks-to-end);
 	}
 	:where(.marks--layout-standing .marks__container:not(.marks__container--stair)) :global(.marks__picture) {
-		object-position: 50% 100%;
+		inset-inline-start: 0;
+		inline-size: 100%;
+		object-position: 50% var(--marks-to-end);
+	}
+	:where(.marks--layout-standing .marks__figure--fills) :global(.marks__picture) {
+		object-fit: cover;
 	}
 	:where(.marks:not(.marks--layout-standing)) .marks__strip {
 		--so-surface-ink: var(--so-color-on-brand);
@@ -313,6 +334,10 @@
 			min-block-size: 0;
 			aspect-ratio: 0.73;
 		}
+		/* With no stair to finish, the picture takes the page's width in its own shape, up to most of the screen's height. */
+		.marks__figure:where(.marks--layout-standing .marks__container:not(.marks__container--stair) *) {
+			min-block-size: min(max(18rem, 60svh), 100cqi / var(--marks-ratio, 1.5));
+		}
 	}
 
 	@media (min-width: 768px) {
@@ -336,7 +361,17 @@
 			min-block-size: clamp(28rem, min(100svh - 10.5rem, 72vw), 46rem);
 		}
 		.marks__figure:where(.marks--layout-standing *) {
-			min-block-size: clamp(24rem, min(100svh - var(--so-header-offset, 4.5rem), 56vw), 50rem);
+			min-block-size: clamp(24rem, min(100svh - var(--so-header-offset, 4.5rem), 56cqi), 50rem);
+		}
+		/* Without marks there is only the heading and its link beside the picture: a shorter opening, the words at its middle. */
+		.marks__figure:where(.marks--layout-standing .marks__container--pictured:not(.marks__container--stair) *) {
+			min-block-size: clamp(18rem, min(100svh - var(--so-header-offset, 4.5rem), 38cqi), 32rem);
+		}
+		.marks__words:where(.marks--layout-standing .marks__container--pictured:not(.marks__container--stair) *) {
+			justify-content: center;
+		}
+		.marks__strip:where(.marks--layout-standing .marks__container--pictured:not(.marks__container--stair) *) {
+			margin-block-end: 0;
 		}
 	}
 	@media (min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference) {

@@ -178,6 +178,17 @@ describe("the editor's own markup in a built website", () => {
 });
 
 describe('the release', () => {
+  it('records a release as built only after a new site from each of its kits starts without a problem', () => {
+    const source = readFileSync(join(root, 'scripts', 'sopack-run.ts'), 'utf8');
+    const build = source.slice(source.indexOf('async function build('), source.indexOf('async function sign('));
+    // The check, and the refusal straight after it, each a statement of its own.
+    const gate = build.search(/\n {2}const health = await releaseKitHealthProblems\(.+\);\n {2}if \(health\.length\) throw new Error\(/);
+    expect(gate).toBeGreaterThan(0);
+    const record = build.indexOf("writeFileSync(join(dir, 'build.json')");
+    expect(gate).toBeLessThan(record);
+    expect(build.slice(gate, record)).not.toMatch(/\.catch\s*\(|\.then\s*\(|try\s*\{/);
+  });
+
   it('records a release as built only after its kits have built as websites', () => {
     const source = readFileSync(join(root, 'scripts', 'sopack-run.ts'), 'utf8');
     const build = source.slice(source.indexOf('async function build('), source.indexOf('async function sign('));

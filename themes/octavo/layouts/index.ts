@@ -47,9 +47,10 @@ export const OCTAVO_LAYOUTS: PageLayout[] = [
   // Pages a publication adds.
   pageLayout({ id: 'home-publication', name: 'Home: publication', description: 'A topics strip, the latest stories in a lead group, more stories in rows, the contributors and a subscription.', category: 'home', tags: ['home', 'magazine', 'blog', 'news', 'publication'] }, (b) => [
     b.place('nav.topics'),
-    // The lead story's headline is the page's Heading 1; the second list starts after the six the lead group shows.
-    b.place('blog.posts', { heading: '', eyebrow: '', headingLevel: 'h1' }, { variant: { layout: 'lead' } }),
-    b.place('blog.posts', { heading: 'More to read', skip: 6 }, { variant: { layout: 'rows', tone: 'muted' } }),
+    // The lead story's headline is the page's Heading 1; the second list fetches twelve and starts after the six the lead
+    // group shows, and stays off the page until there are more than six.
+    b.place('blog.posts', { heading: '', eyebrow: '', headingLevel: 'h1', count: 6 }, { variant: { layout: 'lead' } }),
+    b.place('blog.posts', { heading: 'More to read', count: 12, skip: 6, hideWhenEmpty: true }, { variant: { layout: 'rows', tone: 'muted' } }),
     b.place('team.grid', {}),
     signupSection(b, { endpoint: '', accessKey: '' }, 'inverse')
   ]),

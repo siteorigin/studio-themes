@@ -164,13 +164,19 @@
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
 		align-content: center;
+		/* Placed in a narrow column (one side of a split), the section keeps the phone's single column whatever the
+		   screen: each size below that sets things side by side also asks for the section's own width. Measuring itself,
+		   it has no width of its own content, so in a host that sizes it by its content (a row) it keeps a phone's width,
+		   or the host's where that is narrower. */
+		container: features / inline-size;
+		min-inline-size: min(100%, 320px);
 	}
 	.features:where(.features--tone-inverse) {
 		--features-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	/* The Container part. Its split is how many of twelve columns the heading rail takes beside the rows (the index and
-	   the pinned layout), from desktop up. */
+	   the pinned layout), from desktop up when the section is at least 720px wide. */
 	.features__inner {
 		--features-split: 4;
 		display: flex;
@@ -272,7 +278,7 @@
 
 	/* ---- The index: a number, the title and tag, the summary, an arrow ---- */
 	:where(.features--layout-index) .features__grid {
-		container-type: inline-size;
+		container: features-rows / inline-size;
 	}
 	:where(.features--layout-index) .features__card {
 		display: grid;
@@ -482,65 +488,71 @@
 		max-width: 36em;
 	}
 	@media (min-width: 640px) {
-		/* Two cells across: the second of each pair takes a hairline on its start side. */
-		.features__grid:where(.features__grid--columns-2, .features__grid--columns-3, .features__grid--columns-4) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-		:where(.features__grid--columns-2, .features__grid--columns-3, .features__grid--columns-4) .features__card:where(:nth-child(2n + 1)) {
-			padding-inline-end: var(--so-space-lg);
-		}
-		:where(.features__grid--columns-2, .features__grid--columns-3, .features__grid--columns-4) .features__card:where(:nth-child(2n)) {
-			padding-inline-start: var(--so-space-lg);
-			border-inline-start: 1px solid var(--features-rule);
-		}
-		/* In a two-column grid an odd last cell takes the whole row, so no half-width rule closes the list. */
-		:where(.features__grid--columns-2) .features__card:where(:nth-child(2n + 1):last-child:not(:only-child)) {
-			grid-column: 1 / -1;
-			padding-inline-end: 0;
+		@container features (min-width: 480px) {
+			/* Two cells across: the second of each pair takes a hairline on its start side. */
+			.features__grid:where(.features__grid--columns-2, .features__grid--columns-3, .features__grid--columns-4) {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+			:where(.features__grid--columns-2, .features__grid--columns-3, .features__grid--columns-4) .features__card:where(:nth-child(2n + 1)) {
+				padding-inline-end: var(--so-space-lg);
+			}
+			:where(.features__grid--columns-2, .features__grid--columns-3, .features__grid--columns-4) .features__card:where(:nth-child(2n)) {
+				padding-inline-start: var(--so-space-lg);
+				border-inline-start: 1px solid var(--features-rule);
+			}
+			/* In a two-column grid an odd last cell takes the whole row, so no half-width rule closes the list. */
+			:where(.features__grid--columns-2) .features__card:where(:nth-child(2n + 1):last-child:not(:only-child)) {
+				grid-column: 1 / -1;
+				padding-inline-end: 0;
+			}
 		}
 	}
 	/* Three, six or nine cells go three across from a tablet, so none is left beside an empty half. */
 	@media (min-width: 768px) {
-		.features__grid:where(.features__grid--threes) {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-		:where(.features__grid--threes) .features__card:where(:nth-child(n)) {
-			padding-inline: var(--so-space-lg);
-			border-inline-start: 1px solid var(--features-rule);
-		}
-		:where(.features__grid--threes) .features__card:where(:nth-child(3n + 1)) {
-			padding-inline-start: 0;
-			border-inline-start: 0;
-		}
-		:where(.features__grid--threes) .features__card:where(:nth-child(3n)) {
-			padding-inline-end: 0;
+		@container features (min-width: 600px) {
+			.features__grid:where(.features__grid--threes) {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+			}
+			:where(.features__grid--threes) .features__card:where(:nth-child(n)) {
+				padding-inline: var(--so-space-lg);
+				border-inline-start: 1px solid var(--features-rule);
+			}
+			:where(.features__grid--threes) .features__card:where(:nth-child(3n + 1)) {
+				padding-inline-start: 0;
+				border-inline-start: 0;
+			}
+			:where(.features__grid--threes) .features__card:where(:nth-child(3n)) {
+				padding-inline-end: 0;
+			}
 		}
 	}
 	/* Across a row of cells the marks, titles, tags and texts each start on one line, whatever the others hold. */
 	@media (min-width: 640px) {
-		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__card {
-			display: grid;
-			grid-template-rows: subgrid;
-			grid-row: span 4;
-			grid-template-columns: minmax(0, 1fr);
-			justify-items: start;
-		}
-		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__mark {
-			grid-row: 1;
-		}
-		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__title {
-			grid-row: 2;
-		}
-		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__tag {
-			grid-row: 3;
-		}
-		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__more {
-			grid-row: 4;
+		@container features (min-width: 480px) {
+			:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__card {
+				display: grid;
+				grid-template-rows: subgrid;
+				grid-row: span 4;
+				grid-template-columns: minmax(0, 1fr);
+				justify-items: start;
+			}
+			:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__mark {
+				grid-row: 1;
+			}
+			:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__title {
+				grid-row: 2;
+			}
+			:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__tag {
+				grid-row: 3;
+			}
+			:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__more {
+				grid-row: 4;
+			}
 		}
 	}
 	/* The service rail can be set as wide as half the page. Keep each summary under its title
 	   until the actual row has room for the number, both columns and an optional picture. */
-	@container (min-width: 26rem) and (width < 38rem) {
+	@container features-rows (min-width: 26rem) and (width < 38rem) {
 		:where(.features--layout-index .features__grid--pictures) .features__card {
 			grid-template-columns: max-content minmax(0, 1fr) 5.5rem 1.5rem;
 			grid-template-areas:
@@ -549,13 +561,13 @@
 				'num more thumb arrow';
 		}
 	}
-	@container (min-width: 26rem) {
+	@container features-rows (min-width: 26rem) {
 		:where(.features__card) :global(.features__thumb) {
 			width: 5.5rem;
 			margin-block-start: 0;
 		}
 	}
-	@container (min-width: 38rem) {
+	@container features-rows (min-width: 38rem) {
 		:where(.features--layout-index) .features__card {
 			grid-template-columns: 2.75rem minmax(0, 1fr) minmax(0, 1.35fr) 1.5rem;
 			grid-template-rows: auto 1fr;
@@ -580,87 +592,91 @@
 		}
 	}
 	@media (min-width: 768px) {
-		:where(.features--layout-sticky-split) .features__card {
-			display: grid;
-			grid-template-columns: 3rem minmax(0, 1fr);
-			column-gap: var(--so-space-lg);
-			align-items: start;
-		}
-		:where(.features--layout-sticky-split) .features__mark {
-			grid-row: 1 / span 3;
-			grid-column: 1;
-			margin-block-end: 0;
-		}
-		:where(.features--layout-sticky-split) .features__mark--wide {
-			grid-row: auto;
-			grid-column: 1 / -1;
-			margin-block-end: var(--so-space-md);
-		}
-		:where(.features--layout-sticky-split) :is(.features__title, .features__tag, .features__more) {
-			grid-column: 2;
-		}
-		:where(.features--layout-sticky-split .features__card--wide) :is(.features__title, .features__tag, .features__more) {
-			grid-column: 1 / -1;
+		@container features (min-width: 480px) {
+			:where(.features--layout-sticky-split) .features__card {
+				display: grid;
+				grid-template-columns: 3rem minmax(0, 1fr);
+				column-gap: var(--so-space-lg);
+				align-items: start;
+			}
+			:where(.features--layout-sticky-split) .features__mark {
+				grid-row: 1 / span 3;
+				grid-column: 1;
+				margin-block-end: 0;
+			}
+			:where(.features--layout-sticky-split) .features__mark--wide {
+				grid-row: auto;
+				grid-column: 1 / -1;
+				margin-block-end: var(--so-space-md);
+			}
+			:where(.features--layout-sticky-split) :is(.features__title, .features__tag, .features__more) {
+				grid-column: 2;
+			}
+			:where(.features--layout-sticky-split .features__card--wide) :is(.features__title, .features__tag, .features__more) {
+				grid-column: 1 / -1;
+			}
 		}
 	}
 
 	/* From desktop the heading is a rail beside the rows, on the site's grid: the rail takes its share of twelve columns
 	   (four by default) rounded to whole columns, never all of them, and the rows start on the line after it. */
 	@media (min-width: 1024px) {
-		:where(.features--layout-index, .features--layout-sticky-split) .features__inner {
-			--features-columns: max(2, var(--so-grid-columns));
-			--features-span: round(max(1, min(var(--features-columns) - 1, var(--features-columns) * var(--features-split) / 12)), 1);
-			--features-line: calc(var(--features-span) + 1);
-			display: grid;
-			grid-template-columns: repeat(var(--features-columns), minmax(0, 1fr));
-			align-items: start;
-			column-gap: var(--so-grid-gutter);
-		}
-		:where(.features--layout-index, .features--layout-sticky-split) .features__intro {
-			grid-column: 1 / var(--features-line);
-		}
-		:where(.features--layout-index, .features--layout-sticky-split) .features__grid {
-			grid-column: var(--features-line) / -1;
-		}
-		/* With the heading cleared, the rows take the whole width. */
-		:where(.features--layout-index, .features--layout-sticky-split) .features__grid:where(:only-child) {
-			grid-column: 1 / -1;
-		}
-		/* The heading rides down its rail beside a long index or sticky split, so the rail is never a label over empty space. */
-		:where(.features--layout-index, .features--layout-sticky-split) .features__intro--pinned {
-			position: sticky;
-			inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
-		}
+		@container features (min-width: 720px) {
+			:where(.features--layout-index, .features--layout-sticky-split) .features__inner {
+				--features-columns: max(2, var(--so-grid-columns));
+				--features-span: round(max(1, min(var(--features-columns) - 1, var(--features-columns) * var(--features-split) / 12)), 1);
+				--features-line: calc(var(--features-span) + 1);
+				display: grid;
+				grid-template-columns: repeat(var(--features-columns), minmax(0, 1fr));
+				align-items: start;
+				column-gap: var(--so-grid-gutter);
+			}
+			:where(.features--layout-index, .features--layout-sticky-split) .features__intro {
+				grid-column: 1 / var(--features-line);
+			}
+			:where(.features--layout-index, .features--layout-sticky-split) .features__grid {
+				grid-column: var(--features-line) / -1;
+			}
+			/* With the heading cleared, the rows take the whole width. */
+			:where(.features--layout-index, .features--layout-sticky-split) .features__grid:where(:only-child) {
+				grid-column: 1 / -1;
+			}
+			/* The heading rides down its rail beside a long index or sticky split, so the rail is never a label over empty space. */
+			:where(.features--layout-index, .features--layout-sticky-split) .features__intro--pinned {
+				position: sticky;
+				inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
+			}
 
-		/* Three cells across in the default and the compact grid. */
-		.features__grid:where(.features__grid--columns-3) {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-		:where(.features__grid--columns-3) .features__card:where(:nth-child(n)) {
-			padding-inline: var(--so-space-lg);
-			border-inline-start: 1px solid var(--features-rule);
-		}
-		:where(.features__grid--columns-3) .features__card:where(:nth-child(3n + 1)) {
-			padding-inline-start: 0;
-			border-inline-start: 0;
-		}
-		:where(.features__grid--columns-3) .features__card:where(:nth-child(3n)) {
-			padding-inline-end: 0;
-		}
-		/* The compact grid runs four across when its cells come in fours. */
-		.features__grid:where(.features__grid--columns-4) {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
-		:where(.features__grid--columns-4) .features__card:where(:nth-child(n)) {
-			padding-inline: var(--so-space-lg);
-			border-inline-start: 1px solid var(--features-rule);
-		}
-		:where(.features__grid--columns-4) .features__card:where(:nth-child(4n + 1)) {
-			padding-inline-start: 0;
-			border-inline-start: 0;
-		}
-		:where(.features__grid--columns-4) .features__card:where(:nth-child(4n)) {
-			padding-inline-end: 0;
+			/* Three cells across in the default and the compact grid. */
+			.features__grid:where(.features__grid--columns-3) {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+			}
+			:where(.features__grid--columns-3) .features__card:where(:nth-child(n)) {
+				padding-inline: var(--so-space-lg);
+				border-inline-start: 1px solid var(--features-rule);
+			}
+			:where(.features__grid--columns-3) .features__card:where(:nth-child(3n + 1)) {
+				padding-inline-start: 0;
+				border-inline-start: 0;
+			}
+			:where(.features__grid--columns-3) .features__card:where(:nth-child(3n)) {
+				padding-inline-end: 0;
+			}
+			/* The compact grid runs four across when its cells come in fours. */
+			.features__grid:where(.features__grid--columns-4) {
+				grid-template-columns: repeat(4, minmax(0, 1fr));
+			}
+			:where(.features__grid--columns-4) .features__card:where(:nth-child(n)) {
+				padding-inline: var(--so-space-lg);
+				border-inline-start: 1px solid var(--features-rule);
+			}
+			:where(.features__grid--columns-4) .features__card:where(:nth-child(4n + 1)) {
+				padding-inline-start: 0;
+				border-inline-start: 0;
+			}
+			:where(.features__grid--columns-4) .features__card:where(:nth-child(4n)) {
+				padding-inline-end: 0;
+			}
 		}
 	}
 

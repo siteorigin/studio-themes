@@ -1,0 +1,29 @@
+{
+	"block.signup": {
+		"source": "69e7d493b231fe710ac4ae6eaa14c6c4c39b09e338647f1cda1fd4f4acfe4d00",
+		"reviewed": {
+			"eyebrow": "Only ever the eyebrow’s text. Whether there is an introduction decides where the messages stand.",
+			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it. Whether there is an introduction also decides where the messages stand.",
+			"lead": "Only ever the lead’s text. Whether there is an introduction decides where the messages stand.",
+			"submitLabel": "Only ever the button’s words, without the spaces around them. Left blank, the site’s own words stand in.",
+			"successMessage": "Only ever the words shown once the message is sent, without the spaces around them. Left blank, the site’s own words stand in.",
+			"errorMessage": "Only ever the words shown when sending fails, without the spaces around them. Left blank, the site’s own words stand in.",
+			"privacyNotice": "Only ever the notice’s text, under the questions. No part of the form’s sending reads it."
+		}
+	},
+	"contact.form": {
+		"source": "2b57b604616a896af0b3ccc6ac820812ad1c9724524ffa2153f810ad2670b0ed",
+		"reviewed": {
+			"eyebrow": "Only ever the eyebrow’s text. The opening is one snippet, drawn once in each layout.",
+			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it.",
+			"lead": "Only ever the lead’s text. The opening is one snippet, drawn once in each layout.",
+			"whatNext": "Only ever the paragraph beside the button, shown once the form is set up to send.",
+			"stepsHeading": "Only ever the heading’s text. Its level comes from the form’s heading level.",
+			"steps.title": "Steps with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"steps.text": "Steps with nothing to show are left out and the rest repeat in order. The words themselves are only shown.",
+			"contactsHeading": "Only ever the heading’s text, over the list beside the form or under it. Its level comes from the form’s heading level.",
+			"contacts.label": "The value and the link decide which rows show and where. The label’s length sets if a short row keeps to one line. The words are only shown.",
+			"fields.group": "Only ever the text of the small heading over a question, and whether there is one stops short questions pairing across it. A question’s key, choices and checks never read it."
+		}
+	}
+}

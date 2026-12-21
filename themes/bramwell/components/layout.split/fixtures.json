@@ -2616,5 +2616,91 @@
 				}
 			}
 		}
+	},
+	"narrow-service-index": {
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 5
+				}
+			}
+		},
+		"slots": {
+			"primary": [
+				{
+					"component": "features.grid",
+					"props": {
+						"eyebrow": "What we do",
+						"heading": "A much longer heading that runs over two or three lines on a phone, to show how the rail holds it",
+						"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+						"items": [
+							{
+								"id": "s1",
+								"icon": "compass",
+								"image": {
+									"assetId": null,
+									"alt": ""
+								},
+								"title": "Operating review for owner-managed businesses with between ten and forty people and more than one site",
+								"tag": "A tag that is rather long for its column, project",
+								"description": "A much longer description that runs to several lines on a phone, to show how a row holds more words than its defaults give. It includes a figure such as 1,250, a second clause and a long unbroken word: internationalisation.",
+								"linkLabel": "",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/a"
+								}
+							},
+							{
+								"id": "s2",
+								"icon": "ruler",
+								"image": {
+									"assetId": null,
+									"alt": ""
+								},
+								"title": "Pricing",
+								"tag": "",
+								"description": "Short.",
+								"linkLabel": "More",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/b"
+								}
+							},
+							{
+								"id": "s3",
+								"icon": "users",
+								"image": {
+									"assetId": null,
+									"alt": ""
+								},
+								"title": "Hiring and roles",
+								"tag": "Project",
+								"description": "Define what the next hire owns and how their work is handed over.",
+								"linkLabel": "Hiring and roles",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/c"
+								}
+							}
+						]
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Every engagement starts with a short call. The adviser who takes it is the one who does the work, and the written scope follows within a week.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "34em"
+						}
+					}
+				}
+			]
+		}
 	}
 }

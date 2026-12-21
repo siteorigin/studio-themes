@@ -453,7 +453,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           lead: 'A part can move from the saw to the inspection bench without leaving the site, which keeps the drawing, the revision and the person who knows it in one place.',
           // The manual items wait unused while the list is connected to the Capabilities collection below; they are
           // what the section shows if it is ever disconnected.
-          items: CAPABILITIES.map((c) => ({ icon: c.icon, title: c.title, tag: c.processes, description: c.excerpt, linkLabel: '', link: collectionLink('capabilities') }))
+          items: CAPABILITIES.map((c) => ({ icon: c.icon, title: c.title, tag: c.processes, description: c.excerpt, linkLabel: '', link: entry(c.id) }))
         });
         // The title is the row's link; the processes are its small print.
         connect(b, rows, { collectionId: 'capabilities', sort: [{ field: 'publishedAt', direction: 'asc' }] }, { title: 'title', tag: 'field.processes', description: 'excerpt', link: 'entryLink' });
@@ -464,7 +464,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             eyebrow: 'Technical resources',
             heading: 'Notes that make a drawing easier to quote',
             lead: 'What we need from a drawing package, the materials and finishes we run, and what an inspection report records.',
-            items: RESOURCES.map((r) => ({ pageLink: collectionLink('resources'), title: r.title, description: r.specSummary, group: '', meta: r.format }))
+            items: RESOURCES.map((r) => ({ pageLink: entry(r.id), title: r.title, description: r.specSummary, group: '', meta: r.format }))
           }
         );
         connect(b, resources, { collectionId: 'resources', sort: [{ field: 'publishedAt', direction: 'asc' }] }, { pageLink: 'entryLink', title: 'title', description: 'field.specSummary', meta: 'field.format' });

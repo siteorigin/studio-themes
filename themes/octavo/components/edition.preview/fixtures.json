@@ -1094,5 +1094,41 @@
 			"layout": "opening",
 			"ink": "second"
 		}
+	},
+	"opening-long-letter-note": {
+		"props": {
+			"promiseKicker": "A free weekly email",
+			"promise": "Useful things, sent on Fridays",
+			"promiseLead": "One small experiment a week, from the kitchen drawer to the household bills.",
+			"promiseLabel": "Get the Friday email",
+			"promiseLink": {
+				"type": "anchor",
+				"target": "signup"
+			},
+			"promiseImage": {
+				"assetId": "@media:airmail",
+				"alt": "Scissors, two keys, a tape measure and a folded letter spilling from an airmail envelope"
+			},
+			"eyebrow": "A Friday to read",
+			"issue": "No. 6",
+			"date": "December 4, 2026",
+			"heading": "Which of the eleven keys in the kitchen drawer opens the blue door at the back of the garden shed?",
+			"lead": "A drawer full of keys, a roll of paper tape, a borrowed marker pen and a wet Saturday afternoon spent trying every one of them in turn.",
+			"body": [
+				"There were eleven keys in the drawer and four doors in the house. I started with the shed because it was raining and the shed was the only door I could try sitting down.",
+				"By the fourth key I had a system: a strip of paper tape on each one that failed, with the door's name on it in capitals. By the ninth I had a list of keys that opened nothing at all.",
+				"Two of those turned out to belong to a bicycle we sold in 2019. The other one is still a mystery, and it has its own label now."
+			],
+			"actionLabel": "Read the whole letter",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions/keys"
+			},
+			"note": "I wrote this one at the kitchen table with the drawer still open. If you have a key you cannot place, reply and tell me where it lives now."
+		},
+		"variants": {
+			"layout": "opening",
+			"ink": "third"
+		}
 	}
 }

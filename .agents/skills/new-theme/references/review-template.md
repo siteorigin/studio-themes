@@ -12,9 +12,14 @@ good; a changed decision is edited in place with the round that changed it. An e
 several IDs (a slot they all offer, a composition kept fixed) is written once here, naming the IDs it governs,
 and their Progress rows point to it.
 
-| ID | Decision: role, value, what the reader gains | From | Synthesis | Where it lives | Check |
-|---|---|---|---|---|---|
-| {D1} | {A standfirst reads as one block with its heading: 55 to 70 characters and at least half the heading's measure, so the eye drops straight from one to the other} | {A2, or round 1, 1.3} | {synthesized from 6 editorial front pages at 1280: 560 to 680 px} | {tokens.ts container.reading; HeroCentered.svelte} | {measure.mjs widths on every kit's home, 1280 and 768, or "review only"} |
+Kind says what Gate A2 approves. A `usage map` row is a rule of the map: a relation between values every page keeps.
+Changing one after A2 reopens A2, as a changed token, font, base CSS, contrast pair or default motion does. A
+`component` row is a decision about one component or family, which later rounds may change without reopening it. A
+row with no Kind counts as `usage map`.
+
+| ID | Decision: role, value, what the reader gains | Kind | From | Synthesis | Where it lives | Check |
+|---|---|---|---|---|---|---|
+| {D1} | {A standfirst reads as one block with its heading: 55 to 70 characters and at least half the heading's measure, so the eye drops straight from one to the other} | {usage map, or component} | {A2, or round 1, 1.3} | {synthesized from 6 editorial front pages at 1280: 560 to 680 px} | {tokens.ts container.reading; HeroCentered.svelte} | {measure.mjs widths on every kit's home, 1280 and 768, or "review only"} |
 
 ## Round {N}: {gate}, {date}, {commit}
 

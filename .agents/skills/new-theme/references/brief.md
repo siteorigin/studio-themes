@@ -102,7 +102,9 @@ Local rubric target 8 when scored.
 
 Every ID in `components/order.json` and every kit the pack ships appears in a row. Mark each
 owner-editing result as checked, excluded with its reason or limited by Studio with the issue that
-tracks it. Record gate decisions as pending, approved or reopened with the reason. Preserve under-bar outcomes,
+tracks it. Record gate decisions as pending, approved or reopened with the reason. Progress is the only section a
+run may change without reopening A1. Any other change to the brief after A1, however small, takes the run back to
+A1 at its next gate. Preserve under-bar outcomes,
 send-backs, owner exceptions and unjudged cases. Amend Progress after the referenced commit exists.
 Keep lasting evidence in words, file paths and commands. Disposable paths alone cannot survive a new
 worktree. Track later changes to the design in [the review record](review-template.md).

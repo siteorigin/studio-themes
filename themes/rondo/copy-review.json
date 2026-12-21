@@ -1,0 +1,24 @@
+{
+	"contact.form": {
+		"source": "cac3b3bc9b49769ce1becdd82b926f754dc5450b8f9f8ac41579f81d2a21371e",
+		"reviewed": {
+			"eyebrow": "Only ever the eyebrow’s text. The opening is one snippet, drawn either in the rail or across the page, never both.",
+			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it. It also sets the level of the heading over the direct route.",
+			"lead": "Only ever the lead’s text. The opening is one snippet, drawn either in the rail or across the page, never both.",
+			"details.label": "Rows with nothing to show are left out and the rest repeat in order. The first row with a value and a link is offered again when sending fails, its label with it. The link has its own field, so the words are only shown.",
+			"details.value": "Rows with nothing to show are left out and the rest repeat in order. The first value with a link can be offered again where the form cannot send, and is when sending fails. The link has its own field, so the words are only shown.",
+			"actionNote": "Only ever the note beside the button. While the form cannot send, it moves under the other ways to write, if any are listed."
+		}
+	},
+	"hero.marks": {
+		"source": "d89d999439ed3cfeb46c4b8b2d0673f16af3e8c8cebcb6e70971e9f12c5b409a",
+		"reviewed": {
+			"heading": "The heading's words. Their length and longest word only choose a smaller size, so a long one holds its column.",
+			"marks.label": "The mark's name, read out as the name of the link around its artwork, or the artwork's own description when it is blank. With neither, the artwork is shown without its link.",
+			"marks.image": "The artwork itself. A mark without one is left out of the published page, and its description names the link when the mark has no name.",
+			"image": "The picture itself. Its file type and shape only decide whether it is shown whole or fills its frame, how tall that frame is and which size of it is loaded.",
+			"note": "The line's words, shown as text in the strip, or under the heading when the picture is the last step.",
+			"actionLabel": "The link's visible words. Where it goes is a field of its own."
+		}
+	}
+}

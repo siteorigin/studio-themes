@@ -27,6 +27,8 @@
  * The SvelteKit project lives in `.tmp/showcase/` and keeps its node_modules between runs; the first run installs
  * the Studio template's locked dependencies (network needed once).
  */
+// First, so it reads Studio's commit before any Studio module loads.
+import { STUDIO_AT_START } from './showcase-start';
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, watch, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -40,6 +42,7 @@ import { renderSiteIcons } from '@builder/main/project/image-variants';
 import { THEMES } from '../themes/index';
 import { releaseOf } from '../shared/release';
 import { sampleSiteName } from '../shared/sample-name';
+import { REVISION_FILE, studioHead, newestChange, rendererDigest, rendererNewestChange, themeTreeDigest, type ShowcaseStamp } from '../shared/run-state-tree';
 import { firstFixture, openingFixture, showcasePages, showcaseState } from './showcase-state';
 
 const root = process.cwd();
@@ -89,10 +92,18 @@ if (args.includes('--watch')) {
 }
 
 async function generate(): Promise<void> {
+// The revision this run renders. The theme's modules loaded when this process started (each --watch regeneration is a
+// process of its own), so a file changed since then, or a tree that moves while it generates, makes the stamp say so,
+// and a gate packet refuses the preview until the next regeneration.
+const treeBefore = themeTreeDigest(root, THEME);
 const templateDir = join(root, 'studio', 'templates', 'sveltekit-brochure', 'files');
+
+/** Every file this run wrote or left as it was, so a regeneration can remove what it no longer makes. */
+const written = new Set<string>();
 
 /** Writes a file unless it already holds exactly these bytes, so a running dev server reloads only what changed. */
 function put(path: string, data: string | Uint8Array): void {
+  written.add(path);
   if (existsSync(path)) {
     const now = readFileSync(path);
     if (now.equals(typeof data === 'string' ? Buffer.from(data) : Buffer.from(data))) return;
@@ -131,6 +142,17 @@ function writeProject(state: ProjectState, files: Map<string, string>, releases:
   }
 }
 
+function removeUnwritten(dir: string, keep: string): void {
+  if (!existsSync(dir)) return;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      removeUnwritten(path, keep);
+      if (!readdirSync(path).length) rmSync(path, { recursive: true, force: true });
+    } else if (!written.has(path) && path !== keep) rmSync(path, { force: true });
+  }
+}
+
 const releases = await Promise.all(THEMES.map((t) => releaseOf(t, root)));
 const registered = releases.map((r) => r.pack);
 registerPacks(registered);
@@ -143,6 +165,31 @@ writeProject(state, files, releases);
 setSiteIconRenderer(async (data, mime, icons, opts) => ({ ok: true, icons: await renderSiteIcons(data, mime, icons, opts) }));
 const made = await new SiteIconMaker().make(out, state, 60_000);
 for (const [rel, bytes] of made.files ?? []) put(join(out, rel.startsWith('static/') ? rel : `static/${rel}`), bytes);
+// A regeneration under --watch keeps the files that didn't change, and removes what the site no longer has (a page
+// deleted or renamed), so the server never serves a route the stamp's revision doesn't make. The stamp comes last.
+if (SYNC) for (const dir of ['src', 'static']) removeUnwritten(join(out, dir), join(out, 'static', REVISION_FILE));
+// Which revision of the theme this site shows, for a new-theme gate packet: it refuses a preview serving another
+// (shared/run-state-tree.ts). Rewritten on every regeneration, so a --watch server keeps it current.
+const treeAfter = themeTreeDigest(root, THEME);
+const stamp: ShowcaseStamp = {
+  theme: THEME,
+  starter: STARTER ?? null,
+  // The variation the site is drawn in, as the generated site records it: the one asked for, else the kit's own, and
+  // none for --no-variation, so a kit drawn in its own look and unvaried never share a stamp.
+  variation: state.tokens.variation?.id ?? null,
+  tree: treeAfter === treeBefore && newestChange(root, THEME) < performance.timeOrigin ? treeAfter : 'changed while generating',
+  renderer: rendererStamp(),
+  mix: MIX ?? null,
+  kits: (releases.find((r) => r.pack.id === THEME)!.pack.siteKits ?? []).map((k) => k.id),
+};
+put(join(out, 'static', REVISION_FILE), JSON.stringify(stamp) + '\n');
+
+/** The renderer's digest, read after generating; or why it can't stand for what this process loaded. */
+function rendererStamp(): string {
+  const digest = rendererDigest(root, MIX ?? []);
+  const moved = studioHead(root) !== STUDIO_AT_START || rendererNewestChange(root, MIX ?? []) >= performance.timeOrigin;
+  return moved ? 'changed while generating' : digest;
+}
 const pages = state.site.pageOrder.map((id) => state.pages[id]);
 console.log(`Generated ${pages.length} pages (${pages.map((p) => `${p.title}: ${p.rootIds.length}`).join(', ')}) in ${out}`);
 

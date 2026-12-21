@@ -24,6 +24,7 @@ import { RELEASE_KEY_ID, TEST_KEY_ID, checkedManifests, difference, installed, p
 import { catalogueOffers, offersProblem, releaseCovers, releaseOffers, type ReleaseOffers } from '../shared/release-offers';
 import { webp } from './helpers/sharp-stand-in';
 import { placementProblems, stopsSigning, themeAttestations } from '../shared/static-html';
+import { readCopyReview } from '../shared/copy-check';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
@@ -54,6 +55,8 @@ const TEST_KEY_FINGERPRINT = '5c6b07424cdc0a1c';
 
 /** Foundation's components attested for plain HTML, and the reviewed baseline its release is signed against. */
 const attestations = themeAttestations(theme.id, process.cwd());
+/** The uses of Foundation's declared copy recorded as read (shared/copy-check.ts), which its release is signed against. */
+const copy = readCopyReview(theme.id, process.cwd());
 
 /** Foundation's release built afresh, attesting what its declaration does, signed with `key` and written as a `.sopack`. */
 async function build(key = testKey()) {
@@ -132,16 +135,51 @@ describe('a signed release', () => {
     const { dir, digest, version } = await build();
     const passes = [{ dir, digest }];
     const reviewed = await attestations.reviewed();
-    const [manifest] = await checkedManifests(passes, attestations);
+    const [manifest] = await checkedManifests(passes, attestations, copy);
     expect(manifest.equals(readFileSync(join(dir, PACK_MANIFEST)))).toBe(true);
     // A changed attestation, and a new one, stop it before anything is signed.
     const baseline = (rows: typeof reviewed) => ({ ...attestations, reviewed: async () => rows, baseline: 'themes/foundation/static-html.json' });
     const changed = { ...reviewed, 'hero.split': { ...reviewed['hero.split'], shipped: reviewed['hero.centered'].shipped } };
-    await expect(checkedManifests(passes, baseline(changed))).rejects.toThrow(/^pass 1: .*hero\.split changed its shipped since it was reviewed/);
+    await expect(checkedManifests(passes, baseline(changed), copy)).rejects.toThrow(/^pass 1: .*hero\.split changed its shipped since it was reviewed/);
     const { 'logos.strip': _, ...older } = reviewed;
-    await expect(checkedManifests(passes, baseline(older))).rejects.toThrow(/logos\.strip is attested as ticker, and the baseline holds no review of it/);
+    await expect(checkedManifests(passes, baseline(older), copy)).rejects.toThrow(/logos\.strip is attested as ticker, and the baseline holds no review of it/);
+    // So does a pass whose own manifest uses declared copy as something else: each pass's signed bytes are what is
+    // read, its declarations and its Svelte, not the checkout's.
+    type Manifest = { components: Array<{ componentId: string; source?: string; copyFields?: string[] }> };
+    const pass = (edit: (manifest: Manifest) => void) => {
+      const own = temp('so-sopack-copy-');
+      const manifest = JSON.parse(readFileSync(join(dir, PACK_MANIFEST), 'utf8')) as Manifest;
+      edit(manifest);
+      const bytes = Buffer.from(JSON.stringify(manifest));
+      writeFileSync(join(own, PACK_MANIFEST), bytes);
+      return [...passes, { dir: own, digest: createHash('sha256').update(bytes).digest('hex') }];
+    };
+    const named = pass((m) => {
+      const video = m.components.find((c) => c.componentId === 'block.video')!;
+      const shown = '<figcaption data-so-text=';
+      expect(video.source).toContain(shown);
+      video.source = video.source!.replace(shown, '<figcaption id={caption} data-so-text=');
+    });
+    await expect(checkedManifests(named, attestations, copy)).rejects.toThrow(
+      /^pass 2: its copy fields are not what its components show as copy:\n {4}foundation \/ block\.video \/ caption: “caption” at line \d+ is the id attribute of <figcaption>\. A copy field never does this/
+    );
+    // A single pass is read the same way.
+    await expect(checkedManifests(named.slice(1), attestations, copy)).rejects.toThrow(/^pass 1: its copy fields are not what its components show as copy:\n {4}foundation \/ block\.video \/ caption: /);
+    // …and a use nobody has read, as much as a conflict: the caption shown in a landmark list, in a source the first
+    // report never read.
+    const unread = pass((m) => {
+      const video = m.components.find((c) => c.componentId === 'block.video')!;
+      video.source = video.source!.replace('>{caption}</figcaption>', '><ul role="list"><li>{caption}</li></ul></figcaption>');
+    });
+    await expect(checkedManifests(unread.slice(1), attestations, copy)).rejects.toThrow(
+      /^pass 1: its copy fields are not what its components show as copy:\n {4}foundation \/ block\.video \/ caption: .*Nothing in themes\/foundation\/copy-review\.json records it as reviewed/
+    );
+    const declared = pass((m) => m.components.find((c) => c.componentId === 'faq.list')!.copyFields!.push('startOpen'));
+    await expect(checkedManifests(declared, attestations, copy)).rejects.toThrow(
+      /^pass 2: its copy fields are not what its components show as copy:\n {4}foundation \/ faq\.list \/ startOpen: .* A copy field never does this/
+    );
     // So does a second pass that differs from the first, however its digest was recorded.
-    await expect(checkedManifests([...passes, { dir, digest: '0'.repeat(64) }], attestations)).rejects.toThrow(/pass 2's release changed after it was built/);
+    await expect(checkedManifests([...passes, { dir, digest: '0'.repeat(64) }], attestations, copy)).rejects.toThrow(/pass 2's release changed after it was built/);
     // Signed with what was checked, whatever is on disk by then, it installs and passes Studio's check.
     writeFileSync(join(dir, PACK_MANIFEST), '{}');
     const packed = await signedRelease(dir, theme.id, testKey(), manifest, version);

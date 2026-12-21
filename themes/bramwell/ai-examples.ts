@@ -76,16 +76,16 @@ export const BRAMWELL_EXAMPLES: AiExample[] = [
     id: 'features-service-index',
     componentId: 'features.grid',
     keywords: ['services', 'practice', 'areas', 'capabilities', 'offer', 'what', 'we', 'do', 'index', 'list', 'site', 'website'],
-    description: 'A numbered index of services, each row linking to a page of its own',
+    description: 'A numbered index of services, each title linking to the page that describes them',
     variant: 'index',
     props: {
       eyebrow: 'Practice areas',
-      heading: 'Four areas, each with its own page',
-      lead: 'Every page says what we do, who we act for and how we usually begin.',
+      heading: 'Three areas of law',
+      lead: 'Each area says what we do, who we act for and how we usually begin.',
       items: [
-        { icon: 'house', title: 'Property and tenancy', description: 'Buying or selling a home, leases, and disagreements between landlords and tenants.', linkLabel: 'Property and tenancy', link: '/practice-areas/' },
-        { icon: 'briefcase', title: 'Employment', description: 'Contracts, changes to terms and disagreements at work, for employees and small employers.', linkLabel: 'Employment', link: '/practice-areas/' },
-        { icon: 'file-text', title: 'Wills and estates', description: 'Planning ahead with a will or a power of attorney, and practical help with an estate.', linkLabel: 'Wills and estates', link: '/practice-areas/' }
+        { icon: 'house', title: 'Property and tenancy', description: 'Buying or selling a home, leases, and disagreements between landlords and tenants.', linkLabel: '', link: '/practice-areas/' },
+        { icon: 'briefcase', title: 'Employment', description: 'Contracts, changes to terms and disagreements at work, for employees and small employers.', linkLabel: '', link: '/practice-areas/' },
+        { icon: 'file-text', title: 'Wills and estates', description: 'Planning ahead with a will or a power of attorney, and practical help with an estate.', linkLabel: '', link: '/practice-areas/' }
       ]
     }
   },

@@ -107,6 +107,29 @@ scheme.
 - The podcast's notes page says plainly that the show is in no listening app, and its feed link that it has no audio.
 - Topics, contributors, guests and books are real collections, and every link to one goes to its archive or page.
 
+## Front pages
+
+A publication's Home is a bounded, curated front page, not an index (#288). Changing what leads never shows a story
+twice. Every story need not stay on Home: the topics bar, each topic's archive and All stories reach the rest.
+
+- Field Notes Home is a lead group of the first seven of Articles, then Streets and Rooms of the stories it leaves out.
+  Each topic section reads up to 24 of Articles in the same order, skips the seven and shows up to three filed first
+  under its topic. With the kit's eleven stories, any one story moved to the top leaves every story on Home. After a
+  second promotion a story from Objects, which has no section, can fall to eighth. It then leaves Home and stays on
+  Objects and page 2 of All stories.
+- A story leads by being put first in Articles through the assistant, or, while Articles keeps date order, by having
+  the newest date. Content has no control for the collection's own order.
+- These settings must agree: the lead group's count (`FRONT`) is each topic section's skip, so change them together.
+  A story goes to the section of its first category. A topic section names its category by label (Then only this
+  topic), so a rename that changes more than letter case empties the section until the new name is given there. In
+  Edit the section says why, while any story is left after the skip. Each topic section reads at most 24 stories,
+  `blog.posts`'s maximum.
+- Mara Linden's Also by leaves out the featured book by its link. Featuring another book means choosing it in both
+  `book.feature` and Also by.
+- The site's Markdown copy can't follow `blog.posts`'s own selection. It leaves out the stories of a topic section, and
+  of a list that skips some, keeping its heading and links ([Studio gaps](../../docs/studio-gaps.md)). The Home:
+  publication layout's More to read keeps only its kicker and heading there.
+
 ## How it differs
 
 - **Foundation**: an airy serif business site; Octavo is sans-led, inked, square, and opens on a story.

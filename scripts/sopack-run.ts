@@ -8,10 +8,11 @@ import { basename, dirname, join } from 'node:path';
 import type { AuthoredPack, PackManifest } from '@catalogue/pack';
 import { PUBLISHED_THEMES } from '../themes/index';
 import { stageRelease } from '../shared/build';
-import { releaseFailure } from '../shared/release';
+import { packOf, releaseFailure } from '../shared/release';
 import { releaseProblems, siteThemeProblems } from '../shared/builder-requirements';
 import { checkedManifests, difference, signedRelease, signingKey, type Packed, type SigningKey } from '../shared/sopack';
 import { themeAttestations } from '../shared/static-html';
+import { copyReport, copyReviewProblems, readCopyReview } from '../shared/copy-check';
 import { CAPTURES_INDEX, COVERS_INDEX } from '@builder-scripts/packs/previews';
 import { offersProblem, releaseCovers, releaseOffers, releaseRenders } from '../shared/release-offers';
 import { atCommitTime } from '../shared/commit-time';
@@ -108,11 +109,13 @@ const picturesDir = (dir: string) => join(dir, 'pass-1-pictures');
 
 /** Build `theme`'s release (twice, with `--reproducible`) into `.tmp/sopack/<id>/`. */
 async function build(theme: AuthoredPack): Promise<void> {
-  // What Studio's own release build checks, and the components and layouts it asks a site's theme for.
+  // What Studio's own release build checks, the components and layouts it asks a site's theme for, and the copy its
+  // components declare for a Copy Editor (checked again on what is signed).
   const dir = join(work, theme.id);
   // An earlier build is gone before anything else, so a build that fails leaves nothing behind to sign.
   rmSync(dir, { recursive: true, force: true });
-  const problems = [...(await releaseProblems(theme, root)), ...(await siteThemeProblems(theme))];
+  const copy = copyReviewProblems(copyReport(theme.id, packOf(theme, root).pack.components, readCopyReview(theme.id, root)));
+  const problems = [...(await releaseProblems(theme, root)), ...(await siteThemeProblems(theme)), ...copy];
   if (problems.length) throw new Error(`not ready to publish:\n    ${problems.join('\n    ')}`);
   const from = source();
   const passes = reproducible ? 2 : 1;
@@ -131,9 +134,10 @@ async function build(theme: AuthoredPack): Promise<void> {
     return { first: first!, digests };
   });
   // A new site from each of its kits, made from the release just staged as the app loads it, starts with no error in
-  // Studio's Project health: nothing is recorded as built, so nothing is signed, while one does.
+  // Studio's Project health, and no warning about its headings or layout: nothing is recorded as built, so nothing is
+  // signed, while one does.
   const health = await releaseKitHealthProblems(passDir(dir, 1, theme.id), dirname(passDir(dir, 1, theme.id)));
-  if (health.length) throw new Error(`a new site from its kits starts with errors in Project health:\n    ${health.join('\n    ')}`);
+  if (health.length) throw new Error(`a new site from its kits starts with problems in Project health:\n    ${health.join('\n    ')}`);
   const { pack } = first.release;
   const built: Built = { id: pack.id, name: pack.name, version: pack.version, passes, digests, source: from };
   // Each of its kits built as the production website Studio's Export files builds, from the release just staged:
@@ -157,10 +161,11 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
     throw new Error(`it was built from ${at(built.source)}, and this is ${at(now)}: build it again here.`);
   if (key.production && (now.dirty || !now.commit)) throw new Error(`the release key signs only a clean commit, and this is ${at(now)}.`);
   if (reproducible && built.passes < 2) throw new Error('it was built once, so there is nothing to compare: build it with --build-only --reproducible.');
-  // Every pass is checked before any is signed: a release changed since it was built, or one that attests components
-  // for plain HTML other than the reviewed baseline in this checkout, is never signed at all.
+  // Every pass is checked before any is signed: a release changed since it was built, one that attests components
+  // for plain HTML other than the reviewed baseline in this checkout, or one that declares copy its components do not
+  // show only as copy and this checkout has not recorded as read, is never signed at all.
   const releases = built.digests.map((digest, i) => ({ dir: passDir(dir, i + 1, built.id), digest }));
-  const manifests = await checkedManifests(releases, attestationsOf(theme));
+  const manifests = await checkedManifests(releases, attestationsOf(theme), readCopyReview(theme.id, root));
   const packs: { packed: Packed; dir: string }[] = [];
   for (const [i, { dir: release }] of releases.entries()) {
     try {

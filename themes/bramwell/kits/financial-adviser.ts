@@ -27,7 +27,7 @@ import { privacyNotice, privacyPage } from './privacy';
 import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
-import { connect, entry, known } from './entries';
+import { connect, entry, keptRows, known } from './entries';
 
 const NO_LINK = { type: 'none', target: '' };
 
@@ -73,6 +73,94 @@ function theSameTable(b: ContentBuilder): string[] {
     ])
   ];
 }
+
+/** The services: the collection's entries, and the rows Home's list of them keeps for when it is disconnected. */
+const SERVICES = [
+  known('en_retirement', {
+    title: 'Retirement and later-life planning',
+    slug: 'retirement-planning',
+    draft: false,
+    publishedAt: '2026-06-03',
+    excerpt: 'Working out whether what you have will support the life you want, and how and when to draw on it.',
+    values: {
+      object: sampleRef('clock-cosy'),
+      decideNow: 'What does a year cost you?',
+      decideYear: 'When would you like to stop?',
+      decideLater: 'Which savings go first?',
+      decideWait: 'The house.',
+      suitedTo: 'People within a few years of retiring, and people already retired',
+      covers: 'Reviewing what you have, planning income, deciding when and how to draw on pensions and savings, planning for care',
+      firstStep: 'A conversation about when you would like to stop work and what a good retirement looks like to you'
+    },
+    body: [
+      'Retirement is the point at which saving turns into spending, and the decisions that follow are hard to reverse. We help you see the whole picture before you make them.',
+      '## Where you stand',
+      'We bring together what you have, from pensions to savings to property, and what you expect to spend, including the things that are easy to forget: help for children, a car, a roof. We show you the picture in one page.',
+      '## Income in retirement',
+      'There is more than one way to draw an income, and each makes a different trade between flexibility, certainty and what is left for others. We set out the options and the reasons for the one we recommend, and we say what could make it wrong.',
+      '## Timing',
+      'When you stop work, and when you start drawing different pots, matters. We help you work out the order, and what to do if your plans change.',
+      '## Later life',
+      'We help you think ahead about care, about who may need to act for you, and about what you want your family to know, so that decisions are made with you rather than for you.'
+    ].join('\n\n')
+  }),
+  known('en_family', {
+    title: 'Planning around a family change',
+    slug: 'family-change-planning',
+    draft: false,
+    publishedAt: '2026-06-02',
+    excerpt: 'Working out which financial decisions need attention now and which can wait, at a pace you can manage.',
+    values: {
+      object: sampleRef('coat-rail'),
+      decideNow: 'Who depends on you?',
+      decideYear: 'Is there a bill with a date on it?',
+      decideLater: 'Whose name should be in the will?',
+      decideWait: 'Moving.',
+      suitedTo: 'Families dealing with a change: a marriage, a separation, a new child, an inheritance or a bereavement',
+      covers: 'Working out what the change means for income and commitments, protecting the people who depend on you, setting priorities',
+      firstStep: 'A conversation about what has changed and what feels most pressing'
+    },
+    body: [
+      'Big changes in a family arrive with decisions about money attached, often when it is hardest to think about them. Our job is to separate what needs deciding now from what can wait.',
+      '## What has changed',
+      'We start with the facts: who depends on you, what has changed in your income and commitments, and what is time-limited. We write it down so that you have something to refer back to.',
+      '## Protecting the people who rely on you',
+      'We help you think through what would happen to the people who depend on you if your circumstances changed again, and what, if anything, you would want in place.',
+      '## Setting priorities',
+      'There is rarely enough money for everything at once. We help you rank what matters, decide the order and agree what can safely be postponed.',
+      '## At your pace',
+      'Some changes, such as a bereavement, are not the moment for large decisions. We will tell you honestly which ones can wait, and we will be there when you are ready.'
+    ].join('\n\n')
+  }),
+  known('en_owners', {
+    title: 'Planning for owner-managed businesses',
+    slug: 'business-owner-planning',
+    draft: false,
+    publishedAt: '2026-06-01',
+    excerpt: 'Personal financial planning for people who own a company or partnership, including taking income and planning for a sale or step back.',
+    values: {
+      object: sampleRef('sign-half-painted'),
+      decideNow: 'What if the firm stopped paying you?',
+      decideYear: 'What have you and your partners agreed?',
+      decideLater: 'Who would buy it?',
+      decideWait: 'What to do on the first Monday.',
+      suitedTo: 'Owners of small companies and partnerships',
+      covers: 'Separating business and personal finances, planning how to take income, preparing for a sale, a succession or stepping back',
+      firstStep: 'A conversation about how the business pays you, and what you want from it in the next few years'
+    },
+    body: [
+      'For many owners the business is both the income and the main asset, and personal planning gets postponed until it is crowded out. We help you plan for yourself as well as for the business.',
+      '## Separating the business from your own finances',
+      'We look at how you take income from the business, what you would need if you stopped, and what would happen to your family’s finances if you could not work. The answers often point to simple changes.',
+      '## Taking income',
+      'There is more than one way to take money out of a business, and each has consequences. We set them side by side and, where it matters, work alongside your accountant.',
+      '## Planning for the future of the business',
+      'Selling, passing the business on or stepping back takes years of preparation. We help you decide what you would like to happen, work out what that would mean for your own plan and think about when to start.',
+      '## Working with your other advisers',
+      'We do not replace your accountant or your lawyer. We work with them, with your permission, so that advice points the same way.'
+    ].join('\n\n')
+  })
+];
 
 export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
   {
@@ -122,7 +210,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           b,
           b.place(
             'features.grid',
-            { eyebrow: '', heading: 'Three areas of planning', lead: 'Each service has its own page: who it suits, what it covers and how we usually begin.' },
+            { eyebrow: '', heading: 'Three areas of planning', lead: 'Each service has its own page: who it suits, what it covers and how we usually begin.', items: keptRows(SERVICES, 'desc', { en_retirement: 'clock', en_family: 'users', en_owners: 'building-2' }) },
             { variant: { layout: 'sticky-split' } }
           ),
           { collectionId: 'services', sort: [{ field: 'publishedAt', direction: 'desc' }] },
@@ -370,92 +458,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
         entryLayout: 'financial-adviser-service-entry',
         archiveLayout: 'financial-adviser-service-archive',
         inMenu: true,
-        entries: [
-          known('en_retirement', {
-            title: 'Retirement and later-life planning',
-            slug: 'retirement-planning',
-            draft: false,
-            publishedAt: '2026-06-03',
-            excerpt: 'Working out whether what you have will support the life you want, and how and when to draw on it.',
-            values: {
-              object: sampleRef('clock-cosy'),
-              decideNow: 'What does a year cost you?',
-              decideYear: 'When would you like to stop?',
-              decideLater: 'Which savings go first?',
-              decideWait: 'The house.',
-              suitedTo: 'People within a few years of retiring, and people already retired',
-              covers: 'Reviewing what you have, planning income, deciding when and how to draw on pensions and savings, planning for care',
-              firstStep: 'A conversation about when you would like to stop work and what a good retirement looks like to you'
-            },
-            body: [
-              'Retirement is the point at which saving turns into spending, and the decisions that follow are hard to reverse. We help you see the whole picture before you make them.',
-              '## Where you stand',
-              'We bring together what you have, from pensions to savings to property, and what you expect to spend, including the things that are easy to forget: help for children, a car, a roof. We show you the picture in one page.',
-              '## Income in retirement',
-              'There is more than one way to draw an income, and each makes a different trade between flexibility, certainty and what is left for others. We set out the options and the reasons for the one we recommend, and we say what could make it wrong.',
-              '## Timing',
-              'When you stop work, and when you start drawing different pots, matters. We help you work out the order, and what to do if your plans change.',
-              '## Later life',
-              'We help you think ahead about care, about who may need to act for you, and about what you want your family to know, so that decisions are made with you rather than for you.'
-            ].join('\n\n')
-          }),
-          known('en_family', {
-            title: 'Planning around a family change',
-            slug: 'family-change-planning',
-            draft: false,
-            publishedAt: '2026-06-02',
-            excerpt: 'Working out which financial decisions need attention now and which can wait, at a pace you can manage.',
-            values: {
-              object: sampleRef('coat-rail'),
-              decideNow: 'Who depends on you?',
-              decideYear: 'Is there a bill with a date on it?',
-              decideLater: 'Whose name should be in the will?',
-              decideWait: 'Moving.',
-              suitedTo: 'Families dealing with a change: a marriage, a separation, a new child, an inheritance or a bereavement',
-              covers: 'Working out what the change means for income and commitments, protecting the people who depend on you, setting priorities',
-              firstStep: 'A conversation about what has changed and what feels most pressing'
-            },
-            body: [
-              'Big changes in a family arrive with decisions about money attached, often when it is hardest to think about them. Our job is to separate what needs deciding now from what can wait.',
-              '## What has changed',
-              'We start with the facts: who depends on you, what has changed in your income and commitments, and what is time-limited. We write it down so that you have something to refer back to.',
-              '## Protecting the people who rely on you',
-              'We help you think through what would happen to the people who depend on you if your circumstances changed again, and what, if anything, you would want in place.',
-              '## Setting priorities',
-              'There is rarely enough money for everything at once. We help you rank what matters, decide the order and agree what can safely be postponed.',
-              '## At your pace',
-              'Some changes, such as a bereavement, are not the moment for large decisions. We will tell you honestly which ones can wait, and we will be there when you are ready.'
-            ].join('\n\n')
-          }),
-          known('en_owners', {
-            title: 'Planning for owner-managed businesses',
-            slug: 'business-owner-planning',
-            draft: false,
-            publishedAt: '2026-06-01',
-            excerpt: 'Personal financial planning for people who own a company or partnership, including taking income and planning for a sale or step back.',
-            values: {
-              object: sampleRef('sign-half-painted'),
-              decideNow: 'What if the firm stopped paying you?',
-              decideYear: 'What have you and your partners agreed?',
-              decideLater: 'Who would buy it?',
-              decideWait: 'What to do on the first Monday.',
-              suitedTo: 'Owners of small companies and partnerships',
-              covers: 'Separating business and personal finances, planning how to take income, preparing for a sale, a succession or stepping back',
-              firstStep: 'A conversation about how the business pays you, and what you want from it in the next few years'
-            },
-            body: [
-              'For many owners the business is both the income and the main asset, and personal planning gets postponed until it is crowded out. We help you plan for yourself as well as for the business.',
-              '## Separating the business from your own finances',
-              'We look at how you take income from the business, what you would need if you stopped, and what would happen to your family’s finances if you could not work. The answers often point to simple changes.',
-              '## Taking income',
-              'There is more than one way to take money out of a business, and each has consequences. We set them side by side and, where it matters, work alongside your accountant.',
-              '## Planning for the future of the business',
-              'Selling, passing the business on or stepping back takes years of preparation. We help you decide what you would like to happen, work out what that would mean for your own plan and think about when to start.',
-              '## Working with your other advisers',
-              'We do not replace your accountant or your lawyer. We work with them, with your permission, so that advice points the same way.'
-            ].join('\n\n')
-          })
-        ]
+        entries: SERVICES
       },
       {
         key: 'resources',

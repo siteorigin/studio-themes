@@ -59,7 +59,7 @@ themes, then those in progress. This repository's build, scripts and tests use i
   (`@generator/*`), and the pack build, preview and loader code
   (`@builder/main/packs/*`, `@builder-scripts/packs/previews`). A release built here is validated by the same
   `loadPackDir` the app runs, so if it builds here it loads there.
-- Studio finds this checkout through `SITEORIGIN_BUILDER_THEMES`, or a `builder-themes` folder beside its own,
+- Studio finds this checkout through `SITEORIGIN_BUILDER_THEMES`, or a `studio-themes` folder beside its own,
   and builds `BUNDLED_THEMES` with its own copy of the modules above. So Foundation's and its fixture's files import
   only relatively (`../../shared/…`) or through Studio's aliases (`@shared/*`, `@catalogue/*`), never
   `@themes/*`.
@@ -167,8 +167,10 @@ npm run showcase -- --mix foundation,<theme>   # plus a Mixed page: those themes
 node scripts/shoot-showcase.mjs <dir>  # every page of the built showcase at 360 and 1280 px
 npm run foundations -- --theme <id>    # a theme's foundations sheet: tokens, contrast, type, core actions on each ground
 npm run outlines -- --theme <id> --component <componentId>   # each case read as its outline says (docs/SVELTE.md)
+npm run copy-check -- --theme <id> [--component <componentId>]   # its declared copy read against its Svelte (docs/SVELTE.md)
 npm run new-theme -- <id> "<Name>"     # a new theme, in progress, registered in themes/index.ts
 npm run new-component -- <theme> <componentId>   # a component stub in a theme
+npm run run-state -- show <id>         # a new-theme run's step and gate; also start, next, score, audit, packet (SKILL.md "Run state")
 npm run kit-pictures -- --only <id>    # its kit covers and full-length captures drawn as a release draws them, nothing signed
 npm run test:kit-websites              # proof that a kit which does not build as a website stops a release (real builds)
 npm run sopack                         # every published theme's signed .sopack, covers and release record, in dist/sopack/
@@ -232,6 +234,14 @@ and page layouts it asks a site's theme for by name (`layout.section` with a `co
 `contact`, `pricing` and `faq` layouts), each in the shape Studio writes into it. `tests/ship-readiness.test.ts`
 holds every published theme, and both releases committed to Studio, to them and names what a theme lacks.
 
+Studio lets a live session's Copy Editor change what a signed release's `copyFields` declare, so each published
+theme's declared copy is read against its components' Svelte by the pinned Studio's own analysis
+(`shared/copy-check.ts`, `npm run copy-check`). A field that names an element or a destination is never copy. Any
+other use the analysis cannot show to be copy is recorded as read in `themes/<id>/copy-review.json`, bound to the
+component's source, or the markup or declaration changes ([SVELTE](docs/SVELTE.md)). The first report's unread
+fields still qualify, frozen in `shared/copy-first-report.json` and pinned by its digest, each only in the source it
+was found in; nothing joins them. `tests/copy-fields.test.ts` and `npm run sopack` refuse what is left over.
+
 ## Publishing a theme
 
 Move the theme's line from `IN_PROGRESS_THEMES` to `PUBLISHED_THEMES` (`themes/index.ts`). `npm test` then holds it
@@ -265,6 +275,12 @@ to everything above, and `npm run sopack` (scripts/sopack.ts) builds what the ca
   in, and put through Studio's index parser before it is written. A published theme needs a site kit, every kit a site type and a Home page, and every kit
   page both covers in the kit's own style and in each of the theme's other style variations, and both full-length
   captures in the kit's own style.
+
+Before a release is signed, a new site from each of its site kits, with sample pictures and without, is held to
+Studio's Project health (`shared/kit-health.ts`, the check `npm test` runs on every theme): an error fails it, and so
+does a warning about the theme's own headings or layout (`THEME_WARNINGS`, the one list of those codes), named by
+theme, kit, place and Studio's message. The owner's own setup (a form with no destination, sample content, missing
+contact details) passes.
 
 Before a release is recorded as built, each of its site kits is built as the production website Studio's Export files
 builds (`shared/kit-websites.ts`): made as New project makes it, with its own style, examples, fonts and sample pictures
@@ -384,7 +400,7 @@ commit here:
    `npm run build:packs -- --release-dir=<dir>`, `<dir>` being that production run's `sopack-release` artifact, downloaded (`gh run download
    <run> -R siteorigin/studio-themes -n sopack-release -D .tmp/sopack-release`): Foundation's committed release is
    that signed, publishable release, unpacked as it was signed, and the fixture is built from a checkout of the commit
-   it was built from (`SITEORIGIN_BUILDER_THEMES`, or a `builder-themes` folder beside Studio's): clean, with its
+   it was built from (`SITEORIGIN_BUILDER_THEMES`, or a `studio-themes` folder beside Studio's): clean, with its
    dependencies installed (`npm ci`, for its fonts), and with Playwright's Chromium to draw the thumbnails. It needs
    Studio's whole history, not a shallow clone. Without `--release-dir` it only checks the committed releases. Commit
    the releases and `resources/packs.lock.json` it writes.

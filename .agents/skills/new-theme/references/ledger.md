@@ -1,6 +1,8 @@
 # Local work record
 
-Keep `.tmp/new-theme/<id>/ledger.md` as a working log. Append decisions, corrections and unfinished
+Keep `.tmp/new-theme/<id>/ledger.md` as a working log. It sits beside the run's evidence and never stands in for the
+run state (`state.json` in the Git directory, which only `npm run run-state` writes: see
+[SKILL](../SKILL.md#run-state)): the step, the approvals and the author's answers are what the state records. Append decisions, corrections and unfinished
 steps. Summarise anything another checkout needs in the brief's Progress. Author-facing resolutions go in
 `REVIEW.md`. Keep raw feedback, prompts, rejected art, temporary captures and machine paths out of commits.
 A global design review uses its own ledger and lifecycle. Keep a reference to its result here.

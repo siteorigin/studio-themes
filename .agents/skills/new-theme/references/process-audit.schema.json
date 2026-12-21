@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verdict", "inputs", "summary", "checks"],
+  "properties": {
+    "verdict": { "type": "string", "enum": ["pass", "fail"], "description": "pass only when every check holds; fail when any does not: a process failure blocks the gate" },
+    "inputs": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "The packet inputs digest given in the prompt, copied exactly." },
+    "summary": { "type": "string", "description": "Two or three sentences: how the run reached this gate, and what blocks it if anything does." },
+    "checks": {
+      "type": "array",
+      "description": "Each of the eight checks, answered once.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "holds", "evidence"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": ["pool-from-brief", "synthesis-on-pool", "values-in-usage-map", "apply-follows-findings", "nothing-left-open", "one-question", "rescored", "approvals-given"]
+          },
+          "holds": { "type": "boolean" },
+          "evidence": { "type": "string", "description": "What was read to decide it: file and line, commit, or the packet section. For a failure, what went wrong and where." }
+        }
+      }
+    }
+  }
+}

@@ -515,6 +515,228 @@
 		"contacts.label",
 		"fields.group"
 	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "contactPanel",
+							"tag": "div",
+							"when": {
+								"$prop": "contacts"
+							},
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-contacts-heading",
+									"tag": "h3",
+									"text": {
+										"$prop": "contactsHeading"
+									},
+									"when": {
+										"$prop": "contactsHeading"
+									},
+									"itemHeading": true
+								},
+								{
+									"kind": "element",
+									"id": "md-contacts",
+									"tag": "dl",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-contact",
+											"list": "contacts",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-contact-row",
+													"tag": "div",
+													"when": {
+														"$item": "value"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-contact-label",
+															"tag": "dt",
+															"text": {
+																"$item": "label"
+															},
+															"when": {
+																"$item": "label"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-contact-destination",
+															"tag": "div",
+															"link": {
+																"$item": "link"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-contact-value",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "value"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "nextSteps",
+							"tag": "div",
+							"when": {
+								"$prop": "steps"
+							},
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-steps-heading",
+									"tag": "h3",
+									"text": {
+										"$prop": "stepsHeading"
+									},
+									"when": {
+										"$prop": "stepsHeading"
+									},
+									"itemHeading": true
+								},
+								{
+									"kind": "element",
+									"id": "md-steps",
+									"tag": "ol",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-step",
+											"list": "steps",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-step-item",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-step-title",
+															"tag": "p",
+															"text": {
+																"$item": "title"
+															},
+															"when": {
+																"$item": "title"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-step-text",
+															"tag": "p",
+															"text": {
+																"$item": "text"
+															},
+															"when": {
+																"$item": "text"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "body",
+							"kind": "element",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "form",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "rich",
+											"id": "md-privacy",
+											"text": {
+												"$prop": "privacyNotice"
+											},
+											"when": {
+												"$prop": "privacyNotice"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",

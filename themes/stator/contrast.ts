@@ -55,7 +55,10 @@ export const STATOR_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'stage-action-edge-hover', use: 'Button fill on hover on the product stage', fg: 'color.stage-action', bg: 'color.stage', opacity: 0.88, state: 'hover', group: 'stage-action-edge', fixable: false, min: 3 },
   { id: 'focus-stage-line', use: 'Keyboard focus outline across a stage ring', fg: 'color.stage-action', bg: 'color.stage-line', state: 'rest', group: 'focus', fixable: false, min: 3 },
   { id: 'stage-text-line', use: 'Text across a stage ring', fg: 'color.on-stage', bg: 'color.stage-line', state: 'rest', group: 'stage', fixable: false },
-  { id: 'stage-text-soft-line', use: 'Supporting text across a stage ring', fg: 'color.stage-line', bg: { mix: ['color.on-stage', 84, 'color.stage'] }, state: 'rest', group: 'stage', fixable: false },
+  // A ring is a hairline of its own shade crossing behind words whose ground, the stage, stage-text-soft holds at 4.5.
+  // Every look ships at 4.5 across it too. Owners are asked for 4: at 4.5, with the stage following Brand, no palette
+  // could be made from most reds.
+  { id: 'stage-text-soft-line', use: 'Supporting text across a stage ring', fg: 'color.stage-line', bg: { mix: ['color.on-stage', 84, 'color.stage'] }, state: 'rest', group: 'stage', fixable: false, min: 4 },
   // The product stage, marked words, and pending states in a command's output.
   { id: 'stage-soft-caption', use: 'Screen captions on the soft product stage', fg: 'color.text', bg: 'color.stage-soft', state: 'rest', group: 'text', fixable: false },
   { id: 'stage-text', use: 'Text on the product stage', fg: 'color.on-stage', bg: 'color.stage', state: 'rest', group: 'stage' },

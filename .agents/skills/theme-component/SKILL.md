@@ -67,7 +67,10 @@ Borrow the test that matters to the task. Keep the theme's markup and assets its
 - Exercise keyboard, focus, touch, enlarged type, reduced motion, RTL and print where relevant. Check
   interactive states on the built site with [theme-audit](../theme-audit/SKILL.md). Verify actual
   insertion, edits and export with [studio-test](../studio-test/SKILL.md) for editor changes. Review
-  any declared [static HTML checks](../../../AGENTS.md#publishing-a-theme) after source changes.
+  any declared [static HTML checks](../../../AGENTS.md#publishing-a-theme) after source changes, and the uses
+  `npm run copy-check -- --theme <id> --component <componentId> --all` reports for its declared copy
+  ([SVELTE](../../../docs/SVELTE.md)): read each, pending ones included, then fix it or record why it is copy all
+  the same.
 - Run the [affected checks](../../../docs/CREATION.md#choose-the-checks). Inspect the Insert thumbnail
   from `npm run build -- --only <id>`. Report the contract change, affected consumers, which state and
   host limited the design, the edit tried and any unverified behaviour. For whole-theme work return

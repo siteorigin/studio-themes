@@ -18,6 +18,7 @@ import { installPackFile } from '@builder/main/packs/install-file';
 import { loadPackDir } from '@builder/main/packs/loader';
 import { zipEntries } from '@builder/main/zip';
 import { placementProblems, stopsSigning, type Attestations } from './static-html';
+import { copyReport, copyReviewProblems, type CopyReview } from './copy-check';
 
 /** The key ID SiteOrigin's release key signs under, which Studio trusts (signing.ts TRUSTED_PACK_KEYS). */
 export const RELEASE_KEY_ID = 'siteorigin-release-2026';
@@ -140,16 +141,21 @@ export async function installed(file: string, key: Pick<SigningKey, 'keyId' | 'p
 
 /**
  * Each built pass's `pack.json` (`dir` is a release folder; `digest` is its manifest's SHA-256 as it was built), read
- * once and checked before any is signed: a release changed since it was built, or one whose static-HTML attestations
- * are not the reviewed baseline (stopsSigning), is never signed at all. Returns the bytes to sign, in order.
+ * once and checked before any is signed: a release changed since it was built, one whose static-HTML attestations
+ * are not the reviewed baseline (stopsSigning), or one whose components declare as copy what their Svelte does not
+ * show only as copy, unless `copy` (the theme's themes/<id>/copy-review.json) records it as read in that source
+ * (copyReviewProblems), is never signed at all. Returns the bytes to sign, in order.
  */
-export async function checkedManifests(passes: readonly { dir: string; digest: string }[], attestations: Attestations): Promise<Buffer[]> {
+export async function checkedManifests(passes: readonly { dir: string; digest: string }[], attestations: Attestations, copy: CopyReview): Promise<Buffer[]> {
   const out: Buffer[] = [];
   for (const [i, { dir, digest }] of passes.entries()) {
     const manifest = readFileSync(join(dir, PACK_MANIFEST));
     if (sha256(manifest) !== digest) throw new Error(`pass ${i + 1}'s release changed after it was built: build it again.`);
-    const stop = await stopsSigning(JSON.parse(manifest.toString('utf8')) as PackManifest, attestations);
+    const parsed = JSON.parse(manifest.toString('utf8')) as PackManifest;
+    const stop = await stopsSigning(parsed, attestations);
     if (stop) throw new Error(`pass ${i + 1}: ${stop}`);
+    const unread = copyReviewProblems(copyReport(parsed.id, parsed.components, copy));
+    if (unread.length) throw new Error(`pass ${i + 1}: its copy fields are not what its components show as copy:\n    ${unread.join('\n    ')}`);
     out.push(manifest);
   }
   return out;

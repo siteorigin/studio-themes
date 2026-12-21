@@ -383,19 +383,85 @@
 															"tag": "dl",
 															"children": [
 																{
-																	"kind": "text",
+																	"kind": "element",
 																	"id": "factLabel",
-																	"tag": "dt",
-																	"text": {
-																		"$item": "label"
-																	}
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-label-destination",
+																			"tag": "div",
+																			"link": {
+																				"$item": "link"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-label",
+																					"tag": "dt",
+																					"text": {
+																						"$item": "label"
+																					}
+																				}
+																			]
+																		}
+																	]
+																},
+																{
+																	"kind": "element",
+																	"id": "factValue",
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-value-labelled",
+																			"tag": "dd",
+																			"text": {
+																				"$item": "value"
+																			},
+																			"when": {
+																				"$item": "label"
+																			}
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-value-alone",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "label"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-value-destination",
+																					"tag": "div",
+																					"link": {
+																						"$item": "link"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-value",
+																							"tag": "dd",
+																							"text": {
+																								"$item": "value"
+																							}
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
 																},
 																{
 																	"kind": "text",
-																	"id": "factValue",
+																	"id": "md-after",
 																	"tag": "dd",
 																	"text": {
-																		"$item": "value"
+																		"$item": "after"
+																	},
+																	"when": {
+																		"$item": "after"
 																	}
 																}
 															]
