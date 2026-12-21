@@ -20,7 +20,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-2",
@@ -40,7 +43,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-2"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-3",
@@ -60,7 +66,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-3"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			]
 		}
@@ -89,7 +98,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-2",
@@ -109,7 +121,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-2"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-3",
@@ -129,7 +144,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-3"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-4",
@@ -149,7 +167,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-4"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			]
 		},
@@ -911,7 +932,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-2",
@@ -931,7 +955,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-2"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-3",
@@ -951,7 +978,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-3"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			]
 		}
@@ -1129,7 +1159,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			]
 		}
@@ -1157,7 +1190,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			]
 		},
@@ -1705,7 +1741,10 @@
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
 					},
-					"statusKind": "closed"
+					"statusKind": "closed",
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-2",
@@ -1725,7 +1764,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-2"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-3",
@@ -1745,7 +1787,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-3"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			]
 		}
@@ -1774,7 +1819,10 @@
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
 					},
-					"statusKind": "closed"
+					"statusKind": "closed",
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-2",
@@ -1794,7 +1842,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-2"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			]
 		},
@@ -1980,7 +2031,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-2",
@@ -2000,7 +2054,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-2"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-3",
@@ -2020,7 +2077,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-3"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			]
 		},
@@ -2597,7 +2657,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-2",
@@ -2617,7 +2680,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-2"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-3",
@@ -2637,7 +2703,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-3"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			]
 		}
@@ -4402,31 +4471,46 @@
 					"id": "auto",
 					"title": "Valley",
 					"status": "Available on request",
-					"statusKind": "auto"
+					"statusKind": "auto",
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "open",
 					"title": "Riverside",
 					"status": "متاح",
-					"statusKind": "open"
+					"statusKind": "open",
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "pending",
 					"title": "Garden",
 					"status": "Réservé",
-					"statusKind": "pending"
+					"statusKind": "pending",
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "closed",
 					"title": "Elm",
 					"status": "Sold",
-					"statusKind": "closed"
+					"statusKind": "closed",
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "stage",
 					"title": "Hillside",
 					"status": "Available",
-					"statusKind": "stage"
+					"statusKind": "stage",
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			]
 		}
@@ -4463,7 +4547,10 @@
 						"assetId": "@media:hh-p6-2",
 						"alt": ""
 					},
-					"line": "The kitchen opens onto the orchard."
+					"line": "The kitchen opens onto the orchard.",
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-1",
@@ -4485,7 +4572,10 @@
 						"target": "https://example.com/p/1"
 					},
 					"statusKind": "auto",
-					"fact4": "Freehold"
+					"fact4": "Freehold",
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				}
 			]
 		}
@@ -4522,7 +4612,10 @@
 						"assetId": "@media:hh-p6-2",
 						"alt": ""
 					},
-					"line": "The kitchen opens onto the orchard."
+					"line": "The kitchen opens onto the orchard.",
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-1",
@@ -4544,7 +4637,10 @@
 						"target": "https://example.com/p/1"
 					},
 					"statusKind": "auto",
-					"fact4": "Freehold"
+					"fact4": "Freehold",
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-2",
@@ -4566,7 +4662,10 @@
 						"target": "https://example.com/p/2"
 					},
 					"statusKind": "closed",
-					"fact4": "Freehold"
+					"fact4": "Freehold",
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				}
 			]
 		}
@@ -4603,7 +4702,10 @@
 						"assetId": "@media:hh-p6-2",
 						"alt": ""
 					},
-					"line": "The kitchen opens onto the orchard."
+					"line": "The kitchen opens onto the orchard.",
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-1",
@@ -4625,7 +4727,10 @@
 						"target": "https://example.com/p/1"
 					},
 					"statusKind": "auto",
-					"fact4": "Freehold"
+					"fact4": "Freehold",
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-2",
@@ -4647,7 +4752,10 @@
 						"target": "https://example.com/p/2"
 					},
 					"statusKind": "closed",
-					"fact4": "Freehold"
+					"fact4": "Freehold",
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-3",
@@ -4669,7 +4777,10 @@
 						"target": "https://example.com/p/3"
 					},
 					"statusKind": "open",
-					"fact4": "Leasehold"
+					"fact4": "Leasehold",
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				}
 			]
 		}
@@ -4706,7 +4817,10 @@
 						"assetId": "@media:hh-p6-2",
 						"alt": ""
 					},
-					"line": "The kitchen opens onto the orchard."
+					"line": "The kitchen opens onto the orchard.",
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-1",
@@ -4728,7 +4842,10 @@
 						"target": "https://example.com/p/1"
 					},
 					"statusKind": "auto",
-					"fact4": "Freehold"
+					"fact4": "Freehold",
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-2",
@@ -4750,7 +4867,10 @@
 						"target": "https://example.com/p/2"
 					},
 					"statusKind": "closed",
-					"fact4": "Freehold"
+					"fact4": "Freehold",
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-3",
@@ -4772,7 +4892,10 @@
 						"target": "https://example.com/p/3"
 					},
 					"statusKind": "open",
-					"fact4": "Leasehold"
+					"fact4": "Leasehold",
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-4",
@@ -4794,7 +4917,10 @@
 						"target": "https://example.com/p/4"
 					},
 					"statusKind": "open",
-					"fact4": "Freehold"
+					"fact4": "Freehold",
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-5",
@@ -4816,7 +4942,10 @@
 						"target": "https://example.com/p/5"
 					},
 					"statusKind": "open",
-					"fact4": "Freehold"
+					"fact4": "Freehold",
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				}
 			]
 		}
@@ -4849,7 +4978,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-2",
@@ -4870,7 +5002,10 @@
 						"type": "url",
 						"target": "https://example.com/rooms/item-2"
 					},
-					"statusKind": "closed"
+					"statusKind": "closed",
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-3",
@@ -4891,7 +5026,10 @@
 						"type": "url",
 						"target": "https://example.com/rooms/item-3"
 					},
-					"statusKind": "pending"
+					"statusKind": "pending",
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			],
 			"imageLabel": "Illustrative rendering of the interior before finishing. The position of the furniture, materials and fittings may change without notice.",
@@ -4926,7 +5064,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-2",
@@ -4947,7 +5088,10 @@
 						"type": "url",
 						"target": "https://example.com/rooms/item-2"
 					},
-					"statusKind": "closed"
+					"statusKind": "closed",
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-3",
@@ -4968,7 +5112,10 @@
 						"type": "url",
 						"target": "https://example.com/rooms/item-3"
 					},
-					"statusKind": "pending"
+					"statusKind": "pending",
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			],
 			"imageLabel": "Illustrative rendering of the interior before finishing. The position of the furniture, materials and fittings may change without notice.",
@@ -5003,7 +5150,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-2",
@@ -5024,7 +5174,10 @@
 						"type": "url",
 						"target": "https://example.com/rooms/item-2"
 					},
-					"statusKind": "closed"
+					"statusKind": "closed",
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-3",
@@ -5045,7 +5198,10 @@
 						"type": "url",
 						"target": "https://example.com/rooms/item-3"
 					},
-					"statusKind": "pending"
+					"statusKind": "pending",
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			],
 			"imageLabel": "Illustrative rendering of the interior before finishing. The position of the furniture, materials and fittings may change without notice.",
@@ -5164,7 +5320,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			]
 		}
@@ -5180,7 +5339,10 @@
 					"image": {
 						"assetId": "@media:alder-loft-1",
 						"alt": ""
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "b",
@@ -5188,13 +5350,19 @@
 					"priceNote": "Rate on application",
 					"price": "",
 					"status": "Let agreed",
-					"fact2": "King"
+					"fact2": "King",
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "c",
 					"title": "South Room",
 					"status": "Let",
-					"fact1": "2 adults"
+					"fact1": "2 adults",
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			]
 		}
@@ -5313,7 +5481,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-2",
@@ -5333,7 +5504,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-2"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			],
 			"imageLabel": "Illustrative views",
@@ -5366,7 +5540,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-2",
@@ -5386,7 +5563,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-2"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			],
 			"statusByTitle": true
@@ -5415,7 +5595,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-2",
@@ -5435,7 +5618,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-2"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-3",
@@ -5455,7 +5641,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-3"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			],
 			"cardCue": "WIDEWWWWWWWWWW"
@@ -5563,7 +5752,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-2",
@@ -5583,7 +5775,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-2"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-3",
@@ -5603,7 +5798,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-3"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-4",
@@ -5623,7 +5821,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-4"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			]
 		},
@@ -5659,7 +5860,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-2",
@@ -5679,7 +5883,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-2"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-3",
@@ -5699,7 +5906,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-3"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			],
 			"phonePicture": "beside"
@@ -5833,7 +6043,10 @@
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
 					},
-					"statusKind": "closed"
+					"statusKind": "closed",
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-2",
@@ -5853,7 +6066,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-2"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-3",
@@ -5873,7 +6089,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-3"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			],
 			"phonePicture": "beside"
@@ -6016,7 +6235,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-1"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-2",
@@ -6036,7 +6258,10 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-2"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				},
 				{
 					"id": "item-3",
@@ -6056,11 +6281,91 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/item-3"
-					}
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size"
 				}
 			],
 			"phonePicture": "beside",
 			"imageLabel": "Illustrative rendering"
+		}
+	},
+	"mixed-labels": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Labels from the section and the entries",
+			"lead": "",
+			"factLabel1": "Length",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ot-headland-1",
+						"alt": ""
+					},
+					"title": "Headland Walk",
+					"kicker": "Coast walk",
+					"summary": "",
+					"price": "",
+					"priceNote": "",
+					"status": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"fact1": "6 hours",
+					"factLabel1": "Duration",
+					"fact2": "Moderate",
+					"factLabel2": "Pace",
+					"fact3": "The harbour"
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ot-paddle-1",
+						"alt": ""
+					},
+					"title": "Estuary Paddle",
+					"kicker": "Sea kayaking",
+					"summary": "",
+					"price": "",
+					"priceNote": "",
+					"status": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"fact1": "3 hours",
+					"fact2": "Easy",
+					"factLabel2": "Effort",
+					"fact3": "The boatyard",
+					"factLabel3": "Start",
+					"fact4": "Ages 12 and over",
+					"factLabel4": "Suits"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ot-ridge-1",
+						"alt": ""
+					},
+					"title": "Ridge Day",
+					"kicker": "Hill walk",
+					"summary": "",
+					"price": "",
+					"priceNote": "",
+					"status": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"fact1": "7 hours",
+					"fact2": "Brisk",
+					"factLabel2": " ",
+					"fact4": "Fit hill walkers"
+				}
+			]
 		}
 	}
 }

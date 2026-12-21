@@ -10,7 +10,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { listFrom, listing, listingFields, contactFields } from './shared';
+import { listFrom, listing, listingFields, contactFields, RECORD_FACTS } from './shared';
 
 const RATE = 'Illustrative rate';
 const ROOM = 'In the room';
@@ -351,7 +351,8 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
           route: '/rooms/',
           kind: 'structured',
           pages: { detail: true, archive: false },
-          fields: listingFields(contactFields('+44 1632 960120', 'stay@alderhouse.example'))
+          cardFields: RECORD_FACTS,
+          fields: listingFields(['Sleeps', 'Bed', 'Size'], contactFields('+44 1632 960120', 'stay@alderhouse.example'))
         },
         entryLayout: 'stay',
         entries: ROOMS

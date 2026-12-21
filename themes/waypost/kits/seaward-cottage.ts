@@ -9,7 +9,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { listing, listingFields, contactFields } from './shared';
+import { listing, listingFields, contactFields, RECORD_FACTS } from './shared';
 
 const NONE = { type: 'none', target: '' };
 const NO_PICTURE = { assetId: null, alt: '' };
@@ -24,7 +24,7 @@ const COTTAGE = listing(
     image: 'sw-living',
     // The page opens on its drawing, so the living room stays in the gallery.
     galleryKeepsImage: true,
-    card: ['Sleeps 5', '3 bedrooms', '1 bathroom'],
+    card: ['5', '3', '1'],
     price: 'Quoted for your dates',
     priceNote: 'The owner replies with the price',
     status: '',
@@ -269,7 +269,8 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
           route: '/cottage/',
           kind: 'structured',
           pages: { detail: true, archive: false },
-          fields: listingFields({
+          cardFields: RECORD_FACTS,
+          fields: listingFields(['Sleeps', 'Bedrooms', 'Bathrooms'], {
             rule: { type: 'string', label: 'House rule', default: '', description: 'The one rule guests will remember, set large at the top of the page. With none, the name is set large instead.' },
             ruleNote: { type: 'string', label: 'Under the rule', default: '', description: 'A sentence under the house rule.' },
             drawing: { type: 'image', label: 'Cut-out picture', default: NO_PICTURE, description: 'A picture of the rule on a transparent ground. With none, the featured picture stands there.' },

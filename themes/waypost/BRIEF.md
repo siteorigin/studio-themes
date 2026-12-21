@@ -84,7 +84,9 @@ fake ratings, a full-screen film before the rooms, hover-only information, and F
   the page. Hero `inside` opens an update on a picture taken within the work, where the list shows it from outside.
 - `facts`: `facts.band`, a ruled `<dl>` of three to five label-over-value facts, joined to the title surface above it.
 - `listing`: `listing.cards`, built to compare: a picture (or, for a home, its whole plan) with its status in words and a
-  square mark, title and summary, then up to four labelled facts in fixed columns (a missing value keeps its place),
+  square mark, title and summary, then up to four labelled facts in fixed columns (a missing value keeps its place;
+  a label written on the section wins, else each entry gives its own, as a collection does from its fields' defaults, and a
+  fact with neither is not shown),
   a serif price with its basis and a visible cue; one link per entry. `column` stands each entry's facts, price
   and cue on the key colour, unbroken down the end of the page. Cards on the home bands; on the index pages a
   ruled row per entry led by a large picture, with the facts in one band along the picture's foot, so each still reads
