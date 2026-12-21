@@ -374,7 +374,7 @@
 												},
 												{
 													"kind": "link",
-													"id": "md-link",
+													"id": "cardAction",
 													"link": {
 														"$item": "link"
 													},

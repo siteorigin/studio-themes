@@ -243,12 +243,19 @@
 													},
 													"children": [
 														{
-															"kind": "text",
-															"id": "caption",
-															"tag": "figcaption",
-															"text": {
-																"$item": "caption"
-															}
+															"kind": "element",
+															"id": "figure",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "caption",
+																	"tag": "figcaption",
+																	"text": {
+																		"$item": "caption"
+																	}
+																}
+															]
 														}
 													],
 													"action": {

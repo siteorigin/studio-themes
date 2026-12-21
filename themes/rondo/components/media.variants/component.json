@@ -204,20 +204,34 @@
 							}
 						},
 						{
-							"kind": "repeat",
-							"id": "md-variants",
-							"list": "items",
+							"kind": "element",
+							"id": "choices",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "md-label",
-									"tag": "p",
-									"text": {
-										"$item": "label"
-									},
-									"when": {
-										"$item": "image"
-									}
+									"kind": "repeat",
+									"id": "md-variants",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "tab",
+											"tag": "div",
+											"when": {
+												"$item": "image"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-label",
+													"tag": "p",
+													"text": {
+														"$item": "label"
+													}
+												}
+											]
+										}
+									]
 								}
 							]
 						},

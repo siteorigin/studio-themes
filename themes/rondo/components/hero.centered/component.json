@@ -171,55 +171,62 @@
 									}
 								},
 								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
-								},
-								{
 									"kind": "element",
-									"id": "actions",
+									"id": "panel",
 									"tag": "div",
 									"children": [
 										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$prop": "primaryLink"
-											},
-											"label": {
-												"$prop": "primaryLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "primaryLabel"
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
 											}
 										},
 										{
-											"kind": "link",
-											"id": "secondaryAction",
-											"link": {
-												"$prop": "secondaryLink"
-											},
-											"label": {
-												"$prop": "secondaryLabel"
-											},
-											"appearance": "secondary",
-											"when": {
-												"$prop": "secondaryLabel"
+											"kind": "element",
+											"id": "actions",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$prop": "primaryLink"
+													},
+													"label": {
+														"$prop": "primaryLabel"
+													},
+													"appearance": "primary",
+													"when": {
+														"$prop": "primaryLabel"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "secondaryAction",
+													"link": {
+														"$prop": "secondaryLink"
+													},
+													"label": {
+														"$prop": "secondaryLabel"
+													},
+													"appearance": "secondary",
+													"when": {
+														"$prop": "secondaryLabel"
+													}
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "note",
+											"tag": "p",
+											"text": {
+												"$prop": "note"
 											}
 										}
 									]
-								},
-								{
-									"kind": "text",
-									"id": "note",
-									"tag": "p",
-									"text": {
-										"$prop": "note"
-									}
 								}
 							]
 						}

@@ -92,20 +92,85 @@ const HELD: Record<string, string[]> = {
     'block.facts',
     'media.gallery',
     'media.carousel'
+  ],
+  // Every section Rondo reads through an outline but two whose words are grouped or switched as the page shows them
+  // (pricing.menu, pricing.toggle: docs/studio-gaps.md) and those of the search form.
+  rondo: [
+    'hero.centered',
+    'hero.split',
+    'hero.screenshot',
+    'hero.marks',
+    'hero.cutout',
+    'hero.fold',
+    'hero.turn',
+    'intro.page',
+    'logos.strip',
+    'features.grid',
+    'features.bento',
+    'features.alternating',
+    'content.media',
+    'content.steps-media',
+    'content.steps',
+    'content.text',
+    'content.checklist',
+    'tabs.showcase',
+    'stats.row',
+    'testimonials.grid',
+    'team.grid',
+    'team.focus',
+    'pricing.plans',
+    'pricing.tiers',
+    'faq.list',
+    'portfolio.index',
+    'portfolio.brief',
+    'media.gallery',
+    'media.carousel',
+    'media.sequence',
+    'media.variants',
+    'media.frames',
+    'media.compare',
+    'cta.banner',
+    'contact.details',
+    'blog.featured',
+    'blog.posts',
+    'block.feature',
+    'block.stat',
+    'block.testimonial',
+    'block.callout',
+    'block.facts',
+    'block.download'
   ]
 };
 
-/** The sections held that say nothing until the owner adds pictures, so whose defaults read nothing. */
-const EMPTY_AT_FIRST = ['stator / media.gallery', 'stator / media.carousel'];
+/** The sections held that say nothing until the owner adds pictures or entries, so whose defaults read nothing. */
+const EMPTY_AT_FIRST = ['stator / media.gallery', 'stator / media.carousel', 'rondo / media.gallery', 'rondo / blog.featured', 'rondo / blog.posts'];
 
 /** What a case's placement sets: its properties, and the option of each variant axis it chooses. */
 type Settings = Record<string, unknown>;
+
+interface Reason {
+  why: string;
+  when: (set: Settings) => boolean;
+}
+
+/** `reason` for each text of `section` that a setting puts inside `part` too: by field, the parts it is always in. */
+const alsoIn = (section: string, part: string, texts: Record<string, string[]>, reason: Reason): Record<string, Reason> =>
+  Object.fromEntries(
+    Object.entries(texts).map(([field, parts]) => [
+      `${section} / * / ${field}: the outline puts it in ${[...parts].sort().join(', ')}, the page in ${[...parts, part].sort().join(', ')}`,
+      reason
+    ])
+  );
+
+const has = (value: unknown) => typeof value === 'string' && value.trim() !== '';
+const pictured = (value: unknown) => !!(value as { assetId?: unknown } | undefined)?.assetId;
+const rows = (value: unknown) => (Array.isArray(value) ? (value as Settings[]) : []);
 
 /**
  * Differences that are the design's, not the outline's, each as the line it is found as, and why. `*` for the case is
  * every case whose settings make it (`when`), and those alone: found on any other, it is a mistake in the outline.
  */
-const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => boolean }> = {
+const ACCEPTED: Record<string, string | Reason> = {
   'broadsheet / hero.split / wide-no-image / caption: the page shows it, the outline does not':
     'the stylesheet hides the figure, its caption with it, while it holds no picture, as the outline does',
   'mullion / hero.split / pair-after-switch / detailTitle: the outline shows it, the page does not':
@@ -195,6 +260,109 @@ const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => 
   'stator / faq.list / * / items.question: the outline puts it in container, item, list, question, root, summary, the page in container, item, list, question, root': {
     why: 'the Open layout shows every answer, so its questions open nothing',
     when: (set) => set.layout === 'open'
+  },
+  'rondo / hero.screenshot / * / frameTitle: the page shows it, the outline does not': {
+    why: 'the title of the window drawn around the picture is decoration, which an outline leaves out',
+    when: (set) => set.frame !== 'plain' && set.frame !== 'full'
+  },
+  'rondo / hero.marks / * / note: the outline puts it in note, root, strip, the page in container, note, root, strip, words': {
+    why: 'Standing alone closes the words with the strip, which the other layouts run under the picture',
+    when: (set) => set.layout === 'standing'
+  },
+  'rondo / hero.marks / * / actionLabel: the outline puts it in action, root, strip, the page in action, container, root, strip, words': {
+    why: 'Standing alone closes the words with the strip, which the other layouts run under the picture',
+    when: (set) => set.layout === 'standing'
+  },
+  ...alsoIn('rondo / intro.page', 'copy', { eyebrow: ['container', 'content', 'eyebrow', 'root'], heading: ['container', 'content', 'heading', 'root'], lead: ['container', 'content', 'lead', 'root'] }, {
+    why: 'the canvas offers a divider only beside a picture, so the words are a column of their own there alone',
+    when: (set) => set.layout === 'default' && pictured(set.image)
+  }),
+  ...alsoIn('rondo / intro.page', 'sideCopy', { eyebrow: ['container', 'content', 'eyebrow', 'root'], heading: ['container', 'content', 'heading', 'root'], lead: ['container', 'content', 'lead', 'root'] }, {
+    why: 'the canvas offers a divider only beside a picture, so the words are a column of their own there alone',
+    when: (set) => set.layout === 'side'
+  }),
+  ...alsoIn('rondo / content.steps', 'rail', { eyebrow: ['container', 'intro', 'root'], heading: ['container', 'heading', 'intro', 'root'], lead: ['container', 'intro', 'lead', 'root'] }, {
+    why: 'the Split layout alone sets the introduction in a rail, with a divider on the canvas',
+    when: (set) => set.layout === 'split'
+  }),
+  ...alsoIn(
+    'rondo / cta.banner',
+    'field',
+    {
+      eyebrow: ['container', 'content', 'panel', 'root'],
+      heading: ['container', 'content', 'heading', 'panel', 'root'],
+      lead: ['container', 'content', 'lead', 'panel', 'root'],
+      primaryLabel: ['action', 'actions', 'container', 'panel', 'root']
+    },
+    { why: 'the canvas offers a divider only beside a picture, so the panel is a column of its own there alone', when: (set) => set.layout === 'picture' }
+  ),
+  ...alsoIn('rondo / testimonials.grid', 'name', { 'items.name': ['container', 'featuredCard', 'grid', 'root'] }, {
+    why: 'a part names one node of an outline: here the name of a card that is not featured',
+    when: (set) => rows(set.items).some((item) => item.featured === true)
+  }),
+  ...alsoIn('rondo / testimonials.grid', 'source', { 'items.source': ['container', 'featuredCard', 'grid', 'root'] }, {
+    why: 'a part names one node of an outline: here the source of a card that is not featured',
+    when: (set) => rows(set.items).some((item) => item.featured === true)
+  }),
+  'rondo / content.steps-media / * / steps.title: the page shows it, the outline does not': {
+    why: 'a step with no title is called by its place in the list, which an outline can’t count',
+    when: (set) => rows(set.steps).some((step) => !has(step.title))
+  },
+  'rondo / content.checklist / * / countLabel: the page shows it, the outline does not': {
+    why: 'the count is a control’s, which starts at none and changes as the visitor ticks',
+    when: (set) => set.mode !== 'numbers'
+  },
+  'rondo / content.checklist / * / resetLabel: the page shows it, the outline does not': {
+    why: 'a control for what the visitor has ticked, which an outline leaves out',
+    when: (set) => set.mode !== 'numbers'
+  },
+  'rondo / portfolio.index / * / items.title: the outline reads not a heading, a list item, a link, the page not a heading, a list item': {
+    why: 'the row’s arrow is the link, named by the title: the Markdown copy links the title itself',
+    when: (set) => rows(set.items).some((item) => (item.link as Settings | undefined)?.type !== 'none')
+  },
+  'rondo / media.gallery / * / images.caption: the outline reads not a heading, a list item, the page not a heading, a list item, a link': {
+    why: 'a picture that opens larger links to its own file, which is no page to read',
+    when: (set) => rows(set.images).some((item) => item.action === 'image')
+  },
+  'rondo / media.gallery / unfilled / eyebrow: the outline shows it, the page does not':
+    'no picture is chosen yet, which an outline can’t tell from a list with one (docs/studio-gaps.md)',
+  'rondo / media.gallery / unfilled / heading: the outline shows it, the page does not':
+    'no picture is chosen yet, which an outline can’t tell from a list with one (docs/studio-gaps.md)',
+  'rondo / media.carousel / * / slides.caption: the outline reads not a heading, a list item, the page not a heading, a list item, a link': {
+    why: 'a picture that opens larger links to its own file, which is no page to read',
+    when: (set) => rows(set.slides).some((item) => item.action === 'image')
+  },
+  'rondo / media.variants / single / items.label: the outline puts it in choices, root, sheet, tab, the page in root, sheet':
+    'one picture has nothing to choose between, so its name is its caption',
+  'rondo / media.variants / lineup / items.label: the outline puts it in choices, root, sheet, tab, the page in root, sheet':
+    'Line-up shows every picture with its caption, and no choices',
+  'rondo / media.variants / unnamed / items.label: the page shows it, the outline does not':
+    'a picture with no name is called by its place in the list, which an outline can’t count',
+  'rondo / block.testimonial / * / initials: the page shows it, the outline does not': {
+    why: 'the initials stand where a portrait would, beside the name the outline reads',
+    when: (set) => !pictured(set.portrait) && has(set.initials)
+  },
+  'rondo / block.download / * / files.format: the page shows it, the outline does not': {
+    why: 'a file with no title is hidden with its row, which this check does not see',
+    when: (set) => rows(set.files).some((file) => !has(file.title))
+  },
+  'rondo / block.download / * / files.size: the page shows it, the outline does not': {
+    why: 'a file with no title is hidden with its row, which this check does not see',
+    when: (set) => rows(set.files).some((file) => !has(file.title))
+  },
+  'rondo / block.download / * / files.description: the page shows it, the outline does not': {
+    why: 'a file with no title is hidden with its row, which this check does not see',
+    when: (set) => rows(set.files).some((file) => !has(file.title))
+  },
+  'rondo / block.download / empty / files.title: the outline shows it, the page does not':
+    'a setting hides the files with nothing to download, which an outline can’t test (docs/studio-gaps.md)',
+  'rondo / block.download / empty / files.format: the outline shows it, the page does not':
+    'a setting hides the files with nothing to download, which an outline can’t test (docs/studio-gaps.md)',
+  'rondo / block.download / empty / files.size: the outline shows it, the page does not':
+    'a setting hides the files with nothing to download, which an outline can’t test (docs/studio-gaps.md)',
+  'rondo / block.facts / * / items.value: the page shows it, the outline does not': {
+    why: 'a value with no label is hidden with its row, which this check does not see',
+    when: (set) => rows(set.items).some((item) => !has(item.label))
   }
 };
 
@@ -205,8 +373,6 @@ beforeAll(() => {
   registerPacks([...packs.values()]);
 });
 afterAll(() => registerPacks(previous.packs, previous.kept));
-
-const has = (value: unknown) => typeof value === 'string' && value.trim() !== '';
 
 /** What the placement of the case `name` of `component` sets. */
 function settingsOf(project: OutlineProject, component: string, name: string): Settings {
@@ -299,9 +465,10 @@ describe('section outlines read as their sections render', () => {
 
   // An owner clears one thing at a time: a property, a list, a field of the first row. And a section stands at another
   // heading level, with its heading and without, where a title's level is told from one written into the outline.
-  it.each(HELD.cruet)('cruet %s still reads alike with any one thing cleared, at any heading level', async (id) => {
-    const project = outlineProject(root, packs.get('cruet')!, [id], { [id]: ['default'] });
-    const def = packs.get('cruet')!.components.find((c) => c.componentId === id)!;
+  const cleared = ['cruet', 'rondo'].flatMap((theme) => HELD[theme].map((id) => ({ theme, id })));
+  it.each(cleared)('$theme $id still reads alike with any one thing cleared, at any heading level', async ({ theme, id }) => {
+    const project = outlineProject(root, packs.get(theme)!, [id], { [id]: ['default'] });
+    const def = packs.get(theme)!.components.find((c) => c.componentId === id)!;
     const [first] = project.cases;
     const add = (name: string, props: (now: Record<string, unknown>) => Record<string, unknown>) => {
       const pageId = `${first.pageId}x${project.cases.length}`;
@@ -315,15 +482,18 @@ describe('section outlines read as their sections render', () => {
     const EMPTY: Record<string, unknown> = { string: '', text: '', richtext: [], link: { type: 'none', target: '' }, list: [] };
     for (const [key, schema] of Object.entries(def.properties)) {
       if (Object.hasOwn(EMPTY, schema.type)) add(`${key} cleared`, () => ({ [key]: structuredClone(EMPTY[schema.type]) }));
-      if (schema.type !== 'list') continue;
+      // A list the site's entries fill holds no rows of its own to clear.
+      if (schema.type !== 'list' || !Array.isArray((project.state.pages[first.pageId].nodes[project.state.pages[first.pageId].rootIds[0]] as InstanceNode).props[key])) continue;
       for (const [field, { type }] of Object.entries(schema.fields))
         if (Object.hasOwn(EMPTY, type)) add(`${key}.${field} cleared`, (now) => ({ [key]: (now[key] as unknown[]).map((row, i) => (i ? row : { ...(row as object), [field]: structuredClone(EMPTY[type]) })) }));
     }
-    expect(def.properties).toHaveProperty('headingLevel');
-    add('at Heading 4', () => ({ headingLevel: 'h4' }));
-    add('at Heading 4 with no heading', () => ({ headingLevel: 'h4', heading: '' }));
-    expect(project.cases.length).toBeGreaterThan(6);
-    expect((await outlineFindings('cruet', project)).map(findingLine)).toEqual([]);
+    if (theme === 'cruet') expect(def.properties).toHaveProperty('headingLevel');
+    if (Object.hasOwn(def.properties, 'headingLevel')) {
+      add('at Heading 4', () => ({ headingLevel: 'h4' }));
+      add('at Heading 4 with no heading', () => ({ headingLevel: 'h4', heading: '' }));
+    }
+    expect(project.cases.length).toBeGreaterThan(theme === 'cruet' ? 6 : 1);
+    expect(await check(theme, project)).toEqual([]);
   });
 
   it('says when the outline reads the same words more often than the page shows them', () => {

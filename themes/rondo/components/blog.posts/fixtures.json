@@ -1707,5 +1707,47 @@
       ]
     },
     "variants": { "layout": "grid", "opening": "stepped" }
+  },
+  "prints-long-names": {
+    "props": {
+      "heading": "Selected work",
+      "count": 3,
+      "items": [
+        {
+          "id": "e1",
+          "pageLink": { "type": "url", "target": "https://example.com/work/1" },
+          "title": "The Harbour and Lantern Neighbourhood Housing Association, Northern Quarter",
+          "date": "",
+          "dateLabel": "",
+          "byline": "",
+          "excerpt": "How a one-colour stamp and a kraft bag made a brand that works at 6am.",
+          "category": "Identity, Packaging",
+          "image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery packaging with a bold geometric mark" }
+        },
+        {
+          "id": "e2",
+          "pageLink": { "type": "url", "target": "https://example.com/work/2" },
+          "title": "The Harbour and Lantern Neighbourhood Housing Association, Northern Quarter",
+          "date": "",
+          "dateLabel": "",
+          "byline": "",
+          "excerpt": "How a one-colour stamp and a kraft bag made a brand that works at 6am.",
+          "category": "Identity, Packaging",
+          "image": { "assetId": "@media:fs-marrow-cover", "alt": "Folded leaflet, appointment card and entrance sign" }
+        },
+        {
+          "id": "e3",
+          "pageLink": { "type": "url", "target": "https://example.com/work/3" },
+          "title": "Donaudampfschifffahrtsgesellschaft",
+          "date": "",
+          "dateLabel": "",
+          "byline": "",
+          "excerpt": "How a one-colour stamp and a kraft bag made a brand that works at 6am.",
+          "category": "Identity, Packaging",
+          "image": { "assetId": "@media:fs-lowtide-cover", "alt": "An apron, a tag and an enamel sign with one orange mark" }
+        }
+      ]
+    },
+    "variants": { "layout": "prints" }
   }
 }

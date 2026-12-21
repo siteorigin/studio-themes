@@ -247,6 +247,20 @@
 							"when": {
 								"$prop": "note"
 							}
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "actionLabel"
+							}
 						}
 					]
 				}

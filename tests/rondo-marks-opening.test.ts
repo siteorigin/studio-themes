@@ -2,7 +2,8 @@
  * Rondo's marks opening with its picture standing as the last step (#377). Form & Signal's Home fills the marks from its
  * projects, so they go when no project has one: the words then stand beside the picture with no column of empty ground
  * under them. A photo in place of the cut-out fills its side of the opening, where a cut-out stays whole on the marks'
- * line.
+ * line. A mark its owner asks for whole keeps its square step and loses none of its letters, and a project's long name
+ * is never cut in two, on Home, the Work index and the case study (#292).
  *
  * Without Chromium the tests are skipped, unless `MARKS_OPENING_REQUIRE_BROWSER=1` (pull request CI) makes that a failure.
  */
@@ -132,9 +133,13 @@ const readOpening = () =>
   })()`) as Promise<Opening>;
 
 /** Each case's opening at each viewport, with any more CSS the page has. */
-async function openings(project: CaptureProject, viewports: ReadonlyArray<readonly [number, number]> = VIEWPORTS, css = '') {
-  const rendered = await renderCases(project);
-  const out: Array<{ name: string; width: number; where: string; opening: Opening }> = [];
+const openings = (project: CaptureProject, viewports?: ReadonlyArray<readonly [number, number]>, css?: string) =>
+  readings(project, readOpening, viewports, css).then((all) => all.map(({ reading, ...at }) => ({ ...at, opening: reading })));
+
+/** What `read` finds on each case's page at each viewport. */
+async function readings<T>(project: CaptureProject, read: () => Promise<T>, viewports: ReadonlyArray<readonly [number, number]> = VIEWPORTS, css = '', options: Parameters<typeof renderCases>[1] = {}) {
+  const rendered = await renderCases(project, options);
+  const out: Array<{ name: string; width: number; where: string; reading: T }> = [];
   try {
     for (const [width, height] of viewports) {
       await page!.setViewportSize({ width, height });
@@ -143,7 +148,7 @@ async function openings(project: CaptureProject, viewports: ReadonlyArray<readon
         await page!.goto(`${ORIGIN}/page.html`, { waitUntil: 'load' });
         await page!.evaluate('document.fonts.ready.then(() => undefined)');
         await page!.evaluate(`Promise.all([...document.images].map((img) => { img.loading = 'eager'; return img.decode().catch(() => null); }))`);
-        out.push({ name: c.name, width, where: `${c.name} at ${width}×${height}`, opening: await readOpening() });
+        out.push({ name: c.name, width, where: `${c.name} at ${width}×${height}`, reading: await read() });
       }
     }
   } finally {
@@ -151,6 +156,55 @@ async function openings(project: CaptureProject, viewports: ReadonlyArray<readon
   }
   return out;
 }
+
+interface Mark {
+  box: Box;
+  /** The step it stands in. */
+  step: Box;
+  whole: boolean;
+  /** How far its artwork, as drawn, runs past the box, and how much room it leaves in it, on the side with least. */
+  cropped: number;
+  room: number;
+  background: string;
+}
+/** Every mark of the opening, or of a case study's stair and a Work row (`selector`). */
+const readMarks = (selector = '.marks__mark') => () =>
+  page!.evaluate(`(() => [...document.querySelectorAll('${selector}')].map((img) => {
+    const box = (r) => ({ top: r.top, bottom: r.bottom, left: r.left, right: r.right });
+    const r = img.getBoundingClientRect();
+    const style = getComputedStyle(img);
+    const w = r.width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const h = r.height - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    const scales = [w / img.naturalWidth, h / img.naturalHeight];
+    const scale = style.objectFit === 'cover' ? Math.max(...scales) : Math.min(...scales);
+    const slack = [w - img.naturalWidth * scale, h - img.naturalHeight * scale];
+    return {
+      box: box(r),
+      step: box((img.closest('.marks__step') || img).getBoundingClientRect()),
+      whole: style.objectFit === 'contain',
+      cropped: Math.max(0, -Math.min(...slack)),
+      room: Math.min(...slack),
+      background: style.backgroundColor
+    };
+  }))()`) as Promise<Mark[]>;
+
+/** The words of each title matching `selector` that are cut across two lines, at a hyphen of their own or a space aside. */
+const readCuts = (selector: string) => () =>
+  page!.evaluate(`(() => {
+    const titles = [...document.querySelectorAll('${selector}')].filter((el) => el.getClientRects().length);
+    const cut = [];
+    for (const title of titles) {
+      const walk = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+      for (let node; (node = walk.nextNode()); )
+        for (const word of node.data.matchAll(/[^\\s-]+/g)) {
+          const range = document.createRange();
+          range.setStart(node, word.index);
+          range.setEnd(node, word.index + word[0].length);
+          if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) cut.push(word[0]);
+        }
+    }
+    return { titles: titles.length, cut, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  })()`) as Promise<{ titles: number; cut: string[]; overflow: number }>;
 
 /** Sets a sample's library record, as an owner's own picture of that type or shape would have it. */
 const record = (project: CaptureProject, id: string, change: Partial<AssetRecord>) => Object.assign(project.state.assets.assets[sampleAssetId('rondo', id)], change);
@@ -285,6 +339,84 @@ describe('Rondo’s marks opening, its picture standing as the last step', () =>
       expect(o.picture.top, `${where}: the picture is shorter than the last mark`).toBeLessThan(last.top);
       expect(o.picture.top - o.frame.top, `${where}: ground above the picture`).toBeLessThanOrEqual(1);
       expect(o.overflow, `${where}: the page scrolls sideways`).toBe(0);
+    }
+  });
+});
+
+describe('Rondo’s marks, one of them wide', () => {
+  it('stands whole on its square step, on the marks’ line, while the others fill theirs', async (ctx) => {
+    if (!page) return ctx.skip();
+    const project = fixtures(['whole-marks', 'whole-marks-standing', 'whole-marks-ground']);
+    const whole: Record<string, boolean[]> = { 'whole-marks': [true, false, true, false], 'whole-marks-standing': [false, false, true, true], 'whole-marks-ground': [false, true] };
+    for (const { name, where, reading: marks } of await readings(project, readMarks())) {
+      expect(marks.map((m) => m.whole), where).toEqual(whole[name]);
+      for (const [i, m] of marks.entries()) {
+        const at = `${where}, mark ${i + 1}`;
+        expect(Math.abs(m.box.right - m.box.left - (m.box.bottom - m.box.top)), `${at}: its step is no square`).toBeLessThanOrEqual(1);
+        expect(Math.abs(m.box.bottom - marks[0].box.bottom), `${at}: it is off the marks' line`).toBeLessThanOrEqual(1);
+        if (i) expect(Math.abs(m.box.left - marks[i - 1].box.right), `${at}: ground shows before it`).toBeLessThanOrEqual(1);
+        if (m.whole) expect(m.cropped, `${at}: it is cropped`).toBeLessThanOrEqual(0.5);
+        expect(m.background === 'rgba(0, 0, 0, 0)', `${at}: its square has a ground`).toBe(!m.whole && name !== 'whole-marks-ground');
+      }
+      // The owner's own Background replaces the quiet ground.
+      if (name === 'whole-marks-ground') expect(new Set(marks.map((m) => m.background)).size, where).toBe(1);
+    }
+  });
+
+  const NAME = 'The Harbour and Lantern Neighbourhood Housing Association, Northern Quarter';
+  /** Form & Signal with one project renamed, its mark a wide picture shown whole. */
+  function renamed() {
+    const project = starterProject('rondo', 'branding-agency' as StarterId);
+    const kettle = Object.values(project.state.collections.projects.entries).find((e) => e.title === 'Kettle & Fold')!;
+    Object.assign(kettle, { title: NAME });
+    Object.assign(kettle.values, { wholeMark: true, mark: { assetId: sampleAssetId('rondo', 'fs-kettle-cover'), alt: 'Wide' }, made: { assetId: null, alt: '' } });
+    return { project, kettle };
+  }
+
+  it('is whole on Home, Work and the case study, and the project’s long name is never cut in two', async (ctx) => {
+    if (!page) return ctx.skip();
+    const { project, kettle } = renamed();
+    const home = project.cases.find((c) => c.name === 'home')!;
+    const work = project.state.site.pageOrder.find((id) => project.state.pages[id].route === '/studio/')!;
+    project.cases = [home, { name: 'study', pageId: home.pageId, entry: { collectionId: 'projects', entryId: kettle.id } }, { name: 'work', pageId: work }];
+    // The Work index is a collection's own page: it is drawn in the place of a page of the kit's.
+    let css = '';
+    const files = (all: Map<string, string>) => {
+      const at = (end: string) => [...all.keys()].find((f) => f.startsWith('src/routes/') && f.endsWith(end))!;
+      all.set(at('/studio/+page.svelte'), all.get(at('/work/+page.svelte'))!);
+      css = [...all].filter(([f]) => /archive.*\.css$/.test(f)).map(([, text]) => text).join('\n');
+    };
+    const names = '.posts__title, h1, main h2';
+    const read = async () => ({ marks: await readMarks('img[alt="Wide"]')(), words: await readCuts(names)() });
+    const found = await readings(project, async () => {
+      await page!.addStyleTag({ content: css });
+      return read();
+    }, VIEWPORTS, '', { files });
+    expect(found).toHaveLength(9);
+    for (const { name, where, reading } of found) {
+      expect(reading.words, where).toMatchObject({ cut: [], overflow: 0 });
+      expect(reading.words.titles, where).toBeGreaterThan(0);
+      expect(reading.marks, where).toHaveLength(name === 'study' ? 3 : 1);
+      for (const m of reading.marks) {
+        expect(m.whole, where).toBe(true);
+        expect(m.cropped, `${where}: the mark is cropped`).toBeLessThanOrEqual(0.5);
+      }
+    }
+  });
+
+  it('sets a long name in a print’s margin, and beside a phone’s small picture, with every word whole', async (ctx) => {
+    if (!page) return ctx.skip();
+    const { project } = renamed();
+    // Home prints the three newest: a long name in the lead's margin, one in a print's five columns and one long word.
+    const entries = Object.values(project.state.collections.projects.entries);
+    entries.find((e) => e.title === 'Marrow Health Co-op')!.title = NAME;
+    entries.find((e) => e.title === 'Lowtide Cycles')!.title = 'Donaudampfschifffahrtsgesellschaft';
+    project.cases = project.cases.filter((c) => c.name === 'home');
+    for (const { width, where, reading } of await readings(project, readCuts('.posts--layout-prints .posts__title'))) {
+      expect(reading.titles, where).toBe(3);
+      expect(reading.overflow, where).toBe(0);
+      // A word of thirty-four letters fits no half of a phone at a size anyone can read.
+      expect(reading.cut, where).toEqual(width < 640 ? ['Donaudampfschifffahrtsgesellschaft'] : []);
     }
   });
 });

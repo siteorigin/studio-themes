@@ -258,6 +258,12 @@
 													"kind": "element",
 													"id": "name",
 													"tag": "div",
+													"when": {
+														"$item": "name"
+													},
+													"link": {
+														"$item": "link"
+													},
 													"children": [
 														{
 															"kind": "text",
@@ -266,31 +272,29 @@
 															"text": {
 																"$item": "name"
 															},
-															"unless": {
-																"$item": "link"
-															},
-															"itemHeading": true
+															"itemHeading": true,
+															"when": {
+																"$prop": "heading"
+															}
 														},
 														{
-															"kind": "link",
-															"id": "md-name-link",
-															"link": {
-																"$item": "link"
+															"kind": "text",
+															"id": "md-name-untitled",
+															"tag": {
+																"$prop": "headingLevel"
 															},
-															"label": {
+															"text": {
 																"$item": "name"
 															},
-															"appearance": "plain",
-															"when": {
-																"$item": "link"
-															},
-															"itemHeading": true
+															"unless": {
+																"$prop": "heading"
+															}
 														}
 													]
 												},
 												{
 													"kind": "text",
-													"id": "md-role",
+													"id": "role",
 													"tag": "p",
 													"text": {
 														"$item": "role"
@@ -298,7 +302,7 @@
 												},
 												{
 													"kind": "text",
-													"id": "md-bio",
+													"id": "bio",
 													"tag": "p",
 													"text": {
 														"$item": "bio"

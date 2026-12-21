@@ -228,12 +228,19 @@
 															"headingInMarkdownOnly": true
 														},
 														{
-															"kind": "text",
-															"id": "stepText",
-															"tag": "p",
-															"text": {
-																"$item": "description"
-															}
+															"kind": "element",
+															"id": "details",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "stepText",
+																	"tag": "p",
+																	"text": {
+																		"$item": "description"
+																	}
+																}
+															]
 														}
 													]
 												}

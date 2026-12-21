@@ -355,7 +355,7 @@
 														},
 														{
 															"kind": "link",
-															"id": "md-link",
+															"id": "rowAction",
 															"link": {
 																"$item": "link"
 															},

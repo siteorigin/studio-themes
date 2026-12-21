@@ -192,29 +192,60 @@
 						},
 						{
 							"kind": "element",
-							"id": "row",
-							"tag": "ul",
+							"id": "viewport",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "repeat",
-									"id": "md-logos",
-									"list": "logos",
+									"kind": "element",
+									"id": "row",
+									"tag": "ul",
 									"children": [
 										{
-											"kind": "element",
-											"id": "md-logo",
-											"tag": "li",
+											"kind": "repeat",
+											"id": "md-logos",
+											"list": "logos",
 											"children": [
 												{
-													"kind": "text",
-													"id": "wordmark",
-													"tag": "span",
-													"text": {
-														"$item": "name"
-													},
-													"unless": {
-														"$item": "logo"
-													}
+													"kind": "element",
+													"id": "md-logo",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "element",
+															"id": "wordmark",
+															"tag": "span",
+															"unless": {
+																"$item": "logo"
+															},
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-name-link",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "name"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$item": "link"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-name",
+																	"tag": "span",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"unless": {
+																		"$item": "link"
+																	}
+																}
+															]
+														}
+													]
 												}
 											]
 										}

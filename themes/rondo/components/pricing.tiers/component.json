@@ -373,6 +373,17 @@
 														},
 														{
 															"kind": "text",
+															"id": "md-prefix",
+															"tag": "span",
+															"text": {
+																"$item": "pricePrefix"
+															},
+															"when": {
+																"$item": "price"
+															}
+														},
+														{
+															"kind": "text",
 															"id": "price",
 															"tag": "span",
 															"text": {
@@ -394,6 +405,20 @@
 													"id": "features",
 													"text": {
 														"$item": "features"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$item": "actionLink"
+													},
+													"label": {
+														"$item": "actionLabel"
+													},
+													"appearance": "primary",
+													"when": {
+														"$item": "actionLabel"
 													}
 												}
 											]

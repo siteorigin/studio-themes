@@ -372,16 +372,39 @@
 											"tag": "div",
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "featuredTitle",
-													"tag": "h3",
-													"text": {
-														"$prop": "featuredTitle"
-													},
-													"itemHeading": true,
+													"tag": "div",
 													"when": {
 														"$prop": "featuredTitle"
-													}
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-featuredTitle",
+															"tag": "h3",
+															"text": {
+																"$prop": "featuredTitle"
+															},
+															"itemHeading": true,
+															"when": {
+																"$prop": "heading"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-featuredTitle-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$prop": "featuredTitle"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
 													"kind": "text",
@@ -431,17 +454,43 @@
 													"tag": "div",
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "cardTitle",
-															"tag": "h3",
-															"text": {
+															"tag": "div",
+															"when": {
 																"$item": "title"
 															},
-															"itemHeading": true
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-cardTitle",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"itemHeading": true,
+																	"when": {
+																		"$prop": "heading"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-cardTitle-untitled",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",
-															"id": "md-description",
+															"id": "cardText",
 															"tag": "p",
 															"text": {
 																"$item": "description"
@@ -449,7 +498,7 @@
 														},
 														{
 															"kind": "link",
-															"id": "md-link",
+															"id": "cardAction",
 															"link": {
 																"$item": "link"
 															},

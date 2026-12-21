@@ -273,7 +273,7 @@
 																},
 																{
 																	"kind": "text",
-																	"id": "md-unit",
+																	"id": "unit",
 																	"tag": "span",
 																	"text": {
 																		"$item": "unit"
@@ -286,7 +286,7 @@
 														},
 														{
 															"kind": "text",
-															"id": "md-context",
+															"id": "context",
 															"tag": "dd",
 															"text": {
 																"$item": "context"
@@ -299,12 +299,39 @@
 									]
 								},
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "note",
 									"tag": "p",
-									"text": {
+									"when": {
 										"$prop": "note"
-									}
+									},
+									"children": [
+										{
+											"kind": "link",
+											"id": "md-note-link",
+											"link": {
+												"$prop": "noteLink"
+											},
+											"label": {
+												"$prop": "note"
+											},
+											"appearance": "plain",
+											"when": {
+												"$prop": "noteLink"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-note",
+											"tag": "span",
+											"text": {
+												"$prop": "note"
+											},
+											"unless": {
+												"$prop": "noteLink"
+											}
+										}
+									]
 								}
 							]
 						}
