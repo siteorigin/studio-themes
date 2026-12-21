@@ -462,140 +462,185 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "list",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "layout",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "entry",
-									"tag": "article",
+									"id": "list",
+									"tag": "div",
 									"children": [
 										{
-											"kind": "text",
-											"id": "name",
-											"tag": "h3",
-											"text": {
-												"$item": "name"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "summary",
-											"tag": "p",
-											"text": {
-												"$item": "summary"
-											}
-										},
-										{
-											"kind": "rich",
-											"id": "notes",
-											"text": {
-												"$item": "notes"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "entryLink",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-label",
-											"tag": "p",
-											"text": {
-												"$item": "label"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-command",
-											"tag": "p",
-											"text": {
-												"$item": "command"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-output",
-											"tag": "p",
-											"text": {
-												"$item": "output"
-											},
-											"when": {
-												"$prop": "showOutput"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-alternateLabel",
-											"tag": "p",
-											"text": {
-												"$item": "alternateLabel"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-alternate",
-											"tag": "p",
-											"text": {
-												"$item": "alternate"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-alternateOutput",
-											"tag": "p",
-											"text": {
-												"$item": "alternateOutput"
-											},
-											"when": {
-												"$prop": "showOutput"
-											}
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "entry",
+													"tag": "article",
+													"children": [
+														{
+															"kind": "element",
+															"id": "description",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "name",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"when": {
+																		"$item": "name"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "summary",
+																	"tag": "p",
+																	"text": {
+																		"$item": "summary"
+																	}
+																},
+																{
+																	"kind": "rich",
+																	"id": "notes",
+																	"text": {
+																		"$item": "notes"
+																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "entryLink",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "linkLabel"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "linkLabel"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "examples",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "caption",
+																	"tag": "p",
+																	"text": {
+																		"$item": "label"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "terminal",
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "line",
+																			"tag": "p",
+																			"text": {
+																				"$item": "command"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "output",
+																			"tag": "p",
+																			"text": {
+																				"$item": "output"
+																			},
+																			"when": {
+																				"$prop": "showOutput"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "text",
+																	"id": "md-alternateLabel",
+																	"tag": "p",
+																	"text": {
+																		"$item": "alternateLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-alternate",
+																	"tag": "p",
+																	"text": {
+																		"$item": "alternate"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-alternateOutput",
+																	"tag": "p",
+																	"text": {
+																		"$item": "alternateOutput"
+																	},
+																	"when": {
+																		"$prop": "showOutput"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -1232,5 +1277,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "c40b441114f0d0e881e7bea189f537bdef057f63843b8cf8a52c8075469c061b",
+		"refused": "lets visitors choose and copy commands and switch between their examples and results, which a design of your own can’t reproduce."
+	}
 }

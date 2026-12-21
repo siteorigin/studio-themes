@@ -6,7 +6,9 @@ import {
   catalogueKey,
   nextIndex,
   readPublished,
+  separatePreviews,
   signIndex,
+  signedSize,
   stageRelease,
   verifyingKeys,
   writeOutput,
@@ -73,10 +75,10 @@ function appVersionAt(commit: string): string {
   }
 }
 
-// The files read out of the archives (the covers the plan uploads) live in the output. Only what this writes is
-// cleared first: the index, the plan and that folder.
+// The files read out of the archives and the previews files live in the output. Only what this writes is cleared first:
+// the index, the plan and those folders.
 const work = join(out, 'files');
-for (const f of [work, join(out, 'index.json'), join(out, 'uploads.json')]) rmSync(f, { recursive: true, force: true });
+for (const f of [work, join(out, 'previews'), join(out, 'index.json'), join(out, 'uploads.json')]) rmSync(f, { recursive: true, force: true });
 mkdirSync(work, { recursive: true });
 {
   const publishedAt = now.toISOString().replace(/\.\d{3}Z$/, 'Z');
@@ -131,17 +133,28 @@ mkdirSync(work, { recursive: true });
     if (!renew) throw new Error(next.clashes.join('\n'));
     for (const c of next.clashes) console.warn(`⚠ ${c} Left as the index had it.`);
   }
-  const signed = signIndex(next.index, key, published?.seen ?? null, now);
-  const { planFile, plan } = writeOutput(out, signed, [...next.added, ...next.enriched]);
+  // A publish puts every listed release's pictures in a previews file, uploaded before the index that names it. A renewal
+  // may write the index alone, so it leaves each release listed as it was published.
+  const { index, files: previews } = renew ? { index: next.index, files: [] } : separatePreviews(next.index, baseUrl);
+  // Said before signing, which refuses an index with no room left.
+  const number = (n: number) => n.toLocaleString('en-US');
+  const size = signedSize(index, key.keyId);
+  console.log(
+    `Projected index: ${number(size.bytes)} bytes signed, ${((size.bytes / size.limit) * 100).toFixed(1)}% of the ${number(size.limit)} Studio reads, ` +
+      (size.left >= 0 ? `${number(size.left)} left.` : `${number(-size.left)} too many.`)
+  );
+  const signed = signIndex(index, key, published?.seen ?? null, now);
+  const { planFile, plan } = writeOutput(out, signed, [...next.added, ...next.enriched], previews);
   const renders = (o: { renders?: unknown[] }) => o.renders?.length ?? 0;
   for (const s of next.added)
     console.log(`+ ${s.theme.id} ${s.release.version}: manifest ${s.release.digest.slice(0, 12)}, ${s.release.offers.siteKits.length} kits, ${s.release.offers.covers.length} covers, ${renders(s.release.offers)} full-length captures, runs in ${s.release.compatibility.app.min} and later`);
   for (const e of next.enriched) console.log(`~ ${e.theme} ${e.version}: already published, the same release, now with its counts and ${e.files.length} new full-length captures`);
+  for (const p of previews) console.log(`> ${p.theme} ${p.version}: its ${number(p.pictures)} covers and full-length captures listed in ${p.key} (${number(p.bytes.length)} bytes)`);
   for (const u of next.unchanged) console.log(`= ${u.replace('@', ' ')}: already published, the same release`);
   for (const r of next.replaced.filter((x) => !next.withdrawn.includes(x)))
     console.log(`- ${r.replace('@', ' ')}: replaced, kept archived for the projects made with it (the daily sweep deletes its pictures no sooner than 14 days from now, never its archive)`);
   for (const w of next.withdrawn) console.log(`x ${w.replace('@', ' ')}: withdrawn, out of the index (the daily sweep deletes its archive and pictures no sooner than 14 days from now)`);
   console.log(
-    `Index ${next.index.sequence} signed with ${key.keyId}${key.production ? '' : ' (not publishable)'}, expires ${next.index.expiresAt}: ${next.index.themes.length} themes, ${next.index.revoked.length} revoked, ${next.index.featured?.length ?? 0} featured, ${plan.length} uploads → ${planFile}`
+    `Index ${index.sequence} signed with ${key.keyId}${key.production ? '' : ' (not publishable)'}, expires ${index.expiresAt}: ${index.themes.length} themes, ${index.revoked.length} revoked, ${index.featured?.length ?? 0} featured, ${plan.length} uploads → ${planFile}`
   );
 }

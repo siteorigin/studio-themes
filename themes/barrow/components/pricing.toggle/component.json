@@ -1220,5 +1220,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "4011bc06c5f359ac1d0e93fd28bdf2a9fd9631515ed19fb80cdff16267249c99",
+		"refused": "shows its billing switch only when its plans have prices for both periods, which a design of your own can’t work out."
 	}
 }

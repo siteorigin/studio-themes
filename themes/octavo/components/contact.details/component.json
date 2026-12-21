@@ -951,5 +951,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "51811606f2a254b3abdf0fc0546be67370ed31fa5c2e13a65a2f960855e2527a",
+		"refused": "tells email addresses and phone numbers from other words, to break and order them properly in any language, which a design of your own can’t do."
 	}
 }

@@ -1074,5 +1074,466 @@
       "lead": "Mon – Fri 9–5\nSat 10–2\nSun closed\n\nVisits outside these hours are arranged by appointment, so call or write and we will find a time that suits you.",
       "image": { "assetId": "@media:hero", "alt": "A bright living room with oak furniture and linen curtains" }
     }
+  },
+  "supporting-facts": {
+    "props": {
+      "eyebrow": "Interior design studio",
+      "heading": "Calm, considered spaces for everyday life",
+      "lead": "We design homes and small workplaces that feel good to live and work in, with clear plans, honest materials and no surprises.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:hero",
+        "alt": "A bright living room with oak furniture and linen curtains"
+      }
+    },
+    "slots": {
+      "supplement": [
+        {
+          "component": "block.facts",
+          "props": {
+            "heading": "A first visit at a glance",
+            "headingLevel": "h2",
+            "items": [
+              {
+                "id": "fact-1",
+                "label": "Fee",
+                "value": "$350, fixed",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-2",
+                "label": "Time in your home",
+                "value": "Two hours",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-3",
+                "label": "Studio",
+                "value": "14 Mill Lane, Tuesday to Saturday",
+                "link": {
+                  "type": "url",
+                  "target": "https://example.com/visit"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "supporting-project-picture-first": {
+    "props": {
+      "eyebrow": "Cookery school",
+      "heading": "Learn to cook in a real home kitchen",
+      "lead": "Evening classes on Mill Lane: one dish a night, cooked from scratch with a teacher beside you, then eaten together at the table.",
+      "primaryLabel": "Book a class",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/classes"
+      },
+      "secondaryLabel": "See this month’s dishes",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/menu"
+      },
+      "image": {
+        "assetId": "@media:kitchen",
+        "alt": "A calm kitchen with timber cabinets and a stone worktop"
+      }
+    },
+    "variants": {
+      "layout": "media-start"
+    },
+    "slots": {
+      "supplement": [
+        {
+          "component": "block.feature",
+          "props": {
+            "icon": "",
+            "title": "Saturday bread class",
+            "headingLevel": "h2",
+            "badge": "Weekend class",
+            "description": "A morning of kneading, shaping and baking two loaves to take home, with lunch from the oven.",
+            "linkLabel": "See the bread class",
+            "link": {
+              "type": "url",
+              "target": "https://example.com/classes/bread"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "supporting-long-copy-wide-start": {
+    "props": {
+      "eyebrow": "Secondhand bookshop and reading room, open late on Thursdays",
+      "heading": "Secondhand books on every wall, a quiet reading room and coffee that's better than it needs to be",
+      "lead": "Browse the shelves of fiction, history and poetry, settle into an armchair for as long as you like, or ask us to find the out-of-print title you've been looking for. We buy collections too, and we'll come to you.",
+      "primaryLabel": "Search the catalogue online",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      },
+      "secondaryLabel": "Sell us your books",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/register"
+      },
+      "image": {
+        "assetId": "@media:reading",
+        "alt": "A reading corner with an armchair and shelves of books"
+      },
+      "pictureFormat": "inset"
+    },
+    "variants": {
+      "layout": "wide-start",
+      "tone": "muted"
+    },
+    "slots": {
+      "supplement": [
+        {
+          "component": "block.facts",
+          "props": {
+            "heading": "Thursday evenings",
+            "headingLevel": "h2",
+            "items": [
+              {
+                "id": "fact-1",
+                "label": "Open late",
+                "value": "Until 9pm",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-2",
+                "label": "Reading room",
+                "value": "Free, no booking needed",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-3",
+                "label": "Find us",
+                "value": "3 Quay Street",
+                "link": {
+                  "type": "url",
+                  "target": "https://example.com/visit"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "supporting-facts-no-image": {
+    "props": {
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "Visit the studio",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/visit"
+      },
+      "image": {
+        "assetId": null,
+        "alt": ""
+      }
+    },
+    "variants": {
+      "tone": "default"
+    },
+    "slots": {
+      "supplement": [
+        {
+          "component": "block.facts",
+          "props": {
+            "heading": "A first visit at a glance",
+            "headingLevel": "h2",
+            "items": [
+              {
+                "id": "fact-1",
+                "label": "Fee",
+                "value": "$350, fixed",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-2",
+                "label": "Time in your home",
+                "value": "Two hours",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-3",
+                "label": "Studio",
+                "value": "14 Mill Lane, Tuesday to Saturday",
+                "link": {
+                  "type": "url",
+                  "target": "https://example.com/visit"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "supporting-project-panorama": {
+    "props": {
+      "heading": "Book a first visit",
+      "primaryLabel": "Choose a time for a first conversation in the studio",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "See what happens after we’ve measured the room",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/steps"
+      },
+      "image": {
+        "assetId": "@media:plan-floor",
+        "alt": "A large drawing of a room unrolled on bare floorboards in the sun, a sofa circled in blue and moved nearer the window"
+      },
+      "eyebrow": "",
+      "lead": "Bring a rough sketch.",
+      "pictureFormat": "panorama"
+    },
+    "variants": {
+      "layout": "media-start",
+      "tone": "muted"
+    },
+    "slots": {
+      "supplement": [
+        {
+          "component": "block.feature",
+          "props": {
+            "icon": "",
+            "title": "A reading room under the stairs",
+            "headingLevel": "h2",
+            "badge": "Recent project",
+            "description": "Fitted oak shelves, a window seat and a reading lamp in a space that used to hold coats.",
+            "linkLabel": "See the reading room",
+            "link": {
+              "type": "url",
+              "target": "https://example.com/projects/reading-room"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "supporting-block-alone": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": {
+        "assetId": null,
+        "alt": ""
+      }
+    },
+    "slots": {
+      "supplement": [
+        {
+          "component": "block.facts",
+          "props": {
+            "heading": "A first visit at a glance",
+            "headingLevel": "h1",
+            "items": [
+              {
+                "id": "fact-1",
+                "label": "Fee",
+                "value": "$350, fixed",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-2",
+                "label": "Time in your home",
+                "value": "Two hours",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-3",
+                "label": "Studio",
+                "value": "14 Mill Lane, Tuesday to Saturday",
+                "link": {
+                  "type": "url",
+                  "target": "https://example.com/visit"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "supporting-block-alone-pictured": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": {
+        "assetId": "@media:reading",
+        "alt": "A reading corner with an armchair and shelves of books"
+      }
+    },
+    "variants": {
+      "layout": "media-start"
+    },
+    "slots": {
+      "supplement": [
+        {
+          "component": "block.feature",
+          "props": {
+            "icon": "",
+            "title": "A reading room under the stairs",
+            "headingLevel": "h1",
+            "badge": "Recent project",
+            "description": "Fitted oak shelves, a window seat and a reading lamp in a space that used to hold coats.",
+            "linkLabel": "See the reading room",
+            "link": {
+              "type": "url",
+              "target": "https://example.com/projects/reading-room"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "supporting-heading-no-image": {
+    "props": {
+      "eyebrow": "Garden design",
+      "heading": "Planting plans for small, shady gardens",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": {
+        "assetId": null,
+        "alt": ""
+      }
+    },
+    "slots": {
+      "supplement": [
+        {
+          "component": "block.feature",
+          "props": {
+            "icon": "",
+            "title": "A courtyard behind a terraced house",
+            "headingLevel": "h2",
+            "badge": "Recent project",
+            "description": "Ferns, a climbing hydrangea and a bench in the one corner that gets the afternoon sun.",
+            "linkLabel": "See the courtyard",
+            "link": {
+              "type": "url",
+              "target": "https://example.com/projects/courtyard"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "supporting-portrait-inverse": {
+    "props": {
+      "eyebrow": "Interior design studio",
+      "heading": "Calm, considered spaces for everyday life",
+      "lead": "We design homes and small workplaces that feel good to live and work in, with clear plans, honest materials and no surprises.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:hero",
+        "alt": "A bright living room with oak furniture and linen curtains"
+      },
+      "pictureFormat": "portrait"
+    },
+    "variants": {
+      "tone": "inverse"
+    },
+    "slots": {
+      "supplement": [
+        {
+          "component": "block.facts",
+          "props": {
+            "heading": "A first visit at a glance",
+            "headingLevel": "h2",
+            "items": [
+              {
+                "id": "fact-1",
+                "label": "Fee",
+                "value": "$350, fixed",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-2",
+                "label": "Time in your home",
+                "value": "Two hours",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-3",
+                "label": "Studio",
+                "value": "14 Mill Lane, Tuesday to Saturday",
+                "link": {
+                  "type": "url",
+                  "target": "https://example.com/visit"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
   }
 }

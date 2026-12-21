@@ -261,6 +261,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "items"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -319,13 +322,39 @@
 											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "cardTitle",
-													"tag": "h3",
-													"text": {
+													"tag": "div",
+													"when": {
 														"$item": "title"
 													},
-													"itemHeading": true
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-cardTitle",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"when": {
+																"$prop": "heading"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "md-cardTitle-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$item": "title"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
 													"kind": "text",
@@ -673,5 +702,8 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "24c6dd6e9a47d4db089af5d35de4251ce7a4c8dace2958e937486f3901e348b3"
 	}
 }

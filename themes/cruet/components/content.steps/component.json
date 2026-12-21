@@ -225,13 +225,39 @@
 													"tag": "li",
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "stepTitle",
-															"tag": "h3",
-															"text": {
+															"tag": "div",
+															"when": {
 																"$item": "title"
 															},
-															"itemHeading": true
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-stepTitle",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-stepTitle-untitled",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",
@@ -501,5 +527,8 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "bfafa966f8aab93c5e92ffd684dce94acb3f1706504e19b50ad6cce370b7197b"
 	}
 }

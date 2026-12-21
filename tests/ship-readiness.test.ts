@@ -15,6 +15,7 @@ import { TEXT_LIMITS } from '@shared/text-limits';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
 import { applyOperations } from '@pipeline/apply';
+import { rebuildRows } from '@builder-scripts/packs/rebuild-reviews';
 import { titleOnlyPage } from '@builder/renderer/src/lib/page-start';
 import { BUNDLED_THEMES, FOUNDATION_PACK, IN_PROGRESS_THEMES, PUBLISHED_THEMES, READY_THEMES } from '@themes/index';
 import { BUILDER_COMPONENTS, BUILDER_PAGE_LAYOUTS, bundledImportProblems, bundledListProblems, releaseProblems, siteThemeProblems } from '../shared/builder-requirements';
@@ -259,6 +260,25 @@ describe("Studio's release checks", () => {
     const problems = await releaseProblems(withProp('content.text', 'eyebrow', () => undefined), process.cwd());
     expect(problems).toHaveLength(1);
     expect(problems[0]).toMatch(/^Component content\.text: .*eyebrow/);
+  });
+
+  it('name a section that changed since its Make it my own review, with the hash to declare, and one Studio never offers', async () => {
+    const implementation = (theme: AuthoredPack, id: string) => rebuildRows(theme).find((r) => r.componentId === id)!.implementation;
+    const read = implementation(FOUNDATION_PACK, 'content.text');
+    const declared = withComponent('content.text', (c) => ({ ...c, rebuildReview: { implementation: read } }));
+    expect(await releaseProblems(declared, process.cwd())).toEqual([]);
+    // A rule added to the code it was read in, or an option to its contract: someone reads it again.
+    const reviewed = (c: ComponentDefinition): ComponentDefinition => ({ ...c, rebuildReview: { implementation: read, refused: 'counts its words, which a design of your own can’t do.' } });
+    const restyled = withComponent('content.text', (c) => reviewed({ ...c, source: c.source!.replace('<style>', '<style>\n\t.so-made-up-probe { color: red; }') }));
+    expect(implementation(restyled, 'content.text')).not.toBe(read);
+    expect(await releaseProblems(restyled, process.cwd())).toEqual([
+      `foundation's content.text changed since its rebuildReview: read it again, then declare ${implementation(restyled, 'content.text')}.`
+    ]);
+    // So does one that is offered, when only its contract changed: a property renamed.
+    const relabelled = withComponent('content.text', (c) => ({ ...c, rebuildReview: { implementation: read }, properties: { ...c.properties, heading: { ...c.properties.heading, label: 'Policy title' } } }));
+    expect(await releaseProblems(relabelled, process.cwd())).toEqual([expect.stringMatching(/^foundation's content\.text changed since its rebuildReview: /)]);
+    const form = withComponent('contact.form', (c) => ({ ...c, rebuildReview: { implementation: implementation(FOUNDATION_PACK, 'contact.form') } }));
+    expect(await releaseProblems(form, process.cwd())).toEqual([expect.stringMatching(/^foundation's contact\.form declares a rebuildReview that can't apply: /)]);
   });
 });
 

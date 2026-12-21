@@ -88,17 +88,113 @@
 									"tag": "div",
 									"children": [
 										{
-											"kind": "text",
-											"id": "address-heading",
-											"tag": {
-												"$prop": "labelLevel"
-											},
-											"text": {
-												"$prop": "addressHeading"
-											},
+											"kind": "element",
+											"id": "address-heading-with-address",
+											"tag": "div",
 											"when": {
-												"$prop": "addressHeading"
-											}
+												"$prop": "address"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "address-heading",
+													"tag": {
+														"$prop": "labelLevel"
+													},
+													"text": {
+														"$prop": "addressHeading"
+													},
+													"when": {
+														"$prop": "addressHeading"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "address-heading-with-addressNote-no-address",
+											"tag": "div",
+											"unless": {
+												"$prop": "address"
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "address-heading-with-addressNote",
+													"tag": "div",
+													"when": {
+														"$prop": "addressNote"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "address-heading-2",
+															"tag": {
+																"$prop": "labelLevel"
+															},
+															"text": {
+																"$prop": "addressHeading"
+															},
+															"when": {
+																"$prop": "addressHeading"
+															}
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "address-heading-with-addressLink-no-address",
+											"tag": "div",
+											"unless": {
+												"$prop": "address"
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "address-heading-with-addressLink-no-addressNote",
+													"tag": "div",
+													"unless": {
+														"$prop": "addressNote"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "address-heading-with-addressLink",
+															"tag": "div",
+															"when": {
+																"$prop": "addressLink"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "address-heading-with-addressLink-addressLabel",
+																	"tag": "div",
+																	"when": {
+																		"$prop": "addressLabel"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "address-heading-3",
+																			"tag": {
+																				"$prop": "labelLevel"
+																			},
+																			"text": {
+																				"$prop": "addressHeading"
+																			},
+																			"when": {
+																				"$prop": "addressHeading"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
 										},
 										{
 											"kind": "element",
@@ -131,7 +227,7 @@
 										},
 										{
 											"kind": "link",
-											"id": "address-link",
+											"id": "directions",
 											"link": {
 												"$prop": "addressLink"
 											},
@@ -149,6 +245,9 @@
 									"kind": "element",
 									"id": "when",
 									"tag": "div",
+									"when": {
+										"$prop": "hours"
+									},
 									"children": [
 										{
 											"kind": "text",
@@ -219,17 +318,199 @@
 									"tag": "div",
 									"children": [
 										{
-											"kind": "text",
-											"id": "contact-heading",
-											"tag": {
-												"$prop": "labelLevel"
-											},
-											"text": {
-												"$prop": "contactHeading"
-											},
+											"kind": "element",
+											"id": "contact-heading-with-contactText",
+											"tag": "div",
 											"when": {
-												"$prop": "contactHeading"
-											}
+												"$prop": "contactText"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "contact-heading",
+													"tag": {
+														"$prop": "labelLevel"
+													},
+													"text": {
+														"$prop": "contactHeading"
+													},
+													"when": {
+														"$prop": "contactHeading"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "contact-heading-with-phone-no-contactText",
+											"tag": "div",
+											"unless": {
+												"$prop": "contactText"
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "contact-heading-with-phone",
+													"tag": "div",
+													"when": {
+														"$prop": "phone"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "contact-heading-2",
+															"tag": {
+																"$prop": "labelLevel"
+															},
+															"text": {
+																"$prop": "contactHeading"
+															},
+															"when": {
+																"$prop": "contactHeading"
+															}
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "contact-heading-with-primaryLink-no-contactText",
+											"tag": "div",
+											"unless": {
+												"$prop": "contactText"
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "contact-heading-with-primaryLink-no-phone",
+													"tag": "div",
+													"unless": {
+														"$prop": "phone"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "contact-heading-with-primaryLink",
+															"tag": "div",
+															"when": {
+																"$prop": "primaryLink"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "contact-heading-with-primaryLink-primaryLabel",
+																	"tag": "div",
+																	"when": {
+																		"$prop": "primaryLabel"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "contact-heading-3",
+																			"tag": {
+																				"$prop": "labelLevel"
+																			},
+																			"text": {
+																				"$prop": "contactHeading"
+																			},
+																			"when": {
+																				"$prop": "contactHeading"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "element",
+																	"id": "contact-heading-no-primaryLabel",
+																	"tag": "div",
+																	"unless": {
+																		"$prop": "primaryLabel"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "contact-heading-no-primaryLabel-secondaryLink",
+																			"tag": "div",
+																			"when": {
+																				"$prop": "secondaryLink"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "contact-heading-no-primaryLabel-secondaryLabel",
+																					"tag": "div",
+																					"when": {
+																						"$prop": "secondaryLabel"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "contact-heading-4",
+																							"tag": {
+																								"$prop": "labelLevel"
+																							},
+																							"text": {
+																								"$prop": "contactHeading"
+																							},
+																							"when": {
+																								"$prop": "contactHeading"
+																							}
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "contact-heading-no-primaryLink",
+															"tag": "div",
+															"unless": {
+																"$prop": "primaryLink"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "contact-heading-no-primaryLink-secondaryLink",
+																	"tag": "div",
+																	"when": {
+																		"$prop": "secondaryLink"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "contact-heading-no-primaryLink-secondaryLabel",
+																			"tag": "div",
+																			"when": {
+																				"$prop": "secondaryLabel"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "contact-heading-5",
+																					"tag": {
+																						"$prop": "labelLevel"
+																					},
+																					"text": {
+																						"$prop": "contactHeading"
+																					},
+																					"when": {
+																						"$prop": "contactHeading"
+																					}
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
 										},
 										{
 											"kind": "text",
@@ -243,29 +524,36 @@
 											}
 										},
 										{
-											"kind": "link",
-											"id": "phone-link",
-											"link": {
-												"$prop": "phoneLink"
-											},
-											"label": {
-												"$prop": "phone"
-											},
-											"appearance": "link",
-											"when": {
-												"$prop": "phoneLink"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "phone-text",
-											"tag": "span",
-											"text": {
-												"$prop": "phone"
-											},
-											"unless": {
-												"$prop": "phoneLink"
-											}
+											"kind": "element",
+											"id": "phone",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "link",
+													"id": "phone-link",
+													"link": {
+														"$prop": "phoneLink"
+													},
+													"label": {
+														"$prop": "phone"
+													},
+													"appearance": "link",
+													"when": {
+														"$prop": "phoneLink"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "phone-text",
+													"tag": "span",
+													"text": {
+														"$prop": "phone"
+													},
+													"unless": {
+														"$prop": "phoneLink"
+													}
+												}
+											]
 										},
 										{
 											"kind": "link",
@@ -911,5 +1199,8 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "a359fbbc5e074c3deb2782e2956de0defaa819a8c3709c064b513c72acb5c751"
 	}
 }

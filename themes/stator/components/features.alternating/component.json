@@ -241,103 +241,141 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "rows",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
 									"kind": "element",
-									"id": "md-row",
-									"tag": "li",
+									"id": "titleColumn",
+									"tag": "div",
 									"children": [
 										{
 											"kind": "text",
-											"id": "md-eyebrow",
-											"tag": "p",
-											"text": {
-												"$item": "eyebrow"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "rowTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
 											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "rowText",
-											"tag": "p",
 											"text": {
-												"$item": "text"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-link",
-											"link": {
-												"$item": "link"
+												"$prop": "heading"
 											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
 											"when": {
-												"$item": "linkLabel"
+												"$prop": "heading"
 											}
-										},
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "leadColumn",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "rows",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
 										{
 											"kind": "element",
-											"id": "rowCode",
-											"tag": "div",
-											"when": {
-												"$item": "code"
-											},
+											"id": "row",
+											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-code",
+													"kind": "element",
+													"id": "rowCopy",
 													"tag": "div",
-													"text": {
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-eyebrow",
+															"tag": "p",
+															"text": {
+																"$item": "eyebrow"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "rowTitle",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"when": {
+																"$item": "title"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "rowText",
+															"tag": "p",
+															"text": {
+																"$item": "text"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "md-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "linkLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "linkLabel"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "rowCode",
+													"tag": "div",
+													"when": {
 														"$item": "code"
-													}
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "codePadding",
+															"tag": "div",
+															"text": {
+																"$item": "code"
+															}
+														}
+													]
 												}
 											]
 										}
@@ -601,5 +639,8 @@
 				"items.link"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "15a118165d807ee1889a6789305a9c141657a7fa917e244085c4e8364825e536"
 	}
 }

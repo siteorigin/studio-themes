@@ -269,31 +269,22 @@ For each family, and once for the IDs that share a decision, check and record in
    ([#284](https://github.com/siteorigin/studio-themes/issues/284)). Read every use it reports, pending ones
    included, then change the markup, narrow the declaration, or record in `copy-review.json` why the use is copy
    all the same ([SVELTE](SVELTE.md)). Copy the section does not mean to offer stays undeclared.
-   Where the section has an outline (a section with slots has none), it matches the rendering in fixtures
-   that hide a part, repeat a list or change a heading level
-   ([#283](https://github.com/siteorigin/studio-themes/issues/283)); record why a section with words and no
-   slots has none. `shownWhen` covers exactly the marked text the markup shows only in some states, under
+   Where the section has an outline, it matches the rendering in fixtures that hide a part, repeat a list,
+   change a heading level or fill a slot, and places each slot once
+   ([#283](https://github.com/siteorigin/studio-themes/issues/283)); record why a section with words has
+   none. `shownWhen` covers exactly the marked text the markup shows only in some states, under
    the same conditions. The rules are in [SVELTE](SVELTE.md) and the pinned `studio/docs/themes.md`.
 3. **Assistant examples.** Open a project from a kit that has the route, collection or host slot each
    example in `ai-examples.ts` needs, and record whether Studio's `examplesFor` returns it for that
    component. Studio drops one that does not validate
    ([#279](https://github.com/siteorigin/studio-themes/issues/279)).
-4. **Rebuild.** Decide whether Make it my own can rebuild the section, once its code and manifest are final. Studio
-   already refuses a shell part, form, store section, block, live list and player, so those declare nothing, and
-   a section with `dependencies` can't. Read any other section's code, every option included, against the pinned
-   `studio/docs/themes.md` ("Make it my own"). Refuse it where visitors would miss what its code works out: an
-   arrangement set by the pictures' shapes or by grouping a list, a measured scale, a visitor's own choices or a
-   search. A detail that varies with the list, such as a column count or a rule, is no reason to refuse. Give the
-   reason this section has, not one another theme's section of the same ID gives. Then print its declaration and
-   paste it into `component.json`, with `refused` where it applies:
-
-   ```sh
-   npm run build:fast -- --only <theme>
-   npx tsx --tsconfig tsconfig.json studio/scripts/check-rebuild.ts dist/packs/<theme> <componentId>
-   ```
-
-   A later change to the section's code or contract ends its review: read it again and print the line again in the
-   same change. `tests/rebuild-reviews.test.ts` names each one left behind.
+4. **Rebuild.** Say whether Make it my own can rebuild the section as a design of the owner's own. Read its code
+   against every option it offers, and against what an owner can clear or place, then declare `rebuildReview` in its
+   `component.json`: offered, or `refused` with what would be lost
+   ([how to decide, and the command that prints it](SVELTE.md#say-what-make-it-my-own-can-do)). Studio never offers a
+   shell part, form, store section, block, player or list of the site's pages or posts, so those declare nothing. Declare
+   last: any change to the code or the contract ends the review. Studio offers it only on a section exactly as a release
+   SiteOrigin signed ships it, so a development build shows why it can't be used yet: try it once that release is out.
 5. **Another host.** Place the source on an unlike theme's site and repeat the edit there
    ([#281](https://github.com/siteorigin/studio-themes/issues/281)).
 

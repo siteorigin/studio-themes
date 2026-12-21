@@ -829,5 +829,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "e8054c8d263ef702f6a7e4ae028e8bd1c5ae7ff867dd86a3c0866f5ac057f563",
+		"refused": "alternates sides by counting only the rows that have a picture, which a design of your own can’t reproduce."
 	}
 }

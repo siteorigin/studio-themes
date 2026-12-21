@@ -1826,5 +1826,44 @@
 				}
 			]
 		}
+	},
+	"half-answered": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Can I try Taskline before paying?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The Starter plan is free for small teams and has no time limit, so you can run real projects on it before deciding on anything else."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Which plan has guests?",
+					"answer": []
+				},
+				{
+					"id": "item-3",
+					"question": "",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An answer whose question was cleared."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
 	}
 }

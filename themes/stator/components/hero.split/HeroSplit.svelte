@@ -56,7 +56,7 @@
 		<figure class={['hero__figure', so_o?.figure]}>
 			{#if overPicture}<p class="hero__into">{@render second()}</p>{/if}
 			<SoImage image={screen} eager={so_eager && !paired} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['hero__media', paired && 'hero__media--wide', so_o?.media]} />
-			{#if paired}<SoImage image={imagePhone} sizes="100vw" class={['hero__media', 'hero__media--phone', so_o?.media]} />{/if}
+			{#if paired}<SoImage image={imagePhone} sizes="100vw" fallbackAlt={image?.alt ?? ''} class={['hero__media', 'hero__media--phone', so_o?.media]} />{/if}
 		</figure>
 	{/if}
 {/snippet}

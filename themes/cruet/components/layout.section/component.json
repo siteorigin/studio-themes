@@ -242,5 +242,8 @@
 				"slot": "content"
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "8c8689c8903a4909215a6a7c4b50eaa82f18759f23740f4a2015c27ac192812f"
 	}
 }

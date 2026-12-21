@@ -48,7 +48,8 @@ classes are the theme contract (`shared/core-contract.ts`). Brief: `themes/found
   its titles hung from the page's edge, a Notebook page with a working margin, and an Open notebook of two notes to a
   spread.
 - **Moves by family:**
-  - `hero`: a picture to the window's edge on one side, or across the page over its title (`hero.split`); title and
+  - `hero`: a picture to the window's edge on one side, or across the page over its title, with an optional Supporting
+    block (Key facts or a Feature card) under the words (`hero.split`); title and
     words on one line over a wide picture (`hero.screenshot`); type alone (`hero.centered`).
   - `features` and `content`: hairline columns with a small mark; alternating rows; a picture beside words; steps as a
     ledger.

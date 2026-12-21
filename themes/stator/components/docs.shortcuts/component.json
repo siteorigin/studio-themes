@@ -342,170 +342,222 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "list",
-					"tag": "dl",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "entry",
-									"tag": "div",
-									"children": [
-										{
-											"kind": "element",
-											"id": "md-details",
-											"tag": "dt",
-											"children": [
-												{
-													"kind": "text",
-													"id": "context",
-													"tag": "span",
-													"text": {
-														"$item": "context"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "action",
-													"tag": "span",
-													"text": {
-														"$item": "action"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "note",
-													"tag": "span",
-													"text": {
-														"$item": "note"
-													}
-												}
-											]
-										},
-										{
-											"kind": "element",
-											"id": "bindings",
-											"tag": "dd",
-											"children": [
-												{
-													"kind": "element",
-													"id": "md-first-keys",
-													"tag": "span",
-													"children": [
-														{
-															"kind": "text",
-															"id": "md-first",
-															"tag": "span",
-															"text": {
-																"$prop": "firstLabel"
-															},
-															"when": {
-																"$prop": "twoPlatforms"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "md-keys",
-															"tag": "span",
-															"text": {
-																"$item": "keys"
-															}
-														}
-													],
-													"when": {
-														"$item": "keys"
-													}
-												},
-												{
-													"kind": "element",
-													"id": "md-other-keys",
-													"tag": "span",
-													"children": [
-														{
-															"kind": "text",
-															"id": "md-second",
-															"tag": "span",
-															"text": {
-																"$prop": "secondLabel"
-															},
-															"when": {
-																"$item": "otherKeys"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "md-alt",
-															"tag": "span",
-															"text": {
-																"$item": "otherKeys"
-															},
-															"when": {
-																"$item": "otherKeys"
-															}
-														}
-													],
-													"when": {
-														"$prop": "twoPlatforms"
-													}
-												}
-											]
-										}
-									],
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
 									"when": {
-										"$item": "action"
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
 									}
 								}
 							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "dl",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "entry",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-details",
+													"tag": "dt",
+													"children": [
+														{
+															"kind": "text",
+															"id": "context",
+															"tag": "span",
+															"text": {
+																"$item": "context"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "action",
+															"tag": "span",
+															"text": {
+																"$item": "action"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "note",
+															"tag": "span",
+															"text": {
+																"$item": "note"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "bindings",
+													"tag": "dd",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-first-keys",
+															"tag": "span",
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "platform",
+																	"tag": "span",
+																	"when": {
+																		"$prop": "twoPlatforms"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-first",
+																			"tag": "span",
+																			"text": {
+																				"$prop": "firstLabel"
+																			},
+																			"when": {
+																				"$prop": "firstLabel"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-first-own",
+																			"tag": "span",
+																			"text": "Mac",
+																			"unless": {
+																				"$prop": "firstLabel"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "text",
+																	"id": "md-keys",
+																	"tag": "span",
+																	"text": {
+																		"$item": "keys"
+																	}
+																}
+															],
+															"when": {
+																"$item": "keys"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-other-keys",
+															"tag": "span",
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-second",
+																	"tag": "span",
+																	"when": {
+																		"$item": "otherKeys"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-second-label",
+																			"tag": "span",
+																			"text": {
+																				"$prop": "secondLabel"
+																			},
+																			"when": {
+																				"$prop": "secondLabel"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-second-own",
+																			"tag": "span",
+																			"text": "Windows",
+																			"unless": {
+																				"$prop": "secondLabel"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "text",
+																	"id": "md-alt",
+																	"tag": "span",
+																	"text": {
+																		"$item": "otherKeys"
+																	},
+																	"when": {
+																		"$item": "otherKeys"
+																	}
+																}
+															],
+															"when": {
+																"$prop": "twoPlatforms"
+															}
+														}
+													]
+												}
+											],
+											"when": {
+												"$item": "action"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "link",
+							"id": "closing",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "secondary",
+							"when": {
+								"$prop": "actionLabel"
+							}
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "closing",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "secondary",
-					"when": {
-						"$prop": "actionLabel"
-					}
 				}
 			]
 		}
@@ -1078,5 +1130,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "80331e7a0dec582eef3084454172e6402d80f685609a24f17ace53738ea6cc35",
+		"refused": "draws individual keys from its shortcuts and finds them by their names or combinations, which a design of your own can’t reproduce."
+	}
 }

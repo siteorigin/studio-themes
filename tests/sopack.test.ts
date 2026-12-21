@@ -18,6 +18,7 @@ import { installPackFile } from '@builder/main/packs/install-file';
 import { PACK_SIGNATURE } from '@builder/main/packs/signing';
 import { readZipEntries } from '@builder/main/unzip';
 import { zipEntries } from '@builder/main/zip';
+import { rebuildRows } from '@builder-scripts/packs/rebuild-reviews';
 import { BUNDLED_THEMES, FOUNDATION_PACK, IN_PROGRESS_THEMES, PUBLISHED_THEMES } from '@themes/index';
 import { stageRelease } from '../shared/build';
 import { RELEASE_KEY_ID, TEST_KEY_ID, checkedManifests, difference, installed, packRelease, signedRelease, signingKey, testKey } from '../shared/sopack';
@@ -129,6 +130,41 @@ describe('a signed release', () => {
     const strip = { ...pack, components: pack.components.map((c) => (c.componentId === 'logos.strip' ? { ...c, variantAxes: undefined } : c)) };
     expect(await placementProblems(strip)).toEqual(['logos.strip (ticker) has no layout axis passed as variant_layout, which the ticker check reads.']);
     expect(await placementProblems({ ...pack, signed: false })).toEqual([`${theme.id} is not loaded as signed, so Studio takes none of its attestations.`]);
+  });
+
+  it('is not signed with a section whose Make it my own review does not hold, in any pass', async () => {
+    const { dir } = await build();
+    // Each pass's own signed bytes are what is read, whatever the checkout declares. Declared copy is not this test's,
+    // so a pass declares none.
+    const pass = (declared: Record<string, string> = {}) => {
+      const own = temp('so-sopack-review-');
+      const manifest = JSON.parse(readFileSync(join(dir, PACK_MANIFEST), 'utf8')) as PackManifest;
+      for (const c of manifest.components) {
+        delete c.copyFields;
+        delete c.rebuildReview;
+        if (declared[c.componentId]) c.rebuildReview = { implementation: declared[c.componentId] };
+      }
+      const bytes = Buffer.from(JSON.stringify(manifest));
+      writeFileSync(join(own, PACK_MANIFEST), bytes);
+      return { dir: own, digest: createHash('sha256').update(bytes).digest('hex') };
+    };
+    const refusal = (passes: ReturnType<typeof pass>[]) => checkedManifests(passes, attestations, {}).then(() => '', (e: Error) => e.message);
+    await expect(checkedManifests([pass(), pass()], attestations, {})).resolves.toHaveLength(2);
+    const says = (n: number) => new RegExp(`^pass ${n}: its Make it my own reviews do not hold:\\n {4}foundation's hero\\.split changed since its rebuildReview: read it again, then declare ([0-9a-f]{64})\\.`);
+    const stale = pass({ 'hero.split': '0'.repeat(64) });
+    const refused = await refusal([pass(), stale]);
+    expect(refused).toMatch(says(2));
+    expect(await refusal([stale, pass()])).toMatch(says(1));
+    expect(await refusal([stale])).toMatch(says(1));
+    // It is read before the copy is, so a release with both wrong is told of this first.
+    await expect(checkedManifests([stale], attestations, copy)).rejects.toThrow(says(1));
+    // Declared as the refusal says, it holds; one that is no review at all doesn't, nor one of a form, which Studio never offers.
+    await expect(checkedManifests([pass({ 'hero.split': says(2).exec(refused)![1] })], attestations, {})).resolves.toHaveLength(1);
+    expect(await refusal([pass(), pass({ 'hero.split': 'unread' })])).toMatch(
+      /^pass 2: its Make it my own reviews do not hold:\n {4}foundation's hero\.split: rebuildReview\.implementation must be the SHA-256/
+    );
+    const form = rebuildRows(JSON.parse(readFileSync(join(dir, PACK_MANIFEST), 'utf8')) as PackManifest).find((r) => r.componentId === 'contact.form')!;
+    expect(await refusal([pass({ 'contact.form': form.implementation })])).toMatch(/contact\.form declares a rebuildReview that can't apply: /);
   });
 
   it('is signed only when every pass attests what the reviewed baseline holds, and only once Studio’s check holds', async () => {
@@ -565,6 +601,16 @@ describe('the release record', () => {
     // What the app refuses of a width is refused before a record is written.
     const swapped = { ...all, covers: all.covers.map((c, i) => (i === 0 ? { ...c, sizes: [c.sizes[1], c.sizes[0]] } : c)) };
     expect(offersProblem(record(manifest, swapped))).toMatch(/narrowest first/);
+    // And so is a release whose pictures make a longer previews file than the app reads (#232), 8 MB: here 5 MB of covers,
+    // which it reads, and as much again of captures.
+    const wordy = all.covers.map((c) => ({ ...c, alt: '画'.repeat(400) }));
+    const many = Math.ceil((5 * 1024 * 1024) / Buffer.byteLength(JSON.stringify(wordy)));
+    const kits = Array.from({ length: many }, (_, n) => all.siteKits.map((k) => ({ ...k, id: `${k.id}-${n}` })));
+    const long = kits.flatMap((_, n) => wordy.map((c) => ({ ...c, kit: `${c.kit}-${n}` })));
+    const heavy = { ...all, defaultKit: undefined, siteKits: kits.flat(), covers: long };
+    const tooMany = /previews of foundation .* are too many: the app reads a list of at most 8 MB/;
+    expect(offersProblem(record(manifest, { ...heavy, renders: undefined })) ?? '').not.toMatch(tooMany);
+    expect(offersProblem(record(manifest, { ...heavy, renders: long }))).toMatch(tooMany);
   });
 
   it('names the default kit only when it is one of the kits, a kit variation, and sample pictures only for a kit that shows some', async () => {

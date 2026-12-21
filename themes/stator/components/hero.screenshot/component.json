@@ -228,66 +228,101 @@
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
-								},
-								{
 									"kind": "element",
-									"id": "actions",
+									"id": "title",
 									"tag": "div",
 									"children": [
 										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$prop": "primaryLink"
-											},
-											"label": {
-												"$prop": "primaryLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "primaryLabel"
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
 											}
 										},
 										{
-											"kind": "link",
-											"id": "secondaryAction",
-											"link": {
-												"$prop": "secondaryLink"
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
 											},
-											"label": {
-												"$prop": "secondaryLabel"
+											"text": {
+												"$prop": "heading"
 											},
-											"appearance": "secondary",
 											"when": {
-												"$prop": "secondaryLabel"
+												"$prop": "heading"
 											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "copy",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "actions",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$prop": "primaryLink"
+													},
+													"label": {
+														"$prop": "primaryLabel"
+													},
+													"appearance": "primary",
+													"when": {
+														"$prop": "primaryLabel"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-second-line",
+													"tag": "p",
+													"when": {
+														"$prop": "secondaryLabel"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-second-note",
+															"tag": "span",
+															"text": {
+																"$prop": "secondaryNote"
+															},
+															"when": {
+																"$prop": "secondaryLink"
+															}
+														}
+													]
+												},
+												{
+													"kind": "link",
+													"id": "secondaryAction",
+													"link": {
+														"$prop": "secondaryLink"
+													},
+													"label": {
+														"$prop": "secondaryLabel"
+													},
+													"appearance": "secondary",
+													"when": {
+														"$prop": "secondaryLabel"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -299,17 +334,38 @@
 							"tag": "figure",
 							"children": [
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "caption",
 									"tag": "figcaption",
-									"text": {
-										"$prop": "caption"
-									}
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-caption-image",
+											"tag": "p",
+											"text": {
+												"$prop": "caption"
+											},
+											"when": {
+												"$prop": "image"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-caption-imagePhone",
+											"tag": "p",
+											"text": {
+												"$prop": "caption"
+											},
+											"when": {
+												"$prop": "imagePhone"
+											},
+											"unless": {
+												"$prop": "image"
+											}
+										}
+									]
 								}
-							],
-							"when": {
-								"$prop": "image"
-							}
+							]
 						}
 					]
 				}
@@ -653,5 +709,8 @@
 	},
 	"clippedPictures": [
 		"media"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "20b5c424c624a352d76b2d0ee66104dd78c545c3786b3ab62a11bf3bf92d39d8"
+	}
 }

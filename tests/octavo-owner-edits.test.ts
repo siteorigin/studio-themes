@@ -1,13 +1,13 @@
 /**
  * Octavo's front pages when an owner changes what leads them (#288). Field Notes Quarterly's Home is a lead group (a
  * lead story, two supporting stories and a rail) over the first seven of Articles, then a Streets and a Rooms section
- * of the stories the lead group leaves out. An owner promotes another lead by asking the assistant to put it first in
- * Articles (the collection's own order, `entry.reorder`; Content has no control for it) or, while Articles keeps date
+ * of the stories no list above them shows (`skipShown`, siteorigin/studio#5748). An owner promotes another lead by
+ * moving it to first in Articles (`entry.reorder`, sent by Content and by the assistant) or, while Articles keeps date
  * order, by giving it the newest date, and may take its picture away. Home is a bounded front page (BRIEF.md). After
  * any one promotion the page's story lists show each of the kit's stories once. After two, they show none twice, and
  * the story pushed below the lead group, of a topic with no section on Home (Objects), is listed on its topic's archive
- * and the second page of All stories. Home's Markdown copy lists the lead group's stories once and none under Streets
- * or Rooms. Each site is made as the app makes it, edited through the operations the editor sends and published.
+ * and the second page of All stories. The Markdown copies list what the pages list. Each site is made as the app makes
+ * it, edited through the operations the editor sends and published.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -26,6 +26,7 @@ import { documentMarkdown } from '@generator/llms';
 import { renderSitePages } from '@builder-scripts/packs/previews';
 import { OCTAVO_PACK } from '@themes/octavo';
 import { PUBLICATION_COLLECTIONS } from '@themes/octavo/kits/publication-data';
+import { renderCases } from '../scripts/capture-project';
 import { asPublished } from '../scripts/outline-check';
 import { loadedRelease } from './helpers/release';
 
@@ -48,21 +49,12 @@ const site = (kit: string, pictures = false) => createStarterState(kit, 'Field N
 
 const homeId = (s: ProjectState) => s.site.pageOrder.find((id) => s.pages[id].route === '/')!;
 
-/**
- * A page as HTML: as published, or with every story list drawn as the editor's preview draws it in Edit, where its
- * placement passes it `so_editing` true (a published page passes none).
- */
-async function render(s: ProjectState, pageId: string, editing = false): Promise<string> {
-  const files = generateProject(s);
-  if (editing) {
-    const own = [...files].filter(([, source]) => source.includes("'posts',") && /^\t\tso_editing,$/m.test(source));
-    if (own.length !== 1) throw new Error(`found ${own.length} sources of blog.posts to draw in Edit`);
-    files.set(own[0][0], own[0][1].replace(/^\t\tso_editing,$/m, '\t\tso_editing = true,'));
-  }
-  const [html] = await renderSitePages(files, s, [pageId]);
+/** A page as HTML, as published. */
+async function render(s: ProjectState, pageId: string): Promise<string> {
+  const [html] = await renderSitePages(generateProject(s), s, [pageId]);
   return html;
 }
-const home = (s: ProjectState, editing = false) => render(s, homeId(s), editing);
+const home = (s: ProjectState) => render(s, homeId(s));
 
 /**
  * Each story list on a page, in order: its HTML up to the next one (the last, up to the next section of the page). A
@@ -93,7 +85,7 @@ const articles = (s: ProjectState): Collection => Object.values(s.collections).f
 const byDate = (c: Collection) =>
   Object.values(c.entries).sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
 
-/** Articles in its own order: as the assistant left it, else newest first. */
+/** Articles in its own order, else newest first. */
 const inOrder = (s: ProjectState) => {
   const c = articles(s);
   return c.settings.entryOrder ?? byDate(c).map((e) => e.id);
@@ -102,7 +94,7 @@ const inOrder = (s: ProjectState) => {
 /** `ids` with `first` before the rest, each once: Articles' order once those are promoted, the last promoted first. */
 const promoted = (ids: readonly string[], ...first: string[]) => [...first, ...ids.filter((id) => !first.includes(id))];
 
-/** `s` with the article titled `title` put first in Articles, as the assistant's reorder_collection_entries does. */
+/** `s` with the article titled `title` put first in Articles, as Content's Move to first and the assistant do. */
 function promote(s: ProjectState, title: string): ProjectState {
   const c = articles(s);
   const id = Object.values(c.entries).find((e) => e.title === title)!.id;
@@ -226,8 +218,8 @@ describe('Field Notes Quarterly’s Home after a change of lead', () => {
     expect(new Set(shown)).toEqual(routes);
   });
 
-  it('shows a story filed under two topics once, in the section of the first', async () => {
-    // The market story sits below the front page; filed under Rooms and then Streets, it moves to Rooms alone.
+  it('shows a story filed under two topics once, in the first of their sections', async () => {
+    // The market story sits below the front page; filed under Rooms as well as Streets, it stays in Streets alone.
     const market = ordered.find((e) => e.title === 'Notes on a market before it opens')!;
     const s = applyOperations(start, [
       { type: 'entry.update', collectionId: collection.settings.id, entryId: market.id, terms: { categories: ['rooms', 'streets'] } }
@@ -237,56 +229,64 @@ describe('Field Notes Quarterly’s Home after a change of lead', () => {
     const [leadGroup, streets, rooms] = sections;
     const at = route(collection, market);
     expect(entryLinks(leadGroup, routes)).not.toContain(at);
-    expect(entryLinks(streets, routes)).not.toContain(at);
-    expect(entryLinks(rooms, routes)).toContain(at);
+    expect(entryLinks(streets, routes)).toContain(at);
+    expect(entryLinks(rooms, routes)).not.toContain(at);
     const shown = sections.flatMap((l) => entryLinks(l, routes));
     expect(shown.filter((r, i) => shown.indexOf(r) !== i)).toEqual([]);
     expect(new Set(shown)).toEqual(routes);
   });
 
-  it('matches a topic whose name holds a comma of its own as the whole name', async () => {
-    const page = start.pages[homeId(start)];
-    const streets = Object.values(page.nodes).find((n) => n.kind === 'instance' && n.props.topic === 'Streets')!;
-    const taxonomies = structuredClone(collection.settings.taxonomies)!;
-    taxonomies.categories.terms.streets.label = 'Streets, Culture';
+  it('keeps a topic’s stories in its section, and its link to their archive, when the topic is renamed', async () => {
+    // A rename as the app makes it gives the topic a new ID and address too; the section follows both.
     const s = applyOperations(start, [
-      { type: 'collection.update', collectionId: collection.settings.id, taxonomies },
-      { type: 'instance.setProp', owner: { kind: 'page', id: page.id }, nodeId: streets.id, prop: 'topic', value: 'Streets, Culture' }
-    ] as never).state;
-    expect(s.collections[collection.settings.id].settings.taxonomies?.categories.terms.streets.label).toBe('Streets, Culture');
-    const [, inStreets] = lists(await home(s));
-    expect(inStreets).toContain('Streets');
-    expect(entryLinks(inStreets, routes).map(topicOf)).toEqual(['streets', 'streets']);
-  });
-
-  it('reads a topic up to its first comma, and never takes a name that only starts like it', async () => {
-    // Rooms renamed "Rooms, Culture", with its section given the full name; the Streets section set to "Roomsets", a
-    // name that only starts like it. Rooms keeps its own stories; Roomsets matches none, and says so in Edit.
-    const page = start.pages[homeId(start)];
-    const at = (topic: string) => Object.values(page.nodes).find((n) => n.kind === 'instance' && n.props.topic === topic)!;
-    const taxonomies = structuredClone(collection.settings.taxonomies)!;
-    taxonomies.categories.terms.rooms.label = 'Rooms, Culture';
-    const s = applyOperations(start, [
-      { type: 'collection.update', collectionId: collection.settings.id, taxonomies },
-      { type: 'instance.setProp', owner: { kind: 'page', id: page.id }, nodeId: at('Rooms').id, prop: 'topic', value: 'Rooms, Culture' },
-      { type: 'instance.setProp', owner: { kind: 'page', id: page.id }, nodeId: at('Streets').id, prop: 'topic', value: 'Roomsets' }
-    ] as never).state;
-    const [, roomsets, rooms] = lists(await home(s, true));
-    expect(roomsets).toContain('No story after the first 7 is filed first under “Roomsets”, so this section is left off the page.');
-    expect(entryLinks(roomsets, routes)).toEqual([]);
-    expect(entryLinks(rooms, routes).map(topicOf)).toEqual(['rooms', 'rooms']);
-  });
-
-  it('says in Edit, and only there, when no story is filed first under a section’s topic', async () => {
-    const page = start.pages[homeId(start)];
-    const rooms = Object.values(page.nodes).find((n) => n.kind === 'instance' && n.props.topic === 'Rooms')!;
-    const s = applyOperations(start, [
-      { type: 'instance.setProp', owner: { kind: 'page', id: page.id }, nodeId: rooms.id, prop: 'topic', value: 'Spaces' }
+      { type: 'collection.renameTerm', collectionId: collection.settings.id, taxonomyId: 'categories', termId: 'rooms', label: 'Interiors' }
     ]).state;
-    const hint = 'No story after the first 7 is filed first under “Spaces”';
-    expect(lists(await home(s))).toHaveLength(2);
-    expect(await home(s)).not.toContain(hint);
-    expect(await home(s, true)).toContain(hint);
+    const terms = s.collections[collection.settings.id].settings.taxonomies!.categories.terms;
+    expect(terms.rooms).toBeUndefined();
+    const [id] = Object.entries(terms).find(([, t]) => t.label === 'Interiors')!;
+    const [, , rooms] = lists(await home(s));
+    expect(entryLinks(rooms, routes).map(topicOf)).toEqual(['rooms', 'rooms']);
+    expect(rooms).toContain(`href="${collection.settings.route}category/${id}/"`);
+  });
+
+  it.each([
+    ['takes fewer stories', 4, 3, (nodeId: string) => ({ type: 'instance.setProp', nodeId, prop: 'count', value: 4 })],
+    ['is hidden at every size', 0, 3, (nodeId: string) => ({ type: 'node.setStyle', nodeId, scope: 'base', property: 'hidden', value: true })],
+    ['is deleted', 0, 2, (nodeId: string) => ({ type: 'node.remove', nodeId })]
+  ])('fills the topic sections with what the lead group leaves when it %s', async (_name, taken, count, edit) => {
+    const page = start.pages[homeId(start)];
+    const lead = Object.values(page.nodes).find((n) => n.kind === 'instance' && n.props.headingLevel === 'h1' && n.props.count === 7)!;
+    const s = applyOperations(start, [{ owner: { kind: 'page', id: page.id }, ...edit(lead.id) }] as never).state;
+    // A lead group hidden at every size is still in the page, before the sections, and the topics start over as if it were not.
+    const sections = lists(await home(s));
+    expect(sections).toHaveLength(count);
+    const [streets, rooms] = sections.slice(-2);
+    const rest = ordered.slice(taken).map((e) => route(collection, e));
+    // Still there, cut to four or hidden with its seven, unless it was deleted.
+    if (count === 3) expect(entryLinks(sections[0], routes)).toEqual(ordered.slice(0, taken || 7).map((e) => route(collection, e)));
+    expect(entryLinks(streets, routes)).toEqual(rest.filter((r) => topicOf(r) === 'streets').slice(0, 3));
+    expect(entryLinks(rooms, routes)).toEqual(rest.filter((r) => topicOf(r) === 'rooms').slice(0, 3));
+  });
+
+  it('keeps a topic’s stories on Home however many newer stories the other topics have', async () => {
+    // Forty newer Objects stories put every Streets and Rooms story past the first forty of Articles.
+    const newer = Array.from({ length: 40 }, (_, i) => ({
+      type: 'entry.create' as const,
+      collectionId: collection.settings.id,
+      entryId: `en_newer${i}`,
+      title: `Object ${i}`,
+      slug: `object-${i}`,
+      publishedAt: new Date(Date.UTC(2026, 11, 1 + i)).toISOString().slice(0, 10),
+      draft: false,
+      terms: { categories: ['objects'] }
+    }));
+    const s = applyOperations(start, newer as never).state;
+    const [leadGroup, streets, rooms] = lists(await home(s));
+    expect(entryLinks(leadGroup, new Set(newer.map((e) => `${collection.settings.route}${e.slug}/`)))).toHaveLength(7);
+    for (const [section, topic] of [[streets, 'streets'], [rooms, 'rooms']]) {
+      const ofTopic = ordered.map((e) => route(collection, e)).filter((r) => topicOf(r) === topic);
+      expect(entryLinks(section, routes)).toEqual(ofTopic.slice(0, 3));
+    }
   });
 });
 
@@ -305,6 +305,31 @@ describe('Mara Linden’s Home after the books change order', () => {
       expect(s.collections[books.settings.id].settings.entryOrder).toEqual(order);
       const also = lists(await home(s)).find((l) => l.includes('Also by Mara Linden'))!;
       expect(entryLinks(also, routes)).toEqual(order.filter((id) => id !== ledger).map((id) => route(books, books.entries[id])));
+    }
+  });
+});
+
+describe('an article’s related stories', () => {
+  it('are three others, without the next and previous stories the page links to', async () => {
+    const s = site('niche-publication');
+    const collection = articles(s);
+    const ordered = byDate(collection);
+    const routes = new Set(ordered.map((e) => route(collection, e)));
+    // The newest (nothing newer to link to), the one after it, one in the middle, and the oldest.
+    const at = [0, 1, 5, ordered.length - 1];
+    const rendered = await renderCases({
+      state: s,
+      cases: at.map((i) => ({ name: `story-${i}`, pageId: homeId(s), entry: { collectionId: collection.settings.id, entryId: ordered[i].id } }))
+    });
+    try {
+      at.forEach((i, n) => {
+        const related = lists(rendered.html(n)).at(-1)!;
+        expect(related).toContain('More stories');
+        const others = ordered.filter((_, j) => Math.abs(j - i) > 1).map((e) => route(collection, e));
+        expect(entryLinks(related, routes)).toEqual(others.slice(0, 3));
+      });
+    } finally {
+      rendered.dispose();
     }
   });
 });
@@ -338,8 +363,7 @@ describe('the Home: publication page layout', () => {
 
 describe('the Markdown copy of a front page', () => {
   // As a published Octavo is installed from the catalogue: signed and first-party, so its sections are read through
-  // their outlines. A topic section's stories, and a list's past a skip, are chosen in its code, which the outline
-  // can't follow: the copy leaves those lists out (keeping their headings and links) rather than repeat the feed.
+  // their outlines, over the entries Studio chose for each list on the page.
   beforeAll(() => registerPacks([asPublished(octavo)]));
   afterAll(() => registerPacks([octavo]));
 
@@ -372,7 +396,7 @@ describe('the Markdown copy of a front page', () => {
     expect(listThemes().find((p) => p.id === 'octavo')).toMatchObject({ source: 'user', signed: true, firstParty: true });
   });
 
-  it('lists the lead group’s stories once, and no story again under Streets or Rooms, whichever story leads', () => {
+  it('lists each story once, under the section that shows it, whichever story leads', () => {
     const start = site('niche-publication', true);
     const collection = articles(start);
     const routes = routesOf(collection);
@@ -388,11 +412,14 @@ describe('the Markdown copy of a front page', () => {
     ];
     for (const [s, order] of cases) {
       const { md, at } = markdown(s, homeId(s));
-      expect(linked(md, at, routes)).toEqual(order.slice(0, 7).map((id) => route(collection, collection.entries[id])));
+      const listed = linked(md, at, routes);
+      expect(listed.slice(0, 7)).toEqual(order.slice(0, 7).map((id) => route(collection, collection.entries[id])));
+      expect(listed.filter((r, i) => listed.indexOf(r) !== i)).toEqual([]);
       for (const topic of ['Streets', 'Rooms']) {
         const section = under(md, topic);
-        expect(linked(section, at, routes)).toEqual([]);
-        // Its link on to the topic's archive stays.
+        const rest = order.slice(7).filter((id) => collection.entries[id].terms?.categories?.includes(topic.toLowerCase()));
+        expect(linked(section, at, routes)).toEqual(rest.slice(0, 3).map((id) => route(collection, collection.entries[id])));
+        // Then its link on to the topic's archive.
         const archive = `${collection.settings.route}category/${topic.toLowerCase()}/`;
         expect(section).toContain(`[More in ${topic}](`);
         expect(linked(section, at, new Set([archive]))).toEqual([archive]);
@@ -400,28 +427,57 @@ describe('the Markdown copy of a front page', () => {
     }
   });
 
-  it('lists none of a topic section’s stories even when it skips none', () => {
-    // A topic alone, with no skip: the outline would otherwise list the whole feed under Streets.
-    const start = site('niche-publication');
-    const pageId = homeId(start);
-    const streets = Object.values(start.pages[pageId].nodes).find((n) => n.kind === 'instance' && n.props.topic === 'Streets')!;
-    const s = applyOperations(start, [
-      { type: 'instance.setProp', owner: { kind: 'page', id: pageId }, nodeId: streets.id, prop: 'skip', value: 0 }
-    ]).state;
-    const collection = articles(s);
-    const { md, at } = markdown(s, pageId);
-    expect(linked(under(md, 'Streets'), at, routesOf(collection))).toEqual([]);
-    expect(linked(md, at, routesOf(collection))).toEqual(byDate(collection).slice(0, 7).map((e) => route(collection, e)));
+  it('leaves out a topic’s section with nothing left to show, as the page does', async () => {
+    const start = site('niche-publication', true);
+    const collection = articles(start);
+    const rooms = byDate(collection).filter((e) => e.terms?.categories?.includes('rooms'));
+    const s = applyOperations(
+      start,
+      rooms.map((e) => ({ type: 'entry.update' as const, collectionId: collection.settings.id, entryId: e.id, terms: { categories: ['objects'] } }))
+    ).state;
+    expect(lists(await home(s))).toHaveLength(2);
+    const { md, at } = markdown(s, homeId(s));
+    expect(md).toMatch(/^### Streets$/m);
+    expect(md).not.toMatch(/^#+ Rooms$/m);
+    expect(md).not.toContain('[More in Rooms](');
+    expect(linked(under(md, 'Streets'), at, routesOf(collection))).not.toEqual([]);
   });
 
-  it('lists no story twice on the Home: publication layout', () => {
+  it('lists the Home: publication layout’s stories once, the rest under More to read', () => {
     const s = applyOperations(site('niche-publication'), [
       { type: 'page.create', pageId: 'pg_frontlayout', title: 'Front', route: '/front/', layoutId: 'home-publication' }
     ]).state;
     const collection = articles(s);
     const { md, at } = markdown(s, 'pg_frontlayout');
+    const all = byDate(collection).map((e) => route(collection, e));
     expect(at).toBe('/front/');
-    expect(linked(md, at, routesOf(collection))).toEqual(byDate(collection).slice(0, 6).map((e) => route(collection, e)));
-    expect(linked(under(md, 'More to read'), at, routesOf(collection))).toEqual([]);
+    expect(linked(md, at, routesOf(collection))).toEqual(all.slice(0, 12));
+    expect(linked(under(md, 'More to read'), at, routesOf(collection))).toEqual(all.slice(6, 12));
+  });
+
+  it.each([
+    ['author', '/books/', 'Also by Mara Linden', 2, 'The Salt Ledger'],
+    ['small-press', '/books/', 'More by Mara Linden', 2, 'The Salt Ledger'],
+    ['newsletter-creator', '/editions/', 'More Fridays', 3, 'Which key opens the blue door?']
+  ])('lists on %s what the page lists beside the entry it features', async (kit, at, heading, most, featured) => {
+    // One more entry than the kit has, so the list has more to choose from than it shows.
+    const start = createStarterState(kit, 'A site', false, 'octavo');
+    const collection = Object.values(start.collections).find((c) => c.settings.route === at)!;
+    const s = applyOperations(start, [
+      { type: 'entry.create', collectionId: collection.settings.id, entryId: 'en_onemore', title: 'One more', slug: 'one-more', publishedAt: '2020-01-01', draft: false }
+    ] as never).state;
+    const routes = routesOf(s.collections[collection.settings.id]);
+    const pageId = s.site.pageOrder.find((id) =>
+      Object.values(s.pages[id].nodes).some((n) => n.kind === 'instance' && n.props.heading === heading)
+    )!;
+    const shown = entryLinks(lists(await render(s, pageId)).find((l) => l.includes(heading))!, routes);
+    // The first `most` of the collection, in its order, without the entry the page features.
+    const now = s.collections[collection.settings.id];
+    const order = now.settings.entryOrder ?? byDate(now).map((e) => e.id);
+    expect(order.map((id) => now.entries[id].title)).toContain(featured);
+    expect(shown).toEqual(order.filter((id) => now.entries[id].title !== featured).slice(0, most).map((id) => route(now, now.entries[id])));
+    expect(shown).toHaveLength(most);
+    const copy = markdown(s, pageId);
+    expect(linked(under(copy.md, heading), copy.at, routes)).toEqual(shown);
   });
 });

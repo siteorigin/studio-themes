@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "Open with a picture filling one side, an inset portrait or landscape, or a panorama above or below the words.",
+	"description": "Open with a picture filling one side, an inset portrait or landscape, or a panorama above or below the words, with room for key facts or a project card under them.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -251,6 +251,11 @@
 											}
 										}
 									]
+								},
+								{
+									"kind": "slot",
+									"id": "supporting-block",
+									"slot": "supplement"
 								}
 							]
 						}
@@ -418,6 +423,17 @@
 			]
 		}
 	},
+	"slots": {
+		"supplement": {
+			"label": "Supporting block",
+			"description": "One block under the words and buttons, beside the picture: Key facts, or a Feature card for a project. Set its Heading level one below the hero’s.",
+			"componentIds": [
+				"block.facts",
+				"block.feature"
+			],
+			"max": 1
+		}
+	},
 	"handles": [
 		{
 			"kind": "split",
@@ -578,6 +594,13 @@
 								"text": {
 									"prop": "lead"
 								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"hero__supplement"
+								],
+								"slot": "supplement"
 							}
 						],
 						"part": "content"

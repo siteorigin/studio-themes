@@ -676,5 +676,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "5d704a2ad7d9ddbbb09d2ee3fe2749e372d8971967e50fb133f1f34350df37ed",
+		"refused": "balances its rows by how many photographs there are and gives every third one the large place, which a design of your own can’t reproduce."
 	}
 }

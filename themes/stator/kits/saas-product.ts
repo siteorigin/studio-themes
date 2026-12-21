@@ -52,8 +52,8 @@ const SAVING = savings.length === 1 ? `${savings[0]}% less` : `up to ${Math.max(
 const memberPlan = (p: Plan) => ({
   name: p.name, description: '', badge: '',
   memberLimit: free(p) ? STARTER_LIMIT : 0,
-  monthlyPrice: p.monthly, monthlyNote: free(p) ? '' : 'per member',
-  annualPrice: p.annual, annualNote: free(p) ? '' : 'per member',
+  monthlyPrice: p.monthly, monthlyNote: free(p) ? '' : 'per member a month',
+  annualPrice: p.annual, annualNote: free(p) ? '' : 'per member a month',
   features: [], actionLabel: p.actionLabel, actionLink: p.actionLink
 });
 /** The comparison only needs the names. The actions stay with the totals and their eligibility. */

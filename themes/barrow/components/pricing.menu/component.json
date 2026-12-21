@@ -567,5 +567,9 @@
 	],
 	"clippedPictures": [
 		"picture"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "6b628f2676de49ebc37154551280205a9db148d03d831b889ba25b8173e37cee",
+		"refused": "groups its items by category and splits their badges as it shows them, which a design of your own can’t reproduce."
+	}
 }

@@ -466,118 +466,135 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "list",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "entry",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
-											"kind": "text",
-											"id": "category",
-											"tag": "p",
-											"text": {
-												"$item": "category"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "name",
-											"tag": "h3",
-											"text": {
-												"$item": "name"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "description",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "availability",
-											"tag": "p",
-											"text": {
-												"$item": "availability"
-											},
-											"when": {
-												"$prop": "showAvailability"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "entryLink",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
+											"kind": "element",
+											"id": "entry",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "category",
+													"tag": "p",
+													"text": {
+														"$item": "category"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "name",
+													"tag": "h3",
+													"text": {
+														"$item": "name"
+													},
+													"when": {
+														"$item": "name"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "description",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "availability",
+													"tag": "p",
+													"text": {
+														"$item": "availability"
+													},
+													"when": {
+														"$prop": "showAvailability"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "entryLink",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
+													}
+												}
+											]
 										}
 									]
 								}
 							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "secondary",
+							"when": {
+								"$prop": "actionLabel"
+							}
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "secondary",
-					"when": {
-						"$prop": "actionLabel"
-					}
 				}
 			]
 		}
@@ -1099,5 +1116,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "c1df4f4308e10bff0385798398a8c8ce2047c45952f1bb6fdd65c439355f8968",
+		"refused": "lets visitors search its integrations and filter them by the categories the integrations name, which a design of your own can’t reproduce."
+	}
 }

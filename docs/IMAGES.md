@@ -374,11 +374,12 @@ within 4 MB ([`CAPTURE_VIEWPORTS`](../studio/src/catalogue/content.ts)). Long ph
 limit first: a page's sections stack there, so the same Home that fits at desktop width can be cut on
 a phone.
 
-Studio records the cut in the picture's alt text, which the signed index publishes: "the top part
+Studio records the cut in the picture's alt text, which the release's previews file publishes: "the top part
 of the … page" for a cut capture, "the whole … page" for a complete one. The gallery reads that
 sentence ([`renderExtent`](../catalogue/site/page.ts)), never the picture's height, and says
 "Preview ends here. The page continues." under a cut one. A kit's Home with only a cover is said to
-show only the first screen. A structured flag waits for the catalogue's preview records (#232).
+show only the first screen. The catalogue's picture records have no field of their own for the cut, so
+the sentence is the only sign of it.
 
 Keep the page's design independent of the limit. Don't shorten a page, or move its footer up, to fit
 the preview. To see the whole page, render it from the source with its shell (each width photographed

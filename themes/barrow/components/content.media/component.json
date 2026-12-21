@@ -928,5 +928,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "4fdea1dd8a0ace795f7f90638a4808aba8f9c14b7b68ef6523cbef872ad4d1e5",
+		"refused": "gives its photograph the full width once its last written detail is cleared, even with the row kept, which a design of your own can’t reproduce."
 	}
 }

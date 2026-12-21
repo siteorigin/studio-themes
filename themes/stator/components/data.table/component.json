@@ -569,5 +569,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "04dc606e15eb183cda54f431f204fc88f5810182e59edbd025a1bfedde1f2eb7",
+		"refused": "shows its note only with table rows and gives visitors a different message when the table is empty, which a design of your own can’t reproduce."
 	}
 }

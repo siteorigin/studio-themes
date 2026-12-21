@@ -253,5 +253,8 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "5a40eda20ef882acb13f1daffb0aa2b31ec1ea9a7357d4f53a07f1ce04f8fffd"
+	}
 }

@@ -865,5 +865,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "52442429c3eaeb222595b624da5b488b2d44a232341348af5a280027e9028088",
+		"refused": "draws bars to one scale worked out from its figures, which a design of your own can’t do."
 	}
 }

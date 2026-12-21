@@ -781,5 +781,9 @@
 	},
 	"clippedPictures": [
 		"media"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "fd78729b8165875b418885cd99e78b40d3e33064756287d3e913190062a265f5",
+		"refused": "fits its words and picture around whatever its Products area holds, and clears its picture away once live products fill the bays, which a design of your own can’t do."
+	}
 }

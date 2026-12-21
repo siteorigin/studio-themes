@@ -125,27 +125,52 @@
 			"tag": "div",
 			"children": [
 				{
-					"kind": "repeat",
-					"id": "md-stores",
-					"list": "stores",
+					"kind": "element",
+					"id": "list",
+					"tag": "ul",
 					"children": [
 						{
-							"kind": "element",
-							"id": "md-store",
-							"tag": "div",
+							"kind": "repeat",
+							"id": "md-stores",
+							"list": "stores",
 							"children": [
 								{
-									"kind": "link",
-									"id": "store",
-									"link": {
-										"$item": "link"
-									},
-									"label": {
-										"$item": "label"
-									},
-									"appearance": "secondary",
+									"kind": "element",
+									"id": "md-store",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "element",
+											"id": "store",
+											"tag": "div",
+											"link": {
+												"$item": "link"
+											},
+											"when": {
+												"$item": "label"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "label",
+													"tag": "span",
+													"text": {
+														"$item": "label"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "hint",
+													"tag": "span",
+													"text": {
+														"$item": "hint"
+													}
+												}
+											]
+										}
+									],
 									"when": {
-										"$item": "label"
+										"$item": "link"
 									}
 								}
 							]

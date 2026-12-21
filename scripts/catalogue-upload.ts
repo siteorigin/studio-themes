@@ -1,6 +1,6 @@
 /**
- * Publish what `npm run catalogue` planned to the catalogue's R2 bucket: every new archive, cover and full-length
- * capture, many at once, each checked at its public URL, then the index, last and only over the one the plan was built
+ * Publish what `npm run catalogue` planned to the catalogue's R2 bucket: every new archive, cover, full-length capture
+ * and previews file, many at once, each checked at its public URL, then the index, last and only over the one the plan was built
  * from (shared/catalogue-upload.ts has the rules).
  *
  *   npm run catalogue:upload -- <uploads.json> <index ETag | --first>

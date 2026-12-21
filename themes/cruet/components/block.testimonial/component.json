@@ -87,6 +87,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "figure",
+			"when": {
+				"$prop": "quote"
+			},
 			"children": [
 				{
 					"kind": "element",

@@ -1064,5 +1064,9 @@
 				"planFour.name"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "42b858ed0eb5356d7285b578ba1c5ccd49862658a3c1e4966aaadf4be8b495e5",
+		"refused": "builds its comparison table from the plans and features as it shows them, which a design of your own can’t reproduce."
 	}
 }

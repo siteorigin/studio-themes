@@ -456,166 +456,198 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "paper",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "header",
+							"id": "intro",
 							"tag": "div",
 							"children": [
 								{
 									"kind": "text",
-									"id": "title",
-									"tag": "h3",
+									"id": "eyebrow",
+									"tag": "p",
 									"text": {
-										"$prop": "title"
-									},
-									"itemHeading": true
+										"$prop": "eyebrow"
+									}
 								},
 								{
 									"kind": "text",
-									"id": "provenance",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
 									"tag": "p",
 									"text": {
-										"$prop": "provenance"
+										"$prop": "lead"
 									}
 								}
 							]
 						},
 						{
 							"kind": "element",
-							"id": "list",
+							"id": "paper",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "repeat",
-									"id": "md-items",
-									"list": "items",
+									"kind": "element",
+									"id": "header",
+									"tag": "div",
 									"children": [
 										{
-											"kind": "element",
-											"id": "entry",
-											"tag": "div",
+											"kind": "text",
+											"id": "title",
+											"tag": "h3",
+											"text": {
+												"$prop": "title"
+											},
+											"when": {
+												"$prop": "title"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "provenance",
+											"tag": "p",
+											"text": {
+												"$prop": "provenance"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "list",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
 											"children": [
 												{
 													"kind": "element",
-													"id": "passage",
+													"id": "entry",
 													"tag": "div",
 													"children": [
 														{
-															"kind": "text",
-															"id": "original",
-															"tag": "p",
-															"text": {
-																"$item": "text"
-															}
-														},
-														{
 															"kind": "element",
-															"id": "proposal",
-															"tag": "p",
+															"id": "passage",
+															"tag": "div",
 															"children": [
 																{
 																	"kind": "text",
-																	"id": "editLabel",
-																	"tag": "span",
+																	"id": "original",
+																	"tag": "p",
 																	"text": {
-																		"$prop": "editLabel"
+																		"$item": "text"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "proposal",
+																	"tag": "p",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "editLabel",
+																			"tag": "span",
+																			"text": {
+																				"$prop": "editLabel"
+																			},
+																			"when": {
+																				"$prop": "editLabel"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-edit-own",
+																			"tag": "span",
+																			"text": "Suggested edit",
+																			"unless": {
+																				"$prop": "editLabel"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-edit",
+																			"tag": "span",
+																			"text": {
+																				"$item": "alternative"
+																			}
+																		}
+																	],
+																	"when": {
+																		"$item": "alternative"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "aside",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "label",
+																	"tag": "p",
+																	"text": {
+																		"$item": "label"
 																	}
 																},
 																{
 																	"kind": "text",
-																	"id": "md-edit",
-																	"tag": "span",
+																	"id": "note",
+																	"tag": "p",
 																	"text": {
-																		"$item": "alternative"
+																		"$item": "note"
 																	}
 																}
-															],
-															"when": {
-																"$item": "alternative"
-															}
+															]
 														}
-													]
-												},
-												{
-													"kind": "element",
-													"id": "aside",
-													"tag": "div",
-													"children": [
-														{
-															"kind": "text",
-															"id": "label",
-															"tag": "p",
-															"text": {
-																"$item": "label"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "note",
-															"tag": "p",
-															"text": {
-																"$item": "note"
-															}
-														}
-													]
+													],
+													"when": {
+														"$item": "text"
+													}
 												}
-											],
-											"when": {
-												"$item": "text"
-											}
+											]
 										}
 									]
 								}
-							]
+							],
+							"when": {
+								"$prop": "items"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "secondary",
+							"when": {
+								"$prop": "actionLabel"
+							}
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "secondary",
-					"when": {
-						"$prop": "actionLabel"
-					}
 				}
 			]
 		}
@@ -1226,5 +1258,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "81900da9596e399c4615999010bdd7c4b4c375a7a185b5d4057b768ef2560a6d",
+		"refused": "lets visitors decide which revisions to keep, then read and copy the draft their choices produce, which a design of your own can’t reproduce."
+	}
 }

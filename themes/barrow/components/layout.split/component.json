@@ -299,5 +299,9 @@
 			}
 		]
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "ff59abff05637ce70997324e796720b1fc7a1fdf4a0b02299fc0cbafda33445d",
+		"refused": "has seven options for its columns, gap, line and ground, more than a design of your own can have."
+	}
 }

@@ -1086,5 +1086,9 @@
 				"actionLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "0c27cc9f5a11c53202bd5d4ccf3ef82f6b18b2dea27fb83301d99880b0251f0e",
+		"refused": "fits its title and the words on the jacket to their length and the cover’s shape, which a design of your own can’t work out."
 	}
 }

@@ -783,5 +783,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "24993416b95e3eb2a997770bcd409698cc5b007ca98a564b936f3eb3e4b9bd56",
+		"refused": "shares one picture area once every step has a picture, and keeps the chosen step in view, which a design of your own can’t reproduce."
 	}
 }

@@ -199,66 +199,105 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "content",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							},
-							"when": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
-						},
-						{
-							"kind": "repeat",
-							"id": "md-stores",
-							"list": "stores",
+							"kind": "element",
+							"id": "content",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-store",
+									"id": "intro",
 									"tag": "div",
 									"children": [
 										{
-											"kind": "link",
-											"id": "store",
-											"link": {
-												"$item": "link"
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
 											},
-											"label": {
-												"$item": "label"
-											},
-											"appearance": "secondary",
 											"when": {
-												"$item": "label"
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											},
+											"when": {
+												"$prop": "lead"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "get",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "stores",
+											"tag": "ul",
+											"children": [
+												{
+													"kind": "repeat",
+													"id": "md-stores",
+													"list": "stores",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-store",
+															"tag": "li",
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "store",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "label"
+																	},
+																	"appearance": "secondary",
+																	"when": {
+																		"$item": "label"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "storesNote",
+											"tag": "p",
+											"text": {
+												"$prop": "storesNote"
+											},
+											"when": {
+												"$prop": "storesNote"
 											}
 										}
 									]
@@ -266,33 +305,43 @@
 							]
 						},
 						{
-							"kind": "text",
-							"id": "storesNote",
-							"tag": "p",
-							"text": {
-								"$prop": "storesNote"
-							},
-							"when": {
-								"$prop": "storesNote"
-							}
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "figure",
-					"tag": "figure",
-					"children": [
-						{
-							"kind": "text",
-							"id": "caption",
-							"tag": "figcaption",
-							"text": {
-								"$prop": "caption"
-							},
-							"when": {
-								"$prop": "caption"
-							}
+							"kind": "element",
+							"id": "figure",
+							"tag": "figure",
+							"children": [
+								{
+									"kind": "element",
+									"id": "caption",
+									"tag": "figcaption",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-caption-image",
+											"tag": "p",
+											"text": {
+												"$prop": "caption"
+											},
+											"when": {
+												"$prop": "image"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-caption-imageSecondary",
+											"tag": "p",
+											"text": {
+												"$prop": "caption"
+											},
+											"when": {
+												"$prop": "imageSecondary"
+											},
+											"unless": {
+												"$prop": "image"
+											}
+										}
+									]
+								}
+							]
 						}
 					]
 				}
@@ -788,5 +837,8 @@
 				"storesNote": "Requires Android 10 or later."
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "674c73aef4e02bfd1c6d5a2e9c524c454bd7bdd766bfbf8ff967d4f6064b257d"
+	}
 }

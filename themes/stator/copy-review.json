@@ -15,5 +15,35 @@
 			"firstHeading": "Only ever the words over the first group of questions, which name the group. The questions’ keys never read them.",
 			"secondHeading": "Only ever the words over the second group of questions, which name the group. The questions’ keys never read them."
 		}
+	},
+	"demo.example": {
+		"source": "fe3f86a0f6cbb9a663175e1bacbc1444e0b9f30ff680b1dd273616211e2f2812",
+		"reviewed": {
+			"exampleLabel": "The words on the example’s tab, which also name the example for a screen reader. The ID is made from the section’s own.",
+			"inputLabel": "Only shown, above the input, inside the example a screen reader reads as one group.",
+			"outputLabel": "Shown above the output. The same words name the panel for a keyboard where a long line scrolls inside it.",
+			"moreLabel": "The words of the link to the whole example, under the output or in the check. With no words there is no link.",
+			"checkLabel": "Only shown, above the check."
+		}
+	},
+	"hero.split": {
+		"source": "5a483233008f7c332eab65bdce75005f7d2e2b6812e5dca18818c32245476334",
+		"reviewed": {
+			"secondaryLabel": "The words of the second action, drawn once: beside the first button, or where the picture begins. Where it stands is another setting. With no words there is no action.",
+			"image": "Drawn as the hero’s picture. Whether there is one decides if the phone picture stands in for it, and its description names the phone picture where that has none of its own."
+		}
+	},
+	"media.carousel": {
+		"source": "8be1faf0185cd115e7734c5b8a80b5a99776442c1804ec3209c1b1f89848d0b2",
+		"reviewed": {
+			"heading": "The words are the heading’s text, and name the row of pictures for a screen reader.",
+			"slides.caption": "Shown under its picture, inside the picture’s link, and so part of that name. A picture with neither a caption nor a description is not linked, since the link would have no name. Which pictures show is read from the pictures alone."
+		}
+	},
+	"media.gallery": {
+		"source": "acc732291157625ba409041439055e690b97dd64cbf3476d6fcc3a9fe7c8291e",
+		"reviewed": {
+			"images.caption": "Shown under its picture, inside the picture’s link, to a page or to the picture itself larger, and so part of that name. A picture with neither a caption nor a description is not linked, since the link would have no name; one that opens larger always is, named by the words the viewer’s link adds as well. Which pictures show is read from the pictures alone."
+		}
 	}
 }

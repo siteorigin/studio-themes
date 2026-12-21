@@ -425,5 +425,9 @@
 			],
 			"max": 1
 		}
+	},
+	"rebuildReview": {
+		"implementation": "c2d324cb6f5c68f2d1e95f15b5fe052e469154a24af6aa9d0be74124ae14665f",
+		"refused": "keeps its heading for as long as it has an embed or details beside it, which a design of your own can’t work out."
 	}
 }
