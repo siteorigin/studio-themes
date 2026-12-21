@@ -319,13 +319,39 @@
 															}
 														},
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "rowTitle",
-															"tag": "h3",
-															"text": {
+															"tag": "div",
+															"when": {
 																"$item": "title"
 															},
-															"itemHeading": true
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-rowTitle",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-rowTitle-untitled",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",
@@ -634,5 +660,8 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "79143675c88337cd2d115171328cdd7277fa7d11a94349fd3220e16da2da6d5a"
 	}
 }

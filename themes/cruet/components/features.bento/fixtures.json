@@ -429,6 +429,13 @@
 			"items": []
 		}
 	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
 	"list-only": {
 		"props": {
 			"featuredTitle": "",

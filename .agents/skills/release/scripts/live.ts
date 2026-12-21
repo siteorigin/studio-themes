@@ -2,14 +2,14 @@
  * Check that the live catalogue lists a release run's releases, as an app reads it: the index at the catalogue's URL,
  * verified with the catalogue keys the pinned Studio trusts and usable now, listing each release in the artifact
  * folder at its version and manifest digest, with an archive at its URL that is the bytes the index names, the run's
- * content counts, and every cover and full-length capture the run drew, at each of its widths, each width served as the
- * index names it.
+ * content counts, and a previews file at its URL that Studio reads as this release's, listing every cover and full-length
+ * capture the run drew, at each of its widths, each width served as that file names it.
  *
  *   npx tsx --tsconfig tsconfig.json .agents/skills/release/scripts/live.ts <artifact dir> [base URL] [--listed <catalogue-digests.json>]
  *
  * `--listed` is what the catalogue listed before the release (preflight.sh's `<theme>@<version>` to manifest digest). A
- * release it did not list was published by this run, so the index must list exactly the covers and full-length captures
- * the run drew, at every width; one it listed keeps the pictures first published, and a difference is a note.
+ * release it did not list was published by this run, so its previews file must list exactly the covers and full-length
+ * captures the run drew, at every width; one it listed keeps the pictures first published, and a difference is a note.
  *
  * Prints one line per release and exits 1 if any check fails. The index is asked for past the edge cache. The archives,
  * covers and captures are fetched 32 at a time (`LIVE_CONCURRENCY` sets it), so a wave of new themes checks in a few minutes.
@@ -17,7 +17,8 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { verifyCatalogueIndex } from '@builder/main/packs/catalogue-index';
+import type { CataloguePictures } from '@catalogue/catalogue-index';
+import { readCataloguePreviews, verifyCatalogueIndex } from '@builder/main/packs/catalogue-index';
 
 const USAGE = 'usage: live.ts <artifact dir> [base URL] [--listed <catalogue-digests.json>]';
 const argv = process.argv.slice(2);
@@ -63,13 +64,23 @@ const { index } = verified;
 console.log(`ok    index ${index.sequence}, signed with ${verified.keyId}, expires ${index.expiresAt}: ${index.themes.map((t) => `${t.id} (${t.releases.map((r) => r.version).join(', ')})`).join('; ')}`);
 
 let failed = false;
-const reports: { id: string; record: { version: string }; listed: (typeof index.themes)[number]['releases'][number] | undefined; problems: string[]; notes: string[] }[] = [];
+const reports: { id: string; record: { version: string }; listed: (typeof index.themes)[number]['releases'][number] | undefined; pictures: CataloguePictures; problems: string[]; notes: string[] }[] = [];
 for (const id of readdirSync(dir).filter((d) => existsSync(join(dir, d, 'release.json')))) {
   const record = JSON.parse(readFileSync(join(dir, id, 'release.json'), 'utf8'));
   const listed = index.themes.find((t) => t.id === id)?.releases.find((r) => r.version === record.version);
   const problems: string[] = [];
   const notes: string[] = [];
-  reports.push({ id, record, listed, problems, notes });
+  // Every picture of the release, as its previews file lists them: a publish gives every listed release one.
+  let pictures: CataloguePictures = { covers: [] };
+  if (listed?.offers.previews) {
+    const { url } = listed.offers.previews;
+    const { bytes, status } = await bytesOf(url);
+    const read = bytes && readCataloguePreviews(bytes, id, listed);
+    if (!read) problems.push(`${url} answered ${status}`);
+    else if (!read.ok) problems.push(`${url} is not its previews file: ${read.reason}`);
+    else pictures = read.previews;
+  } else if (listed) problems.push('its pictures are in no previews file');
+  reports.push({ id, record, listed, pictures, problems, notes });
   if (!listed) problems.push('not listed');
   else {
     if (listed.digest !== record.manifestDigest) problems.push(`listed as manifest ${listed.digest}, not ${record.manifestDigest}`);
@@ -88,7 +99,7 @@ for (const id of readdirSync(dir).filter((d) => existsSync(join(dir, d, 'release
     // A full-length capture of every kit page on both screens in the kit's own style, each where the run drew it: the same
     // kit, page, screen and style, the same picture. A listing that already had its captures keeps them (a capture the
     // index names is never replaced), so a rebuild's other pictures of the same release are a note, not a failure.
-    const renders = listed.offers.renders ?? [];
+    const renders = pictures.renders ?? [];
     for (const k of listed.offers.siteKits)
       for (const p of k.pages)
         for (const v of ['desktop', 'phone'])
@@ -102,7 +113,7 @@ for (const id of readdirSync(dir).filter((d) => existsSync(join(dir, d, 'release
       const have = new Set(listedHere.map(where));
       return listedHere.length === drawn.length && drawn.every((w) => have.has(where(w)));
     };
-    // Published by this run: the index lists exactly what the run drew. Listed before it: a listing keeps the pictures
+    // Published by this run: its previews file lists exactly what the run drew. Listed before it: a listing keeps the pictures
     // first published (a picture the index names is never replaced), so a rebuild's other pictures are a note.
     const fresh = before !== undefined && before[`${id}@${record.version}`] === undefined;
     const differs = (what: string, listedCount: number, drawnCount: number) =>
@@ -112,25 +123,25 @@ for (const id of readdirSync(dir).filter((d) => existsSync(join(dir, d, 'release
     const drawnRenders = (record.offers?.renders ?? []) as Picture[];
     if (!same(renders, drawnRenders)) differs('full-length captures', renders.length, drawnRenders.length);
     const drawnCovers = (record.offers?.covers ?? []) as Picture[];
-    if (!same(listed.offers.covers, drawnCovers)) differs('covers', listed.offers.covers.length, drawnCovers.length);
-    // Every width of every cover and capture, each served as the index names it.
-    for (const [what, list] of [['cover', listed.offers.covers], ['capture', renders]] as const)
+    if (!same(pictures.covers, drawnCovers)) differs('covers', pictures.covers.length, drawnCovers.length);
+    // Every width of every cover and capture, each served as the previews file names it.
+    for (const [what, list] of [['cover', pictures.covers], ['capture', renders]] as const)
       for (const r of list)
         for (const w of [r, ...(r.sizes ?? [])])
           jobs.push(async () => {
             const { bytes: picture } = await bytesOf(w.url);
-            if (!picture || picture.length !== w.size || sha256(picture) !== w.sha256) problems.push(`${w.url} is not the ${what} the index names`);
+            if (!picture || picture.length !== w.size || sha256(picture) !== w.sha256) problems.push(`${w.url} is not the ${what} its previews file names`);
           });
   }
 }
 await runJobs();
-for (const { id, record, listed, problems, notes } of reports) {
+for (const { id, record, listed, pictures, problems, notes } of reports) {
   if (problems.length) {
     failed = true;
     console.log(`FAIL  ${id} ${record.version}: ${problems.join('; ')}`);
   } else
     console.log(
-      `ok    ${id} ${record.version}: listed as ${listed!.digest.slice(0, 12)}, archive at ${listed!.archive.url}, ${listed!.offers.covers.length} covers, ${listed!.offers.renders?.length ?? 0} full-length captures${notes.length ? ` (${notes.join('; ')})` : ''}`
+      `ok    ${id} ${record.version}: listed as ${listed!.digest.slice(0, 12)}, archive at ${listed!.archive.url}, ${pictures.covers.length} covers, ${pictures.renders?.length ?? 0} full-length captures${notes.length ? ` (${notes.join('; ')})` : ''}`
     );
 }
 process.exit(failed ? 1 : 0);

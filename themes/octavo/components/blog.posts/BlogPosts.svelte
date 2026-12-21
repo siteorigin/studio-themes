@@ -32,8 +32,7 @@
 		category = '',
 		tag = '',
 		count = 6,
-		skip = 0,
-		topic = '',
+		skipShown = false,
 		limit = 0,
 		leaveOut = undefined,
 		leaveOutAlso = undefined,
@@ -70,35 +69,18 @@
 	} = $props();
 
 	const uid = $props.id();
-	// `skip` leaves out the first entries, for a list placed under a section that already features them; `leaveOut`
-	// and `leaveOutAlso` leave out entries the page already links to (an entry page's previous and next), and `limit`
-	// keeps the most shown after them, so a list can ask for a few more than it shows and still show that many.
-	// `topic` then keeps the entries filed first under that topic: a topic's section under a lead group reads the whole
-	// collection in the group's order and skips as many as the group shows, so it holds exactly the stories the group
-	// leaves out, whichever story leads, and a story filed under two topics goes to the section of its first.
+	// Studio chooses the entries: `skipShown` leaves out those the lists above this one on the page already show, and
+	// `leaveOut` one entry the page links to some other way, each before the category, tag and count, so a topic's
+	// section under a lead group holds exactly the stories the group leaves out, whichever story leads. `leaveOutAlso`
+	// is a second entry the page links to (an entry page's previous and next), which the list leaves out itself, and
+	// `limit` keeps the most shown after it, so a list can ask for one more than it shows and still show that many.
 	const hrefOf = (link) => (link && typeof link === 'object' && typeof link.href === 'string' ? link.href : '');
 	const leftOut = $derived(new Set([hrefOf(leaveOut), hrefOf(leaveOutAlso)].filter(Boolean)));
-	const named = (text) => String(text ?? '').trim().toLocaleLowerCase();
-	// A row names its categories by label, in the order they were assigned, joined by ", ", so a label with a comma of
-	// its own (an imported "Streets, Culture") cannot be told from two. Both the row's first category and the topic are
-	// read up to their first comma: each story then has one key, and lands in one topic's section at most.
-	const firstName = (text) => named(String(text ?? '').split(',')[0]);
-	const filedFirstUnder = (item, name) => firstName(item.category) === name;
-	const skipped = $derived(Math.max(0, Math.floor(Number(skip) || 0)));
-	const afterSkip = $derived(
-		(items ?? [])
-			.filter((item) => has(item.pageLink) && has(item.title) && !leftOut.has(hrefOf(item.pageLink)))
-			.slice(skipped)
-	);
 	const entries = $derived.by(() => {
-		const kept = afterSkip.filter((item) => !has(topic) || filedFirstUnder(item, firstName(topic)));
+		const kept = (items ?? []).filter((item) => has(item.pageLink) && has(item.title) && !leftOut.has(hrefOf(item.pageLink)));
 		const most = Math.floor(Number(limit) || 0);
 		return most > 0 ? kept.slice(0, most) : kept;
 	});
-	// A topic is matched by its name, so renaming it in Content empties the section: in Edit it says why, where stories
-	// were left after skipping but none is filed first under the name given (renamed, or every one of its stories is
-	// already higher up the page). A published page shows nothing of it.
-	const unmatched = $derived(so_editing && has(topic) && entries.length === 0 && afterSkip.length > 0);
 	/**
 	 * Each story's headline sits one level below the section's heading (Heading 6 at most), so the outline skips none;
 	 * with no heading shown, the stories' headlines take the heading's own level. In the Lead layout only the lead
@@ -169,7 +151,7 @@
 	const SIZES = { brief: '(min-width: 56rem) 96px, 25vw', lead: '(min-width: 56rem) 68vw, 100vw', support: '(min-width: 56rem) 32vw, (min-width: 40rem) 50vw, 100vw', row: '(min-width: 56rem) 12rem, 30vw', grid: '(min-width: 56rem) 33vw, (min-width: 40rem) 50vw, 100vw' };
 	const dated = (item) => showDate && has(item.dateLabel);
 	// A section filtered to one topic names it in its heading, so its stories do not repeat it as a kicker each.
-	const kickered = (item) => showCategories && !has(category) && !has(topic) && has(item.category);
+	const kickered = (item) => showCategories && !has(category) && has(item.category);
 	const authored = (item) => showAuthor && has(item.byline);
 	// Three jackets still read as a set on a phone if only short names sit below
 	// them. A long title, a missing picture or extra copy needs the whole row.
@@ -339,8 +321,6 @@
 						</ul>
 					</div>
 				{/if}
-			{:else if unmatched}
-				<p class="posts__empty">No story {skipped > 0 ? `after the first ${skipped} ` : ''}is filed first under “{topic}”{hideWhenEmpty ? ', so this section is left off the page' : ''}. If the topic has a new name, give it under Then only this topic.</p>
 			{:else if has(emptyText)}
 				<!-- Nothing to list yet: a plain line in the list's place. A lead group with no heading of its own gives it the
 				     heading's level, so a front page whose collection is still empty keeps its one main heading. -->

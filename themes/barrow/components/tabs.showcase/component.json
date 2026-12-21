@@ -868,5 +868,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "4834865783dd6a5db118326b13e4c205f5db26a322ee802c7243476b76d478e3",
+		"refused": "opens the first tab that has something to show, and turns its tabs into swatches from their pictures, which a design of your own can’t reproduce."
 	}
 }

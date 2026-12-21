@@ -816,5 +816,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "28d75806729956dc872440bdd48da06bce037b3a587df54c6a28622ae28e22e3",
+		"refused": "lets visitors tick off each step, and numbers only the steps that show, which a design of your own can’t reproduce."
 	}
 }

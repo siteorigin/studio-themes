@@ -1,8 +1,9 @@
 <script>
 	/**
-	 * Split hero, plain: an eyebrow, a heading, supporting copy and up to two actions, then a large image (before them
-	 * with Image first). The copy takes the share of twelve columns its split sets beside the picture. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * Split hero, plain: an eyebrow, a heading, supporting copy, up to two actions and the Supporting block slot's one
+	 * block under them, then a large image (before them with Image first). The copy takes the share of twelve columns
+	 * its split sets beside the picture. It keeps the contract and carries no design: redesign it in the theme's own
+	 * language.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -22,6 +23,7 @@
 		pictureFormat = 'edge',
 		variant_tone = 'default',
 		variant_layout = 'default',
+		slot_supplement = undefined,
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -53,7 +55,7 @@
 >
 	<div class={['hero__container', so_o?.container]}>
 		{#if variant_layout === 'media-start'}{@render picture()}{/if}
-		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel)}
+		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel) || slot_supplement}
 			<div class={['hero__content', so_o?.content]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
@@ -74,6 +76,9 @@
 							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 						{/if}
 					</div>
+				{/if}
+				{#if slot_supplement}
+					<div class="hero__supplement">{@render slot_supplement()}</div>
 				{/if}
 			</div>
 		{/if}

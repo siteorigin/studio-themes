@@ -269,19 +269,22 @@ For each family, and once for the IDs that share a decision, check and record in
    ([#284](https://github.com/siteorigin/studio-themes/issues/284)). Read every use it reports, pending ones
    included, then change the markup, narrow the declaration, or record in `copy-review.json` why the use is copy
    all the same ([SVELTE](SVELTE.md)). Copy the section does not mean to offer stays undeclared.
-   Where the section has an outline (a section with slots has none), it matches the rendering in fixtures
-   that hide a part, repeat a list or change a heading level
-   ([#283](https://github.com/siteorigin/studio-themes/issues/283)); record why a section with words and no
-   slots has none. `shownWhen` covers exactly the marked text the markup shows only in some states, under
+   Where the section has an outline, it matches the rendering in fixtures that hide a part, repeat a list,
+   change a heading level or fill a slot, and places each slot once
+   ([#283](https://github.com/siteorigin/studio-themes/issues/283)); record why a section with words has
+   none. `shownWhen` covers exactly the marked text the markup shows only in some states, under
    the same conditions. The rules are in [SVELTE](SVELTE.md) and the pinned `studio/docs/themes.md`.
 3. **Assistant examples.** Open a project from a kit that has the route, collection or host slot each
    example in `ai-examples.ts` needs, and record whether Studio's `examplesFor` returns it for that
    component. Studio drops one that does not validate
    ([#279](https://github.com/siteorigin/studio-themes/issues/279)).
-4. **Rebuild.** Decide what Make it my own can do with each section, and declare it in its manifest as
-   [`rebuildReview`](SVELTE.md#say-what-make-it-my-own-can-do). `npm run check:rebuild -- dist/packs/<id>` lists the
-   offered, refused, unread and stale sections of a built theme, and one component ID after it prints the hash to
-   declare. The app offers it only from a release SiteOrigin signed, so a development build shows the reason it can't be used yet.
+4. **Rebuild.** Say whether Make it my own can rebuild the section as a design of the owner's own. Read its code
+   against every option it offers, and against what an owner can clear or place, then declare `rebuildReview` in its
+   `component.json`: offered, or `refused` with what would be lost
+   ([how to decide, and the command that prints it](SVELTE.md#say-what-make-it-my-own-can-do)). Studio never offers a
+   shell part, form, store section, block, player or list of the site's pages or posts, so those declare nothing. Declare
+   last: any change to the code or the contract ends the review. Studio offers it only on a section exactly as a release
+   SiteOrigin signed ships it, so a development build shows why it can't be used yet: try it once that release is out.
 5. **Another host.** Place the source on an unlike theme's site and repeat the edit there
    ([#281](https://github.com/siteorigin/studio-themes/issues/281)).
 

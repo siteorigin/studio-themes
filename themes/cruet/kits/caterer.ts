@@ -7,6 +7,7 @@ import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { PIECE_FIELD } from '../collections/serving-piece';
 import { SHELF_FIELD } from '../collections/event-type';
+import { connectItems, entryLink } from './connections';
 import { choices, faqs, field, footerLinks, intro, privacyNotice, visitorPages, visitorTools } from './shared';
 
 const PHONE = { phone: '+1 555 0163', phoneLink: { type: 'tel', target: '+15550163' } };
@@ -20,8 +21,10 @@ const FIELDS = {
 };
 
 /**
- * The four kinds of event, written once: the home page's comparison and the collection's entries both read these, so
- * the guest numbers, service and notice say the same thing in both places when the site is made. An entry's excerpt
+ * The kinds of event, written once as the collection's entries. Home's comparison is connected to the collection, so
+ * an owner who renames a type, changes its numbers or adds one changes both, and each sample menu sends a reader to its
+ * kind of event for the numbers. The brief's first question starts with the same names; a kit can't connect a form's
+ * choices to a collection yet (docs/studio-gaps.md), and an owner can, from the question itself. An entry's excerpt
  * is its summary alone: its numbers are its fields, which its page and the index show beside it. Each entry keeps a
  * short fixed address (its slug).
  */
@@ -80,6 +83,12 @@ export const EVENT_TYPES = [
   }
 ];
 
+/** The entry's fixed ID, for links that hold when an owner changes its address. */
+const eventId = (slug: string) => `en_${slug.replace(/[^a-z0-9]/g, '')}`;
+
+/** Every type of event, in the order its owner keeps the collection in, as its own index lists them: the newest first until it is changed. */
+const EVENT_ORDER = { collectionId: 'event-types', sort: [{ field: 'entryOrder' }] };
+
 /** The first sample menu, set in full on the home page and on the menus page. */
 const GARDEN_TABLE = [
   { category: 'To start', name: 'Flatbreads with whipped feta', price: '', description: 'Herbs, chilli oil and lemon.', tags: 'Vegetarian' },
@@ -116,17 +125,11 @@ const RECEPTION = [
   { name: 'Small tarts and macarons', price: '', description: '', tags: '' }
 ];
 
-function eventType(slug: string) {
-  const event = EVENT_TYPES.find((item) => item.slug === slug);
-  if (!event) throw new Error(`Missing event type for ${slug}.`);
-  return event;
-}
-
 /** The cards on Menus, the links in the cloth and the choices on the brief share these names and dishes.
  * Each sample opens on its own service and an example of how that meal runs, from arrival to clearing. */
 const SAMPLES = [
   {
-    key: 'garden-table', title: 'A summer garden table', dishes: GARDEN_TABLE, event: eventType('weddings'),
+    key: 'garden-table', title: 'A summer garden table', dishes: GARDEN_TABLE,
     introduction: 'Platters for passing, a joint of lamb at the centre of the table and a slice of tart in the shade.',
     image: sampleImage('garden-table', 'A long table set under the trees with bread, vegetables and wildflowers'),
     layout: 'step', format: 'Family-style lunch', plan: 'In the garden',
@@ -137,7 +140,7 @@ const SAMPLES = [
     ]
   },
   {
-    key: 'working-lunch', title: 'A working lunch', dishes: WORKING_LUNCH, event: eventType('office-lunches'),
+    key: 'working-lunch', title: 'A working lunch', dishes: WORKING_LUNCH,
     introduction: 'A box for each person or a spread for the meeting room. Choose a main and we’ll add the sides, bread and fruit.',
     image: sampleImage('lunch-boxes', 'Open paper lunch boxes of grain salad, chicken and fruit on a meeting-room table'),
     layout: 'split-start', format: 'Lunch boxes or platters', plan: 'At the office',
@@ -148,7 +151,7 @@ const SAMPLES = [
     ]
   },
   {
-    key: 'standing-reception', title: 'A standing reception', dishes: RECEPTION, event: eventType('receptions'),
+    key: 'standing-reception', title: 'A standing reception', dishes: RECEPTION,
     introduction: 'Small bites for a room in motion. Servers circle with warm trays while a shared table stays within reach.',
     image: sampleImage('tray-service', 'A server in a green apron carrying a round tray of canapés at a garden party'),
     layout: 'split', format: 'Passed canapés and a grazing table', plan: 'At the reception',
@@ -160,7 +163,7 @@ const SAMPLES = [
   }
 ];
 
-const samplePages = SAMPLES.map(({ key, title, dishes, event, introduction, image, layout, format, plan, timing }) =>
+const samplePages = SAMPLES.map(({ key, title, dishes, introduction, image, layout, format, plan, timing }) =>
   kitPage({ key, title, route: `/menus/${key}/`, description: `${title} from {siteName}. ${introduction}`, inMenu: false }, (b) => [
     intro(b, {
       eyebrow: format, heading: title, lead: introduction, image,
@@ -179,10 +182,12 @@ const samplePages = SAMPLES.map(({ key, title, dishes, event, introduction, imag
       items: timing, emptyText: '', actionLabel: '', linkLabel: ''
     }, { anchor: 'timing' }),
     b.place('cta.banner', {
-      eyebrow: 'A guide to numbers', heading: event.guests, lead: `How far ahead should you ask? ${event.notice}.`,
+      // The numbers are each event type's own, on its page and the index: said again here, they would go stale. The link
+      // is to the index, which stays when a kind of event is taken off the site.
+      eyebrow: 'Planning one like this?', heading: 'How many guests?', lead: 'Each kind of event has its usual numbers and the notice we need.',
       note: 'Smaller group or short notice? Ask and we’ll check the diary.',
       primaryLabel: 'Request a quote', primaryLink: pageLink('quote'),
-      secondaryLabel: 'Compare all menus', secondaryLink: pageLink('menus')
+      secondaryLabel: 'See each kind of event', secondaryLink: collectionLink('event-types')
     }, { variant: { layout: 'ticket', tone: 'inverse' } })
   ])
 );
@@ -206,7 +211,7 @@ export const CATERER_KIT: SiteKit = siteKit(
           heading: 'Catering for weddings and working lunches',
           dishName: '',
           dishPrice: '',
-          lead: 'From 8 guests to 300, cooked in our Harbour Quarter kitchen and served where you are.',
+          lead: 'From one dinner table to a full hall, cooked in our Harbour Quarter kitchen and served where you are.',
           primaryLabel: 'Request a quote',
           primaryLink: pageLink('quote'),
           secondaryLabel: '',
@@ -218,24 +223,23 @@ export const CATERER_KIT: SiteKit = siteKit(
           image: sampleImage('feast-table', 'A table laid from edge to edge with roast vegetables, sliced lamb, peas, tomatoes and a plum tart, seen from above, two guests reaching in'),
           phoneImage: sampleImage('upright-table', 'A dark green table seen from above with a plum tart, peas, sliced lamb and tomatoes round its edges, two guests helping themselves')
         }, { variant: { tone: 'inverse', layout: 'banquet' } }),
-        // 2. The four kinds of event, a plate each in one stack: how many guests largest, then service and notice.
-        b.place('services.compare', {
+        // 2. The kinds of event, a plate each in one stack: how many guests largest, then service and notice.
+        connectItems(b, b.place('services.compare', {
           eyebrow: '',
-          heading: 'Four kinds of event',
+          heading: 'Events we cater for',
           lead: '',
           nameLabel: 'Event',
           labelOne: 'Guests',
           labelTwo: 'Service',
           labelThree: 'Notice',
-          // Kit content cannot name an entry's page (entries get their IDs when the site is made), so the comparison links
-          // to the collection's index under its rows, and an owner can link each name to its own page.
-          items: EVENT_TYPES.map((e) => ({ title: e.title, summary: e.summary, one: e.guests, two: e.service, three: e.notice })),
+          // The rows wait here while the list is connected to the collection: what the section shows if it is disconnected.
+          items: EVENT_TYPES.map((e) => ({ title: e.title, summary: e.summary, one: e.guests, two: e.service, three: e.notice, link: entryLink(eventId(e.slug)) })),
           note: 'The numbers are a guide. If yours sits outside them, ask and we’ll check what we can offer.',
           linkLabel: '',
           link: { type: 'none', target: '' },
           actionLabel: 'See each kind of event',
           actionLink: collectionLink('event-types')
-        }, { variant: { layout: 'stack', tone: 'muted' }, anchor: 'events' }),
+        }, { variant: { layout: 'stack', tone: 'muted' }, anchor: 'events' }), EVENT_ORDER, { title: 'title', summary: 'excerpt', link: 'entryLink', one: 'field.guests', two: 'field.service', three: 'field.notice' }),
         // 3. A sample menu, set in full, with the way to the other two.
         b.place('pricing.menu', {
           eyebrow: 'A sample menu',
@@ -425,6 +429,7 @@ export const CATERER_KIT: SiteKit = siteKit(
         archiveLayout: 'event-types',
         inMenu: true,
         entries: EVENT_TYPES.map((e) => ({
+          entryId: eventId(e.slug),
           title: e.title,
           slug: e.slug,
           publishedAt: e.publishedAt,

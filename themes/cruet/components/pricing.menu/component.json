@@ -977,5 +977,9 @@
 				}
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "ed5e081ab47027b7af415f4c4fc8efb03631432e108ccc1038c2d9557c76ba70",
+		"refused": "groups its dishes by category, splits their badges and balances its columns as it shows them, which a design of your own can’t reproduce."
 	}
 }

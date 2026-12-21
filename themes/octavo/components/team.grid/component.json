@@ -762,5 +762,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "5e95d9099829058c5a0018299cdebfaf673d8140fa98dfd668d5e08404581fa0",
+		"refused": "makes initials from the name of each person with no portrait, which a design of your own can’t do."
 	}
 }

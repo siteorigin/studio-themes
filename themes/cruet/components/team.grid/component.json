@@ -196,6 +196,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "people"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -252,11 +255,17 @@
 											"kind": "element",
 											"id": "card",
 											"tag": "li",
+											"when": {
+												"$item": "name"
+											},
 											"children": [
 												{
 													"kind": "element",
 													"id": "name",
 													"tag": "div",
+													"link": {
+														"$item": "link"
+													},
 													"children": [
 														{
 															"kind": "text",
@@ -265,25 +274,23 @@
 															"text": {
 																"$item": "name"
 															},
-															"unless": {
-																"$item": "link"
+															"when": {
+																"$prop": "heading"
 															},
 															"itemHeading": true
 														},
 														{
-															"kind": "link",
-															"id": "md-name-link",
-															"link": {
-																"$item": "link"
+															"kind": "text",
+															"id": "md-name-untitled",
+															"tag": {
+																"$prop": "headingLevel"
 															},
-															"label": {
+															"text": {
 																"$item": "name"
 															},
-															"appearance": "plain",
-															"when": {
-																"$item": "link"
-															},
-															"itemHeading": true
+															"unless": {
+																"$prop": "heading"
+															}
 														}
 													]
 												},
@@ -489,5 +496,9 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "66d6df581fb028c90d182af346667dcb616cabe623bb16e6aca6031d0693b258",
+		"refused": "draws a person’s initials from their name where there is no portrait, which a design of your own can’t work out."
 	}
 }

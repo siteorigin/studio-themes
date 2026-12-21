@@ -297,12 +297,13 @@ export function editionSignup(b: ContentBuilder): string {
 
 /**
  * More from the same collection, never the entry itself (Studio's feed leaves it out on an entry's own page)
- * nor the two entries the previous and next links already offer: it asks for five and shows three of the rest.
+ * nor the two entries the previous and next links already offer: Studio leaves out the previous one, and the list the
+ * next, so it asks for one more than it shows.
  */
 export function related(b: ContentBuilder, heading: string, layout: 'rows' | 'ledger' | 'grid' | 'board' = 'rows', count = 3, showAuthor = true, thumbnail: 'landscape' | 'square' = 'landscape', numbers = false): string {
   return b.place(
     'blog.posts',
-    { heading, eyebrow: '', count: count + 2, limit: count, leaveOut: { $entry: 'prevEntry' }, leaveOutAlso: { $entry: 'nextEntry' }, hideWhenEmpty: true, collection: '', showAuthor },
+    { heading, eyebrow: '', count: count + 1, limit: count, leaveOut: { $entry: 'prevEntry' }, leaveOutAlso: { $entry: 'nextEntry' }, hideWhenEmpty: true, collection: '', showAuthor },
     { id: 'related', variant: { layout, tone: 'muted', ...(thumbnail === 'square' ? { thumbnail } : {}), ...(numbers ? { numbers: 'title' } : {}) }, ...(layout === 'grid' ? { overrides: { cardImage: { base: { aspectRatio: '4 / 3' } } } } : {}) }
   );
 }

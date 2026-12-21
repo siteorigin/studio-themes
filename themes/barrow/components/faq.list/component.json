@@ -802,5 +802,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "b138b1beb01e3aa9b761f984c919312047bd7b00a827e7988e9f032e65248f8a",
+		"refused": "searches its questions as visitors type and tells search engines the answers, which a design of your own can’t do."
 	}
 }

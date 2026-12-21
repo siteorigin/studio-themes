@@ -227,6 +227,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "items"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -281,35 +284,70 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "featuredCard",
+											"id": "md-item",
 											"tag": "li",
 											"when": {
-												"$item": "featured"
+												"$item": "quote"
 											},
 											"children": [
 												{
 													"kind": "element",
-													"id": "featuredCard-quote",
-													"tag": "blockquote",
+													"id": "featuredCard",
+													"tag": "div",
+													"when": {
+														"$item": "featured"
+													},
 													"children": [
 														{
-															"kind": "text",
-															"id": "featuredQuote",
-															"tag": "p",
-															"text": {
-																"$item": "quote"
-															}
+															"kind": "element",
+															"id": "featuredCard-quote",
+															"tag": "blockquote",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "featuredQuote",
+																	"tag": "p",
+																	"text": {
+																		"$item": "quote"
+																	}
+																}
+															]
 														}
 													]
 												},
 												{
 													"kind": "element",
-													"id": "featuredCard-person",
+													"id": "card",
+													"tag": "div",
+													"unless": {
+														"$item": "featured"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "card-quote",
+															"tag": "blockquote",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "quote",
+																	"tag": "p",
+																	"text": {
+																		"$item": "quote"
+																	}
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "attribution",
 													"tag": "div",
 													"children": [
 														{
 															"kind": "text",
-															"id": "featuredCard-name",
+															"id": "name",
 															"tag": "span",
 															"text": {
 																"$item": "name"
@@ -317,81 +355,43 @@
 														},
 														{
 															"kind": "text",
-															"id": "featuredCard-role",
+															"id": "role",
 															"tag": "span",
 															"text": {
 																"$item": "role"
 															}
 														},
 														{
-															"kind": "link",
-															"id": "featuredCard-source",
-															"link": {
-																"$item": "sourceLink"
-															},
-															"label": {
-																"$item": "source"
-															},
-															"appearance": "plain"
-														}
-													]
-												}
-											]
-										},
-										{
-											"kind": "element",
-											"id": "card",
-											"tag": "li",
-											"unless": {
-												"$item": "featured"
-											},
-											"children": [
-												{
-													"kind": "element",
-													"id": "card-quote",
-													"tag": "blockquote",
-													"children": [
-														{
-															"kind": "text",
-															"id": "quote",
-															"tag": "p",
-															"text": {
-																"$item": "quote"
-															}
-														}
-													]
-												},
-												{
-													"kind": "element",
-													"id": "card-person",
-													"tag": "div",
-													"children": [
-														{
-															"kind": "text",
-															"id": "card-name",
+															"kind": "element",
+															"id": "source",
 															"tag": "span",
-															"text": {
-																"$item": "name"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "card-role",
-															"tag": "span",
-															"text": {
-																"$item": "role"
-															}
-														},
-														{
-															"kind": "link",
-															"id": "card-source",
-															"link": {
-																"$item": "sourceLink"
-															},
-															"label": {
-																"$item": "source"
-															},
-															"appearance": "plain"
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-source",
+																	"link": {
+																		"$item": "sourceLink"
+																	},
+																	"label": {
+																		"$item": "source"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$item": "sourceLink"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-source-plain",
+																	"tag": "span",
+																	"text": {
+																		"$item": "source"
+																	},
+																	"unless": {
+																		"$item": "sourceLink"
+																	}
+																}
+															]
 														}
 													]
 												}
@@ -609,5 +609,9 @@
 	},
 	"clippedPictures": [
 		"portrait"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "84bb1ac75ff5977986dab6e9e9369774ce189dfa15f7adda91eef9090099e59b",
+		"refused": "widens the notes beside a featured one so no row is left short, whatever their order, which a design of your own can’t reproduce."
+	}
 }

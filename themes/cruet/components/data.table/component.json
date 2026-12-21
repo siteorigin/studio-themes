@@ -437,5 +437,9 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "067a4fc5ddf06badc96e60efe7c20b25892b9f20aa6e9d661235aef08a6921ea",
+		"refused": "shows a message in place of a table with no rows, which a design of your own can’t do."
 	}
 }

@@ -499,5 +499,9 @@
 	},
 	"clippedPictures": [
 		"image"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "cc8d550314aa3319c51e99d7c17883ffc436ec195c342a6baea979ee3a902481",
+		"refused": "lays out the terms, lists and headings inside its text by what each one holds, which a design of your own can’t reproduce."
+	}
 }

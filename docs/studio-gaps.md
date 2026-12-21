@@ -68,21 +68,39 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   Foundation's sections ([`rendersAsShipped`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/shipped-copy.ts#L325-L327)).
   Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's Markdown copy and
   the heading outline Project health reads name the course or day again on every item.
-- **What an outline can't ask.** An outline's `when` and `unless` read whether a field has a value. They can't read
-  which option a choice or a variant holds, or whether any item of a list has a link. So Stator's second action is read
-  with the first where the owner has moved it over the picture (`hero.split`) or the sample output (`hero.install`), or
-  to a line of its own (`hero.screenshot`). The note under `hero.device`'s and `block.stores`'s store buttons is read
-  before any store has a link, when the page leaves both out. `media.gallery` and `media.carousel` are read by their
-  heading before they hold a picture, `blog.posts` and `blog.featured` by theirs before the site has an entry, and `tabs.showcase` always by its first tab, whichever its Open tab setting starts on. The hero, phone and example cases are listed, with
-  their reasons, in [the outline test](../tests/section-outlines.test.ts). The smallest change upstream is a condition that compares a
-  choice or a variant with a value. No upstream issue is filed yet.
-- **FAQ and contact details in search data.** Studio writes a page's FAQ and business details as structured data from
-  Foundation's `faq.list` and `contact.details` alone
-  ([`shippedOutline`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/generator/shipped-outlines.ts#L129-L131)).
-  Another theme's sections with the same IDs and outlines publish none, though their Include in FAQ structured data
-  switch says they do: Stator's Mobile app kit has four FAQ sections and no marked-up question. So a theme's
-  `rebuildReview` must not give search engines as its reason. The smallest change upstream is to read these two through
-  `bundledOutline`, as the Markdown copy is. No upstream issue is filed yet.
+- **What an outline can't ask.** An outline's node takes one `when` and one `unless`, and each reads whether a property
+  or an item's field has a value. They can't read a layout option, another choice, a heading level, a slot, or whether
+  any row of a list shows or has a link, and a node can't hold two of either. An empty list can be asked about
+  (`when: {"$prop": "items"}`). The smallest change upstream is a condition that compares a choice or a variant with a
+  value. No upstream issue is filed yet. The cases the tests hold are listed, with their reasons, in
+  [the outline test](../tests/section-outlines.test.ts). So the Markdown copy differs from the page in these:
+  - Cruet keeps one reading order where a layout moves the actions into a strip or the hours before the address
+    (`hero.split`, `visit.strip`, `intro.page`), prints `layout.counter`'s label for a card left empty, and reads the
+    heading over a list whose rows are all blank. `media.carousel` and `media.map` keep only a Heading 1 once they are
+    empty, and the copy keeps any.
+  - Octavo's `blog.posts` can't say "while the list has entries, or isn't hidden when it has none", so it writes the
+    words over its list twice, once for each. A part's ID belongs to one node, so one of those parts hidden on an empty
+    list that still shows is read as shown. The line an empty front page shows as its Heading 1 is read as a paragraph,
+    since the other layouts draw it as one.
+  - Stator's second action is read with the first where the owner has moved it over the picture (`hero.split`) or the
+    sample output (`hero.install`), or to a line of its own (`hero.screenshot`). The note under `hero.device`'s and
+    `block.stores`'s store buttons is read before any store has a link, when the page leaves both out. `media.gallery`
+    and `media.carousel` are read by their heading before they hold a picture, `blog.posts` and `blog.featured` by
+    theirs before the site has an entry, and `tabs.showcase` always by its first tab, whichever its Open tab setting
+    starts on.
+- **A form's choices from a collection.** A site kit can connect a list to a collection (`listSources`), but not a form
+  question's choices: the pinned [theme content reader](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/theme-content.ts#L246)
+  drops `choiceSources` ([siteorigin/studio#7041](https://github.com/siteorigin/studio/issues/7041)). Gather Catering's
+  quote form lists its kinds of event by hand, and an owner connects the question in Studio.
+- **Structured data for a theme's FAQ and contact details.** Studio tells search engines a page's questions and answers,
+  and a contact section's details, from Foundation's `faq.list` and `contact.details` alone
+  ([`structuredContent`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/generator/checks.ts#L1188-L1194)
+  reads them through `shippedOutline`, which answers only for Foundation;
+  [siteorigin/studio#7042](https://github.com/siteorigin/studio/issues/7042)). In any other theme, an FAQ's Include in
+  FAQ structured data changes nothing yet: Stator's Mobile app kit has four FAQ sections and no marked-up question. The
+  smallest change upstream is to read both through `bundledOutline`, as the Markdown copy is. Keep the property,
+  which Studio reads by name, rely on the visible questions, and never give search engines as the reason to refuse Make
+  it my own. When Studio reads the other themes, look again at whether it should be offered on their `contact.details`.
 - **A query container whose parent changes layout.** The
   [container check](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/pipeline/validate.ts#L3486)
   reads a parent's rules across every screen size together. A grid aligned to its end on a desktop that becomes a
@@ -95,24 +113,16 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   ([`ENTRY_QUERY_PROPS`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/shared/entry-feed.ts#L43)).
   It has no offset. A connected list's query applies its category clause before its offset
   ([`collection-query.ts`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/shared/collection-query.ts#L521-L547)).
-  `skipShown` with a category can list "this topic's stories after the lead group". No theme uses it yet. Octavo's
-  `blog.posts` does it in its code: a skip, then a topic by its label (`topic`) ([Octavo's front pages](../themes/octavo/BRIEF.md#front-pages)). That costs four
-  things:
-  - The lead group's count is restated as each section's skip.
-  - Studio keeps a feed's own `category` choice through a rename. `topic` is outside that.
-  - Content mode treats `topic` as editable text, not a query setting.
-  - The Markdown copy reads the outline over the feed's rows before Octavo's own selection, so it can't show the
-    selection. Octavo's outline leaves out a list with a `topic` or a `skip`, keeping its heading and links.
-
-  Studio leaves out the entry `leaveOut` links to before it counts, so Author's Also by no longer names the featured
-  book in the Markdown. A list Octavo caps (`limit`) or leaves a second entry out of (`leaveOutAlso`) is still listed
-  as fetched, so an entry page's related list can name its next entry or one more than it shows. Leaving those lists out
-  would cost the related reading of the entry pages that have them. Author's featured book is still chosen in two
-  places, `book.feature` and Also by's leave-out.
-
-  An owner sets a collection's own order in Content with Move up, Move down and Move to first, and the assistant with
-  `reorder_collection_entries`. The next step here is to try `skipShown` with a category ID in place of Octavo's `skip` and `topic`, and compare the page,
-  the Markdown and the editor's previews.
+  `skipShown` with a category lists "this topic's stories after the lead group", on the page, in the Markdown copy and
+  in the Inspector. Octavo's front pages use it ([Octavo's front pages](../themes/octavo/BRIEF.md#front-pages)). What is
+  left is what a feed can't say to Studio:
+  - It counts the entries a list above was given, not those its code goes on to show. A list capped in its own code
+    (Octavo's `limit`), or with its list hidden as a part, holds back entries no one sees, so cap with `count`
+    wherever another list follows, and hide the whole section.
+  - `leaveOut` takes one entry. Octavo's entry pages also leave out the next entry, which they link to
+    (`leaveOutAlso`), and ask for one more to make it up. Studio's Markdown lists them as fetched, so a related list
+    can name its next entry or one more than it shows, or be there when the page has none left and drops it. Leaving those lists out would cost the related reading.
+  - Author's featured book is chosen in two places, `book.feature` and Also by's leave-out.
 - **Source and site responsibilities.** The component ships its own Svelte. Its host supplies core
   classes, fonts and tokens. The editor supplies part styles. A theme-wide CSS selector that reaches
   into one component breaks this division. See [portability](SVELTE.md#portability-the-theme-contract).

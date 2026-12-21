@@ -341,16 +341,39 @@
 															},
 															"children": [
 																{
-																	"kind": "text",
+																	"kind": "element",
 																	"id": "group",
-																	"tag": "h3",
-																	"text": {
-																		"$item": "group"
-																	},
-																	"itemHeading": true,
+																	"tag": "div",
 																	"when": {
 																		"$item": "group"
-																	}
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-group",
+																			"tag": "h3",
+																			"text": {
+																				"$item": "group"
+																			},
+																			"when": {
+																				"$prop": "heading"
+																			},
+																			"itemHeading": true
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-group-untitled",
+																			"tag": {
+																				"$prop": "headingLevel"
+																			},
+																			"text": {
+																				"$item": "group"
+																			},
+																			"unless": {
+																				"$prop": "heading"
+																			}
+																		}
+																	]
 																},
 																{
 																	"kind": "text",
@@ -856,5 +879,8 @@
 				"showPrices"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "1877179bcc7be2befc1405b986384ed00b50a573b8ef1ffaf7d1ab5907afc9f9"
 	}
 }

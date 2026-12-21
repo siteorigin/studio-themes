@@ -233,72 +233,102 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "items"
+			},
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-list",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "item",
-									"tag": "details",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-summary",
-											"tag": "summary",
+											"id": "md-answered",
+											"tag": "div",
+											"when": {
+												"$item": "answer"
+											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "question",
-													"tag": "span",
-													"text": {
+													"kind": "element",
+													"id": "item",
+													"tag": "details",
+													"when": {
 														"$item": "question"
-													}
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "summary",
+															"tag": "summary",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "question",
+																	"tag": "span",
+																	"text": {
+																		"$item": "question"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "rich",
+															"id": "answer",
+															"text": {
+																"$item": "answer"
+															}
+														}
+													]
 												}
 											]
-										},
-										{
-											"kind": "rich",
-											"id": "answer",
-											"text": {
-												"$item": "answer"
-											}
 										}
 									]
 								}
@@ -555,5 +585,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "fc3270982768b0e38b5c03ebc4e25c482155b9c96ad8c4a1f949bd3850c3cba2",
+		"refused": "has a switch that marks its questions and answers for search engines, which a design of your own can’t have."
 	}
 }

@@ -2,11 +2,11 @@
 # Publish what `npm run catalogue` planned (<out>/uploads.json) to the catalogue's R2 bucket, through its S3 API (R2 is
 # S3-compatible: the AWS CLI is only the client, pointed at R2's endpoint, and supports the conditional writes below).
 #
-#   scripts/catalogue-upload.sh <uploads.json> objects                       every archive and cover in the plan
+#   scripts/catalogue-upload.sh <uploads.json> objects                       every object in the plan but the index
 #   scripts/catalogue-upload.sh <uploads.json> index <index ETag | --first>  then, once they are checked, the index
 #   scripts/catalogue-upload.sh <uploads.json> renewal <index ETag>          the index alone, from a plan of nothing else
 #
-# - An archive or cover (`immutable`) is written only where nothing is (If-None-Match: *). If something is there
+# - An archive, picture or previews file (`immutable`) is written only where nothing is (If-None-Match: *). If something is there
 #   already, it must be the same bytes (a run that stopped part-way and ran again), or this stops: a published path
 #   never changes.
 # - The index is written last, and only over the index the plan was built from: If-Match with the ETag that index was

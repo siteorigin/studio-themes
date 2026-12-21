@@ -887,5 +887,9 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "173f0acaec623d449614bcd05011004dc48ef1205420438ae2b9e5f37a2f2633",
+		"refused": "builds its comparison table from the packages and features as it shows them, which a design of your own can’t reproduce."
 	}
 }
