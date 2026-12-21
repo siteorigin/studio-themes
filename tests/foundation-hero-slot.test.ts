@@ -1,8 +1,9 @@
 /**
  * Foundation's Split hero takes one Supporting block, Key facts or a Feature card, in its copy column under the words
  * and buttons (#282). An empty slot leaves no wrapper behind, a block alone keeps the hero on the page, the block is
- * edited, reordered, removed and replaced like any placement and survives a switch to the development fixture, and a
- * page whose hero holds a block is served as plain HTML only while that block needs no scripts. The fixtures are also
+ * edited, reordered, removed and replaced like any placement and survives a switch to the development fixture, a page
+ * whose hero holds a block is served as plain HTML only while that block needs no scripts, and the hero's outline reads
+ * its own words and then the block's (tests/section-outlines.test.ts holds every fixture to it). The fixtures are also
  * opened in Chromium, where the block must sit inside the copy column, after the buttons in reading and focus order,
  * and below them on the screen, at a phone's, a tablet's and a desktop's width.
  */
@@ -18,6 +19,8 @@ import { createStarterState } from '@catalogue/starters';
 import { applyOperations } from '@pipeline/apply';
 import { validateState } from '@pipeline/validate';
 import { staticHtmlVerdict } from '@generator/static-pages';
+import { documentMarkdown } from '@generator/llms';
+import { pageHeadings, unlinkedButtons } from '@generator/checks';
 import { FOUNDATION_PACK } from '../themes/foundation';
 import { FOUNDATION_ALT_PACK } from '../themes/foundation-alt';
 import { componentProject, renderCases, type Rendered } from '../scripts/capture-project';
@@ -181,6 +184,56 @@ describe('the Supporting block in Foundation’s Split hero', () => {
     expect(actions, 'the block straight after the buttons').not.toBeNull();
     expect(actions![1]).toMatch(/href="https:\/\/example\.com\/book"[\s\S]*Book a visit[\s\S]*href="https:\/\/example\.com\/studio"[\s\S]*See the studio/);
     expect(page.slice(page.indexOf('class="hero__supplement'))).toMatch(/Two hours[\s\S]*Fixed fee[\s\S]*\$350, fixed/);
+  });
+
+  it('reads the hero’s words, then the block’s, in the Markdown copy, the heading outline and the buttons going nowhere', () => {
+    const { state, owner, heroId } = hero({
+      eyebrow: 'Interior design',
+      heading: 'Rooms that work',
+      lead: 'We plan and furnish homes.',
+      ...ACTIONS,
+      // Labelled, and leading nowhere yet.
+      secondaryLink: NONE
+    });
+    const insert = (componentId: string, props: Record<string, unknown>) =>
+      applyOperations(state, [{ type: 'node.insert', owner, parentId: heroId, slot: SLOT, componentId, props }]).state;
+    const read = (s: ProjectState) => ({
+      markdown: documentMarkdown(s, { kind: 'page', pageId: owner.id }, '/'),
+      headings: pageHeadings(s, owner.id)
+        .outline.filter((h) => h.owner.kind === 'page')
+        .map((h) => [h.level, h.text]),
+      buttons: unlinkedButtons(s, s.pages[owner.id]).map((b) => b.label)
+    });
+    /** Each of `words` once in `markdown`, in that order. */
+    const inOrder = (markdown: string, words: string[]) => {
+      for (const w of words) expect(markdown.split(w), w).toHaveLength(2);
+      const at = words.map((w) => markdown.indexOf(w));
+      expect(at).toEqual([...at].sort((a, b) => a - b));
+    };
+    const OWN = ['Interior design', 'Rooms that work', 'We plan and furnish homes.', '[Book a visit](https://example.com/book)'];
+
+    const empty = read(state);
+    inOrder(empty.markdown, OWN);
+    expect(empty.headings).toEqual([[1, 'Rooms that work']]);
+    expect(empty.buttons).toEqual(['See the studio']);
+
+    const facts = insert('block.facts', FACTS);
+    const filled = read(facts);
+    inOrder(filled.markdown, [...OWN, 'A first visit at a glance', 'Fee', '$350, fixed', 'Time in your home', 'Two hours']);
+    expect(filled.headings).toEqual([[1, 'Rooms that work'], [2, 'A first visit at a glance']]);
+    expect(filled.buttons).toEqual(['See the studio']);
+
+    // Hidden at every size, the block leaves the hero read as if the slot were empty.
+    const hidden = structuredClone(facts);
+    node(hidden, owner.id, node(hidden, owner.id, heroId).slots![SLOT][0]).overrides = { root: { base: { hidden: true } } };
+    expect(read(hidden)).toEqual(empty);
+
+    // A project card's words and its link follow the hero's too.
+    const project = { type: 'url', target: 'https://example.com/reading-room' };
+    const card = read(insert('block.feature', { title: 'A reading room', headingLevel: 'h2', badge: 'Built', description: 'Under the stairs.', linkLabel: 'See the project', link: project }));
+    inOrder(card.markdown, [...OWN, 'A reading room', 'Built', 'Under the stairs.', '[See the project](https://example.com/reading-room)']);
+    expect(card.headings).toEqual([[1, 'Rooms that work'], [2, 'A reading room']]);
+    expect(card.buttons).toEqual(['See the studio']);
   });
 
   it('serves a page as plain HTML with a block that needs no scripts, and keeps the scripts one needs', async () => {
