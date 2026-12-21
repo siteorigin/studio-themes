@@ -84,11 +84,14 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   outline node for a table. No upstream issue is filed yet.
 - **Search opened from the header.** Every theme's header can open search over the page (**Search layout**) with the
   site's own search code, which Studio expects only a search section to use. No upstream issue is filed yet for these:
-  - A page built only from sections Studio can serve as plain HTML ships no scripts
-    ([`checkedCode`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/generator/static-pages.ts#L515-L535)), and the check can't
-    tell that this header now needs them. Only Foundation declares its header so. There the search link leads to the
-    search page, whatever the layout, unless the page's Performance setting is **Always load scripts**. The setting's
-    help says so. The smallest change upstream is a property value that keeps a declared section's scripts.
+  - A page built only from sections Studio can serve as plain HTML loads no SvelteKit, only a small script for the
+    header's menu. Studio lets Foundation's header, the only one declared so, onto such a page by its notice and **Stick
+    to top while scrolling** alone
+    ([`headerNotice`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/generator/static-pages.ts#L477-L482)), so it can't tell
+    that a chosen Search layout needs the rest. There the search link leads to the search page, whatever the layout,
+    unless the page's Performance setting is **Always load scripts**. The setting's help says so, and the editor's
+    preview, which always runs scripts, does not show it. The smallest change upstream is for that check to read
+    `searchLayout` too.
   - The visitor wording has no words for “View all results”, so an English site reads that and a site in another
     language reads its “Pages matching …” line (`searchResults`) on the same link.
   - A component that names the search code counts as showing search

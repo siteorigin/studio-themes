@@ -35,7 +35,7 @@ beforeAll(async () => {
     browser = await chromium.launch();
   } catch (err) {
     // PR CI runs without `npx playwright install chromium`: the browser tests are skipped there, and nothing is built.
-    if (!String(err).includes("Executable doesn't exist")) throw err;
+    if (process.env.HEADER_SEARCH_REQUIRE_BROWSER === '1' || !String(err).includes("Executable doesn't exist")) throw err;
     return;
   }
   const foundation = packOf(THEMES.find((t) => t.id === 'foundation')!, root).pack;

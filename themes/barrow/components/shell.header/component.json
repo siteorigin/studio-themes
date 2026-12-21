@@ -155,7 +155,7 @@
 					"label": "Fixed top"
 				}
 			],
-			"description": "What opens when a visitor chooses search. Every layout but Dedicated page shows the first matches over the page the visitor is on, with a link to the rest on the search page.",
+			"description": "What opens when a visitor chooses search. Every layout but Dedicated page shows the first matches over the page the visitor is on, with a link to the rest on the search page. They need a page with a Site search section: a shop search opens its own page.",
 			"rules": [
 				{
 					"effect": "show",

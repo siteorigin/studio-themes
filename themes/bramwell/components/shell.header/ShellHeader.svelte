@@ -454,6 +454,8 @@
 	 */
 	const FINDER_SHOWN = 5;
 	const language = visitorLanguage();
+	// The panel is in the page's language, also where the header around it is shared and in the site's.
+	const finderLang = visitorTextLang(() => undefined);
 	const searchOver = $derived(!!searchRoute && !onSearchPage && ['quick', 'side', 'top'].includes(searchLayout));
 	let finder = $state();
 	let finderInput = $state();
@@ -474,7 +476,7 @@
 		return finderFound.total > finderFound.results.length ? 'searchLimited' : 'searchMany';
 	});
 	// Studio words "View all results" in no other language yet: there the link says which pages it leads to.
-	const finderEnglish = $derived(/^en\b/i.test(language()) || !!textLang('searchResults'));
+	const finderEnglish = $derived(/^en\b/i.test(language()) || !!finderLang('searchResults'));
 	/** What closing the open search puts back; null while it is closed. */
 	let finderClosing = null;
 	let finderTimer;
@@ -500,10 +502,12 @@
 		finderTimer = setTimeout(async () => {
 			finderStatus = 'searching';
 			try {
-				// Asked just as the search page asks, so the first matches here are the first ones there.
-				const answer = await searchSite(words, { signal: asking.signal, language: language() });
+				// Asked just as the search page asks, and without that page itself, which its own list leaves out: the first
+				// matches here are the first ones there.
+				const answer = await searchSite(words, { signal: asking.signal, language: language(), limit: 21 });
 				if (asking !== finderAsking) return;
-				finderFound = { words, total: answer.total, results: answer.results.slice(0, FINDER_SHOWN) };
+				const others = answer.results.filter((result) => result.hash || resolve(result.route) !== resolve(searchRoute));
+				finderFound = { words, total: answer.total - (answer.results.length - others.length), results: others.slice(0, FINDER_SHOWN) };
 				finderStatus = 'done';
 			} catch {
 				if (asking !== finderAsking) return;
@@ -521,12 +525,14 @@
 		if (!finder || !header) return;
 		const win = header.ownerDocument.defaultView;
 		const wide = header.ownerDocument.documentElement.clientWidth;
-		// A page the visitor has zoomed into keeps the whole window's measure.
-		const view = win.visualViewport?.scale === 1 ? win.visualViewport : { offsetTop: 0, height: win.innerHeight };
-		const from = Math.max(view.offsetTop, 0);
+		// The window less the keyboard. A visitor who has zoomed in moves around the panel as around the page, so it keeps
+		// the size it has unzoomed.
+		const view = win.visualViewport;
+		const tall = view ? view.height * view.scale : win.innerHeight;
+		const from = view?.scale === 1 ? Math.max(view.offsetTop, 0) : 0;
 		const rtl = getComputedStyle(finder).direction === 'rtl';
 		const at = { top: from, start: 0, end: 0, edge: 0, row: 0 };
-		if (searchLayout === 'quick') at.top += Math.max(16, (view.height - 640) / 2);
+		if (searchLayout === 'quick') at.top += Math.max(16, (tall - 640) / 2);
 		if (searchLayout === 'top') {
 			const box = header.getBoundingClientRect();
 			at.top = box.bottom;
@@ -539,22 +545,23 @@
 				const brand = shownBrand.getBoundingClientRect();
 				const menuBox = nav && shown(nav) ? nav.getBoundingClientRect() : row;
 				if (menuBox.top >= brand.bottom && menuBox.bottom <= box.bottom + 1) {
-					// The navigation has a row of its own: the brand above it stays in view.
+					// The navigation has a row of its own: the brand above it stays in view. An open menu is no row to match.
 					at.top = menuBox.top;
-					at.row = menuBox.height;
+					at.row = toggle && shown(toggle) ? 0 : menuBox.height;
 				} else {
 					at.top = row.top;
 					at.row = row.height;
 					// Beside the brand where a comfortable box fits there; over it on a narrow screen.
-					const start = (rtl ? wide - brand.left : brand.right) + 8;
-					const end = Math.max(rtl ? row.left : wide - row.right, 0);
-					if (brand.bottom > from && wide - start - end >= 448) Object.assign(at, { start, end });
+					const mirrored = getComputedStyle(header).direction === 'rtl';
+					const left = mirrored ? Math.max(row.left, 0) : brand.right + 8;
+					const right = mirrored ? wide - brand.left + 8 : Math.max(wide - row.right, 0);
+					if (brand.bottom > from && wide - left - right >= 448) Object.assign(at, rtl ? { start: right, end: left } : { start: left, end: right });
 				}
 			}
 			// A header scrolled away, or one that leaves no room under it, gives way to the top of the window.
-			if (at.top < from || view.height - (at.top - from) < 240) at.top = from;
+			if (at.top < from || tall - (at.top - from) < 240) Object.assign(at, { top: from, start: 0, end: 0, row: 0 });
 		}
-		at.height = view.height - (at.top - from);
+		at.height = tall - (at.top - from);
 		at.shift = (searchSide === 'left') === rtl ? 24 : -24;
 		for (const [name, value] of Object.entries(at)) finder.style.setProperty(`--so-find-${name}`, `${value}px`);
 	}
@@ -578,7 +585,7 @@
 		if (win.innerWidth > width) root.style.scrollbarGutter = 'stable';
 		root.style.overflow = 'hidden';
 		const watch = new ResizeObserver(placeFinder);
-		for (const el of [header, ...header.querySelectorAll('.so-header__inner, .so-header__brand')]) watch.observe(el);
+		for (const el of [header, ...header.querySelectorAll('.so-header__inner, .so-header__brand')]) watch.observe(el, { box: 'border-box' });
 		const watching = new AbortController();
 		const heard = { passive: true, signal: watching.signal };
 		win.addEventListener('scroll', placeFinder, heard);
@@ -595,13 +602,14 @@
 			if (root.clientWidth === width && (win.scrollX !== left || win.scrollY !== top)) win.scrollTo({ left, top, behavior: 'instant' });
 			[link, searchLink, toggle].find((el) => el?.isConnected && shown(el))?.focus({ preventScroll: true });
 		};
+		finder.dir = getComputedStyle(root).direction;
 		placeFinder();
 		finder.showModal();
 		// Within the press itself, which is when a phone brings its keyboard up.
 		finderInput?.focus({ preventScroll: true });
 		finderInput?.select();
 		// The index starts loading now, so the first letters find something. One that can't load is told by the search.
-		if (finderFound?.words !== finderQuery.trim()) searchFinder(0);
+		if (finderStatus !== 'done' || finderFound?.words !== finderQuery.trim()) searchFinder(0);
 		searchSite('', { language: language() }).catch(() => {});
 	}
 
@@ -630,6 +638,7 @@
 	// Escape closes the search, whatever is in the box (an input method's own Escape aside). Up and Down Arrow, Home and
 	// End move between the box and the matches.
 	function onFinderKeydown(event) {
+		if (event.isComposing) event.stopPropagation();
 		if (event.isComposing || !inThisTab(event)) return;
 		if (event.key === 'Escape') {
 			event.preventDefault();
@@ -653,10 +662,10 @@
 		return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
 	}
 
-	// Another page, another layout, or a header going away closes the search and starts it afresh.
-	const finderPath = $derived(page.url.pathname);
+	// Another address (Back to another part of this page too), another layout, or a header going away closes the search and
+	// starts it afresh.
 	$effect(() => {
-		void [finderPath, searchOver, searchLayout, searchTop];
+		void [page.url.href, searchOver, searchLayout, searchTop];
 		return () => {
 			shutFinder(true);
 			finderQuery = '';
@@ -797,6 +806,7 @@
 		<dialog
 			class={['so-overlay', 'so-header__finder', `so-header__finder--${searchLayout}`, searchLayout === 'side' && (searchSide === 'left' ? 'so-header__finder--left' : 'so-header__finder--right'), searchLayout === 'top' && searchTop === 'cover' && 'so-header__finder--cover']}
 			aria-label={text().searchLandmark}
+			lang={language()}
 			bind:this={finder}
 			onkeydown={onFinderKeydown}
 			onpointerdown={(event) => (finderPressedOutside = outsideFinder(event))}
@@ -808,7 +818,7 @@
 			}}
 		>
 			<form class="so-header__finder-form" role="search" action={resolve(searchRoute)} onsubmit={submitFinder}>
-				<label class="so-visually-hidden" for={uid + '-find'} lang={textLang('searchLabel')}>{text().searchLabel}</label>
+				<label class="so-visually-hidden" for={uid + '-find'} lang={finderLang('searchLabel')}>{text().searchLabel}</label>
 				<div class="so-header__finder-field">
 					<svg class="so-header__finder-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5 5" /></svg>
 					<input
@@ -827,24 +837,24 @@
 				</div>
 				<button class="so-header__finder-close" type="button" onclick={() => shutFinder()}>
 					<svg class="so-header__finder-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
-					<span class="so-visually-hidden" lang={textLang('imageClose')}>{text().imageClose}</span>
+					<span class="so-visually-hidden" lang={finderLang('imageClose')}>{text().imageClose}</span>
 				</button>
 			</form>
 			<div class="so-header__finder-body">
-				<p class="so-header__finder-status" id={uid + '-find-status'} role="status" lang={textLang(finderSays)}>{#each fillParts(text()[finderSays], { count: finderFound?.total ?? 0, query: finderFound?.words ?? '', shown: finderFound?.results.length ?? 0 }) as part}{#if part.name === 'query'}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}{#if finderSays === 'searchNone'}{' '}{text().searchAdvice}{/if}</p>
+				<p class="so-header__finder-status" id={uid + '-find-status'} role="status" lang={finderLang(finderSays)}>{#each fillParts(text()[finderSays], { count: finderFound?.total ?? 0, query: finderFound?.words ?? '', shown: finderFound?.results.length ?? 0 }) as part}{#if part.name === 'query'}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}{#if finderSays === 'searchNone'}{' '}{text().searchAdvice}{/if}</p>
 				{#if finderFound?.results.length}
 					<ol class="so-header__finder-results" aria-label={fill(text().searchResults, { query: finderFound.words })}>
-						{#each finderFound.results as result (result.route)}
+						{#each finderFound.results as result, i (result.route)}
 							<li class="so-header__finder-result">
 								<!-- A result found by a search service can open its page at the words found, which takes a fresh load. -->
-								<a class="so-header__finder-link" href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined} onclick={leaveFinder}
+								<a class="so-header__finder-link" href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined} aria-describedby={`${uid}-find-${i}`} onclick={leaveFinder}
 									><span lang={result.lang} dir={result.dir}>{#each result.title as part}{#if part.mark}<mark class="so-header__finder-mark">{part.text}</mark>{:else}{part.text}{/if}{/each}</span></a
 								>
 								{#if result.excerpt.length}
 									<p class="so-header__finder-excerpt" lang={result.lang} dir={result.dir}>{#each result.excerpt as part}{#if part.mark}<mark class="so-header__finder-mark">{part.text}</mark>{:else}{part.text}{/if}{/each}</p>
 								{/if}
 								<!-- The page's address tells apart two pages with one title. -->
-								<p class="so-header__finder-address"><bdi dir="ltr">{result.route}</bdi></p>
+								<p class="so-header__finder-address" id={`${uid}-find-${i}`}><bdi dir="ltr">{result.route}</bdi></p>
 							</li>
 						{/each}
 					</ol>
@@ -853,8 +863,8 @@
 			<!-- The way to the search page, with the words, while there are any: also when the matches are slow or can't load. -->
 			{#if finderReady && finderSays !== 'searchNone'}
 				<p class="so-header__finder-all">
-					{#if finderStatus === 'failed'}<a class="so-link" href={finderAll} onclick={leaveFinder} lang={textLang('searchLink')}>{text().searchLink}</a>
-					{:else if finderEnglish}<a class="so-link" href={finderAll} onclick={leaveFinder} lang={textLang('searchResults')}>View all results</a>
+					{#if finderStatus === 'failed'}<a class="so-link" href={finderAll} onclick={leaveFinder} lang={finderLang('searchLink')}>{text().searchLink}</a>
+					{:else if finderEnglish}<a class="so-link" href={finderAll} onclick={leaveFinder} lang={finderLang('searchResults')}>View all results</a>
 					{:else}<a class="so-link" href={finderAll} onclick={leaveFinder}>{#each fillParts(text().searchResults, { query: finderQuery.trim() }) as part}{#if part.name}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}</a>
 					{/if}
 				</p>

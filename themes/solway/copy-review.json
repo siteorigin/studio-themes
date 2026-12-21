@@ -32,7 +32,7 @@
 		}
 	},
 	"shell.header": {
-		"source": "09c8536d7243533571d69e530daefd7a9fea9db5d24ea0fb7e1ecc2280185809",
+		"source": "0fbb3d0e7e837d29ec0c217ccb49d1aedba418df1f3a4b2ac15e7439c8b97dce",
 		"reviewed": {
 			"siteName": "Shown as typed in the brand, or the home link’s name where a logo with no words of its own stands alone. It is also read for whether there is a name, and for its length, which sets a long one smaller on a phone and estimates whether the row fits.",
 			"links.label": "Shown as the link’s words, and in the name of the button that opens the links under it. It is also read to leave out a link with none, and for its length, to estimate whether the row fits. The current page and section come from where the links lead, never from what they say.",
