@@ -124,8 +124,9 @@ Reviewed in December 2026 (#286, after #282's Supporting block): all 69 componen
   (`tests/foundation-hero-slot.test.ts`). A new picture keeps the hero's Picture layout: a portrait in a panorama is
   cropped until the owner chooses Inset portrait or Original proportions. Set the block's Heading level to 2 under a page
   title.
-- **A hero inside a column.** The split follows its own width as well as the screen's: narrower than 52rem, as in half a
-  desktop page, the copy and the picture stack in the order their layout gives them, in every Picture layout.
+- **A hero inside a column.** The split follows its Container's width as well as the screen's: narrower than 48rem, as in
+  half a desktop page or under a maximum width of the owner's, the copy and the picture stack as they do on a tablet, in
+  every Picture layout.
 - **What the kits repeat.** Studio's evenings are typed in the event list and again as the form's choices and the visit
   hours; an owner who moves one changes all three. A form choice keeps the value it is sent as when it is renamed, so a
   moved evening is a new choice, not a renamed one. Business's $350 visit stands on Home, First visit and the facts

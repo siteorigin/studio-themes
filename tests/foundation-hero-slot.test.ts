@@ -569,35 +569,43 @@ describe('an owner’s facts on Business Home while its hero changes', () => {
     }
   });
 
-  it('stacks in a column of a wide page, whichever format and side the owner chose, and splits across the page', async () => {
+  it('stacks where its own width is a tablet’s or less, whichever format and side the owner chose, and splits across the page', async () => {
     if (!browser) return;
     let state = createStarterState('business', 'Millbrook Interiors', true, 'foundation');
     provisionalSamples(state, packs[0], packs[0].media!.map((m) => m.id));
     const owner = { kind: 'page' as const, id: state.site.homePageId };
     const image = { assetId: Object.values(state.assets.assets).find((a) => (a.height ?? 0) > (a.width ?? 0))!.id, alt: 'A living room' };
     const cases: { name: string; pageId: string }[] = [];
-    const place = (name: string, inColumn: boolean, pictureFormat: string, layout: string, picture: unknown = image) => {
+    const COLUMN = { in: 'layout.split', slot: 'primary' };
+    /** Styles the owner puts on the Container of the hero, or of the section around it. */
+    type Set = Record<string, unknown>;
+    const place = (name: string, host: { in?: string; slot?: string; styles?: Set; hero?: Set }, pictureFormat: string, layout: string, picture: unknown = image) => {
       const base = structuredClone(state);
       base.pages[owner.id].rootIds = [];
       base.pages[owner.id].nodes = {};
       const insert = (from: ProjectState, op: Record<string, unknown>) => applyOperations(from, [{ type: 'node.insert', owner, ...op }] as never);
-      const column = inColumn ? insert(base, { componentId: 'layout.split' }) : undefined;
-      const hero = insert(column?.state ?? base, {
-        ...(column ? { parentId: column.results[0].nodeId, slot: 'primary' } : {}),
+      const style = (from: ProjectState, nodeId: unknown, styles: Set = {}) =>
+        applyOperations(from, Object.entries(styles).map(([property, value]) => ({ type: 'node.setStyle', owner, nodeId, partId: 'container', scope: 'base', property, value })) as never).state;
+      const around = host.in ? insert(base, { componentId: host.in }) : undefined;
+      const hero = insert(around ? style(around.state, around.results[0].nodeId, host.styles) : base, {
+        ...(around ? { parentId: around.results[0].nodeId, slot: host.slot } : {}),
         componentId: 'hero.split',
         variants: { layout },
         props: { heading: 'Try the room before we build it', lead: 'We design homes in Millbrook.', primaryLabel: 'Start a project', primaryLink: { type: 'url', target: 'https://example.com/start' }, image: picture, pictureFormat }
       });
-      const done = insert(hero.state, { parentId: hero.results[0].nodeId, slot: SLOT, componentId: 'block.facts', props: FACTS }).state;
+      const done = insert(style(hero.state, hero.results[0].nodeId, host.hero), { parentId: hero.results[0].nodeId, slot: SLOT, componentId: 'block.facts', props: FACTS }).state;
       const pageId = `pg_case${cases.length}`;
       state = { ...state, components: { ...state.components, ...done.components }, pages: { ...state.pages, [pageId]: { ...done.pages[owner.id], id: pageId, route: `/${pageId}/` } } };
       state.site.pageOrder.push(pageId);
       cases.push({ name, pageId });
     };
     for (const format of ['edge', 'inset', 'portrait', 'natural', 'panorama'])
-      for (const layout of ['default', 'wide-start', 'media-start']) place(`${format} ${layout}`, true, format, layout);
-    place('no picture', true, 'edge', 'default', { assetId: null, alt: '' });
-    place('across the page', false, 'edge', 'default');
+      for (const layout of ['default', 'wide-start', 'media-start']) place(`${format} ${layout}`, COLUMN, format, layout);
+    place('no picture', COLUMN, 'edge', 'default', { assetId: null, alt: '' });
+    place('a quarter of the page', { ...COLUMN, styles: { 'var:primaryShare': 3 } }, 'portrait', 'default');
+    for (const share of [4, 8]) place(`a narrow Container, ${share} columns of words`, { hero: { maxWidth: '22rem', 'var:copyShare': share } }, 'edge', 'default');
+    place('across the page', {}, 'edge', 'default');
+    place('across the page, in a centred section', { in: 'layout.section', slot: 'content', styles: { align: 'center' } }, 'edge', 'default');
     const rendered = await renderCases({ state, cases });
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     try {
@@ -606,11 +614,12 @@ describe('an owner’s facts on Business Home while its hero changes', () => {
         await page.goto('http://narrow-hero.local/page.html', { waitUntil: 'load' });
         const m = await page.evaluate(() => {
           const box = (selector: string) => document.querySelector(`section.hero ${selector}`)?.getBoundingClientRect().toJSON() as { top: number; bottom: number; left: number; right: number; width: number } | undefined;
-          const hero = getComputedStyle(document.querySelector('section.hero')!);
-          return { room: document.querySelector('section.hero')!.clientWidth - 2 * parseFloat(hero.paddingInlineStart), copy: box('.hero__content')!, heading: box('.hero__heading')!, lead: box('.hero__lead')!, actions: box('.hero__actions')!, block: box('.hero__supplement')!, figure: box('.hero__figure') };
+          return { room: box('.hero__inner')!.width, wider: document.documentElement.scrollWidth - window.innerWidth, copy: box('.hero__content')!, heading: box('.hero__heading')!, lead: box('.hero__lead')!, actions: box('.hero__actions')!, block: box('.hero__supplement')!, figure: box('.hero__figure') };
         });
         await page.unroute('**/*');
-        if (name === 'across the page') {
+        expect(m.wider, name).toBeLessThanOrEqual(0);
+        if (name.startsWith('across the page')) {
+          expect(m.room, name).toBeGreaterThan(1000);
           expect(m.figure!.left, name).toBeGreaterThanOrEqual(m.copy.right - 1);
           continue;
         }
@@ -621,7 +630,7 @@ describe('an owner’s facts on Business Home while its hero changes', () => {
           expect(below.left, name).toBeCloseTo(above.left, 0);
         }
         if (name === 'no picture') continue;
-        const first = name.endsWith('media-start') || name === 'panorama wide-start';
+        const first = name.endsWith('media-start');
         expect(first ? m.copy.top - m.figure!.bottom : m.figure!.top - m.copy.bottom, name).toBeGreaterThanOrEqual(-1);
       }
     } finally {
