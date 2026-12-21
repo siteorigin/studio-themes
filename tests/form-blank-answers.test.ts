@@ -1,5 +1,5 @@
 /**
- * Spaces and line breaks are no answer to a required question (#220). The browser counts them as one, so Foundation's
+ * Spaces and line breaks are no answer to a required question (#220). The browser counts them as one, so every theme's
  * forms, and the plain templates a new theme starts from, say of them what the browser says of an empty field, and send
  * nothing. Each form is compiled for the browser with the export's runtime modules and driven in Chromium, where every
  * request to the form service is answered here.
@@ -14,7 +14,7 @@ import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
 import { installComponent } from '@engine/install';
 import { RUNTIME_DIR, generateProject } from '@generator/index';
-import { FOUNDATION_PACK } from '@themes/index';
+import { ADOPTED_COMPONENTS, FOUNDATION_PACK, THEMES } from '@themes/index';
 import { packOf } from '../shared/release';
 import { AFTER_NAVIGATE_STUB, ASSET_STUB, clientRichRuntime } from '../studio/tests/unit/form-runtime';
 
@@ -31,12 +31,11 @@ const FIELDS = [
   // A choice is picked, not typed: one whose value is spaces is still an answer.
   { id: 'f6', label: 'Rooms', name: 'rooms', type: 'select', required: true, options: [{ id: 'o1', label: 'Not sure yet', value: '  ' }] }
 ];
-const FORMS = [
-  'themes/foundation/components/contact.form/ContactForm.svelte',
-  'themes/foundation/components/block.signup/BlockSignup.svelte',
-  'scaffold/components/contact.form/ContactForm.svelte',
-  'scaffold/components/block.signup/BlockSignup.svelte'
-];
+// Every theme's own two forms. The fixture adopts Foundation's.
+const FORMS = [...THEMES.filter((theme) => !(theme.id in ADOPTED_COMPONENTS)).map((theme) => `themes/${theme.id}`), 'scaffold'].flatMap((owner) => [
+  `${owner}/components/contact.form/ContactForm.svelte`,
+  `${owner}/components/block.signup/BlockSignup.svelte`
+]);
 
 /** The form as a script that mounts it, with Svelte's runtime and the export's runtime modules it imports. */
 async function bundle(path: string, files: Map<string, string>): Promise<string> {
@@ -48,11 +47,14 @@ flushSync();`,
     '../runtime/visitor-text.js': files.get(`${RUNTIME_DIR}/visitor-text.js`)!,
     '../runtime/util.js': files.get(`${RUNTIME_DIR}/util.js`)!,
     ...clientRichRuntime(files),
-    // A form draws its choice picture with the same component the rich text does.
+    // A form draws its choice picture and its links with the same components the rich text does.
     '../runtime/Image.svelte': "export { default } from './Image.svelte';",
-    '$app/state': 'export const page = { get url() { return new URL(location.href); } };',
+    '../runtime/Link.svelte': "export { default } from './Link.svelte';",
+    '../runtime/Icon.svelte': compile(files.get(`${RUNTIME_DIR}/Icon.svelte`)!, { filename: 'Icon.svelte', generate: 'client', css: 'injected', runes: true }).js.code,
+    './icons.js': files.get(`${RUNTIME_DIR}/icons.js`)!,
+    '$app/state': 'export const page = { get url() { return new URL(location.href); } }; export const navigating = { type: null };',
     '$app/paths': `export const resolve = (route) => route; ${ASSET_STUB}`,
-    '$app/navigation': AFTER_NAVIGATE_STUB
+    '$app/navigation': `${AFTER_NAVIGATE_STUB} export const replaceState = async () => {};`
   };
   const out = (await build({
     configFile: false,
