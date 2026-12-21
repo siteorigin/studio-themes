@@ -19,7 +19,7 @@ beforeAll(() => registerPacks([packOf(MULLION_PACK, process.cwd()).pack]));
 afterAll(() => registerPacks(previous));
 
 type Row = { id: string; image: ImageValue; large?: boolean };
-const kit = (id: string) => createStarterState(id, 'Sample Studio', true, 'mullion');
+const kit = (id: string, pictures = true) => createStarterState(id, 'Sample Studio', pictures, 'mullion');
 // A refused operation throws, so a batch that applies here was accepted whole.
 const edit = (s: ProjectState, ...ops: EditOperation[]) => JSON.parse(JSON.stringify(applyOperations(s, ops).state)) as ProjectState;
 const pageAt = (s: ProjectState, route: string) => Object.values(s.pages).find((p) => p.route === route)!.id;
@@ -150,8 +150,18 @@ describe('the works Mullion’s pictures name', () => {
     const plate = /<div class="[^"]*\bstudy__plate\b[\s\S]*?<div class="[^"]*\bstudy__rail\b/.exec(page)![0];
     const links = [...plate.matchAll(/<a\s[^>]*>/g)].map(([a]) => ({ at: a, href: attr(a, 'href') }));
     expect(links).toHaveLength(2);
+    // The picture opens itself; only the words beside it lead away.
+    expect(links[0].href).not.toContain('/projects/');
     expect(links[1].href).toBe('/projects/the-oak-kitchen/');
     // One closes before the next opens: a link inside a link is taken apart by the browser.
     expect(plate.indexOf('</a>')).toBeLessThan(plate.indexOf(links[1].at));
+  });
+
+  it('still leads from Materials to the kitchen’s project in a site made without the sample pictures', async () => {
+    const s = kit('mullion-interiors', false);
+    const page = await html(s, pageAt(s, '/materials/'));
+    expect(page).not.toMatch(/class="[^"]*\bstudy__plate\b/);
+    const section = /<section\s[^>]*\bstudy\b[\s\S]*?<\/section>/.exec(page)![0];
+    expect([...section.matchAll(/<a\s[^>]*>/g)].map(([a]) => attr(a, 'href')).filter((href) => href?.startsWith('/projects/'))).toEqual(['/projects/the-oak-kitchen/']);
   });
 });

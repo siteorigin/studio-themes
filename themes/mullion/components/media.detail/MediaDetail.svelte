@@ -188,6 +188,8 @@
 				{/if}
 			</div>
 		{/if}
+		<!-- With no picture to stand under, it follows the details. -->
+		{#if !picture && !so_editing && has(linkLabel)}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['study__link', so_o?.link]}>{linkLabel}</SoLink>{/if}
 	</div>
 </section>
 

@@ -100,6 +100,59 @@
 			}
 		}
 	},
+	"linked-work-no-picture": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"heading": "How to read a plan",
+			"details": [
+				{
+					"id": "detail-1",
+					"title": "Doorways",
+					"note": "An arc marks the swing of the front door.",
+					"x": 52,
+					"y": 74,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"title": "The table",
+					"note": "Leave space to pull a chair back.",
+					"x": 72,
+					"y": 38,
+					"zoom": 2.5,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-3",
+					"title": "Openings",
+					"note": "Two fine lines cross the gap in the wall where a window sits.",
+					"x": 26,
+					"y": 15,
+					"zoom": 4,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"caption": "Only with the picture.",
+			"linkLabel": "See the Corner Bakery",
+			"link": {
+				"type": "url",
+				"target": "https://example.org/corner-bakery"
+			}
+		}
+	},
 	"drawing": {
 		"props": {
 			"image": {

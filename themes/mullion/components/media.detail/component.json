@@ -448,6 +448,30 @@
 									]
 								}
 							]
+						},
+						{
+							"kind": "element",
+							"id": "md-link",
+							"tag": "div",
+							"unless": {
+								"$prop": "image"
+							},
+							"children": [
+								{
+									"kind": "link",
+									"id": "md-link-alone",
+									"link": {
+										"$prop": "link"
+									},
+									"label": {
+										"$prop": "linkLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "linkLabel"
+									}
+								}
+							]
 						}
 					]
 				}
@@ -747,7 +771,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "1e276f946f79c9b99f52a97a8014ea686823bdc7e72af5aa634484a681bf5e28",
+		"implementation": "b00c38b99bdfd941a9c7dd9863bbc84b13db09639b0beaf7058052853a7e4396",
 		"refused": "enlarges the parts of a photograph you choose and marks them on the original, which a design of your own can’t reproduce."
 	}
 }
