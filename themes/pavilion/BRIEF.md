@@ -65,7 +65,8 @@ information. A preschool page is spacious, a conference programme is compact.
   inner page on the same ground with a large title.
 - `routes.audience`: Panel (cells side by side), Rows (open ruled rows beside the heading), Week (a board led by a brand
   cell, each row led by its day; with five or more rows the brand cell runs across the top), Pictures (a tall photograph
-  to each route), Things to pick up (a drawn object to each). `routes.doors` is a door to each gathering, two of them
+  to each route), Things to pick up (a drawn object to each). Each follows its own width, so in a column of another
+  section it reads as it does on a phone. `routes.doors` is a door to each gathering, two of them
   a morning and an evening; `routes.growing` stands age groups on one line, from an acorn to an oak.
 - `info.panel`: Beside is a board of the title cell and the ruled facts; Stacked is the list alone under its heading.
 - `content`: `content.steps` stands a drawing to each step on one line of ground, or is a staircase of joined cells, a
@@ -188,5 +189,11 @@ Past its Home each kit stays in its own place:
 Keep the tutor's corrections, the preschool's painted world, the team portraits, the typical day and the conference's
 dates. Avoid a small label above a heading that needs none, a conventional form under an original opening, big step
 numbers, panels of labels and values where the opening already says it, and one closing band for every kit.
+
+**One place for each fact.** An owner who moves an event changes its entry, and every connected list follows: a session's
+start (a date and time in Day, which `content.schedule` splits), a programme's `location`, a role's `commitment`, a
+gathering's `schedule`, an age group's `ageRange`. An entry's summary and its practical rows never say them again. The
+weekly times in a kit's opening, notice and closing band are that page's own copy, as is Charity's week on Home, so its
+routes keep their own words and destinations.
 
 Route plans are in each kit file's header comment. Demo dates anchor in `kits/dates.ts`; refresh them before a release.

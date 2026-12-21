@@ -66,8 +66,8 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   level to Heading 2, which draws the same, and give the page a title of its own.
 - **Grouped lists in the Markdown copy.** Studio groups a menu's courses and a schedule's days itself only for
   Foundation's sections ([`rendersAsShipped`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/shipped-copy.ts#L325-L327)).
-  Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's Markdown copy and
-  the heading outline Project health reads name the course or day again on every item.
+  Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's and Pavilion's
+  Markdown copy and the heading outline Project health reads name the course or day again on every item.
 - **What an outline can't ask.** An outline's node takes one `when` and one `unless`, and each reads whether a property
   or an item's field has a value. They can't read a layout option, another choice, a heading level, a slot, or whether
   any row of a list shows or has a link, though `shownWhen` can read a layout, and a node can't hold two of either. An empty list can be asked about
@@ -91,10 +91,21 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   - Mullion's `hero.split` second picture and `intro.page` keep a caption, its work's name and its link in a layout that
     hides them, and they still reach the copy. `faq.list`'s questions are headings on the page in its Columns and Labels
     layouts, but not in its outline.
+  - Pavilion's `hero.credential` leaves out the sessions of a connected speaker, which only its code can match to the
+    speaker's address, and `hero.slide` names a session's speakers by the session's own links, without the role and
+    organisation their cards show. `stats.row`, `media.gallery` and `media.carousel` are read by their heading while no
+    row has a value or a picture.
 - **A form's choices from a collection.** A site kit can connect a list to a collection (`listSources`), but not a form
   question's choices: the pinned [theme content reader](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/theme-content.ts#L246)
   drops `choiceSources` ([siteorigin/studio#7041](https://github.com/siteorigin/studio/issues/7041)). Gather Catering's
-  quote form lists its kinds of event by hand, and an owner connects the question in Studio.
+  quote form lists its kinds of event by hand, as Pavilion's Clear Path and Charity kits list their programmes and
+  volunteer roles, and an owner connects the question in Studio.
+- **One detail of an entry outside a list.** On an ordinary page a whole list connects to a collection (`listSources`).
+  One word, line or cell can't, so a time an opening, a notice, a banner or the footer repeats is the page's own copy.
+  Pavilion's Charity and Community kits write their weekly times on Home as well as in each programme and gathering, and
+  an owner who moves one changes both. Keep such copy to the first screen, and connect every list that can be.
+- **A term by its ID.** A condition compares a category's name, not its ID. Renaming a track in Pavilion's Conference
+  leaves out its sessions' "More on" lists until the condition is given the new name.
 - **Structured data for a theme's FAQ and contact details.** Studio tells search engines a page's questions and answers,
   and a contact section's details, from Foundation's `faq.list` and `contact.details` alone
   ([`structuredContent`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/generator/checks.ts#L1188-L1194)
