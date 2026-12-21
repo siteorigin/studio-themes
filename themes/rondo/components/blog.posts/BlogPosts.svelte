@@ -911,7 +911,11 @@
 		}
 		/* The margin is narrow, so a word too wide for it may take up to three quarters of the gap before its picture. */
 		.posts__title-heading:where(.posts--layout-prints .posts__item:nth-child(3n + 1):not(.posts__item--bare) *) {
-			inline-size: clamp(100%, var(--posts-longest, 1) * var(--so-text-h2-size), 100% + var(--so-space-xl) * 0.75);
+			inline-size: min-content;
+			min-inline-size: 100%;
+			max-inline-size: calc(100% + var(--so-space-xl) * 0.75);
+			-webkit-hyphens: manual;
+			hyphens: manual;
 		}
 		/* The margin holds the labels and the arrow on one line; the cue's words would not fit beside them. */
 		.posts__more:where(.posts--layout-prints .posts__item:nth-child(3n + 1) .posts__head *) {
@@ -933,7 +937,7 @@
 			background: var(--so-color-field, var(--so-color-brand));
 		}
 		:where(.posts--layout-prints .posts__card) :global(.posts__title) {
-			font-size: clamp(var(--so-text-body-size), var(--posts-room) / var(--posts-longest, 1), var(--so-text-h2-size));
+			font-size: min(max(var(--so-text-body-size), var(--posts-room) / var(--posts-longest, 1)), var(--so-text-h2-size));
 		}
 		/* Featured first: the picture takes seven columns of twelve and the words start level with its top, one step in. */
 		.posts__card--split {
@@ -1370,7 +1374,7 @@
 			display: none;
 		}
 		:where(.posts__item--paired) :global(.posts__title) {
-			font-size: clamp(var(--so-text-body-size), (100cqi - var(--so-space-sm)) / 2 / var(--posts-longest, 1), min(calc(var(--so-text-h2-size) * 0.76), 7.2cqi));
+			font-size: min(max(var(--so-text-body-size), (100cqi - var(--so-space-sm)) / 2 / var(--posts-longest, 1)), var(--so-text-h2-size) * 0.76, 7.2cqi);
 		}
 	}
 	/* On the narrowest phones the labels need the arrow's place to keep their words whole. */

@@ -458,13 +458,55 @@ describe('Rondo’s marks, one of them wide', () => {
       entries.find((e) => e.title === 'Kettle & Fold')!.title = lead;
       entries.find((e) => e.title === 'Marrow Health Co-op')!.title = 'Commonwealth Illumination';
       project.cases = project.cases.filter((c) => c.name === 'home');
-      const read = async () => ({ ...(await readCuts('.posts--layout-prints .posts__title')()), family: await page!.evaluate(`getComputedStyle(document.querySelector('.posts--layout-prints .posts__title')).fontFamily`) });
-      for (const { where, reading } of await readings(project, read)) {
+      const titles = '.posts--layout-prints .posts__title';
+      // The first print's name keeps clear of its picture where they stand side by side.
+      const beside = `(() => {
+        const title = document.querySelector('${titles}');
+        const words = document.createRange();
+        words.selectNodeContents(title);
+        const [name, picture] = [words, title.closest('li').querySelector('.posts__media')].map((el) => el.getBoundingClientRect());
+        return picture.top < name.bottom && picture.bottom > name.top ? picture.left - name.right : null;
+      })()`;
+      const read = async () => ({
+        ...(await readCuts(titles)()),
+        family: await page!.evaluate(`getComputedStyle(document.querySelector('${titles}')).fontFamily`),
+        gap: (await page!.evaluate(beside)) as number | null
+      });
+      for (const { width, where, reading } of await readings(project, read)) {
+        if (width >= 768) expect(reading.gap, `${lead}: ${where}`).toBeGreaterThanOrEqual(7.5);
         expect(reading.family, where).toContain(name.replace(' Italic', ''));
         expect(reading.titles[0], where).toBe(lead);
         expect(reading, `${lead}: ${where}`).toMatchObject({ cut: [], overflow: 0 });
       }
     }
+  });
+
+  it('fits a name at the size an owner sets it, and in a column narrower than a phone', async (ctx) => {
+    if (!page) return ctx.skip();
+    const mono = () => {
+      const project = starterProject('rondo', 'branding-agency' as StarterId);
+      const h2 = RONDO_TOKENS.find((token) => token.id === 'text.h2')!.value as object;
+      project.state.tokens.overrides['text.h2'] = { ...h2, size: '32px', family: RONDO_FONTS.find((font) => font.name === 'JetBrains Mono')!.stack } as TokenValue;
+      project.cases = project.cases.filter((c) => c.name === 'home');
+      const entry = (title: string) => Object.values(project.state.collections.projects.entries).find((e) => e.title === title)!;
+      return { project, entry };
+    };
+    const read = (item: number) => async () => {
+      const title = `.posts--layout-prints li:nth-child(${item}) .posts__title`;
+      return { ...(await readCuts(title)()), size: (await page!.evaluate(`getComputedStyle(document.querySelector('${title}')).fontSize`)) as string };
+    };
+    // The first print's name set by hand: it takes what it needs of the gap before its picture.
+    const large = mono();
+    large.entry('Kettle & Fold').title = 'Orchard';
+    const prints = Object.values(large.project.state.pages[large.project.state.site.homePageId].nodes).find((n) => 'variants' in n && (n.variants as Record<string, string>)?.layout === 'prints') as { overrides?: object };
+    prints.overrides = { cardTitle: { base: { fontSize: '40px' } } };
+    for (const { where, reading } of await readings(large.project, read(1), [[768, 1024]], '.posts .posts__inner { inline-size: 640px !important; max-inline-size: none !important; }'))
+      expect(reading, where).toMatchObject({ titles: ['Orchard'], size: '40px', cut: [], overflow: 0 });
+    // Beside a small picture in 220 px, a name is 7.2% of the width: less than the body's size, which never raises it.
+    const narrow = mono();
+    narrow.entry('Marrow Health Co-op').title = 'Fritillaria';
+    for (const { where, reading } of await readings(narrow.project, read(2), [[390, 844]], '.posts .posts__inner { inline-size: 220px !important; }'))
+      expect(reading, where).toMatchObject({ titles: ['Fritillaria'], size: '15.84px', cut: [], overflow: 0 });
   });
 
   it('sets none of the kits’ own print names smaller', async (ctx) => {
