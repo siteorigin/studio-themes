@@ -196,9 +196,9 @@ session's start (a date and time in Day, which `content.schedule` splits), a pro
 gathering's `schedule`, an age group's `ageRange`. An entry's summary, text and practical rows leave its own times and
 place to those fields. A page's own copy can't follow an entry (docs/studio-gaps.md), so weekly times are typed on
 Home alone: Charity's week, on purpose, so its routes keep their own words and destinations there, and Community's
-opening, with its address, and week. Charity's headline and map name the hall itself. Its opening leaves out a
-programme with no short name, Visit's times one with no time and Visit's directions one with no directions. A
-connected list keeps the example rows it was made with: disconnected, Preschool's age groups go back to those, with
-their first ages.
+opening, with its address, and week. Charity's headline, its panel on finding the hall and Visit's map name the hall
+itself. Its opening leaves out a programme with no short name, Visit's times one with no time and Visit's directions
+one with no directions. A connected list keeps the example rows it was made with: disconnected, Preschool's age groups
+go back to those, with their first ages.
 
 Route plans are in each kit file's header comment. Demo dates anchor in `kits/dates.ts`; refresh them before a release.

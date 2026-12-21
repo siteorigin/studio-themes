@@ -212,7 +212,7 @@ const PROGRAMMES: KitCollection = {
       excerpt: 'A meal cooked and eaten together at one long table. Tell us you are coming so we can plan the cooking.',
       featuredImage: sampleRef('charity-meal'),
       body: [
-        'The shared table is a weekly meal at one long table. A small team cooks first, the tables are set, and everyone eats together.',
+        'The shared table is a meal at one long table. A small team cooks first, the tables are set, and everyone eats together.',
         '**What a session looks like**',
         'Doors open half an hour before the meal. People sit wherever there is a space, serve themselves from shared dishes and help clear up afterwards if they would like to.',
         '**Who comes**',
