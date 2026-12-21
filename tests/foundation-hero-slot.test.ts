@@ -609,16 +609,24 @@ describe('an owner’s facts on Business Home while its hero changes', () => {
     place('the picture alone', { ...COLUMN, alone: true }, 'edge', 'default');
     place('across the page', {}, 'edge', 'default');
     place('across the page, in a centred section', { in: 'layout.section', slot: 'content', styles: { align: 'center' } }, 'edge', 'default');
-    // The same pages on a wider screen, and on a site with the most columns a theme may have.
-    const columns = applyOperations(state, [{ type: 'token.set', tokenId: 'grid.columns', value: '24' }] as never).state;
+    // The same pages on a wider screen, and on a site with the most columns a theme may have. Then a hero across the
+    // page of a site with one column and a gutter as wide as the page, which still leaves its two sides some room.
+    const grid = (columns: string, gutter?: string) =>
+      applyOperations(state, [{ type: 'token.set', tokenId: 'grid.columns', value: columns }, ...(gutter ? [{ type: 'token.set', tokenId: 'grid.gutter', value: gutter }] : [])] as never).state;
+    const across = cases.filter((c) => c.name.startsWith('across the page'));
+    expect(across).toHaveLength(2);
     await Promise.all(
-      [{ site: state, widths: [1280, 1920] }, { site: columns, widths: [1280] }].map(async ({ site, widths }) => {
+      [
+        { on: '', site: state, widths: [1280, 1920], cases },
+        { on: ' on 24 columns', site: grid('24'), widths: [1280], cases },
+        { on: ' on one column', site: grid('1', '100%'), widths: [1280], cases: across }
+      ].map(async ({ on, site, widths, cases }) => {
         const rendered = await renderCases({ state: site, cases });
         const page = await browser!.newPage();
         try {
           for (const width of widths)
             for (const [i, { name }] of cases.entries()) {
-              const where = `${name} at ${width}${site === columns ? ' on 24 columns' : ''}`;
+              const where = `${name} at ${width}${on}`;
               await page.setViewportSize({ width, height: 900 });
               await page.route('**/*', (route) => (route.request().url().endsWith('/page.html') ? route.fulfill({ contentType: 'text/html; charset=utf-8', body: rendered.html(i) }) : route.abort()));
               await page.goto('http://narrow-hero.local/page.html', { waitUntil: 'load' });
@@ -631,6 +639,7 @@ describe('an owner’s facts on Business Home while its hero changes', () => {
               if (name.startsWith('across the page')) {
                 expect(m.room, where).toBeGreaterThan(1000);
                 expect(m.figure!.left, where).toBeGreaterThanOrEqual(m.copy.right - 1);
+                expect(m.copy.width, where).toBeGreaterThan(m.room / 5);
                 continue;
               }
               // The picture reaches the section's edges at most, and none of it is cut off there.

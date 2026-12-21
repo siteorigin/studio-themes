@@ -275,7 +275,7 @@
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
 			align-items: center;
 			/* However many columns the site has, their gutters are never wider than a narrow container. */
-			column-gap: min(var(--so-grid-gutter), 100% / var(--so-grid-columns));
+			column-gap: min(var(--so-grid-gutter), 100% / max(2, var(--so-grid-columns)));
 		}
 		.hero__content {
 			grid-row: 1;
