@@ -260,11 +260,11 @@
 										{
 											"kind": "link",
 											"id": "action",
-											"link": {
-												"$prop": "primaryLink"
-											},
 											"label": {
 												"$prop": "primaryLabel"
+											},
+											"link": {
+												"$prop": "primaryLink"
 											},
 											"appearance": "primary",
 											"when": {
@@ -274,11 +274,11 @@
 										{
 											"kind": "link",
 											"id": "secondaryAction",
-											"link": {
-												"$prop": "secondaryLink"
-											},
 											"label": {
 												"$prop": "secondaryLabel"
+											},
+											"link": {
+												"$prop": "secondaryLink"
 											},
 											"appearance": "text",
 											"when": {
@@ -318,11 +318,11 @@
 														{
 															"kind": "link",
 															"id": "md-name",
-															"link": {
-																"$item": "link"
-															},
 															"label": {
 																"$item": "name"
+															},
+															"link": {
+																"$item": "link"
 															},
 															"appearance": "plain",
 															"when": {
@@ -414,51 +414,61 @@
 											},
 											"children": [
 												{
-													"kind": "link",
-													"id": "md-away-name",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
+													"kind": "element",
+													"id": "md-away-plate",
+													"tag": "div",
+													"when": {
 														"$item": "name"
 													},
-													"appearance": "plain",
-													"when": {
-														"$item": "link"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-away-name-alone",
-													"tag": "span",
-													"text": {
-														"$item": "name"
-													},
-													"unless": {
-														"$item": "link"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-away-price",
-													"tag": "span",
-													"text": {
-														"$item": "price"
-													},
-													"unless": {
-														"$item": "showStatus"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-away-status",
-													"tag": "span",
-													"text": {
-														"$item": "status"
-													},
-													"when": {
-														"$item": "showStatus"
-													}
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-away-name",
+															"label": {
+																"$item": "name"
+															},
+															"link": {
+																"$item": "link"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-away-name-alone",
+															"tag": "span",
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-away-price",
+															"tag": "span",
+															"text": {
+																"$item": "price"
+															},
+															"unless": {
+																"$item": "showStatus"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-away-status",
+															"tag": "span",
+															"text": {
+																"$item": "status"
+															},
+															"when": {
+																"$item": "showStatus"
+															}
+														}
+													]
 												}
 											]
 										}
@@ -666,7 +676,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "b07c598f4508780405c21aa30588ea59fa1e950cc523a74be007c1ae5ed5390b",
+		"implementation": "c48956b2d07124ffd6a7c034f64e4b9b9a7a2c51b98c7361e1ab617dcb8651a9",
 		"refused": "stands each home’s price label over its own roof and clear of the others, from the distances you enter, which a design of your own can’t work out."
 	}
 }

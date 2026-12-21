@@ -299,29 +299,184 @@
 															},
 															"children": [
 																{
-																	"kind": "text",
-																	"id": "md-day",
-																	"tag": "h3",
-																	"text": {
-																		"$item": "day"
-																	},
+																	"kind": "element",
+																	"id": "md-day-time",
+																	"tag": "div",
 																	"when": {
-																		"$prop": "heading"
+																		"$item": "time"
 																	},
-																	"itemHeading": true
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-day-time-day",
+																			"tag": "h3",
+																			"text": {
+																				"$item": "day"
+																			},
+																			"when": {
+																				"$prop": "heading"
+																			},
+																			"itemHeading": true
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-day-time-alone",
+																			"tag": {
+																				"$prop": "headingLevel"
+																			},
+																			"text": {
+																				"$item": "day"
+																			},
+																			"unless": {
+																				"$prop": "heading"
+																			}
+																		}
+																	]
 																},
 																{
-																	"kind": "text",
-																	"id": "md-day-alone",
-																	"tag": {
-																		"$prop": "headingLevel"
-																	},
-																	"text": {
-																		"$item": "day"
-																	},
+																	"kind": "element",
+																	"id": "md-day-no-time",
+																	"tag": "div",
 																	"unless": {
-																		"$prop": "heading"
-																	}
+																		"$item": "time"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-day-title",
+																			"tag": "div",
+																			"when": {
+																				"$item": "title"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-day-title-day",
+																					"tag": "h3",
+																					"text": {
+																						"$item": "day"
+																					},
+																					"when": {
+																						"$prop": "heading"
+																					},
+																					"itemHeading": true
+																				},
+																				{
+																					"kind": "text",
+																					"id": "md-day-title-alone",
+																					"tag": {
+																						"$prop": "headingLevel"
+																					},
+																					"text": {
+																						"$item": "day"
+																					},
+																					"unless": {
+																						"$prop": "heading"
+																					}
+																				}
+																			]
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-day-no-title",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "title"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-day-details",
+																					"tag": "div",
+																					"when": {
+																						"$item": "details"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-day-details-day",
+																							"tag": "h3",
+																							"text": {
+																								"$item": "day"
+																							},
+																							"when": {
+																								"$prop": "heading"
+																							},
+																							"itemHeading": true
+																						},
+																						{
+																							"kind": "text",
+																							"id": "md-day-details-alone",
+																							"tag": {
+																								"$prop": "headingLevel"
+																							},
+																							"text": {
+																								"$item": "day"
+																							},
+																							"unless": {
+																								"$prop": "heading"
+																							}
+																						}
+																					]
+																				},
+																				{
+																					"kind": "element",
+																					"id": "md-day-no-details",
+																					"tag": "div",
+																					"unless": {
+																						"$item": "details"
+																					},
+																					"children": [
+																						{
+																							"kind": "element",
+																							"id": "md-day-placed",
+																							"tag": "div",
+																							"when": {
+																								"$prop": "showPlaces"
+																							},
+																							"children": [
+																								{
+																									"kind": "element",
+																									"id": "md-day-place",
+																									"tag": "div",
+																									"when": {
+																										"$item": "place"
+																									},
+																									"children": [
+																										{
+																											"kind": "text",
+																											"id": "md-day-place-day",
+																											"tag": "h3",
+																											"text": {
+																												"$item": "day"
+																											},
+																											"when": {
+																												"$prop": "heading"
+																											},
+																											"itemHeading": true
+																										},
+																										{
+																											"kind": "text",
+																											"id": "md-day-place-alone",
+																											"tag": {
+																												"$prop": "headingLevel"
+																											},
+																											"text": {
+																												"$item": "day"
+																											},
+																											"unless": {
+																												"$prop": "heading"
+																											}
+																										}
+																									]
+																								}
+																							]
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
 																}
 															]
 														},
@@ -349,11 +504,11 @@
 																		{
 																			"kind": "link",
 																			"id": "md-title-link",
-																			"link": {
-																				"$item": "link"
-																			},
 																			"label": {
 																				"$item": "title"
+																			},
+																			"link": {
+																				"$item": "link"
 																			},
 																			"appearance": "plain",
 																			"when": {
@@ -416,11 +571,11 @@
 								{
 									"kind": "link",
 									"id": "action",
-									"link": {
-										"$prop": "actionLink"
-									},
 									"label": {
 										"$prop": "actionLabel"
+									},
+									"link": {
+										"$prop": "actionLink"
 									},
 									"appearance": "primary",
 									"when": {
@@ -948,7 +1103,7 @@
 		]
 	},
 	"rebuildReview": {
-		"implementation": "a9507a44220ed302ec7b93e0c72b9639fddbe46204d7140bbcb6a06ec46b1499",
+		"implementation": "15225daf4c4e7285d38f31afcf81b01b1a6ee584fa5341ee2abe4be371ec2efa",
 		"refused": "gathers consecutive activities under their day’s heading as their order changes, which a design of your own can’t reproduce."
 	}
 }

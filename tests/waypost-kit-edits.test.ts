@@ -86,8 +86,8 @@ describe('Alder House: a room measured again', () => {
     expect(cards.length).toBeGreaterThan(1);
     expect(cardsAfter.map(words)).toEqual(cards.map((c) => (words(c).includes('Valley Room') ? words(c).replace('28 m²', '30 m²') : words(c))));
     expect(words(saying(cardsAfter, 'Valley Room'))).toContain('30 m²');
-    expect(words(room)).toContain('28 m²');
-    expect(words(roomAfter)).toContain('30 m²');
+    expect(words(room)).toMatch(/Size 28 m²/);
+    expect(words(roomAfter)).toMatch(/Size 30 m²/);
     expect(words(roomAfter)).not.toContain('28 m²');
   });
 });
@@ -105,12 +105,17 @@ describe('Seaward Cottage: one guest fewer', () => {
       { type: 'instance.setProp', owner: form.owner, nodeId: form.nodeId, prop: 'fields', itemId: guests.id, field: 'maxNumber', value: '4' },
       { type: 'instance.setProp', owner: form.owner, nodeId: form.nodeId, prop: 'fields', itemId: guests.id, field: 'hint', value: 'Up to 4' }
     ]);
-    const [cottage, home, book] = await drawn(after, [entryPage(s, 'The cottage', 'Seaward Cottage'), page(s, '/'), page(s, '/book/')]);
+    const cases = [entryPage(s, 'The cottage', 'Seaward Cottage'), page(s, '/'), page(s, '/book/')];
+    const [[, , was], [cottage, home, book]] = await Promise.all([drawn(s, cases), drawn(after, cases)]);
     expect(words(cottage)).toContain('4 guests');
     expect(words(cottage)).not.toContain('5 guests');
     expect(words(home)).toContain('Sleeps four, and two dogs');
-    const field = /<input\b[^>]*\sname="guests"[^>]*>/.exec(body(book))![0];
-    expect([/\smin="([^"]*)"/.exec(field)?.[1], /\smax="([^"]*)"/.exec(field)?.[1]]).toEqual(['1', '4']);
+    const range = (html: string) => {
+      const field = /<input\b[^>]*\sname="guests"[^>]*>/.exec(body(html))![0];
+      return [/\smin="([^"]*)"/.exec(field)?.[1], /\smax="([^"]*)"/.exec(field)?.[1]];
+    };
+    expect(range(was)).toEqual(['1', '5']);
+    expect(range(book)).toEqual(['1', '4']);
     expect(words(book)).toContain('Up to 4');
   });
 });
@@ -129,12 +134,16 @@ describe('Open Trail: routes moved and taken out', () => {
       { type: 'instance.listMove', owner, nodeId, prop: 'routes', itemId: headland.id, index: 1 },
       { type: 'instance.listRemove', owner, nodeId, prop: 'routes', itemId: ridge.id }
     ]);
+    const numbered = (values: string[]) => edit(s, props.routes.map((route, i) => ({ type: 'instance.setProp', owner, nodeId, prop: 'routes', itemId: route.id, field: 'mapNumber', value: values[i] })));
     const cases = [page(s, '/')];
-    const [[before], [moved]] = await Promise.all([drawn(s, cases), drawn(after, cases)]);
+    const [[before], [moved], [own], [none]] = await Promise.all([drawn(s, cases), drawn(after, cases), drawn(numbered(['03', 'B', '', '10a', '1']), cases), drawn(numbered(['', '', '', '', '']), cases)]);
     const was = routes(before);
     expect(was.map((r) => r.number)).toEqual(['1', '2', '3', '4', '5']);
     expect(new Set(was.map((r) => r.opens)).size).toBe(5);
     expect(routes(moved)).toEqual([was[1], was[0], was[3], was[4]]);
+    // Written as the map writes them. A route the map gives no number shows none, so it can't repeat another's.
+    expect(routes(own).map((r) => r.number)).toEqual(['03', 'B', '', '10a', '1']);
+    expect(routes(none)).toEqual(was);
   });
 
   it('keeps the route map’s number with each stop of the day when one is taken out', async () => {
@@ -143,10 +152,12 @@ describe('Open Trail: routes moved and taken out', () => {
     const without = edit(s, [update(s, 'Tours', 'Headland Walk', { itinerary: itinerary.filter((step) => step.title !== 'The climb') })]);
     const added = edit(s, [update(s, 'Tours', 'Headland Walk', { itinerary: [...itinerary.map(({ mapNumber: _, ...step }) => step), { id: 'last', time: '', title: 'Home again', place: '', text: '' }] })]);
     const stops = (html: string) => pieces(html, 'route__call').map((c) => [words(/<span class="[^"]*route__number[^>]*>[\s\S]*?<\/span>/.exec(c)![0]), words(/<h\d\b[^>]*route__title[\s\S]*?<\/h\d>/.exec(c)![0])]);
+    const extra = edit(s, [update(s, 'Tours', 'Headland Walk', { itinerary: [itinerary[1], { id: 'new', time: '', title: 'A stop off the map', place: '', text: '' }, ...itinerary.slice(2)] })]);
     const at = [entryPage(s, 'Tours', 'Headland Walk')];
-    const [[a], [b], [c]] = await Promise.all([drawn(s, at), drawn(without, at), drawn(added, at)]);
+    const [[a], [b], [c], [d]] = await Promise.all([drawn(s, at), drawn(without, at), drawn(added, at), drawn(extra, at)]);
     expect(stops(a)).toEqual([['1', 'Meet the guide'], ['2', 'The climb'], ['3', 'Lunch'], ['4', 'The way back']]);
     expect(stops(b)).toEqual([['1', 'Meet the guide'], ['3', 'Lunch'], ['4', 'The way back']]);
+    expect(stops(d)).toEqual([['2', 'The climb'], ['', 'A stop off the map'], ['3', 'Lunch'], ['4', 'The way back']]);
     // Steps with no number of their own are counted in order, as they always were.
     expect(stops(c).map(([number]) => number)).toEqual(['1', '2', '3', '4', '5']);
   });
@@ -167,25 +178,30 @@ describe('Harbour & Hill: a plan with a file of its own', () => {
     expect(panels.map((p) => links(p, 'floorplan__download'))).toEqual([[{ href: pdf, file: undefined }], [saved]]);
     expect(words(panels[0])).toContain('Download the first floor (PDF)');
     expect(words(panels[1])).not.toContain('(PDF)');
+    // Each drawing opens as itself, under its own plan's name.
+    const opens = (p: string) => /<a\b[^>]*\sclass="[^"]*so-action--image[^>]*>/.exec(p)![0];
+    expect(panels.map((p) => /\shref="([^"]*)"/.exec(opens(p))![1])).toEqual([urlOf(s, first.image), urlOf(s, ground.image)]);
+    expect(panels.map((p) => decode(/\sdata-alt="([^"]*)"/.exec(opens(p))![1]))).toEqual([first, ground].map((plan) => expect.stringContaining(String(plan.caption))));
   });
 });
 
 describe('Stonewater: a home drawn and measured again', () => {
-  it('shows the new area and drawing on Home, on Homes and on the home’s page, and every other home as it was', async () => {
+  /** Each home on Home's sheet: its tab's words, the drawing it opens and under what name, its line and its page. */
+  const sheet = (html: string) => {
+    const tabs = pieces(html, 'plans__name').map((t) => words(/[\s\S]*?<\/(?:a|button)>/.exec(t)![0]));
+    return pieces(html, 'plans__home').map((p, i) => {
+      const opens = /<a\b[^>]*\sclass="[^"]*so-action--image[^>]*>/.exec(p)![0];
+      return { tab: tabs[i], opens: /\shref="([^"]*)"/.exec(opens)![1], named: decode(/\sdata-alt="([^"]*)"/.exec(opens)![1]), line: words(/<p\b[^>]*plans__words[\s\S]*?<\/p>/.exec(p)![0]), page: links(p, 'plans__link')[0].href, link: words(/<a\b[^>]*plans__link[\s\S]*?<\/a>/.exec(p)![0]) };
+    });
+  };
+
+  it('shows the new area on Home, on Homes and on the home’s page, the new drawing on Home, and every other home as it was', async () => {
     const s = kit('stonewater');
     const quay = entry(s, 'Homes', 'Quay Two').values as Record<string, unknown> & { plans: Row[] };
     const drawing = (entry(s, 'Homes', 'Quay One').values as { comparePlan: Picture }).comparePlan;
     const after = edit(s, [update(s, 'Homes', 'Quay Two', { fact2: '80 m²', comparePlan: drawing, compareWidth: 11, plans: quay.plans.map((p) => ({ ...p, area: '80 m²' })) })]);
     const cases = [page(s, '/'), page(s, '/homes/'), entryPage(s, 'Homes', 'Quay Two')];
     const [[home, homes], [homeAfter, homesAfter, unit]] = await Promise.all([drawn(s, cases), drawn(after, cases)]);
-    /** Each home on Home's sheet: its tab's words, the drawing it opens and under what name, its line and its page. */
-    const sheet = (html: string) => {
-      const tabs = pieces(html, 'plans__name').map((t) => words(/[\s\S]*?<\/(?:a|button)>/.exec(t)![0]));
-      return pieces(html, 'plans__home').map((p, i) => {
-        const opens = /<a\b[^>]*\sclass="[^"]*so-action--image[^>]*>/.exec(p)![0];
-        return { tab: tabs[i], opens: /\shref="([^"]*)"/.exec(opens)![1], named: decode(/\sdata-alt="([^"]*)"/.exec(opens)![1]), line: words(/<p\b[^>]*plans__words[\s\S]*?<\/p>/.exec(p)![0]), page: links(p, 'plans__link')[0].href, link: words(/<a\b[^>]*plans__link[\s\S]*?<\/a>/.exec(p)![0]) };
-      });
-    };
     const was = sheet(home);
     expect(was).toEqual([
       { tab: 'Quay One 54 m²', opens: urlOf(s, drawing), named: 'Quay One, 54 m²', line: 'One bedroom and a balcony.', page: '/homes/quay-one/', link: 'See this home (Quay One)' },
@@ -196,13 +212,32 @@ describe('Stonewater: a home drawn and measured again', () => {
     expect(sheet(homeAfter)).toEqual([was[0], { ...was[1], tab: 'Quay Two 80 m²', opens: urlOf(s, drawing), named: 'Quay Two, 80 m²' }, was[2], was[3]]);
     const [cards, cardsAfter] = [pieces(homes, 'listing__item').map(words), pieces(homesAfter, 'listing__item').map(words)];
     expect(cardsAfter).toEqual(cards.map((c) => (c.includes('Quay Two') ? c.replace('76 m²', '80 m²') : c)));
-    expect(words(unit)).toContain('80 m²');
+    // Its drawing stands at its new width beside the others, all still at one scale.
+    const scale = (html: string) => [...body(html).matchAll(/--plans-width:\s*([\d.]+)%/g)].map((m) => Number(m[1]));
+    const metres = ['Quay One', 'Quay Two', 'Terrace Three', 'Roof Four'].map((t) => Number(entry(s, 'Homes', t).values!.compareWidth));
+    const toScale = (widths: number[]) => widths.map((w) => expect.closeTo((w / Math.max(...widths)) * Math.max(...scale(home)), 1));
+    expect(scale(home)).toEqual(toScale(metres));
+    expect(scale(homeAfter)).toEqual(toScale(metres.with(1, 11)));
+    expect(words(unit)).toContain('Two-bedroom apartment · 80 m²');
+    expect(words(saying(pieces(unit, 'unit__paper'), 'Quay Two, one floor'))).toContain('80 m²');
+    expect(words(unit)).not.toContain('76 m²');
+  });
+
+  it('leaves a home with no drawing yet out of Home’s sheet, and none of the drawn homes for it', async () => {
+    const s = kit('stonewater');
+    const after = edit(s, [1, 2, 3].map((n) => ({
+      type: 'entry.create', collectionId: collection(s, 'Homes').settings.id, title: `Garden ${n}`, draft: false, publishedAt: '2030-01-01', values: { fact2: '60 m²' }
+    })));
+    const [[before], [home]] = await Promise.all([drawn(s, [page(s, '/')]), drawn(after, [page(s, '/')])]);
+    expect(words(home)).toContain('Garden 3');
+    expect(sheet(home)).toEqual(sheet(before));
   });
 
   it('drops a home from Home’s sheet with its record, and the plans left keep their own homes', async () => {
     const s = kit('stonewater');
     const after = edit(s, [{ type: 'entry.remove', collectionId: collection(s, 'Homes').settings.id, entryId: entry(s, 'Homes', 'Quay One').id }]);
-    const [home] = await drawn(after, [page(s, '/')]);
+    const [[before], [home]] = await Promise.all([drawn(s, [page(s, '/')]), drawn(after, [page(s, '/')])]);
+    expect(sheet(home)).toEqual(sheet(before).slice(1));
     const panels = pieces(home, 'plans__home');
     expect(panels.map((p) => links(p, 'plans__link')[0].href)).toEqual(['/homes/quay-two/', '/homes/terrace-three/', '/homes/roof-four/']);
     expect(panels.map((p) => links(p, 'so-action--image')[0].href)).toEqual(['Quay Two', 'Terrace Three', 'Roof Four'].map((t) => urlOf(s, (entry(s, 'Homes', t).values as { comparePlan: Picture }).comparePlan)));
@@ -221,6 +256,7 @@ describe('Tern Quay: a price taken away', () => {
     expect(words(saying(rows, String(local.name)))).toMatch(/£225 Example per person/);
     const markdown = documentMarkdown(after, { kind: 'page', pageId: owner.id }, '/');
     expect(markdown).not.toContain('£460');
+    expect(markdown).toMatch(/£225\s+Example per person/);
     expect(markdown.match(/Example per person/g)).toHaveLength(1);
   });
 });
@@ -228,12 +264,13 @@ describe('Tern Quay: a price taken away', () => {
 describe('a home page’s plans with files of their own', () => {
   it('offer each plan’s file under its own words or the page’s, and the picture where there is none', async () => {
     const { state, cases } = componentProject(root, waypost, 'waypost', 'listing.unit', { only: ['plan-files'] });
+    const plans = placed(state, state.pages[cases[0].pageId].route, 'listing.unit').props.plans;
     const [html] = await drawn(state, cases);
     const papers = pieces(html, 'unit__paper').map((p) => ({ name: words(/<div class="[^"]*unit__name[\s\S]*?<\/div>/.exec(p)![0]), offers: links(p, 'unit__download'), says: words(/<a\b[^>]*unit__download[\s\S]*?<\/a>/.exec(p)![0]) }));
     expect(papers).toMatchObject([
       { name: 'Terrace Three, both floors 104 m²', offers: [{ href: 'https://example.com/plans/terrace-three.pdf', file: undefined }], says: 'Download both floors (PDF) (Terrace Three, both floors)' },
       { name: 'Quay Two, one floor 76 m²', offers: [{ href: 'https://example.com/plans/quay-two.pdf', file: undefined }], says: 'Download plan (Quay Two, one floor)' },
-      { name: 'Quay One, one floor 54 m²', offers: [{ file: 'quay-two-quay-one-one-floor.webp' }], says: 'Download plan (Quay One, one floor)' }
+      { name: 'Quay One, one floor 54 m²', offers: [{ href: urlOf(state, plans[2].image), file: 'quay-two-quay-one-one-floor.webp' }], says: 'Download plan (Quay One, one floor)' }
     ]);
   });
 });

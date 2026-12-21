@@ -38,7 +38,7 @@ const HOMES = [
       price: 'Price on request',
       priceNote: '',
       status: 'Under construction',
-      facts: [['Type', 'Apartment'], ['Bedrooms', '1'], ['Floor area', '54 m²'], ['Outdoor space', 'Balcony']],
+      facts: [['Type', 'Apartment'], ['Bedrooms', '1'], ['Floors', '1'], ['Outdoor space', 'Balcony']],
       gallery: [['sr-unit-a', `${RENDER}: the living space and balcony`]],
       galleryKeepsImage: true,
       body: ['Quay One is the smallest home in the development. Its kitchen runs along one wall of the living room.'],
@@ -69,7 +69,7 @@ const HOMES = [
       price: 'Price on request',
       priceNote: '',
       status: 'Under construction',
-      facts: [['Type', 'Apartment'], ['Bedrooms', '2'], ['Floor area', '76 m²'], ['Outdoor space', 'Balcony']],
+      facts: [['Type', 'Apartment'], ['Bedrooms', '2'], ['Floors', '1'], ['Outdoor space', 'Balcony']],
       gallery: [['sr-unit-b', `${RENDER}: the living and dining space`]],
       galleryKeepsImage: true,
       body: ['The hall opens into the living, kitchen and dining room, with the balcony beyond. A short passage separates the two bedrooms from the living space.'],
@@ -100,7 +100,7 @@ const HOMES = [
       price: 'Price on request',
       priceNote: '',
       status: 'Under construction',
-      facts: [['Type', 'Townhouse'], ['Bedrooms', '3'], ['Floor area', '104 m²'], ['Floors', '2'], ['Outdoor space', 'Garden terrace']],
+      facts: [['Type', 'Townhouse'], ['Bedrooms', '3'], ['Floors', '2'], ['Outdoor space', 'Garden terrace']],
       gallery: [['sr-unit-c', `${RENDER}: the kitchen and garden terrace`]],
       galleryKeepsImage: true,
       body: ['Terrace Three has its own front door. On the ground floor, a wide opening connects the living room to the kitchen and dining area.'],
@@ -131,7 +131,7 @@ const HOMES = [
       price: 'Price on request',
       priceNote: '',
       status: 'Under construction',
-      facts: [['Type', 'Penthouse'], ['Bedrooms', '3'], ['Floor area', '117 m²'], ['Outdoor space', 'Roof terrace']],
+      facts: [['Type', 'Penthouse'], ['Bedrooms', '3'], ['Floors', '1'], ['Outdoor space', 'Roof terrace']],
       gallery: [['sr-unit-d', `${RENDER}: the roof terrace`]],
       galleryKeepsImage: true,
       body: ['Roof Four takes the top floor. The lift opens into its own lobby, and the entrance hall leads through to the living room and kitchen.'],
@@ -224,7 +224,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
             caption: ''
           }),
           'homes',
-          { prop: 'homes', fields: COMPARE_FIELDS, limit: 6 }
+          { prop: 'homes', fields: COMPARE_FIELDS, where: [{ field: 'field.comparePlan', op: 'exists' }], limit: 6 }
         ),
         // The plans above compare the homes by size and shape; this list compares what each has and leads to each home's
         // page. On a phone each picture stands beside its name, so two homes can be read at once.
@@ -312,7 +312,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           eyebrow: 'Homes', heading: 'Four homes, one scale', headingLevel: 'h1', lead: 'Side by side, so you can see what each size means. Drawings are illustrative and prices are on request.',
           image: sampleImage('sr-homes-scale'), primaryLabel: 'Ask about a home', primaryLink: pageLink('book'), secondaryLabel: ''
         }, { overrides: { container: { base: { 'var:copyShare': 4 } }, figure: { base: { aspectRatio: '7/5' } }, media: { base: { objectFit: 'contain' } } } }),
-        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '2', cardCue: 'See the home and plan', imageLabel: 'Illustrative rendering', factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside', leadWith: 'plan' }, { variant: { layout: 'rows' } }), 'homes', { fields: PLAN_CARD_FIELDS }),
+        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h2', lead: '', columns: '2', cardCue: 'See the home and plan', imageLabel: 'Illustrative rendering', factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside', leadWith: 'plan' }, { variant: { layout: 'rows' } }), 'homes', { fields: PLAN_CARD_FIELDS }),
         b.place('booking.panel', { eyebrow: '', heading: 'Ask about a home, or for the brochure', lead: 'Tell us which home interests you and we will send its current price and plans, or the brochure.', primaryLabel: 'Send an enquiry', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' }, { variant: { tone: 'default' } })
       ]),
       kitPage({ key: 'location', title: 'Location', route: '/location/', description: 'Where {siteName} is and how far everything else is.' }, (b) => [
@@ -407,6 +407,8 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           pages: { detail: true, archive: false },
           cardFields: RECORD_FACTS,
           fields: listingFields(['Bedrooms', 'Size', 'Outside'], {
+            // The home's whole area, which its page, its card and the plans on Home all read. Each plan below gives its own.
+            fact2: { type: 'string', label: 'Size', default: '', description: 'The home’s whole floor area, with its units, such as 76 m². Its card, the plans on Home and the top of its own page all show it. Each plan has a floor area of its own, so change that too.' },
             plan: { type: 'image', label: 'Plan on the card', default: { assetId: null, alt: '' }, description: 'The plan the homes list shows for this home, whole, in place of its picture.' },
             comparePlan: { type: 'image', label: 'Drawing for comparing', default: { assetId: null, alt: '' }, description: 'The home from above on a transparent ground, trimmed to its walls, for a section that draws every home at one scale. A home without one is left out of it.' },
             compareWidth: { type: 'number', label: 'Width of that drawing', default: 10, min: 1, max: 200, step: 0.1, description: 'How wide the drawing is, in metres or any unit you keep to for every home. Change it with the drawing.' },

@@ -54,25 +54,27 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   level the page does not have (`HEADING_LEVEL_SKIP`), which fails [the kit check](../shared/kit-health.ts). An
   outline can say both cases ([SVELTE](SVELTE.md#the-manifest)). Those of Cruet's `pricing.menu` and
   `content.schedule`, Rondo's `features.grid` and `features.alternating`, Pavilion's `team.grid` and `routes.growing`,
-  and Waypost's `team.grid`, `blog.posts`, `features.alternating`, `trip.departures`, `place.access` and
-  `pricing.seasons` do. Any other theme's section needs the same before a kit leaves its
+  and Waypost's `team.grid`, `blog.posts`, `features.alternating`, `trip.departures`, `place.access`,
+  `pricing.seasons` and `stay.beds` do. Any other theme's section needs the same before a kit leaves its
   heading empty. The smallest change upstream is an outline flag for a title that takes the section's own level when
   the heading is empty: not every section does, and Foundation's `features.grid` always goes one lower. No upstream
   issue is filed yet. [The untitled section tests](../tests/untitled-sections.test.ts) hold what the pages
   themselves serve.
 - **A heading level the markup limits.** An outline names a level or the property that holds it, never a calculation.
-  Waypost's `blog.posts` draws its posts no higher than Heading 2, so with its heading empty and Heading level set to
-  Heading 1, Project health reads posts at Heading 1 that the page draws at Heading 2. It then reports page titles that
-  are not there, or, with one post and no other title, misses that the page has none. No kit sets that. Set Heading
+  Waypost's `blog.posts`, `listing.cards`, `listing.compare`, `area.guide`, `place.access`, `pricing.seasons`,
+  `trip.departures` and `trip.itinerary` draw their entries no higher than Heading 2, so with the heading empty and Heading level set to
+  Heading 1, Project health reads entries at Heading 1 that the page draws at Heading 2. It then reports page titles that
+  are not there, or, with one entry and no other title, misses that the page has none. No kit sets that. Set Heading
   level to Heading 2, which draws the same, and give the page a title of its own.
 - **Grouped lists in the Markdown copy.** Studio groups a menu's courses and a schedule's days itself only for
   Foundation's sections ([`rendersAsShipped`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/shipped-copy.ts#L325-L327)).
   Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's Markdown copy and
   the heading outline Project health reads name the course or day again on every item, and Waypost's Markdown copy
-  names the day (`content.schedule`), the fact's group (`listing.unit`) or the item's group (`trip.checklist`).
-- **A comparison table in the Markdown copy.** An outline has no table whose columns are a list's items, so
-  `pricing.compare` in Waypost, Mullion, Stator, Octavo and Cruet declares only its buttons and its Markdown copy holds
-  none of the rates. `data.table` is read whole. The smallest change upstream is an outline node for a table. No
+  does the same for a day (`content.schedule`), a course (`pricing.menu`) or a group (`listing.room`, `listing.house`,
+  `listing.unit`, `trip.route` and `trip.checklist`).
+- **A comparison table in the Markdown copy.** An outline has no table, so `pricing.compare` in Mullion, Stator, Octavo
+  and Cruet declares only its buttons and its Markdown copy holds none of the rates. Waypost's reads each plan with its
+  price and button, and leaves out the rows that compare them. `data.table` is read whole. The smallest change upstream is an outline node for a table. No
   upstream issue is filed yet.
 - **What an outline can't ask.** An outline's node takes one `when` and one `unless`, and each reads whether a property
   or an item's field has a value. They can't read a layout option, another choice, a heading level, a slot, or whether
@@ -100,8 +102,11 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   - Waypost's `floorplan.sheet` and `hero.plans` name every plan in their tabs before the first drawing, where the copy
     reads each plan with its own name, area, words and download. `floorplan.sheet` also keeps its heading and note over
     a list with no drawing and no file, which the page leaves out. `listing.unit` shows the details of a plan beside it
-    and the copy reads all the plans, then all the details. `notice.status` leaves out the line the page words from the
-    status when the owner gives none.
+    and the copy reads all the plans, then all the details. A plan's picture offered as its download is read as words
+    with no address in both. `notice.status` leaves out the line the page words from Kind when the owner gives no source,
+    and keeps the source and the note that its Figure and Statement layouts hide. `pricing.toggle` leaves out the words
+    for a missing rate, which depend on the other plans. `content.media` keeps a caption its Programme layout hides, and
+    `hero.panorama` a map number that shows only in its Map layout.
 - **A form's choices from a collection.** A site kit can connect a list to a collection (`listSources`), but not a form
   question's choices: the pinned [theme content reader](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/theme-content.ts#L246)
   drops `choiceSources` ([siteorigin/studio#7041](https://github.com/siteorigin/studio/issues/7041)). Gather Catering's

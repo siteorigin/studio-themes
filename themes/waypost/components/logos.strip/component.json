@@ -200,34 +200,41 @@
 													},
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "wordmark",
 															"tag": "span",
-															"text": {
-																"$item": "name"
-															},
-															"unless": {
-																"$item": "logo"
-															}
-														},
-														{
-															"kind": "element",
-															"id": "md-pictured",
-															"tag": "div",
-															"when": {
-																"$item": "logo"
-															},
 															"children": [
 																{
 																	"kind": "text",
-																	"id": "md-caption",
+																	"id": "md-name",
 																	"tag": "span",
 																	"text": {
 																		"$item": "name"
 																	},
-																	"when": {
-																		"$prop": "showNames"
+																	"unless": {
+																		"$item": "logo"
 																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-pictured",
+																	"tag": "span",
+																	"when": {
+																		"$item": "logo"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-caption",
+																			"tag": "span",
+																			"text": {
+																				"$item": "name"
+																			},
+																			"when": {
+																				"$prop": "showNames"
+																			}
+																		}
+																	]
 																}
 															]
 														}
@@ -503,6 +510,6 @@
 		]
 	},
 	"rebuildReview": {
-		"implementation": "2774fb74f47ce141fc44930f0839561f5fa52569e2ce59405ed5418718df3917"
+		"implementation": "a53ceccba75fcb1906ea44f0dbc2be2907fd868b601a2a5822e523ffd5ed20ad"
 	}
 }

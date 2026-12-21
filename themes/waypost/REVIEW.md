@@ -22,21 +22,24 @@ What an owner changes, and what keeps with it. [The kit edits](../../tests/waypo
 
 | Family | What was tried | Result |
 |---|---|---|
-| Plans: `floorplan.sheet`, `listing.unit`, `hero.plans` | Change a drawing and its area, reorder plans, remove one, move between tabs, comparison and stack | The enlarged drawing, name, area and download stay together. An entry's plan can name a file of its own (`downloadLink`, `downloadLabel`); without one the drawing itself downloads under the home's and plan's names. Stonewater's Home reads its plans from Homes, so a home changed or removed there changes here too |
+| Plans: `floorplan.sheet`, `listing.unit`, `hero.plans` | Change a drawing and its area, reorder plans, remove one, move between tabs, comparison and stack | The enlarged drawing, name, area and download stay together. An entry's plan can name a file of its own (File to download and its words); without one the drawing itself downloads under the home's and plan's names. A plan whose drawing is taken away keeps its name, area and file. Stonewater's Home reads its plans from Homes, so a home changed or removed there changes here too |
 | Listings: `listing.cards`, `listing.compare`, `listing.room`, `listing.house` | Change a fact's label on one entry, clear a price, clear a label | `listing.compare` shows each listing's own labels, and the section's Fact labels only override them. A label never comes from a neighbour |
-| Routes: `hero.panorama`, `trip.route` | Reorder and remove a route or a stop | Map number holds the number printed on the map, so the list still matches the picture. Left empty, the row's position is used |
+| Routes: `hero.panorama`, `trip.route` | Reorder and remove a route or a stop | Map number holds the number printed on the map, so the list still matches the picture. With every number empty, the rows count themselves. Once one has a number, a row without one shows none, so it can't repeat another's |
 | Stays, trips, practical detail, prices, media, calls to act | Properties, variants, canvas handles, slots and phone adjustments read against each section's own page | The existing edit already works. No setting was added |
 
 **Two places for one measurement.** A card's facts (`Size` on an entry) and the facts on the entry's own page (its Facts
 list) are separate fields, because a page carries more facts than a card and may word them differently. Change both. Each
-card fact's description says so.
+card fact's description says so. A Stonewater home's Size is its area on its card, on Home and at the top of its page, and
+its Facts list doesn't repeat it, but each of its plans gives its own floor area, since a plan may show one floor of two.
+Home's opening names Roof Four and its 117 m² in words of its own: a section outside a list can't read an entry, so change
+them there too.
 
 **On another theme.** `floorplan.sheet` on Broadsheet at 360, 768 and 1280 px, and in the second column of its
 `layout.split` (317, 325 and 552 px wide), takes Broadsheet's type, link and rules, keeps every drawing with its area and
 download, and never overflows. In a column that narrow Comparison becomes one plan above the next, and a drawing's own
 lettering is too small to read until the drawing is opened, so leave Open plans full size on there.
 
-**Make it my own.** The 58 sections it can apply to are all reviewed (`rebuildReview`): 19 can be remade, and 39 say what
+**Make it my own.** The 58 sections it can apply to are all reviewed (`rebuildReview`): 20 can be remade, and 38 say what
 would be lost, such as drawing homes at one scale, comparing a shortlist or carrying the enquiry's subject. Studio never
 offers it on the shell, the blocks, post lists, forms, players or the shop.
 

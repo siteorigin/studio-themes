@@ -245,7 +245,7 @@
 					"label": "Number on the map",
 					"default": "",
 					"maxLength": 3,
-					"description": "The number or letter the map gives this route, so the two still match when routes are moved or removed. Leave it empty to number routes by their place in the list. Shown in the Map layout."
+					"description": "The number or letter the map gives this route, so the two still match when routes are moved or removed. Leave all of them empty to number routes by their place in the list. Once one has a number, a route without one shows none. Shown in the Map layout."
 				}
 			},
 			"default": [],
@@ -411,22 +411,35 @@
 																	"kind": "element",
 																	"id": "fact",
 																	"tag": "div",
+																	"when": {
+																		"$item": "label"
+																	},
 																	"children": [
 																		{
-																			"kind": "text",
-																			"id": "factLabel",
-																			"tag": "dt",
-																			"text": {
-																				"$item": "label"
-																			}
-																		},
-																		{
-																			"kind": "text",
-																			"id": "factValue",
-																			"tag": "dd",
-																			"text": {
+																			"kind": "element",
+																			"id": "md-fact-pair",
+																			"tag": "div",
+																			"when": {
 																				"$item": "value"
-																			}
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "factLabel",
+																					"tag": "dt",
+																					"text": {
+																						"$item": "label"
+																					}
+																				},
+																				{
+																					"kind": "text",
+																					"id": "factValue",
+																					"tag": "dd",
+																					"text": {
+																						"$item": "value"
+																					}
+																				}
+																			]
 																		}
 																	]
 																}
@@ -442,11 +455,11 @@
 														{
 															"kind": "link",
 															"id": "action",
-															"link": {
-																"$prop": "primaryLink"
-															},
 															"label": {
 																"$prop": "primaryLabel"
+															},
+															"link": {
+																"$prop": "primaryLink"
 															},
 															"appearance": "primary",
 															"when": {
@@ -456,11 +469,11 @@
 														{
 															"kind": "link",
 															"id": "secondaryAction",
-															"link": {
-																"$prop": "secondaryLink"
-															},
 															"label": {
 																"$prop": "secondaryLabel"
+															},
+															"link": {
+																"$prop": "secondaryLink"
 															},
 															"appearance": "secondary",
 															"when": {
@@ -519,6 +532,14 @@
 															},
 															"children": [
 																{
+																	"kind": "text",
+																	"id": "md-number",
+																	"tag": "span",
+																	"text": {
+																		"$item": "mapNumber"
+																	}
+																},
+																{
 																	"kind": "element",
 																	"id": "routeLabel",
 																	"tag": "p",
@@ -534,11 +555,11 @@
 																				{
 																					"kind": "link",
 																					"id": "md-route-link",
-																					"link": {
-																						"$item": "link"
-																					},
 																					"label": {
 																						"$item": "label"
+																					},
+																					"link": {
+																						"$item": "link"
 																					},
 																					"appearance": "plain",
 																					"when": {
@@ -585,11 +606,11 @@
 																{
 																	"kind": "link",
 																	"id": "routeLink",
-																	"link": {
-																		"$item": "link"
-																	},
 																	"label": {
 																		"$item": "linkLabel"
+																	},
+																	"link": {
+																		"$item": "link"
 																	},
 																	"appearance": "text",
 																	"when": {
@@ -1690,7 +1711,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "17fb886ebb9874f019b18d88128715932e89045b428f63426ccf831e41091cad",
+		"implementation": "2c25f74cfcbaea7971e506fe9f320eef7f1a6588cf58eba92399168573cf66b5",
 		"refused": "keeps the whole route map clear of the title when its proportions change, which a design of your own can’t work out."
 	}
 }

@@ -386,29 +386,36 @@
 													"tag": "div",
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "name",
-															"tag": "h3",
-															"text": {
-																"$item": "name"
-															},
-															"when": {
-																"$prop": "heading"
-															},
-															"itemHeading": true
-														},
-														{
-															"kind": "text",
-															"id": "md-name-alone",
-															"tag": {
-																"$prop": "headingLevel"
-															},
-															"text": {
-																"$item": "name"
-															},
-															"unless": {
-																"$prop": "heading"
-															}
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-titled",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-title-alone",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "name"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",
@@ -1347,7 +1354,7 @@
 		]
 	},
 	"rebuildReview": {
-		"implementation": "d634d2bff67d76e9321a7a42f2c2b172127afc6b7ff4758c4c29a05005df30b9",
+		"implementation": "ce8af9a6c1460af8355097ea29892351ca30abcc93c922f1b555588875507362",
 		"refused": "draws a square for each minimum night of a stay from the number entered, which a design of your own can’t calculate."
 	}
 }

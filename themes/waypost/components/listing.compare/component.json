@@ -848,24 +848,96 @@
 				"items.price"
 			]
 		},
-		"items.fact1": {
+		"items.fact1": [
+			{
+				"has": [
+					"items.title",
+					"factLabel1"
+				]
+			},
+			{
+				"has": [
+					"items.title",
+					"items.factLabel1"
+				]
+			}
+		],
+		"items.fact2": [
+			{
+				"has": [
+					"items.title",
+					"factLabel2"
+				]
+			},
+			{
+				"has": [
+					"items.title",
+					"items.factLabel2"
+				]
+			}
+		],
+		"items.fact3": [
+			{
+				"has": [
+					"items.title",
+					"factLabel3"
+				]
+			},
+			{
+				"has": [
+					"items.title",
+					"items.factLabel3"
+				]
+			}
+		],
+		"items.fact4": [
+			{
+				"has": [
+					"items.title",
+					"factLabel4"
+				]
+			},
+			{
+				"has": [
+					"items.title",
+					"items.factLabel4"
+				]
+			}
+		],
+		"items.factLabel1": {
 			"has": [
-				"items.title"
+				"items.title",
+				"items.fact1"
+			],
+			"lacks": [
+				"factLabel1"
 			]
 		},
-		"items.fact2": {
+		"items.factLabel2": {
 			"has": [
-				"items.title"
+				"items.title",
+				"items.fact2"
+			],
+			"lacks": [
+				"factLabel2"
 			]
 		},
-		"items.fact3": {
+		"items.factLabel3": {
 			"has": [
-				"items.title"
+				"items.title",
+				"items.fact3"
+			],
+			"lacks": [
+				"factLabel3"
 			]
 		},
-		"items.fact4": {
+		"items.factLabel4": {
 			"has": [
-				"items.title"
+				"items.title",
+				"items.fact4"
+			],
+			"lacks": [
+				"factLabel4"
 			]
 		}
 	},
@@ -2072,7 +2144,7 @@
 		]
 	},
 	"rebuildReview": {
-		"implementation": "ec0fa54146ff8795d3a54e9dd492b677571c65917114b1bad179980b369b4177",
+		"implementation": "e6713e6ba24de5e1f933194662b07aece0f5404e56c6fa200bd6d440fbadb149",
 		"refused": "lets visitors choose which homes to compare and keeps their choice when they come back, which a design of your own can’t reproduce."
 	}
 }

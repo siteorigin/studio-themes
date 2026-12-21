@@ -348,12 +348,39 @@
 													},
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "group",
-															"tag": "p",
-															"text": {
+															"tag": "div",
+															"when": {
 																"$item": "group"
-															}
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-group",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "group"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-group-alone",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "group"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "element",
@@ -943,7 +970,7 @@
 		]
 	},
 	"rebuildReview": {
-		"implementation": "94b825643ac8e3f1fbb70a0ba17f31d7887bbdeff090cc140d1de53c3c584f9a",
+		"implementation": "3a1cf2bae942be8018c92bcbf254e7c136203747d56a57770c376783cfb4565d",
 		"refused": "lets visitors tick off items, see how many they have checked and clear their ticks, which a design of your own can’t reproduce."
 	}
 }

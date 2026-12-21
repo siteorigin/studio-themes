@@ -296,36 +296,195 @@
 											"kind": "element",
 											"id": "figure",
 											"tag": "figure",
-											"when": {
-												"$item": "image"
-											},
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "name",
-													"tag": "span",
-													"text": {
-														"$item": "label"
-													}
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-name",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															},
+															"when": {
+																"$item": "image"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-file-name",
+															"tag": "div",
+															"when": {
+																"$item": "downloadLink"
+															},
+															"unless": {
+																"$item": "image"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-own-name",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	},
+																	"when": {
+																		"$item": "downloadLabel"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-shared-name",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "downloadLabel"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-shared-name-text",
+																			"tag": "span",
+																			"text": {
+																				"$item": "label"
+																			},
+																			"when": {
+																				"$prop": "downloadLabel"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "area",
-													"tag": "span",
-													"text": {
-														"$item": "area"
-													},
-													"when": {
-														"$item": "area"
-													}
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-area",
+															"tag": "span",
+															"text": {
+																"$item": "area"
+															},
+															"when": {
+																"$item": "image"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-file-area",
+															"tag": "div",
+															"when": {
+																"$item": "downloadLink"
+															},
+															"unless": {
+																"$item": "image"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-own-area",
+																	"tag": "span",
+																	"text": {
+																		"$item": "area"
+																	},
+																	"when": {
+																		"$item": "downloadLabel"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-shared-area",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "downloadLabel"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-shared-area-text",
+																			"tag": "span",
+																			"text": {
+																				"$item": "area"
+																			},
+																			"when": {
+																				"$prop": "downloadLabel"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "caption",
-													"tag": "p",
-													"text": {
-														"$item": "caption"
-													}
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-caption",
+															"tag": "p",
+															"text": {
+																"$item": "caption"
+															},
+															"when": {
+																"$item": "image"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-file-caption",
+															"tag": "div",
+															"when": {
+																"$item": "downloadLink"
+															},
+															"unless": {
+																"$item": "image"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-own-caption",
+																	"tag": "p",
+																	"text": {
+																		"$item": "caption"
+																	},
+																	"when": {
+																		"$item": "downloadLabel"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-shared-caption",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "downloadLabel"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-shared-caption-text",
+																			"tag": "p",
+																			"text": {
+																				"$item": "caption"
+																			},
+																			"when": {
+																				"$prop": "downloadLabel"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
 												},
 												{
 													"kind": "element",
@@ -343,11 +502,11 @@
 																{
 																	"kind": "link",
 																	"id": "md-own-download",
-																	"link": {
-																		"$item": "downloadLink"
-																	},
 																	"label": {
 																		"$item": "downloadLabel"
+																	},
+																	"link": {
+																		"$item": "downloadLink"
 																	},
 																	"appearance": "text",
 																	"when": {
@@ -357,11 +516,11 @@
 																{
 																	"kind": "link",
 																	"id": "md-shared-download",
-																	"link": {
-																		"$item": "downloadLink"
-																	},
 																	"label": {
 																		"$prop": "downloadLabel"
+																	},
+																	"link": {
+																		"$item": "downloadLink"
 																	},
 																	"appearance": "text",
 																	"unless": {
@@ -371,90 +530,25 @@
 															]
 														},
 														{
-															"kind": "text",
-															"id": "md-download",
-															"tag": "span",
-															"text": {
-																"$prop": "downloadLabel"
-															},
-															"unless": {
-																"$item": "downloadLink"
-															}
-														}
-													]
-												}
-											]
-										},
-										{
-											"kind": "element",
-											"id": "md-file-only",
-											"tag": "div",
-											"unless": {
-												"$item": "image"
-											},
-											"children": [
-												{
-													"kind": "element",
-													"id": "md-file",
-													"tag": "div",
-													"when": {
-														"$item": "downloadLink"
-													},
-													"children": [
-														{
-															"kind": "text",
-															"id": "md-file-name",
-															"tag": "span",
-															"text": {
-																"$item": "label"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "md-file-area",
-															"tag": "span",
-															"text": {
-																"$item": "area"
-															},
+															"kind": "element",
+															"id": "md-picture-file",
+															"tag": "div",
 															"when": {
-																"$item": "area"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "md-file-caption",
-															"tag": "p",
-															"text": {
-																"$item": "caption"
-															}
-														},
-														{
-															"kind": "link",
-															"id": "md-file-own-download",
-															"link": {
-																"$item": "downloadLink"
+																"$item": "image"
 															},
-															"label": {
-																"$item": "downloadLabel"
-															},
-															"appearance": "text",
-															"when": {
-																"$item": "downloadLabel"
-															}
-														},
-														{
-															"kind": "link",
-															"id": "md-file-shared-download",
-															"link": {
-																"$item": "downloadLink"
-															},
-															"label": {
-																"$prop": "downloadLabel"
-															},
-															"appearance": "text",
-															"unless": {
-																"$item": "downloadLabel"
-															}
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-download",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "downloadLabel"
+																	},
+																	"unless": {
+																		"$item": "downloadLink"
+																	}
+																}
+															]
 														}
 													]
 												}
@@ -789,7 +883,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "0ed96c754ef147d98f73b7423ed8950a2f390156b9ab337169f899b69b417a40",
+		"implementation": "1c9f9cbb34e48adfcaba0d6027a636a1ebf041c380a68802cd2816ba55387df0",
 		"refused": "names each downloaded drawing after its home and plan, so no two share a file name, which a design of your own can’t work out."
 	}
 }

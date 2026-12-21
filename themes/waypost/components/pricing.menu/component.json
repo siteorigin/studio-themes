@@ -620,15 +620,39 @@
 													},
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "category",
-															"tag": "p",
-															"text": {
-																"$item": "category"
-															},
+															"tag": "div",
 															"when": {
 																"$item": "category"
-															}
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-group",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "category"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-group-alone",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "category"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",
@@ -692,11 +716,11 @@
 														{
 															"kind": "link",
 															"id": "action",
-															"link": {
-																"$item": "link"
-															},
 															"label": {
 																"$item": "linkLabel"
+															},
+															"link": {
+																"$item": "link"
 															},
 															"appearance": "text",
 															"when": {
@@ -738,7 +762,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "77dbfeea829265ab094386f2851362c0a140878d24a47d9e8908ddf218e902c8",
+		"implementation": "3677353e276721b5a5f96a6c864f5c53e44c90a651ccd123507d77ff2172dc43",
 		"refused": "gathers extras under their categories and separates their comma-delimited badges, which a design of your own can’t reproduce."
 	}
 }

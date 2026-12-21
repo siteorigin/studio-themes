@@ -422,11 +422,11 @@
 								{
 									"kind": "link",
 									"id": "action",
-									"link": {
-										"$prop": "actionLink"
-									},
 									"label": {
 										"$prop": "actionLabel"
+									},
+									"link": {
+										"$prop": "actionLink"
 									},
 									"appearance": "primary",
 									"when": {
@@ -436,11 +436,11 @@
 								{
 									"kind": "link",
 									"id": "secondaryAction",
-									"link": {
-										"$prop": "secondaryLink"
-									},
 									"label": {
 										"$prop": "secondaryLabel"
+									},
+									"link": {
+										"$prop": "secondaryLink"
 									},
 									"appearance": "secondary",
 									"when": {
@@ -449,22 +449,91 @@
 								},
 								{
 									"kind": "element",
-									"id": "md-note",
+									"id": "note",
 									"tag": "div",
-									"when": {
-										"$prop": "actionLink"
-									},
 									"children": [
 										{
-											"kind": "text",
-											"id": "note",
-											"tag": "p",
-											"text": {
-												"$prop": "note"
-											},
+											"kind": "element",
+											"id": "md-note-linked",
+											"tag": "div",
 											"when": {
-												"$prop": "actionLabel"
-											}
+												"$prop": "actionLink"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-note",
+													"tag": "p",
+													"text": {
+														"$prop": "note"
+													},
+													"when": {
+														"$prop": "actionLabel"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-note-unnamed",
+													"tag": "div",
+													"unless": {
+														"$prop": "actionLabel"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-note-second",
+															"tag": "div",
+															"when": {
+																"$prop": "secondaryLabel"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-note-second-text",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "note"
+																	},
+																	"when": {
+																		"$prop": "secondaryLink"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "md-note-unlinked",
+											"tag": "div",
+											"unless": {
+												"$prop": "actionLink"
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-note-only",
+													"tag": "div",
+													"when": {
+														"$prop": "secondaryLabel"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-note-only-text",
+															"tag": "p",
+															"text": {
+																"$prop": "note"
+															},
+															"when": {
+																"$prop": "secondaryLink"
+															}
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -518,15 +587,39 @@
 																	},
 																	"children": [
 																		{
-																			"kind": "text",
+																			"kind": "element",
 																			"id": "group",
-																			"tag": "p",
-																			"text": {
-																				"$item": "group"
-																			},
+																			"tag": "div",
 																			"when": {
 																				"$item": "group"
-																			}
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-group",
+																					"tag": "h3",
+																					"text": {
+																						"$item": "group"
+																					},
+																					"when": {
+																						"$prop": "heading"
+																					},
+																					"itemHeading": true
+																				},
+																				{
+																					"kind": "text",
+																					"id": "md-group-alone",
+																					"tag": {
+																						"$prop": "headingLevel"
+																					},
+																					"text": {
+																						"$item": "group"
+																					},
+																					"unless": {
+																						"$prop": "heading"
+																					}
+																				}
+																			]
 																		},
 																		{
 																			"kind": "text",
@@ -1039,7 +1132,7 @@
 		"photo"
 	],
 	"rebuildReview": {
-		"implementation": "cdc155e62dc989dd756a747b16c640b66f50218039a50767db44de87529c7bf0",
+		"implementation": "5a4a1a35210e3155440b22ff0cd60ca4a9f63471738c76df83a005dc82940369",
 		"refused": "carries the home’s name and the viewing request into the enquiry form, which a design of your own can’t reproduce."
 	}
 }

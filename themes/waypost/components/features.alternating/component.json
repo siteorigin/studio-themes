@@ -376,29 +376,36 @@
 																	]
 																},
 																{
-																	"kind": "text",
+																	"kind": "element",
 																	"id": "rowTitle",
-																	"tag": "h3",
-																	"text": {
-																		"$item": "title"
-																	},
-																	"when": {
-																		"$prop": "heading"
-																	},
-																	"itemHeading": true
-																},
-																{
-																	"kind": "text",
-																	"id": "md-row-title-alone",
-																	"tag": {
-																		"$prop": "headingLevel"
-																	},
-																	"text": {
-																		"$item": "title"
-																	},
-																	"unless": {
-																		"$prop": "heading"
-																	}
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-titled",
+																			"tag": "h3",
+																			"text": {
+																				"$item": "title"
+																			},
+																			"when": {
+																				"$prop": "heading"
+																			},
+																			"itemHeading": true
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-title-alone",
+																			"tag": {
+																				"$prop": "headingLevel"
+																			},
+																			"text": {
+																				"$item": "title"
+																			},
+																			"unless": {
+																				"$prop": "heading"
+																			}
+																		}
+																	]
 																},
 																{
 																	"kind": "text",
@@ -746,7 +753,7 @@
 		"rowImage"
 	],
 	"rebuildReview": {
-		"implementation": "c4fea6fc2bfb3c370772120f17915949140e3e71a28434676474b6ea42d16c18",
+		"implementation": "5963da91a3f3e160415903b62481276298233df6817feadb7ed99d7de22371eb",
 		"refused": "alternates pictures from side to side while skipping rows without a picture or words, which a design of your own can’t work out."
 	}
 }

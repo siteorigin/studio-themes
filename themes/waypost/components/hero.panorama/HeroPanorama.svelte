@@ -57,6 +57,7 @@
 	// A fact needs its label and its value; a route needs its label. Anything less is left out.
 	const factList = $derived((Array.isArray(facts) ? facts : []).filter((f) => has(f?.label) && has(f?.value)));
 	const routeList = $derived((Array.isArray(routes) ? routes : []).filter((r) => has(r?.label)));
+	const mapped = $derived(routeList.some((route) => has(route.mapNumber)));
 	// While the owner is choosing a destination, keep the button in Edit.
 	const primaryShown = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
 	const secondaryShown = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
@@ -217,17 +218,18 @@
 								{#each routes ?? [] as route (route.id)}
 									{#if routeList.includes(route)}
 										{@const number = routeList.indexOf(route) + 1}
-										<!-- The map's own number for the route, so moving the row never parts it from its line on the map. -->
-										{@const shownNumber = has(route.mapNumber) ? route.mapNumber : number}
+										<!-- The map's own number for the route, so moving the row never parts it from its line on the map. Once one
+										     has a number, a route without one shows none: its place in the list could be another route's number. -->
+										{@const shownNumber = has(route.mapNumber) ? route.mapNumber : mapped ? '' : number}
 										{@const routeId = `route-${uid}-${number}`}
 										<li class={['hero__route', so_o?.route, so_oi?.[route.id]?.route]}>
 											{#if has(route.image)}
 												<div class={['hero__route-media', so_o?.routeImage, so_oi?.[route.id]?.routeImage]}>
 													<SoImage image={route.image} eager={so_eager} sizes={arrangement === 'index' ? '104px' : '(min-width: 768px) 30vw, 104px'} class="hero__route-image" />
-													{#if map}<span class="hero__number">{shownNumber}</span>{/if}
+													{#if map && shownNumber}<span data-so-text={has(route.mapNumber) ? so_text?.('routes.mapNumber', route.id) : undefined} class="hero__number">{shownNumber}</span>{/if}
 												</div>
-											{:else if map}
-												<span class="hero__number">{shownNumber}</span>
+											{:else if map && shownNumber}
+												<span data-so-text={has(route.mapNumber) ? so_text?.('routes.mapNumber', route.id) : undefined} class="hero__number">{shownNumber}</span>
 											{/if}
 											<p id={routeId} class={['hero__route-label', so_o?.routeLabel, so_oi?.[route.id]?.routeLabel]}>
 												{#if has(route.link) && !has(route.linkLabel)}
@@ -673,7 +675,7 @@
 	}
 	/* Map: each route carries the map's number for it, or else its place in the list. */
 	.hero__route:where(.hero--map *):where(:not(:has(> .hero__route-media))) {
-		grid-template-columns: 2rem minmax(0, 1fr);
+		grid-template-columns: minmax(2rem, max-content) minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 	}
 	.hero__number {
@@ -681,7 +683,8 @@
 		align-self: center;
 		display: grid;
 		place-content: center;
-		inline-size: 2rem;
+		min-inline-size: 2rem;
+		padding-inline: var(--so-space-xs);
 		block-size: 2rem;
 		border-radius: var(--so-radius-pill);
 		background: var(--hero-key-ink);

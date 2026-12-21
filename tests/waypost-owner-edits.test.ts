@@ -662,7 +662,20 @@ describe('a new Listing cards section', () => {
 
   /** Each compared listing's facts by its title, and the line of the sheet each stands on. */
   const comparedFacts = (html: string): Record<string, Pair[]> =>
-    Object.fromEntries(pieces(html, 'register__entry').map((e) => [decode(/register__title[^>]*>(?:\s|<!--[^>]*-->|<a\b[^>]*>)*<span\b[^>]*>([^<]*)</.exec(e)![1]), texts(e, 'register__label').map((label, i): Pair => [label, texts(e, 'register__value')[i]])]));
+    Object.fromEntries(
+      pieces(html, 'register__entry').map((e) => {
+        const [labels, values] = [texts(e, 'register__label'), texts(e, 'register__value')];
+        expect(values).toHaveLength(labels.length);
+        return [compared(e).title, labels.map((label, i): Pair => [label, values[i]])];
+      })
+    );
+  /** A compared listing's title, and the page it opens. */
+  const compared = (e: string) => {
+    const [, link, title] = /register__title[^>]*>(?:\s|<!--[^>]*-->)*(<a\b[^>]*>)?(?:\s|<!--[^>]*-->)*<span\b[^>]*>([^<]*)</.exec(e)!;
+    return { title: decode(title), opens: /\shref="([^"]*)"/.exec(link ?? '')?.[1] };
+  };
+  const placedItems = (state: ProjectState, componentId: string) =>
+    Object.values(state.pages).flatMap((p) => Object.values(p.nodes) as unknown as { definitionId?: string; props: { items: { title: string; link: unknown }[] } }[]).find((n) => n.definitionId?.endsWith(componentId))!.props.items;
   const lines = (html: string) => pieces(html, 'register__entry').map((e) => [...e.matchAll(/--register-line:\s*(\d)/g)].map((m) => m[1]).join(''));
 
   it.each(Object.keys(KITS) as Kit[])('that compares the listings of %s names every entry’s facts as the collection does', async (kit) => {
@@ -678,16 +691,22 @@ describe('a new Listing cards section', () => {
     const start = placed('stonewater', 'listing.compare');
     const s = connected(start, collectionOf(start, 'Homes'));
     const written = comparedFacts(await section(edit(s, [set(s, 'factLabel2', 'Floor area')])));
+    const was = comparedFacts(await section(s));
+    expect(was['Quay Two'].map(([label]) => label)).not.toContain('Floor area');
+    expect(written).toEqual(Object.fromEntries(Object.entries(was).map(([title, facts]) => [title, facts.map(([label, value], i) => [i === 1 ? 'Floor area' : label, value])])));
     expect(written['Quay Two']).toEqual([['Bedrooms', '2'], ['Floor area', '76 m²'], ['Outside', 'Balcony']]);
     const cleared = await section(edit(s, [update(collectionOf(s, 'Homes'), 'Quay Two', { factLabel2: '' })]));
-    expect(comparedFacts(cleared)['Quay Two']).toEqual([['Bedrooms', '2'], ['Outside', 'Balcony']]);
+    expect(comparedFacts(cleared)).toEqual({ ...was, 'Quay Two': [['Bedrooms', '2'], ['Outside', 'Balcony']] });
     // Its other facts stay on the lines the other homes show them on.
     expect(lines(cleared).sort()).toEqual(['123', '123', '123', '13']);
   });
 
   it('that compares listings of two kinds reads each under its own labels', async () => {
     const { state, cases } = componentProject(root, waypost, 'waypost', 'listing.compare', { only: ['own-labels'] });
-    const shown = Object.values(comparedFacts(body((await drawn(state, cases))[0])));
+    const html = body((await drawn(state, cases))[0]);
+    const given = placedItems(state, 'listing.compare');
+    expect(pieces(html, 'register__entry').map(compared)).toEqual(given.map((item) => ({ title: item.title, opens: (item.link as { target: string }).target })));
+    const shown = Object.values(comparedFacts(html));
     expect(shown.map((facts) => facts.map(([label]) => label))).toEqual([['Bedrooms', 'Size', 'Outside'], ['Bedrooms', 'Floor area', 'Garden'], ['Sleeps', 'Size'], ['Bedrooms', 'Size', 'Outside']]);
     const read = outlineReads(state, cases[0].pageId)!.filter(({ key }) => /(?:^|\.)fact/.test(key)).map(({ words }) => words);
     expect(read).toEqual(shown.flat(2));

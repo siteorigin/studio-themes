@@ -10,7 +10,7 @@
 		}
 	},
 	"hero.panorama": {
-		"source": "d715180c4859a047135d0ccf10ab48e0b9efd246402eff6addc2a8ce251af40e",
+		"source": "d6c658b92873b9d3790e55031ef13238c6b9367446f7a85839a7000458f3f73d",
 		"reviewed": {
 			"heading": "Shown as the opening’s heading. Its length only chooses the smaller of two heading styles, so a long title stays within a few lines.",
 			"caption": "Shown as the picture’s label. Its length and whether it is set decide only where the label stands: on the picture, or on its own line, whose ID the component makes itself.",
@@ -18,10 +18,10 @@
 			"image2": "Shown as the second picture. The Inside layout opens on it, and Sequence does where there is no first one.",
 			"facts.label": "Facts without both a label and a value are left out and the rest repeat in order. The words themselves are only shown.",
 			"facts.value": "Facts without both a label and a value are left out and the rest repeat in order. The words themselves are only shown.",
-			"routes.label": "Routes with no name are left out and the rest repeat in order, numbered by their place unless the row gives the map’s own number. Shown as the route’s name, in an element whose ID the component makes itself; the link has its own field.",
-			"routes.image": "Routes with no name are left out and the rest repeat in order, numbered by their place unless the row gives the map’s own number. Shown as the route’s picture.",
-			"routes.text": "Routes with no name are left out and the rest repeat in order, numbered by their place unless the row gives the map’s own number. Shown under the route’s name.",
-			"routes.linkLabel": "Routes with no name are left out and the rest repeat in order, numbered by their place unless the row gives the map’s own number. Shown as the words of the route’s link, whose address has its own field. Whether it is set decides if the name carries the link instead."
+			"routes.label": "Routes with no name are left out and the rest repeat in order, numbered by their place, or as the rows give the map’s own numbers. Shown as the route’s name, in an element whose ID the component makes itself; the link has its own field.",
+			"routes.image": "Routes with no name are left out and the rest repeat in order, numbered by their place, or as the rows give the map’s own numbers. Shown as the route’s picture.",
+			"routes.text": "Routes with no name are left out and the rest repeat in order, numbered by their place, or as the rows give the map’s own numbers. Shown under the route’s name.",
+			"routes.linkLabel": "Routes with no name are left out and the rest repeat in order, numbered by their place, or as the rows give the map’s own numbers. Shown as the words of the route’s link, whose address has its own field. Whether it is set decides if the name carries the link instead."
 		}
 	},
 	"hero.plans": {
@@ -89,15 +89,15 @@
 		}
 	},
 	"listing.unit": {
-		"source": "d1992a92668a35676a6671dadfd279219e6d2d97876b716fcb51a0fda4dba5c1",
+		"source": "eba8759dd6c679ca2fbfcdc357e102e69db85cb693b3341f963b0d48bbccf2ae",
 		"reviewed": {
 			"heading": "Shown as the home’s name. Its length only chooses the smaller of two heading styles, and its words begin the file name suggested for a plan saved as its picture, whose address is the picture’s own.",
 			"area": "Shown beside the kind of home, set apart so its figures keep their order in text read from right to left.",
-			"plans.image": "Plans with no picture are left out and the rest repeat in order. A plan’s details are found by its reference, a field of its own, never by its words. Shown as the drawing, opened full size, and enlarged at the places the details measure. Where the plan has no file, the download saves this picture from its own address.",
-			"plans.label": "Plans with no picture are left out and the rest repeat in order. A plan’s details are found by its reference, a field of its own, never by its words. Shown as the plan’s name over the drawing, beside its download and its description, and as the name of the opened drawing. Its words end the file name suggested for a plan saved as its picture.",
-			"plans.area": "Plans with no picture are left out and the rest repeat in order. A plan’s details are found by its reference, a field of its own, never by its words. Shown beside the plan’s name, and after it in the name of the opened drawing.",
-			"plans.caption": "Plans with no picture are left out and the rest repeat in order. A plan’s details are found by its reference, a field of its own, never by its words. Shown as the plan’s description.",
-			"plans.downloadLabel": "Plans with no picture are left out and the rest repeat in order. A plan’s details are found by its reference, a field of its own, never by its words. Shown as the words of the plan’s own file, whose address has its own field. Whether it is set decides if the page’s download words show instead.",
+			"plans.image": "Plans with neither a picture nor a file of their own are left out and the rest repeat in order. A plan’s details are found by its reference, a field of its own, never by its words. Shown as the drawing, opened full size, and enlarged at the places the details measure. Where the plan has no file, the download saves this picture from its own address.",
+			"plans.label": "Plans with neither a picture nor a file of their own are left out and the rest repeat in order. A plan’s details are found by its reference, a field of its own, never by its words. Shown as the plan’s name over the drawing, beside its download and its description, and as the name of the opened drawing. Its words end the file name suggested for a plan saved as its picture.",
+			"plans.area": "Plans with neither a picture nor a file of their own are left out and the rest repeat in order. A plan’s details are found by its reference, a field of its own, never by its words. Shown beside the plan’s name, and after it in the name of the opened drawing.",
+			"plans.caption": "Plans with neither a picture nor a file of their own are left out and the rest repeat in order. A plan’s details are found by its reference, a field of its own, never by its words. Shown as the plan’s description.",
+			"plans.downloadLabel": "Plans with neither a picture nor a file of their own are left out and the rest repeat in order. A plan’s details are found by its reference, a field of its own, never by its words. Shown as the words of the plan’s own file, whose address has its own field. Whether it is set decides if the page’s download words show instead.",
 			"details.text": "Details with no title, or measured outside the drawing, are left out and the rest repeat in order. Shown in a panel whose ID is made from the row’s own ID.",
 			"downloadLabel": "Shown as the words of each plan’s download that has none of its own. Whether it is set decides if a plan with no words of its own offers a download.",
 			"actionLabel": "Shown as the button’s words. The button also carries them in its address to the site’s own enquiry page, which can show them back to the visitor there.",
@@ -110,14 +110,14 @@
 		}
 	},
 	"trip.route": {
-		"source": "e069d4b63b29238661e891645cc70a62b185e06b4814e92c76e82df41bb29722",
+		"source": "22f5e04d2b4d4a76de4ca3316a1014507b7eafa9f5a955594326774bf05e9133",
 		"reviewed": {
 			"heading": "Shown as the route’s name. Its length only chooses the smaller of two heading styles.",
 			"image": "Shown as the opening picture. Where it is not set the first of the other pictures opens the page.",
-			"itinerary.time": "Steps with no title are left out and the rest repeat in order, numbered by their place unless the row gives the map’s own number. Shown as the step’s time. Whether it is written in figures alone decides if it keeps its order in text read from right to left.",
-			"itinerary.title": "Steps with no title are left out and the rest repeat in order, numbered by their place unless the row gives the map’s own number. Shown as the step’s title.",
-			"itinerary.place": "Steps with no title are left out and the rest repeat in order, numbered by their place unless the row gives the map’s own number. Shown as the step’s place.",
-			"itinerary.text": "Steps with no title are left out and the rest repeat in order, numbered by their place unless the row gives the map’s own number. Shown as the step’s detail.",
+			"itinerary.time": "Steps with no title are left out and the rest repeat in order, numbered by their place, or as the rows give the map’s own numbers. Shown as the step’s time. Whether it is written in figures alone decides if it keeps its order in text read from right to left.",
+			"itinerary.title": "Steps with no title are left out and the rest repeat in order, numbered by their place, or as the rows give the map’s own numbers. Shown as the step’s title.",
+			"itinerary.place": "Steps with no title are left out and the rest repeat in order, numbered by their place, or as the rows give the map’s own numbers. Shown as the step’s place.",
+			"itinerary.text": "Steps with no title are left out and the rest repeat in order, numbered by their place, or as the rows give the map’s own numbers. Shown as the step’s detail.",
 			"facts.label": "Facts without both a label and a value are left out; the first leads and the rest repeat in order. Shown in the summary, whose ID the component makes itself for the link that jumps to it.",
 			"facts.value": "Facts without both a label and a value are left out; the first leads and the rest repeat in order. Shown in the summary, whose ID the component makes itself for the link that jumps to it.",
 			"price": "Shown in the summary, whose ID the component makes itself for the link that jumps to it.",

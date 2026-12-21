@@ -117,7 +117,7 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A map of the route. Include the stop numbers in itinerary order. The entire map stays in view."
+			"description": "A map of the route. The entire map stays in view. Give each stop the number the map prints for it, under Number on the map."
 		},
 		"openMap": {
 			"type": "boolean",
@@ -205,7 +205,7 @@
 					"label": "Number on the map",
 					"default": "",
 					"maxLength": 3,
-					"description": "The number or letter the map gives this stop, so the two still match when stops are moved or removed. Leave it empty to number stops by their place in the list. Shown beside a map, and in the Numbered layout."
+					"description": "The number or letter the map gives this stop, so the two still match when stops are moved or removed. Leave all of them empty to number stops by their place in the list. Once one has a number, a stop without one shows none. Shown beside a map, and in the Numbered layout."
 				}
 			},
 			"default": [
@@ -575,7 +575,7 @@
 						{
 							"kind": "element",
 							"id": "md-stops",
-							"tag": "ol",
+							"tag": "ul",
 							"children": [
 								{
 									"kind": "repeat",
@@ -590,6 +590,24 @@
 												"$item": "title"
 											},
 											"children": [
+												{
+													"kind": "element",
+													"id": "number",
+													"tag": "div",
+													"when": {
+														"$prop": "map"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-number",
+															"tag": "span",
+															"text": {
+																"$item": "mapNumber"
+															}
+														}
+													]
+												},
 												{
 													"kind": "element",
 													"id": "words",
@@ -768,11 +786,11 @@
 								{
 									"kind": "link",
 									"id": "action",
-									"link": {
-										"$prop": "actionLink"
-									},
 									"label": {
 										"$prop": "actionLabel"
+									},
+									"link": {
+										"$prop": "actionLink"
 									},
 									"appearance": "primary",
 									"when": {
@@ -782,11 +800,11 @@
 								{
 									"kind": "link",
 									"id": "secondaryAction",
-									"link": {
-										"$prop": "secondaryLink"
-									},
 									"label": {
 										"$prop": "secondaryLabel"
+									},
+									"link": {
+										"$prop": "secondaryLink"
 									},
 									"appearance": "secondary",
 									"when": {
@@ -795,22 +813,91 @@
 								},
 								{
 									"kind": "element",
-									"id": "md-note",
+									"id": "note",
 									"tag": "div",
-									"when": {
-										"$prop": "actionLink"
-									},
 									"children": [
 										{
-											"kind": "text",
-											"id": "note",
-											"tag": "p",
-											"text": {
-												"$prop": "note"
-											},
+											"kind": "element",
+											"id": "md-note-linked",
+											"tag": "div",
 											"when": {
-												"$prop": "actionLabel"
-											}
+												"$prop": "actionLink"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-note",
+													"tag": "p",
+													"text": {
+														"$prop": "note"
+													},
+													"when": {
+														"$prop": "actionLabel"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-note-unnamed",
+													"tag": "div",
+													"unless": {
+														"$prop": "actionLabel"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-note-second",
+															"tag": "div",
+															"when": {
+																"$prop": "secondaryLabel"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-note-second-text",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "note"
+																	},
+																	"when": {
+																		"$prop": "secondaryLink"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "md-note-unlinked",
+											"tag": "div",
+											"unless": {
+												"$prop": "actionLink"
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-note-only",
+													"tag": "div",
+													"when": {
+														"$prop": "secondaryLabel"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-note-only-text",
+															"tag": "p",
+															"text": {
+																"$prop": "note"
+															},
+															"when": {
+																"$prop": "secondaryLink"
+															}
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -837,15 +924,39 @@
 									},
 									"children": [
 										{
-											"kind": "text",
+											"kind": "element",
 											"id": "group",
-											"tag": "p",
-											"text": {
-												"$item": "group"
-											},
+											"tag": "div",
 											"when": {
 												"$item": "group"
-											}
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-group",
+													"tag": "h3",
+													"text": {
+														"$item": "group"
+													},
+													"when": {
+														"$prop": "heading"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "md-group-alone",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$item": "group"
+													},
+													"unless": {
+														"$prop": "heading"
+													}
+												}
+											]
 										},
 										{
 											"kind": "text",
@@ -1402,7 +1513,7 @@
 		"photo"
 	],
 	"rebuildReview": {
-		"implementation": "68e0b05bbbc5299ca4d7c266c8bd6261fe726e270ba90088b762c696131077dd",
+		"implementation": "0df59981f213ebef047e15c3b618bddd7b1f67cbb36f10f3ee4633ba2901a64a",
 		"refused": "draws a continuous winding route that joins the stops as their number and order change, which a design of your own can’t reproduce."
 	}
 }

@@ -359,29 +359,36 @@
 													"tag": "div",
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "name",
-															"tag": "h3",
-															"text": {
-																"$item": "name"
-															},
-															"when": {
-																"$prop": "heading"
-															},
-															"itemHeading": true
-														},
-														{
-															"kind": "text",
-															"id": "md-name-alone",
-															"tag": {
-																"$prop": "headingLevel"
-															},
-															"text": {
-																"$item": "name"
-															},
-															"unless": {
-																"$prop": "heading"
-															}
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-titled",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-title-alone",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "name"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",
@@ -995,6 +1002,6 @@
 		]
 	},
 	"rebuildReview": {
-		"implementation": "e6be70029e0fdb66fbd44771d007c760fc14e3f86c3ff910d69341154ba4dddf"
+		"implementation": "95c9743e3baf645410b66072a0119a2654b35c8ff9235d186a0546a027bff7c3"
 	}
 }

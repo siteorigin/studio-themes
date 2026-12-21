@@ -726,29 +726,36 @@
 															}
 														},
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "name",
-															"tag": "h3",
-															"text": {
-																"$item": "name"
-															},
-															"when": {
-																"$prop": "heading"
-															},
-															"itemHeading": true
-														},
-														{
-															"kind": "text",
-															"id": "md-name-alone",
-															"tag": {
-																"$prop": "headingLevel"
-															},
-															"text": {
-																"$item": "name"
-															},
-															"unless": {
-																"$prop": "heading"
-															}
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-titled",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-title-alone",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "name"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "element",
@@ -1295,7 +1302,7 @@
 		]
 	},
 	"rebuildReview": {
-		"implementation": "b7124f2e3d4eef7475e683920c60111421cc4a6a51f3c0693e3fc634306db560",
+		"implementation": "6f46b65486ba286cc4c90ca548940e48169311f7eb275e30c02ec3ca0a6fdea9",
 		"refused": "draws each trip on a common time scale from its start and finish times, which a design of your own can’t calculate."
 	}
 }

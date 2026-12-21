@@ -283,11 +283,11 @@
 												{
 													"kind": "link",
 													"id": "action",
-													"link": {
-														"$prop": "primaryLink"
-													},
 													"label": {
 														"$prop": "primaryLabel"
+													},
+													"link": {
+														"$prop": "primaryLink"
 													},
 													"appearance": "primary",
 													"when": {
@@ -297,11 +297,11 @@
 												{
 													"kind": "link",
 													"id": "secondaryAction",
-													"link": {
-														"$prop": "secondaryLink"
-													},
 													"label": {
 														"$prop": "secondaryLabel"
+													},
+													"link": {
+														"$prop": "secondaryLink"
 													},
 													"appearance": "secondary",
 													"when": {
@@ -320,12 +320,43 @@
 							"tag": "figure",
 							"children": [
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "caption",
 									"tag": "figcaption",
-									"text": {
-										"$prop": "caption"
-									}
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-caption",
+											"tag": "span",
+											"text": {
+												"$prop": "caption"
+											},
+											"when": {
+												"$prop": "image"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-contour-caption",
+											"tag": "span",
+											"when": {
+												"$prop": "showContours"
+											},
+											"unless": {
+												"$prop": "image"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-contour-caption-text",
+													"tag": "span",
+													"text": {
+														"$prop": "caption"
+													}
+												}
+											]
+										}
+									]
 								}
 							]
 						}
@@ -660,6 +691,6 @@
 		"media"
 	],
 	"rebuildReview": {
-		"implementation": "c923f79501808cb7be7abcf0c64ef743d91008c9e4f1ebe3f26a17215b20fe3e"
+		"implementation": "f5cb1bce89273418095d9509ba9969f752e1a179523463e52820202e110b1697"
 	}
 }

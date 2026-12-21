@@ -413,6 +413,9 @@
 											"kind": "element",
 											"id": "md-item",
 											"tag": "li",
+											"when": {
+												"$item": "title"
+											},
 											"children": [
 												{
 													"kind": "element",
@@ -475,11 +478,11 @@
 																		{
 																			"kind": "link",
 																			"id": "md-cardTitle",
-																			"link": {
-																				"$item": "pageLink"
-																			},
 																			"label": {
 																				"$item": "title"
+																			},
+																			"link": {
+																				"$item": "pageLink"
 																			},
 																			"appearance": "plain",
 																			"when": {

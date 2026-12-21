@@ -299,16 +299,39 @@
 															}
 														},
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "title",
-															"tag": "h2",
-															"text": {
-																"$item": "title"
-															},
+															"tag": "div",
 															"when": {
 																"$item": "title"
 															},
-															"itemHeading": true
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-title",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-title-alone",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",
@@ -824,7 +847,7 @@
 		]
 	},
 	"rebuildReview": {
-		"implementation": "847e605ffac3bdc5e90502814622639ee348e7ef738da22cd6150a1b9f241b49",
+		"implementation": "6bc0e7877ecc2b01a636e6c3f4fb06243b78954fd76a60ad2e66bd65661ea175",
 		"refused": "sizes the illustrated beds from their widths so visitors can compare them at one scale, which a design of your own can’t reproduce."
 	}
 }

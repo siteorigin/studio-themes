@@ -249,6 +249,24 @@
 															},
 															"children": [
 																{
+																	"kind": "element",
+																	"id": "md-group",
+																	"tag": "div",
+																	"when": {
+																		"$prop": "showCategory"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "category",
+																			"tag": "p",
+																			"text": {
+																				"$item": "group"
+																			}
+																		}
+																	]
+																},
+																{
 																	"kind": "link",
 																	"id": "cardTitle",
 																	"label": {
