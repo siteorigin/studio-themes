@@ -359,6 +359,35 @@
 									}
 								},
 								{
+									"kind": "element",
+									"id": "dish",
+									"tag": "p",
+									"when": {
+										"$prop": "dishName"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-dish-name",
+											"tag": "span",
+											"text": {
+												"$prop": "dishName"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-dish-price",
+											"tag": "span",
+											"text": {
+												"$prop": "dishPrice"
+											},
+											"when": {
+												"$prop": "dishPrice"
+											}
+										}
+									]
+								},
+								{
 									"kind": "text",
 									"id": "lead",
 									"tag": "p",
@@ -959,5 +988,9 @@
 	"clippedPictures": [
 		"media",
 		"phoneMedia"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "2ef5f54d2bf5d09ee1e0ecc1c8033b61497b0a82b57bf8ed5e5d62458c8094af",
+		"refused": "changes its composition with its picture’s shape and sizes its words to fit, which a design of your own can’t reproduce."
+	}
 }

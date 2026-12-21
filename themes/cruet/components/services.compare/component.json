@@ -40,6 +40,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "items"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -133,29 +136,42 @@
 													"tag": "li",
 													"children": [
 														{
-															"kind": "link",
-															"id": "title-link",
+															"kind": "element",
+															"id": "title",
+															"tag": "div",
+															"when": {
+																"$item": "title"
+															},
 															"link": {
 																"$item": "link"
 															},
-															"label": {
-																"$item": "title"
-															},
-															"appearance": "plain",
-															"when": {
-																"$item": "link"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "title",
-															"tag": "h3",
-															"text": {
-																"$item": "title"
-															},
-															"unless": {
-																"$item": "link"
-															}
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-title",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-title-untitled",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",
@@ -196,6 +212,15 @@
 																			"text": {
 																				"$item": "one"
 																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "fact-one-none",
+																			"tag": "dd",
+																			"text": "—",
+																			"unless": {
+																				"$item": "one"
+																			}
 																		}
 																	]
 																},
@@ -222,6 +247,15 @@
 																			"text": {
 																				"$item": "two"
 																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "fact-two-none",
+																			"tag": "dd",
+																			"text": "—",
+																			"unless": {
+																				"$item": "two"
+																			}
 																		}
 																	]
 																},
@@ -246,6 +280,15 @@
 																			"id": "fact-three-value",
 																			"tag": "dd",
 																			"text": {
+																				"$item": "three"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "fact-three-none",
+																			"tag": "dd",
+																			"text": "—",
+																			"unless": {
 																				"$item": "three"
 																			}
 																		}
@@ -752,5 +795,9 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "7661cdbfb05e65b2a6f00b012db48c52aa39a1bd0b428f74b30697c010aa2421",
+		"refused": "keeps its facts in line as its entries change and drops a label a fact already says, which a design of your own can’t reproduce."
 	}
 }

@@ -279,14 +279,12 @@ For each family, and once for the IDs that share a decision, check and record in
    component. Studio drops one that does not validate
    ([#279](https://github.com/siteorigin/studio-themes/issues/279)).
 4. **Rebuild.** Say whether Make it my own can rebuild the section as a design of the owner's own. Read its code
-   against every option it offers (`studio/docs/themes.md`, "Make it my own"), then declare `rebuildReview` in its
-   `component.json`: offered, or `refused` with what visitors would miss, in words that follow the section's name.
-   After `npm run build:fast -- --only <id>`, `npm run check:rebuild -- dist/packs/<id>` lists where each section
-   stands, and naming component IDs prints the declaration to paste. Studio itself never offers a shell part, form,
-   store section, block, live list or player, so those declare nothing. Declare last: any change to the code or the
-   contract ends the review, `tests/rebuild-review.test.ts` and `npm run sopack` refuse it, and the section is read
-   again. Studio offers it only on a section exactly as a release SiteOrigin signed ships it, so try it once that
-   release is out.
+   against every option it offers, and against what an owner can clear or place, then declare `rebuildReview` in its
+   `component.json`: offered, or `refused` with what would be lost
+   ([how to decide, and the command that prints it](SVELTE.md#say-what-make-it-my-own-can-do)). Studio never offers a
+   shell part, form, store section, block, player or list of the site's pages or posts, so those declare nothing. Declare
+   last: any change to the code or the contract ends the review. Studio offers it only on a section exactly as a release
+   SiteOrigin signed ships it, so a development build shows why it can't be used yet: try it once that release is out.
 5. **Another host.** Place the source on an unlike theme's site and repeat the edit there
    ([#281](https://github.com/siteorigin/studio-themes/issues/281)).
 

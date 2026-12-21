@@ -144,6 +144,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "logos"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -369,5 +372,8 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "e699a4130c6ef491f4230e6f6c95307b4c8c1c3fa8ac89539b300ba385e55180"
 	}
 }

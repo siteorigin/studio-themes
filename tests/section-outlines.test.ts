@@ -42,8 +42,20 @@ const root = process.cwd();
 const HELD: Record<string, string[]> = {
   // A heading level its placement chooses, two conditional buttons, a figure with its caption.
   broadsheet: ['hero.split'],
-  // Steps as list items, each with a title the Markdown copy reads as a heading and the page does not.
-  cruet: ['content.steps-media'],
+  // Steps as list items, each with a title the Markdown copy reads as a heading and the page does not. Then the
+  // lists whose titles move up a level when an owner clears the section's heading, and that show nothing when emptied.
+  cruet: [
+    'content.steps-media',
+    'content.events',
+    'content.steps',
+    'features.alternating',
+    'features.bento',
+    'features.grid',
+    'pricing.drinks',
+    'pricing.plans',
+    'team.grid',
+    'contact.details'
+  ],
   // Plans repeated as list items, each titled one level below the section's heading, with its own button.
   mullion: ['pricing.plans'],
   // Facts in rows, and the words the outline holds itself for a fact with no value.
@@ -138,6 +150,49 @@ describe('section outlines read as their sections render', () => {
     expect(found.filter((f) => !Object.hasOwn(ACCEPTED, f))).toEqual([]);
     // An accepted difference that no longer shows is taken out.
     for (const key of Object.keys(ACCEPTED).filter((k) => k.startsWith(`${theme} / ${id} / `))) expect(found, key).toContain(key);
+  });
+
+  // An owner clears one thing at a time: a property, a list, a field of the first row. And a section stands at another
+  // heading level, with its heading and without, where a title's level is told from one written into the outline.
+  it.each(HELD.cruet)('cruet %s still reads alike with any one thing cleared, at any heading level', async (id) => {
+    const project = outlineProject(root, packs.get('cruet')!, [id], { [id]: ['default'] });
+    const def = packs.get('cruet')!.components.find((c) => c.componentId === id)!;
+    const [first] = project.cases;
+    const add = (name: string, props: (now: Record<string, unknown>) => Record<string, unknown>) => {
+      const pageId = `${first.pageId}x${project.cases.length}`;
+      const page = structuredClone(project.state.pages[first.pageId]);
+      const node = page.nodes[page.rootIds[0]] as InstanceNode;
+      node.props = { ...node.props, ...props(node.props) };
+      project.state.pages[pageId] = { ...page, id: pageId, route: `/${pageId.toLowerCase()}/` };
+      project.state.site.pageOrder.push(pageId);
+      project.cases.push({ ...first, name, pageId });
+    };
+    const EMPTY: Record<string, unknown> = { string: '', text: '', richtext: [], link: { type: 'none', target: '' }, list: [] };
+    for (const [key, schema] of Object.entries(def.properties)) {
+      if (Object.hasOwn(EMPTY, schema.type)) add(`${key} cleared`, () => ({ [key]: structuredClone(EMPTY[schema.type]) }));
+      if (schema.type !== 'list') continue;
+      for (const [field, { type }] of Object.entries(schema.fields))
+        if (Object.hasOwn(EMPTY, type)) add(`${key}.${field} cleared`, (now) => ({ [key]: (now[key] as unknown[]).map((row, i) => (i ? row : { ...(row as object), [field]: structuredClone(EMPTY[type]) })) }));
+    }
+    expect(def.properties).toHaveProperty('headingLevel');
+    add('at Heading 4', () => ({ headingLevel: 'h4' }));
+    add('at Heading 4 with no heading', () => ({ headingLevel: 'h4', heading: '' }));
+    expect(project.cases.length).toBeGreaterThan(6);
+    expect((await outlineFindings('cruet', project)).map(findingLine)).toEqual([]);
+  });
+
+  it('says when the outline reads the same words more often than the page shows them', () => {
+    const page = pageReads('<section><p data-so-text="plans.badge#a">Most asked for</p></section>');
+    const [once] = page.marked;
+    expect(differences([once], page)).toEqual([]);
+    expect(differences([once, once], page)).toEqual(['plans.badge: the outline reads it 2 times, the page shows it 1']);
+  });
+
+  it('reads nothing in a section that hides itself, and all of one that hides only a panel', () => {
+    const page = (root: string, panel: string) => pageReads(`<section class="so-part--root x"${root}><h2 data-so-text="heading">Menus</h2><div class="so-part--panel"${panel}><p data-so-text="lead">Dinner</p></div></section>`);
+    expect([...page('', '').fields]).toEqual(['heading', 'lead']);
+    expect([...page('', ' hidden=""').fields]).toEqual(['heading', 'lead']);
+    expect(page(' hidden=""', '')).toMatchObject({ marked: [], runs: [] });
   });
 
   it('reads the words the Markdown copy writes, in its order', () => {

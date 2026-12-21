@@ -245,13 +245,16 @@ export function pageReads(html: string): PageText {
     };
   };
   const wrapped = new RegExp(`\\s${CASE_ATTR}[\\s=>]`).test(body);
+  // A section with nothing to show hides its own root, and all in it. Any other `hidden` is a state (a tab's panel, a
+  // closed menu), whose words the Markdown copy reads.
+  const unseen = () => stack.some((e) => e.attrs.has('hidden') && /(?:^|\s)so-part--root(?:\s|$)/.test(e.attrs.get('class') ?? ''));
   /** The link each marked text's words are in, while they are all in the same one; the rest go in `unlinked`. */
   const anchors = new Map<Read, Open>();
   const unlinked = new Set<Read>();
   for (const m of body.matchAll(/<(\/?)([a-zA-Z][\w:-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>|([^<]+)/g)) {
     if (done) break;
     if (m[4] !== undefined) {
-      if (!m[4].trim() || (wrapped && !section)) continue;
+      if (!m[4].trim() || (wrapped && !section) || unseen()) continue;
       const words = decode(m[4]);
       const mark = stack.findLast((e) => e.mark)?.mark;
       runs.push({ words, ...context(), block: stack.at(-1)?.block ?? 0, ...(mark ? { key: mark.key } : {}) });
@@ -379,6 +382,11 @@ export function differences(outline: Read[], page: PageText): string[] {
   for (const key of missing)
     if (outline.some((r) => r.key === key && !r.panel)) out.push(`${fieldOf(key)}: the outline shows it, the page does not`);
   for (const [key, b] of theirs) if (!mine.has(key) && !b.decorative) out.push(`${fieldOf(key)}: the page shows it, the outline does not`);
+  // Words the outline holds under several conditions, of which it should read one: read more often than the page shows them.
+  const times = (reads: Read[], key: string) => reads.filter((r) => r.key === key && !r.panel).length;
+  for (const key of mine.keys())
+    if (theirs.has(key) && times(outline, key) > times(page.marked, key))
+      out.push(`${fieldOf(key)}: the outline reads it ${times(outline, key)} times, the page shows it ${times(page.marked, key)}`);
   // The texts both mark, in the outline's order and in the page's (each where it first shows): the first that differ.
   const both = [...mine.keys()].filter((k) => theirs.has(k));
   const onPage = [...theirs.keys()].filter((k) => mine.has(k));

@@ -82,7 +82,8 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
   another order of the texts both mark, another kind of text, or other parts around them (`scripts/outline-check.ts`).
   A block placed in a slot is held to where the outline's `slot` node puts it, its fields named under the slot
   (`supplement/heading`).
-  It reads the server's HTML, so words the stylesheet hides are not seen as hidden. `tests/section-outlines.test.ts`
+  It reads the server's HTML, so words the stylesheet hides are not seen as hidden; a section whose own root is `hidden`
+  shows nothing, and its outline should say so (`when` on its list). `tests/section-outlines.test.ts`
   holds the sections it lists to that on every run.
 - `paint`: how the section paints its own text, for Studio's element contrast check (`studio/docs/themes.md`,
   "How a section paints its text"): the elements from the root to each text it shows and each slot it renders, with
@@ -95,6 +96,8 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
 - `clippedPictures`: the picture parts (`SoImage` with the part's hook) the markup draws inside an element whose
   stylesheet clips overflow (`hidden` or `clip`) at every size, so the Inspector offers Zoom image on them. The same
   test holds each one to its frame.
+- `rebuildReview`: whether Studio can offer the section in Make it my own, for the code someone read
+  ([below](#say-what-make-it-my-own-can-do)).
 - `parts`: the elements a site owner can style one by one, each with a label and the style controls it allows. Every
   part's `nodeId` is its own ID. `root` is the component's outer element.
 - `slots`: where other components or elements can be placed, and what they accept.
@@ -219,6 +222,55 @@ do). Keyboard behaviour follows the WAI-ARIA pattern for the widget (tabs, discl
 **Markup.** Semantic elements first (`section`, `h1`–`h6` from `headingLevel`, `ul`/`ol`, `dl`, `table`,
 `details`/`summary`, `figure`). Lists render with `{#each items as item (item.id)}`. Empty values render nothing (`{#if
 has(x)}`), never an empty wrapper. Unique IDs come from `$props.id()`.
+
+## Say what Make it my own can do
+
+Make it my own has the assistant rebuild a section as a managed design the owner can edit without Developer mode.
+Studio offers it only where someone has read the section's code and found that a managed design can keep what it does
+(`studio/docs/themes.md`, "Make it my own"). The manifest's `rebuildReview` records that verdict:
+
+```json
+"rebuildReview": {
+	"implementation": "5f0c…64 hex characters…",
+	"refused": "copies the selected install command, which a design of your own can’t reproduce."
+}
+```
+
+`implementation` is the hash of what was read: the Svelte, its CSS and the rest of the manifest. Leave `refused` out to
+offer the section. Otherwise it is one sentence of at most 200 characters that follows the section's name in the app,
+so it starts in lower case and says what visitors or the owner would lose.
+
+Read every option, since the owner may choose any of them. A managed design has elements, text, pictures, links, lists
+shown by a repeat, slots, options, styles for each size and state, conditions on a property, an item's field or its own
+state, tabs, steps or a switch with the one it starts on, `details` a visitor opens, and a button that copies words
+written into the design, not a bound field. It has no script. Refuse a section for what its code does, not for how it
+looks: something timed or measured, a search, a copy button for a bound field, a visitor's own choices, words split or
+grouped as they are shown, or anything worked out from the list's items (groups, totals, an arrangement set by the
+pictures' shapes). Give the reason this section has, not one another theme's section of the same ID gives.
+
+These are no reason to refuse:
+
+- A detail that varies with the list, such as a column count or a rule.
+- A fallback that only fills in what an owner left out (a phone picture described by the main one).
+- Keeping a time range in order in right-to-left text, which a design does only in rich text: Studio offers
+  Foundation's `features.grid` and six more that do it.
+- Structured data for search engines, which Studio writes for Foundation's sections alone ([Studio gaps](studio-gaps.md)).
+
+A shared header or footer, a form, a store section, a block, a player and a list of the site's pages or posts are
+excluded already, and a section with `dependencies` can't be reviewed: they take no declaration. For the rest, once the
+section is finished, list where each one stands, then name a component to print the line to paste:
+
+```sh
+npm run build:fast -- --only <theme>
+npm run check:rebuild -- dist/packs/<theme>
+npm run check:rebuild -- dist/packs/<theme> <componentId>
+```
+
+Declare it last. Any later change to the Svelte, its spacing included, or to the properties, parts, slots, options,
+outline or other declarations makes the review stale, and Studio stops offering the section. The name, description, tags,
+icon and examples can change freely. `tests/rebuild-review.test.ts` and `npm run sopack` refuse a stale one and print the
+new hash: read the section again before pasting it. The same test lists the themes whose every section has a verdict,
+and what each is.
 
 ## Follow a change through a real component
 
