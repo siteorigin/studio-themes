@@ -6608,5 +6608,71 @@
 				"target": "https://example.com/contact"
 			}
 		}
+	},
+	"place-only": {
+		"props": {
+			"items": [
+				{
+					"id": "p1",
+					"day": "Monday",
+					"time": "",
+					"title": "",
+					"details": "",
+					"place": "Room 2",
+					"level": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p2",
+					"day": "Tuesday",
+					"time": "",
+					"title": "",
+					"details": "",
+					"place": "",
+					"level": "Beginner",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p3",
+					"day": "Wednesday",
+					"time": "",
+					"title": "",
+					"details": "",
+					"place": "",
+					"level": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p4",
+					"day": "",
+					"time": "",
+					"title": "",
+					"details": "",
+					"place": "",
+					"level": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
 	}
 }

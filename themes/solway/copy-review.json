@@ -22,7 +22,7 @@
 		}
 	},
 	"pricing.walk": {
-		"source": "20483ffc92e941cf7b9907f2e056748d676c3abb7428f616b3daebb062c14674",
+		"source": "ebfde1a21eb86767dfa9128e15d45ce97317b99299a407fd284179bed0ef1b9b",
 		"reviewed": {
 			"minutesLabel": "The word after a length typed as a bare number. Its own letters are escaped before a length is matched against it, so “45 min.” is read as minutes.",
 			"fees.name": "Shown as typed. The list is read as a whole only to leave out a row with no name and no price, and to find the longest visit.",

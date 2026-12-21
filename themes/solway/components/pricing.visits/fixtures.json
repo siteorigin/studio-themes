@@ -323,5 +323,11 @@
 		"variants": {
 			"tone": "opening"
 		}
+	},
+	"zero-length": {
+		"props": {
+			"firstMinutes": "0 min",
+			"nextMinutes": "30"
+		}
 	}
 }

@@ -38,10 +38,14 @@ const filled = (value: unknown) => typeof value === 'string' && value.trim() !==
 const LAYOUT = 'the layout draws it in another part, and an outline can’t read a layout';
 /** The rows of a list a placement sets. */
 const rows = (value: unknown) => (Array.isArray(value) ? (value as Settings[]) : []);
-const pictured = (set: Settings) => !!set.image;
-const factual = (set: Settings) => rows(set.facts).length > 0;
+/** What a placement sets under a name one of its choices shares ("facts"). */
+const props = (set: Settings) => set.$props as Settings;
+const shows = (image: unknown) => !!(image as { assetId?: unknown } | null | undefined)?.assetId;
+const leads = (link: unknown) => filled((link as { target?: unknown } | null | undefined)?.target);
+const pictured = (set: Settings) => shows(props(set).image);
+const factual = (set: Settings) => rows(props(set).facts).some((fact) => filled(fact.label));
 /** A visit's length with words of its own, which stands without the shared word. */
-const worded = (value: unknown) => filled(value) && !/^[\d٠-٩۰-۹.,\s–—-]+$/.test(String(value));
+const worded = (value: unknown) => filled(value) && !/^\d+(?:[.,]\d+)?(?:\s*(?:[-–—]|to)\s*\d+(?:[.,]\d+)?)?$/.test(String(value).replace(/[٠-٩۰-۹]/g, '0').replace(/٫/g, '.').trim());
 
 // A page's title stays when its list is emptied, and no other heading does.
 for (const [section, name] of [
@@ -78,7 +82,7 @@ for (const [section, name, ...texts] of [
   ['content.pages', 'no-targets', 'heading'],
   ['content.schedule', 'empty', 'heading'],
   ['content.schedule', 'empty-without-message', 'actionLabel'],
-  ['content.schedule', 'cleared', 'heading', 'lead', 'note', 'emptyLabel', 'items.linkLabel'],
+  ['content.schedule', 'cleared', 'heading', 'lead', 'note'],
   ['content.steps', 'cleared', 'heading', 'lead', 'actionLabel'],
   ['content.visit', 'timing-only', 'heading', 'lead'],
   ['content.visit', 'empty-stage', 'heading', 'lead'],
@@ -94,7 +98,7 @@ for (const [section, name, ...texts] of [
   ['logos.strip', 'blank-marks', 'heading'],
   ['logos.strip', 'nonames', 'heading', 'logos.detail'],
   ['media.gallery', 'no-chosen-pictures', 'heading', 'lead'],
-  ['pricing.menu', 'cleared', 'heading', 'lead', 'note', 'items.linkLabel'],
+  ['pricing.menu', 'cleared', 'heading', 'lead', 'note'],
   ['pricing.plans', 'cleared', 'heading', 'lead', 'plans.badge'],
   ['pricing.toggle', 'cleared', 'heading', 'lead'],
   ['pricing.visits', 'empty-durations', 'heading', 'firstMinutes', 'firstTitle', 'firstPrice', 'firstNote', 'unit'],
@@ -106,8 +110,8 @@ for (const [section, name, ...texts] of [
   inCase(section, name, texts, SHOWS, 'a row without the words that make one is left out of the page, and its section with the last of them');
 
 // A heading said in two or three lines, or around a picture, is one heading on the page.
-for (const [section, ...texts] of [['hero.hand', 'after'], ['hero.sentence', 'after'], ['hero.movement', 'second', 'third']])
-  whenSet(section, texts, 'the outline reads not a heading, the page h1', 'the heading’s later words: an outline’s heading holds one text, and two would read as two titles', (set) => [set.before, set.first, set.second].some(filled));
+for (const [section, text, ...earlier] of [['hero.hand', 'after', 'before'], ['hero.sentence', 'after', 'before'], ['hero.movement', 'second', 'first'], ['hero.movement', 'third', 'first', 'second']])
+  whenSet(section, [text], 'the outline reads not a heading, the page h1', 'the heading’s later words: an outline’s heading holds one text, and two would read as two titles', (set) => earlier.some((words) => filled(set[words])));
 inCase('content.progress', 'no-heading', ['stages.title'], 'the outline reads h2, a list item, the page h4, a list item', 'under no heading a title is read as Heading 2, right where the section is Heading 1 or 2: the section’s own level would read a cleared page title as several');
 
 // Decoration and controls.
@@ -131,34 +135,55 @@ whenSet('pricing.menu', ['items.category'], SHOWS, GROUPED, grouped);
 for (const level of ['h2', 'h3']) whenSet('pricing.menu', ['items.category'], `the outline reads not a heading, a list item, the page ${level}`, GROUPED, grouped);
 moved('pricing.menu', { 'items.category': 'category container group groups item root' }, 'item', '', GROUPED, grouped);
 whenSet('pricing.menu', ['items.tags'], SHOWS, 'the page sets each badge apart, the copy keeps the commas between them', (set) => rows(set.items).some((item) => /[,،，、]/.test(String(item.tags ?? ''))));
-whenSet('pricing.menu', ['items.price'], SHOWS, 'a price that is only a dash is left out of the page', (set) => rows(set.items).some((item) => filled(item.price) && !/[\p{L}\p{N}]/u.test(String(item.price))));
+whenSet('pricing.menu', ['items.price', 'items.qualifier', 'items.unit'], SHOWS, 'a price with no figure or word in it (“£”, “–”) is left out of the page, with the words around it', (set) => rows(set.items).some((item) => filled(item.price) && !/[\p{L}\p{N}]/u.test(String(item.price))));
 // content.schedule: the same of its days; one layout lists the sessions under their class, and one has a part of its own.
 const BY_DAY = 'the page heads each day once, and an outline can’t group a list: the copy says the day with every session, not as a heading';
 const BY_CLASS = 'the layout names each class once, with its times under it, and an outline can’t read a layout or group a list';
 const SESSION = { 'items.time': 'container days item root time', 'items.title': 'container days item root title', 'items.details': 'container days details item meta root', 'items.place': 'container days item meta root', 'items.level': 'container days item root tag', 'items.format': 'container days item root tag', 'items.linkLabel': 'container days item link root' };
 const daily = (set: Settings) => set.layout !== 'classes';
-whenSet('content.schedule', ['items.day'], SHOWS, BY_DAY, () => true);
+const said = (item: Settings) => ['time', 'title', 'details', 'place', 'level', 'format'].some((key) => filled(item[key]));
+const same = (value: unknown) => String(value ?? '').trim().toLowerCase();
+/** The sessions the By class layout lists together, each with whether they share one link. */
+const classes = (set: Settings) => {
+  const groups = new Map<string, Settings[]>();
+  for (const item of rows(set.items).filter(said)) {
+    const key = JSON.stringify([item.title, item.level, item.format].map(same));
+    groups.set(key, [...(groups.get(key) ?? []), item]);
+  }
+  return [...groups.values()].map((sessions) => ({ sessions, shared: filled(sessions[0].linkLabel) && leads(sessions[0].link) && new Set(sessions.map((s) => JSON.stringify([s.linkLabel, s.link]))).size === 1 }));
+};
+const merged = (set: Settings) => classes(set).some((group) => group.sessions.length > 1);
+/** A day named on one row after another, which the page heads once, or a day by class with no session of its own. */
+const repeated = (set: Settings) => rows(set.items).some((item, i, all) => filled(item.day) && (daily(set) ? i > 0 && same(all[i - 1].day) === same(item.day) : !said(item)));
+whenSet('content.schedule', ['items.day'], SHOWS, BY_DAY, repeated);
 for (const level of ['h2', 'h3']) whenSet('content.schedule', ['items.day'], `the outline reads not a heading, a list item, the page ${level}`, BY_DAY, daily);
 moved('content.schedule', { 'items.day': 'container day days item root' }, 'item', '', BY_DAY, daily);
 whenSet('content.schedule', ['emptyLabel'], 'the outline reads not a heading, a list item, the page not a heading', 'a day with no sessions says so under its heading, where the page has no list', daily);
 moved('content.schedule', { emptyLabel: 'container days item root' }, 'item', '', 'a day with no sessions says so under its heading, where the page has no list', daily);
 moved('content.schedule', SESSION, '', 'boardSessions', LAYOUT, layout('board'));
-moved('content.schedule', { 'items.day': 'container day days item root', 'items.time': SESSION['items.time'], 'items.linkLabel': SESSION['items.linkLabel'] }, 'item', 'slot', BY_CLASS, layout('classes'));
+moved('content.schedule', { 'items.day': 'container day days item root', 'items.time': SESSION['items.time'] }, 'item', 'slot', BY_CLASS, layout('classes'));
+moved('content.schedule', { 'items.linkLabel': SESSION['items.linkLabel'] }, 'item', 'slot', BY_CLASS, both(layout('classes'), (set) => classes(set).some((group) => !group.shared)));
 moved('content.schedule', { 'items.details': SESSION['items.details'] }, 'item meta', 'slot', BY_CLASS, layout('classes'));
 moved('content.schedule', { 'items.place': SESSION['items.place'] }, 'item meta', 'details slot', BY_CLASS, layout('classes'));
-moved('content.schedule', { 'items.title': SESSION['items.title'], 'items.level': SESSION['items.level'], 'items.format': SESSION['items.format'], 'items.linkLabel': SESSION['items.linkLabel'] }, 'item', '', BY_CLASS, layout('classes'));
-whenSet('content.schedule', ['items.title', 'items.level', 'items.format', 'items.linkLabel', 'emptyLabel'], SHOWS, BY_CLASS, layout('classes'));
+moved('content.schedule', { 'items.title': SESSION['items.title'], 'items.level': SESSION['items.level'], 'items.format': SESSION['items.format'] }, 'item', '', BY_CLASS, layout('classes'));
+const sharing = both(layout('classes'), (set) => classes(set).some((group) => group.shared));
+moved('content.schedule', { 'items.linkLabel': SESSION['items.linkLabel'] }, 'item', '', BY_CLASS, sharing);
+whenSet('content.schedule', ['items.title', 'items.level', 'items.format'], SHOWS, BY_CLASS, both(layout('classes'), merged));
+whenSet('content.schedule', ['items.linkLabel'], SHOWS, 'the By class layout says a link its sessions share once', both(layout('classes'), (set) => classes(set).some((group) => group.shared && group.sessions.length > 1)));
+whenSet('content.schedule', ['emptyLabel'], SHOWS, 'the By class layout lists no day without a session', layout('classes'));
 for (const level of ['h2', 'h3']) whenSet('content.schedule', ['items.title'], `the outline reads not a heading, a list item, the page ${level}`, BY_CLASS, layout('classes'));
-whenSet('content.schedule', ['items.linkLabel'], 'the outline reads not a heading, a list item, a link, the page not a heading, a link', BY_CLASS, layout('classes'));
+whenSet('content.schedule', ['items.linkLabel'], 'the outline reads not a heading, a list item, a link, the page not a heading, a link', BY_CLASS, sharing);
 for (const later of ['items.title', 'actionLabel']) whenSet('content.schedule', ['items.day'], `the outline reads it before ${later}, the page after`, BY_CLASS, layout('classes'));
 moved('content.schedule', { actionLabel: 'action container root' }, '', 'intro', 'by class, a phone has the way to ask above the list, and the page has it there first', layout('classes'));
-whenSet('pricing.pass', ['total', 'firstMany'], SHOWS, 'the page counts the classes in one text, “10 classes”; of a mix it counts each kind, which an outline can’t work out', (set) => !filled(set.secondOne) && !filled(set.secondMany));
+whenSet('pricing.pass', ['total', 'firstMany', 'firstOne'], SHOWS, 'the page counts the classes in one text, “10 classes”; of a mix it counts each kind, which an outline can’t work out', (set) => !filled(set.secondOne) && !filled(set.secondMany));
 whenSet('pricing.toggle', ['monthlyLabel'], MISSES, 'a period left unnamed is Monthly, in the outline’s own words', (set) => !filled(set.monthlyLabel));
 whenSet('pricing.toggle', ['annualLabel'], MISSES, 'a period left unnamed is Annual, in the outline’s own words', (set) => !filled(set.annualLabel));
 whenSet('pricing.pass', ['question'], SHOWS, 'the question stands over a choice, which a fixed mix and a pass of one kind of class do not offer', (set) => set.mix === 'fixed' || !(filled(set.secondOne) || filled(set.secondMany)) || Number(set.secondCost) > Number(set.total));
 inCase('pricing.pass', 'largest-choice', ['question'], MISSES, 'with no question the choice is named by the kind of class');
 whenSet('pricing.visits', ['unit'], SHOWS, 'a length typed with its own unit leaves out the shared word', (set) => worded(set.firstMinutes) || worded(set.nextMinutes));
-inCase('pricing.visits', 'hours', ['unit'], 'the outline reads it 2 times, the page shows it 1', 'a length typed with its own unit leaves out the shared word');
+inCase('pricing.visits', 'zero-length', ['firstMinutes', 'firstTitle', 'firstPrice', 'firstNote'], SHOWS, 'a visit of no length is left out of the page, and an outline can’t read a length');
+for (const name of ['hours', 'zero-length']) inCase('pricing.visits', name, ['unit'], 'the outline reads it 2 times, the page shows it 1', 'a length typed with its own unit leaves out the shared word');
+inCase('pricing.visits', 'zero-length', ['unit'], 'the outline reads it before nextMinutes, the page after', 'a visit of no length is left out of the page, and an outline can’t read a length');
 inCase('pricing.visits', 'hours', ['unit'], 'the outline reads it before firstTitle, the page after', 'a length typed with its own unit leaves out the shared word');
 
 // A picture that opens larger is a link on the page: the copy has nothing larger to open.
@@ -172,7 +197,7 @@ whenSet('team.grid', ['people.bio'], 'the outline reads it before focusLabel, th
 
 // tabs.showcase: the row of tabs stands over the panels, and a single panel has no row.
 whenSet('tabs.showcase', ['tabs.heading'], 'the outline reads it before tabs.label, the page after', 'every tab’s name comes before the first panel on the page; the copy reads each name with its own panel', () => true);
-whenSet('tabs.showcase', ['tabs.label'], SHOWS, 'one tab alone is a panel with no row of tabs', () => true);
+whenSet('tabs.showcase', ['tabs.label'], SHOWS, 'one tab alone is a panel with no row of tabs', (set) => rows(set.tabs).filter((tab) => filled(tab.heading) || rows(tab.copy).some((block) => rows(block.spans).some((span) => filled(span.text))) || shows(tab.image) || (filled(tab.actionLabel) && leads(tab.actionLink))).length === 1);
 inCase('tabs.showcase', 'one-no-heading', ['tabs.label'], 'the outline reads not a heading, the page h3', 'one tab alone with no heading is headed by its name');
 inCase('tabs.showcase', 'one-no-heading', ['tabs.label'], 'the outline puts it in container, list, root, widget, the page in container, panelCopy, panelHeading, panels, root, widget', 'one tab alone with no heading is headed by its name');
 whenSet('tabs.showcase', ['tabs.label'], MISSES, 'a tab with no name takes its heading or its number', (set) => rows(set.tabs).some((tab) => !filled(tab.label)));
@@ -185,12 +210,14 @@ moved('content.visit', VISIT, '', 'mirrorPanel telling', LAYOUT, layout('mirror'
 moved('content.visit', { ...VISIT, ...VISIT_LABELS }, '', 'mat telling', LAYOUT, layout('mat'));
 whenSet('content.visit', ['steps.when'], SHOWS, 'the mirror says a time once for the stages that share it', layout('mirror'));
 
+/** The visit card, which holds the facts, the other way to ask and the actions beside the words. */
+const carded = both(layout('default'), (set) => factual(set) || (filled(set.altLabel) && leads(set.altLink)));
 moved('cta.banner', { eyebrow: 'container content eyebrow panel root', heading: 'container content heading panel root', lead: 'container content lead panel root', primaryLabel: 'action actions container content panel root', secondaryLabel: 'actions container content link panel root' }, '', 'phoneCopy', LAYOUT, layout('phone'));
 moved('cta.banner', { 'facts.label': 'container details fact facts panel root', altNote: 'alt container details panel root', altLabel: 'alt container details panel root' }, '', 'phoneDetails', LAYOUT, layout('phone'));
-moved('cta.banner', { primaryLabel: 'action actions container content panel root', secondaryLabel: 'actions container content link panel root' }, 'content', 'details', 'the visit card holds the actions while it holds the facts, and an outline can’t read a layout', both(layout('default'), factual));
-whenSet('cta.banner', ['primaryLabel'], 'the outline reads it before facts.label, the page after', 'the visit card holds the actions while it holds the facts, and an outline can’t read a layout', both(layout('default'), factual));
+moved('cta.banner', { primaryLabel: 'action actions container content panel root', secondaryLabel: 'actions container content link panel root' }, 'content', 'details', 'the visit card holds the actions while it holds the facts, and an outline can’t read a layout', carded);
+whenSet('cta.banner', ['primaryLabel'], 'the outline reads it before facts.label, the page after', 'the visit card holds the actions while it holds the facts, and an outline can’t read a layout', carded);
 
-moved('hero.split', { eyebrow: 'container content eyebrow root', heading: 'container content heading root', lead: 'container content lead root' }, 'content', 'card plateCopy', LAYOUT, both(layout('plate'), pictured, factual));
+moved('hero.split', { eyebrow: 'container content eyebrow root', heading: 'container content heading root', lead: 'container content lead root' }, 'content', 'card plateCopy', LAYOUT, both(layout('plate'), pictured, factual, (set) => typeof set.facts !== 'string' || set.facts === 'card'));
 moved('hero.split', { lead: 'container content lead root' }, 'content', '', LAYOUT, both(layout('headline'), pictured));
 moved('hero.split', { 'facts.label': 'card container fact facts root' }, 'card', '', 'the facts stand under the picture as its caption, and an outline can’t read that choice', (set) => set.facts === 'caption');
 

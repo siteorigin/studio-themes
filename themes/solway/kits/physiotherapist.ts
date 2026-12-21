@@ -8,7 +8,8 @@
  * through a reference field, so Practitioners is declared first). A third, Fees, has no pages: Home and the Fees page
  * both list it, so a visit renamed or repriced there changes on both, and no other wording names a fee. Two things are
  * the owner's to keep in step: each Services entry holds the length and fee of its own first and later visits, since
- * services can differ, and Home's “Your first 45 minutes”, First appointment and the FAQs say how long a visit takes.
+ * services can differ, with the lengths again in words for its card and, for two of them, in its text; and Home's “Your
+ * first 45 minutes”, First appointment and the FAQs say how long a visit takes.
  * The practice's facts (address, hours, phone, the fee rows) are written once below, so the kit starts in agreement.
  * The business, people, address and numbers are fictional (01632 960 numbers and .example are reserved).
  */
@@ -342,7 +343,7 @@ const services: KitCollection = {
     // The fields Solway's service layouts read (collections/README.md). The fee is the practice's own text.
     fields: {
       suits: { type: 'string', label: 'Who it suits', default: '' },
-      duration: { type: 'string', label: 'Appointment length', default: '' },
+      duration: { type: 'string', label: 'Appointment length', default: '', description: 'In words, for the service’s card. Keep it in step with the first and later visits below.' },
       format: { type: 'string', label: 'Format', default: '' },
       location: { type: 'string', label: 'Where', default: '' },
       practitioner: {

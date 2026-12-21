@@ -20,11 +20,13 @@ import type { ComponentDefinition, InstanceNode, OutlineNode, ProjectState } fro
 import type { ThemePack } from '@catalogue/pack';
 import { documentMarkdown } from '@generator/llms';
 import { THEMES } from '../themes/index';
+import { createStarterState } from '@catalogue/starters';
 import { packOf } from '../shared/release';
 import { keptReleases, listThemes, registerPacks } from '@catalogue/index';
 import {
   asPublished,
   differences,
+  fieldOf,
   findingLine,
   outlineFindings,
   outlineProject,
@@ -235,7 +237,8 @@ const has = (value: unknown) => typeof value === 'string' && value.trim() !== ''
 function settingsOf(project: OutlineProject, component: string, name: string): Settings {
   const page = project.state.pages[project.cases.find((c) => c.component === component && c.name === name)!.pageId];
   const node = page.nodes[page.rootIds[0]] as { props: Settings; variants?: Settings };
-  return { ...node.props, ...node.variants };
+  // `$props` keeps a property a variant shares its name with.
+  return { ...node.props, ...node.variants, $props: node.props };
 }
 
 /** The line `f` is accepted as: its own, or its section's for every case set as its case in `project` is. */
@@ -359,6 +362,29 @@ describe('section outlines read as their sections render', () => {
     const lines = theme === 'cruet' ? (await outlineFindings(theme, project)).map(findingLine) : await check(theme, project);
     const cleared = Object.keys(SOLWAY_CLEARED).filter((line) => line.startsWith(`${theme} / ${id} / `));
     expect(lines.sort()).toEqual(cleared.sort());
+  });
+
+  it('reads a blog’s cards as the page draws them, on a site that has entries', async () => {
+    // The project above has no entries, so its blog sections draw none. This one is a kit's, each section on a page alone.
+    const pack = packs.get('solway')!;
+    const state = createStarterState('solway-salon', 'Mill Yard', false, pack.id);
+    const project: OutlineProject = { state, cases: [] };
+    const everything = { showDate: true, showAuthor: true, showCategories: true, showExcerpt: true, archiveLabel: 'All notes', archiveLink: { type: 'url', target: 'https://example.com/notes' } };
+    for (const component of ['blog.posts', 'blog.featured']) {
+      const page = Object.values(state.pages).find((p) => Object.values(p.nodes).some((n) => n.kind === 'instance' && n.definitionId === `solway.${component}`))!;
+      const node = Object.values(page.nodes).find((n): n is InstanceNode => n.kind === 'instance' && n.definitionId === `solway.${component}`)!;
+      for (const [name, props] of Object.entries({ titled: { heading: 'From the chair' }, untitled: { heading: '' } })) {
+        const pageId = `${component.replace('.', '')}${name}`;
+        state.pages[pageId] = { ...structuredClone(page), id: pageId, route: `/${pageId}/`, rootIds: [node.id], nodes: { [node.id]: { ...structuredClone(node), props: { ...node.props, ...everything, ...props } } } };
+        state.site.pageOrder.push(pageId);
+        project.cases.push({ component, name, pageId });
+        const read = new Set(outlineReads(state, pageId)!.map((r) => fieldOf(r.key)));
+        expect([...read], name).toEqual(expect.arrayContaining(['items.category', 'items.title', 'items.dateLabel', 'items.byline', 'items.excerpt']));
+      }
+    }
+    // The whole card is the page's link; the copy links its title.
+    const findings = (await outlineFindings('solway', project)).filter((f) => !/^items\.(category|dateLabel|byline|excerpt): the outline reads (not a heading.*), the page \2, a link$/.test(f.problem));
+    expect(findings.map(findingLine)).toEqual([]);
   });
 
   it('says when the outline reads the same words more often than the page shows them', () => {

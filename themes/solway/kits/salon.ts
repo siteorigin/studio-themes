@@ -5,10 +5,10 @@
  * prices both list. Two places on Home hold their own words for it: the four lengths of hair that open the page name
  * their prices, and the three kinds of service under them the range of times each takes.
  *
- * The salon has no booking provider connected, so the action everywhere is a request ("Request an appointment"): the
- * Book page sends an enquiry to a form service and carries the phone number and email beside it. Where an owner
- * connects a booking provider, its address goes in the header's action, the hero's primary link and the menu rows'
- * booking links, and the label can change with it.
+ * The salon has no booking provider connected, so the action everywhere is a request ("Request an appointment"). The
+ * Book page's form asks for one once the owner connects a form service; until then it gives the phone number and email
+ * and what to say. Where an owner connects a booking provider, its address goes in the header's action and the hero's
+ * primary link, and the label can change with it. The menu's rows have no booking links: the Service menu holds none.
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';

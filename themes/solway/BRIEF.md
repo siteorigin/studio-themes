@@ -149,12 +149,12 @@ kit ids below.
 
 | CSV | Kit id | Business | Look and opening | Static pages | Collections (route) |
 | --- | --- | --- | --- | --- | --- |
-| 33 | `solway-therapist` | Willow Counselling | Solway default; `hero.between`, "Say as much or as little as you like." | Home `/`, Approach `/approach/`, About `/about/`, Fees and practical information `/fees/`, Contact `/contact/` | Areas of support `/support/` (4, archive + detail) |
+| 33 | `solway-therapist` | Willow Counselling | Solway default; `hero.between`, "Say as much or as little as you like." | Home `/`, First call `/first-call/`, Approach `/approach/`, About `/about/`, Fees and practical information `/fees/`, Contact `/contact/` | Areas of support `/support/` (4, archive + detail) |
 | 34 | `solway-physiotherapist` | Move Well Practice | Morning Light; `hero.movement`, "Show me how you get up.", links by the action | Home `/`, About `/about/`, First appointment `/first-appointment/`, Fees `/fees/`, FAQs `/faqs/`, Location and booking `/location/` | Practitioners `/team/` (3), Services `/services/` (5, references practitioners); data-only Fees (4, feeds Home and `/fees/`) |
 | 35 | `solway-dental` | Parkside Dental | Clear Clinic; `hero.hand`, "Raise a hand, and we stop." | Home `/`, New patients `/new-patients/`, Fees `/fees/`, FAQs `/faqs/`, Location and booking `/location/` | Treatments `/treatments/` (6), Team `/team/` (3) |
 | 36 | `solway-yoga-pilates` | Open Form Studio | First Light; `hero.sentence` lying down, on dark plum, "Resting counts as joining in.", links in the middle | Home `/`, Timetable `/timetable/`, Pricing `/pricing/`, About `/about/`, FAQs `/faqs/`, Contact `/contact/`, Book `/book/` | Classes `/classes/` (5), Instructors `/instructors/` (3); data-only Sessions (8, feeds both timetables) and Passes (3) |
-| 37 | `solway-personal-trainer` | Steady Strength | Track Day; `hero.sentence` beside an object, "Strong enough for the shopping." | Home `/`, Coaching `/coaching/`, About `/about/`, Client stories `/client-stories/`, FAQs `/faqs/`, Contact `/contact/` | Programmes `/programmes/` (4) |
-| 38 | `solway-salon` | Kindred Salon | Warm Studio; `hero.looks`, "How much off?", links by the action | Home `/`, Services and prices `/services/`, First visit `/first-visit/`, Gallery `/gallery/`, Location and hours `/location/`, Book `/book/` | Stylists `/team/` (3); data-only Service menu (10, feeds Home and `/services/`) |
+| 37 | `solway-personal-trainer` | Steady Strength | Track Day; `hero.sentence` beside an object, "Strong enough for the shopping." | Home `/`, Coaching `/coaching/`, About `/about/`, Example plan `/example-plan/`, Where we train `/where-we-train/`, FAQs `/faqs/`, Contact `/contact/` | Programmes `/programmes/` (4) |
+| 38 | `solway-salon` | Kindred Salon | Warm Studio; `hero.looks`, "How much off?", links by the action | Home `/`, Services and prices `/services/`, First visit `/first-visit/`, Gallery `/gallery/`, Location and hours `/location/`, Book `/book/` | Stylists `/team/` (3), Chair notes `/notes/` (3); data-only Service menu (10, feeds Home and `/services/`) |
 
 Each kit's inner pages carry its Home's idea on:
 

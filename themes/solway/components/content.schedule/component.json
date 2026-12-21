@@ -603,45 +603,264 @@
 													]
 												},
 												{
-													"kind": "link",
+													"kind": "element",
 													"id": "link",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "linkLabel"
-													},
-													"appearance": "text",
+													"tag": "div",
 													"when": {
 														"$item": "linkLabel"
-													}
-												},
-												{
-													"kind": "element",
-													"id": "md-no-time",
-													"tag": "div",
-													"unless": {
-														"$item": "time"
 													},
 													"children": [
 														{
 															"kind": "element",
-															"id": "md-no-title",
+															"id": "md-link-time",
 															"tag": "div",
-															"unless": {
-																"$item": "title"
+															"when": {
+																"$item": "time"
 															},
 															"children": [
 																{
-																	"kind": "text",
-																	"id": "md-empty",
-																	"tag": "p",
-																	"text": {
-																		"$prop": "emptyLabel"
+																	"kind": "link",
+																	"id": "md-link-time-to",
+																	"link": {
+																		"$item": "link"
 																	},
+																	"label": {
+																		"$item": "linkLabel"
+																	},
+																	"appearance": "text"
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-link-no-time",
+															"tag": "div",
+															"unless": {
+																"$item": "time"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-link-title",
+																	"tag": "div",
+																	"when": {
+																		"$item": "title"
+																	},
+																	"children": [
+																		{
+																			"kind": "link",
+																			"id": "md-link-title-to",
+																			"link": {
+																				"$item": "link"
+																			},
+																			"label": {
+																				"$item": "linkLabel"
+																			},
+																			"appearance": "text"
+																		}
+																	]
+																},
+																{
+																	"kind": "element",
+																	"id": "md-link-no-title",
+																	"tag": "div",
 																	"unless": {
-																		"$item": "details"
-																	}
+																		"$item": "title"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-link-details",
+																			"tag": "div",
+																			"when": {
+																				"$item": "details"
+																			},
+																			"children": [
+																				{
+																					"kind": "link",
+																					"id": "md-link-details-to",
+																					"link": {
+																						"$item": "link"
+																					},
+																					"label": {
+																						"$item": "linkLabel"
+																					},
+																					"appearance": "text"
+																				}
+																			]
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-link-no-details",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "details"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-link-place",
+																					"tag": "div",
+																					"when": {
+																						"$item": "place"
+																					},
+																					"children": [
+																						{
+																							"kind": "link",
+																							"id": "md-link-place-to",
+																							"link": {
+																								"$item": "link"
+																							},
+																							"label": {
+																								"$item": "linkLabel"
+																							},
+																							"appearance": "text"
+																						}
+																					]
+																				},
+																				{
+																					"kind": "element",
+																					"id": "md-link-no-place",
+																					"tag": "div",
+																					"unless": {
+																						"$item": "place"
+																					},
+																					"children": [
+																						{
+																							"kind": "element",
+																							"id": "md-link-level",
+																							"tag": "div",
+																							"when": {
+																								"$item": "level"
+																							},
+																							"children": [
+																								{
+																									"kind": "link",
+																									"id": "md-link-level-to",
+																									"link": {
+																										"$item": "link"
+																									},
+																									"label": {
+																										"$item": "linkLabel"
+																									},
+																									"appearance": "text"
+																								}
+																							]
+																						},
+																						{
+																							"kind": "element",
+																							"id": "md-link-no-level",
+																							"tag": "div",
+																							"unless": {
+																								"$item": "level"
+																							},
+																							"children": [
+																								{
+																									"kind": "element",
+																									"id": "md-link-format",
+																									"tag": "div",
+																									"when": {
+																										"$item": "format"
+																									},
+																									"children": [
+																										{
+																											"kind": "link",
+																											"id": "md-link-format-to",
+																											"link": {
+																												"$item": "link"
+																											},
+																											"label": {
+																												"$item": "linkLabel"
+																											},
+																											"appearance": "text"
+																										}
+																									]
+																								}
+																							]
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "md-closed",
+													"tag": "div",
+													"when": {
+														"$item": "day"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-closed-no-time",
+															"tag": "div",
+															"unless": {
+																"$item": "time"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-closed-no-title",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "title"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-closed-no-details",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "details"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-closed-no-place",
+																					"tag": "div",
+																					"unless": {
+																						"$item": "place"
+																					},
+																					"children": [
+																						{
+																							"kind": "element",
+																							"id": "md-closed-no-level",
+																							"tag": "div",
+																							"unless": {
+																								"$item": "level"
+																							},
+																							"children": [
+																								{
+																									"kind": "element",
+																									"id": "md-closed-no-format",
+																									"tag": "div",
+																									"unless": {
+																										"$item": "format"
+																									},
+																									"children": [
+																										{
+																											"kind": "text",
+																											"id": "md-empty",
+																											"tag": "p",
+																											"text": {
+																												"$prop": "emptyLabel"
+																											}
+																										}
+																									]
+																								}
+																							]
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
 																}
 															]
 														}
@@ -980,7 +1199,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "447127986d6b74c71ff50c58e54c22f225d3e0c33176b26fc8d356c51935d420",
+		"implementation": "0fa37d0804408e8562c34deed09888572efe23bc60e0138c90b00807927e9fa2",
 		"refused": "groups its sessions by day or by class and lets visitors show one kind alone, which a design of your own can’t reproduce."
 	}
 }

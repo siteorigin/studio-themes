@@ -71,7 +71,7 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   and `content.schedule` name the group or the day on every row as plain words, so the heading outline has no repeated
   headings and none of the groups.
 - **What an outline can't ask.** An outline's node takes one `when` and one `unless`, and each reads whether a property
-  or an item's field has a value. They can't read a layout option, another choice, a heading level, a slot, or whether
+  or an item's field has a value. They can't read a layout option, another choice, a heading level, a number, a slot, or whether
   any row of a list shows or has a link, though `shownWhen` can read a layout, and a node can't hold two of either. An empty list can be asked about
   (`when: {"$prop": "items"}`). The smallest change upstream is a condition that compares a choice or a variant with a
   value. No upstream issue is filed yet. The cases the tests hold are listed, with their reasons, in
@@ -96,9 +96,11 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   - Solway's `cta.banner` reads its buttons before the details its default layout draws over them, `team.grid` reads the
     words an owner has turned down to names or a directory, `tabs.showcase` each tab's name with its own panel,
     `pricing.pass` its question where the mix is fixed, `pricing.toggle` both periods beside every price, and
-    `content.schedule` its sessions day by day in the layout that lists them by class. A sentence said around a picture (`hero.hand`, `hero.sentence`,
-    `hero.movement`) is one heading on the page and a heading with a line after it in the copy. A list whose rows are all
-    blank keeps its heading, and an emptied one drops it, a Heading 1 included. Each is listed in
+    `content.schedule` its sessions day by day in the layout that lists them by class. A visit typed as “0 min”
+    (`pricing.visits`) and the words around a price with no figure (`pricing.menu`) are left out of the page, and stay in
+    the copy. A sentence said around a picture (`hero.hand`, `hero.sentence`, `hero.movement`) is one heading on the page
+    and a heading with a line after it in the copy. A list whose rows are all blank keeps its heading, and an emptied one
+    drops it, a Heading 1 included. Each is listed in
     [the outline test's Solway file](../tests/helpers/solway-outlines.ts).
 - **A form's choices from a collection.** A site kit can connect a list to a collection (`listSources`), but not a form
   question's choices: the pinned [theme content reader](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/theme-content.ts#L246)

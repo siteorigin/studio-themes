@@ -210,21 +210,21 @@
 							"kind": "element",
 							"id": "tally",
 							"tag": "div",
-							"when": {
-								"$prop": "firstMany"
+							"unless": {
+								"$prop": "secondOne"
 							},
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-tally-one-kind",
+									"id": "md-tally-many",
 									"tag": "div",
-									"unless": {
-										"$prop": "secondOne"
+									"when": {
+										"$prop": "firstMany"
 									},
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-tally-words",
+											"id": "md-tally-many-only",
 											"tag": "p",
 											"unless": {
 												"$prop": "secondMany"
@@ -245,6 +245,52 @@
 													"text": {
 														"$prop": "firstMany"
 													}
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "md-tally-one",
+									"tag": "div",
+									"unless": {
+										"$prop": "firstMany"
+									},
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-tally-one-named",
+											"tag": "div",
+											"when": {
+												"$prop": "firstOne"
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-tally-one-only",
+													"tag": "p",
+													"unless": {
+														"$prop": "secondMany"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-tally-one-count",
+															"tag": "span",
+															"text": {
+																"$prop": "total"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-tally-one-kind",
+															"tag": "span",
+															"text": {
+																"$prop": "firstOne"
+															}
+														}
+													]
 												}
 											]
 										}
@@ -518,7 +564,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "f94d39eb5bfb383372bbec4b19d74717cc35080f6f8cf5ecbe37c227465e5dc8",
+		"implementation": "81d5271c6fc6119315a3d7d366df8851376351db87c43ed64b5333d4e44619ca",
 		"refused": "counts the credits left on the pass as visitors choose their mix of classes, which a design of your own can’t do."
 	}
 }

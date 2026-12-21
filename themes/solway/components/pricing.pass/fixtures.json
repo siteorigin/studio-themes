@@ -342,5 +342,13 @@
 			"tone": "opening"
 		},
 		"lang": "ar"
+	},
+	"one-name": {
+		"props": {
+			"firstOne": "class",
+			"firstMany": "",
+			"secondOne": "",
+			"secondMany": ""
+		}
 	}
 }

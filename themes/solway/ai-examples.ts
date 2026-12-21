@@ -105,7 +105,7 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       lead: 'Each service starts with a conversation, so you can see what suits you before you decide.',
       showIcons: false,
       items: [
-        { icon: 'message-circle', title: 'Individual sessions', description: 'One-to-one time to talk through what is on your mind and what you would like to change.', suits: 'Adults who want regular, private support.', person: '', duration: '50 minutes', format: 'In person or online', fee: '', linkLabel: 'Find out more', link: '/services/' },
+        { icon: 'message-circle', title: 'Individual sessions', description: 'One-to-one time to talk through what is on your mind and what you would like to change.', suits: 'Adults who want regular, private support.', person: '', duration: '50 minutes', format: 'In person or online', fee: '', linkLabel: 'Find out more', link: '/support/' },
         { icon: 'heart', title: 'Couples sessions', description: 'A calm space for two people to be heard and to find a way forward together.', suits: 'Partners who would like help talking.', person: '', duration: '60 minutes', format: 'In person', fee: '', linkLabel: '', link: '' },
         { icon: 'calendar', title: 'A first conversation', description: 'A short call to say what you are looking for and ask anything before you book.', suits: 'Anyone unsure where to start.', person: '', duration: '15 minutes', format: 'Phone or video', fee: '', linkLabel: '', link: '' }
       ]
@@ -121,7 +121,7 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       heading: 'What a visit involves',
       lead: 'Two of the ways we work with people.',
       items: [
-        { eyebrow: 'In the room', title: 'Hands-on treatment', text: 'We explain what we find, treat the area that is troubling you and show you what to do between visits.', suits: 'People with a new or long-standing ache or strain.', duration: '45 minutes', format: 'In person', fee: '', image: NO_IMAGE, side: 'auto', linkLabel: 'Request an appointment', link: '/contact/' },
+        { eyebrow: 'In the room', title: 'Hands-on treatment', text: 'We explain what we find, treat the area that is troubling you and show you what to do between visits.', suits: 'People with a new or long-standing ache or strain.', duration: '45 minutes', format: 'In person', fee: '', image: NO_IMAGE, side: 'auto', linkLabel: 'Request an appointment', link: '/location/' },
         { eyebrow: 'From home', title: 'Online follow-up', text: 'A short video call to review how things are going and adjust the plan.', suits: 'People who have already been seen and cannot travel.', duration: '30 minutes', format: 'Online', fee: '', image: NO_IMAGE, side: 'auto', linkLabel: '', link: '' }
       ]
     }

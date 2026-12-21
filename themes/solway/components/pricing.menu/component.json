@@ -695,15 +695,154 @@
 													"tag": "li",
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "category",
-															"tag": "p",
-															"text": {
-																"$item": "category"
-															},
+															"tag": "div",
 															"when": {
 																"$item": "category"
-															}
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-category-name",
+																	"tag": "div",
+																	"when": {
+																		"$item": "name"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-category-name-group",
+																			"tag": "p",
+																			"text": {
+																				"$item": "category"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "element",
+																	"id": "md-category-no-name",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "name"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-category-price",
+																			"tag": "div",
+																			"when": {
+																				"$item": "price"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-category-price-group",
+																					"tag": "p",
+																					"text": {
+																						"$item": "category"
+																					}
+																				}
+																			]
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-category-no-price",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "price"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-category-duration",
+																					"tag": "div",
+																					"when": {
+																						"$item": "duration"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-category-duration-group",
+																							"tag": "p",
+																							"text": {
+																								"$item": "category"
+																							}
+																						}
+																					]
+																				},
+																				{
+																					"kind": "element",
+																					"id": "md-category-no-duration",
+																					"tag": "div",
+																					"unless": {
+																						"$item": "duration"
+																					},
+																					"children": [
+																						{
+																							"kind": "element",
+																							"id": "md-category-tags",
+																							"tag": "div",
+																							"when": {
+																								"$item": "tags"
+																							},
+																							"children": [
+																								{
+																									"kind": "text",
+																									"id": "md-category-tags-group",
+																									"tag": "p",
+																									"text": {
+																										"$item": "category"
+																									}
+																								}
+																							]
+																						},
+																						{
+																							"kind": "element",
+																							"id": "md-category-no-tags",
+																							"tag": "div",
+																							"unless": {
+																								"$item": "tags"
+																							},
+																							"children": [
+																								{
+																									"kind": "element",
+																									"id": "md-category-described",
+																									"tag": "div",
+																									"when": {
+																										"$prop": "showDescriptions"
+																									},
+																									"children": [
+																										{
+																											"kind": "element",
+																											"id": "md-category-description",
+																											"tag": "div",
+																											"when": {
+																												"$item": "description"
+																											},
+																											"children": [
+																												{
+																													"kind": "text",
+																													"id": "md-category-description-group",
+																													"tag": "p",
+																													"text": {
+																														"$item": "category"
+																													}
+																												}
+																											]
+																										}
+																									]
+																								}
+																							]
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
 														},
 														{
 															"kind": "text",
@@ -799,18 +938,169 @@
 																	}
 																},
 																{
-																	"kind": "link",
+																	"kind": "element",
 																	"id": "book",
-																	"link": {
-																		"$item": "link"
-																	},
-																	"label": {
-																		"$item": "linkLabel"
-																	},
-																	"appearance": "text",
+																	"tag": "div",
 																	"when": {
 																		"$item": "linkLabel"
-																	}
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-book-name",
+																			"tag": "div",
+																			"when": {
+																				"$item": "name"
+																			},
+																			"children": [
+																				{
+																					"kind": "link",
+																					"id": "md-book-name-to",
+																					"link": {
+																						"$item": "link"
+																					},
+																					"label": {
+																						"$item": "linkLabel"
+																					},
+																					"appearance": "text"
+																				}
+																			]
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-book-no-name",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "name"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-book-price",
+																					"tag": "div",
+																					"when": {
+																						"$item": "price"
+																					},
+																					"children": [
+																						{
+																							"kind": "link",
+																							"id": "md-book-price-to",
+																							"link": {
+																								"$item": "link"
+																							},
+																							"label": {
+																								"$item": "linkLabel"
+																							},
+																							"appearance": "text"
+																						}
+																					]
+																				},
+																				{
+																					"kind": "element",
+																					"id": "md-book-no-price",
+																					"tag": "div",
+																					"unless": {
+																						"$item": "price"
+																					},
+																					"children": [
+																						{
+																							"kind": "element",
+																							"id": "md-book-duration",
+																							"tag": "div",
+																							"when": {
+																								"$item": "duration"
+																							},
+																							"children": [
+																								{
+																									"kind": "link",
+																									"id": "md-book-duration-to",
+																									"link": {
+																										"$item": "link"
+																									},
+																									"label": {
+																										"$item": "linkLabel"
+																									},
+																									"appearance": "text"
+																								}
+																							]
+																						},
+																						{
+																							"kind": "element",
+																							"id": "md-book-no-duration",
+																							"tag": "div",
+																							"unless": {
+																								"$item": "duration"
+																							},
+																							"children": [
+																								{
+																									"kind": "element",
+																									"id": "md-book-tags",
+																									"tag": "div",
+																									"when": {
+																										"$item": "tags"
+																									},
+																									"children": [
+																										{
+																											"kind": "link",
+																											"id": "md-book-tags-to",
+																											"link": {
+																												"$item": "link"
+																											},
+																											"label": {
+																												"$item": "linkLabel"
+																											},
+																											"appearance": "text"
+																										}
+																									]
+																								},
+																								{
+																									"kind": "element",
+																									"id": "md-book-no-tags",
+																									"tag": "div",
+																									"unless": {
+																										"$item": "tags"
+																									},
+																									"children": [
+																										{
+																											"kind": "element",
+																											"id": "md-book-described",
+																											"tag": "div",
+																											"when": {
+																												"$prop": "showDescriptions"
+																											},
+																											"children": [
+																												{
+																													"kind": "element",
+																													"id": "md-book-description",
+																													"tag": "div",
+																													"when": {
+																														"$item": "description"
+																													},
+																													"children": [
+																														{
+																															"kind": "link",
+																															"id": "md-book-description-to",
+																															"link": {
+																																"$item": "link"
+																															},
+																															"label": {
+																																"$item": "linkLabel"
+																															},
+																															"appearance": "text"
+																														}
+																													]
+																												}
+																											]
+																										}
+																									]
+																								}
+																							]
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
 																}
 															]
 														}
@@ -853,7 +1143,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "bcd6de9a24ed4fcd62fb52c90176341046e555cb9d2a84775e2af82063b8520c",
+		"implementation": "6555142994124f27051befb4145cbfe1f5f4544764f44cdb196d17dcc2779003",
 		"refused": "groups its treatments under their categories and splits their labels as it shows them, which a design of your own can’t reproduce."
 	}
 }

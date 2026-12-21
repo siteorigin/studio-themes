@@ -116,11 +116,14 @@ describe('Solway’s fees walk after a fee is revised', () => {
   });
 
   it('measures hours and minutes together, and short ways of writing either', async () => {
-    const at = async (minutes: string) => (await walk([minutes, '180']))[0].at;
     for (const [written, share] of [['1 h 30 min', 0.5], ['1h30', 0.5], ['1 hour and 30 minutes', 0.5], ['1 hour, 30', 0.5], ['45m', 0.25], ['.5 h', 0.1667], ['١٫٥ h', 0.5]] as const)
-      expect(await at(written), written).toBe(share);
+      expect((await walk([written, '180']))[0], written).toEqual({ minutes: written, word: '', line: true, at: share });
+    // The line is as long as that share.
+    expect(definition('pricing.walk').source).toContain('width: calc(100% * var(--walk-at));');
     expect(await walk(['30 to 40', '180'])).toMatchObject([{ word: ' minutes', line: false }, { line: true }]);
     expect((await walk(['0 min', '180']))[0].line).toBe(false);
+    // A slip of the keyboard has no line, and leaves the others theirs.
+    expect((await walk(['9'.repeat(400), '45'])).map((r) => r.line)).toEqual([false, true]);
   });
 
   it('reads the owner’s own word for minutes as the unit, never in place of an hour', async () => {
@@ -158,6 +161,7 @@ describe('Solway’s first and later visits after a length is revised', () => {
     // The owner's own word for minutes is read as minutes, and never makes an hour one.
     expect(await visits('60 Minuten', '1 h', { props: { unit: 'Minuten' } })).toEqual([['60 Minuten', '', 1], ['1 h', '', 1]]);
     expect(await visits('30 Minuten', '1 h', { props: { unit: 'Minuten' } })).toEqual([['30 Minuten', '', 0.5], ['1 h', '', 1]]);
+    for (const unit of ['h', 'hours']) expect(await visits('45', '1 hour', { props: { unit } })).toEqual([['45', unit, 0.75], ['1 hour', '', 1]]);
   });
 
   it('measures hours and minutes together, whichever visit is longer', async () => {
@@ -167,17 +171,22 @@ describe('Solway’s first and later visits after a length is revised', () => {
     // From a tablet up the columns are as wide as the minutes.
     const html = await draw('pricing.visits', { props: { firstMinutes: '30', nextMinutes: '1 h 30 min' } });
     expect(html).toContain('--visits-tracks: minmax(min(18rem, 45%), 30fr) minmax(min(18rem, 45%), 90fr)');
+    expect(definition('pricing.visits').source).toContain('grid-template-columns: var(--visits-tracks);');
   });
 
   it('shares the row where a length can’t be measured, or the owner asks for equal parts', async () => {
     expect(await visits('45', '30–40')).toEqual([['45', 'minutes', 1], ['30–40', 'minutes', 1]]);
     expect(await visits('45', '30 to 40')).toEqual([['45', 'minutes', 1], ['30 to 40', 'minutes', 1]]);
     expect(await visits('1.5 hrs', 'By arrangement')).toEqual([['1.5 hrs', '', 1], ['By arrangement', '', 1]]);
+    expect(await visits('30–40', '60')).toEqual([['30–40', 'minutes', 1], ['60', 'minutes', 1]]);
     expect(await visits('45', '30', { props: {}, variants: { scale: 'equal' } })).toEqual([['45', 'minutes', 1], ['30', 'minutes', 1]]);
   });
 
   it('leaves out a visit with no length, and gives the other the row', async () => {
-    for (const none of ['', '  ', '0', '٠', '0.0', '0 min', '0 hours']) expect(await visits(none, '30'), `“${none}”`).toEqual([['30', 'minutes', 1]]);
+    for (const none of ['', '  ', '0', '٠', '0.0', '0 min', '0 hours']) {
+      expect(await visits(none, '30'), `“${none}”`).toEqual([['30', 'minutes', 1]]);
+      expect(await visits('30', none), `“${none}”`).toEqual([['30', 'minutes', 1]]);
+    }
     expect(await visits('', '')).toEqual([]);
   });
 });
@@ -213,7 +222,7 @@ describe('Solway’s form before it is connected', () => {
   const fields = [{ id: 'f-1', label: 'What would you like help with?', name: 'message', type: 'textarea', required: true }];
   const PHONE = '01632 960 214';
   const EMAIL = 'hello@practice.example';
-  const form = (props: Record<string, unknown>) => draw('contact.form', { props: { fields, note: NOTE, offlinePhone: '', offlineEmail: '', ...props } });
+  const form = (props: Record<string, unknown>, variants?: Record<string, string>) => draw('contact.form', { props: { fields, note: NOTE, offlinePhone: '', offlineEmail: '', ...props }, variants });
   const times = (html: string) => html.split(NOTE).length - 1;
 
   it('says what to leave out of a message after the ways to send one', async () => {
@@ -221,9 +230,24 @@ describe('Solway’s form before it is connected', () => {
       const html = await form(way);
       expect(html).not.toContain('<form');
       expect(times(html)).toBe(1);
-      expect(html.indexOf(NOTE)).toBeGreaterThan(html.indexOf('so-form__way'));
+      for (const said of Object.values(way)) expect(html.slice(0, html.indexOf(NOTE))).toContain(said.split('@')[0]);
     }
     expect(await form({ offlinePhone: PHONE, note: '' })).not.toContain('so-form__note');
+  });
+
+  it('says it once in every layout, for a form its questions keep from sending, and while the owner edits', async () => {
+    const twins = [...fields, { ...fields[0], id: 'f-2' }];
+    const layouts = Object.keys(definition('contact.form').variantAxes!.layout.options);
+    expect(layouts).toHaveLength(4);
+    for (const layout of layouts) {
+      expect(times(await form({ offlinePhone: PHONE }, { layout })), layout).toBe(1);
+      const unsendable = await form({ endpoint: 'https://forms.example.com/f/sample', fields: twins, offlinePhone: PHONE }, { layout });
+      expect(unsendable, layout).not.toContain('<form');
+      expect(times(unsendable), layout).toBe(1);
+      const editing = await form({ offlinePhone: PHONE, so_editing: true }, { layout });
+      expect(editing, layout).toContain('<form');
+      expect(times(editing), layout).toBe(1);
+    }
   });
 
   it('leaves it to the form once that is connected, and has none with nowhere to write to', async () => {
@@ -368,7 +392,7 @@ describe('Solway’s fees, listed once for every page', () => {
     const connected = lists(state);
     for (const { page, node, prop, rows } of connected) {
       expect(node.listSources?.[prop], page).toBeDefined();
-      const said = prop === 'fees' ? ['name', 'minutes', 'price', 'description', 'tag'] : ['category', 'name', 'description', 'duration', 'qualifier', 'price'];
+      const said = prop === 'fees' ? ['name', 'minutes', 'price', 'description', 'tag'] : ['category', 'name', 'description', 'duration', 'qualifier', 'price', 'tags'];
       for (const row of rows) expect(Object.keys(row), page).toEqual(expect.arrayContaining(said));
       const pick = (r: Row) => Object.fromEntries(said.map((key) => [key, r[key] ?? '']));
       const shown = rows.map(pick);
@@ -377,12 +401,13 @@ describe('Solway’s fees, listed once for every page', () => {
       expect(own, page).toBe(node.props[prop]);
       expect(own.map(pick), page).toEqual(shown);
       const drawn = await draw(node.definitionId.replace('solway.', ''), { props: node.props, variants: node.variants as Fixture['variants'] });
-      for (const { name, price } of shown) for (const said of [name, price]) expect(drawn, page).toContain(said);
+      for (const row of shown) for (const words of Object.values(row).map(String).filter(Boolean)) expect(drawn, `${page}: ${words}`).toContain(words);
     }
   });
 
+  const plain = (state: ProjectState, pageId: string) => documentMarkdown(state, { kind: 'page', pageId }, '/').replace(/\\/g, '');
+
   it('gives the Markdown copy every price a kit lists, and every session of the timetable', () => {
-    const plain = (state: ProjectState, pageId: string) => documentMarkdown(state, { kind: 'page', pageId }, '/').replace(/\\/g, '');
     let priced = 0;
     for (const { id } of SOLWAY_PACK.siteKits!) {
       const state = site(id);
@@ -398,8 +423,11 @@ describe('Solway’s fees, listed once for every page', () => {
     const sessions = Object.values(list(studio, 'Sessions').entries);
     const timetable = plain(studio, studio.site.pageOrder.find((pageId) => studio.pages[pageId].title === 'Timetable')!);
     expect(sessions.length).toBe(8);
-    for (const { values } of sessions) for (const said of [values.classTitle, values.time, values.details]) expect(timetable).toContain(said);
-    for (const day of ['Monday', 'Saturday']) expect(timetable).toContain(day);
+    const days = (list(studio, 'Sessions').settings.fields.day as { options: Array<{ value: string; label: string }> }).options;
+    for (const { values } of sessions) {
+      const day = days.find((d) => d.value === values.day)!.label;
+      expect(timetable.replace(/\s*\n\s*/g, ' / ')).toContain([day, values.time, values.classTitle].join(' / '));
+    }
   });
 
   it('names a physiotherapist’s fees nowhere else on its pages, so no wording contradicts a revised one', () => {
@@ -413,6 +441,27 @@ describe('Solway’s fees, listed once for every page', () => {
       })
     );
     expect(elsewhere).toEqual([]);
+
+    // With every fee in the two collections that hold them revised, no page, entry, header or footer has an old one.
+    for (const name of ['Fees', 'Services'])
+      for (const entry of Object.values(list(state, name).entries))
+        for (const [key, value] of Object.entries(entry.values)) if (/£\s*\d/.test(String(value))) entry.values[key] = '£71';
+    const documents = [
+      ...state.site.pageOrder.map((pageId) => plain(state, pageId)),
+      ...Object.entries(state.collections!).flatMap(([collectionId, c]) => Object.keys(c.entries).map((entryId) => documentMarkdown(state, { kind: 'entry', collectionId, entryId }, '/')))
+    ];
+    expect(documents.join('\n').match(/£\s*\d+/g)!.filter((fee) => fee !== '£71')).toEqual([]);
+    expect(JSON.stringify(state.site)).not.toMatch(/£\s*\d/);
+  });
+
+  it('counts a pass’s classes in the owner’s word for them, on the page and in the Markdown copy', async () => {
+    const counted = async (props: Record<string, unknown>) => {
+      const html = await draw('pricing.pass', { props: { secondOne: '', secondMany: '', ...props } });
+      return [...html.matchAll(/<span class="pass__count[^>]*>([^<]*)<\/span>/g)].map((m) => m[1]);
+    };
+    expect(await counted({ total: 10, firstOne: 'class', firstMany: 'classes' })).toEqual(['10 classes']);
+    expect(await counted({ total: 1, firstOne: 'class', firstMany: 'classes' })).toEqual(['1 class']);
+    expect(await counted({ total: 10, firstOne: 'class pass', firstMany: '' })).toEqual(['10 class pass']);
   });
 });
 
@@ -460,7 +509,7 @@ describe('Solway’s first visit in the Markdown copy', () => {
     expect(noTime).not.toContain('Before we meet');
     for (const said of words) expect(noTime).toContain(said);
     const noStages = visitOf({ stage: { base: { hidden: true } } });
-    for (const said of ['Before we meet', ...words.slice(0, 2)]) expect(noStages).not.toContain(said);
+    for (const said of ['Before we meet', 'What I do', 'What you can do', ...words.slice(0, 2)]) expect(noStages).not.toContain(said);
     expect(noStages).toContain(words[2]);
     const noAction = visitOf({ action: { base: { hidden: true } } });
     expect(noAction).not.toContain('What happens on the first call?');
