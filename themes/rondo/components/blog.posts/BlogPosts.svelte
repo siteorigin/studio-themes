@@ -93,12 +93,17 @@
 	const shape = $derived(Object.hasOwn(SHAPES, layout) ? (SHAPE_CHOICES.includes(imageShape) ? imageShape : SHAPES[layout]) : '');
 	const more = $derived(showReadMore && has(readMoreLabel));
 	const sizes = (first) => (first || layout === 'prints' ? SIZES.lead : beside ? SIZES.side : layout === 'standard' ? SIZES.column : SIZES[across]);
+	/** How wide a heading's letters are at their widest in any look, in em: narrow, wide and capital. The rest are 0.6. */
+	const LETTERS = [[/[ijlfrtI1]/, 0.39], [/[mwMW]/, 0.85], [/\p{Lu}/u, 0.72]];
 	/**
-	 * The letters of a title's longest word, which its size in a narrow column is fitted to (a print's margin, a phone's half beside
-	 * a picture), so a long name is set smaller and never cut in two. A word of up to ten letters fits as it is, and Chinese,
-	 * Japanese and Korean break between letters, so neither is counted.
+	 * The width in em of a title's longest word, which its size in a narrow column is fitted to (a print's margin, a phone's half
+	 * beside a picture), so a long name is set smaller and never cut in two. Chinese, Japanese and Korean break between letters,
+	 * so they have no word to fit.
 	 */
-	const longest = (title) => Math.max(1, ...(String(title).match(/[^\s\-–—/\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303f\uff00-\uffef]+/gu) ?? []).map((word) => [...word].length).filter((letters) => letters > 10));
+	const longest = (title) => {
+		const words = String(title).match(/[^\s\-–—/\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303f\uff00-\uffef]+/gu) ?? [];
+		return Math.max(1, ...words.map((word) => [...word].reduce((width, letter) => width + (LETTERS.find(([kind]) => kind.test(letter))?.[1] ?? 0.6), 0))).toFixed(2);
+	};
 	/** The tile's index, in the label face: 01, 02 … */
 	const ordinal = (index) => String(index + 1).padStart(2, '0');
 </script>
@@ -880,7 +885,7 @@
 			grid-column: 1 / -1;
 		}
 		.posts__item:where(.posts--layout-prints *):where(:nth-child(3n + 1):not(.posts__item--bare)) {
-			--posts-room: calc((100cqi - var(--so-space-xl)) * (25 - var(--posts-picture-adjust)) / 100);
+			--posts-room: calc((100cqi - var(--so-space-xl)) * (25 - var(--posts-picture-adjust)) / 100 + var(--so-space-xl) / 2);
 		}
 		.posts__item:where(.posts--layout-prints *):where(:nth-child(3n + 3)) {
 			--posts-room: calc((100cqi - var(--so-grid-gutter)) / 2);
@@ -895,6 +900,10 @@
 			grid-template-columns: minmax(0, 1fr) calc((100% - var(--so-space-xl)) * (75 + var(--posts-picture-adjust)) / 100);
 			align-items: end;
 			gap: var(--so-space-xl);
+		}
+		/* The margin is narrow, so a name may hang halfway into the gap before its picture. */
+		.posts__title-heading:where(.posts--layout-prints .posts__item:nth-child(3n + 1):not(.posts__item--bare) *) {
+			margin-inline-end: calc(var(--so-space-xl) / -2);
 		}
 		/* The margin holds the labels and the arrow on one line; the cue's words would not fit beside them. */
 		.posts__more:where(.posts--layout-prints .posts__item:nth-child(3n + 1) .posts__head *) {
@@ -915,9 +924,8 @@
 			inset-inline: 50% calc(-1 * max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2));
 			background: var(--so-color-field, var(--so-color-brand));
 		}
-		/* A letter of a heading is about 0.6em wide at its widest looks. */
 		:where(.posts--layout-prints .posts__card) :global(.posts__title) {
-			font-size: clamp(var(--so-text-body-size), var(--posts-room) / (var(--posts-longest, 1) * 0.6), var(--so-text-h2-size));
+			font-size: clamp(var(--so-text-body-size), var(--posts-room) / var(--posts-longest, 1), var(--so-text-h2-size));
 		}
 		/* Featured first: the picture takes seven columns of twelve and the words start level with its top, one step in. */
 		.posts__card--split {
@@ -1354,7 +1362,7 @@
 			display: none;
 		}
 		:where(.posts__item--paired) :global(.posts__title) {
-			font-size: clamp(var(--so-text-body-size), (100cqi - var(--so-space-sm)) / 2 / (var(--posts-longest, 1) * 0.6), min(calc(var(--so-text-h2-size) * 0.76), 7.2cqi));
+			font-size: clamp(var(--so-text-body-size), (100cqi - var(--so-space-sm)) / 2 / var(--posts-longest, 1), min(calc(var(--so-text-h2-size) * 0.76), 7.2cqi));
 		}
 	}
 	/* On the narrowest phones the labels need the arrow's place to keep their words whole. */

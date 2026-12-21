@@ -436,6 +436,13 @@ describe('Rondo’s marks, one of them wide', () => {
       // A word of thirty-four letters fits no half of a phone at a size anyone can read.
       expect(reading.cut, where).toEqual(width < 640 ? ['Donaudampfschifffahrtsgesellschaft'] : []);
     }
+    // One word of ten wide letters in the lead's margin is fitted too: letters are measured, not counted.
+    entries.find((e) => e.slug === 'kettle-and-fold')!.title = 'Waterworks';
+    for (const { where, reading } of await readings(project, readCuts('.posts--layout-prints .posts__title'), [[768, 1024]])) {
+      expect(reading.titles, where).toContain('Waterworks');
+      expect(reading.cut, where).toEqual([]);
+      expect(reading.overflow, where).toBe(0);
+    }
     // The kits' own names fit as they are, so none is set smaller.
     for (const kit of ['branding-agency', 'freelance-designer']) {
       const own = starterProject('rondo', kit as StarterId);
