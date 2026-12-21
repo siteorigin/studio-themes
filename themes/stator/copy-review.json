@@ -1,0 +1,19 @@
+{
+	"block.signup": {
+		"source": "626849d4868fc31542234bf48166f95a5219854721ffbcb1a640567e576ee4e0",
+		"reviewed": {
+			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it or by the words of its button."
+		}
+	},
+	"contact.form": {
+		"source": "14eee2606d7472fc5c7e0419c5b711816b971725b5a5e54f102d11dc8bab32bb",
+		"reviewed": {
+			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it or by the words of its button. With supporting copy, it also decides how the two stand together.",
+			"contacts.label": "The value decides which rows show. The label is only shown.",
+			"contacts.value": "Rows with no value are left out and the rest repeat in order. The first value is offered again where the form cannot send and no other address is set. With no form, another address that says the same is left out. The link has its own field, so the words are only shown.",
+			"insteadText": "Only ever the words before the other address to write to. The address and its link have their own fields.",
+			"firstHeading": "Only ever the words over the first group of questions, which name the group. The questions’ keys never read them.",
+			"secondHeading": "Only ever the words over the second group of questions, which name the group. The questions’ keys never read them."
+		}
+	}
+}
