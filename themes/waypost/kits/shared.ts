@@ -58,8 +58,9 @@ export const planList = (label: string) => {
 
 /**
  * A listing collection's card facts, each called what the collection means by it (`names`, in order), then the label a
- * card shows over each. Every entry reads its labels from the fields' defaults, so a card list newly connected to the
- * collection says Length over a tour's hours, and the owner changes the word for every entry in one place.
+ * card shows over each. An entry that writes no label of its own reads the field's default, so a card list newly connected
+ * to the collection says Length over a tour's hours, and changing that default changes the word on every such entry. A
+ * label written on a card list itself, as the kits' own lists write theirs, stands over either.
  */
 function cardFacts(names: FactNames): NonNullable<Fields> {
   const slots = [1, 2, 3, 4] as const;
@@ -70,7 +71,7 @@ function cardFacts(names: FactNames): NonNullable<Fields> {
       text(`Label for ${names[n - 1] ?? `card fact ${n}`}`, {
         default: names[n - 1] ?? '',
         group: 'Card labels',
-        description: 'The word a card shows over this fact. Its default, in the collection’s settings, is every entry’s.'
+        description: 'The word over this fact on cards whose section writes no label. Entries that leave it alone share its default, in the collection’s settings.'
       })
     ])
   ]) as NonNullable<Fields>;
@@ -137,6 +138,12 @@ export function contactFields(phone: string, email: string): NonNullable<Fields>
     email: text('Email', { default: email, description: 'The address the page’s closing band links to. Leave empty to show none.' })
   };
 }
+
+/**
+ * The facts Studio lists for an entry (its Content summary, an index of its own): the first three it lists without being
+ * told, named so that an entry still short of facts never lists its card labels as facts of its own.
+ */
+export const RECORD_FACTS = ['kicker', 'fact1', 'fact2'];
 
 /** How a card list's fields read an entry of a listing collection. */
 export const CARD_FIELDS = {

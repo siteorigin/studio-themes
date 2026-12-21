@@ -126,12 +126,9 @@ export const WAYPOST_EXAMPLES: AiExample[] = [
       lead: 'Each room has its own page with its facts and pictures.',
       columns: '2',
       cardCue: 'View the room',
-      factLabel1: 'Sleeps',
-      factLabel2: 'Bed',
-      factLabel3: 'Size',
       items: [
-        { id: 'room-1', image: NO_IMAGE, title: 'Valley Room', kicker: 'First floor', summary: 'A calm double with a window seat over the river.', fact1: '2 adults', fact2: 'King', fact3: '28 m²', price: 'From £165 a night', priceNote: 'Rate supplied by the hotel', status: '', link: '/rooms/valley-room/' },
-        { id: 'room-2', image: NO_IMAGE, title: 'Garden Room', kicker: 'Ground floor', summary: 'A step-free room with its own door to the garden.', fact1: '2 adults', fact2: 'Twin or super-king', fact3: '24 m²', price: '', priceNote: '', status: '', link: '/rooms/garden-room/' }
+        { id: 'room-1', image: NO_IMAGE, title: 'Valley Room', kicker: 'First floor', summary: 'A calm double with a window seat over the river.', fact1: '2 adults', fact2: 'King', fact3: '28 m²', factLabel1: 'Sleeps', factLabel2: 'Bed', factLabel3: 'Size', price: 'From £165 a night', priceNote: 'Rate supplied by the hotel', status: '', link: '/rooms/valley-room/' },
+        { id: 'room-2', image: NO_IMAGE, title: 'Garden Room', kicker: 'Ground floor', summary: 'A step-free room with its own door to the garden.', fact1: '2 adults', fact2: 'Twin or super-king', fact3: '24 m²', factLabel1: 'Sleeps', factLabel2: 'Bed', factLabel3: 'Size', price: '', priceNote: '', status: '', link: '/rooms/garden-room/' }
       ]
     }
   },
@@ -147,13 +144,9 @@ export const WAYPOST_EXAMPLES: AiExample[] = [
       lead: 'Guide prices are set by the owner and the agent.',
       columns: '3',
       cardCue: 'View the property',
-      factLabel1: 'Bedrooms',
-      factLabel2: 'Bathrooms',
-      factLabel3: 'Size',
-      factLabel4: 'Tenure',
       items: [
-        { id: 'property-1', image: NO_IMAGE, title: 'Quay Cottage', kicker: 'Harbour, terraced cottage', summary: 'A stone cottage on the quay.', fact1: '2', fact2: '1', fact3: '82 m²', fact4: 'Freehold', price: 'Guide price £395,000', priceNote: 'Illustrative guide price', status: 'Available', statusKind: 'open', link: '/properties/quay-cottage/' },
-        { id: 'property-2', image: NO_IMAGE, title: 'Chapel Row', kicker: 'Village, terraced house', summary: 'A bright three-bedroom terrace.', fact1: '3', fact2: '1', fact3: '110 m²', fact4: '', price: '', priceNote: '', status: 'Sold', statusKind: 'closed', link: '/properties/chapel-row/' }
+        { id: 'property-1', image: NO_IMAGE, title: 'Quay Cottage', kicker: 'Harbour, terraced cottage', summary: 'A stone cottage on the quay.', fact1: '2', fact2: '1', fact3: '82 m²', fact4: 'Freehold', factLabel1: 'Bedrooms', factLabel2: 'Bathrooms', factLabel3: 'Size', factLabel4: 'Tenure', price: 'Guide price £395,000', priceNote: 'Illustrative guide price', status: 'Available', statusKind: 'open', link: '/properties/quay-cottage/' },
+        { id: 'property-2', image: NO_IMAGE, title: 'Chapel Row', kicker: 'Village, terraced house', summary: 'A bright three-bedroom terrace.', fact1: '3', fact2: '1', fact3: '110 m²', fact4: '', factLabel1: 'Bedrooms', factLabel2: 'Bathrooms', factLabel3: 'Size', factLabel4: 'Tenure', price: '', priceNote: '', status: 'Sold', statusKind: 'closed', link: '/properties/chapel-row/' }
       ]
     }
   },

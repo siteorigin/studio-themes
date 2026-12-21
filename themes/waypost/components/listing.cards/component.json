@@ -684,25 +684,25 @@
 			"type": "string",
 			"label": "Fact 1 label",
 			"default": "",
-			"description": "The label over every card’s first fact, such as Sleeps, Length or Bedrooms, in place of the entries’ own. Empty uses the label each entry gives. A fact with no label is not shown."
+			"description": "Written here, it stands over every entry’s first fact, such as Sleeps, Length or Bedrooms, in place of the entries’ own labels. Empty uses those. A fact with no label is not shown. To leave a fact out, clear it on the entries, or choose Nothing for it where a collection fills them."
 		},
 		"factLabel2": {
 			"type": "string",
 			"label": "Fact 2 label",
 			"default": "",
-			"description": "The label over every card’s second fact, such as Bed, Pace or Bathrooms, in place of the entries’ own. Empty uses the label each entry gives."
+			"description": "Written here, it stands over every entry’s second fact, such as Bed, Pace or Bathrooms, in place of the entries’ own labels. Empty uses those."
 		},
 		"factLabel3": {
 			"type": "string",
 			"label": "Fact 3 label",
 			"default": "",
-			"description": "The label over every card’s third fact, such as Size or Start, in place of the entries’ own. Empty uses the label each entry gives."
+			"description": "Written here, it stands over every entry’s third fact, such as Size or Start, in place of the entries’ own labels. Empty uses those."
 		},
 		"factLabel4": {
 			"type": "string",
 			"label": "Fact 4 label",
 			"default": "",
-			"description": "The label over every card’s fourth fact, such as Tenure or Suits, in place of the entries’ own. Empty uses the label each entry gives. Four facts stand two by two in a card."
+			"description": "Written here, it stands over every entry’s fourth fact, such as Tenure or Suits, in place of the entries’ own labels. Empty uses those. Four facts stand two by two in a card."
 		},
 		"leadWith": {
 			"type": "enum",
@@ -822,22 +822,25 @@
 					"type": "string",
 					"label": "Fact 1",
 					"default": "",
-					"description": "The value alone, such as “2 adults” or “6 hours”. It shows under a label: the section’s Fact 1 label, or this entry’s own."
+					"description": "The value alone, such as “2 adults” or “6 hours”. It shows only under a label: this entry’s own, or the section’s for every entry."
 				},
 				"fact2": {
 					"type": "string",
 					"label": "Fact 2",
-					"default": ""
+					"default": "",
+					"description": "Shows only under a label, as Fact 1 does."
 				},
 				"fact3": {
 					"type": "string",
 					"label": "Fact 3",
-					"default": ""
+					"default": "",
+					"description": "Shows only under a label, as Fact 1 does."
 				},
 				"fact4": {
 					"type": "string",
 					"label": "Fact 4",
-					"default": ""
+					"default": "",
+					"description": "Shows only under a label, as Fact 1 does."
 				},
 				"factLabel1": {
 					"type": "string",
@@ -1408,7 +1411,10 @@
 						"price": "£58 a person",
 						"priceNote": "Illustrative price, per person",
 						"status": "Dates on request",
-						"statusKind": "stage"
+						"statusKind": "stage",
+						"factLabel1": "Length",
+						"factLabel2": "Group",
+						"factLabel3": "Included"
 					},
 					{
 						"title": "Estuary Paddle",
@@ -1418,12 +1424,12 @@
 						"fact2": "Ages 12 and over",
 						"price": "£46 a person",
 						"statusKind": "auto",
-						"priceNote": "Illustrative price, per person"
+						"priceNote": "Illustrative price, per person",
+						"factLabel1": "Length",
+						"factLabel2": "Group",
+						"factLabel3": "Included"
 					}
-				],
-				"factLabel1": "Length",
-				"factLabel2": "Group",
-				"factLabel3": "Included"
+				]
 			}
 		},
 		{
@@ -1446,7 +1452,11 @@
 						"priceNote": "Illustrative guide price",
 						"status": "Available",
 						"statusKind": "open",
-						"fact4": "Freehold"
+						"fact4": "Freehold",
+						"factLabel1": "Bedrooms",
+						"factLabel2": "Bathrooms",
+						"factLabel3": "Size",
+						"factLabel4": "Tenure"
 					},
 					{
 						"title": "Quay Cottage",
@@ -1459,13 +1469,13 @@
 						"status": "Sold",
 						"statusKind": "closed",
 						"fact3": "82 m²",
-						"fact4": "Freehold"
+						"fact4": "Freehold",
+						"factLabel1": "Bedrooms",
+						"factLabel2": "Bathrooms",
+						"factLabel3": "Size",
+						"factLabel4": "Tenure"
 					}
-				],
-				"factLabel1": "Bedrooms",
-				"factLabel2": "Bathrooms",
-				"factLabel3": "Size",
-				"factLabel4": "Tenure"
+				]
 			}
 		}
 	],

@@ -9,7 +9,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { listing, listingFields, contactFields } from './shared';
+import { listing, listingFields, contactFields, RECORD_FACTS } from './shared';
 
 const NONE = { type: 'none', target: '' };
 const NO_PICTURE = { assetId: null, alt: '' };
@@ -269,6 +269,7 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
           route: '/cottage/',
           kind: 'structured',
           pages: { detail: true, archive: false },
+          cardFields: RECORD_FACTS,
           fields: listingFields(['Sleeps', 'Bedrooms', 'Bathrooms'], {
             rule: { type: 'string', label: 'House rule', default: '', description: 'The one rule guests will remember, set large at the top of the page. With none, the name is set large instead.' },
             ruleNote: { type: 'string', label: 'Under the rule', default: '', description: 'A sentence under the house rule.' },

@@ -13,7 +13,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { entryLink, listFrom, listing, listingFields, pictureList, pictures, planList, PLAN_CARD_FIELDS, contactFields } from './shared';
+import { entryLink, listFrom, listing, listingFields, pictureList, pictures, planList, PLAN_CARD_FIELDS, contactFields, RECORD_FACTS } from './shared';
 
 const NONE = { type: 'none', target: '' };
 const NO_PICTURE = { assetId: null, alt: '' };
@@ -389,6 +389,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           route: '/homes/',
           kind: 'structured',
           pages: { detail: true, archive: false },
+          cardFields: RECORD_FACTS,
           fields: listingFields(['Bedrooms', 'Size', 'Outside'], {
             plan: { type: 'image', label: 'Plan on the card', default: { assetId: null, alt: '' }, description: 'The plan the homes list shows for this home, whole, in place of its picture.' },
             plans: planList('Floorplans'),

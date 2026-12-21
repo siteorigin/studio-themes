@@ -27,9 +27,11 @@ import type { EditOperation } from '@shared/ops';
 import type { Collection, InstanceNode, ListProp, ProjectState } from '@shared/types';
 import { fieldFitProblem, rowFieldSchemas } from '@shared/collection-rows';
 import { entryRoute } from '@shared/collections';
+import { recordFacts } from '@shared/entry-feed';
 import { THEMES } from '@themes/index';
 import { packOf } from '../shared/release';
 import { componentProject, renderCases, starterProject, type Case } from '../scripts/capture-project';
+import { outlineReads } from '../scripts/outline-check';
 
 const root = process.cwd();
 const previous = listThemes();
@@ -491,11 +493,22 @@ describe('Harbour & Hill’s asking prices', () => {
 
 describe('a new Listing cards section', () => {
   const NODE = 'n_newlisting';
-  const COLLECTIONS = { 'alder-house': 'Rooms', 'open-trail': 'Tours', 'harbour-hill': 'Properties', stonewater: 'Homes', 'seaward-cottage': 'The cottage' } as const;
-  type Kit = keyof typeof COLLECTIONS;
+  /** Each kit's collection, what it calls its card facts, in order, and one entry's as a card shows them. */
+  const KITS = {
+    'open-trail': { name: 'Tours', facts: ['Length', 'Pace', 'Start', 'Suits'], title: 'Headland Walk', values: ['6 hours', 'Moderate, 11\u00a0km', 'The harbour', 'Ten and over'] },
+    'harbour-hill': { name: 'Properties', facts: ['Bedrooms', 'Bathrooms', 'Size', 'Tenure'], title: 'Hillside Villa', values: ['4', '2', '188 m²', 'Freehold'] },
+    stonewater: { name: 'Homes', facts: ['Bedrooms', 'Size', 'Outside'], title: 'Quay Two', values: ['2', '76 m²', 'Balcony'] },
+    'alder-house': { name: 'Rooms', facts: ['Sleeps', 'Bed', 'Size'], title: 'Valley Room', values: ['2 adults', 'King', '28 m²'] },
+    'seaward-cottage': { name: 'The cottage', facts: ['Sleeps', 'Bedrooms', 'Bathrooms'], title: 'Seaward Cottage', values: ['5', '3', '1'] }
+  };
+  type Kit = keyof typeof KITS;
+  type Pair = [label: string, value: string];
+  const FACTS = [1, 2, 3, 4] as const;
   const homeOf = (s: ProjectState) => ({ kind: 'page' as const, id: s.site.homePageId });
+  const nodeOf = (s: ProjectState) => s.pages[s.site.homePageId].nodes[NODE] as InstanceNode;
   const collectionOf = (s: ProjectState, name: string) => Object.values(s.collections).find((c) => c.settings.name === name)!;
-  const set = (s: ProjectState, prop: string, value: unknown): EditOperation => ({ type: 'instance.setProp', owner: homeOf(s), nodeId: NODE, prop, value });
+  const set = (s: ProjectState, prop: string, value: unknown, item?: { itemId: string; field: string }): EditOperation => ({ type: 'instance.setProp', owner: homeOf(s), nodeId: NODE, prop, value, ...item });
+  const update = (c: Collection, title: string, values: Record<string, unknown>): EditOperation => ({ type: 'entry.update', collectionId: c.settings.id, entryId: Object.values(c.entries).find((e) => e.title === title)!.id, values });
 
   /** The kit's site with the section inserted on Home, its heading and introduction the owner's own. */
   function placed(kit: Kit): ProjectState {
@@ -507,82 +520,127 @@ describe('a new Listing cards section', () => {
     ]);
   }
 
-  /** The section's entries shown from a collection, each item field from the entry field Studio's connection picks for it. */
+  /**
+   * The section's entries shown from a collection, each item field from the entry field Studio's editor starts a
+   * connection with (`connectionFor`, CollectionListControls.tsx, private to it): the field of its own name that fits,
+   * else a card picture for a picture, the entry's page for a link and its title for the title.
+   */
   function connected(s: ProjectState, collection: Collection): ProjectState {
-    const node = s.pages[s.site.homePageId].nodes[NODE] as InstanceNode;
-    const items = s.components[node.definitionId].properties.items as ListProp;
-    const sources = rowFieldSchemas(collection);
-    const fields: Record<string, string> = { title: 'title', image: 'cardImage', link: 'entryLink' };
+    const items = s.components[nodeOf(s).definitionId].properties.items as ListProp;
+    const sources = Object.entries(rowFieldSchemas(collection));
+    const fields: Record<string, string> = {};
     for (const [name, target] of Object.entries(items.fields)) {
-      const source = sources[`field.${name}`];
-      if (source && !fieldFitProblem(source, target)) fields[name] = `field.${name}`;
+      const fits = sources.filter(([, source]) => !fieldFitProblem(source, target)).map(([field]) => field);
+      const kind = target.type === 'image' ? 'cardImage' : target.type === 'link' ? 'entryLink' : name === items.titleField ? 'title' : undefined;
+      const source = fits.find((field) => field === `field.${name}` || field === name) ?? fits.find((field) => field === kind);
+      if (source) fields[name] = source;
     }
     return edit(s, [{ type: 'instance.setListSource', owner: homeOf(s), nodeId: NODE, prop: 'items', source: { query: { collectionId: collection.settings.id }, fields } }]);
   }
 
-  /** Each card's facts, label and value, by the card's title, in the inserted section alone. */
-  async function facts(s: ProjectState): Promise<Record<string, Array<[string, string]>>> {
+  /** Each card's facts by the card's title: every label with its value, in the order the cards of `html` show them. */
+  const cardFacts = (html: string): Record<string, Pair[]> =>
+    Object.fromEntries(
+      pieces(html, 'listing__item').map((card) => {
+        const [labels, values] = [texts(card, 'listing__fact-label'), texts(card, 'listing__fact-value')];
+        expect(values).toHaveLength(labels.length);
+        return [textOf(card, 'listing__title'), labels.map((label, i): Pair => [label, values[i]])];
+      })
+    );
+
+  /** The same, in the inserted section alone, on Home as published. */
+  async function facts(s: ProjectState): Promise<Record<string, Pair[]>> {
     expect(errors(s)).toEqual([]);
     const [html] = await drawn(s, [{ name: 'home', pageId: s.site.homePageId }]);
     const own = body(html).split(/(?=<section\b)/).filter((section) => section.includes('Added by the owner'));
     expect(own).toHaveLength(1);
-    return Object.fromEntries(
-      pieces(own[0], 'listing__item').map((card) => {
-        const [labels, values] = [texts(card, 'listing__fact-label'), texts(card, 'listing__fact-value')];
-        expect(values).toHaveLength(labels.length);
-        return [textOf(card, 'listing__title'), labels.map((label, i) => [label, values[i]] as [string, string])];
-      })
-    );
+    return cardFacts(own[0]);
   }
 
-  it.each([
-    ['open-trail', 'Headland Walk', [['Length', '6 hours'], ['Pace', 'Moderate, 11\u00a0km'], ['Start', 'The harbour'], ['Suits', 'Ten and over']]],
-    ['harbour-hill', 'Hillside Villa', [['Bedrooms', '4'], ['Bathrooms', '2'], ['Size', '188 m²'], ['Tenure', 'Freehold']]],
-    ['stonewater', 'Quay Two', [['Bedrooms', '2'], ['Size', '76 m²'], ['Outside', 'Balcony']]],
-    ['alder-house', 'Valley Room', [['Sleeps', '2 adults'], ['Bed', 'King'], ['Size', '28 m²']]],
-    ['seaward-cottage', 'Seaward Cottage', [['Sleeps', '5'], ['Bedrooms', '3'], ['Bathrooms', '1']]]
-  ] as const)('connected to a collection of %s names each fact as the collection does', async (kit, title, expected) => {
+  it.each(Object.keys(KITS) as Kit[])('connected to the collection of %s names every entry’s facts as the collection does', async (kit) => {
+    const { name, facts: names, title, values } = KITS[kit];
     const s = placed(kit);
-    const collection = collectionOf(s, COLLECTIONS[kit]);
+    const collection = collectionOf(s, name);
+    // The mapping's own list of fields says the same words: Fact 2 is filled from Bathrooms.
+    expect(names.map((_, i) => collection.settings.fields![`fact${i + 1}`].label)).toEqual(names);
     const shown = await facts(connected(s, collection));
-    expect(Object.keys(shown).sort()).toEqual(Object.values(collection.entries).map((e) => e.title).sort());
-    expect(shown[title]).toEqual(expected);
-    // Every entry reads under the same labels, in the same order.
-    for (const pairs of Object.values(shown)) expect(expected.map(([label]) => label)).toEqual(expect.arrayContaining(pairs.map(([label]) => label)));
+    expect(shown).toEqual(Object.fromEntries(Object.values(collection.entries).map((e) => [e.title, names.map((label, i) => [label, e.values![`fact${i + 1}`]])])));
+    expect(shown[title]).toEqual(names.map((label, i) => [label, values[i]]));
   });
 
-  it('names its own rooms Sleeps, Bed and Size, and shows them again once it is disconnected', async () => {
+  it('names its own rooms Sleeps, Bed and Size, and shows the owner’s rooms again once it is disconnected', async () => {
     const s = placed('open-trail');
-    const rooms = await facts(s);
-    expect(rooms).toMatchObject({ 'Valley Room': [['Sleeps', '2 adults'], ['Bed', 'King'], ['Size', '28 m²']] });
-    const on = connected(s, collectionOf(s, 'Tours'));
+    expect(await facts(s)).toMatchObject({ 'Valley Room': [['Sleeps', '2 adults'], ['Bed', 'King'], ['Size', '28 m²']] });
+    const { id } = rowsOf(s, s.site.homePageId, NODE, 'items').find((item) => item.title === 'Valley Room')!;
+    const own = edit(s, [set(s, 'items', 'Floor', { itemId: id, field: 'factLabel3' }), set(s, 'items', 'First', { itemId: id, field: 'fact3' })]);
+    const rooms = await facts(own);
+    expect(rooms['Valley Room']).toEqual([['Sleeps', '2 adults'], ['Bed', 'King'], ['Floor', 'First']]);
+    const on = connected(own, collectionOf(own, 'Tours'));
+    expect(Object.keys(await facts(on))).toContain('Headland Walk');
     expect(await facts(edit(on, [{ type: 'instance.setListSource', owner: homeOf(s), nodeId: NODE, prop: 'items', source: null }]))).toEqual(rooms);
   });
 
   it('keeps a label the owner writes over the collection’s, and gives the collection’s back when it is cleared', async () => {
-    const s = connected(placed('open-trail'), collectionOf(placed('open-trail'), 'Tours'));
-    const written = edit(s, [set(s, 'factLabel1', 'Time on the path')]);
-    expect((await facts(written))['Headland Walk'].slice(0, 2)).toEqual([['Time on the path', '6 hours'], ['Pace', 'Moderate, 11\u00a0km']]);
-    expect(await facts(edit(written, [set(s, 'factLabel1', '')]))).toEqual(await facts(s));
+    const start = placed('open-trail');
+    const s = connected(start, collectionOf(start, 'Tours'));
+    const before = await facts(s);
+    const written = await facts(edit(s, [set(s, 'factLabel1', 'Time on the path')]));
+    expect(written).toEqual(Object.fromEntries(Object.entries(before).map(([title, [[, length], ...rest]]) => [title, [['Time on the path', length], ...rest]])));
+    expect(await facts(edit(edit(s, [set(s, 'factLabel1', 'Time on the path')]), [set(s, 'factLabel1', '')]))).toEqual(before);
   });
 
-  it('shows no fact of a collection that does not name it until the owner does, on the entry or the section', async () => {
+  it('shows no fact its collection does not name until the owner names it, on one entry or on the section', async () => {
     const start = placed('harbour-hill');
-    const properties = collectionOf(start, 'Properties');
-    const s = connected(start, properties);
-    const node = s.pages[s.site.homePageId].nodes[NODE] as InstanceNode;
-    const { query, fields } = node.listSources!.items;
-    const unnamed = Object.fromEntries(Object.entries(fields).filter(([name]) => !name.startsWith('factLabel')));
-    const bare = edit(s, [{ type: 'instance.setListSource', owner: homeOf(s), nodeId: NODE, prop: 'items', source: { query: { ...query }, fields: unnamed } }]);
-    expect(Object.values(await facts(bare)).flat()).toEqual([]);
+    // A collection of the owner's own: the same facts, with nothing said of what they are.
+    const unnamed = structuredClone(start);
+    const { fields } = collectionOf(unnamed, 'Properties').settings;
+    for (const n of FACTS) (fields![`factLabel${n}`] as { default: string }).default = '';
+    const s = connected(unnamed, collectionOf(unnamed, 'Properties'));
+    const none = Object.fromEntries(Object.values(collectionOf(s, 'Properties').entries).map((e) => [e.title, []]));
+    expect(await facts(s)).toEqual(none);
+    // Without the labels in its mapping, as for a collection that has no such fields, the facts stay out as well.
+    const { query, fields: map } = nodeOf(s).listSources!.items;
+    const bare = edit(start, [{ type: 'instance.setListSource', owner: homeOf(s), nodeId: NODE, prop: 'items', source: { query: { ...query }, fields: Object.fromEntries(Object.entries(map).filter(([field]) => !field.startsWith('factLabel'))) } }]);
+    expect(await facts(bare)).toEqual(none);
     expect((await facts(edit(bare, [set(s, 'factLabel2', 'Bathrooms')])))['Hillside Villa']).toEqual([['Bathrooms', '2']]);
+    // Named on one entry, that entry alone shows it.
+    expect(await facts(edit(s, [update(collectionOf(s, 'Properties'), 'Hillside Villa', { factLabel1: 'Bedrooms' })]))).toEqual({ ...none, 'Hillside Villa': [['Bedrooms', '4']] });
   });
 
-  it('never reads one entry’s fact under another entry’s label', async () => {
-    const s = placed('open-trail');
-    const added = edit(s, [{ type: 'instance.listInsert', owner: homeOf(s), nodeId: NODE, prop: 'items', item: { title: 'Night walk', fact1: '2 hours', fact2: 'Easy', factLabel2: 'Pace' } }]);
-    const shown = await facts(added);
-    expect(shown['Night walk']).toEqual([['Pace', 'Easy']]);
-    expect(shown['Valley Room']).toEqual([['Sleeps', '2 adults'], ['Bed', 'King'], ['Size', '28 m²']]);
+  it('leaves out a fact whose label one entry clears, and only there', async () => {
+    const start = placed('open-trail');
+    const s = connected(start, collectionOf(start, 'Tours'));
+    const before = await facts(s);
+    const cleared = await facts(edit(s, [update(collectionOf(s, 'Tours'), 'Headland Walk', { factLabel2: '' })]));
+    expect(cleared).toEqual({ ...before, 'Headland Walk': before['Headland Walk'].filter(([label]) => label !== 'Pace') });
+  });
+
+  it('reads the section’s label over the entries’, each entry under its own label and never another’s, in one set of columns', async () => {
+    const { state, cases } = componentProject(root, waypost, 'waypost', 'listing.cards', { only: ['mixed-labels'] });
+    const html = body((await drawn(state, cases))[0]);
+    const expected: Record<string, Pair[]> = {
+      'Headland Walk': [['Length', '6 hours'], ['Pace', 'Moderate']],
+      'Estuary Paddle': [['Length', '3 hours'], ['Effort', 'Easy'], ['Start', 'The boatyard'], ['Suits', 'Ages 12 and over']],
+      'Ridge Day': [['Length', '7 hours']]
+    };
+    expect(cardFacts(html)).toEqual(expected);
+    // Start and Suits are named by the second entry alone, and their columns are kept for every card.
+    expect(tags(html, 'section', 'listing--slots-4')).toHaveLength(1);
+    const columns = pieces(html, 'listing__item').map((card) => tags(card, 'div', 'listing__fact').map((t) => /listing__fact--(\d)/.exec(t)?.[1]));
+    expect(columns).toEqual([['1', '2'], ['1', '2', '3', '4'], ['1']]);
+    // The site's Markdown copy reads the same labels over the same facts.
+    const read = outlineReads(state, cases[0].pageId)!.filter(({ key }) => /(?:^|\.)fact/.test(key)).map(({ words }) => words);
+    expect(read).toEqual(Object.values(expected).flat(2));
+  });
+
+  it('lists an entry’s facts in Content, never the labels its cards give them', () => {
+    for (const kit of Object.keys(KITS) as Kit[]) {
+      const { state } = starterProject('waypost', kit);
+      const { name, facts: names, title, values } = KITS[kit];
+      const collection = collectionOf(state, name);
+      const entry = Object.values(collection.entries).find((e) => e.title === title)!;
+      expect(recordFacts(state, collection, entry).slice(-2), kit).toEqual([0, 1].map((i) => ({ label: names[i], value: values[i] })));
+      expect(recordFacts(state, collection, { ...entry, values: {} }), kit).toEqual([]);
+    }
   });
 });

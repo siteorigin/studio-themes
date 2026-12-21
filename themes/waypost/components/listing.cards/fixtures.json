@@ -4548,9 +4548,9 @@
 						"alt": ""
 					},
 					"line": "The kitchen opens onto the orchard.",
-					"factLabel1": "Sleeps",
-					"factLabel2": "Bed",
-					"factLabel3": "Size"
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-1",
@@ -4573,9 +4573,9 @@
 					},
 					"statusKind": "auto",
 					"fact4": "Freehold",
-					"factLabel1": "Sleeps",
-					"factLabel2": "Bed",
-					"factLabel3": "Size"
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				}
 			]
 		}
@@ -4613,9 +4613,9 @@
 						"alt": ""
 					},
 					"line": "The kitchen opens onto the orchard.",
-					"factLabel1": "Sleeps",
-					"factLabel2": "Bed",
-					"factLabel3": "Size"
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-1",
@@ -4638,9 +4638,9 @@
 					},
 					"statusKind": "auto",
 					"fact4": "Freehold",
-					"factLabel1": "Sleeps",
-					"factLabel2": "Bed",
-					"factLabel3": "Size"
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-2",
@@ -4663,9 +4663,9 @@
 					},
 					"statusKind": "closed",
 					"fact4": "Freehold",
-					"factLabel1": "Sleeps",
-					"factLabel2": "Bed",
-					"factLabel3": "Size"
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				}
 			]
 		}
@@ -4703,9 +4703,9 @@
 						"alt": ""
 					},
 					"line": "The kitchen opens onto the orchard.",
-					"factLabel1": "Sleeps",
-					"factLabel2": "Bed",
-					"factLabel3": "Size"
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-1",
@@ -4728,9 +4728,9 @@
 					},
 					"statusKind": "auto",
 					"fact4": "Freehold",
-					"factLabel1": "Sleeps",
-					"factLabel2": "Bed",
-					"factLabel3": "Size"
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-2",
@@ -4753,9 +4753,9 @@
 					},
 					"statusKind": "closed",
 					"fact4": "Freehold",
-					"factLabel1": "Sleeps",
-					"factLabel2": "Bed",
-					"factLabel3": "Size"
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-3",
@@ -4778,9 +4778,9 @@
 					},
 					"statusKind": "open",
 					"fact4": "Leasehold",
-					"factLabel1": "Sleeps",
-					"factLabel2": "Bed",
-					"factLabel3": "Size"
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				}
 			]
 		}
@@ -4818,9 +4818,9 @@
 						"alt": ""
 					},
 					"line": "The kitchen opens onto the orchard.",
-					"factLabel1": "Sleeps",
-					"factLabel2": "Bed",
-					"factLabel3": "Size"
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-1",
@@ -4843,9 +4843,9 @@
 					},
 					"statusKind": "auto",
 					"fact4": "Freehold",
-					"factLabel1": "Sleeps",
-					"factLabel2": "Bed",
-					"factLabel3": "Size"
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-2",
@@ -4868,9 +4868,9 @@
 					},
 					"statusKind": "closed",
 					"fact4": "Freehold",
-					"factLabel1": "Sleeps",
-					"factLabel2": "Bed",
-					"factLabel3": "Size"
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-3",
@@ -4893,9 +4893,9 @@
 					},
 					"statusKind": "open",
 					"fact4": "Leasehold",
-					"factLabel1": "Sleeps",
-					"factLabel2": "Bed",
-					"factLabel3": "Size"
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-4",
@@ -4918,9 +4918,9 @@
 					},
 					"statusKind": "open",
 					"fact4": "Freehold",
-					"factLabel1": "Sleeps",
-					"factLabel2": "Bed",
-					"factLabel3": "Size"
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				},
 				{
 					"id": "home-5",
@@ -4943,9 +4943,9 @@
 					},
 					"statusKind": "open",
 					"fact4": "Freehold",
-					"factLabel1": "Sleeps",
-					"factLabel2": "Bed",
-					"factLabel3": "Size"
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Bathrooms",
+					"factLabel3": "Energy rating"
 				}
 			]
 		}
@@ -6289,6 +6289,83 @@
 			],
 			"phonePicture": "beside",
 			"imageLabel": "Illustrative rendering"
+		}
+	},
+	"mixed-labels": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Labels from the section and the entries",
+			"lead": "",
+			"factLabel1": "Length",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ot-headland-1",
+						"alt": ""
+					},
+					"title": "Headland Walk",
+					"kicker": "Coast walk",
+					"summary": "",
+					"price": "",
+					"priceNote": "",
+					"status": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"fact1": "6 hours",
+					"factLabel1": "Duration",
+					"fact2": "Moderate",
+					"factLabel2": "Pace",
+					"fact3": "The harbour"
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ot-paddle-1",
+						"alt": ""
+					},
+					"title": "Estuary Paddle",
+					"kicker": "Sea kayaking",
+					"summary": "",
+					"price": "",
+					"priceNote": "",
+					"status": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"fact1": "3 hours",
+					"fact2": "Easy",
+					"factLabel2": "Effort",
+					"fact3": "The boatyard",
+					"factLabel3": "Start",
+					"fact4": "Ages 12 and over",
+					"factLabel4": "Suits"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ot-ridge-1",
+						"alt": ""
+					},
+					"title": "Ridge Day",
+					"kicker": "Hill walk",
+					"summary": "",
+					"price": "",
+					"priceNote": "",
+					"status": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"fact1": "7 hours",
+					"fact2": "Brisk",
+					"factLabel2": " ",
+					"fact4": "Fit hill walkers"
+				}
+			]
 		}
 	}
 }

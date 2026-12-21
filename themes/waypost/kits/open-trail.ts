@@ -10,7 +10,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { entryLink, listFrom, listing, listingFields, rows, contactFields } from './shared';
+import { entryLink, listFrom, listing, listingFields, rows, contactFields, RECORD_FACTS } from './shared';
 
 const NONE = { type: 'none', target: '' };
 /** The tours, named so the opening's column leads to each one's page. */
@@ -402,6 +402,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           route: '/tours/',
           kind: 'structured',
           pages: { detail: true, archive: false },
+          cardFields: RECORD_FACTS,
           fields: listingFields(['Length', 'Pace', 'Start', 'Suits'], {
             routeMap: { type: 'image', label: 'Map of the route', description: 'Its stops are numbered in the order of the itinerary.', default: { assetId: null, alt: '' } },
             itinerary: {
