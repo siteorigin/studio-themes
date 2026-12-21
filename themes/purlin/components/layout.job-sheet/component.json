@@ -97,6 +97,112 @@
 		"reference",
 		"note"
 	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "paper",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "intro",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "reference",
+									"tag": "p",
+									"text": {
+										"$prop": "reference"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "columns",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "work",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "slot",
+													"id": "md-work",
+													"slot": "work"
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "details",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "slot",
+													"id": "md-details",
+													"slot": "details"
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",

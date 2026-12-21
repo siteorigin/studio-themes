@@ -60,8 +60,42 @@ const HELD: Record<string, string[]> = {
   // Plans repeated as list items, each titled one level below the section's heading, with its own button; and pictures
   // whose captions name a work, as a link where the work has a page.
   mullion: ['pricing.plans', 'hero.split', 'intro.page'],
-  // Facts in rows, and the words the outline holds itself for a fact with no value.
-  purlin: ['block.facts'],
+  // Facts in rows. Then the lists that show nothing when emptied and whose titles move up a level when the heading is
+  // cleared, a phone number and a choice that keep their words without a link, and a comparison told without pictures.
+  purlin: [
+    'block.facts',
+    'block.callout',
+    'block.download',
+    'block.feature',
+    'block.stat',
+    'block.testimonial',
+    'contact.callout',
+    'contact.details',
+    'content.checklist',
+    'content.media',
+    'content.routes',
+    'content.steps',
+    'content.text',
+    'cta.banner',
+    'faq.list',
+    'features.alternating',
+    'features.bento',
+    'features.grid',
+    'hero.centered',
+    'hero.screenshot',
+    'layout.job-sheet',
+    'logos.strip',
+    'media.annotated',
+    'media.before-after',
+    'media.carousel',
+    'media.gallery',
+    'media.jobs',
+    'pricing.estimate',
+    'pricing.plans',
+    'stats.row',
+    'team.grid',
+    'testimonials.grid'
+  ],
   // A guide whose panels a visitor chooses, the first shown as the page opens; a block in a slot, after two buttons.
   foundation: ['media.guide', 'hero.split'],
   // The product demonstrations: a picture, a phone's screens, a terminal and a worked example, with what each says of
@@ -95,17 +129,102 @@ const HELD: Record<string, string[]> = {
   ]
 };
 
+/** The sections held whose defaults are cleared one thing at a time as well. */
+const CLEARED: [theme: string, id: string][] = [
+  ...HELD.cruet.map((id): [string, string] => ['cruet', id]),
+  ...['block.facts', 'contact.callout', 'content.checklist', 'content.steps', 'features.alternating', 'features.bento', 'features.grid', 'media.annotated', 'pricing.plans', 'team.grid'].map(
+    (id): [string, string] => ['purlin', id]
+  )
+];
+
 /** The sections held that say nothing until the owner adds pictures, so whose defaults read nothing. */
-const EMPTY_AT_FIRST = ['stator / media.gallery', 'stator / media.carousel'];
+const EMPTY_AT_FIRST = ['stator / media.gallery', 'stator / media.carousel', 'purlin / media.gallery', 'purlin / media.carousel', 'purlin / media.before-after'];
 
 /** What a case's placement sets: its properties, and the option of each variant axis it chooses. */
 type Settings = Record<string, unknown>;
+
+/** Rows kept with nothing in them, which an outline takes for a list that shows something (docs/studio-gaps.md). */
+const BLANK_ROWS = 'every row is kept with nothing in it, which an outline can’t tell from a list that shows something (docs/studio-gaps.md)';
+/** Purlin's comparison and quotes: one part around each of two things. */
+const SHARED_PART = 'one part styles it in both places, and an outline gives a part to one node';
 
 /**
  * Differences that are the design's, not the outline's, each as the line it is found as, and why. `*` for the case is
  * every case whose settings make it (`when`), and those alone: found on any other, it is a mistake in the outline.
  */
 const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => boolean }> = {
+  'purlin / hero.screenshot / * / frameTitle: the page shows it, the outline does not': {
+    why: 'the title of the window drawn around the picture is decoration, which an outline leaves out',
+    when: (set) => set.frame !== 'plain'
+  },
+  'purlin / content.media / * / caption: the outline reads it before eyebrow, the page after': {
+    why: 'a layout puts the picture last, which an outline can’t test: its caption is read where the picture first stands',
+    when: (set) => set.layout === 'media-end'
+  },
+  'purlin / content.routes / cleared / heading: the outline shows it, the page does not': BLANK_ROWS,
+  'purlin / faq.list / unfinished / items.question: the outline shows it, the page does not':
+    'its answer is an empty paragraph, which an outline takes for an answer',
+  'purlin / media.carousel / all-missing / heading: the outline shows it, the page does not': BLANK_ROWS,
+  'purlin / media.gallery / all-missing / heading: the outline shows it, the page does not': BLANK_ROWS,
+  'purlin / media.gallery / * / images.caption: the outline reads not a heading, a list item, the page not a heading, a list item, a link': {
+    why: 'a picture that opens larger links to its own file, which is no page to read',
+    when: (set) => Array.isArray(set.images) && set.images.some((i: Settings) => i.action === 'image')
+  },
+  'purlin / media.jobs / missing / items.place: the outline shows it, the page does not':
+    'the job has a place and nothing else, and an outline can’t ask for any one of several fields',
+  'purlin / pricing.plans / cleared / eyebrow: the outline shows it, the page does not': BLANK_ROWS,
+  'purlin / pricing.plans / cleared / heading: the outline shows it, the page does not': BLANK_ROWS,
+  'purlin / pricing.plans / cleared / lead: the outline shows it, the page does not': BLANK_ROWS,
+  'purlin / pricing.estimate / * / items.rate: the outline shows it, the page does not': {
+    why: 'the page writes the rate and its currency as one sum ($8.50), which the outline reads as the two fields',
+    when: () => true
+  },
+  'purlin / pricing.estimate / * / currency: the outline shows it, the page does not': {
+    why: 'the page writes the rate and its currency as one sum ($8.50), which the outline reads as the two fields',
+    when: (set) => has(set.currency)
+  },
+  'purlin / testimonials.grid / missing-quote / heading: the outline shows it, the page does not': BLANK_ROWS,
+  'purlin / testimonials.grid / missing-quote / lead: the outline shows it, the page does not': BLANK_ROWS,
+  'purlin / testimonials.grid / * / items.name: the outline puts it in container, featuredCard, grid, root, the page in container, featuredCard, grid, name, root': {
+    why: SHARED_PART,
+    when: (set) => Array.isArray(set.items) && set.items.some((i: Settings) => i.featured && has(i.name))
+  },
+  'purlin / testimonials.grid / * / items.role: the outline puts it in container, featuredCard, grid, root, the page in container, featuredCard, grid, role, root': {
+    why: SHARED_PART,
+    when: (set) => Array.isArray(set.items) && set.items.some((i: Settings) => i.featured && has(i.role))
+  },
+  'purlin / testimonials.grid / * / items.disclosure: the outline puts it in container, featuredCard, grid, root, the page in container, disclosure, featuredCard, grid, root': {
+    why: SHARED_PART,
+    when: (set) => Array.isArray(set.items) && set.items.some((i: Settings) => i.featured && has(i.disclosure))
+  },
+  'purlin / media.before-after / * / beforeLabel: the outline puts it in board, container, root, the page in board, container, label, root': {
+    why: SHARED_PART,
+    when: (set) => has(set.beforeLabel)
+  },
+  'purlin / media.before-after / * / afterLabel: the outline puts it in board, container, root, the page in board, container, label, root': {
+    why: SHARED_PART,
+    when: (set) => has(set.afterLabel)
+  },
+  'purlin / media.before-after / * / beforeNote: the outline puts it in board, container, root, the page in board, caption, container, root': {
+    why: SHARED_PART,
+    when: (set) => has(set.beforeNote)
+  },
+  'purlin / media.before-after / * / afterNote: the outline puts it in board, container, root, the page in board, caption, container, root': {
+    why: SHARED_PART,
+    when: (set) => has(set.afterNote)
+  },
+  'purlin / contact.details / * / actionLabel: the outline reads not a heading, a link, the page not a heading, a list item, a link': {
+    why: 'on the call card the action follows the first method, which an outline can’t test: it is read after the opening words',
+    when: (set) => set.layout === 'desk'
+  },
+  'purlin / contact.details / * / actionLabel: the outline puts it in action, container, content, root, the page in action, container, list, root': {
+    why: 'on the call card the action follows the first method, which an outline can’t test: it is read after the opening words',
+    when: (set) => set.layout === 'desk'
+  },
+  'purlin / contact.details / * / actionLabel: the outline reads it before items.label, the page after': {
+    why: 'on the call card the action follows the first method, which an outline can’t test: it is read after the opening words',
+    when: (set) => set.layout === 'desk'
+  },
   'broadsheet / hero.split / wide-no-image / caption: the page shows it, the outline does not':
     'the stylesheet hides the figure, its caption with it, while it holds no picture, as the outline does',
   'mullion / hero.split / pair-after-switch / detailTitle: the outline shows it, the page does not':
@@ -299,9 +418,9 @@ describe('section outlines read as their sections render', () => {
 
   // An owner clears one thing at a time: a property, a list, a field of the first row. And a section stands at another
   // heading level, with its heading and without, where a title's level is told from one written into the outline.
-  it.each(HELD.cruet)('cruet %s still reads alike with any one thing cleared, at any heading level', async (id) => {
-    const project = outlineProject(root, packs.get('cruet')!, [id], { [id]: ['default'] });
-    const def = packs.get('cruet')!.components.find((c) => c.componentId === id)!;
+  it.each(CLEARED)('%s %s still reads alike with any one thing cleared, at any heading level', async (theme, id) => {
+    const project = outlineProject(root, packs.get(theme)!, [id], { [id]: ['default'] });
+    const def = packs.get(theme)!.components.find((c) => c.componentId === id)!;
     const [first] = project.cases;
     const add = (name: string, props: (now: Record<string, unknown>) => Record<string, unknown>) => {
       const pageId = `${first.pageId}x${project.cases.length}`;
@@ -323,7 +442,7 @@ describe('section outlines read as their sections render', () => {
     add('at Heading 4', () => ({ headingLevel: 'h4' }));
     add('at Heading 4 with no heading', () => ({ headingLevel: 'h4', heading: '' }));
     expect(project.cases.length).toBeGreaterThan(6);
-    expect((await outlineFindings('cruet', project)).map(findingLine)).toEqual([]);
+    expect(await check(theme, project)).toEqual([]);
   });
 
   it('says when the outline reads the same words more often than the page shows them', () => {
@@ -352,6 +471,26 @@ describe('section outlines read as their sections render', () => {
     expect(project.cases.map((c) => c.name)).toContain(name);
     const lines = (await outlineFindings('mullion', project)).map(findingLine);
     expect(lines.filter((l) => l.startsWith(`mullion / ${id} / ${name} / ${field}: the `) && !l.includes('puts it in'))).toEqual([]);
+  });
+
+  // Sections whose layouts name other parts around the same words, held for everything but those names.
+  it.each<[string, Record<string, string>]>([
+    ['intro.page', {}],
+    ['hero.split', {}],
+    ['contact.areas', {}],
+    ['content.scope', { 'purlin / content.scope / cleared-rows / excludedHeading: the outline shows it, the page does not': BLANK_ROWS }],
+    ['tabs.showcase', { 'purlin / tabs.showcase / single-title / tabs.label: the outline shows it, the page does not': 'a tab alone that repeats its panel’s title shows it once' }]
+  ])('purlin %s reads the words the page shows, as the same headings and links, whatever its layout', async (id, known) => {
+    const project = outlineProject(root, packs.get('purlin')!, [id]);
+    const lines = (await outlineFindings('purlin', project)).map(findingLine).filter((l) => !l.includes(': the outline puts it in '));
+    expect(lines).toEqual(Object.keys(known));
+  });
+
+  it('purlin writes its prices and hours into the Markdown copy, each with its category or day', () => {
+    const project = outlineProject(root, packs.get('purlin')!, ['pricing.menu', 'content.schedule'], { 'pricing.menu': ['default'], 'content.schedule': ['default'] });
+    const [menu, hours] = project.cases.map((c) => documentMarkdown(project.state, { kind: 'page', pageId: c.pageId }, '/'));
+    expect(menu).toContain('- **Taps and sinks**\n  Replace a washer\n  From $45');
+    expect(hours).toContain('**Monday to Friday**\n   7:30–17:00');
   });
 
   it('reads the words the Markdown copy writes, in its order', () => {

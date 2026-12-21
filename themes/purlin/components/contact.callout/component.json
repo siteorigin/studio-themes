@@ -233,18 +233,39 @@
 							"tag": "div",
 							"children": [
 								{
-									"kind": "link",
+									"kind": "element",
 									"id": "phone",
-									"link": {
-										"$prop": "phoneLink"
-									},
-									"label": {
-										"$prop": "phone"
-									},
+									"tag": "div",
 									"when": {
 										"$prop": "phone"
 									},
-									"appearance": "plain"
+									"children": [
+										{
+											"kind": "link",
+											"id": "md-phone-link",
+											"link": {
+												"$prop": "phoneLink"
+											},
+											"label": {
+												"$prop": "phone"
+											},
+											"appearance": "plain",
+											"when": {
+												"$prop": "phoneLink"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-phone-text",
+											"tag": "span",
+											"text": {
+												"$prop": "phone"
+											},
+											"unless": {
+												"$prop": "phoneLink"
+											}
+										}
+									]
 								},
 								{
 									"kind": "text",

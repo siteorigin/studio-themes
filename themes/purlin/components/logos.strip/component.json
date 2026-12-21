@@ -207,15 +207,43 @@
 											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "wordmark",
-													"tag": "span",
-													"text": {
-														"$item": "name"
-													},
-													"unless": {
-														"$item": "logo"
-													}
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-name",
+															"tag": "span",
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$item": "logo"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-name-beside",
+															"tag": "span",
+															"when": {
+																"$item": "logo"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-name-shown",
+																	"tag": "span",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"when": {
+																		"$prop": "showNames"
+																	}
+																}
+															]
+														}
+													]
 												}
 											]
 										}

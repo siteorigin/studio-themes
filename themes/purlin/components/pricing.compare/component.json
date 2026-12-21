@@ -545,7 +545,11 @@
 										"field": "actionLabel"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "planOne",
+								"field": "name"
+							}
 						},
 						{
 							"kind": "element",
@@ -569,7 +573,11 @@
 										"field": "actionLabel"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "planTwo",
+								"field": "name"
+							}
 						},
 						{
 							"kind": "element",

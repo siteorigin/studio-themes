@@ -243,6 +243,184 @@
 		"items.price",
 		"items.description"
 	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-items",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-lines",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "item",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "element",
+													"id": "category",
+													"tag": "div",
+													"when": {
+														"$item": "category"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-category",
+															"tag": "h3",
+															"text": {
+																"$item": "category"
+															},
+															"when": {
+																"$prop": "heading"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "md-category-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$item": "category"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "name",
+													"tag": "p",
+													"when": {
+														"$item": "name"
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-name-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "name"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-name-text",
+															"tag": "span",
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$item": "link"
+															}
+														}
+													]
+												},
+												{
+													"kind": "text",
+													"id": "price",
+													"tag": "p",
+													"text": {
+														"$item": "price"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "description",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "badge",
+													"tag": "p",
+													"text": {
+														"$item": "tags"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							}
+						}
+					]
+				}
+			],
+			"when": {
+				"$prop": "items"
+			}
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",

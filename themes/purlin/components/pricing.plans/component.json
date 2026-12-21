@@ -352,21 +352,71 @@
 											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "name",
-													"tag": "h3",
-													"text": {
+													"tag": "div",
+													"when": {
 														"$item": "name"
 													},
-													"itemHeading": true
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-name",
+															"tag": "h3",
+															"text": {
+																"$item": "name"
+															},
+															"when": {
+																"$prop": "heading"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "md-name-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "badge",
-													"tag": "span",
-													"text": {
-														"$item": "badge"
-													}
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-badge-1",
+															"tag": "span",
+															"text": {
+																"$item": "badge"
+															},
+															"when": {
+																"$item": "name"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-badge-2",
+															"tag": "span",
+															"text": {
+																"$item": "badge"
+															},
+															"when": {
+																"$item": "price"
+															},
+															"unless": {
+																"$item": "name"
+															}
+														}
+													]
 												},
 												{
 													"kind": "text",
@@ -387,6 +437,9 @@
 															"tag": "span",
 															"text": {
 																"$item": "pricePrefix"
+															},
+															"when": {
+																"$item": "price"
 															}
 														},
 														{
@@ -403,6 +456,9 @@
 															"tag": "span",
 															"text": {
 																"$item": "period"
+															},
+															"when": {
+																"$item": "price"
 															}
 														},
 														{
@@ -455,7 +511,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "plans"
+			}
 		}
 	},
 	"parts": {

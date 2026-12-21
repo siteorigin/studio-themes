@@ -393,21 +393,71 @@
 											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "name",
-													"tag": "h3",
-													"text": {
+													"tag": "div",
+													"when": {
 														"$item": "name"
 													},
-													"itemHeading": true
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-name",
+															"tag": "h3",
+															"text": {
+																"$item": "name"
+															},
+															"when": {
+																"$prop": "heading"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "md-name-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "badge",
-													"tag": "span",
-													"text": {
-														"$item": "badge"
-													}
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-badge-1",
+															"tag": "span",
+															"text": {
+																"$item": "badge"
+															},
+															"when": {
+																"$item": "name"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-badge-2",
+															"tag": "span",
+															"text": {
+																"$item": "badge"
+															},
+															"when": {
+																"$item": "monthlyPrice"
+															},
+															"unless": {
+																"$item": "name"
+															}
+														}
+													]
 												},
 												{
 													"kind": "text",
@@ -419,89 +469,128 @@
 												},
 												{
 													"kind": "element",
-													"id": "md-monthly",
-													"tag": "p",
+													"id": "prices",
+													"tag": "div",
 													"children": [
 														{
-															"kind": "text",
-															"id": "md-monthly-price",
-															"tag": "span",
-															"text": {
+															"kind": "element",
+															"id": "md-monthly",
+															"tag": "p",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-monthly-price",
+																	"tag": "span",
+																	"text": {
+																		"$item": "monthlyPrice"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-monthly-note",
+																	"tag": "span",
+																	"text": {
+																		"$item": "monthlyNote"
+																	},
+																	"when": {
+																		"$item": "monthlyNote"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-monthly-named",
+																	"tag": "span",
+																	"unless": {
+																		"$item": "monthlyNote"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-monthly-label",
+																			"tag": "span",
+																			"text": {
+																				"$prop": "monthlyLabel"
+																			},
+																			"when": {
+																				"$prop": "monthlyLabel"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-monthly-word",
+																			"tag": "span",
+																			"text": "Monthly",
+																			"unless": {
+																				"$prop": "monthlyLabel"
+																			}
+																		}
+																	]
+																}
+															],
+															"when": {
 																"$item": "monthlyPrice"
 															}
 														},
 														{
-															"kind": "text",
-															"id": "md-monthly-note",
-															"tag": "span",
-															"text": {
-																"$item": "monthlyNote"
-															},
+															"kind": "element",
+															"id": "md-annual",
+															"tag": "p",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-annual-price",
+																	"tag": "span",
+																	"text": {
+																		"$item": "annualPrice"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-annual-note",
+																	"tag": "span",
+																	"text": {
+																		"$item": "annualNote"
+																	},
+																	"when": {
+																		"$item": "annualNote"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-annual-named",
+																	"tag": "span",
+																	"unless": {
+																		"$item": "annualNote"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-annual-label",
+																			"tag": "span",
+																			"text": {
+																				"$prop": "annualLabel"
+																			},
+																			"when": {
+																				"$prop": "annualLabel"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-annual-word",
+																			"tag": "span",
+																			"text": "Annual",
+																			"unless": {
+																				"$prop": "annualLabel"
+																			}
+																		}
+																	]
+																}
+															],
 															"when": {
-																"$item": "monthlyNote"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "md-monthly-label",
-															"tag": "span",
-															"text": {
-																"$prop": "monthlyLabel"
-															},
-															"when": {
-																"$prop": "monthlyLabel"
-															},
-															"unless": {
-																"$item": "monthlyNote"
-															}
-														}
-													],
-													"when": {
-														"$item": "monthlyPrice"
-													}
-												},
-												{
-													"kind": "element",
-													"id": "md-annual",
-													"tag": "p",
-													"children": [
-														{
-															"kind": "text",
-															"id": "md-annual-price",
-															"tag": "span",
-															"text": {
 																"$item": "annualPrice"
 															}
-														},
-														{
-															"kind": "text",
-															"id": "md-annual-note",
-															"tag": "span",
-															"text": {
-																"$item": "annualNote"
-															},
-															"when": {
-																"$item": "annualNote"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "md-annual-label",
-															"tag": "span",
-															"text": {
-																"$prop": "annualLabel"
-															},
-															"when": {
-																"$prop": "annualLabel"
-															},
-															"unless": {
-																"$item": "annualNote"
-															}
 														}
-													],
-													"when": {
-														"$item": "annualPrice"
-													}
+													]
 												},
 												{
 													"kind": "rich",
@@ -543,7 +632,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "plans"
+			}
 		}
 	},
 	"parts": {

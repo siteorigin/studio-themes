@@ -196,39 +196,208 @@
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									},
+									"tag": "div",
 									"when": {
 										"$prop": "eyebrow"
-									}
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-eyebrow-1",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											},
+											"when": {
+												"$prop": "before"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-eyebrow-other",
+											"tag": "div",
+											"unless": {
+												"$prop": "before"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-eyebrow-2",
+													"tag": "p",
+													"text": {
+														"$prop": "eyebrow"
+													},
+													"when": {
+														"$prop": "after"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-eyebrow-notes",
+													"tag": "div",
+													"when": {
+														"$prop": "afterNote"
+													},
+													"unless": {
+														"$prop": "after"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-eyebrow-3",
+															"tag": "p",
+															"text": {
+																"$prop": "eyebrow"
+															},
+															"when": {
+																"$prop": "beforeNote"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
 								},
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
+									"tag": "div",
 									"when": {
 										"$prop": "heading"
-									}
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-heading-1",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "before"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-heading-other",
+											"tag": "div",
+											"unless": {
+												"$prop": "before"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-heading-2",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$prop": "heading"
+													},
+													"when": {
+														"$prop": "after"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-heading-notes",
+													"tag": "div",
+													"when": {
+														"$prop": "afterNote"
+													},
+													"unless": {
+														"$prop": "after"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-heading-3",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$prop": "heading"
+															},
+															"when": {
+																"$prop": "beforeNote"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
 								},
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									},
+									"tag": "div",
 									"when": {
 										"$prop": "lead"
-									}
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-lead-1",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											},
+											"when": {
+												"$prop": "before"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-lead-other",
+											"tag": "div",
+											"unless": {
+												"$prop": "before"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-lead-2",
+													"tag": "p",
+													"text": {
+														"$prop": "lead"
+													},
+													"when": {
+														"$prop": "after"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-lead-notes",
+													"tag": "div",
+													"when": {
+														"$prop": "afterNote"
+													},
+													"unless": {
+														"$prop": "after"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-lead-3",
+															"tag": "p",
+															"text": {
+																"$prop": "lead"
+															},
+															"when": {
+																"$prop": "beforeNote"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
 								}
 							]
 						},
@@ -239,12 +408,15 @@
 							"children": [
 								{
 									"kind": "element",
-									"id": "first",
+									"id": "md-before",
 									"tag": "div",
+									"when": {
+										"$prop": "before"
+									},
 									"children": [
 										{
 											"kind": "text",
-											"id": "beforeLabel",
+											"id": "md-before-label",
 											"tag": "p",
 											"text": {
 												"$prop": "beforeLabel"
@@ -255,7 +427,7 @@
 										},
 										{
 											"kind": "text",
-											"id": "beforeNote",
+											"id": "md-before-note",
 											"tag": "p",
 											"text": {
 												"$prop": "beforeNote"
@@ -264,19 +436,19 @@
 												"$prop": "beforeNote"
 											}
 										}
-									],
-									"when": {
-										"$prop": "before"
-									}
+									]
 								},
 								{
 									"kind": "element",
-									"id": "second",
+									"id": "md-after",
 									"tag": "div",
+									"when": {
+										"$prop": "after"
+									},
 									"children": [
 										{
 											"kind": "text",
-											"id": "afterLabel",
+											"id": "md-after-label",
 											"tag": "p",
 											"text": {
 												"$prop": "afterLabel"
@@ -287,7 +459,7 @@
 										},
 										{
 											"kind": "text",
-											"id": "afterNote",
+											"id": "md-after-note",
 											"tag": "p",
 											"text": {
 												"$prop": "afterNote"
@@ -296,10 +468,91 @@
 												"$prop": "afterNote"
 											}
 										}
-									],
-									"when": {
-										"$prop": "after"
-									}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "md-notes",
+									"tag": "div",
+									"unless": {
+										"$prop": "before"
+									},
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-notes-no-after",
+											"tag": "div",
+											"unless": {
+												"$prop": "after"
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-notes-first",
+													"tag": "div",
+													"when": {
+														"$prop": "beforeNote"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-notes-both",
+															"tag": "div",
+															"when": {
+																"$prop": "afterNote"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-before-label-only",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "beforeLabel"
+																	},
+																	"when": {
+																		"$prop": "beforeLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-before-note-only",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "beforeNote"
+																	},
+																	"when": {
+																		"$prop": "beforeNote"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-after-label-only",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "afterLabel"
+																	},
+																	"when": {
+																		"$prop": "afterLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-after-note-only",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "afterNote"
+																	},
+																	"when": {
+																		"$prop": "afterNote"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
 								}
 							]
 						},

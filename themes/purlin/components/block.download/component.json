@@ -184,24 +184,71 @@
 											},
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "title",
-													"tag": "p",
-													"text": {
+													"tag": "div",
+													"when": {
 														"$item": "title"
-													}
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-title-file",
+															"tag": "p",
+															"text": {
+																"$item": "title"
+															},
+															"when": {
+																"$item": "file"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-title-request",
+															"tag": "p",
+															"text": {
+																"$item": "title"
+															},
+															"when": {
+																"$prop": "requestLabel"
+															},
+															"unless": {
+																"$item": "file"
+															}
+														}
+													]
 												},
 												{
 													"kind": "element",
 													"id": "tile",
-													"tag": "p",
+													"tag": "div",
+													"when": {
+														"$item": "format"
+													},
 													"children": [
 														{
 															"kind": "text",
-															"id": "md-format",
-															"tag": "span",
+															"id": "md-tile-file",
+															"tag": "p",
 															"text": {
 																"$item": "format"
+															},
+															"when": {
+																"$item": "file"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-tile-request",
+															"tag": "p",
+															"text": {
+																"$item": "format"
+															},
+															"when": {
+																"$prop": "requestLabel"
+															},
+															"unless": {
+																"$item": "file"
 															}
 														}
 													]
@@ -229,12 +276,39 @@
 													}
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "description",
-													"tag": "p",
-													"text": {
+													"tag": "div",
+													"when": {
 														"$item": "description"
-													}
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-description-file",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															},
+															"when": {
+																"$item": "file"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-description-request",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															},
+															"when": {
+																"$prop": "requestLabel"
+															},
+															"unless": {
+																"$item": "file"
+															}
+														}
+													]
 												}
 											]
 										}
@@ -247,7 +321,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "files"
+			}
 		}
 	},
 	"parts": {

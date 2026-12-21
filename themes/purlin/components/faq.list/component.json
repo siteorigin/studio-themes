@@ -300,28 +300,41 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "item",
-											"tag": "details",
+											"id": "md-answered",
+											"tag": "div",
+											"when": {
+												"$item": "question"
+											},
 											"children": [
 												{
 													"kind": "element",
-													"id": "summary",
-													"tag": "summary",
+													"id": "item",
+													"tag": "details",
 													"children": [
 														{
-															"kind": "text",
-															"id": "question",
-															"tag": "span",
+															"kind": "element",
+															"id": "summary",
+															"tag": "summary",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "question",
+																	"tag": "span",
+																	"text": {
+																		"$item": "question"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "rich",
+															"id": "answer",
 															"text": {
-																"$item": "question"
+																"$item": "answer"
 															}
 														}
-													]
-												},
-												{
-													"kind": "rich",
-													"id": "answer",
-													"text": {
+													],
+													"when": {
 														"$item": "answer"
 													}
 												}
@@ -333,7 +346,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "items"
+			}
 		}
 	},
 	"parts": {

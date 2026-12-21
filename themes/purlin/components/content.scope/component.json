@@ -201,51 +201,51 @@
 					"children": [
 						{
 							"kind": "element",
-							"id": "intro",
-							"tag": "div",
-							"children": [
-								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									},
-									"when": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									},
-									"when": {
-										"$prop": "lead"
-									}
-								}
-							]
-						},
-						{
-							"kind": "element",
 							"id": "scopeColumn",
 							"tag": "div",
 							"children": [
+								{
+									"kind": "element",
+									"id": "intro",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											},
+											"when": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											},
+											"when": {
+												"$prop": "lead"
+											}
+										}
+									]
+								},
 								{
 									"kind": "element",
 									"id": "lists",
@@ -260,16 +260,39 @@
 											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-in-heading",
-													"tag": "h3",
-													"text": {
-														"$prop": "includedHeading"
-													},
-													"itemHeading": true,
+													"kind": "element",
+													"id": "groupHeading",
+													"tag": "div",
 													"when": {
 														"$prop": "includedHeading"
-													}
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-in-heading",
+															"tag": "h3",
+															"text": {
+																"$prop": "includedHeading"
+															},
+															"itemHeading": true,
+															"when": {
+																"$prop": "heading"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-in-heading-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$prop": "includedHeading"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
 													"kind": "element",
@@ -314,16 +337,39 @@
 											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-out-heading",
-													"tag": "h3",
-													"text": {
-														"$prop": "excludedHeading"
-													},
-													"itemHeading": true,
+													"kind": "element",
+													"id": "md-out-heading-titled",
+													"tag": "div",
 													"when": {
 														"$prop": "excludedHeading"
-													}
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-out-heading",
+															"tag": "h3",
+															"text": {
+																"$prop": "excludedHeading"
+															},
+															"itemHeading": true,
+															"when": {
+																"$prop": "heading"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-out-heading-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$prop": "excludedHeading"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
 													"kind": "element",

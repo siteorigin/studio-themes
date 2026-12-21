@@ -408,18 +408,45 @@
 															}
 														},
 														{
-															"kind": "link",
+															"kind": "element",
 															"id": "link",
-															"label": {
-																"$item": "linkLabel"
-															},
-															"link": {
-																"$item": "link"
-															},
+															"tag": "div",
 															"when": {
 																"$item": "linkLabel"
 															},
-															"appearance": "text"
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-link-1",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "linkLabel"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "title"
+																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "md-link-2",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "linkLabel"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "detail"
+																	},
+																	"unless": {
+																		"$item": "title"
+																	}
+																}
+															]
 														}
 													]
 												}
@@ -442,7 +469,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "items"
+			}
 		}
 	},
 	"parts": {
