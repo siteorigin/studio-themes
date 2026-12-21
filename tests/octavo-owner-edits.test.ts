@@ -262,7 +262,8 @@ describe('Field Notes Quarterly’s Home after a change of lead', () => {
     expect(sections).toHaveLength(count);
     const [streets, rooms] = sections.slice(-2);
     const rest = ordered.slice(taken).map((e) => route(collection, e));
-    if (taken) expect(entryLinks(sections[0], routes)).toEqual(ordered.slice(0, taken).map((e) => route(collection, e)));
+    // Still there, cut to four or hidden with its seven, unless it was deleted.
+    if (count === 3) expect(entryLinks(sections[0], routes)).toEqual(ordered.slice(0, taken || 7).map((e) => route(collection, e)));
     expect(entryLinks(streets, routes)).toEqual(rest.filter((r) => topicOf(r) === 'streets').slice(0, 3));
     expect(entryLinks(rooms, routes)).toEqual(rest.filter((r) => topicOf(r) === 'rooms').slice(0, 3));
   });

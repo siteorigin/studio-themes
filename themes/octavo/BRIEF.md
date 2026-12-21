@@ -123,9 +123,9 @@ twice. Every story need not stay on Home: the topics bar, each topic's archive a
   topic keeps its section: the category is chosen by ID, and Studio's rename carries the section's choice and its
   archive link along. The section's own heading and link words are the owner's to change.
 - A topic section leaves out what Studio chose for the lists above it, whether or not visitors see all of it. A lead
-  group whose Maximum to show is below its Entries to show, or with only its Story group hidden, holds back stories no
-  one sees, and one hidden on phones alone holds them back there. Set Entries to show, or hide the whole section at
-  every size, which holds back none.
+  group with a Maximum to show (other than 0, no maximum) below its Entries to show, or with only its Story group
+  hidden, holds back stories no one sees, and one hidden on phones alone holds them back there. Set Entries to show, or
+  hide the whole section at every size, which holds back none.
 - Mara Linden's Also by leaves out the featured book by its link. Featuring another book means choosing it in both
   `book.feature` and Also by.
 - The Markdown copy lists what each section shows. An entry page's related list can name its next entry there, or be
