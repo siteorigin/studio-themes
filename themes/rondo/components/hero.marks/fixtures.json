@@ -828,6 +828,104 @@
 		},
 		"variants": { "layout": "standing" }
 	},
+	"standing-no-marks": {
+		"props": {
+			"heading": "We design brand identities.",
+			"marks": [],
+			"image": { "assetId": "@media:fs-kettle-bag", "alt": "A folded kraft bag printed with a brown K" },
+			"note": "",
+			"actionLabel": "See the work",
+			"actionLink": { "type": "url", "target": "https://example.com/work" }
+		},
+		"variants": { "layout": "standing" },
+		"overrides": { "container": { "base": { "var:pictureShare": 5 } } }
+	},
+	"standing-photo": {
+		"props": {
+			"heading": "We design brand identities.",
+			"marks": [
+				{
+					"id": "orchard",
+					"label": "Orchard Row",
+					"image": { "assetId": "@media:fs-orchard-mark", "alt": "Three houses in a row, cream on green" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "marrow",
+					"label": "Marrow Health Co-op",
+					"image": { "assetId": "@media:fs-marrow-mark", "alt": "Three overlapping circles in teal, red and violet on near-black" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "lowtide",
+					"label": "Lowtide Cycles",
+					"image": { "assetId": "@media:fs-lowtide-mark", "alt": "Half a spoked wheel over two waves, orange on navy" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "kettle",
+					"label": "Kettle & Fold",
+					"image": { "assetId": "@media:fs-kettle-mark", "alt": "An upright and two leaves forming a K, brown on kraft" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				}
+			],
+			"image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery carrier bag, paper bag and cake box carrying one brown mark" },
+			"note": "",
+			"actionLabel": "See the work",
+			"actionLink": { "type": "url", "target": "https://example.com/work" }
+		},
+		"variants": { "layout": "standing" },
+		"overrides": { "container": { "base": { "var:pictureShare": 5 } } }
+	},
+	"standing-photo-no-marks": {
+		"props": {
+			"heading": "We design brand identities.",
+			"marks": [],
+			"image": { "assetId": "@media:fs-kettle-cover", "alt": "Bakery carrier bag, paper bag and cake box carrying one brown mark" },
+			"note": "",
+			"actionLabel": "See the work",
+			"actionLink": { "type": "url", "target": "https://example.com/work" }
+		},
+		"variants": { "layout": "standing" },
+		"overrides": { "container": { "base": { "var:pictureShare": 5 } } }
+	},
+	"standing-upright-photo": {
+		"props": {
+			"heading": "We design brand identities.",
+			"marks": [
+				{
+					"id": "orchard",
+					"label": "Orchard Row",
+					"image": { "assetId": "@media:fs-orchard-mark", "alt": "Three houses in a row, cream on green" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "marrow",
+					"label": "Marrow Health Co-op",
+					"image": { "assetId": "@media:fs-marrow-mark", "alt": "Three overlapping circles in teal, red and violet on near-black" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "lowtide",
+					"label": "Lowtide Cycles",
+					"image": { "assetId": "@media:fs-lowtide-mark", "alt": "Half a spoked wheel over two waves, orange on navy" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "kettle",
+					"label": "Kettle & Fold",
+					"image": { "assetId": "@media:fs-kettle-mark", "alt": "An upright and two leaves forming a K, brown on kraft" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				}
+			],
+			"image": { "assetId": "@media:gm-pieces-tall", "alt": "A blue shopping bag printed with a green pear" },
+			"note": "",
+			"actionLabel": "See the work",
+			"actionLink": { "type": "url", "target": "https://example.com/work" }
+		},
+		"variants": { "layout": "standing" },
+		"overrides": { "container": { "base": { "var:pictureShare": 5 } } }
+	},
 	"words-only": {
 		"props": {
 			"heading": "Identity for a bakery that sells out by lunch.",

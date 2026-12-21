@@ -77,6 +77,10 @@ jobs:
       - name: Rondo service sheets in Chromium
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: SERVICE_SHEETS_REQUIRE_BROWSER=1 npx vitest run tests/rondo-service-sheets.test.ts
+      # Rondo's marks opening without its marks or its cut-out (tests/rondo-marks-opening.test.ts), in the same shell.
+      - name: Rondo marks opening in Chromium
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: MARKS_OPENING_REQUIRE_BROWSER=1 npx vitest run tests/rondo-marks-opening.test.ts
       - name: Release build without thumbnails
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run build:fast

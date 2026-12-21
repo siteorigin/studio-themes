@@ -149,7 +149,7 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "The last mark in use, large.",
+			"description": "The last mark in use, large. As the last step, a picture narrower than 3:4 is shown whole, as a cut-out needs, unless it is a JPEG. Any other picture fills the space. To show that one whole, set its Image fit to Contain.",
 			"group": "Pictures"
 		},
 		"note": {
