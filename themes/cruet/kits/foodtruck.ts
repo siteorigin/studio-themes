@@ -6,14 +6,19 @@
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { SPECIAL_FIELDS } from '../collections/special';
+import { connectItems } from './connections';
 import { choices, dark, faqs, field, footerLinks, intro, muted, privacyNotice, visitorPages, visitorTools } from './shared';
 
 const PHONE = { phone: '+1 555 0188', phoneLink: { type: 'tel', target: '+15550188' } };
 
-/** Saturday's last orders, earlier than the usual 15 minutes before closing: said on Home, on Find us and in its facts. */
+/** Saturday's last orders, earlier than the usual 15 minutes before closing: said with its stop alone, so it changes there. */
 const SATURDAY_LAST_ORDERS = '2:30 pm';
 
-/** The five stops of a usual week: days, not dates, so the schedule never shows a day that has passed. */
+/**
+ * The five stops of a usual week: days, not dates, so the schedule never shows a day that has passed. Each is an entry
+ * of the Stops collection, and the week on Home and on Find us are both that collection, so a stop that moves or is
+ * cancelled is changed once.
+ */
 export const TRUCK_STOPS = [
   { day: 'Tuesday', time: '11:30 am to 2 pm', title: 'Dockside lunch', details: 'Lunch for the offices around the harbour.', place: 'Harbour Street, east gate' },
   { day: 'Wednesday', time: '11:30 am to 2 pm', title: 'Market lunch', details: 'Beside the market stalls.', place: 'Hall Square' },
@@ -25,6 +30,10 @@ export const TRUCK_STOPS = [
 ];
 /** The week on Home: the same stops, with only the detail that changes a plan (Saturday's earlier last orders). */
 const HOME_STOPS = TRUCK_STOPS.map((stop) => ({ ...stop, details: stop.day === 'Saturday' ? `Last orders at ${SATURDAY_LAST_ORDERS}.` : '' }));
+
+/** Every stop, in the order its owner keeps the collection in. The rows each section was given wait for a disconnected list. */
+const WEEK = { collectionId: 'stops', sort: [{ field: 'entryOrder' }] };
+const STOP_FIELDS = { day: 'field.day', time: 'field.time', title: 'title', place: 'field.place' };
 
 const MENU = [
   { category: 'Wraps', name: 'Charred chicken flatbread', price: '$12', description: 'Pickled onion, herbs and garlic yoghurt.', tags: '' },
@@ -56,11 +65,11 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: the truck’s usual weekly stops, what is on the menu and how to book it.' }, (b) => [
         // 1. The week first: the page's one headline is where to find the truck, every usual stop in one screen. It
         //    is the spec's "next stop" and "upcoming schedule" in one place, so the week is never typed twice on Home.
-        b.place('content.schedule', {
+        connectItems(b, b.place('content.schedule', {
           eyebrow: '',
           heading: 'Find the truck',
           headingLevel: 'h1',
-          lead: 'Our usual week. If a stop changes, it goes on the Find us page first.',
+          lead: 'Our usual week. If a stop moves or is cancelled, we change it here first.',
           image: sampleImage('hatch-flatbread', 'A charred flatbread filled with chicken, herbs and pickled onion held out from the truck’s hatch'),
           vehicle: sampleImage('truck-side', 'The truck from the side: dark red, its hatch open under a cream awning'),
           linkLabel: 'See the menu',
@@ -71,7 +80,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           emptyActionLink: pageLink('contact'),
           actionLabel: 'Weather and changes',
           actionLink: { ...pageLink('find-us'), anchor: 'this-week' }
-        }, { variant: { layout: 'painted' } }),
+        }, { variant: { layout: 'painted' } }), WEEK, { ...STOP_FIELDS, details: 'field.homeNote' }),
         // 2. The flatbreads, and the way to the whole menu.
         b.place('pricing.menu', {
           eyebrow: 'The menu', heading: 'Flatbreads, hot off the flat-top', lead: 'These four go to every stop. We grill each one to order.',
@@ -97,7 +106,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Coming to a stop?',
           body: [
-            `Pay by card or cash at the hatch; there is no ordering ahead, and the queue moves quickly. Last orders are 15 minutes before closing, or ${SATURDAY_LAST_ORDERS} on Saturdays.`,
+            'Pay by card or cash at the hatch; there is no ordering ahead, and the queue moves quickly. Last orders are 15 minutes before closing, unless the stop says otherwise.',
             { type: 'p', spans: [{ text: 'The halloumi and falafel flatbreads and all the sides are meat-free. Ask about allergies at the hatch, or ' }, { text: 'send us a message', link: pageLink('contact') }, { text: ' and we answer when we are parked.' }] }
           ]
         }, muted)
@@ -117,14 +126,15 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
       ]),
       // The header's action leads here on every page, so the page stays out of the menus (as Gather's quote page does).
       kitPage({ key: 'find-us', title: 'Find us', route: '/find-us/', description: 'Where the {siteName} truck stops each week.', inMenu: false }, (b) => [
-        // The truck to look for, standing on the week it drives, each stop led by its street; changes are made here first: a stop that moves or is cancelled is changed here,
-        // in its own row. Home's "Weather and changes" lands here, with the weather and cancellation facts under it.
-        b.place('content.schedule', {
-          eyebrow: '', heading: '{pageTitle}', headingLevel: 'h1', lead: 'Five stops a week. If one moves or is cancelled, it changes here first.',
+        // The truck to look for, standing on the week it drives, each stop led by its street. A stop that moves or is
+        // cancelled is changed in its own entry, and Home's week with it. Home's "Weather and changes" lands here, with
+        // the weather and cancellation facts under it.
+        connectItems(b, b.place('content.schedule', {
+          eyebrow: '', heading: '{pageTitle}', headingLevel: 'h1', lead: 'Where we stop in a usual week. If one moves or is cancelled, it changes here first.',
           items: TRUCK_STOPS, image: sampleImage('truck-side', 'The truck from the side, dark red with the hatch open under a cream awning'),
           linkLabel: 'Specials by stop', link: collectionLink('specials'),
           emptyActionLabel: 'Ask about the next stop', emptyActionLink: pageLink('contact')
-        }, { variant: { layout: 'stops', tone: 'brand' }, anchor: 'this-week' }),
+        }, { variant: { layout: 'stops', tone: 'brand' }, anchor: 'this-week' }), WEEK, { ...STOP_FIELDS, details: 'field.details' }),
         // Weather, cancellations and last orders, under the week.
         b.place('layout.section', {}, { variant: { tone: 'muted' }, anchor: 'before-you-set-out', slots: { content: [b.place('block.facts', {
           headingLevel: 'h2',
@@ -132,7 +142,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           items: [
             { label: 'Weather', value: 'We serve in light rain. In strong wind or storms we may cancel a stop, and say so here before we leave the kitchen.' },
             { label: 'Cancellations', value: 'If we cannot make a stop, we post it on this page as early as we can.' },
-            { label: 'Last orders', value: `15 minutes before closing, unless a stop says otherwise: on Saturdays, ${SATURDAY_LAST_ORDERS}.` },
+            { label: 'Last orders', value: '15 minutes before closing, unless a stop says otherwise.' },
             { label: 'Winter and holidays', value: 'When the truck takes a break, the week above says so and when we are back. Email or call us if you are not sure.' }
           ]
         })] } }),
@@ -238,6 +248,31 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
     ],
     collections: [
       {
+        key: 'stops',
+        settings: {
+          name: 'Stops',
+          singularName: 'Stop',
+          kind: 'structured',
+          hasBody: false,
+          pages: { detail: false, archive: false },
+          description: 'The week on Home and on Find us: one entry for each stop, in the order they show.',
+          fields: {
+            day: { type: 'string', label: 'Day', description: 'Stops on the same day, one after another, share its heading.', default: 'Monday', required: true },
+            time: { type: 'string', label: 'Time', description: 'As visitors should read it, such as 5 pm to 9 pm. Leave it empty for a day off.', default: '' },
+            place: { type: 'string', label: 'Street or place', default: '' },
+            details: { type: 'string', label: 'Details on Find us', default: '' },
+            homeNote: { type: 'string', label: 'Note on Home', description: 'Only what changes a plan, such as earlier last orders. Usually empty.', default: '' }
+          }
+        },
+        inMenu: false,
+        entries: TRUCK_STOPS.map(({ title, day, time, place, details }, n) => ({
+          title,
+          publishedAt: `2026-08-${15 - n}`,
+          draft: false,
+          values: { day, time, place, details, homeNote: HOME_STOPS[n].details }
+        }))
+      },
+      {
         key: 'specials',
         settings: {
           name: 'Specials',
@@ -287,7 +322,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
             values: { service: 'Saturday · Old Market', price: '$10', unit: 'Per wrap' },
             body: [
               'Breakfast runs from 11 am to noon, beside the flower stalls at the north end. We cook the eggs as you order and keep the chilli oil on the side.',
-              'The [regular menu](/menu/) runs alongside breakfast and carries on through lunch. Last orders are at 2:30 pm.'
+              'The [regular menu](/menu/) runs alongside breakfast and carries on through lunch. [The week’s stops](/find-us/) has last orders.'
             ].join('\n\n')
           }
         ]

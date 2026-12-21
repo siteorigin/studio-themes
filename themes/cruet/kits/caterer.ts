@@ -7,7 +7,7 @@ import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { PIECE_FIELD } from '../collections/serving-piece';
 import { SHELF_FIELD } from '../collections/event-type';
-import { connectChoices, connectItems, entryLink } from './connections';
+import { connectItems, entryLink } from './connections';
 import { choices, faqs, field, footerLinks, intro, privacyNotice, visitorPages, visitorTools } from './shared';
 
 const PHONE = { phone: '+1 555 0163', phoneLink: { type: 'tel', target: '+15550163' } };
@@ -21,10 +21,12 @@ const FIELDS = {
 };
 
 /**
- * The kinds of event, written once as the collection's entries. Home's comparison and the brief's first question
- * are connected to the collection, so an owner who renames a type, changes its numbers or adds one changes all three.
- * An entry's excerpt is its summary alone: its numbers are its fields, which its page and the index show beside it.
- * Each entry keeps a short fixed address (its slug).
+ * The kinds of event, written once as the collection's entries. Home's comparison is connected to the collection, so
+ * an owner who renames a type, changes its numbers or adds one changes both, and each sample menu sends a reader to its
+ * kind of event for the numbers. The brief's first question starts with the same names; a kit can't connect a form's
+ * choices to a collection yet (docs/studio-gaps.md), and an owner can, from the question itself. An entry's excerpt
+ * is its summary alone: its numbers are its fields, which its page and the index show beside it. Each entry keeps a
+ * short fixed address (its slug).
  */
 export const EVENT_TYPES = [
   {
@@ -123,17 +125,11 @@ const RECEPTION = [
   { name: 'Small tarts and macarons', price: '', description: '', tags: '' }
 ];
 
-function eventType(slug: string) {
-  const event = EVENT_TYPES.find((item) => item.slug === slug);
-  if (!event) throw new Error(`Missing event type for ${slug}.`);
-  return event;
-}
-
 /** The cards on Menus, the links in the cloth and the choices on the brief share these names and dishes.
  * Each sample opens on its own service and an example of how that meal runs, from arrival to clearing. */
 const SAMPLES = [
   {
-    key: 'garden-table', title: 'A summer garden table', dishes: GARDEN_TABLE, event: eventType('weddings'),
+    key: 'garden-table', title: 'A summer garden table', dishes: GARDEN_TABLE,
     introduction: 'Platters for passing, a joint of lamb at the centre of the table and a slice of tart in the shade.',
     image: sampleImage('garden-table', 'A long table set under the trees with bread, vegetables and wildflowers'),
     layout: 'step', format: 'Family-style lunch', plan: 'In the garden',
@@ -144,7 +140,7 @@ const SAMPLES = [
     ]
   },
   {
-    key: 'working-lunch', title: 'A working lunch', dishes: WORKING_LUNCH, event: eventType('office-lunches'),
+    key: 'working-lunch', title: 'A working lunch', dishes: WORKING_LUNCH,
     introduction: 'A box for each person or a spread for the meeting room. Choose a main and we’ll add the sides, bread and fruit.',
     image: sampleImage('lunch-boxes', 'Open paper lunch boxes of grain salad, chicken and fruit on a meeting-room table'),
     layout: 'split-start', format: 'Lunch boxes or platters', plan: 'At the office',
@@ -155,7 +151,7 @@ const SAMPLES = [
     ]
   },
   {
-    key: 'standing-reception', title: 'A standing reception', dishes: RECEPTION, event: eventType('receptions'),
+    key: 'standing-reception', title: 'A standing reception', dishes: RECEPTION,
     introduction: 'Small bites for a room in motion. Servers circle with warm trays while a shared table stays within reach.',
     image: sampleImage('tray-service', 'A server in a green apron carrying a round tray of canapés at a garden party'),
     layout: 'split', format: 'Passed canapés and a grazing table', plan: 'At the reception',
@@ -167,7 +163,7 @@ const SAMPLES = [
   }
 ];
 
-const samplePages = SAMPLES.map(({ key, title, dishes, event, introduction, image, layout, format, plan, timing }) =>
+const samplePages = SAMPLES.map(({ key, title, dishes, introduction, image, layout, format, plan, timing }) =>
   kitPage({ key, title, route: `/menus/${key}/`, description: `${title} from {siteName}. ${introduction}`, inMenu: false }, (b) => [
     intro(b, {
       eyebrow: format, heading: title, lead: introduction, image,
@@ -186,10 +182,12 @@ const samplePages = SAMPLES.map(({ key, title, dishes, event, introduction, imag
       items: timing, emptyText: '', actionLabel: '', linkLabel: ''
     }, { anchor: 'timing' }),
     b.place('cta.banner', {
-      eyebrow: 'A guide to numbers', heading: event.guests, lead: `How far ahead should you ask? ${event.notice}.`,
+      // The numbers are each event type's own, on its page and the index: said again here, they would go stale. The link
+      // is to the index, which stays when a kind of event is taken off the site.
+      eyebrow: 'Planning one like this?', heading: 'How many of you, and how soon?', lead: 'Each kind of event has its usual numbers and the notice we need.',
       note: 'Smaller group or short notice? Ask and we’ll check the diary.',
       primaryLabel: 'Request a quote', primaryLink: pageLink('quote'),
-      secondaryLabel: 'Compare all menus', secondaryLink: pageLink('menus')
+      secondaryLabel: 'See each kind of event', secondaryLink: collectionLink('event-types')
     }, { variant: { layout: 'ticket', tone: 'inverse' } })
   ])
 );
@@ -382,12 +380,12 @@ export const CATERER_KIT: SiteKit = siteKit(
             { label: 'A reply', text: 'Within two working days', link: { type: 'none', target: '' } }
           ]
         }, { tone: 'brand', layout: 'centered' }),
-        connectChoices(b, b.place('contact.form', {
+        b.place('contact.form', {
           eyebrow: '',
           heading: 'The event brief',
           lead: 'We reply within two working days with questions and a first quote.',
           fields: [
-            field('Kind of event', 'event-type', 'select', { id: 'kind-of-event', required: true, options: choices(...EVENT_TYPES.map((e) => e.title), 'Something else'), placeholder: 'Choose an event', group: 'The event' }),
+            field('Kind of event', 'event-type', 'select', { required: true, options: choices(...EVENT_TYPES.map((e) => e.title), 'Something else'), placeholder: 'Choose an event', group: 'The event' }),
             field('Date', 'date', 'date', { required: true, minDate: 'today' }),
             field('Approximate number of guests', 'guests', 'number', { required: true, minNumber: '1' }),
             field('Where is it?', 'location', 'text', { required: true, placeholder: 'A venue name or a town' }),
@@ -405,7 +403,7 @@ export const CATERER_KIT: SiteKit = siteKit(
           privacyNotice: privacyNotice('We use this brief to check dates and prepare your quote.'),
           successMessage: 'We’ve received your brief. We’ll be in touch within two working days.',
           submitLabel: 'Send the brief'
-        }, { variant: { layout: 'brief' } }), 'kind-of-event', EVENT_ORDER, 'Something else')
+        }, { variant: { layout: 'brief' } })
       ]),
       ...visitorPages({
         search: 'Look up a menu, a way to serve it or the next step in planning your event.',
