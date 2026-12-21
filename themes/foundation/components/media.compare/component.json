@@ -540,5 +540,9 @@
 			"of": 12,
 			"sizing": "tracks"
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "fafba77b4be805e0ddf5dfa74e918a327bee5323cb24df21cd6b00d01ca27be5",
+		"refused": "lets visitors drag a divider to uncover more of either picture, which a design of your own can’t reproduce."
+	}
 }

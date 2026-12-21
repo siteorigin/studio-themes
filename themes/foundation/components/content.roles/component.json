@@ -497,7 +497,10 @@
 										"$prop": "secondLabel"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "stages"
+							}
 						},
 						{
 							"kind": "element",
@@ -588,5 +591,8 @@
 				"actionLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "45987e6013a898db325a26e1775c4dcdcbe388d973cff3a7d3b3187c78d87efc"
 	}
 }

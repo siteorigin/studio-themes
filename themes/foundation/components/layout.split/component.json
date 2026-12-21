@@ -241,5 +241,8 @@
 			}
 		]
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "4534de71b78c82cff504348d7d9f12a25862c20b4f86044b1c4afc879a63cea1"
+	}
 }

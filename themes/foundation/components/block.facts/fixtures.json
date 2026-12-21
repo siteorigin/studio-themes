@@ -370,5 +370,16 @@
         }
       }
     }
+  },
+  "styled-values": {
+    "props": {
+      "heading": "Visiting the studio",
+      "items": [
+        { "id": "fact-1", "label": "Open", "value": "Tuesday to Saturday", "link": { "type": "none", "target": "" } },
+        { "id": "fact-2", "label": "Address", "value": "14 Mill Lane", "link": { "type": "url", "target": "https://example.com/visit" } },
+        { "id": "fact-3", "label": "Phone", "value": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } }
+      ]
+    },
+    "overrides": { "value": { "base": { "textStyle": { "token": "text.h3" }, "color": { "token": "color.brand" } } } }
   }
 }

@@ -97,7 +97,7 @@ function unspecific(selector: string): boolean {
 }
 
 function contractShape(m: Manifest) {
-  const { description: _description, examples: _examples, properties, outline, paint: _paint, clippedPictures: _clipped, ...rest } = m as Manifest & { outline?: { buttonsOnly?: boolean }; paint?: unknown; clippedPictures?: unknown };
+  const { description: _description, examples: _examples, properties, outline, paint: _paint, clippedPictures: _clipped, rebuildReview: _review, ...rest } = m as Manifest & { outline?: { buttonsOnly?: boolean }; paint?: unknown; clippedPictures?: unknown; rebuildReview?: unknown };
   return { ...rest, outline: outline ? (outline.buttonsOnly ? 'buttons' : 'section') : 'none', properties: Object.fromEntries(Object.entries(properties).map(([k, p]) => [k, schemaShape(p)])) };
 }
 
@@ -273,6 +273,8 @@ describe('a new theme', () => {
       const mine = manifest(componentId);
       const foundation = foundationManifest(componentId);
       expect(contractShape(mine)).toEqual(contractShape(foundation));
+      // Foundation's review is of its own code, and a template's is for whoever redesigns it to write.
+      expect(mine).not.toHaveProperty('rebuildReview');
       expect(Object.entries(foundation.properties).flatMap(([k, p]) => startsApart(mine.properties[k] as Record<string, unknown>, p as Record<string, unknown>, k))).toEqual([]);
     });
 

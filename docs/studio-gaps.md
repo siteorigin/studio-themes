@@ -48,25 +48,27 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   distinguish first-party release content from development or changed code. Markdown and Project health's
   heading outline can read more themes than search and button checks. Keep labels and destinations together in every
   kit. Test missing targets by looking at the real page even when the automated check passes.
-- **Items under a section with no heading.** Studio reads an `itemHeading` title one level below the section's
-  Heading level ([`itemHeadingFor`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/shared/item-heading.ts#L10-L13)) even
-  when the section's heading is empty, where the themes draw it at that level. Project health then reports a skipped
-  level the page does not have (`HEADING_LEVEL_SKIP`), which fails [the kit check](../shared/kit-health.ts). An
+- **Items under a section with no heading.** Studio reads an `itemHeading` title one level below the section's Heading
+  level
+  ([`itemHeadingFor`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/shared/item-heading.ts#L10-L13))
+  even when the section's heading is empty, where the themes draw it at that level. Project health then reports a
+  skipped level the page does not have (`HEADING_LEVEL_SKIP`), which fails [the kit check](../shared/kit-health.ts). An
   outline can say both cases ([SVELTE](SVELTE.md#the-manifest)). Those of Cruet's `pricing.menu` and
-  `content.schedule`, Purlin's sections with titled items, Rondo's `features.grid` and `features.alternating`, Pavilion's `team.grid` and `routes.growing`,
-  and Waypost's `team.grid` and `blog.posts` do. Any other theme's section needs the same before a kit leaves its
-  heading empty. The smallest change upstream is an outline flag for a title that takes the section's own level when
-  the heading is empty: not every section does, and Foundation's `features.grid` always goes one lower. No upstream
-  issue is filed yet. [The untitled section tests](../tests/untitled-sections.test.ts) hold what the pages
-  themselves serve.
+  `content.schedule`, Purlin's sections with titled items, Rondo's `features.grid` and `features.alternating`,
+  Pavilion's `team.grid` and `routes.growing`, and Waypost's `team.grid` and `blog.posts` do. Any other theme's section
+  needs the same before a kit leaves its heading empty. The smallest change upstream is an outline flag for a title
+  that takes the section's own level when the heading is empty: not every section does, and Foundation's
+  `features.grid` always goes one lower. No upstream issue is filed yet. [The untitled section
+  tests](../tests/untitled-sections.test.ts) hold what the pages themselves serve.
 - **A heading level the markup limits.** An outline names a level or the property that holds it, never a calculation.
   Waypost's `blog.posts` draws its posts no higher than Heading 2, so with its heading empty and Heading level set to
   Heading 1, Project health reads posts at Heading 1 that the page draws at Heading 2. It then reports page titles that
-  are not there, or, with one post and no other title, misses that the page has none. Purlin's sections with titled items
-  have the same limit. No kit sets that. Set Heading
-  level to Heading 2, which draws the same, and give the page a title of its own.
+  are not there, or, with one post and no other title, misses that the page has none. Purlin's sections with titled
+  items have the same limit. No kit sets that. Set Heading level to Heading 2, which draws the same, and give the page
+  a title of its own.
 - **Grouped lists in the Markdown copy.** Studio groups a menu's courses and a schedule's days itself only for
-  Foundation's sections ([`rendersAsShipped`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/shipped-copy.ts#L325-L327)).
+  Foundation's sections
+  ([`rendersAsShipped`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/shipped-copy.ts#L325-L327)).
   Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's and Purlin's
   Markdown copy and the heading outline Project health reads name the course or day again on every item.
 - **What an outline can't ask.** An outline's node takes one `when` and one `unless`, and each reads whether a property
@@ -83,6 +85,14 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
     words over its list twice, once for each. A part's ID belongs to one node, so one of those parts hidden on an empty
     list that still shows is read as shown. The line an empty front page shows as its Heading 1 is read as a paragraph,
     since the other layouts draw it as one.
+  - Foundation's `tabs.showcase` reads each label with the panel it opens, and `pricing.toggle` names the period with
+    every price, where the page lists the tabs and the two periods once. `shop.search` and `shop.collection-grid` are
+    read by their heading before the site has a store. A block hidden in `hero.split`'s Supporting block leaves its room
+    above it, since a section can't ask whether what fills a slot is shown. `contact.visit` reads a captioned map
+    before its address, though with no introduction or no hours the page shows the address first. `content.roles`
+    reads its column labels over a stage with no words in it, and `blog.posts` reads an excerpt under each title
+    Featured first lists alone. Project health reads the first tab's heading, though the Opening tab setting opens
+    another.
   - Stator's second action is read with the first where the owner has moved it over the picture (`hero.split`) or the
     sample output (`hero.install`), or to a line of its own (`hero.screenshot`). The note under `hero.device`'s and
     `block.stores`'s store buttons is read before any store has a link, when the page leaves both out. `media.gallery`
