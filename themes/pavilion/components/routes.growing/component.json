@@ -315,19 +315,52 @@
 															}
 														},
 														{
-															"kind": "link",
+															"kind": "element",
 															"id": "title",
-															"link": {
-																"$item": "link"
-															},
-															"label": {
-																"$item": "title"
-															},
-															"appearance": "plain",
+															"tag": "div",
 															"when": {
 																"$item": "title"
 															},
-															"itemHeading": true
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-title",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "title"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "element",
+																	"id": "md-title-untitled",
+																	"tag": "div",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-title-untitled-title",
+																			"tag": {
+																				"$prop": "headingLevel"
+																			},
+																			"text": {
+																				"$item": "title"
+																			}
+																		}
+																	]
+																}
+															]
 														},
 														{
 															"kind": "text",
