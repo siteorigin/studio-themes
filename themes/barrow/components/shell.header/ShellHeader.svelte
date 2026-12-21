@@ -9,7 +9,8 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import SoImage from '../runtime/Image.svelte';
-	import { fillParts, visitorHome, visitorSearch, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
+	import { searchSite, searchWords } from '../runtime/site-search.js';
+	import { fill, fillParts, visitorHome, visitorLanguage, visitorSearch, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
 		siteName = 'Site name',
@@ -28,6 +29,9 @@
 		noticeLink = null,
 		noticeEndDate: _noticeEndDate = '',
 		showSearch = false,
+		searchLayout = 'page',
+		searchSide = 'right',
+		searchTop = 'below',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -556,6 +560,236 @@
 	function onGroupFocusout(event, id) {
 		if (openSub === id && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) openSub = null;
 	}
+
+	/**
+	 * Search over the page the visitor is on (Search layout), in place of a visit to the search page: the site's own
+	 * search in a dialog, its first matches under the box in the search page's order. Closing it leaves the visitor on
+	 * the line they were reading. The search link stays a link to the search page: that is where it leads without
+	 * scripts, in a new tab, and on the search page itself.
+	 */
+	const FINDER_SHOWN = 5;
+	const language = visitorLanguage();
+	// The panel is in the page's language, also where the header around it is shared and in the site's.
+	const finderLang = visitorTextLang(() => undefined);
+	const searchOver = $derived(!!siteSearch && !onSearchPage && !(foldSearch && isCurrent(ctaLink)) && ['quick', 'side', 'top'].includes(searchLayout));
+	let finder = $state();
+	let finderInput = $state();
+	let finderQuery = $state('');
+	/** idle (nothing to look for yet), searching, done or failed. */
+	let finderStatus = $state('idle');
+	/** What the last search found: its words, how many pages matched, and the first of them. */
+	let finderFound = $state(null);
+	const finderReady = $derived(searchWords(finderQuery).length > 0);
+	const finderAll = $derived(siteSearch ? `${resolve(siteSearch)}?${new URLSearchParams({ q: finderQuery.trim() })}` : undefined);
+	// What the panel says, by the name of its wording.
+	const finderSays = $derived.by(() => {
+		if (finderStatus === 'searching') return 'searchSearching';
+		if (finderStatus === 'failed') return 'searchFailed';
+		if (!finderFound) return 'searchEmpty';
+		if (finderFound.total === 0) return 'searchNone';
+		if (finderFound.total === 1) return 'searchOne';
+		return finderFound.total > finderFound.results.length ? 'searchLimited' : 'searchMany';
+	});
+	// Studio words "View all results" in no other language yet: there the link says which pages it leads to.
+	const finderEnglish = $derived(/^en\b/i.test(language()) || !!finderLang('searchResults'));
+	/** What closing the open search puts back; null while it is closed. */
+	let finderClosing = null;
+	let finderTimer;
+	// The search on its way. A later one, or closing, takes its place, so its answer is dropped.
+	let finderAsking = null;
+
+	function dropFinderSearch() {
+		clearTimeout(finderTimer);
+		finderAsking?.abort();
+		finderAsking = null;
+	}
+
+	/** Searches for the words in the box, a moment after the last key. What was found before stays until then. */
+	function searchFinder(wait = 160) {
+		dropFinderSearch();
+		const words = finderQuery.trim();
+		if (!finderReady) {
+			finderFound = null;
+			finderStatus = 'idle';
+			return;
+		}
+		const asking = (finderAsking = new AbortController());
+		finderTimer = setTimeout(async () => {
+			finderStatus = 'searching';
+			try {
+				// Asked just as the search page asks, so the first matches here are the first ones there.
+				const answer = await searchSite(words, { signal: asking.signal, language: language() });
+				if (asking !== finderAsking) return;
+				finderFound = { words, total: answer.total, results: answer.results.slice(0, FINDER_SHOWN) };
+				finderStatus = 'done';
+			} catch {
+				if (asking !== finderAsking) return;
+				finderFound = null;
+				finderStatus = 'failed';
+			}
+		}, wait);
+	}
+
+	/**
+	 * Measures where the open search sits, for its styles to read: from the header as it stands now (wrapped, folded,
+	 * stuck to the top or scrolled away), within the part of the window an on-screen keyboard leaves in view.
+	 */
+	function placeFinder() {
+		if (!finder || !header) return;
+		const win = header.ownerDocument.defaultView;
+		const wide = header.ownerDocument.documentElement.clientWidth;
+		// The window less the keyboard. A visitor who has zoomed in moves around the panel as around the page, so it keeps
+		// the size it has unzoomed.
+		const view = win.visualViewport;
+		const tall = view ? view.height * view.scale : win.innerHeight;
+		const from = view?.scale === 1 ? Math.max(view.offsetTop, 0) : 0;
+		const rtl = getComputedStyle(finder).direction === 'rtl';
+		const at = { top: from, start: 0, end: 0, edge: 0, row: 0 };
+		if (searchLayout === 'quick') at.top += Math.max(16, (tall - 640) / 2);
+		if (searchLayout === 'top') {
+			const box = header.getBoundingClientRect();
+			at.top = box.bottom;
+			at.edge = Math.max(box.bottom, 0);
+			if (searchTop === 'cover') {
+				const row = header.querySelector('.so-header__inner').getBoundingClientRect();
+				// The logo and the name themselves: their link can reach past them.
+				const shownBrand = header.ownerDocument.createRange();
+				shownBrand.selectNodeContents(header.querySelector('.so-header__brand'));
+				const brand = shownBrand.getBoundingClientRect();
+				const menuBox = nav && shown(nav) ? nav.getBoundingClientRect() : row;
+				if (menuBox.top >= brand.bottom && menuBox.bottom <= box.bottom + 1) {
+					// The navigation has a row of its own: the brand above it stays in view. The panel starts with the links,
+					// which can reach above their row, and matches the row's height; an open menu is no row to match.
+					const link = toggle && shown(toggle) ? null : nav.querySelector('a');
+					at.top = Math.max(Math.min(menuBox.top, link?.getBoundingClientRect().top ?? menuBox.top), brand.bottom);
+					at.row = link ? menuBox.bottom - at.top : 0;
+				} else {
+					at.top = row.top;
+					at.row = row.height;
+					// Beside the brand where a comfortable box fits there; over it on a narrow screen.
+					const mirrored = getComputedStyle(header).direction === 'rtl';
+					const left = mirrored ? Math.max(row.left, 0) : brand.right + 8;
+					const right = mirrored ? wide - brand.left + 8 : Math.max(wide - row.right, 0);
+					if (brand.bottom > from && wide - left - right >= 448) Object.assign(at, rtl ? { start: right, end: left } : { start: left, end: right });
+				}
+			}
+			// A header scrolled away, or one that leaves no room under it, gives way to the top of the window.
+			if (at.top < from || tall - (at.top - from) < 240) Object.assign(at, { top: from, start: 0, end: 0, row: 0 });
+		}
+		at.height = tall - (at.top - from);
+		// However tall the row, the matches have half the panel.
+		at.row = Math.min(at.row, at.height / 2);
+		at.shift = (searchSide === 'left') === rtl ? 24 : -24;
+		for (const [name, value] of Object.entries(at)) finder.style.setProperty(`--so-find-${name}`, `${value}px`);
+	}
+
+	const inThisTab = (event) => !(event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
+
+	/** The search link: opens search over the page where it is set to, else leads to the search page as any link does. */
+	function openFinder(event) {
+		if (!searchOver || !finder || event.defaultPrevented || !inThisTab(event)) return chose();
+		event.preventDefault();
+		if (finder.open) return;
+		const link = event.currentTarget;
+		const win = link.ownerDocument.defaultView;
+		const root = link.ownerDocument.documentElement;
+		// A menu the link is in stays open behind the search, for the focus to come back to.
+		if (!nav?.contains(link)) chose();
+		const { scrollX: left, scrollY: top } = win;
+		const width = root.clientWidth;
+		// The page holds still behind the search, its scrollbar's room kept so that nothing moves.
+		const { overflow, scrollbarGutter } = root.style;
+		if (win.innerWidth > width) root.style.scrollbarGutter = 'stable';
+		root.style.overflow = 'hidden';
+		const watch = new ResizeObserver(placeFinder);
+		for (const el of [header, ...header.querySelectorAll('.so-header__inner, .so-header__brand')]) watch.observe(el, { box: 'border-box' });
+		const watching = new AbortController();
+		const heard = { passive: true, signal: watching.signal };
+		win.addEventListener('scroll', placeFinder, heard);
+		win.addEventListener('resize', placeFinder, heard);
+		win.visualViewport?.addEventListener('scroll', placeFinder, heard);
+		win.visualViewport?.addEventListener('resize', placeFinder, heard);
+		finderClosing = (leaving) => {
+			watch.disconnect();
+			watching.abort();
+			root.style.overflow = overflow;
+			root.style.scrollbarGutter = scrollbarGutter;
+			if (leaving) return;
+			// Turning a phone lays the page out afresh, and the browser keeps its place then.
+			if (root.clientWidth === width && (win.scrollX !== left || win.scrollY !== top)) win.scrollTo({ left, top, behavior: 'instant' });
+			[link, searchLink, ...(header?.querySelectorAll('.so-header__search--folded, .so-header__cta--search') ?? []), toggle].find((el) => el?.isConnected && shown(el))?.focus({ preventScroll: true });
+		};
+		finder.dir = getComputedStyle(root).direction;
+		placeFinder();
+		finder.showModal();
+		// Within the press itself, which is when a phone brings its keyboard up.
+		finderInput?.focus({ preventScroll: true });
+		finderInput?.select();
+		// The index starts loading now, so the first letters find something. One that can't load is told by the search.
+		if (finderStatus !== 'done' || finderFound?.words !== finderQuery.trim()) searchFinder(0);
+		searchSite('', { language: language() }).catch(() => {});
+	}
+
+	/** Closes the search, back to where it was opened; `leaving` for another page, which has its own place to start. */
+	function shutFinder(leaving = false) {
+		const closing = finderClosing;
+		finderClosing = null;
+		dropFinderSearch();
+		if (finder?.open) finder.close();
+		closing?.(leaving);
+	}
+
+	/** A match, or every match, opens in this tab: the menus and the search close behind the visitor. */
+	function leaveFinder(event) {
+		if (!inThisTab(event)) return;
+		chose();
+		shutFinder(true);
+	}
+
+	// Enter opens the search page with the words. With none to look for, the panel already says to type some.
+	function submitFinder(event) {
+		if (finderReady) leaveFinder(event);
+		else event.preventDefault();
+	}
+
+	// Escape closes the search, whatever is in the box (an input method's own Escape aside). Up and Down Arrow, Home and
+	// End move between the box and the matches.
+	function onFinderKeydown(event) {
+		if (event.isComposing) event.stopPropagation();
+		if (event.isComposing || !inThisTab(event)) return;
+		if (event.key === 'Escape') {
+			event.preventDefault();
+			shutFinder();
+			return;
+		}
+		if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+		const stops = [finderInput, ...finder.querySelectorAll('a[href]')];
+		const at = stops.indexOf(event.target);
+		if (at === -1 || (at === 0 && event.key !== 'ArrowDown')) return;
+		event.preventDefault();
+		const last = stops.length - 1;
+		stops[event.key === 'Home' ? Math.min(1, last) : event.key === 'End' ? last : Math.min(Math.max(at + (event.key === 'ArrowDown' ? 1 : -1), 0), last)].focus();
+	}
+
+	// A press that starts and ends outside the panel closes it; dragging out of the box while selecting does not.
+	let finderPressedOutside = false;
+	function outsideFinder(event) {
+		if (event.target !== finder) return false;
+		const box = finder.getBoundingClientRect();
+		return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+	}
+
+	// Another address (Back to another part of this page too), another layout, or a header going away closes the search and
+	// starts it afresh.
+	$effect(() => {
+		void [page.url.href, searchOver, searchLayout, searchTop];
+		return () => {
+			shutFinder(true);
+			finderQuery = '';
+			finderFound = null;
+			finderStatus = 'idle';
+		};
+	});
 </script>
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} onfocusout={onFocusout} />
@@ -601,7 +835,7 @@
 		<!-- The search link, an icon before the links (and before the phone menu button), so it stays on screen at every
 		     width. Shown only while the site has a search page to lead to. Cmd+K or Ctrl+K follows it (searchKey). -->
 		{#if searchRoute}
-			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} aria-keyshortcuts={shortcut} bind:this={searchLink}>
+			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} aria-keyshortcuts={shortcut} aria-haspopup={live && searchOver ? 'dialog' : undefined} onclick={openFinder} bind:this={searchLink}>
 				<svg class="so-header__search-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
 					<circle cx="10.5" cy="10.5" r="6" />
 					<path d="M15 15l5 5" />
@@ -620,7 +854,8 @@
 				aria-label={action}
 				aria-current={isCurrent(ctaLink) ? 'page' : undefined}
 				aria-keyshortcuts={showSearch ? shortcut : undefined}
-				onclick={chose}
+				aria-haspopup={live && searchOver ? 'dialog' : undefined}
+				onclick={openFinder}
 			>
 				<svg class="so-header__search-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
 					<circle cx="10.5" cy="10.5" r="6" />
@@ -694,13 +929,86 @@
 						data-siteorigin-event={ctaLink.event}
 						aria-current={isCurrent(ctaLink) ? 'page' : undefined}
 						aria-keyshortcuts={showSearch && foldSearch ? shortcut : undefined}
-						onclick={chose}
+						aria-haspopup={live && foldSearch && searchOver ? 'dialog' : undefined}
+						onclick={foldSearch ? openFinder : chose}
 						>{#if searchAction}<svg class="so-header__cta-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5 5" /></svg>{/if}{action}</a
 					>
 				{/if}
 			</nav>
 		{/if}
 	</div>
+	{#if searchOver}
+		<!-- Search over the page, closed until the search link opens it (openFinder). It sits outside the header's row, so
+		     nothing that measures the row sees it. -->
+		<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events -->
+		<dialog
+			class={['so-overlay', 'so-header__finder', `so-header__finder--${searchLayout}`, searchLayout === 'side' && (searchSide === 'left' ? 'so-header__finder--left' : 'so-header__finder--right'), searchLayout === 'top' && searchTop === 'cover' && 'so-header__finder--cover']}
+			aria-label={text().searchLandmark}
+			lang={language()}
+			bind:this={finder}
+			onkeydown={onFinderKeydown}
+			onpointerdown={(event) => (finderPressedOutside = outsideFinder(event))}
+			onclick={(event) => {
+				if (finderPressedOutside && outsideFinder(event)) shutFinder();
+			}}
+			onclose={() => {
+				if (!finder?.open) shutFinder();
+			}}
+		>
+			<form class="so-header__finder-form" role="search" action={resolve(siteSearch)} onsubmit={submitFinder}>
+				<label class="so-visually-hidden" for={uid + '-find'} lang={finderLang('searchLabel')}>{text().searchLabel}</label>
+				<div class="so-header__finder-field">
+					<svg class="so-header__finder-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5 5" /></svg>
+					<input
+						bind:this={finderInput}
+						bind:value={finderQuery}
+						id={uid + '-find'}
+						class="so-header__finder-input"
+						type="search"
+						name="q"
+						autocomplete="off"
+						enterkeyhint="search"
+						spellcheck="false"
+						aria-describedby={uid + '-find-status'}
+						oninput={() => searchFinder()}
+					/>
+				</div>
+				<button class="so-header__finder-close" type="button" onclick={() => shutFinder()}>
+					<svg class="so-header__finder-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+					<span class="so-visually-hidden" lang={finderLang('imageClose')}>{text().imageClose}</span>
+				</button>
+			</form>
+			<div class="so-header__finder-body">
+				<p class="so-header__finder-status" id={uid + '-find-status'} role="status" lang={finderLang(finderSays)}>{#each fillParts(text()[finderSays], { count: finderFound?.total ?? 0, query: finderFound?.words ?? '', shown: finderFound?.results.length ?? 0 }) as part}{#if part.name === 'query'}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}{#if finderSays === 'searchNone'}{' '}{text().searchAdvice}{/if}</p>
+				{#if finderFound?.results.length}
+					<ol class="so-header__finder-results" aria-label={fill(text().searchResults, { query: finderFound.words })}>
+						{#each finderFound.results as result, i (result.route)}
+							<li class="so-header__finder-result">
+								<!-- A result found by a search service can open its page at the words found, which takes a fresh load. -->
+								<a class="so-header__finder-link" href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined} aria-describedby={`${uid}-find-${i}`} onclick={leaveFinder}
+									><span lang={result.lang} dir={result.dir}>{#each result.title as part}{#if part.mark}<mark class="so-header__finder-mark">{part.text}</mark>{:else}{part.text}{/if}{/each}</span></a
+								>
+								{#if result.excerpt.length}
+									<p class="so-header__finder-excerpt" lang={result.lang} dir={result.dir}>{#each result.excerpt as part}{#if part.mark}<mark class="so-header__finder-mark">{part.text}</mark>{:else}{part.text}{/if}{/each}</p>
+								{/if}
+								<!-- The page's address tells apart two pages with one title. -->
+								<p class="so-header__finder-address" id={`${uid}-find-${i}`}><bdi dir="ltr">{result.route}</bdi></p>
+							</li>
+						{/each}
+					</ol>
+				{/if}
+			</div>
+			<!-- The way to the search page, with the words, while there are any: also when the matches are slow or can't load. -->
+			{#if finderReady && finderSays !== 'searchNone'}
+				<p class="so-header__finder-all">
+					{#if finderStatus === 'failed'}<a class="so-link" href={finderAll} onclick={leaveFinder} lang={finderLang('searchLink')}>{text().searchLink}</a>
+					{:else if finderEnglish}<a class="so-link" href={finderAll} onclick={leaveFinder} lang={finderLang('searchResults')}>View all results</a>
+					{:else}<a class="so-link" href={finderAll} onclick={leaveFinder}>{#each fillParts(text().searchResults, { query: finderQuery.trim() }) as part}{#if part.name}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}</a>
+					{/if}
+				</p>
+			{/if}
+		</dialog>
+	{/if}
 </header>
 
 {#snippet menuLink(item)}
@@ -1738,6 +2046,243 @@
 			background: none;
 			box-shadow: inset 0 -2px 0 currentColor;
 			border-radius: 0;
+		}
+	}
+
+	/*
+	 * Search over the page (Search layout). Where it sits is measured from the header as it stands (placeFinder): how
+	 * far down, in from either side, and how much of the window is left under it above an on-screen keyboard. The page
+	 * behind is dimmed from the header down, so the header it hangs from stays clear.
+	 */
+	.so-header__finder {
+		position: fixed;
+		inset-block: var(--so-find-top, 0px) auto;
+		inset-inline: 0;
+		box-sizing: border-box;
+		inline-size: auto;
+		max-inline-size: none;
+		block-size: auto;
+		max-block-size: var(--so-find-height, 100dvh);
+		margin: 0;
+		padding: 0;
+		overflow: hidden;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-body-weight);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+		text-align: start;
+		text-transform: none;
+		white-space: normal;
+	}
+	.so-header__finder:where([open]) {
+		display: flex;
+		flex-direction: column;
+	}
+	.so-header__finder::backdrop {
+		background: linear-gradient(to bottom, transparent var(--so-find-edge, 0px), color-mix(in srgb, var(--so-color-inverse) 45%, transparent) 0);
+	}
+	.so-header__finder:where(.so-header__finder--quick) {
+		inline-size: min(36rem, 100% - 2rem);
+		max-block-size: min(40rem, var(--so-find-height, 100dvh) - 1rem);
+		margin-inline: auto;
+	}
+	/* The page beside it stays readable, so it is dimmed less. */
+	.so-header__finder:where(.so-header__finder--side) {
+		inline-size: min(26rem, 100% - 3rem);
+		block-size: var(--so-find-height, 100dvh);
+		border-radius: 0;
+	}
+	.so-header__finder:where(.so-header__finder--side)::backdrop {
+		background: color-mix(in srgb, var(--so-color-inverse) 20%, transparent);
+	}
+	.so-header__finder:where(.so-header__finder--left) {
+		inset-inline: 0 auto;
+	}
+	.so-header__finder:where(.so-header__finder--right) {
+		inset-inline: auto 0;
+	}
+	.so-header__finder:where(.so-header__finder--top) {
+		inset-inline: var(--so-find-start, 0px) var(--so-find-end, 0px);
+		border-start-start-radius: 0;
+		border-start-end-radius: 0;
+	}
+	.so-header__finder-form {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: var(--so-space-xs);
+		padding: var(--so-space-md);
+	}
+	.so-header__finder-body {
+		flex: 0 1 auto;
+		min-block-size: 0;
+		padding: 0 var(--so-space-md) var(--so-space-md);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+	/* In the navigation's place, the box stands in the middle of the row it replaces. */
+	.so-header__finder-form:where(.so-header__finder--cover *) {
+		min-block-size: var(--so-find-row, 0px);
+		padding-block: var(--so-space-xs);
+	}
+	.so-header__finder-field {
+		display: flex;
+		flex: 1 1 auto;
+		align-items: center;
+		gap: var(--so-space-xs);
+		min-inline-size: 0;
+		padding-inline: var(--so-space-sm);
+		border: 1px solid color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		border-radius: var(--so-radius-button, var(--so-radius-sm));
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	.so-header__finder-field:where(:focus-within) {
+		outline: 2px solid var(--so-color-focus);
+		outline-offset: 2px;
+	}
+	.so-header__finder-icon {
+		flex: none;
+		inline-size: 1.25rem;
+		block-size: 1.25rem;
+	}
+	.so-header__finder-input {
+		flex: 1 1 auto;
+		min-inline-size: 0;
+		min-block-size: 2.75rem;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		outline: 0;
+		appearance: none;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		/* design-lint-allow literal-font-size: a phone zooms the page into a field set smaller than 16px */
+		font-size: max(1rem, 16px, var(--so-text-body-size));
+		letter-spacing: inherit;
+	}
+	.so-header__finder-input::-webkit-search-cancel-button {
+		display: none;
+	}
+	.so-header__finder-close {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		inline-size: 2.75rem;
+		block-size: 2.75rem;
+		margin: 0;
+		margin-inline-end: calc(-1 * var(--so-space-xs));
+		padding: 0;
+		border: 0;
+		border-radius: var(--so-radius-sm);
+		background: transparent;
+		color: inherit;
+		cursor: pointer;
+	}
+	.so-header__finder-status {
+		margin: 0;
+		color: var(--so-color-muted);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		overflow-wrap: anywhere;
+	}
+	.so-header__finder-results {
+		margin: var(--so-space-xs) calc(-1 * var(--so-space-xs)) 0;
+		padding: 0;
+		list-style: none;
+	}
+	.so-header__finder-result {
+		position: relative;
+		padding: var(--so-space-xs);
+		border-radius: var(--so-radius-sm);
+	}
+	.so-header__finder-link {
+		color: inherit;
+		font-weight: var(--so-text-button-weight);
+		text-decoration: none;
+		overflow-wrap: anywhere;
+	}
+	/* The whole match opens its page. */
+	.so-header__finder-link::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+	}
+	.so-header__finder-link:where(:focus-visible) {
+		outline: 0;
+	}
+	.so-header__finder-link:where(:focus-visible)::after {
+		outline: 2px solid var(--so-color-focus);
+		outline-offset: -2px;
+	}
+	.so-header__finder-excerpt,
+	.so-header__finder-address {
+		margin: 0;
+		color: var(--so-color-muted);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		overflow-wrap: anywhere;
+	}
+	.so-header__finder-excerpt {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+	}
+	.so-header__finder-mark {
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+	}
+	/* Under the matches, not among them, so it stays in reach however many there are. */
+	.so-header__finder-all {
+		flex: none;
+		margin: 0;
+		padding: var(--so-space-sm) var(--so-space-md);
+		border-block-start: 1px solid var(--so-color-border);
+	}
+	/* Across the top, the box and the matches keep to the page's own width. */
+	.so-header__finder-form:where(.so-header__finder--top *),
+	.so-header__finder-body:where(.so-header__finder--top *),
+	.so-header__finder-all:where(.so-header__finder--top *) {
+		box-sizing: border-box;
+		inline-size: 100%;
+		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	@media (hover: hover) {
+		.so-header__finder-close:where(:hover),
+		.so-header__finder-result:where(:hover) {
+			background: var(--so-color-surface-alt);
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.so-header__finder:where([open]) {
+			animation: so-header-finder-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+		}
+		.so-header__finder:where(.so-header__finder--side[open]) {
+			animation-name: so-header-finder-side;
+		}
+	}
+	@keyframes so-header-finder-in {
+		from {
+			opacity: 0;
+			translate: 0 -8px;
+		}
+	}
+	@keyframes so-header-finder-side {
+		from {
+			opacity: 0;
+			translate: var(--so-find-shift, 0px) 0;
+		}
+	}
+	@media print {
+		.so-header__finder:where([open]) {
+			display: none;
 		}
 	}
 </style>

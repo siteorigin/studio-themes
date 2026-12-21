@@ -133,6 +133,103 @@
 			"default": false,
 			"description": "Show a link to Site search and enable Cmd+K or Ctrl+K. In a shop without Site search, the shortcut follows the Search link action."
 		},
+		"searchLayout": {
+			"type": "enum",
+			"label": "Search layout",
+			"default": "page",
+			"options": [
+				{
+					"value": "page",
+					"label": "Dedicated page"
+				},
+				{
+					"value": "quick",
+					"label": "Quick menu"
+				},
+				{
+					"value": "side",
+					"label": "Sidebar"
+				},
+				{
+					"value": "top",
+					"label": "Fixed top"
+				}
+			],
+			"description": "What opens when a visitor chooses search. Every layout but Dedicated page shows the first matches over the page the visitor is on, with a link to the rest on the search page. They need a page with a Site search section: a shop search opens its own page.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showSearch",
+						"equals": true
+					}
+				}
+			]
+		},
+		"searchSide": {
+			"type": "enum",
+			"label": "Opens from",
+			"default": "right",
+			"options": [
+				{
+					"value": "left",
+					"label": "Left"
+				},
+				{
+					"value": "right",
+					"label": "Right"
+				}
+			],
+			"description": "The other side in a language written from right to left.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "searchLayout",
+						"equals": "side"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showSearch",
+						"equals": false
+					}
+				}
+			]
+		},
+		"searchTop": {
+			"type": "enum",
+			"label": "Panel position",
+			"default": "below",
+			"options": [
+				{
+					"value": "below",
+					"label": "Below the header"
+				},
+				{
+					"value": "cover",
+					"label": "Over the navigation"
+				}
+			],
+			"description": "Over the navigation, the logo and site name stay in view where there is room beside or above the panel.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "searchLayout",
+						"equals": "top"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showSearch",
+						"equals": false
+					}
+				}
+			]
+		},
 		"notice": {
 			"type": "string",
 			"label": "Notice text",

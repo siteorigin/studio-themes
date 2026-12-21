@@ -82,6 +82,21 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   Studio writes itself, `pricing.compare` declares its buttons alone and the copy holds none of its prices. Put the
   prices that matter on a page with `pricing.plans` too. `data.table` is read whole. The smallest change upstream is an
   outline node for a table. No upstream issue is filed yet.
+- **Search opened from the header.** Every theme's header can open search over the page (**Search layout**) with the
+  site's own search code, which Studio expects only a search section to use. No upstream issue is filed yet for these:
+  - A page built only from sections Studio can serve as plain HTML loads no SvelteKit, only a small script for the
+    header's menu. Studio lets Foundation's header, the only one declared so, onto such a page by its notice and **Stick
+    to top while scrolling** alone
+    ([`headerNotice`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/generator/static-pages.ts#L477-L482)), so it can't tell
+    that a chosen Search layout needs the rest. There the search link leads to the search page, whatever the layout,
+    unless the page's Performance setting is **Always load scripts**. The setting's help says so, and the editor's
+    preview, which always runs scripts, does not show it. The smallest change upstream is for that check to read
+    `searchLayout` too.
+  - The visitor wording has no words for “View all results”, so an English site reads that and a site in another
+    language reads its “Pages matching …” line (`searchResults`) on the same link.
+  - A component that names the search code counts as showing search
+    ([`searchesSite`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/generator/search.ts#L560-L568)). So a site with no search page
+    still gets the search code in its header's script, an index no page asks for, and, with WebMCP on, the search tool.
 - **What an outline can't ask.** An outline's node takes one `when` and one `unless`, and each reads whether a property
   or an item's field has a value. They can't read a layout option, another choice, a heading level, a number, a slot, or whether
   any row of a list shows or has a link, though `shownWhen` can read a layout, and a node can't hold two of either. An empty list can be asked about

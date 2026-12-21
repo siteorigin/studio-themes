@@ -94,6 +94,11 @@ jobs:
       - name: Barrow care note in Chromium
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: BARROW_NOTE_REQUIRE_BROWSER=1 npx vitest run tests/barrow-care-note.test.ts
+      # Search opened from every theme's header, over the page and on its search page (tests/header-search.test.ts), and
+      # the shortcut to it (tests/foundation-search-shortcut.test.ts), in the same shell.
+      - name: Header search in Chromium
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: HEADER_SEARCH_REQUIRE_BROWSER=1 npx vitest run tests/header-search.test.ts tests/foundation-search-shortcut.test.ts
       - name: Release build without thumbnails
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run build:fast
