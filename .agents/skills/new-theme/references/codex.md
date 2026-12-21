@@ -98,8 +98,9 @@ the gate.
 >
 > Copy this inputs digest into `inputs` exactly: `<digest>`. Answer every check below once, with whether it holds and
 > the evidence. A check whose evidence can't exist yet at this gate (at the first A1: no REVIEW.md, synthesis, applied
-> round or score) holds, with "not applicable at <gate>: <why>" as its evidence. So does a check on a round that
-> `REVIEW.md` carries from before this run: the run state's history has no `notes` step for it.
+> round or score) holds, with "not applicable at <gate>: <why>" as its evidence. So do `apply-follows-findings`
+> and `one-question`, and no other check, for a round `REVIEW.md` carries from before this run (the run state's history
+> has no `notes` step for it):
 >
 > - `pool-from-brief`: the pool's traits come from the brief, and its values sites fit them by their scores and reasons
 >   (no site of the right page type but another character).
