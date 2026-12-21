@@ -98,3 +98,26 @@ it('gives Foldwell owners privacy prompts to replace before publishing', async (
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+it('explains the two Common Tongue services on Home and keeps the route labels in the directory', async () => {
+  const state = createStarterState('common-tongue', 'Common Tongue', false, 'vantage');
+  const routes = ['src/routes/+page.svelte', 'src/routes/languages/+page.svelte'];
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), routes);
+  try {
+    const [home, directory] = module.pages.map((page) => module.render(page, { props: {} }).body.replace(/<!--.*?-->/g, ''));
+    expect(home).not.toContain('features__kicker');
+    expect(home).toMatch(/features__note[^>]*>In person or by video</);
+    expect(home).toMatch(/features__note[^>]*>Letters, reports and instructions</);
+    expect(home.match(/features__title-link/g)).toHaveLength(2);
+    for (const slug of ['interpreting', 'translation']) {
+      const link = 'href="/languages/' + slug + '/"';
+      expect(home).toContain(link);
+      expect(directory).toContain(link);
+    }
+    expect(directory).toMatch(/features__kicker[^>]*>Meetings</);
+    expect(directory).toMatch(/features__kicker[^>]*>Documents</);
+    expect(directory).toContain('Both directions');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

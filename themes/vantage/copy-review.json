@@ -24,7 +24,7 @@
     }
   },
   "features.grid": {
-    "source": "e3cea6b6de148bbe3f5f00c3210d613f4f73e7b83b727cda6423fef4c20b29cb",
+    "source": "ce6ce88ee6a0cfc1fc4084083821fe3cb575f97cc9801a63caa90765e7a89ea4",
     "reviewed": {
       "items.description": "The description determines whether the row needs a body. Its words are escaped text with clock ranges isolated for reading direction.",
       "items.duration": "The duration appears as text alongside the fee. Its presence selects the session layout and rules out a title-only shortcut.",
@@ -33,7 +33,7 @@
       "items.image": "SoImage displays the picture. Passing a row to the list, layout and link helpers does not use its picture to choose the destination.",
       "items.linkLabel": "The label supplies visible words. Its presence moves the link from the title to a separate action. Both use the same stored destination.",
       "items.note": "The note is plain text. The other details determine whether it appears beside the name or in the description column.",
-      "items.title": "The title appears as plain text or the label of the stored link. Its length adjusts the layout. The related entry and kicker settings control which rows appear."
+      "items.title": "The title is plain text or the label of the stored link. Its length adjusts the layout. In a list of starting choices, the title takes the place of the route label when present. The route label still determines which entries appear."
     }
   },
   "hero.split": {

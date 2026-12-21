@@ -43,6 +43,12 @@ visual prescriptions. D10 and the functional decisions still apply.
 | D23 | Use boxes for Foldwell’s quote fields. Put each instruction with its question and show how to reach the printer before the fields. | Get a quote, round 10. |
 | D24 | Put the field under the search heading, keep the default label for screen readers and group the count with the results. | Foldwell Search, round 13. |
 
+## Rounds 17 and 18 — Common Tongue Home, 21 December 2026
+
+Andrew passed Home with one opening action, View languages. It fits on one line at 768 px and leads to the directory for both services. The meeting invitation asks for the date, languages and format. The footer retains the translation quote route.
+
+Keep the short notes and full descriptions under Interpreting and Translation. On Home the service names stand alone above their notes. Meetings and Documents still select the two starting choices and appear above the links in the directory. This refines R53.
+
 ## Round 16 — Foldwell mobile menu, 21 December 2026
 
 Andrew chose the aligned menu at 360 and 768 px. The current page keeps its 2 px underline. Removing the side rule and its 12 px indent lines up the link text. The menu icon changes to a cross on the same background when open. Search and the quote link stay in place.

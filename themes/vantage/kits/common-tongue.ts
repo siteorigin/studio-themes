@@ -15,7 +15,7 @@ const EMPTY = `No services are listed at the moment. For a meeting, choose “${
 const OFFERS = [
   {
     id: 'en_interpreting', bodyTitle: 'Planning a meeting', slug: 'interpreting', title: 'Interpreting', route: 'Meetings', note: 'In person or by video',
-    excerpt: 'The interpreter listens to each speaker in turn and gives their questions and answers in the other language.',
+    excerpt: 'Each speaker pauses after a few sentences so the interpreter can repeat them in the other language.',
     turn: 'Can we be there?',
     body: [
       'Send both languages, the date, start and finish times and the venue or video platform. We check who can be there for the whole meeting and reply with availability and a quote.',
@@ -23,8 +23,8 @@ const OFFERS = [
     ]
   },
   {
-    id: 'en_translation', bodyTitle: 'Before we start', slug: 'translation', title: 'Translation', route: 'Documents', note: 'Written documents',
-    excerpt: 'Receive an editable translation of your letter, report or instructions, ready to check in your layout.',
+    id: 'en_translation', bodyTitle: 'Before we start', slug: 'translation', title: 'Translation', route: 'Documents', note: 'Letters, reports and instructions',
+    excerpt: 'We send you an editable translation so you can check the wording in your own layout.',
     turn: 'From draft to proof.',
     body: [
       'Tell us the original language, the language you need, the word count and your deadline. A description is enough for the first email.',
@@ -96,15 +96,15 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
           eyebrow: 'Translation and interpreting',
           heading: 'One message.',
           turn: 'Two languages.',
-          lead: 'An interpreter for a meeting or a translation of a document?',
-          primaryLabel: 'Languages and services', primaryLink: pageLink('languages'),
-          secondaryLabel: WRITTEN, secondaryLink: pageLink('rates'),
+          lead: 'We interpret meetings and translate documents.',
+          primaryLabel: 'View languages', primaryLink: pageLink('languages'),
+          secondaryLabel: '', secondaryLink: NONE,
           image: NO_IMAGE, titleSize: 'regular'
         }, muted),
         connectList(b, b.place('features.grid', { eyebrow: '', heading: 'A → B', headingLevel: 'h2', lead: '', items: rows, routeView: 'starts', visual: 'none' }), 'languages', { ...SERVICE_ROW, kicker: 'field.route' }, { empty: EMPTY }),
         b.place('cta.banner', {
-          eyebrow: '', heading: 'Planning a meeting?', turn: 'Check the date first.',
-          lead: 'Tell us who needs to understand whom, where you’ll meet and when.',
+          eyebrow: '', heading: 'Planning a meeting?', turn: '',
+          lead: 'Tell us the date, which languages you need and whether you’ll meet in person or online.',
           primaryLabel: REQUEST, primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: NONE
         })
       ]),
