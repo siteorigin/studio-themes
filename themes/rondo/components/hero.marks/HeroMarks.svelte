@@ -39,12 +39,20 @@
 	const ratio = $derived(image?.width > 0 && image?.height > 0 ? image.width / image.height : undefined);
 	/** Standing, a picture narrower than 3:4 may be a cut-out and is kept whole, as tall as its frame. A wider one would leave
 	 *  empty ground over it, and a JPEG has no see-through ground to keep, so those fill the frame. */
-	const fills = $derived(has(image) && (ratio > 0.74 || /\.jpe?g$/i.test(image.src)));
+	const fills = $derived(has(image) && (ratio > 0.745 || /\.jpe?g$/i.test(image.src)));
 	/** A long heading, or one with a long word, takes a smaller size so that it holds its column. */
 	const long = $derived(String(heading ?? '').length > 44 || /\S{12,}/.test(String(heading ?? '')));
 	const action = $derived(has(actionLabel));
 	const strip = $derived(has(note) || (action && (so_editing === true || has(actionLink))));
 	const words = $derived(has(heading) || shown.length > 0 || (strip && variant_layout === 'standing'));
+	/** How wide the picture is drawn beside the words, and on a phone. Standing, a wide photo is as tall as its frame and wider
+	 *  than its column before it is cropped, so it needs a larger copy. */
+	const drawn = $derived.by(() => {
+		if (variant_layout !== 'standing' || !fills || !(ratio > 1)) return ['67vw', '100vw'];
+		const [tall, most] = shown.length ? [56, 800] : [38, 512];
+		const across = `${Math.ceil(tall * ratio)}vw`;
+		return [`max(67vw, min(${across}, ${Math.ceil(most * ratio)}px))`, shown.length ? `max(100vw, ${across})` : '100vw'];
+	});
 	const linkName = (mark) => has(mark.label) ? mark.label : mark.image?.decorative ? '' : mark.image?.alt;
 </script>
 
@@ -84,7 +92,7 @@
 		{/if}
 		{#if pictured}
 			<div class={['marks__figure', fills && 'marks__figure--fills', so_o?.figure]} style:--marks-ratio={ratio}>
-				<SoImage {image} eager={so_eager} sizes={words ? '(min-width: 768px) 67vw, 100vw' : '100vw'} class={['marks__picture', so_o?.picture]} />
+				<SoImage {image} eager={so_eager} sizes={words ? `(min-width: 768px) ${drawn[0]}, ${drawn[1]}` : '100vw'} class={['marks__picture', so_o?.picture]} />
 			</div>
 		{/if}
 	</div>
@@ -214,27 +222,31 @@
 	.marks__container:where(.marks--layout-standing *) {
 		row-gap: var(--so-space-lg);
 	}
+	/* Where a picture sits along each side of its frame. With room to spare it goes to that end, and cropped it keeps its
+	   middle: a percentage is of the room left over, which is below zero for a cropped picture and turns the comparison round.
+	   The lengths keep Chromium from comparing the percentages before it knows the room. */
+	.marks__figure:where(.marks--layout-standing *) {
+		--marks-to-start: min(0%, 50% - 0.01px);
+		--marks-to-end: max(100%, 50% + 0.01px);
+	}
 	:where(.marks--layout-standing .marks__figure) :global(.marks__picture) {
 		/* A hair over the last square, so no line of the ground shows between them. */
 		inset-inline-start: -2px;
 		inline-size: calc(100% + 2px);
 		max-inline-size: none;
 		object-fit: contain;
-		object-position: 0 100%;
+		object-position: var(--marks-to-start) var(--marks-to-end);
 	}
 	:where(:global([dir='rtl']) .marks--layout-standing .marks__figure) :global(.marks__picture) {
-		object-position: 100% 100%;
+		object-position: var(--marks-to-end) var(--marks-to-end);
 	}
 	:where(.marks--layout-standing .marks__container:not(.marks__container--stair)) :global(.marks__picture) {
 		inset-inline-start: 0;
 		inline-size: 100%;
-		object-position: 50% 100%;
+		object-position: 50% var(--marks-to-end);
 	}
 	:where(.marks--layout-standing .marks__figure--fills) :global(.marks__picture) {
 		object-fit: cover;
-		/* Cropped, the picture keeps its middle. Set to Contain by the owner, it stands at the foot: the room left over is then
-		   above zero, and the whole of it the larger. The length keeps Chromium from comparing the two percentages too soon. */
-		object-position: 50% max(100%, 50% + 0.01px);
 	}
 	:where(.marks:not(.marks--layout-standing)) .marks__strip {
 		--so-surface-ink: var(--so-color-on-brand);
@@ -355,7 +367,7 @@
 			min-block-size: clamp(28rem, min(100svh - 10.5rem, 72vw), 46rem);
 		}
 		.marks__figure:where(.marks--layout-standing *) {
-			min-block-size: clamp(24rem, min(100svh - var(--so-header-offset, 4.5rem), 56vw), 50rem);
+			min-block-size: clamp(24rem, min(100svh - var(--so-header-offset, 4.5rem), 56cqi), 50rem);
 		}
 		/* Without marks there is only the heading and its link beside the picture: a shorter opening, the words at its middle. */
 		.marks__figure:where(.marks--layout-standing .marks__container--pictured:not(.marks__container--stair) *) {
