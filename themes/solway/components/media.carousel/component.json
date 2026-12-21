@@ -152,66 +152,93 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "slides"
+			},
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-track",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-slides",
-							"list": "slides",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-item",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-track",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-slides",
+									"list": "slides",
 									"children": [
 										{
 											"kind": "element",
-											"id": "slide",
-											"tag": "div",
-											"link": {
-												"$item": "link"
+											"id": "md-item",
+											"tag": "li",
+											"when": {
+												"$item": "image"
 											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "caption",
-													"tag": "figcaption",
-													"text": {
-														"$item": "caption"
-													}
+													"kind": "element",
+													"id": "slide",
+													"tag": "div",
+													"link": {
+														"$item": "link"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "slideBody",
+															"tag": "figure",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "caption",
+																	"tag": "figcaption",
+																	"text": {
+																		"$item": "caption"
+																	}
+																}
+															]
+														}
+													]
 												}
 											]
 										}
@@ -251,6 +278,12 @@
 					"max": 30,
 					"step": 5,
 					"default": 15,
+					"variants": {
+						"layout": [
+							"default",
+							"two-columns"
+						]
+					},
 					"presets": [
 						{
 							"value": 0,
@@ -402,5 +435,8 @@
 	},
 	"clippedPictures": [
 		"image"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "94397d0b4a445640f2ffa9ae0fcd7cedce87596b6aad797599636781d3250ba3"
+	}
 }

@@ -163,76 +163,83 @@
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
-						},
-						{
 							"kind": "element",
-							"id": "actions",
+							"id": "content",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "link",
-									"id": "action",
-									"link": {
-										"$prop": "primaryLink"
-									},
-									"label": {
-										"$prop": "primaryLabel"
-									},
-									"appearance": "primary",
-									"when": {
-										"$prop": "primaryLink"
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
 									}
 								},
 								{
-									"kind": "link",
-									"id": "secondaryAction",
-									"link": {
-										"$prop": "secondaryLink"
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
 									},
-									"label": {
-										"$prop": "secondaryLabel"
+									"text": {
+										"$prop": "heading"
 									},
-									"appearance": "secondary",
 									"when": {
-										"$prop": "secondaryLink"
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "primaryLink"
+											},
+											"label": {
+												"$prop": "primaryLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "primaryLink"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "secondaryAction",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLabel"
+											},
+											"appearance": "secondary",
+											"when": {
+												"$prop": "secondaryLink"
+											}
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
 									}
 								}
 							]
-						},
-						{
-							"kind": "text",
-							"id": "note",
-							"tag": "p",
-							"text": {
-								"$prop": "note"
-							}
 						}
 					]
 				}
@@ -419,5 +426,8 @@
 				"secondaryLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "7ee8b4f560d74862bb713ab58b4373f0eac8c7df9368cca2b8d8e18006e9dd5f"
 	}
 }

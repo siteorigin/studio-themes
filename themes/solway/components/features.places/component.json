@@ -228,131 +228,169 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-places",
-					"tag": "ul",
-					"when": {
-						"$prop": "places"
-					},
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-places-repeat",
-							"list": "places",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-places-item",
-									"tag": "li",
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "spine",
+							"tag": "ul",
+							"when": {
+								"$prop": "places"
+							},
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-places-repeat",
+									"list": "places",
 									"children": [
 										{
-											"kind": "link",
-											"id": "md-places-link",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "name"
-											},
-											"appearance": "plain",
-											"when": {
-												"$item": "name"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-place-detail",
-											"tag": "p",
-											"text": {
-												"$item": "detail"
-											},
-											"when": {
-												"$item": "detail"
-											}
+											"kind": "element",
+											"id": "md-places-item",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "element",
+													"id": "placeRow",
+													"tag": "div",
+													"link": {
+														"$item": "link"
+													},
+													"when": {
+														"$item": "name"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "placeName",
+															"tag": "span",
+															"text": {
+																"$item": "name"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "placeDetail",
+															"tag": "span",
+															"text": {
+																"$item": "detail"
+															},
+															"when": {
+																"$item": "detail"
+															}
+														}
+													]
+												}
+											]
 										}
 									]
 								}
 							]
-						}
-					]
-				},
-				{
-					"kind": "text",
-					"id": "md-others-label",
-					"tag": "p",
-					"text": {
-						"$prop": "othersLabel"
-					},
-					"when": {
-						"$prop": "othersLabel"
-					}
-				},
-				{
-					"kind": "element",
-					"id": "md-others",
-					"tag": "ul",
-					"when": {
-						"$prop": "others"
-					},
-					"children": [
+						},
 						{
-							"kind": "repeat",
-							"id": "md-others-repeat",
-							"list": "others",
+							"kind": "element",
+							"id": "md-others-shown",
+							"tag": "div",
+							"when": {
+								"$prop": "others"
+							},
 							"children": [
 								{
+									"kind": "text",
+									"id": "othersLabel",
+									"tag": "p",
+									"text": {
+										"$prop": "othersLabel"
+									},
+									"when": {
+										"$prop": "othersLabel"
+									}
+								},
+								{
 									"kind": "element",
-									"id": "md-others-item",
-									"tag": "li",
+									"id": "md-others",
+									"tag": "ul",
+									"when": {
+										"$prop": "others"
+									},
 									"children": [
 										{
-											"kind": "link",
-											"id": "md-others-link",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "name"
-											},
-											"appearance": "plain",
-											"when": {
-												"$item": "name"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-other-detail",
-											"tag": "p",
-											"text": {
-												"$item": "detail"
-											},
-											"when": {
-												"$item": "detail"
-											}
+											"kind": "repeat",
+											"id": "md-others-repeat",
+											"list": "others",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-others-item",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "element",
+															"id": "otherRow",
+															"tag": "div",
+															"link": {
+																"$item": "link"
+															},
+															"when": {
+																"$item": "name"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "otherName",
+																	"tag": "span",
+																	"text": {
+																		"$item": "name"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-other-detail",
+																	"tag": "span",
+																	"text": {
+																		"$item": "detail"
+																	},
+																	"when": {
+																		"$item": "detail"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -390,6 +428,11 @@
 					"max": 5,
 					"step": 1,
 					"default": 4,
+					"variants": {
+						"layout": [
+							"default"
+						]
+					},
 					"presets": [
 						{
 							"value": 3,
@@ -588,5 +631,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "4cc393bdce0c3b70ae62f96da9d8c63077dfbc5aeda2fd656dd43e21c5f960ce",
+		"refused": "draws a spine whose curve and bones follow the number of places listed, which a design of your own can’t work out."
+	}
 }

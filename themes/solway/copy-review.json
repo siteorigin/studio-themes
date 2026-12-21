@@ -1,10 +1,34 @@
 {
 	"contact.form": {
-		"source": "6d6b3feca84108030adf832cff5af4d4a4c8e75a864660d5bb05f06de9b6eb60",
+		"source": "524575cd4f962f70f81426024f41536d2bc40679e72b0f7e1101c87ab8bef68c",
 		"reviewed": {
 			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it.",
-			"note": "Only ever the paragraph over the questions. No part of the form’s sending reads it.",
+			"note": "Only ever a paragraph: over the questions, or beside the phone and email while the form can’t send. No part of the form’s sending reads it.",
 			"offlineMessage": "Only ever the notice’s text while the form is not connected or has no questions to show. Left blank, the site’s own words stand in. The notice’s ID is fixed."
+		}
+	},
+	"pricing.visits": {
+		"source": "37c25c6eec755746b5bdec7e649aacb848a6db5b8c19b3c2610913a786abce7a",
+		"reviewed": {
+			"firstTitle": "Shown as typed. Gathered with the rest of its visit, only so the two visits can share one row of markup and one left without a length is left out.",
+			"firstMinutes": "Shown as typed, in the owner’s own digits. It is also read as a number, to draw the visits to scale and to leave out one with no length. Nothing is named, linked or sent by it.",
+			"firstPrice": "Shown as typed. Gathered with the rest of its visit, only so the two visits can share one row of markup and one left without a length is left out.",
+			"firstNote": "Shown as typed. Gathered with the rest of its visit, only so the two visits can share one row of markup and one left without a length is left out.",
+			"nextTitle": "Shown as typed. Gathered with the rest of its visit, only so the two visits can share one row of markup and one left without a length is left out.",
+			"nextMinutes": "Shown as typed, in the owner’s own digits. It is also read as a number, to draw the visits to scale and to leave out one with no length. Nothing is named, linked or sent by it.",
+			"nextPrice": "Shown as typed. Gathered with the rest of its visit, only so the two visits can share one row of markup and one left without a length is left out.",
+			"nextNote": "Shown as typed. Gathered with the rest of its visit, only so the two visits can share one row of markup and one left without a length is left out.",
+			"unit": "The word after a length typed as a bare number. Its own letters are escaped before a length is matched against it, so “45 min.” is read as minutes, and a long one is set smaller."
+		}
+	},
+	"pricing.walk": {
+		"source": "ebfde1a21eb86767dfa9128e15d45ce97317b99299a407fd284179bed0ef1b9b",
+		"reviewed": {
+			"minutesLabel": "The word after a length typed as a bare number. Its own letters are escaped before a length is matched against it, so “45 min.” is read as minutes.",
+			"fees.name": "Shown as typed. The list is read as a whole only to leave out a row with no name and no price, and to find the longest visit.",
+			"fees.price": "Shown as typed. A long one is set smaller. The list is read as a whole only to leave out a row with no name and no price, and to find the longest visit.",
+			"fees.description": "Shown as typed. The list is read as a whole only to leave out a row with no name and no price, and to find the longest visit.",
+			"fees.tag": "Shown as typed. The list is read as a whole only to leave out a row with no name and no price, and to find the longest visit."
 		}
 	}
 }

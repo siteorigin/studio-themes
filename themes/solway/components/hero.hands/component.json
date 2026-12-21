@@ -125,97 +125,111 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "large",
-					"tag": "p",
-					"text": {
-						"$prop": "large"
-					},
-					"when": {
-						"$prop": "large"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "largeText",
-					"tag": "p",
-					"text": {
-						"$prop": "largeText"
-					},
-					"when": {
-						"$prop": "largeText"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "small",
-					"tag": "p",
-					"text": {
-						"$prop": "small"
-					},
-					"when": {
-						"$prop": "small"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "smallText",
-					"tag": "p",
-					"text": {
-						"$prop": "smallText"
-					},
-					"when": {
-						"$prop": "smallText"
-					}
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "primaryLink"
-					},
-					"label": {
-						"$prop": "primaryLabel"
-					},
-					"appearance": "primary",
-					"when": {
-						"$prop": "primaryLabel"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "note",
-					"tag": "p",
-					"text": {
-						"$prop": "note"
-					},
-					"when": {
-						"$prop": "note"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "label",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "large",
+									"tag": "p",
+									"text": {
+										"$prop": "large"
+									},
+									"when": {
+										"$prop": "large"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "largeText",
+									"tag": "p",
+									"text": {
+										"$prop": "largeText"
+									},
+									"when": {
+										"$prop": "largeText"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "small",
+									"tag": "p",
+									"text": {
+										"$prop": "small"
+									},
+									"when": {
+										"$prop": "small"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "smallText",
+									"tag": "p",
+									"text": {
+										"$prop": "smallText"
+									},
+									"when": {
+										"$prop": "smallText"
+									}
+								}
+							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "primaryLink"
+							},
+							"label": {
+								"$prop": "primaryLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "primaryLabel"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					]
 				}
 			]
 		}
@@ -325,5 +339,9 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "83d190656adaebac28a8b79113137156b7844f451890ec655b52f31daf6c842b",
+		"refused": "draws a grown-up’s hand and a child’s in the site’s colours, which a design of your own can’t draw."
+	}
 }

@@ -27,22 +27,23 @@
 	} = $props();
 
 	/**
-	 * An appointment's length in minutes, or nothing unless the whole entry is one length: a number, alone or with an
-	 * hour or minute unit ("40", "30 min", "1 hour", "1,5 h."). An hour unit is read first, so a word for minutes never
-	 * makes an hour one minute. A range ("30–40"), "from 30" or "by arrangement" has no line, rather than being drawn at
-	 * the first number in it.
+	 * An appointment's length in minutes, or nothing unless the whole entry is one length: hours, minutes or both, a
+	 * number alone being minutes ("40", "30 min", "1 hour", "1,5 h.", "1 h 30 min"). An hour unit is read first, so a word
+	 * for minutes never makes an hour one minute. A range ("30–40"), "from 30" or "by arrangement" has no
+	 * line, rather than being drawn at the first number in it.
 	 */
-	const digits = (fee) => String(fee?.minutes ?? '').replace(/[٠-٩۰-۹]/g, (digit) => String(digit.charCodeAt(0) % 16)).trim();
+	const digits = (fee) => String(fee?.minutes ?? '').replace(/[٠-٩۰-۹]/g, (digit) => String(digit.charCodeAt(0) % 16)).replace(/٫/g, '.').trim();
 	const escaped = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-	const minuteUnit = $derived(`min(?:s|utes?)?${has(minutesLabel) ? `|${escaped(String(minutesLabel).trim()).replace(/\s+/g, '\\s+')}` : ''}`);
+	const minuteUnit = $derived(`min(?:s|utes?)?|m${has(minutesLabel) ? `|${escaped(String(minutesLabel).trim()).replace(/\s+/g, '\\s+')}` : ''}`);
 	function duration(fee) {
-		const length = new RegExp(`^(\\d+(?:[.,]\\d+)?)\\s*(?:(hours?|hrs?|h)|${minuteUnit})?\\.?$`, 'i').exec(digits(fee));
-		if (!length) return 0;
-		const value = Number(length[1].replace(',', '.')) * (length[2] ? 60 : 1);
-		return Number.isFinite(value) && value > 0 ? value : 0;
+		const amount = '(\\d+(?:[.,]\\d+)?|[.,]\\d+)';
+		const length = new RegExp(`^(?:${amount}\\s*(?:hours?|hrs?|h)\\.?[,\\s]*(?:and\\s+)?)?(?:${amount}\\s*(?:${minuteUnit})?\\.?)?$`, 'i').exec(digits(fee));
+		const [hours, minutes] = [length?.[1], length?.[2]].map((part) => Number((part ?? '0').replace(',', '.')));
+		const total = hours * 60 + minutes;
+		return Number.isFinite(total) ? total : 0;
 	}
 	/** A number, or a range of two, written with no unit of its own, takes the shared word. */
-	const bare = (fee) => /^\d+(?:[.,]\d+)?(?:\s*[-–—]\s*\d+(?:[.,]\d+)?)?$/.test(digits(fee));
+	const bare = (fee) => /^\d+(?:[.,]\d+)?(?:\s*(?:[-–—]|to)\s*\d+(?:[.,]\d+)?)?$/.test(digits(fee));
 	const intro = $derived(has(heading) || has(lead));
 	const shown = $derived((Array.isArray(fees) ? fees : []).filter((fee) => has(fee?.name) || has(fee?.price)));
 	const most = $derived(Math.max(1, ...shown.map(duration)));

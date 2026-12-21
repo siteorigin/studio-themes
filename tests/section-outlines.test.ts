@@ -27,6 +27,7 @@ import { keptReleases, listThemes, registerPacks } from '@catalogue/index';
 import {
   asPublished,
   differences,
+  fieldOf,
   findingLine,
   outlineFindings,
   outlineProject,
@@ -38,6 +39,7 @@ import {
   type PageText,
   type Read
 } from '../scripts/outline-check';
+import { SOLWAY_ACCEPTED, SOLWAY_CLEARED } from './helpers/solway-outlines';
 
 const root = process.cwd();
 
@@ -108,6 +110,19 @@ const HELD: Record<string, string[]> = {
     'blog.featured', 'blog.posts', 'media.gallery', 'media.compare', 'media.guide', 'media.carousel',
     'cta.banner', 'contact.details', 'contact.visit', 'site.search', 'shop.collection-grid', 'shop.search', 'block.feature',
     'block.stat', 'block.testimonial', 'block.callout', 'block.download', 'block.facts', 'block.checklist'
+  ],
+  // Every outline Solway declares outside its shop sections, whose words wait for a shop. What an outline can't say of
+  // them is listed in tests/helpers/solway-outlines.ts.
+  solway: [
+    'hero.centered', 'hero.split', 'hero.looks', 'hero.hand', 'hero.hands', 'hero.between', 'hero.quiet',
+    'hero.sentence', 'hero.movement', 'hero.watching', 'hero.harder', 'hero.screenshot', 'intro.page', 'logos.strip',
+    'features.grid', 'features.places', 'features.locks', 'features.bento', 'content.media', 'features.alternating',
+    'tabs.showcase', 'content.steps-media', 'content.steps', 'content.schedule', 'content.letter', 'content.checklist',
+    'content.visit', 'content.signal', 'content.pause', 'content.growing', 'content.rest', 'content.progress', 'content.text',
+    'stats.row', 'testimonials.grid', 'team.grid', 'pricing.plans', 'pricing.toggle', 'pricing.pass',
+    'pricing.visits', 'pricing.menu', 'pricing.walk', 'faq.list', 'content.pages', 'blog.featured', 'blog.posts',
+    'media.gallery', 'media.carousel', 'cta.banner', 'contact.details', 'contact.locations', 'contact.booking', 'site.search',
+    'block.feature', 'block.stat', 'block.testimonial', 'block.callout', 'block.download', 'block.facts'
   ],
   // The product demonstrations: a picture, a phone's screens, a terminal and a worked example, with what each says of
   // itself. Then the sections whose every case agrees, and two whose layouts move a part.
@@ -276,13 +291,14 @@ const HELD: Record<string, string[]> = {
   ]
 };
 
-/** The sections held that say nothing until the owner adds pictures, pages or entries, so whose defaults read nothing. */
+/** The sections held that say nothing until the site has pictures, pages or entries for them, so whose defaults read nothing. */
 const EMPTY_AT_FIRST = [
   'stator / media.gallery', 'stator / media.carousel', 'foundation / blog.featured', 'foundation / blog.posts',
   'purlin / media.gallery', 'purlin / media.carousel', 'purlin / media.before-after',
   'rondo / media.gallery', 'rondo / blog.featured', 'rondo / blog.posts',
   'pavilion / media.gallery', 'pavilion / media.carousel',
-  'waypost / content.pages', 'waypost / blog.posts'
+  'waypost / content.pages', 'waypost / blog.posts',
+  'solway / media.gallery', 'solway / media.carousel', 'solway / blog.featured', 'solway / blog.posts', 'solway / content.pages'
 ];
 
 /** How the sections held are cleared one thing at a time, by theme. */
@@ -294,6 +310,8 @@ interface Clearing {
   noLevel?: string[];
   /** Those whose heading levels differ as ACCEPTED says: a heading over each group, and one title in two parts. */
   levelsDiffer?: string[];
+  /** The level its headings are cleared at, Heading 4 by default. */
+  untitledAt?: 'h1';
 }
 const CLEARING: Record<string, Clearing> = {
   cruet: { ids: HELD.cruet, over: 6, noLevel: [] },
@@ -313,7 +331,9 @@ const CLEARING: Record<string, Clearing> = {
     // A strip or a block whose title is no heading.
     noLevel: ['logos.strip', 'block.stat', 'block.testimonial'],
     levelsDiffer: ['content.schedule', 'pricing.menu', 'hero.handover', 'hero.marked']
-  }
+  },
+  // Solway reads a title under no heading as Heading 2, so its page titles are cleared instead (helpers/solway-outlines.ts).
+  solway: { ids: HELD.solway, over: 1, untitledAt: 'h1' }
 };
 
 /** What a case's placement sets: its properties, and the option of each variant axis it chooses. */
@@ -368,6 +388,7 @@ const SHARED_PART = 'one part styles it in both places, and an outline gives a p
  * every case whose settings make it (`when`), and those alone: found on any other, it is a mistake in the outline.
  */
 const ACCEPTED: Record<string, string | Reason> = {
+  ...SOLWAY_ACCEPTED,
   'purlin / hero.screenshot / * / frameTitle: the outline shows it, the page does not': {
     why: 'the plain frame leaves the picture’s title out, which an outline can’t test',
     when: (set) => set.frame === 'plain' && has(set.frameTitle)
@@ -962,6 +983,7 @@ const ACCEPTED: Record<string, string | Reason> = {
 
 /** Differences only a cleared field makes, each as the line it is found as, and why. */
 const CLEARED: Record<string, string> = {
+  ...SOLWAY_CLEARED,
   'foundation / tabs.showcase / tabs.heading cleared / tabs.copy: the outline reads it before tabs.label, the page after':
     'the page lists every tab before its panels; the copy reads each label with what it opens',
   // All three show only while the words are the switch's own: another word would be one the page never shows.
@@ -1027,7 +1049,8 @@ const repeated = (value: unknown, key: string, shows: (r: Settings) => boolean, 
 function settingsOf(project: OutlineProject, component: string, name: string): Settings {
   const page = project.state.pages[project.cases.find((c) => c.component === component && c.name === name)!.pageId];
   const node = page.nodes[page.rootIds[0]] as { props: Settings; variants?: Settings; slots?: Settings };
-  return { ...node.props, ...node.variants, slots: node.slots };
+  // `$props` keeps a property a variant shares its name with.
+  return { ...node.props, ...node.variants, slots: node.slots, $props: node.props };
 }
 
 /** The line `f` is accepted as: its own, or its section's for every case set as its case in `project` is. */
@@ -1040,6 +1063,25 @@ const acceptedAs = (f: OutlineFinding, project: OutlineProject) =>
 /** The findings for `project`, not accepted, as lines. */
 async function check(theme: string, project: OutlineProject): Promise<string[]> {
   return (await outlineFindings(theme, project)).filter((f) => !acceptedAs(f, project)).map(findingLine);
+}
+
+/** Solway's `id` as it comes, placed once for each of `cases` with those rows in its list `prop`, blank but for what they say, and what `more` adds. */
+function withRows(id: string, prop: string, cases: Record<string, Settings[]>, more: (name: string) => { props?: Settings; variants?: Record<string, string> } = () => ({})): OutlineProject {
+  const project = outlineProject(root, packs.get('solway')!, [id], { [id]: ['default'] });
+  const [first] = project.cases.splice(0);
+  const list = packs.get('solway')!.components.find((c) => c.componentId === id)!.properties[prop] as { fields: Record<string, { type: string }> };
+  const blank = Object.fromEntries(Object.entries(list.fields).flatMap(([field, { type }]) => (Object.hasOwn(EMPTY, type) ? [[field, EMPTY[type]]] : [])));
+  for (const [name, rows] of Object.entries(cases)) {
+    const pageId = `${first.pageId}${name}`;
+    const page = structuredClone(project.state.pages[first.pageId]);
+    const node = page.nodes[page.rootIds[0]] as InstanceNode;
+    node.props = { ...node.props, ...more(name).props, [prop]: rows.map((row) => ({ ...blank, ...row })) };
+    node.variants = { ...node.variants, ...more(name).variants };
+    project.state.pages[pageId] = { ...page, id: pageId, route: `/${pageId.toLowerCase()}/` };
+    project.state.site.pageOrder.push(pageId);
+    project.cases.push({ ...first, name, pageId });
+  }
+  return project;
 }
 
 /** `theme`, Broadsheet by default, with its Split hero changed by `change`, registered as published in its place for `run`. */
@@ -1108,7 +1150,8 @@ const EMPTY: Settings = { string: '', text: '', richtext: [], link: { type: 'non
 
 /** A section's defaults, and again with each one thing cleared, and at another heading level where it has one. */
 function cleared(theme: string, id: string): OutlineProject {
-  const project = outlineProject(root, packs.get(theme)!, [id], { [id]: ['default'] });
+  const names = outlineProject(root, packs.get(theme)!, [id]).cases.map((c) => c.name);
+  const project = outlineProject(root, packs.get(theme)!, [id], { [id]: [names.includes('default') ? 'default' : names[0]] });
   const def = packs.get(theme)!.components.find((c) => c.componentId === id)!;
   const { props } = instanceOf(project, project.cases[0].pageId);
   for (const [key, schema] of Object.entries(def.properties)) {
@@ -1120,7 +1163,8 @@ function cleared(theme: string, id: string): OutlineProject {
   }
   if (def.properties.headingLevel) {
     addCase(project, 'at Heading 4', () => ({ headingLevel: 'h4' }));
-    addCase(project, 'at Heading 4 with no heading', () => ({ headingLevel: 'h4', heading: '' }));
+    const untitledAt = CLEARING[theme].untitledAt ?? 'h4';
+    addCase(project, `at Heading ${untitledAt.slice(1)} with no heading`, () => ({ headingLevel: untitledAt, heading: '' }));
   }
   return project;
 }
@@ -1134,6 +1178,8 @@ describe('section outlines read as their sections render', () => {
     const held = Object.entries(HELD).flatMap(([theme, ids]) => ids.map((id) => `${theme} / ${id} / `));
     expect(new Set(held).size).toBe(held.length);
     expect(Object.keys(ACCEPTED).filter((k) => !held.some((h) => k.startsWith(h)))).toEqual([]);
+    // Every section of Solway's with an outline is held, its store's aside.
+    expect([...HELD.solway].sort()).toEqual(outlinedComponents(packs.get('solway')!).map((c) => c.componentId).filter((id) => !id.startsWith('shop.')).sort());
     // An outline of a section's buttons alone is not read as its outline.
     expect(outlinedComponents(packs.get('broadsheet')!).map((c) => c.componentId)).not.toContain('pricing.compare');
   });
@@ -1174,6 +1220,51 @@ describe('section outlines read as their sections render', () => {
     // What CLEARED lists for it, all of it, and nothing else.
     const known = Object.keys(CLEARED).filter((line) => line.startsWith(`${theme} / ${id} / `));
     expect(found.filter((f) => !acceptedAs(f, project)).map(findingLine).sort()).toEqual(known.sort());
+  });
+
+  it('reads a blog’s cards as the page draws them, on a site that has entries', async () => {
+    // The project above has no entries, so its blog sections draw none. This one is a kit's, each section on a page alone.
+    const pack = packs.get('solway')!;
+    const state = createStarterState('solway-salon', 'Mill Yard', false, pack.id);
+    const project: OutlineProject = { state, cases: [] };
+    const everything = { showDate: true, showAuthor: true, showCategories: true, showExcerpt: true, archiveLabel: 'All notes', archiveLink: { type: 'url', target: 'https://example.com/notes' } };
+    for (const component of ['blog.posts', 'blog.featured']) {
+      const page = Object.values(state.pages).find((p) => Object.values(p.nodes).some((n) => n.kind === 'instance' && n.definitionId === `solway.${component}`))!;
+      const node = Object.values(page.nodes).find((n): n is InstanceNode => n.kind === 'instance' && n.definitionId === `solway.${component}`)!;
+      for (const [name, props] of Object.entries({ titled: { heading: 'From the chair' }, untitled: { heading: '' } })) {
+        const pageId = `${component.replace('.', '')}${name}`;
+        state.pages[pageId] = { ...structuredClone(page), id: pageId, route: `/${pageId}/`, rootIds: [node.id], nodes: { [node.id]: { ...structuredClone(node), props: { ...node.props, ...everything, ...props } } } };
+        state.site.pageOrder.push(pageId);
+        project.cases.push({ component, name, pageId });
+        const read = new Set(outlineReads(state, pageId)!.map((r) => fieldOf(r.key)));
+        expect([...read], name).toEqual(expect.arrayContaining(['items.category', 'items.title', 'items.dateLabel', 'items.byline', 'items.excerpt']));
+      }
+    }
+    // The whole card is the page's link; the copy links its title.
+    const findings = (await outlineFindings('solway', project)).filter((f) => !/^items\.(category|dateLabel|byline|excerpt): the outline reads (not a heading.*), the page \2, a link$/.test(f.problem));
+    expect(findings.map(findingLine)).toEqual([]);
+    // The posts, each to its own page, then the way to them all.
+    const { pageId } = project.cases[0];
+    const targets = [...documentMarkdown(state, { kind: 'page', pageId }, '/').matchAll(/\]\(([^)]*)\)/g)].map((m) => m[1]);
+    expect(targets).toEqual(['./notes/how-short-is-a-trim/', './notes/two-pictures-of-your-colour/', './notes/planning-occasion-hair/', 'https://example.com/notes']);
+  });
+
+  it.each([
+    ['content.schedule', ['time', 'title', 'details', 'place', 'level', 'format']],
+    ['pricing.menu', ['name', 'price', 'duration', 'tags', 'description']]
+  ])('solway %s reads a row’s link while any one of its words is left, as the page draws it', async (id, fields) => {
+    const link = { linkLabel: 'Ask about it', link: { type: 'url', target: 'https://example.com/ask' } };
+    const project = withRows(id, 'items', Object.fromEntries([...fields, ''].map((field) => [field || 'nothing', [{ id: 'kept', ...link, ...(field ? { [field]: 'Ten' } : {}) }]])));
+    for (const c of project.cases) expect(outlineReads(project.state, c.pageId)!.filter((r) => r.words === link.linkLabel).length, c.name).toBe(c.name === 'nothing' ? 0 : 1);
+    expect((await check('solway', project)).filter((line) => !line.includes(' / nothing / '))).toEqual([]);
+  });
+
+  it('solway pricing.toggle names the period of a price given in a note alone', async () => {
+    const plans = [{ id: 'one', name: 'One to one', monthlyPrice: '', monthlyNote: 'Ask for a price.', annualPrice: '', annualNote: 'Paid in two parts.' }];
+    const project = withRows('pricing.toggle', 'plans', { named: plans, unnamed: plans }, (name) => ({ props: name === 'named' ? { monthlyLabel: 'Each month', annualLabel: 'Each year' } : { monthlyLabel: '', annualLabel: '' }, variants: { period: 'both' } }));
+    const said = project.cases.map((c) => outlineReads(project.state, c.pageId)!.map((r) => r.words).slice(-4));
+    expect(said).toEqual([['Each month', 'Ask for a price.', 'Each year', 'Paid in two parts.'], ['Monthly', 'Ask for a price.', 'Annual', 'Paid in two parts.']]);
+    expect(await check('solway', project)).toEqual([]);
   });
 
   // The cases above stand on a site with no posts. The journal's own are what an owner's list shows.

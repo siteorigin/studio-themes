@@ -357,149 +357,204 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "items"
+			},
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					},
-					"when": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "list",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-item",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
 											"kind": "element",
-											"id": "card",
-											"tag": "article",
-											"when": {
-												"$item": "pageLink"
-											},
+											"id": "md-item",
+											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "cardCategory",
-													"tag": "p",
-													"text": {
-														"$item": "category"
-													},
+													"kind": "element",
+													"id": "card",
+													"tag": "article",
 													"when": {
-														"$prop": "showCategories"
-													}
-												},
-												{
-													"kind": "link",
-													"id": "cardTitle",
-													"link": {
 														"$item": "pageLink"
 													},
-													"label": {
-														"$item": "title"
-													},
-													"appearance": "plain",
-													"itemHeading": true
-												},
-												{
-													"kind": "element",
-													"id": "cardMeta",
-													"tag": "p",
 													"children": [
 														{
-															"kind": "text",
-															"id": "cardMeta-date",
-															"tag": "span",
-															"text": {
-																"$item": "dateLabel"
-															},
-															"when": {
-																"$prop": "showDate"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "cardMeta-byline",
-															"tag": "span",
-															"text": {
-																"$item": "byline"
-															},
-															"when": {
-																"$prop": "showAuthor"
-															}
+															"kind": "element",
+															"id": "cardBody",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "cardCategory",
+																	"tag": "p",
+																	"text": {
+																		"$item": "category"
+																	},
+																	"when": {
+																		"$prop": "showCategories"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "cardTitle",
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "link",
+																			"id": "md-cardTitle",
+																			"link": {
+																				"$item": "pageLink"
+																			},
+																			"label": {
+																				"$item": "title"
+																			},
+																			"appearance": "plain",
+																			"when": {
+																				"$prop": "heading"
+																			},
+																			"itemHeading": true
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-cardTitle-untitled",
+																			"tag": "div",
+																			"link": {
+																				"$item": "pageLink"
+																			},
+																			"unless": {
+																				"$prop": "heading"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-cardTitle-untitled-title",
+																					"tag": "h2",
+																					"text": {
+																						"$item": "title"
+																					}
+																				}
+																			]
+																		}
+																	]
+																},
+																{
+																	"kind": "element",
+																	"id": "cardMeta",
+																	"tag": "p",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "cardMeta-date",
+																			"tag": "span",
+																			"text": {
+																				"$item": "dateLabel"
+																			},
+																			"when": {
+																				"$prop": "showDate"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "cardMeta-byline",
+																			"tag": "span",
+																			"text": {
+																				"$item": "byline"
+																			},
+																			"when": {
+																				"$prop": "showAuthor"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "text",
+																	"id": "cardText",
+																	"tag": "p",
+																	"text": {
+																		"$item": "excerpt"
+																	},
+																	"when": {
+																		"$prop": "showExcerpt"
+																	}
+																}
+															]
 														}
 													]
-												},
-												{
-													"kind": "text",
-													"id": "cardText",
-													"tag": "p",
-													"text": {
-														"$item": "excerpt"
-													},
-													"when": {
-														"$prop": "showExcerpt"
-													}
 												}
 											]
 										}
 									]
 								}
 							]
+						},
+						{
+							"kind": "link",
+							"id": "archive",
+							"label": {
+								"$prop": "archiveLabel"
+							},
+							"link": {
+								"$prop": "archiveLink"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "archiveLabel"
+							}
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "archive",
-					"label": {
-						"$prop": "archiveLabel"
-					},
-					"link": {
-						"$prop": "archiveLink"
-					},
-					"appearance": "text",
-					"when": {
-						"$prop": "archiveLabel"
-					}
 				}
 			]
 		}
@@ -565,6 +620,14 @@
 					"max": 8,
 					"step": 1,
 					"default": 5,
+					"variants": {
+						"layout": [
+							"image-left",
+							"image-right",
+							"alternating",
+							"featured"
+						]
+					},
 					"presets": [
 						{
 							"label": "Wide text",

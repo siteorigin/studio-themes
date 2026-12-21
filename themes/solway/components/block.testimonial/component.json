@@ -87,6 +87,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "figure",
+			"when": {
+				"$prop": "quote"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -110,7 +113,7 @@
 					"children": [
 						{
 							"kind": "text",
-							"id": "md-name",
+							"id": "name",
 							"tag": "p",
 							"text": {
 								"$prop": "name"
@@ -118,29 +121,36 @@
 						},
 						{
 							"kind": "text",
-							"id": "md-role",
+							"id": "role",
 							"tag": "p",
 							"text": {
 								"$prop": "role"
 							}
 						},
 						{
-							"kind": "link",
+							"kind": "element",
 							"id": "source",
+							"tag": "div",
 							"link": {
 								"$prop": "sourceLink"
 							},
-							"label": {
-								"$prop": "sourceLabel"
-							},
-							"appearance": "text",
 							"when": {
 								"$prop": "sourceLabel"
-							}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-source-label",
+									"tag": "span",
+									"text": {
+										"$prop": "sourceLabel"
+									}
+								}
+							]
 						},
 						{
 							"kind": "text",
-							"id": "md-disclosure",
+							"id": "disclosure",
 							"tag": "p",
 							"text": {
 								"$prop": "disclosure"

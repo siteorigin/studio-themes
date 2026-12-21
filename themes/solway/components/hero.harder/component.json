@@ -92,61 +92,68 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "first",
-					"tag": "p",
-					"text": {
-						"$prop": "first"
-					},
-					"when": {
-						"$prop": "first"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "second",
-					"tag": "p",
-					"text": {
-						"$prop": "second"
-					},
-					"when": {
-						"$prop": "second"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "third",
-					"tag": "p",
-					"text": {
-						"$prop": "third"
-					},
-					"when": {
-						"$prop": "third"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "first",
+							"tag": "p",
+							"text": {
+								"$prop": "first"
+							},
+							"when": {
+								"$prop": "first"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "second",
+							"tag": "p",
+							"text": {
+								"$prop": "second"
+							},
+							"when": {
+								"$prop": "second"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "third",
+							"tag": "p",
+							"text": {
+								"$prop": "third"
+							},
+							"when": {
+								"$prop": "third"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
 				}
 			]
 		}
@@ -220,5 +227,9 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "28776f6cf18c7fedab42d69d8ccff7fa42e02d58597c1a059d85e21199d2e95a",
+		"refused": "draws a shoe, a coat and a flight of stairs in the site’s colours, which a design of your own can’t draw."
+	}
 }

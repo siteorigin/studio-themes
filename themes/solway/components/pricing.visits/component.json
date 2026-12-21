@@ -69,7 +69,7 @@
 			"label": "First visit: length in minutes",
 			"default": "45",
 			"sampleDefault": true,
-			"description": "Enter a length such as 45 or 45 min. Only a plain number takes the shared unit. Leave blank to omit the visit."
+			"description": "A number of minutes sets the width of the visit. Add a unit here (“45 min”, “1 hour”) to use it instead of the shared word. A range (“30–40”) takes the shared word; with a range or other words (“by arrangement”) the visits share the width equally. Leave blank to omit the visit."
 		},
 		"firstPrice": {
 			"type": "string",
@@ -95,7 +95,7 @@
 			"label": "Later visits: length in minutes",
 			"default": "30",
 			"sampleDefault": true,
-			"description": "Enter a length such as 45 or 45 min. Only a plain number takes the shared unit. Leave blank to omit the visit."
+			"description": "A number of minutes sets the width of the visit. Add a unit here (“45 min”, “1 hour”) to use it instead of the shared word. A range (“30–40”) takes the shared word; with a range or other words (“by arrangement”) the visits share the width equally. Leave blank to omit the visit."
 		},
 		"nextPrice": {
 			"type": "string",
@@ -152,163 +152,200 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "intro",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "list",
-					"tag": "ol",
-					"children": [
-						{
 							"kind": "element",
-							"id": "first",
-							"tag": "li",
-							"when": {
-								"$prop": "firstMinutes"
-							},
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "text",
-									"id": "firstTitle",
-									"tag": "p",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
 									"text": {
-										"$prop": "firstTitle"
+										"$prop": "heading"
 									},
 									"when": {
-										"$prop": "firstTitle"
+										"$prop": "heading"
 									}
 								},
 								{
 									"kind": "text",
-									"id": "firstMinutes",
+									"id": "lead",
 									"tag": "p",
 									"text": {
-										"$prop": "firstMinutes"
+										"$prop": "lead"
 									},
 									"when": {
-										"$prop": "firstMinutes"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "firstPrice",
-									"tag": "p",
-									"text": {
-										"$prop": "firstPrice"
-									},
-									"when": {
-										"$prop": "firstPrice"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "firstNote",
-									"tag": "p",
-									"text": {
-										"$prop": "firstNote"
-									},
-									"when": {
-										"$prop": "firstNote"
+										"$prop": "lead"
 									}
 								}
 							]
 						},
 						{
 							"kind": "element",
-							"id": "next",
-							"tag": "li",
-							"when": {
-								"$prop": "nextMinutes"
-							},
+							"id": "list",
+							"tag": "ol",
 							"children": [
 								{
-									"kind": "text",
-									"id": "nextTitle",
-									"tag": "p",
-									"text": {
-										"$prop": "nextTitle"
-									},
+									"kind": "element",
+									"id": "visit",
+									"tag": "li",
 									"when": {
-										"$prop": "nextTitle"
-									}
+										"$prop": "firstMinutes"
+									},
+									"children": [
+										{
+											"kind": "element",
+											"id": "time",
+											"tag": "p",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-first-length",
+													"tag": "span",
+													"text": {
+														"$prop": "firstMinutes"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-first-unit",
+													"tag": "span",
+													"text": {
+														"$prop": "unit"
+													},
+													"when": {
+														"$prop": "unit"
+													}
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "title",
+											"tag": "span",
+											"text": {
+												"$prop": "firstTitle"
+											},
+											"when": {
+												"$prop": "firstTitle"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "price",
+											"tag": "span",
+											"text": {
+												"$prop": "firstPrice"
+											},
+											"when": {
+												"$prop": "firstPrice"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "note",
+											"tag": "p",
+											"text": {
+												"$prop": "firstNote"
+											},
+											"when": {
+												"$prop": "firstNote"
+											}
+										}
+									]
 								},
 								{
-									"kind": "text",
-									"id": "nextMinutes",
-									"tag": "p",
-									"text": {
+									"kind": "element",
+									"id": "md-next-visit",
+									"tag": "li",
+									"when": {
 										"$prop": "nextMinutes"
 									},
-									"when": {
-										"$prop": "nextMinutes"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "nextPrice",
-									"tag": "p",
-									"text": {
-										"$prop": "nextPrice"
-									},
-									"when": {
-										"$prop": "nextPrice"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "nextNote",
-									"tag": "p",
-									"text": {
-										"$prop": "nextNote"
-									},
-									"when": {
-										"$prop": "nextNote"
-									}
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-next-time",
+											"tag": "p",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-next-length",
+													"tag": "span",
+													"text": {
+														"$prop": "nextMinutes"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-next-unit",
+													"tag": "span",
+													"text": {
+														"$prop": "unit"
+													},
+													"when": {
+														"$prop": "unit"
+													}
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "md-next-title",
+											"tag": "span",
+											"text": {
+												"$prop": "nextTitle"
+											},
+											"when": {
+												"$prop": "nextTitle"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-next-price",
+											"tag": "span",
+											"text": {
+												"$prop": "nextPrice"
+											},
+											"when": {
+												"$prop": "nextPrice"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-next-note",
+											"tag": "p",
+											"text": {
+												"$prop": "nextNote"
+											},
+											"when": {
+												"$prop": "nextNote"
+											}
+										}
+									]
 								}
 							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "primary",
-					"when": {
-						"$prop": "actionLabel"
-					}
 				}
 			]
 		}
@@ -544,5 +581,9 @@
 				"nextMinutes"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "98b24f3cf86b988ea4ee436e6a967039d8f271ab931798e8f726eb2cf80b42c8",
+		"refused": "draws each visit as wide as its minutes, which a design of your own can’t work out."
 	}
 }

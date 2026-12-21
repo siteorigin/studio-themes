@@ -105,43 +105,64 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
-				},
-				{
-					"kind": "rich",
-					"id": "body",
-					"text": {
-						"$prop": "body"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "content",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "rich",
+									"id": "body",
+									"text": {
+										"$prop": "body"
+									}
+								}
+							]
+						}
+					]
 				}
 			]
 		}
@@ -173,6 +194,11 @@
 					"max": 6,
 					"step": 1,
 					"default": 4,
+					"variants": {
+						"layout": [
+							"default"
+						]
+					},
 					"presets": [
 						{
 							"value": 3,
@@ -454,5 +480,8 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "e3d1ec71840bb9be4e88ccdac7ce121c897cce5418aabcbf990fb5de45f8f875"
 	}
 }

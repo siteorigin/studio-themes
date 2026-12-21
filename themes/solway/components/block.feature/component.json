@@ -126,49 +126,46 @@
 			"tag": "div",
 			"children": [
 				{
-					"kind": "text",
-					"id": "title",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "title"
-					},
-					"when": {
-						"$prop": "title"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-badge",
-					"tag": "p",
+					"id": "copy",
+					"tag": "div",
 					"children": [
 						{
+							"kind": "element",
+							"id": "md-badge",
+							"tag": "p",
+							"children": [
+								{
+									"kind": "text",
+									"id": "badge",
+									"tag": "span",
+									"text": {
+										"$prop": "badge"
+									}
+								}
+							]
+						},
+						{
 							"kind": "text",
-							"id": "badge",
-							"tag": "span",
+							"id": "title",
+							"tag": {
+								"$prop": "headingLevel"
+							},
 							"text": {
-								"$prop": "badge"
+								"$prop": "title"
+							},
+							"when": {
+								"$prop": "title"
 							}
-						}
-					]
-				},
-				{
-					"kind": "text",
-					"id": "description",
-					"tag": "p",
-					"text": {
-						"$prop": "description"
-					}
-				},
-				{
-					"kind": "element",
-					"id": "md-foot",
-					"tag": "div",
-					"when": {
-						"$prop": "link"
-					},
-					"children": [
+						},
+						{
+							"kind": "text",
+							"id": "description",
+							"tag": "p",
+							"text": {
+								"$prop": "description"
+							}
+						},
 						{
 							"kind": "link",
 							"id": "link",

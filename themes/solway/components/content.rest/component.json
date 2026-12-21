@@ -71,28 +71,35 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "text",
-					"tag": "p",
-					"text": {
-						"$prop": "text"
-					},
-					"when": {
-						"$prop": "text"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "text",
+							"tag": "p",
+							"text": {
+								"$prop": "text"
+							},
+							"when": {
+								"$prop": "text"
+							}
+						}
+					]
 				}
 			]
 		}
@@ -197,5 +204,9 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "28b73656c3a8e5c290a63178af7d9f41bb5d785101c0481b6b93dc8c36c00230",
+		"refused": "draws a line that rises, falls and comes to rest under the sentence, which a design of your own can’t draw."
+	}
 }

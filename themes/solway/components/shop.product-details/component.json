@@ -357,6 +357,12 @@
 					"max": 8,
 					"step": 1,
 					"default": 6,
+					"variants": {
+						"layout": [
+							"split",
+							"reversed"
+						]
+					},
 					"presets": [
 						{
 							"value": 5,

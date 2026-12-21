@@ -248,143 +248,220 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					},
-					"when": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "featured",
+							"id": "intro",
 							"tag": "div",
 							"children": [
 								{
 									"kind": "text",
-									"id": "featuredTitle",
-									"tag": "h3",
+									"id": "eyebrow",
+									"tag": "p",
 									"text": {
-										"$prop": "featuredTitle"
+										"$prop": "eyebrow"
 									},
-									"itemHeading": true,
 									"when": {
-										"$prop": "featuredTitle"
+										"$prop": "eyebrow"
 									}
 								},
 								{
 									"kind": "text",
-									"id": "featuredText",
-									"tag": "p",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
 									"text": {
-										"$prop": "featuredDescription"
+										"$prop": "heading"
 									},
 									"when": {
-										"$prop": "featuredDescription"
+										"$prop": "heading"
 									}
 								},
 								{
-									"kind": "link",
-									"id": "md-featured-link",
-									"link": {
-										"$prop": "featuredLink"
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
 									},
-									"label": {
-										"$prop": "featuredLinkLabel"
-									},
-									"appearance": "text",
 									"when": {
-										"$prop": "featuredLinkLabel"
+										"$prop": "lead"
 									}
 								}
 							]
 						},
 						{
 							"kind": "element",
-							"id": "md-rows",
-							"tag": "ul",
-							"when": {
-								"$prop": "items"
-							},
+							"id": "grid",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "repeat",
-									"id": "md-items",
-									"list": "items",
+									"kind": "element",
+									"id": "pair",
+									"tag": "div",
 									"children": [
 										{
 											"kind": "element",
-											"id": "card",
-											"tag": "li",
+											"id": "featured",
+											"tag": "div",
 											"children": [
 												{
-													"kind": "text",
-													"id": "cardTitle",
-													"tag": "h3",
-													"text": {
-														"$item": "title"
-													},
-													"itemHeading": true,
-													"when": {
-														"$item": "title"
-													}
-												},
+													"kind": "element",
+													"id": "featuredBody",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "element",
+															"id": "featuredTitle",
+															"tag": "div",
+															"when": {
+																"$prop": "featuredTitle"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-featuredTitle",
+																	"tag": "h3",
+																	"text": {
+																		"$prop": "featuredTitle"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-featuredTitle-untitled",
+																	"tag": "h2",
+																	"text": {
+																		"$prop": "featuredTitle"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "text",
+															"id": "featuredText",
+															"tag": "p",
+															"text": {
+																"$prop": "featuredDescription"
+															},
+															"when": {
+																"$prop": "featuredDescription"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "md-featured-link",
+															"link": {
+																"$prop": "featuredLink"
+															},
+															"label": {
+																"$prop": "featuredLinkLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$prop": "featuredLinkLabel"
+															}
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "rows",
+											"tag": "ul",
+											"when": {
+												"$prop": "items"
+											},
+											"children": [
 												{
-													"kind": "text",
-													"id": "md-description",
-													"tag": "p",
-													"text": {
-														"$item": "description"
-													},
-													"when": {
-														"$item": "description"
-													}
-												},
-												{
-													"kind": "link",
-													"id": "md-link",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "linkLabel"
-													},
-													"appearance": "text",
-													"when": {
-														"$item": "linkLabel"
-													}
+													"kind": "repeat",
+													"id": "md-items",
+													"list": "items",
+													"children": [
+														{
+															"kind": "element",
+															"id": "card",
+															"tag": "li",
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "cardBody",
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "cardTitle",
+																			"tag": "div",
+																			"when": {
+																				"$item": "title"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-cardTitle",
+																					"tag": "h3",
+																					"text": {
+																						"$item": "title"
+																					},
+																					"when": {
+																						"$prop": "heading"
+																					},
+																					"itemHeading": true
+																				},
+																				{
+																					"kind": "text",
+																					"id": "md-cardTitle-untitled",
+																					"tag": "h2",
+																					"text": {
+																						"$item": "title"
+																					},
+																					"unless": {
+																						"$prop": "heading"
+																					}
+																				}
+																			]
+																		},
+																		{
+																			"kind": "text",
+																			"id": "cardText",
+																			"tag": "p",
+																			"text": {
+																				"$item": "description"
+																			},
+																			"when": {
+																				"$item": "description"
+																			}
+																		},
+																		{
+																			"kind": "link",
+																			"id": "md-link",
+																			"link": {
+																				"$item": "link"
+																			},
+																			"label": {
+																				"$item": "linkLabel"
+																			},
+																			"appearance": "text",
+																			"when": {
+																				"$item": "linkLabel"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
 												}
 											]
 										}
@@ -462,6 +539,12 @@
 					"max": 8,
 					"step": 1,
 					"default": 7,
+					"variants": {
+						"layout": [
+							"default",
+							"featured-end"
+						]
+					},
 					"presets": [
 						{
 							"value": 5,
@@ -685,5 +768,8 @@
 	},
 	"clippedPictures": [
 		"featuredImage"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "e69d7f5e0947d580550a98081723faf0f37afc98082e2ae7d06626d4279294e7"
+	}
 }

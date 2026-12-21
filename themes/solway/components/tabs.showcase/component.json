@@ -274,104 +274,267 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
-					"kind": "repeat",
-					"id": "md-tabs",
-					"list": "tabs",
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "list",
+							"id": "intro",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-tab",
-									"tag": "dt",
-									"children": [
-										{
-											"kind": "text",
-											"id": "md-label",
-											"tag": "span",
-											"text": {
-												"$item": "label"
-											}
-										}
-									]
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
 								}
 							]
 						},
 						{
 							"kind": "element",
-							"id": "panels",
+							"id": "widget",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-panel",
-									"tag": "div",
-									"shownWhenChosen": true,
+									"kind": "repeat",
+									"id": "md-tabs",
+									"list": "tabs",
 									"children": [
 										{
-											"kind": "text",
-											"id": "md-heading",
-											"tag": "h3",
-											"text": {
-												"$item": "heading"
-											},
-											"when": {
-												"$item": "heading"
-											},
-											"itemHeading": true
+											"kind": "element",
+											"id": "list",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-tab",
+													"tag": "dt",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-label",
+															"tag": "div",
+															"when": {
+																"$item": "label"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-label-if4",
+																	"tag": "div",
+																	"when": {
+																		"$item": "heading"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-label-4",
+																			"tag": "span",
+																			"text": {
+																				"$item": "label"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "element",
+																	"id": "md-label-else4",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "heading"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-label-if3",
+																			"tag": "div",
+																			"when": {
+																				"$item": "copy"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-label-3",
+																					"tag": "span",
+																					"text": {
+																						"$item": "label"
+																					}
+																				}
+																			]
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-label-else3",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "copy"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-label-if2",
+																					"tag": "div",
+																					"when": {
+																						"$item": "image"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-label-2",
+																							"tag": "span",
+																							"text": {
+																								"$item": "label"
+																							}
+																						}
+																					]
+																				},
+																				{
+																					"kind": "element",
+																					"id": "md-label-else2",
+																					"tag": "div",
+																					"unless": {
+																						"$item": "image"
+																					},
+																					"children": [
+																						{
+																							"kind": "element",
+																							"id": "md-label-if1",
+																							"tag": "div",
+																							"when": {
+																								"$item": "actionLabel"
+																							},
+																							"children": [
+																								{
+																									"kind": "element",
+																									"id": "md-label-and1",
+																									"tag": "div",
+																									"when": {
+																										"$item": "actionLink"
+																									},
+																									"children": [
+																										{
+																											"kind": "text",
+																											"id": "md-label-1",
+																											"tag": "span",
+																											"text": {
+																												"$item": "label"
+																											}
+																										}
+																									]
+																								}
+																							]
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
 										},
 										{
-											"kind": "rich",
-											"id": "md-copy",
-											"text": {
-												"$item": "copy"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-action",
-											"link": {
-												"$item": "actionLink"
-											},
-											"label": {
-												"$item": "actionLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "actionLabel"
-											}
+											"kind": "element",
+											"id": "panels",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-panel",
+													"tag": "div",
+													"shownWhenChosen": true,
+													"children": [
+														{
+															"kind": "element",
+															"id": "panelCopy",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "panelHeading",
+																	"tag": "div",
+																	"when": {
+																		"$item": "heading"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-panelHeading",
+																			"tag": "h3",
+																			"text": {
+																				"$item": "heading"
+																			},
+																			"when": {
+																				"$prop": "heading"
+																			},
+																			"itemHeading": true
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-panelHeading-untitled",
+																			"tag": "h2",
+																			"text": {
+																				"$item": "heading"
+																			},
+																			"unless": {
+																				"$prop": "heading"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "rich",
+																	"id": "panelText",
+																	"text": {
+																		"$item": "copy"
+																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "action",
+																	"link": {
+																		"$item": "actionLink"
+																	},
+																	"label": {
+																		"$item": "actionLabel"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "actionLabel"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -456,6 +619,12 @@
 					"max": 8,
 					"step": 1,
 					"default": 5,
+					"variants": {
+						"layout": [
+							"default",
+							"media-first"
+						]
+					},
 					"presets": [
 						{
 							"value": 4,
@@ -615,5 +784,8 @@
 	"fullListingOnly": true,
 	"clippedPictures": [
 		"image"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "549b14d3d6c53b78699a2fbdb4e9a2c32a4c22dd94ac02ce49279d5a6eeb1178"
+	}
 }

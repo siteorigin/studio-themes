@@ -274,100 +274,137 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "items"
+			},
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "text",
-					"when": {
-						"$prop": "actionLabel"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-list",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "item",
-									"tag": "details",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-summary",
-											"tag": "summary",
+											"id": "md-answered",
+											"tag": "div",
+											"when": {
+												"$item": "answer"
+											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "question",
-													"tag": "span",
-													"text": {
+													"kind": "element",
+													"id": "item",
+													"tag": "details",
+													"when": {
 														"$item": "question"
-													}
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "summary",
+															"tag": "summary",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "question",
+																	"tag": "span",
+																	"text": {
+																		"$item": "question"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "answer",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "rich",
+																	"id": "md-answer",
+																	"text": {
+																		"$item": "answer"
+																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "answerLink",
+																	"label": {
+																		"$item": "linkLabel"
+																	},
+																	"link": {
+																		"$item": "link"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "linkLabel"
+																	}
+																}
+															]
+														}
+													]
 												}
 											]
-										},
-										{
-											"kind": "rich",
-											"id": "answer",
-											"text": {
-												"$item": "answer"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "answerLink",
-											"label": {
-												"$item": "linkLabel"
-											},
-											"link": {
-												"$item": "link"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
 										}
 									]
 								}
@@ -405,6 +442,12 @@
 					"max": 6,
 					"step": 1,
 					"default": 4,
+					"variants": {
+						"layout": [
+							"default",
+							"reading"
+						]
+					},
 					"presets": [
 						{
 							"value": 3,
@@ -617,5 +660,9 @@
 				"actionLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "54823ff3b46ce4dd9e597fa1a07bf504fb816622e41e240dc8051bf1513a9fb8",
+		"refused": "can open its first answer as the page opens and keep only one open at a time, which a design of your own can’t reproduce."
 	}
 }

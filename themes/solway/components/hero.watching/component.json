@@ -102,71 +102,78 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "answer",
-					"tag": "p",
-					"text": {
-						"$prop": "answer"
-					},
-					"when": {
-						"$prop": "answer"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "who",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
 							"kind": "text",
-							"id": "title",
-							"tag": "p",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
 							"text": {
-								"$prop": "title"
+								"$prop": "heading"
 							},
 							"when": {
-								"$prop": "title"
+								"$prop": "heading"
 							}
 						},
 						{
 							"kind": "text",
-							"id": "lead",
+							"id": "answer",
 							"tag": "p",
 							"text": {
-								"$prop": "lead"
+								"$prop": "answer"
 							},
 							"when": {
-								"$prop": "lead"
+								"$prop": "answer"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "who",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "title",
+									"tag": "p",
+									"text": {
+										"$prop": "title"
+									},
+									"when": {
+										"$prop": "title"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "primaryLink"
+							},
+							"label": {
+								"$prop": "primaryLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "primaryLabel"
 							}
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "primaryLink"
-					},
-					"label": {
-						"$prop": "primaryLabel"
-					},
-					"appearance": "primary",
-					"when": {
-						"$prop": "primaryLabel"
-					}
 				}
 			]
 		}
@@ -284,5 +291,9 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "e4744a5221d571bdb5ab1e50ff000de9badc8ad8b5a032016fa4129961e341d1",
+		"refused": "draws a practitioner watching someone move, which a design of your own can’t draw."
+	}
 }

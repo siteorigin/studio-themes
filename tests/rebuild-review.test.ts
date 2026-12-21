@@ -176,6 +176,22 @@ const VERDICTS: Record<string, { offered: string[]; refused: string[] }> = {
       'pricing.seasons', 'data.table', 'faq.list', 'media.gallery', 'floorplan.sheet', 'booking.panel',
       'site.search'
     ]
+  },
+  solway: {
+    offered: [
+      'hero.centered', 'hero.sentence', 'hero.screenshot', 'features.bento', 'content.media', 'features.alternating',
+      'tabs.showcase', 'content.steps', 'content.pause', 'content.letter', 'content.text', 'stats.row',
+      'testimonials.grid', 'pricing.plans', 'media.carousel', 'media.map', 'media.embed', 'contact.booking',
+      'layout.section', 'layout.split'
+    ],
+    refused: [
+      'hero.split', 'hero.looks', 'hero.hand', 'hero.hands', 'hero.between', 'hero.quiet', 'hero.movement',
+      'hero.watching', 'hero.harder', 'intro.page', 'logos.strip', 'features.grid', 'features.places', 'features.locks',
+      'content.steps-media', 'content.schedule', 'content.checklist', 'content.visit', 'content.signal',
+      'content.growing', 'content.rest', 'content.progress', 'team.grid', 'pricing.toggle', 'pricing.pass',
+      'pricing.visits', 'pricing.compare', 'pricing.menu', 'pricing.walk', 'data.table', 'faq.list', 'media.gallery',
+      'cta.banner', 'contact.details', 'contact.locations', 'site.search'
+    ]
   }
 };
 const READ = Object.keys(VERDICTS);

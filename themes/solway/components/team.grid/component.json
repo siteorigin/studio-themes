@@ -256,175 +256,269 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "people"
+			},
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					},
-					"when": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
-					"when": {
-						"$prop": "people"
-					},
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-people",
-							"list": "people",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "card",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"when": {
+								"$prop": "people"
+							},
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-people",
+									"list": "people",
 									"children": [
 										{
-											"kind": "text",
-											"id": "name",
-											"tag": "h3",
-											"text": {
-												"$item": "name"
-											},
-											"itemHeading": true,
-											"when": {
-												"$item": "name"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "role",
-											"tag": "p",
-											"text": {
-												"$item": "role"
-											},
-											"when": {
-												"$item": "role"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "bio",
-											"tag": "p",
-											"text": {
-												"$item": "bio"
-											},
-											"when": {
-												"$item": "bio"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "credentials",
-											"tag": "p",
-											"text": {
-												"$item": "credentials"
-											},
-											"when": {
-												"$item": "credentials"
-											}
-										},
-										{
 											"kind": "element",
-											"id": "visit",
-											"tag": "div",
+											"id": "card",
+											"tag": "li",
 											"children": [
 												{
 													"kind": "element",
-													"id": "md-focus",
+													"id": "name",
 													"tag": "div",
 													"when": {
-														"$item": "focus"
+														"$item": "name"
 													},
 													"children": [
 														{
-															"kind": "text",
-															"id": "md-focus-label",
-															"tag": "dt",
-															"text": {
-																"$prop": "focusLabel"
-															}
+															"kind": "element",
+															"id": "md-name-named",
+															"tag": "div",
+															"when": {
+																"$item": "linkLabel"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-name-plain",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-name-plain-untitled",
+																	"tag": "h2",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
-															"kind": "text",
-															"id": "md-focus-text",
-															"tag": "dd",
-															"text": {
-																"$item": "focus"
-															}
+															"kind": "element",
+															"id": "md-name-linked",
+															"tag": "div",
+															"link": {
+																"$item": "link"
+															},
+															"unless": {
+																"$item": "linkLabel"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-name-link",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-name-link-untitled",
+																	"tag": "h2",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														}
 													]
+												},
+												{
+													"kind": "text",
+													"id": "role",
+													"tag": "p",
+													"text": {
+														"$item": "role"
+													},
+													"when": {
+														"$item": "role"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "bio",
+													"tag": "p",
+													"text": {
+														"$item": "bio"
+													},
+													"when": {
+														"$item": "bio"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "credentials",
+													"tag": "p",
+													"text": {
+														"$item": "credentials"
+													},
+													"when": {
+														"$item": "credentials"
+													}
 												},
 												{
 													"kind": "element",
-													"id": "md-days",
+													"id": "visit",
 													"tag": "div",
-													"when": {
-														"$item": "days"
-													},
 													"children": [
 														{
-															"kind": "text",
-															"id": "md-days-label",
-															"tag": "dt",
-															"text": {
-																"$prop": "daysLabel"
-															}
+															"kind": "element",
+															"id": "md-focus",
+															"tag": "div",
+															"when": {
+																"$item": "focus"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-focus-label",
+																	"tag": "dt",
+																	"text": {
+																		"$prop": "focusLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-focus-text",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "focus"
+																	}
+																}
+															]
 														},
 														{
-															"kind": "text",
-															"id": "md-days-text",
-															"tag": "dd",
-															"text": {
+															"kind": "element",
+															"id": "md-days",
+															"tag": "div",
+															"when": {
 																"$item": "days"
-															}
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-days-label",
+																	"tag": "dt",
+																	"text": {
+																		"$prop": "daysLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-days-text",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "days"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-link-named",
+															"tag": "div",
+															"when": {
+																"$item": "name"
+															},
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-link",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "linkLabel"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "linkLabel"
+																	}
+																}
+															]
 														}
 													]
-												},
-												{
-													"kind": "link",
-													"id": "md-link",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "linkLabel"
-													},
-													"appearance": "text",
-													"when": {
-														"$item": "linkLabel"
-													}
 												}
 											]
 										}
@@ -497,6 +591,11 @@
 					"max": 7,
 					"step": 1,
 					"default": 5,
+					"variants": {
+						"layout": [
+							"profile"
+						]
+					},
 					"presets": [
 						{
 							"value": 4,
@@ -521,6 +620,11 @@
 					"max": 1.5,
 					"step": 0.1,
 					"default": 1,
+					"variants": {
+						"layout": [
+							"profile"
+						]
+					},
 					"presets": [
 						{
 							"value": 0,
@@ -545,6 +649,11 @@
 					"max": 1.5,
 					"step": 0.05,
 					"default": 1,
+					"variants": {
+						"layout": [
+							"centered"
+						]
+					},
 					"presets": [
 						{
 							"value": 0.65,
@@ -738,5 +847,9 @@
 				"layout": "profile"
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "dcd216616ec88e0c7f13e4a21e4bcce5b41a9e1e4414544bfd6e7b33d0860499",
+		"refused": "sets its portraits small beside the names when only some people have one, which a design of your own can’t work out from the list."
+	}
 }

@@ -5,8 +5,9 @@
  * studio, a salon), carry placeholder names and sample prices a site replaces, and invent no proof: no reviews, no
  * ratings, no credentials a person has not stated, and no appointment times that are not the site's own.
  *
- * Between them they show the changes people ask for most: adding a practitioner, becoming a solo practice, adding a
- * class with a booking link, and a service with no price (its price left empty, never a dash or a "$").
+ * Between them they show the changes people ask for most: adding a practitioner, becoming a solo practice, rewriting
+ * the first visit, adding a class, and a service with no price (its price left empty, never a dash or a "$"). An action
+ * goes to a page the kits for that kind of business have, or is left out, and says what it does: a request is not a booking.
  */
 import type { AiExample } from '@catalogue/pack';
 
@@ -38,7 +39,7 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       title: 'Physiotherapy for adults',
       lead: 'We start with the movement you find hard, then agree what to do about it together.',
       primaryLabel: 'Request an appointment',
-      primaryLink: '/contact/'
+      primaryLink: '/location/'
     }
   },
   {
@@ -55,8 +56,8 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       image: NO_IMAGE,
       primaryLabel: 'See the timetable',
       primaryLink: '/timetable/',
-      secondaryLabel: 'Your first class',
-      secondaryLink: '/first-visit/'
+      secondaryLabel: 'Questions about classes',
+      secondaryLink: '/faqs/'
     }
   },
   {
@@ -70,9 +71,9 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       title: 'Dental care for adults and children',
       lead: 'Tell us when you ask for an appointment, and say what would help.',
       primaryLabel: 'Request an appointment',
-      primaryLink: '/contact/',
+      primaryLink: '/location/',
       secondaryLabel: 'What a first visit involves',
-      secondaryLink: '/first-visit/'
+      secondaryLink: '/new-patients/'
     }
   },
   {
@@ -104,7 +105,7 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       lead: 'Each service starts with a conversation, so you can see what suits you before you decide.',
       showIcons: false,
       items: [
-        { icon: 'message-circle', title: 'Individual sessions', description: 'One-to-one time to talk through what is on your mind and what you would like to change.', suits: 'Adults who want regular, private support.', person: '', duration: '50 minutes', format: 'In person or online', fee: '', linkLabel: 'Find out more', link: '/services/' },
+        { icon: 'message-circle', title: 'Individual sessions', description: 'One-to-one time to talk through what is on your mind and what you would like to change.', suits: 'Adults who want regular, private support.', person: '', duration: '50 minutes', format: 'In person or online', fee: '', linkLabel: 'Find out more', link: '/support/' },
         { icon: 'heart', title: 'Couples sessions', description: 'A calm space for two people to be heard and to find a way forward together.', suits: 'Partners who would like help talking.', person: '', duration: '60 minutes', format: 'In person', fee: '', linkLabel: '', link: '' },
         { icon: 'calendar', title: 'A first conversation', description: 'A short call to say what you are looking for and ask anything before you book.', suits: 'Anyone unsure where to start.', person: '', duration: '15 minutes', format: 'Phone or video', fee: '', linkLabel: '', link: '' }
       ]
@@ -120,7 +121,7 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       heading: 'What a visit involves',
       lead: 'Two of the ways we work with people.',
       items: [
-        { eyebrow: 'In the room', title: 'Hands-on treatment', text: 'We explain what we find, treat the area that is troubling you and show you what to do between visits.', suits: 'People with a new or long-standing ache or strain.', duration: '45 minutes', format: 'In person', fee: '', image: NO_IMAGE, side: 'auto', linkLabel: 'Request an appointment', link: '/contact/' },
+        { eyebrow: 'In the room', title: 'Hands-on treatment', text: 'We explain what we find, treat the area that is troubling you and show you what to do between visits.', suits: 'People with a new or long-standing ache or strain.', duration: '45 minutes', format: 'In person', fee: '', image: NO_IMAGE, side: 'auto', linkLabel: 'Request an appointment', link: '/location/' },
         { eyebrow: 'From home', title: 'Online follow-up', text: 'A short video call to review how things are going and adjust the plan.', suits: 'People who have already been seen and cannot travel.', duration: '30 minutes', format: 'Online', fee: '', image: NO_IMAGE, side: 'auto', linkLabel: '', link: '' }
       ]
     }
@@ -165,6 +166,25 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
     }
   },
   {
+    id: 'content-visit-first-session',
+    componentId: 'content.visit',
+    keywords: ['first', 'session', 'visit', 'call', 'expect', 'happens', 'nervous', 'reassure', 'counselling', 'counsellor', 'therapy', 'therapist', 'coach', 'sentence', 'explain'],
+    description: 'A first session as one unfinished sentence: the heading is its start, and each title an ending that reads on from it, in small letters with a full stop',
+    variants: { layout: 'phrase' },
+    props: {
+      eyebrow: '',
+      heading: 'You do not have to',
+      lead: '',
+      steps: [
+        { when: '', title: 'know where to begin.', description: 'Send a line or two. We start with a short call, and I ask the first question.', note: '' },
+        { when: '', title: 'tell me everything.', description: 'In the first session we talk about what brought you here, in as much or as little detail as you like.', note: '' },
+        { when: '', title: 'decide today.', description: 'Arrange another session, take some time to think, or leave it there.', note: '' }
+      ],
+      actionLabel: 'Ask about a first session',
+      actionLink: '/contact/'
+    }
+  },
+  {
     id: 'team-grid-add-practitioner',
     componentId: 'team.grid',
     keywords: ['team', 'practitioner', 'practitioners', 'staff', 'add', 'new', 'colleague', 'therapist', 'physiotherapist', 'dentist', 'clinic', 'people'],
@@ -176,7 +196,7 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       people: [
         { portrait: NO_IMAGE, name: 'Sam Reid', role: 'Physiotherapist', bio: 'Sam likes to explain things with a drawing, and writes your exercises down.', focus: 'Getting back to sport and activity', days: 'Tuesday to Saturday', credentials: '', linkLabel: '', link: '' },
         { portrait: NO_IMAGE, name: 'Jo Hartley', role: 'Senior physiotherapist', bio: 'Jo has been part of the practice the longest and is glad to see anyone who wants a second opinion.', focus: 'Long-standing pain and second opinions', days: 'Monday, Wednesday and Friday', credentials: '', linkLabel: '', link: '' },
-        { portrait: NO_IMAGE, name: 'Alex Morgan', role: 'Physiotherapist', bio: 'Alex works one to one, and is happiest when a plan is simple enough to fit into a normal week.', focus: 'Back and neck pain', days: 'Monday to Thursday', credentials: '', linkLabel: 'About Alex', link: '/team/alex-morgan/' }
+        { portrait: NO_IMAGE, name: 'Alex Morgan', role: 'Physiotherapist', bio: 'Alex works one to one, and is happiest when a plan is simple enough to fit into a normal week.', focus: 'Back and neck pain', days: 'Monday to Thursday', credentials: '', linkLabel: '', link: '' }
       ]
     }
   },
@@ -217,14 +237,14 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
     id: 'pricing-menu-salon',
     componentId: 'pricing.menu',
     keywords: ['salon', 'hair', 'menu', 'treatments', 'beauty', 'price', 'prices', 'list', 'barber', 'nails', 'colour', 'cut'],
-    description: 'A salon service menu with a duration, a "from" qualifier, a price and a booking link; the consultation has no price, so its price is left empty',
+    description: 'A salon service menu with a duration, a "from" qualifier, a price and a way to ask for one; the consultation has no price, so its price is left empty',
     variant: 'default',
     props: {
       eyebrow: '',
       heading: 'Service menu',
       lead: 'Prices start from the figure shown; your stylist confirms the total at your consultation.',
       items: [
-        { category: 'Cut and finish', name: 'Cut and blow-dry', description: 'A consultation, a cut and a finish to suit your hair.', duration: '60 min', qualifier: 'from', price: '$55', tags: '', linkLabel: 'Book', link: '/contact/' },
+        { category: 'Cut and finish', name: 'Cut and blow-dry', description: 'A consultation, a cut and a finish to suit your hair.', duration: '60 min', qualifier: 'from', price: '$55', tags: '', linkLabel: 'Ask for a time', link: '/book/' },
         { category: 'Cut and finish', name: 'Blow-dry', description: 'Shampoo, conditioning and a finish.', duration: '40 min', qualifier: 'from', price: '$35', tags: '', linkLabel: '', link: '' },
         { category: 'Colour', name: 'Full colour', description: 'One shade, root to tip, with a gloss.', duration: '2 hrs', qualifier: 'from', price: '$95', tags: '', linkLabel: '', link: '' },
         { category: 'Colour', name: 'Colour consultation', description: 'A free chat about what you would like, before anything is booked.', duration: '15 min', qualifier: '', price: '', tags: 'Free', linkLabel: '', link: '' }
@@ -241,8 +261,8 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       heading: 'Passes and memberships',
       lead: 'Choose how you would like to come. Every option includes the same warm welcome.',
       plans: [
-        { name: 'Drop-in', pricePrefix: '', price: '$18', period: 'per class', priceNote: 'Pay when you book. Cancel up to 12 hours before the class.', description: 'Try a class, or come when it suits you.', badge: '', features: [{ type: 'check', items: [[{ text: 'Any class on the timetable' }], [{ text: 'No commitment' }]] }], actionLabel: 'Ask about this pass', actionLink: '/contact/' },
-        { name: 'Monthly membership', pricePrefix: '', price: '$89', period: 'per month', priceNote: 'Pause or cancel with 14 days’ notice.', description: 'Come as often as you like.', badge: '', features: [{ type: 'check', items: [[{ text: 'Unlimited classes' }], [{ text: 'Bring a friend once a month' }]] }], actionLabel: 'Ask about this pass', actionLink: '/contact/' }
+        { name: 'Drop-in', pricePrefix: '', price: '$18', period: 'per class', priceNote: 'Pay when you book. Cancel up to 12 hours before the class.', description: 'Try a class, or come when it suits you.', badge: '', features: [{ type: 'check', items: [[{ text: 'Any class on the timetable' }], [{ text: 'No commitment' }]] }], actionLabel: 'Ask about this pass', actionLink: '/book/' },
+        { name: 'Monthly membership', pricePrefix: '', price: '$89', period: 'per month', priceNote: 'Pause or cancel with 14 days’ notice.', description: 'Come as often as you like.', badge: '', features: [{ type: 'check', items: [[{ text: 'Unlimited classes' }], [{ text: 'Bring a friend once a month' }]] }], actionLabel: 'Ask about this pass', actionLink: '/book/' }
       ]
     }
   },
@@ -250,7 +270,7 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
     id: 'schedule-add-class',
     componentId: 'content.schedule',
     keywords: ['timetable', 'schedule', 'class', 'classes', 'add', 'session', 'sessions', 'weekly', 'week', 'studio', 'yoga', 'pilates', 'book', 'booking'],
-    description: 'A weekly class timetable; a class booked on another system carries its own link and a label that says what the link does',
+    description: 'A weekly class timetable; one class carries its own link, with a label that says what the link does',
     variant: 'default',
     variants: { layout: 'week' },
     props: {
@@ -261,13 +281,13 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       lead: 'Classes repeat every week. Find a day and a time that suits you.',
       items: [
         { day: 'Monday', time: '7:30–8:30 am', title: 'Morning flow', details: 'A steady, full-body yoga class to start the week.', place: 'Studio 1', level: 'All levels', format: 'Mat', linkLabel: '', link: '' },
-        { day: 'Wednesday', time: '6:30–7:30 pm', title: 'Strength pilates', details: 'A steadier pace with light weights and resistance bands.', place: 'Studio 2', level: 'Some experience', format: 'Mat', linkLabel: 'Book this class', link: 'https://example.com/book/strength-pilates' },
+        { day: 'Wednesday', time: '6:30–7:30 pm', title: 'Strength pilates', details: 'A steadier pace with light weights and resistance bands.', place: 'Studio 2', level: 'Some experience', format: 'Mat', linkLabel: 'Ask about this class', link: '/book/' },
         { day: 'Saturday', time: '9:00–10:15 am', title: 'Weekend flow', details: 'A longer class with time to unwind at the end.', place: 'Studio 1', level: 'All levels', format: 'Mat', linkLabel: '', link: '' }
       ],
       emptyLabel: 'No sessions',
-      note: 'Timetable shown for information. Places are confirmed when you book.',
-      actionLabel: 'Ask about booking',
-      actionLink: '/contact/'
+      note: 'We confirm your place when we reply.',
+      actionLabel: 'Ask about a class',
+      actionLink: '/book/'
     }
   },
   {
@@ -283,8 +303,7 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       lead: 'Tell us a little about what you are looking for and when suits you. We will reply to arrange a time.',
       primaryLabel: 'Request an appointment',
       primaryLink: '/contact/',
-      secondaryLabel: 'What to expect',
-      secondaryLink: '/first-visit/',
+      secondaryLabel: '',
       facts: [
         { icon: 'mail', label: 'We reply by email or phone' },
         { icon: 'calendar', label: 'Your opening days and times' },

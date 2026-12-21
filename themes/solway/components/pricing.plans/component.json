@@ -279,135 +279,182 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "plans"
+			},
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-plans",
-							"list": "plans",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "plan",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-plans",
+									"list": "plans",
 									"children": [
 										{
-											"kind": "text",
-											"id": "md-name",
-											"tag": "h3",
-											"text": {
-												"$item": "name"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "md-badge",
-											"tag": "span",
-											"text": {
-												"$item": "badge"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-description",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
-										},
-										{
 											"kind": "element",
-											"id": "md-price",
-											"tag": "p",
+											"id": "plan",
+											"tag": "li",
 											"children": [
 												{
+													"kind": "element",
+													"id": "name",
+													"tag": "div",
+													"when": {
+														"$item": "name"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-name",
+															"tag": "h3",
+															"text": {
+																"$item": "name"
+															},
+															"when": {
+																"$prop": "heading"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "md-name-untitled",
+															"tag": "h2",
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
+												},
+												{
 													"kind": "text",
-													"id": "md-prefix",
+													"id": "md-badge",
 													"tag": "span",
 													"text": {
-														"$item": "pricePrefix"
+														"$item": "badge"
 													}
 												},
 												{
 													"kind": "text",
-													"id": "price",
-													"tag": "span",
+													"id": "description",
+													"tag": "p",
 													"text": {
-														"$item": "price"
+														"$item": "description"
 													}
 												},
 												{
-													"kind": "text",
-													"id": "md-period",
-													"tag": "span",
+													"kind": "element",
+													"id": "md-price",
+													"tag": "p",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-prefix",
+															"tag": "span",
+															"text": {
+																"$item": "pricePrefix"
+															},
+															"when": {
+																"$item": "price"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "price",
+															"tag": "span",
+															"text": {
+																"$item": "price"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-period",
+															"tag": "span",
+															"text": {
+																"$item": "period"
+															},
+															"when": {
+																"$item": "price"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "note",
+															"tag": "span",
+															"text": {
+																"$item": "priceNote"
+															}
+														}
+													]
+												},
+												{
+													"kind": "rich",
+													"id": "md-features",
 													"text": {
-														"$item": "period"
+														"$item": "features"
 													}
 												},
 												{
-													"kind": "text",
-													"id": "md-price-note",
-													"tag": "span",
-													"text": {
-														"$item": "priceNote"
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$item": "actionLink"
+													},
+													"label": {
+														"$item": "actionLabel"
+													},
+													"appearance": "secondary",
+													"when": {
+														"$item": "actionLabel"
 													}
 												}
 											]
-										},
-										{
-											"kind": "rich",
-											"id": "md-features",
-											"text": {
-												"$item": "features"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-action",
-											"link": {
-												"$item": "actionLink"
-											},
-											"label": {
-												"$item": "actionLabel"
-											},
-											"appearance": "secondary",
-											"when": {
-												"$item": "actionLabel"
-											}
 										}
 									]
 								}
@@ -650,5 +697,8 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "19f34e6e5a7b5d763ac7981aff31d59db1ecdf462fbdf96773dd6b448d0488e0"
+	}
 }

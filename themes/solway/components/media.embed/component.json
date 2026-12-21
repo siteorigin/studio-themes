@@ -184,6 +184,11 @@
 					"max": 6,
 					"step": 1,
 					"default": 4,
+					"variants": {
+						"layout": [
+							"beside"
+						]
+					},
 					"presets": [
 						{
 							"value": 3,
@@ -309,5 +314,8 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "2c5623cddc0727d290cef8dd467bde211bc4ec91fbd797b5b344622d2b02cea1"
+	}
 }

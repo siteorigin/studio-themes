@@ -161,28 +161,35 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
 				},
 				{
 					"kind": "element",
@@ -225,37 +232,179 @@
 											}
 										},
 										{
-											"kind": "text",
-											"id": "minutes",
-											"tag": "p",
-											"text": {
-												"$item": "minutes"
-											},
+											"kind": "element",
+											"id": "duration",
+											"tag": "div",
 											"when": {
 												"$item": "minutes"
-											}
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-minutes-if2",
+													"tag": "div",
+													"when": {
+														"$item": "name"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-minutes-2",
+															"tag": "p",
+															"text": {
+																"$item": "minutes"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "md-minutes-else2",
+													"tag": "div",
+													"unless": {
+														"$item": "name"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-minutes-if1",
+															"tag": "div",
+															"when": {
+																"$item": "price"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-minutes-1",
+																	"tag": "p",
+																	"text": {
+																		"$item": "minutes"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
 										},
 										{
-											"kind": "text",
+											"kind": "element",
 											"id": "description",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											},
-											"when": {
-												"$item": "description"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "tag",
-											"tag": "p",
-											"text": {
-												"$item": "tag"
-											},
-											"when": {
-												"$item": "tag"
-											}
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-description",
+													"tag": "div",
+													"when": {
+														"$item": "description"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-description-if2",
+															"tag": "div",
+															"when": {
+																"$item": "name"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-description-2",
+																	"tag": "p",
+																	"text": {
+																		"$item": "description"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-description-else2",
+															"tag": "div",
+															"unless": {
+																"$item": "name"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-description-if1",
+																	"tag": "div",
+																	"when": {
+																		"$item": "price"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-description-1",
+																			"tag": "p",
+																			"text": {
+																				"$item": "description"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "tag",
+													"tag": "div",
+													"when": {
+														"$item": "tag"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-tag-if2",
+															"tag": "div",
+															"when": {
+																"$item": "name"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-tag-2",
+																	"tag": "p",
+																	"text": {
+																		"$item": "tag"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-tag-else2",
+															"tag": "div",
+															"unless": {
+																"$item": "name"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-tag-if1",
+																	"tag": "div",
+																	"when": {
+																		"$item": "price"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-tag-1",
+																			"tag": "p",
+																			"text": {
+																				"$item": "tag"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -449,5 +598,9 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "9e68f69a9b3fd00e46b6337092d228205e710ddf34df324530de518bf4df33a3",
+		"refused": "draws a line beside each fee as long as the appointment, which a design of your own can’t work out."
+	}
 }

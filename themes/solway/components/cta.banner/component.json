@@ -194,122 +194,160 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "panel",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "action",
-							"link": {
-								"$prop": "primaryLink"
-							},
-							"label": {
-								"$prop": "primaryLabel"
-							},
-							"appearance": "primary",
-							"when": {
-								"$prop": "primaryLabel"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "link",
-							"link": {
-								"$prop": "secondaryLink"
-							},
-							"label": {
-								"$prop": "secondaryLabel"
-							},
-							"appearance": "text",
-							"when": {
-								"$prop": "secondaryLabel"
-							}
-						},
-						{
 							"kind": "element",
-							"id": "facts",
-							"tag": "ul",
+							"id": "panel",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "repeat",
-									"id": "md-facts",
-									"list": "facts",
+									"kind": "element",
+									"id": "content",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "actions",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$prop": "primaryLink"
+													},
+													"label": {
+														"$prop": "primaryLabel"
+													},
+													"appearance": "primary",
+													"when": {
+														"$prop": "primaryLabel"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "link",
+													"link": {
+														"$prop": "secondaryLink"
+													},
+													"label": {
+														"$prop": "secondaryLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$prop": "secondaryLabel"
+													}
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "details",
+									"tag": "div",
 									"children": [
 										{
 											"kind": "element",
-											"id": "fact",
-											"tag": "li",
+											"id": "facts",
+											"tag": "ul",
+											"children": [
+												{
+													"kind": "repeat",
+													"id": "md-facts",
+													"list": "facts",
+													"children": [
+														{
+															"kind": "element",
+															"id": "fact",
+															"tag": "li",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-fact-label",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	}
+																}
+															]
+														}
+													]
+												}
+											],
+											"when": {
+												"$prop": "facts"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "alt",
+											"tag": "div",
+											"when": {
+												"$prop": "altLink"
+											},
 											"children": [
 												{
 													"kind": "text",
-													"id": "md-fact-label",
-													"tag": "span",
+													"id": "md-alt-note",
+													"tag": "p",
 													"text": {
-														"$item": "label"
+														"$prop": "altNote"
+													},
+													"when": {
+														"$prop": "altLabel"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "md-altLabel",
+													"link": {
+														"$prop": "altLink"
+													},
+													"label": {
+														"$prop": "altLabel"
+													},
+													"appearance": "plain",
+													"when": {
+														"$prop": "altLabel"
 													}
 												}
 											]
 										}
 									]
 								}
-							],
-							"when": {
-								"$prop": "facts"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "md-alt-note",
-							"tag": "p",
-							"text": {
-								"$prop": "altNote"
-							},
-							"when": {
-								"$prop": "altLabel"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "alt",
-							"link": {
-								"$prop": "altLink"
-							},
-							"label": {
-								"$prop": "altLabel"
-							},
-							"appearance": "plain",
-							"when": {
-								"$prop": "altLabel"
-							}
+							]
 						}
 					]
 				}
@@ -357,6 +395,11 @@
 					"max": 8,
 					"step": 1,
 					"default": 7,
+					"variants": {
+						"layout": [
+							"phone"
+						]
+					},
 					"presets": [
 						{
 							"value": 5,
@@ -381,6 +424,11 @@
 					"max": 1.5,
 					"step": 0.1,
 					"default": 1,
+					"variants": {
+						"layout": [
+							"default"
+						]
+					},
 					"presets": [
 						{
 							"value": 0,
@@ -405,6 +453,11 @@
 					"max": 1,
 					"step": 1,
 					"default": 0,
+					"variants": {
+						"layout": [
+							"default"
+						]
+					},
 					"presets": [
 						{
 							"value": -1,
@@ -428,6 +481,15 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"heading": {
@@ -690,5 +752,9 @@
 				"altLabel"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "f3029a30603d1a3a96e27a174e3f1d36cef28a642f47dc32c442ace1574b13f7",
+		"refused": "moves its buttons onto the visit card with the details, and marks its other link as a call or an email by where it goes, which a design of your own can’t work out."
 	}
 }

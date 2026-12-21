@@ -250,93 +250,114 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "content",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "rich",
-							"id": "body",
-							"text": {
-								"$prop": "body"
-							}
-						},
-						{
 							"kind": "element",
-							"id": "points",
-							"tag": "ul",
+							"id": "content",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "repeat",
-									"id": "md-points",
-									"list": "points",
-									"children": [
-										{
-											"kind": "element",
-											"id": "md-point",
-											"tag": "li",
-											"children": [
-												{
-													"kind": "text",
-													"id": "md-point-text",
-													"tag": "span",
-													"text": {
-														"$item": "text"
-													}
-												}
-											]
-										}
-									]
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "rich",
+									"id": "body",
+									"text": {
+										"$prop": "body"
+									}
 								}
 							]
 						},
 						{
-							"kind": "link",
-							"id": "action",
-							"link": {
-								"$prop": "actionLink"
-							},
-							"label": {
-								"$prop": "actionLabel"
-							},
-							"appearance": "primary",
-							"when": {
-								"$prop": "actionLabel"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "link",
-							"link": {
-								"$prop": "link"
-							},
-							"label": {
-								"$prop": "linkLabel"
-							},
-							"appearance": "text",
-							"when": {
-								"$prop": "linkLabel"
-							}
+							"kind": "element",
+							"id": "extras",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "points",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-points",
+											"list": "points",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-point",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-point-text",
+															"tag": "span",
+															"text": {
+																"$item": "text"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "actionLink"
+											},
+											"label": {
+												"$prop": "actionLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "actionLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "link",
+											"link": {
+												"$prop": "link"
+											},
+											"label": {
+												"$prop": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "linkLabel"
+											}
+										}
+									]
+								}
+							]
 						}
 					]
 				}
@@ -370,6 +391,12 @@
 					"max": 8,
 					"step": 1,
 					"default": 6,
+					"variants": {
+						"layout": [
+							"default",
+							"media-end"
+						]
+					},
 					"presets": [
 						{
 							"value": 5,
@@ -422,6 +449,15 @@
 					"max": 1.5,
 					"step": 0.1,
 					"default": 1,
+					"variants": {
+						"layout": [
+							"default",
+							"media-end"
+						],
+						"details": [
+							"card"
+						]
+					},
 					"presets": [
 						{
 							"value": 0,
@@ -660,5 +696,8 @@
 	},
 	"clippedPictures": [
 		"media"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "cc1956a6202e0c4885e5971eeb653b183441872ae83e6add55ae4ce4fd311a05"
+	}
 }

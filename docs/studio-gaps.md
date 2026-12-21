@@ -73,20 +73,25 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   ([`rendersAsShipped`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/shipped-copy.ts#L325-L327)).
   Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's, Purlin's and
   Rondo's Markdown copy and the heading outline Project health reads name the course or day again on every item.
-  Pavilion's copy does too, as a line of each item, so its days and categories are headings on the page that Project
-  health doesn't list. Waypost's Markdown copy names again a day (`content.schedule`), a course (`pricing.menu`) or a
-  group (`listing.room`, `listing.house`, `listing.unit`, `trip.route` and `trip.checklist`).
+  Pavilion's and Solway's copies do too, as plain words of each item, so the days and categories that head the page's
+  groups are missing from Project health's outline. Waypost's Markdown copy names again a day (`content.schedule`), a
+  course (`pricing.menu`) or a group (`listing.room`, `listing.house`, `listing.unit`, `trip.route` and
+  `trip.checklist`).
 - **A comparison table in the Markdown copy.** An outline has no node for a table, and it names each part once, so four
   plans' prices can't all follow the Plan price part an owner may hide. So in every theme but Foundation, whose table
   Studio writes itself, `pricing.compare` declares its buttons alone and the copy holds none of its prices. Put the
   prices that matter on a page with `pricing.plans` too. `data.table` is read whole. The smallest change upstream is an
   outline node for a table. No upstream issue is filed yet.
 - **What an outline can't ask.** An outline's node takes one `when` and one `unless`, and each reads whether a property
-  or an item's field has a value. They can't read a layout option, another choice, a heading level, a slot, or whether
+  or an item's field has a value. They can't read a layout option, another choice, a heading level, a number, a slot, or whether
   any row of a list shows or has a link, though `shownWhen` can read a layout, and a node can't hold two of either. An empty list can be asked about
   (`when: {"$prop": "items"}`). The smallest change upstream is a condition that compares a choice or a variant with a
   value. No upstream issue is filed yet. The cases the tests hold are listed, with their reasons, in
   [the outline test](../tests/section-outlines.test.ts). So the Markdown copy differs from the page in these:
+  - Several themes share two of these. `tabs.showcase` is read by its first tab, whichever its setting opens on, in
+    Stator, Rondo, Pavilion (a blank one included) and, by Project health, Foundation. `pricing.toggle` is read with
+    both periods beside every price in Foundation, Rondo and Solway, where the page's switch names both once and may
+    show one at a time. Rondo and Waypost leave out the words the page prints for a price only other plans have.
   - Cruet keeps one reading order where a layout moves the actions into a strip or the hours before the address
     (`hero.split`, `visit.strip`, `intro.page`), prints `layout.counter`'s label for a card left empty, and reads the
     heading over a list whose rows are all blank. `media.carousel` and `media.map` keep only a Heading 1 once they are
@@ -95,20 +100,17 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
     words over its list twice, once for each. A part's ID belongs to one node, so one of those parts hidden on an empty
     list that still shows is read as shown. The line an empty front page shows as its Heading 1 is read as a paragraph,
     since the other layouts draw it as one.
-  - Foundation's `tabs.showcase` reads each label with the panel it opens, and `pricing.toggle` names the period with
-    every price, where the page lists the tabs and the two periods once. `shop.search` and `shop.collection-grid` are
-    read by their heading before the site has a store. A block hidden in `hero.split`'s Supporting block leaves its room
-    above it, since a section can't ask whether what fills a slot is shown. `contact.visit` reads a captioned map
-    before its address, though with no introduction or no hours the page shows the address first. `content.roles`
-    reads its column labels over a stage with no words in it, and `blog.posts` reads an excerpt under each title
-    Featured first lists alone. Project health reads the first tab's heading, though the Opening tab setting opens
-    another.
+  - Foundation's `tabs.showcase` reads each label with the panel it opens, where the page lists the tabs first.
+    `shop.search` and `shop.collection-grid` are read by their heading before the site has a store. A block hidden in
+    `hero.split`'s Supporting block leaves its room above it, since a section can't ask whether what fills a slot is
+    shown. `contact.visit` reads a captioned map before its address, though with no introduction or no hours the page
+    shows the address first. `content.roles` reads its column labels over a stage with no words in it, and `blog.posts`
+    reads an excerpt under each title Featured first lists alone.
   - Stator's second action is read with the first where the owner has moved it over the picture (`hero.split`) or the
     sample output (`hero.install`), or to a line of its own (`hero.screenshot`). The note under `hero.device`'s and
     `block.stores`'s store buttons is read before any store has a link, when the page leaves both out. `media.gallery`
-    and `media.carousel` are read by their heading before they hold a picture, `blog.posts` and `blog.featured` by
-    theirs before the site has an entry, and `tabs.showcase` always by its first tab, whichever its Open tab setting
-    starts on.
+    and `media.carousel` are read by their heading before they hold a picture, and `blog.posts` and `blog.featured` by
+    theirs before the site has an entry.
   - Mullion's `hero.split` second picture and `intro.page` keep a caption, its work's name and its link in a layout that
     hides them, and they still reach the copy. `faq.list`'s questions are headings on the page in its Columns and Labels
     layouts, but not in its outline.
@@ -119,12 +121,9 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
     the Groups layout makes them the labels of its folds.
   - In Purlin's `content.scope` hiding Lists side leaves the eyebrow and heading out of the copy, which the page keeps in the
     Shutter layout alone.
-  - Rondo's `pricing.toggle` is read with both prices under each plan, where the page's switch shows one at a time, and
-    without the "Not offered" the page prints for a period only the other plans have. `tabs.showcase` is always read by
-    its first tab, whichever its Open on tab setting starts on. `media.gallery` and `block.download` are read by their
-    heading or their files' names before one has a picture or a file. `media.carousel` and `media.gallery` name a
-    picture that opens larger without a link, since it goes to no page. A step or picture with no title is called by
-    its place in the list on the page alone.
+  - Rondo's `media.gallery` and `block.download` are read by their heading or their files' names before one has a
+    picture or a file. `media.carousel` and `media.gallery` name a picture that opens larger without a link, since it
+    goes to no page. A step or picture with no title is called by its place in the list on the page alone.
   - Pavilion's `hero.credential` leaves out the sessions of a connected speaker, which only its code can match to the
     speaker's address, and `hero.slide` names a session's speakers by the session's own links, without the role and
     organisation their cards show, the ones with no page or not in the directory included, who have no card. A title in
@@ -132,9 +131,8 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
     two would count as two page titles, so the second part is read as the words after it.
   - Pavilion's sections whose rows are all unusable leave the page, or their list, before their words leave the copy:
     `stats.row`, `media.gallery`, `media.carousel`, `logos.strip`, `content.pages` and `contact.hours` keep a heading,
-    and `hero.credential`, `block.download` and `content.checklist` the label or hint of their list. `tabs.showcase`'s
-    heading is read from its first tab, a blank one included, whichever its Open tab setting starts on. `content.pages` keeps
-    the descriptions its Titles layout hides, and `blog.posts` the summaries its Featured first layout leaves out
+    and `hero.credential`, `block.download` and `content.checklist` the label or hint of their list. `content.pages`
+    keeps the descriptions its Titles layout hides, and `blog.posts` the summaries its Featured first layout leaves out
     beside the lead. `content.worked` keeps an answer whose question was cleared.
   - Where Pavilion's page uses a part for more than one thing, its ID is on one of them: a price for each period
     (`pricing.toggle`), a step with and without its number (`content.worked`), an attribution under either size of
@@ -144,11 +142,19 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
     reads each plan with its own name, area, words and download. `floorplan.sheet` also keeps its heading and note over
     a list with no drawing and no file, which the page leaves out. `listing.unit` shows the details of a plan beside it
     and the copy reads all the plans, then all the details. A plan's picture offered as its download is read as words
-    with no address in both. `notice.status` leaves out the line the page words from Kind when the owner gives no source,
-    and keeps the source and the note that its Figure and Statement layouts hide. `pricing.toggle` leaves out the words
-    for a missing rate, which depend on the other plans. `content.media` keeps a caption its Programme layout hides, and
-    `hero.panorama` a map number that shows only in its Map layout. `trip.route` leaves out the numbers its
-    Numbered layout gives with no map, and `hero.screenshot` keeps its caption when the contours are all it has left.
+    with no address in both. `notice.status` leaves out the line the page words from Kind when the owner gives no
+    source, and keeps the source and the note that its Figure and Statement layouts hide. `content.media` keeps a
+    caption its Programme layout hides, and `hero.panorama` a map number that shows only in its Map layout.
+    `trip.route` leaves out the numbers its Numbered layout gives with no map, and `hero.screenshot` keeps its caption
+    when the contours are all it has left.
+  - Solway's `cta.banner` reads its buttons before the details its default layout draws over them, `team.grid` reads
+    the words an owner has turned down to names or a directory, `tabs.showcase` each tab's name with its own panel,
+    `pricing.pass` its question where the mix is fixed, and `content.schedule` its sessions day by day in the layout
+    that lists them by class. A visit typed as “0 min” (`pricing.visits`) and the words around a price with no figure
+    (`pricing.menu`) are left out of the page, and stay in the copy. A sentence said around a picture (`hero.hand`,
+    `hero.sentence`, `hero.movement`) is one heading on the page and a heading with a line after it in the copy. A list
+    whose rows are all blank keeps its heading, and an emptied one drops it, a Heading 1 included. Each is listed in
+    [the outline test's Solway file](../tests/helpers/solway-outlines.ts).
 - **A form's choices from a collection.** A site kit can connect a list to a collection (`listSources`), but not a form
   question's choices: the pinned [theme content reader](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/theme-content.ts#L246)
   drops `choiceSources` ([siteorigin/studio#7041](https://github.com/siteorigin/studio/issues/7041)). Gather Catering's

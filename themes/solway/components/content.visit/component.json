@@ -256,47 +256,57 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "steps"
+			},
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					},
-					"when": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "body",
+					"id": "container",
 					"tag": "div",
 					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
 						{
 							"kind": "element",
 							"id": "md-steps",
@@ -312,7 +322,7 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-step-item",
+											"id": "stage",
 											"tag": "li",
 											"children": [
 												{
@@ -337,13 +347,37 @@
 													]
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "stepTitle",
-													"tag": "h3",
-													"text": {
+													"tag": "div",
+													"when": {
 														"$item": "title"
 													},
-													"itemHeading": true
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-stepTitle",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"when": {
+																"$prop": "heading"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "md-stepTitle-untitled",
+															"tag": "h2",
+															"text": {
+																"$item": "title"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
 													"kind": "element",
@@ -389,8 +423,8 @@
 												},
 												{
 													"kind": "element",
-													"id": "stepNote",
-													"tag": "p",
+													"id": "md-note",
+													"tag": "div",
 													"when": {
 														"$item": "note"
 													},
@@ -417,12 +451,19 @@
 															]
 														},
 														{
-															"kind": "text",
-															"id": "md-note-text",
-															"tag": "span",
-															"text": {
-																"$item": "note"
-															}
+															"kind": "element",
+															"id": "stepNote",
+															"tag": "p",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-note-text",
+																	"tag": "span",
+																	"text": {
+																		"$item": "note"
+																	}
+																}
+															]
 														}
 													]
 												}
@@ -783,5 +824,9 @@
 				"actionLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "0add421947186c3f669c5502a9b63803b25deb6760e3b552f6c2d7c694e1f341",
+		"refused": "chooses the stage in its mirror by the times given and sets the others around it, which a design of your own can’t work out."
 	}
 }

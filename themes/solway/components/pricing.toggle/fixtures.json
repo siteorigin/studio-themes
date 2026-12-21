@@ -1829,5 +1829,47 @@
 			"switchLabel": "",
 			"plans": []
 		}
+	},
+	"prices-by-arrangement": {
+		"props": {
+			"annualLabel": "",
+			"plans": [
+				{
+					"id": "one",
+					"name": "One to one",
+					"monthlyPrice": "",
+					"monthlyNote": "Ask at reception for a price.",
+					"annualPrice": "",
+					"annualNote": "Paid in two parts.",
+					"badge": "",
+					"description": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "two",
+					"name": "Small group",
+					"monthlyPrice": "£40",
+					"monthlyNote": "",
+					"annualPrice": "£400",
+					"annualNote": "",
+					"badge": "",
+					"description": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"period": "both"
+		}
 	}
 }

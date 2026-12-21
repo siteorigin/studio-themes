@@ -1,11 +1,16 @@
 /**
  * The Move Well Practice kit (solway-physiotherapist): a small independent physiotherapy clinic. Home follows the
  * visitor's questions in order (what is offered, who they will see, what the first appointment is like, where it is,
- * what it costs, the common worries, how to ask), with a practice tour, first visit guide, fees, questions and an appointment request.ing behind it.
+ * what it costs, the common worries, how to ask), with a practice tour, first visit guide, fees, questions and an
+ * appointment request behind it.
  *
  * Two collections hold what the other pages link to: Practitioners (3) and Services (5, each naming its practitioner
- * through a reference field, so Practitioners is declared first). The practice's facts (address, hours, phone, the
- * fee rows) are written once below and reused wherever a page states them, so the kit cannot disagree with itself.
+ * through a reference field, so Practitioners is declared first). A third, Fees, has no pages: Home and the Fees page
+ * both list it, so a visit renamed or repriced there changes on both, and no other wording names a fee. Two things are
+ * the owner's to keep in step: each Services entry holds the length and fee of its own first and later visits, since
+ * services can differ, with the lengths again in words for its card and, for two of them, in its text; and Home's “Your
+ * first 45 minutes”, First appointment and the FAQs say how long a visit takes.
+ * The practice's facts (address, hours, phone, the fee rows) are written once below, so the kit starts in agreement.
  * The business, people, address and numbers are fictional (01632 960 numbers and .example are reserved).
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
@@ -33,13 +38,13 @@ const REQUEST_LINK = { ...pageLink('location'), anchor: 'request' };
 const REQUEST = 'Request an appointment';
 const CLINIC = 'The Mill Yard, Mill Lane, Brookfield (step-free)';
 
-/** The fee rows, shown in full on Fees and in part on Home. Illustrative figures for the sample practice. */
+/** The fees, in the order both lists show them: the entries of the Fees collection. Illustrative figures for the sample practice. */
 const FEE_ROWS = [
   {
     category: 'In the clinic',
     name: 'Initial assessment',
     description: 'Your first appointment: we talk through what has been happening, look at how you move and agree a plan together.',
-    duration: '45 min',
+    duration: '45 minutes',
     qualifier: '',
     price: '£65',
     tags: ''
@@ -48,7 +53,7 @@ const FEE_ROWS = [
     category: 'In the clinic',
     name: 'Follow-up appointment',
     description: 'A regular appointment with the same physiotherapist: treatment, exercises and a check on how things are going.',
-    duration: '30 min',
+    duration: '30 minutes',
     qualifier: '',
     price: '£50',
     tags: ''
@@ -57,7 +62,7 @@ const FEE_ROWS = [
     category: 'In the clinic',
     name: 'Extended follow-up',
     description: 'More time when there is a lot to cover, for example a new exercise programme or more than one area.',
-    duration: '45 min',
+    duration: '45 minutes',
     qualifier: '',
     price: '£62',
     tags: ''
@@ -66,15 +71,16 @@ const FEE_ROWS = [
     category: 'Online',
     name: 'Online follow-up',
     description: 'A video call to review your exercises and plan. First appointments are in the clinic, so we can see how you move.',
-    duration: '30 min',
+    duration: '30 minutes',
     qualifier: '',
     price: '£45',
     tags: 'Video call'
   }
 ];
-const ONLINE = FEE_ROWS.find((row) => row.category === 'Online')!;
-const minutesOf = (row: (typeof FEE_ROWS)[number]): string => row.duration.replace(' min', '');
+const minutesOf = (row: (typeof FEE_ROWS)[number]): string => row.duration.replace(' minutes', '');
 const fee = (row: (typeof FEE_ROWS)[number]) => ({ ...row, linkLabel: '', link: NONE });
+/** The fees Home lists: the extended follow-up is on the Fees page alone. */
+const onHome = (row: (typeof FEE_ROWS)[number]): boolean => row.name !== 'Extended follow-up';
 
 /** Entry IDs are fixed so a service can name its practitioner and a page can link to an entry. */
 const ID = {
@@ -297,6 +303,34 @@ const practitioners: KitCollection = {
   )
 };
 
+const fees: KitCollection = {
+  key: 'fees',
+  settings: {
+    name: 'Fees',
+    singularName: 'Fee',
+    kind: 'structured',
+    pages: { detail: false, archive: false },
+    hasBody: false,
+    description: 'Each visit, how long it takes and what it costs. Home and the Fees page both list these.',
+    fields: {
+      length: { type: 'string', label: 'How long it takes', default: '', description: 'With its unit, such as “45 minutes” or “1 hour”. The Fees page draws it as a line.' },
+      price: { type: 'string', label: 'Fee', default: '' },
+      category: { type: 'string', label: 'Group', default: '', description: 'The heading it is listed under on Home.' },
+      tag: { type: 'string', label: 'Tag', default: '', description: 'A word or two, such as “Video call”.' },
+      onHome: { type: 'boolean', label: 'Show on Home', default: true }
+    }
+  },
+  inMenu: false,
+  entries: FEE_ROWS.map((row, i) =>
+    entry(`en_mwpfee${i + 1}`, {
+      title: row.name,
+      publishedAt: `2026-11-${String(20 - i).padStart(2, '0')}`,
+      excerpt: row.description,
+      values: { length: row.duration, price: row.price, category: row.category, tag: row.tags, onHome: onHome(row) }
+    })
+  )
+};
+
 const services: KitCollection = {
   key: 'services',
   settings: {
@@ -309,7 +343,7 @@ const services: KitCollection = {
     // The fields Solway's service layouts read (collections/README.md). The fee is the practice's own text.
     fields: {
       suits: { type: 'string', label: 'Who it suits', default: '' },
-      duration: { type: 'string', label: 'Appointment length', default: '' },
+      duration: { type: 'string', label: 'Appointment length', default: '', description: 'In words, for the service’s card. Keep it in step with the first and later visits below.' },
       format: { type: 'string', label: 'Format', default: '' },
       location: { type: 'string', label: 'Where', default: '' },
       practitioner: {
@@ -319,14 +353,13 @@ const services: KitCollection = {
         collection: 'practitioners',
         default: ''
       },
-      firstMinutes: { type: 'string', label: 'First visit, in minutes', default: '45', description: 'A number, drawn to length on the service’s page. Empty leaves it out.' },
-      firstFee: { type: 'string', label: 'First visit fee', default: '' },
+      firstMinutes: { type: 'string', label: 'First visit, in minutes', default: '45', description: 'A number, or a length such as “1 hour”, drawn to scale on the service’s page. Empty leaves it out.' },
+      firstFee: { type: 'string', label: 'First visit fee', default: '', description: 'For this service. The Fees collection holds the fees Home and the Fees page list.' },
       firstNote: { type: 'string', label: 'About the first visit', default: '' },
-      nextMinutes: { type: 'string', label: 'Later visits, in minutes', default: '30', description: 'A number, drawn to length beside the first. Empty leaves it out.' },
+      nextMinutes: { type: 'string', label: 'Later visits, in minutes', default: '30', description: 'A number, or a length such as “1 hour”, drawn to scale beside the first. Empty leaves it out.' },
       nextFee: { type: 'string', label: 'Later visits fee', default: '' },
       nextNote: { type: 'string', label: 'About later visits', default: '' },
-      fee: { type: 'string', label: 'Fee', default: '' },
-      feeNote: { type: 'string', label: 'Fee note', default: '' },
+      fee: { type: 'string', label: 'Fee on the services page', default: '', description: 'Shown on the service’s card. Useful when one service costs more or less than the others.' },
       feeLink: { type: 'link', label: 'Fees link', default: { type: 'none', target: '' } },
       feeLinkLabel: { type: 'string', label: 'Fees link label', default: '' },
       bookingLink: { type: 'link', label: 'Next step', default: { type: 'none', target: '' } },
@@ -355,9 +388,9 @@ const services: KitCollection = {
         firstNote: `In the clinic, with ${PEOPLE.find((p) => p.id === s.who)?.name}.`,
         nextMinutes: minutesOf(FEE_ROWS[s.followUps[0]]),
         nextFee: FEE_ROWS[s.followUps[0]].price,
-        nextNote: `With ${PEOPLE.find((p) => p.id === s.who)?.name.split(' ')[0]} again.${s.followUps[1] ? ` Or ${minutesOf(FEE_ROWS[s.followUps[1]])} minutes for ${FEE_ROWS[s.followUps[1]].price}, when there is more to cover.` : ''} By video, ${minutesOf(ONLINE)} minutes is ${ONLINE.price}.`,
-        fee: `${FEE_ROWS[0].price} first appointment`,
-        feeNote: `Then ${s.followUps.map((r) => `${FEE_ROWS[r].price} for a ${FEE_ROWS[r].duration.replace(' min', '-minute')}`).join(' or ')} follow-up, paid on the day. Fees are the same whichever physiotherapist you see.`,
+        nextNote: `With ${PEOPLE.find((p) => p.id === s.who)?.name.split(' ')[0]} again, in the clinic. ${s.followUps[1] ? 'Longer visits and video calls have their own fees' : 'A video call has its own fee'}.`,
+        // The first visit costs the same for every service, so the cards leave the fee to the service's page.
+        fee: '',
         feeLink: pageLink('fees'),
         feeLinkLabel: 'See all fees',
         bookingLink: REQUEST_LINK,
@@ -507,7 +540,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           lead: 'Tell us what’s getting harder. We’ll work out a plan with you and write it down.',
           primaryLabel: REQUEST,
           primaryLink: REQUEST_LINK,
-          note: `Your first ${minutesOf(FEE_ROWS[0])} minutes cost ${FEE_ROWS[0].price}.`
+          note: 'You’ll know the fee before you book.'
         }),
         // The services by where it hurts, down the body: each place opens the service that treats it.
         b.place('features.places', {
@@ -547,15 +580,18 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           actionLabel: 'See the whole appointment',
           actionLink: pageLink('first-appointment')
         }, { variant: { tone: 'muted', layout: 'sheet' } }),
-        b.place('pricing.menu', {
+        connect(b, b.place('pricing.menu', {
           eyebrow: 'Fees',
           heading: 'What a visit costs',
           lead: 'You are told the fee before you book, and it is the same whichever physiotherapist you see.',
-          items: FEE_ROWS.slice(0, 2).concat(FEE_ROWS[3]).map(fee),
+          items: FEE_ROWS.filter(onHome).map(fee),
           note: 'Fees are per appointment and payable on the day. The fees page has the full list, with cancellation and insurance details.',
           linkLabel: 'See all fees',
           link: pageLink('fees')
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { tone: 'muted' } }), 'items', {
+          query: { collectionId: 'fees', where: [{ field: 'field.onHome', op: 'eq', value: true }], sort: [{ field: 'entryOrder' }] },
+          fields: { category: 'field.category', name: 'title', description: 'excerpt', duration: 'field.length', price: 'field.price', tags: 'field.tag' }
+        }),
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'Before your first visit',
@@ -576,7 +612,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'panel' } }),
         b.place('cta.banner', {
           eyebrow: '',
-          heading: `${FEE_ROWS[0].price} for the first ${minutesOf(FEE_ROWS[0])} minutes. You do not need a referral.`,
+          heading: 'You do not need a referral.',
           lead: 'We do not need your medical history yet, just a way to reach you.',
           primaryLabel: REQUEST,
           primaryLink: REQUEST_LINK,
@@ -626,9 +662,9 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         b.place('contact.booking', {
           heading: 'Which visit do I need?',
           items: [
-            { title: 'I’m new here', icon: 'door-open', heading: 'Meet at The Mill Yard', text: 'We start in the clinic. There’s room to talk, try a movement and agree what comes next.', note: `${FEE_ROWS[0].duration} · ${FEE_ROWS[0].price}`, actionLabel: 'See the first appointment', actionLink: pageLink('first-appointment') },
-            { title: 'I’m coming back', icon: 'calendar', heading: 'A follow-up in the clinic', text: 'Tell reception who you’ve been seeing. If you’d like a longer appointment, ask when you call.', note: `${FEE_ROWS[1].duration} · ${FEE_ROWS[1].price} or ${FEE_ROWS[2].duration} · ${FEE_ROWS[2].price}`, actionLabel: REQUEST, actionLink: REQUEST_LINK },
-            { title: 'I’d like a video call', icon: 'video', heading: 'A follow-up from home', text: 'Once we’ve met in person, ask your physiotherapist whether your next appointment could be by video.', note: `${ONLINE.duration} · ${ONLINE.price}`, actionLabel: 'About video visits', actionLink: { ...pageLink('faqs'), anchor: 'returning' } }
+            { title: 'I’m new here', icon: 'door-open', heading: 'Meet at The Mill Yard', text: 'We start in the clinic. There’s room to talk, try a movement and agree what comes next.', note: 'The longest visit, so there’s time to talk.', actionLabel: 'See the first appointment', actionLink: pageLink('first-appointment') },
+            { title: 'I’m coming back', icon: 'calendar', heading: 'A follow-up in the clinic', text: 'Tell reception who you’ve been seeing. If you’d like a longer appointment, ask when you call.', note: 'Shorter than your first, unless you ask for more time.', actionLabel: REQUEST, actionLink: REQUEST_LINK },
+            { title: 'I’d like a video call', icon: 'video', heading: 'A follow-up from home', text: 'Once we’ve met in person, ask your physiotherapist whether your next appointment could be by video.', note: 'For follow-ups only.', actionLabel: 'About video visits', actionLink: { ...pageLink('faqs'), anchor: 'returning' } }
           ]
         })
       ]),
@@ -648,7 +684,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           heading: 'Coming back',
           items: [
             { question: 'Can I see the same person?', linkLabel: 'Find a practitioner', link: collectionLink('practitioners'), answer: ['That’s how we usually work. Give reception their name when you call. If they’re away, we’ll talk through whether to wait or see a colleague.'] },
-            { question: 'Can we meet by video?', answer: [`Yes, for follow-ups. Your physiotherapist can help you decide whether to come in or review your plan over a call. A video appointment is ${ONLINE.duration} and costs ${ONLINE.price}.`] },
+            { question: 'Can we meet by video?', linkLabel: 'What a video appointment costs', link: pageLink('fees'), answer: ['Yes, for follow-ups. Your physiotherapist can help you decide whether to come in or review your plan over a call.'] },
             { question: 'What do I need for the call?', answer: ['We’ll send you a link with your appointment details. You’ll need a device with a camera and microphone, somewhere private and your notes from the last visit.'] },
             { question: 'How do I move a visit?', linkLabel: 'Call reception', link: PHONE_LINK, answer: [`Call ${PHONE} at least 24 hours ahead if you can. Later changes may be charged in full. If you’re unwell on the day, call and we’ll talk it through.`] },
             { question: 'Can I have a receipt?', answer: ['Yes. We give you a receipt after each appointment. If you plan to make a claim, check your insurer’s requirements before booking.'] }
@@ -694,7 +730,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         b.place('hero.watching', {
           heading: 'Can you show me?',
           answer: 'Only as far as you want to go.',
-          title: `Your first appointment lasts ${minutesOf(FEE_ROWS[0])} minutes and costs ${FEE_ROWS[0].price}`,
+          title: `Your first appointment lasts ${minutesOf(FEE_ROWS[0])} minutes`,
           lead: 'You pay on the day. The clinic is step-free and on the ground floor.',
           primaryLabel: REQUEST,
           primaryLink: REQUEST_LINK
@@ -737,12 +773,15 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         ];
       }),
       kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'Appointment fees at {siteName}, with cancellation, payment and insurance information.' }, (b) => [
-        // The first fee is the opening, and each of the four stands on a line as long as the time it buys.
-        b.place('pricing.walk', {
-          heading: `${FEE_ROWS[0].price} for your first ${minutesOf(FEE_ROWS[0])} minutes.`,
-          lead: 'The fee is the same whichever physiotherapist you see, and you are told it before you book.',
-          fees: FEE_ROWS.map((row) => ({ name: row.name, minutes: minutesOf(row), price: row.price, description: row.description, tag: row.tags })),
+        // Each of the four fees stands on a line as long as the time it buys. The opening names none, so a fee is changed once.
+        connect(b, b.place('pricing.walk', {
+          heading: 'What each visit costs.',
+          lead: 'The longer the line, the longer the visit. The fee is the same whichever physiotherapist you see.',
+          fees: FEE_ROWS.map((row) => ({ name: row.name, minutes: row.duration, price: row.price, description: row.description, tag: row.tags })),
           note: 'Paid on the day, by card or cash. Please give 24 hours’ notice to change a time.'
+        }), 'fees', {
+          query: { collectionId: 'fees', sort: [{ field: 'entryOrder' }] },
+          fields: { name: 'title', minutes: 'field.length', price: 'field.price', description: 'excerpt', tag: 'field.tag' }
         }),
         b.place('content.text', {
           eyebrow: 'Good to know',
@@ -815,7 +854,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'media-end' }, anchor: 'arrival' })
       ])
     ],
-    collections: [practitioners, services]
+    collections: [practitioners, services, fees]
   },
   {
     header: (b) => [

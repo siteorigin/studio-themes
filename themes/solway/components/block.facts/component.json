@@ -157,6 +157,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "div",
+			"when": {
+				"$prop": "items"
+			},
 			"children": [
 				{
 					"kind": "text",
@@ -173,7 +176,7 @@
 				},
 				{
 					"kind": "element",
-					"id": "md-facts",
+					"id": "list",
 					"tag": "ul",
 					"when": {
 						"$prop": "items"
@@ -188,6 +191,9 @@
 									"kind": "element",
 									"id": "row",
 									"tag": "li",
+									"when": {
+										"$item": "value"
+									},
 									"children": [
 										{
 											"kind": "text",
@@ -228,6 +234,9 @@
 													},
 													"when": {
 														"$item": "value"
+													},
+													"unless": {
+														"$item": "link"
 													}
 												}
 											]
@@ -282,6 +291,11 @@
 					"max": 23,
 					"step": 1,
 					"default": 14,
+					"variants": {
+						"layout": [
+							"grid"
+						]
+					},
 					"presets": [
 						{
 							"value": 11,

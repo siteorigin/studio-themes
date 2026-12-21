@@ -172,80 +172,190 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "intro",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "foot",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "buy",
+							"id": "intro",
 							"tag": "div",
 							"children": [
 								{
 									"kind": "text",
-									"id": "price",
-									"tag": "span",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
 									"text": {
-										"$prop": "price"
+										"$prop": "heading"
 									},
 									"when": {
-										"$prop": "price"
+										"$prop": "heading"
 									}
 								},
 								{
 									"kind": "text",
-									"id": "terms",
-									"tag": "span",
+									"id": "lead",
+									"tag": "p",
 									"text": {
-										"$prop": "terms"
+										"$prop": "lead"
 									},
 									"when": {
-										"$prop": "terms"
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "tally",
+							"tag": "div",
+							"unless": {
+								"$prop": "secondOne"
+							},
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-tally-many",
+									"tag": "div",
+									"when": {
+										"$prop": "firstMany"
+									},
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-tally-many-only",
+											"tag": "p",
+											"unless": {
+												"$prop": "secondMany"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-tally-count",
+													"tag": "span",
+													"text": {
+														"$prop": "total"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-tally-kind",
+													"tag": "span",
+													"text": {
+														"$prop": "firstMany"
+													}
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "md-tally-one",
+									"tag": "div",
+									"unless": {
+										"$prop": "firstMany"
+									},
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-tally-one-named",
+											"tag": "div",
+											"when": {
+												"$prop": "firstOne"
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-tally-one-only",
+													"tag": "p",
+													"unless": {
+														"$prop": "secondMany"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-tally-one-count",
+															"tag": "span",
+															"text": {
+																"$prop": "total"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-tally-one-kind",
+															"tag": "span",
+															"text": {
+																"$prop": "firstOne"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "foot",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-question",
+									"tag": "p",
+									"text": {
+										"$prop": "question"
+									},
+									"when": {
+										"$prop": "question"
 									}
 								},
 								{
-									"kind": "link",
-									"id": "action",
-									"link": {
-										"$prop": "actionLink"
-									},
-									"label": {
-										"$prop": "actionLabel"
-									},
-									"appearance": "primary",
-									"when": {
-										"$prop": "actionLabel"
-									}
+									"kind": "element",
+									"id": "buy",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "price",
+											"tag": "span",
+											"text": {
+												"$prop": "price"
+											},
+											"when": {
+												"$prop": "price"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "terms",
+											"tag": "span",
+											"text": {
+												"$prop": "terms"
+											},
+											"when": {
+												"$prop": "terms"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "actionLink"
+											},
+											"label": {
+												"$prop": "actionLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "actionLabel"
+											}
+										}
+									]
 								}
 							]
 						}
@@ -452,5 +562,9 @@
 				"actionLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "81d5271c6fc6119315a3d7d366df8851376351db87c43ed64b5333d4e44619ca",
+		"refused": "counts the credits left on the pass as visitors choose their mix of classes, which a design of your own can’t do."
 	}
 }

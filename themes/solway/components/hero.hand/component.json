@@ -150,122 +150,159 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "before"
-					},
-					"when": {
-						"$prop": "before"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "after",
-					"tag": "p",
-					"text": {
-						"$prop": "after"
-					},
-					"when": {
-						"$prop": "after"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "who",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "title",
-							"tag": "p",
-							"text": {
-								"$prop": "title"
-							},
-							"when": {
-								"$prop": "title"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "facts",
-					"tag": "ul",
-					"when": {
-						"$prop": "facts"
-					},
-					"children": [
-						{
-							"kind": "repeat",
-							"id": "md-facts",
-							"list": "facts",
+							"kind": "element",
+							"id": "heading",
+							"tag": "div",
 							"children": [
 								{
+									"kind": "text",
+									"id": "md-before",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "before"
+									},
+									"when": {
+										"$prop": "before"
+									}
+								},
+								{
 									"kind": "element",
-									"id": "fact",
-									"tag": "li",
+									"id": "after",
+									"tag": "div",
+									"when": {
+										"$prop": "after"
+									},
 									"children": [
 										{
 											"kind": "text",
-											"id": "md-fact-label",
-											"tag": "span",
+											"id": "md-after-heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
 											"text": {
-												"$item": "label"
+												"$prop": "after"
+											},
+											"unless": {
+												"$prop": "before"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-after-rest",
+											"tag": "p",
+											"text": {
+												"$prop": "after"
+											},
+											"when": {
+												"$prop": "before"
 											}
 										}
 									]
 								}
 							]
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "actions",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "link",
-							"id": "action",
-							"link": {
-								"$prop": "primaryLink"
-							},
-							"label": {
-								"$prop": "primaryLabel"
-							},
-							"appearance": "primary",
-							"when": {
-								"$prop": "primaryLabel"
-							}
 						},
 						{
-							"kind": "link",
-							"id": "secondaryAction",
-							"link": {
-								"$prop": "secondaryLink"
-							},
-							"label": {
-								"$prop": "secondaryLabel"
-							},
-							"appearance": "text",
+							"kind": "element",
+							"id": "who",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "title",
+									"tag": "p",
+									"text": {
+										"$prop": "title"
+									},
+									"when": {
+										"$prop": "title"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "facts",
+							"tag": "ul",
 							"when": {
-								"$prop": "secondaryLabel"
-							}
+								"$prop": "facts"
+							},
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-facts",
+									"list": "facts",
+									"children": [
+										{
+											"kind": "element",
+											"id": "fact",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-fact-label",
+													"tag": "span",
+													"text": {
+														"$item": "label"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "actions",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "primaryLink"
+									},
+									"label": {
+										"$prop": "primaryLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "primaryLabel"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "secondaryAction",
+									"link": {
+										"$prop": "secondaryLink"
+									},
+									"label": {
+										"$prop": "secondaryLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "secondaryLabel"
+									}
+								}
+							]
 						}
 					]
 				}
@@ -437,5 +474,9 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "ab6d496b8c41a27c8a8ac463685243a3f0b2163d7ba0606d9492588c7a2dfb9c",
+		"refused": "measures the space around its practical details to centre them on the hand it draws, which a design of your own can’t do."
+	}
 }

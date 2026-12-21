@@ -1,15 +1,18 @@
 /**
  * The Kindred Salon kit (solway-salon): a small independent hair salon. Home follows the order a visitor decides in
- * (who it is for, what is done, who does it, what it costs, the work, where, how to ask), and every price on it is read
- * from `salon-data.ts`, the one place the menu is written.
+ * (who it is for, what is done, who does it, what it costs, the work, where, how to ask). Every price is written once
+ * in `salon-data.ts`: the entries of the Service menu collection, which has no pages and which Home and Services and
+ * prices both list. Two places on Home hold their own words for it: the four lengths of hair that open the page name
+ * their prices, and the three kinds of service under them the range of times each takes.
  *
- * The salon has no booking provider connected, so the action everywhere is a request ("Request an appointment"): the
- * Book page sends an enquiry to a form service and carries the phone number and email beside it. Where an owner
- * connects a booking provider, its address goes in the header's action, the hero's primary link and the menu rows'
- * booking links, and the label can change with it.
+ * The salon has no booking provider connected, so the action everywhere is a request ("Request an appointment"). The
+ * Book page's form asks for one once the owner connects a form service; until then it gives the phone number and email
+ * and what to say. Where an owner connects a booking provider, its address goes in the header's action and the hero's
+ * primary link, and the label can change with it. The menu's rows have no booking links: the Service menu holds none.
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import type { ListConnection } from '@shared/types';
 import { connect, teamSource } from './connect';
 import { LENGTH_NOTE, SALON_NOTES } from './salon-notes';
 import {
@@ -32,6 +35,15 @@ import {
 type KitEntry = KitCollection['entries'][number];
 
 const NO_LINK = { type: 'none', target: '' };
+
+/** The appointments Home lists. The full menu is on Services and prices. */
+const ON_HOME = ['Cut and finish', 'Restyle cut', 'Root colour', 'Full colour', 'Balayage or highlights', 'Blow-dry and style'] satisfies Parameters<typeof menuItems>[0];
+
+/** Both menus read the Service menu collection, so a service renamed or repriced there changes on both. */
+const menuSource = (homeOnly = false): ListConnection => ({
+  query: { collectionId: 'menu', ...(homeOnly ? { where: [{ field: 'field.onHome', op: 'eq', value: true }] } : {}), sort: [{ field: 'entryOrder' }] },
+  fields: { category: 'field.category', name: 'title', description: 'excerpt', duration: 'field.length', qualifier: 'field.qualifier', price: 'field.price' }
+});
 const DESCRIPTION = '{siteName} is an independent hair salon in Little Harbour: cuts, colour and styling, with time to talk it through first.';
 const REQUEST = 'Request an appointment';
 const mailLink = { type: 'email', target: SALON_EMAIL };
@@ -163,19 +175,19 @@ export const SALON_KIT: SiteKit = siteKit(
           'people',
           teamSource('stylists')
         ),
-        b.place(
+        connect(b, b.place(
           'pricing.menu',
           {
             eyebrow: 'Prices',
             heading: 'What the most-booked appointments cost',
             lead: 'Fees are shown with how long each takes. “From” means the price depends on your hair, and your stylist confirms it before they start.',
-            items: menuItems(['Cut and finish', 'Restyle cut', 'Root colour', 'Full colour', 'Balayage or highlights', 'Blow-dry and style']),
+            items: menuItems(ON_HOME),
             note: 'See the full menu for children’s cuts, short crops, glosses and occasion hair.',
             linkLabel: 'See the full menu',
             link: pageLink('services')
           },
           { variant: { tone: 'muted', layout: 'tight' } }
-        ),
+        ), 'items', menuSource(true)),
         b.place('media.gallery', {
           eyebrow: 'Our work',
           heading: 'Cuts and colour',
@@ -240,7 +252,7 @@ export const SALON_KIT: SiteKit = siteKit(
           actionLink: pageLink('book'),
           image: sampleImage('salon-detail')
         }, { variant: { layout: 'plate' } }),
-        b.place(
+        connect(b, b.place(
           'pricing.menu',
           {
             heading: 'The service menu',
@@ -249,7 +261,7 @@ export const SALON_KIT: SiteKit = siteKit(
             note: 'Ask for a quote before we start. We accept cash and cards.'
           },
           { anchor: 'menu' }
-        ),
+        ), 'items', menuSource()),
         b.place(
           'content.media',
           {
@@ -580,6 +592,33 @@ export const SALON_KIT: SiteKit = siteKit(
       ])
     ],
     collections: [
+      {
+        key: 'menu',
+        settings: {
+          name: 'Service menu',
+          singularName: 'Service',
+          kind: 'structured',
+          pages: { detail: false, archive: false },
+          hasBody: false,
+          description: 'Each service, how long it takes and what it costs. Home and Services and prices both list these.',
+          fields: {
+            length: { type: 'string', label: 'How long it takes', default: '' },
+            qualifier: { type: 'string', label: 'Word before the price', default: '', description: 'Such as “from”, where the price depends on the hair.' },
+            price: { type: 'string', label: 'Price', default: '' },
+            category: { type: 'string', label: 'Group', default: '', description: 'The heading it is listed under.' },
+            onHome: { type: 'boolean', label: 'Show on Home', default: false }
+          }
+        },
+        inMenu: false,
+        entries: menuItems().map((service, i) => ({
+          entryId: `en_salonservice${i + 1}`,
+          title: service.name,
+          draft: false,
+          publishedAt: `2026-10-${String(28 - i).padStart(2, '0')}`,
+          excerpt: service.description,
+          values: { length: service.duration, qualifier: service.qualifier, price: service.price, category: service.category, onHome: ON_HOME.some((name) => name === service.name) }
+        }) as unknown as KitEntry)
+      },
       {
         key: 'stylists',
         settings: {

@@ -248,28 +248,41 @@
 									"kind": "element",
 									"id": "look",
 									"tag": "li",
+									"when": {
+										"$item": "image"
+									},
 									"children": [
 										{
-											"kind": "text",
-											"id": "lookTitle",
-											"tag": "p",
-											"text": {
-												"$item": "title"
+											"kind": "element",
+											"id": "md-look-link",
+											"tag": "div",
+											"link": {
+												"$item": "link"
 											},
-											"when": {
-												"$item": "title"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "lookDetail",
-											"tag": "p",
-											"text": {
-												"$item": "detail"
-											},
-											"when": {
-												"$item": "detail"
-											}
+											"children": [
+												{
+													"kind": "text",
+													"id": "lookTitle",
+													"tag": "span",
+													"text": {
+														"$item": "title"
+													},
+													"when": {
+														"$item": "title"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "lookDetail",
+													"tag": "span",
+													"text": {
+														"$item": "detail"
+													},
+													"when": {
+														"$item": "detail"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -459,5 +472,9 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "cb5eebfbde2b10a9b0e1870fcd5c47acbb1b8e18fb666fded74db446f4c1bbd9",
+		"refused": "makes each picture longer than the last, by how many there are, and fits its question under the short ones, which a design of your own can’t work out."
+	}
 }

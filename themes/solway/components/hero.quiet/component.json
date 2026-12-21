@@ -96,60 +96,67 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "who",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
 							"kind": "text",
-							"id": "title",
-							"tag": "p",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
 							"text": {
-								"$prop": "title"
+								"$prop": "heading"
 							},
 							"when": {
-								"$prop": "title"
+								"$prop": "heading"
 							}
 						},
 						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
+							"kind": "element",
+							"id": "who",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "title",
+									"tag": "p",
+									"text": {
+										"$prop": "title"
+									},
+									"when": {
+										"$prop": "title"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "primaryLink"
 							},
+							"label": {
+								"$prop": "primaryLabel"
+							},
+							"appearance": "primary",
 							"when": {
-								"$prop": "lead"
+								"$prop": "primaryLabel"
 							}
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "primaryLink"
-					},
-					"label": {
-						"$prop": "primaryLabel"
-					},
-					"appearance": "primary",
-					"when": {
-						"$prop": "primaryLabel"
-					}
 				}
 			]
 		}
@@ -269,5 +276,9 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "04094209ad0c294a84acf457f4f2c4958dd30717878d8b06b79b5d725d2ff5c7",
+		"refused": "draws someone listening or speaking, and sets its sentence smaller when it runs long, which a design of your own can’t do."
+	}
 }

@@ -92,61 +92,82 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "count",
-					"tag": "p",
-					"text": {
-						"$prop": "count"
-					},
-					"when": {
-						"$prop": "count"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "cue",
-					"tag": "p",
-					"text": {
-						"$prop": "cue"
-					},
-					"when": {
-						"$prop": "cue"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "text",
-					"tag": "p",
-					"text": {
-						"$prop": "text"
-					},
-					"when": {
-						"$prop": "text"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "counting",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "count",
+									"tag": "p",
+									"text": {
+										"$prop": "count"
+									},
+									"when": {
+										"$prop": "count"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "pool",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "cue",
+									"tag": "p",
+									"text": {
+										"$prop": "cue"
+									},
+									"when": {
+										"$prop": "cue"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "text",
+									"tag": "p",
+									"text": {
+										"$prop": "text"
+									},
+									"when": {
+										"$prop": "text"
+									}
+								}
+							]
+						}
+					]
 				}
 			]
 		}
@@ -303,5 +324,8 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "c20e85f042cde574965c9ce5d2847583f3099a602a8f17e38b9eb603d5a7c9cc"
+	}
 }

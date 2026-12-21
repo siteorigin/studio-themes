@@ -174,62 +174,79 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "logos"
+			},
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": "p",
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "row",
-					"tag": "ul",
-					"when": {
-						"$prop": "logos"
-					},
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-logos",
-							"list": "logos",
+							"kind": "text",
+							"id": "heading",
+							"tag": "p",
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "row",
+							"tag": "ul",
+							"when": {
+								"$prop": "logos"
+							},
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-logo",
-									"tag": "li",
+									"kind": "repeat",
+									"id": "md-logos",
+									"list": "logos",
 									"children": [
 										{
-											"kind": "text",
-											"id": "wordmark",
-											"tag": "span",
-											"text": {
-												"$item": "name"
-											},
-											"when": {
-												"$item": "name"
-											}
-										},
-										{
-											"kind": "text",
-											"tag": "span",
-											"id": "detail",
-											"text": {
-												"$item": "detail"
-											},
-											"when": {
-												"$item": "detail"
+											"kind": "element",
+											"id": "md-logo",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "element",
+													"id": "mark",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "wordmark",
+															"tag": "span",
+															"text": {
+																"$item": "name"
+															},
+															"when": {
+																"$item": "name"
+															}
+														},
+														{
+															"kind": "text",
+															"tag": "span",
+															"id": "detail",
+															"text": {
+																"$item": "detail"
+															},
+															"when": {
+																"$item": "detail"
+															}
+														}
+													]
+												}
+											],
+											"link": {
+												"$item": "link"
 											}
 										}
-									],
-									"link": {
-										"$item": "link"
-									}
+									]
 								}
 							]
 						}
@@ -376,5 +393,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "6b2dd3692db0b45bf61e4da75431e5e5817acc31c5ebe03c5a4d02c0c40e01a7",
+		"refused": "shows a logo’s name in words when its picture is marked as decoration, which a design of your own can’t tell."
+	}
 }

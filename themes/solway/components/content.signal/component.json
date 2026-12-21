@@ -86,46 +86,53 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "words",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "text",
-							"tag": "p",
-							"text": {
-								"$prop": "text"
-							},
-							"when": {
-								"$prop": "text"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "action",
-							"link": {
-								"$prop": "actionLink"
-							},
-							"label": {
-								"$prop": "actionLabel"
-							},
-							"appearance": "secondary",
-							"when": {
-								"$prop": "actionLabel"
-							}
+							"kind": "element",
+							"id": "words",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "text",
+									"tag": "p",
+									"text": {
+										"$prop": "text"
+									},
+									"when": {
+										"$prop": "text"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
 						}
 					]
 				}
@@ -255,5 +262,9 @@
 				"actionLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "0c89737b0190e5e9f9fb4faace04a1810cd1333dd63d54cb59e7c06fa61e47aa",
+		"refused": "draws a raised hand whose sleeve reaches the edge of the section at any height, which a design of your own can’t draw."
 	}
 }

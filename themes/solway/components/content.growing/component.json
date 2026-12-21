@@ -107,63 +107,70 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "list",
-					"tag": "ul",
-					"when": {
-						"$prop": "answers"
-					},
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "list-repeat",
-							"list": "answers",
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"when": {
+								"$prop": "answers"
+							},
 							"children": [
 								{
-									"kind": "element",
-									"id": "answer",
-									"tag": "li",
+									"kind": "repeat",
+									"id": "list-repeat",
+									"list": "answers",
 									"children": [
 										{
-											"kind": "text",
-											"id": "answer-text",
-											"tag": "p",
-											"text": {
-												"$item": "text"
-											},
-											"when": {
-												"$item": "text"
-											}
+											"kind": "element",
+											"id": "answer",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "answer-text",
+													"tag": "p",
+													"text": {
+														"$item": "text"
+													},
+													"when": {
+														"$item": "text"
+													}
+												}
+											]
 										}
 									]
 								}
 							]
+						},
+						{
+							"kind": "text",
+							"id": "text",
+							"tag": "p",
+							"text": {
+								"$prop": "text"
+							},
+							"when": {
+								"$prop": "text"
+							}
 						}
 					]
-				},
-				{
-					"kind": "text",
-					"id": "text",
-					"tag": "p",
-					"text": {
-						"$prop": "text"
-					},
-					"when": {
-						"$prop": "text"
-					}
 				}
 			]
 		}
@@ -299,5 +306,9 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "660bf64d35b808c8e56b6681d8da238fea95c2929175797ef355cb7c8f941880",
+		"refused": "sets each answer larger than the last and fits its longest word to the column, which a design of your own can’t work out."
+	}
 }

@@ -128,6 +128,160 @@
 		"items.note",
 		"note"
 	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "body",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "list",
+									"tag": "ul",
+									"when": {
+										"$prop": "items"
+									},
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-item",
+													"tag": "li",
+													"when": {
+														"$item": "title"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "row",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "title",
+																	"tag": "span",
+																	"text": {
+																		"$item": "title"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-detail",
+																	"tag": "div",
+																	"when": {
+																		"$prop": "showNotes"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "detail",
+																			"tag": "span",
+																			"text": {
+																				"$item": "note"
+																			},
+																			"when": {
+																				"$item": "note"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "md-note",
+									"tag": "div",
+									"when": {
+										"$prop": "items"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "note",
+											"tag": "p",
+											"text": {
+												"$prop": "note"
+											},
+											"when": {
+												"$prop": "note"
+											}
+										}
+									]
+								},
+								{
+									"kind": "slot",
+									"id": "md-after",
+									"slot": "after"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -155,6 +309,11 @@
 					"max": 6,
 					"step": 1,
 					"default": 4,
+					"variants": {
+						"layout": [
+							"beside"
+						]
+					},
 					"presets": [
 						{
 							"value": 3,
@@ -592,5 +751,9 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "b278399d8440034f5c40c7f13247e20fe11682c4ffb67a2c9e5a7aad98d5c7f2",
+		"refused": "lets visitors tick off each task as they get ready, which a design of your own can’t do."
+	}
 }

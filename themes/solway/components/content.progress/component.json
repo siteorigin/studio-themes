@@ -217,6 +217,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "stages"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -290,16 +293,37 @@
 											}
 										},
 										{
-											"kind": "text",
+											"kind": "element",
 											"id": "stageTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
+											"tag": "div",
 											"when": {
 												"$item": "title"
 											},
-											"itemHeading": true
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-stageTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"when": {
+														"$prop": "heading"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "md-stageTitle-untitled",
+													"tag": "h2",
+													"text": {
+														"$item": "title"
+													},
+													"unless": {
+														"$prop": "heading"
+													}
+												}
+											]
 										},
 										{
 											"kind": "text",
@@ -324,29 +348,36 @@
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "note",
-							"tag": "p",
-							"text": {
-								"$prop": "note"
-							},
-							"when": {
-								"$prop": "note"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "action",
-							"link": {
-								"$prop": "actionLink"
-							},
-							"label": {
-								"$prop": "actionLabel"
-							},
-							"appearance": "secondary",
-							"when": {
-								"$prop": "actionLabel"
-							}
+							"kind": "element",
+							"id": "closing",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
 						}
 					]
 				}
@@ -373,6 +404,11 @@
 					"max": 44,
 					"step": 2,
 					"default": 34,
+					"variants": {
+						"view": [
+							"auto"
+						]
+					},
 					"presets": [
 						{
 							"value": 24,
@@ -570,5 +606,9 @@
 				"actionLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "0facc87d2599f5f931d6c21569255dabff969d35e9eaa4f9814b1b5e9e6af777",
+		"refused": "works out the effort of every week between the stages and draws it, which a design of your own can’t do."
 	}
 }

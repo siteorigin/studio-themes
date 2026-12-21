@@ -234,171 +234,223 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "items"
+			},
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					},
-					"when": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "rows",
-					"tag": "ul",
-					"when": {
-						"$prop": "items"
-					},
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "row",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "rows",
+							"tag": "ul",
+							"when": {
+								"$prop": "items"
+							},
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
 											"kind": "element",
-											"id": "rowCopy",
-											"tag": "div",
+											"id": "row",
+											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-eyebrow",
-													"tag": "p",
-													"text": {
-														"$item": "eyebrow"
-													},
-													"when": {
-														"$item": "eyebrow"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "rowTitle",
-													"tag": "h3",
-													"text": {
-														"$item": "title"
-													},
-													"itemHeading": true,
-													"when": {
-														"$item": "title"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "rowText",
-													"tag": "p",
-													"text": {
-														"$item": "text"
-													},
-													"when": {
-														"$item": "text"
-													}
-												},
-												{
 													"kind": "element",
-													"id": "md-suits",
-													"tag": "p",
-													"when": {
-														"$item": "suits"
-													},
+													"id": "rowCopy",
+													"tag": "div",
 													"children": [
 														{
 															"kind": "text",
-															"id": "md-suits-label",
-															"tag": "span",
+															"id": "md-eyebrow",
+															"tag": "p",
 															"text": {
-																"$prop": "suitsLabel"
+																"$item": "eyebrow"
+															},
+															"when": {
+																"$item": "eyebrow"
 															}
 														},
 														{
+															"kind": "element",
+															"id": "rowTitle",
+															"tag": "div",
+															"when": {
+																"$item": "title"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-rowTitle",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-rowTitle-untitled",
+																	"tag": "h2",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
+														},
+														{
 															"kind": "text",
-															"id": "md-suits-text",
-															"tag": "span",
+															"id": "rowText",
+															"tag": "p",
 															"text": {
-																"$item": "suits"
+																"$item": "text"
+															},
+															"when": {
+																"$item": "text"
 															}
 														}
 													]
 												},
 												{
-													"kind": "text",
-													"id": "md-duration",
-													"tag": "span",
-													"text": {
-														"$item": "duration"
-													},
-													"when": {
-														"$item": "duration"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-format",
-													"tag": "span",
-													"text": {
-														"$item": "format"
-													},
-													"when": {
-														"$item": "format"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-fee",
-													"tag": "span",
-													"text": {
-														"$item": "fee"
-													},
-													"when": {
-														"$item": "fee"
-													}
-												},
-												{
-													"kind": "link",
-													"id": "md-link",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "linkLabel"
-													},
-													"appearance": "text",
-													"when": {
-														"$item": "linkLabel"
-													}
+													"kind": "element",
+													"id": "rowCard",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "element",
+															"id": "rowDetails",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-suits",
+																	"tag": "p",
+																	"when": {
+																		"$item": "suits"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-suits-label",
+																			"tag": "span",
+																			"text": {
+																				"$prop": "suitsLabel"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-suits-text",
+																			"tag": "span",
+																			"text": {
+																				"$item": "suits"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "text",
+																	"id": "md-duration",
+																	"tag": "span",
+																	"text": {
+																		"$item": "duration"
+																	},
+																	"when": {
+																		"$item": "duration"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-format",
+																	"tag": "span",
+																	"text": {
+																		"$item": "format"
+																	},
+																	"when": {
+																		"$item": "format"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-fee",
+																	"tag": "span",
+																	"text": {
+																		"$item": "fee"
+																	},
+																	"when": {
+																		"$item": "fee"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "link",
+															"id": "md-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "linkLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "linkLabel"
+															}
+														}
+													]
 												}
 											]
 										}
@@ -495,6 +547,11 @@
 					"max": 1.5,
 					"step": 0.1,
 					"default": 1,
+					"variants": {
+						"details": [
+							"card"
+						]
+					},
 					"presets": [
 						{
 							"value": 0,
@@ -671,5 +728,8 @@
 	],
 	"clippedPictures": [
 		"rowImage"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "d248b10ced3f9f28ee236a2e6f73e1caeabda7d08418e36e6142fa1f3691f9d7"
+	}
 }
