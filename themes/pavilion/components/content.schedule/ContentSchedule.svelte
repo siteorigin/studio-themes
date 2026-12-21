@@ -115,8 +115,8 @@
 			if (![item?.time, item?.title, item?.details, item?.place, item?.label, item?.people].some((v) => has(words(v)))) continue;
 			const day = words(item.day);
 			const time = words(item.time);
-			// One date-and-time in both: the date is the day, the time of day the time.
-			const both = has(day) && day === time ? dateAndTime(time) : null;
+			// A date and time written as the day, alone or in both: the date is the day, the time of day the time.
+			const both = has(day) && (!has(time) || day === time) ? dateAndTime(day) : null;
 			const label = both ? both.date : day;
 			const row = { item, time: both ? both.time : time, at: at++ };
 			const last = runs.at(-1);

@@ -80,9 +80,9 @@
 		{#if rows.length}
 			<div class={['tour__layout', so_o?.layout]}>
 				<ol role="list" class={['tour__steps', so_o?.list]}>
-					{#each steps as step, index (step.id)}
+					{#each steps as step (step.id)}
 						{#if visible(step)}
-							<li class={['tour__step', !has(step.image) && 'tour__step--words', so_o?.step, so_oi?.[step.id]?.step]} style:--tour-row={index + 1}>
+							<li class={['tour__step', !has(step.image) && 'tour__step--words', so_o?.step, so_oi?.[step.id]?.step]} style:--tour-row={number(step)}>
 								{#if interactive && detail(step)}
 									<SoLink
 										data-so-text={so_text?.('steps.title', step.id)}
@@ -110,12 +110,12 @@
 				</ol>
 				{#if pictured}
 					<div class={['tour__stage', so_o?.stage]}>
-						{#each steps as step, index (step.id)}
+						{#each steps as step (step.id)}
 							{#if visible(step) && (has(step.image) || (interactive && detail(step)))}
 								<figure
 									id={pictureId(step)}
 									class={['tour__figure', !has(step.image) && 'tour__figure--words', interactive && open !== step.id && 'so-state-off']}
-									style:--tour-row={index + 1}
+									style:--tour-row={number(step)}
 								>
 									{#if has(step.image)}
 										<div class="tour__crop">

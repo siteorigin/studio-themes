@@ -72,7 +72,7 @@ const moreOfTheTrack = (b: ContentBuilder): string[] =>
     connectLists(b, list, {
       items: {
         query: { collectionId: 'sessions', where: [{ field: 'terms.categories', op: 'eq', value: term }], sort: [{ field: 'field.start', direction: 'asc' }], excludeCurrent: true, limit: 4 },
-        fields: { day: 'field.start', time: 'field.start', length: 'field.duration', title: 'title', link: 'entryLink', people: 'field.speakers', details: 'excerpt', place: 'field.room' },
+        fields: { day: 'field.start', length: 'field.duration', title: 'title', link: 'entryLink', people: 'field.speakers', details: 'excerpt', place: 'field.room' },
         empty: ''
       }
     });

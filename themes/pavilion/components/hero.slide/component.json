@@ -1,776 +1,786 @@
 {
-	"componentId": "hero.slide",
-	"contractVersion": 1,
-	"name": "Opening slide",
-	"description": "A talk as the hall sees it before it starts: its title on the screen, when and where along the screen's foot, the people giving it below and the first rows' heads along the bottom. For conference sessions, lectures and workshops; a collection's entry fills all of it.",
-	"category": "hero",
-	"tags": [
-		"hero",
-		"session",
-		"talk",
-		"conference",
-		"lecture",
-		"workshop",
-		"speaker",
-		"slide",
-		"screen",
-		"event",
-		"entry"
-	],
-	"icon": "presentation",
-	"properties": {
-		"backLabel": {
-			"type": "string",
-			"label": "Back link label",
-			"default": "",
-			"group": "Back link",
-			"maxLength": 72
-		},
-		"backLink": {
-			"type": "link",
-			"label": "Back link",
-			"default": {
-				"type": "none",
-				"target": ""
-			},
-			"group": "Back link"
-		},
-		"eyebrow": {
-			"type": "string",
-			"label": "Track or kind",
-			"default": "",
-			"group": "Text",
-			"description": "Optional: shown small at the top of the screen."
-		},
-		"heading": {
-			"type": "string",
-			"label": "Heading",
-			"default": "Designing a public room that works for everyone",
-			"group": "Text",
-			"sampleDefault": true
-		},
-		"headingLevel": {
-			"type": "enum",
-			"label": "Heading level",
-			"default": "h1",
-			"options": [
-				{
-					"value": "h1",
-					"label": "Heading 1 (page title)"
-				},
-				{
-					"value": "h2",
-					"label": "Heading 2"
-				},
-				{
-					"value": "h3",
-					"label": "Heading 3"
-				},
-				{
-					"value": "h4",
-					"label": "Heading 4"
-				},
-				{
-					"value": "h5",
-					"label": "Heading 5"
-				},
-				{
-					"value": "h6",
-					"label": "Heading 6"
-				}
-			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
-			"group": "Text"
-		},
-		"lead": {
-			"type": "string",
-			"label": "Supporting text",
-			"default": "",
-			"multiline": true,
-			"group": "Text"
-		},
-		"when": {
-			"type": "string",
-			"label": "Date and time",
-			"default": "March 18, 2027 at 2:00 PM",
-			"group": "When and where",
-			"sampleDefault": true
-		},
-		"zone": {
-			"type": "string",
-			"label": "Time zone",
-			"default": "",
-			"group": "When and where",
-			"description": "Shown only beside the date and time. Leave blank if the time already includes a zone."
-		},
-		"length": {
-			"type": "string",
-			"label": "Length",
-			"default": "60 minutes",
-			"group": "When and where",
-			"sampleDefault": true
-		},
-		"room": {
-			"type": "string",
-			"label": "Room",
-			"default": "Main hall",
-			"group": "When and where",
-			"sampleDefault": true
-		},
-		"speakers": {
-			"type": "list",
-			"label": "Speakers",
-			"itemLabel": "Speaker",
-			"titleField": "name",
-			"group": "Speakers",
-			"fields": {
-				"name": {
-					"type": "string",
-					"label": "Name",
-					"default": "Elena Voss",
-					"sampleDefault": true
-				},
-				"role": {
-					"type": "string",
-					"label": "Role",
-					"default": ""
-				},
-				"organisation": {
-					"type": "string",
-					"label": "Organisation",
-					"default": ""
-				},
-				"portrait": {
-					"type": "image",
-					"label": "Portrait",
-					"default": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				"link": {
-					"type": "link",
-					"label": "Speaker page",
-					"default": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			},
-			"default": [],
-			"description": "People on stage, in the order listed. A speaker needs a name. Connect a full directory with profile links to reuse it for multiple sessions."
-		},
-		"onlyListed": {
-			"type": "boolean",
-			"label": "Only show selected speakers",
-			"default": false,
-			"description": "Match each speaker’s page against the links selected for this session. No selection leaves the stage empty.",
-			"group": "Speakers"
-		},
-		"speakerLinks": {
-			"type": "richtext",
-			"label": "Selected speaker links",
-			"default": [],
-			"group": "Speakers",
-			"description": "Connect to the session’s speaker reference field with links. Only profiles whose links appear here are shown.",
-			"rules": [
-				{
-					"effect": "show",
-					"when": {
-						"prop": "onlyListed",
-						"equals": true
-					}
-				}
-			],
-			"codeForm": "blocks"
-		},
-		"showAudience": {
-			"type": "boolean",
-			"label": "Show audience",
-			"default": true,
-			"description": "Turn off the rows of heads for a remote session or a simpler title slide.",
-			"group": "Stage"
-		},
-		"actionLabel": {
-			"type": "string",
-			"label": "Button label",
-			"default": "",
-			"group": "Action",
-			"description": "Add a label and a destination to show this button.",
-			"maxLength": 72
-		},
-		"actionLink": {
-			"type": "link",
-			"label": "Button link",
-			"default": {
-				"type": "none",
-				"target": ""
-			},
-			"group": "Action"
-		}
-	},
-	"copyFields": [
-		"backLabel",
-		"eyebrow",
-		"heading",
-		"lead",
-		"when",
-		"zone",
-		"length",
-		"room",
-		"speakers.name",
-		"speakers.role",
-		"speakers.organisation",
-		"speakers.portrait",
-		"actionLabel"
-	],
-	"shownWhen": {
-		"backLabel": {
-			"has": [
-				"backLink"
-			],
-			"parts": [
-				[
-					"root",
-					"container",
-					"screen",
-					"titlePanel",
-					"back"
-				]
-			]
-		},
-		"actionLabel": {
-			"parts": [
-				[
-					"root",
-					"container",
-					"stage",
-					"action"
-				]
-			]
-		},
-		"zone": {
-			"has": [
-				"when"
-			],
-			"parts": [
-				[
-					"root",
-					"container",
-					"screen",
-					"foot",
-					"when"
-				]
-			]
-		},
-		"speakers.role": {
-			"has": [
-				"speakers.name"
-			],
-			"parts": [
-				[
-					"root",
-					"container",
-					"stage",
-					"speakers",
-					"speaker",
-					"role"
-				]
-			]
-		},
-		"speakers.organisation": {
-			"has": [
-				"speakers.name"
-			],
-			"parts": [
-				[
-					"root",
-					"container",
-					"stage",
-					"speakers",
-					"speaker",
-					"role"
-				]
-			]
-		}
-	},
-	"outline": {
-		"root": {
-			"kind": "element",
-			"id": "root",
-			"tag": "section",
-			"children": [
-				{
-					"kind": "element",
-					"id": "container",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "element",
-							"id": "screen",
-							"tag": "div",
-							"children": [
-								{
-									"kind": "element",
-									"id": "titlePanel",
-									"tag": "div",
-									"children": [
-										{
-											"kind": "link",
-											"id": "back",
-											"link": {
-												"$prop": "backLink"
-											},
-											"label": {
-												"$prop": "backLabel"
-											},
-											"appearance": "plain",
-											"when": {
-												"$prop": "backLink"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "eyebrow",
-											"tag": "p",
-											"text": {
-												"$prop": "eyebrow"
-											},
-											"when": {
-												"$prop": "eyebrow"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "heading",
-											"tag": {
-												"$prop": "headingLevel"
-											},
-											"text": {
-												"$prop": "heading"
-											},
-											"when": {
-												"$prop": "heading"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "lead",
-											"tag": "p",
-											"text": {
-												"$prop": "lead"
-											},
-											"when": {
-												"$prop": "lead"
-											}
-										}
-									]
-								},
-								{
-									"kind": "element",
-									"id": "foot",
-									"tag": "div",
-									"children": [
-										{
-											"kind": "element",
-											"id": "when",
-											"tag": "p",
-											"children": [
-												{
-													"kind": "text",
-													"id": "md-when",
-													"tag": "span",
-													"text": {
-														"$prop": "when"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-zone",
-													"tag": "span",
-													"text": {
-														"$prop": "zone"
-													},
-													"when": {
-														"$prop": "zone"
-													}
-												}
-											],
-											"when": {
-												"$prop": "when"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "length",
-											"tag": "p",
-											"text": {
-												"$prop": "length"
-											},
-											"when": {
-												"$prop": "length"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "room",
-											"tag": "p",
-											"text": {
-												"$prop": "room"
-											},
-											"when": {
-												"$prop": "room"
-											}
-										}
-									]
-								}
-							]
-						},
-						{
-							"kind": "element",
-							"id": "stage",
-							"tag": "div",
-							"children": [
-								{
-									"kind": "element",
-									"id": "speakers",
-									"tag": "ul",
-									"when": {
-										"$prop": "speakers"
-									},
-									"children": [
-										{
-											"kind": "repeat",
-											"id": "md-speakers",
-											"list": "speakers",
-											"children": [
-												{
-													"kind": "element",
-													"id": "speaker",
-													"tag": "li",
-													"children": [
-														{
-															"kind": "element",
-															"id": "name",
-															"tag": "p",
-															"children": [
-																{
-																	"kind": "link",
-																	"id": "md-name-link",
-																	"link": {
-																		"$item": "link"
-																	},
-																	"label": {
-																		"$item": "name"
-																	},
-																	"appearance": "plain",
-																	"when": {
-																		"$item": "link"
-																	}
-																},
-																{
-																	"kind": "text",
-																	"id": "md-name",
-																	"tag": "span",
-																	"text": {
-																		"$item": "name"
-																	},
-																	"unless": {
-																		"$item": "link"
-																	}
-																}
-															]
-														},
-														{
-															"kind": "element",
-															"id": "role",
-															"tag": "div",
-															"children": [
-																{
-																	"kind": "text",
-																	"id": "md-role",
-																	"tag": "p",
-																	"text": {
-																		"$item": "role"
-																	},
-																	"when": {
-																		"$item": "role"
-																	}
-																},
-																{
-																	"kind": "text",
-																	"id": "md-organisation",
-																	"tag": "p",
-																	"text": {
-																		"$item": "organisation"
-																	},
-																	"when": {
-																		"$item": "organisation"
-																	}
-																}
-															]
-														}
-													],
-													"when": {
-														"$item": "name"
-													}
-												}
-											]
-										}
-									],
-									"unless": {
-										"$prop": "onlyListed"
-									}
-								},
-								{
-									"kind": "link",
-									"id": "action",
-									"link": {
-										"$prop": "actionLink"
-									},
-									"label": {
-										"$prop": "actionLabel"
-									},
-									"appearance": "secondary",
-									"when": {
-										"$prop": "actionLink"
-									}
-								}
-							]
-						}
-					]
-				}
-			]
-		}
-	},
-	"parts": {
-		"root": {
-			"nodeId": "root",
-			"label": "Section",
-			"styleControls": [
-				"paddingBlock",
-				"background",
-				"color",
-				"minHeight"
-			]
-		},
-		"container": {
-			"nodeId": "container",
-			"label": "Hall",
-			"styleControls": [
-				"maxWidth",
-				"gap"
-			]
-		},
-		"screen": {
-			"nodeId": "screen",
-			"label": "Screen",
-			"styleControls": [
-				"background",
-				"color"
-			]
-		},
-		"titlePanel": {
-			"nodeId": "titlePanel",
-			"label": "Title on the screen",
-			"styleControls": [
-				"paddingBlock",
-				"paddingInline",
-				"minHeight",
-				"rowGap"
-			]
-		},
-		"back": {
-			"nodeId": "back",
-			"label": "Back link",
-			"styleControls": [
-				"textStyle",
-				"color"
-			]
-		},
-		"eyebrow": {
-			"nodeId": "eyebrow",
-			"label": "Track or kind",
-			"styleControls": [
-				"textStyle",
-				"color"
-			]
-		},
-		"heading": {
-			"nodeId": "heading",
-			"label": "Heading",
-			"styleControls": [
-				"textStyle",
-				"color",
-				"maxWidth"
-			]
-		},
-		"lead": {
-			"nodeId": "lead",
-			"label": "Supporting text",
-			"styleControls": [
-				"textStyle",
-				"color",
-				"maxWidth"
-			]
-		},
-		"foot": {
-			"nodeId": "foot",
-			"label": "Foot of the screen",
-			"styleControls": [
-				"background",
-				"color",
-				"paddingBlock",
-				"paddingInline",
-				"columnGap"
-			]
-		},
-		"when": {
-			"nodeId": "when",
-			"label": "Date and time",
-			"styleControls": [
-				"textStyle",
-				"color"
-			]
-		},
-		"length": {
-			"nodeId": "length",
-			"label": "Length",
-			"styleControls": [
-				"textStyle",
-				"color"
-			]
-		},
-		"room": {
-			"nodeId": "room",
-			"label": "Room",
-			"styleControls": [
-				"textStyle",
-				"color"
-			]
-		},
-		"stage": {
-			"nodeId": "stage",
-			"label": "Speakers and action",
-			"styleControls": [
-				"columnGap"
-			]
-		},
-		"speakers": {
-			"nodeId": "speakers",
-			"label": "Speakers",
-			"styleControls": [
-				"gap"
-			]
-		},
-		"speaker": {
-			"nodeId": "speaker",
-			"label": "Speaker",
-			"styleControls": [
-				"gap"
-			],
-			"list": "speakers"
-		},
-		"portrait": {
-			"nodeId": "portrait",
-			"label": "Portrait",
-			"styleControls": [
-				"radius",
-				"objectPosition",
-				"width",
-				"aspectRatio"
-			],
-			"list": "speakers"
-		},
-		"name": {
-			"nodeId": "name",
-			"label": "Speaker name",
-			"styleControls": [
-				"textStyle",
-				"color"
-			],
-			"list": "speakers"
-		},
-		"role": {
-			"nodeId": "role",
-			"label": "Role and organisation",
-			"styleControls": [
-				"textStyle",
-				"color"
-			],
-			"list": "speakers"
-		},
-		"action": {
-			"nodeId": "action",
-			"label": "Button",
-			"styleControls": [
-				"textStyle",
-				"color",
-				"background",
-				"border",
-				"radius",
-				"paddingBlock",
-				"paddingInline",
-				"minHeight"
-			]
-		}
-	},
-	"variantAxes": {
-		"tone": {
-			"label": "Tone",
-			"prop": "variant_tone",
-			"default": "inverse",
-			"options": {
-				"inverse": {
-					"label": "Dark"
-				},
-				"brand": {
-					"label": "Brand"
-				},
-				"muted": {
-					"label": "Soft background"
-				},
-				"page": {
-					"label": "Page"
-				}
-			}
-		}
-	},
-	"examples": [
-		{
-			"description": "A live online session",
-			"variants": {
-				"tone": "muted"
-			},
-			"props": {
-				"heading": "Making space for a community garden",
-				"when": "Thursday 18 March at 11.15 am",
-				"zone": "CET",
-				"length": "30 minutes",
-				"room": "Online",
-				"showAudience": false,
-				"actionLabel": "Request a joining link",
-				"actionLink": {
-					"type": "email",
-					"target": "forum@example.org"
-				},
-				"speakers": [
-					{
-						"id": "item-1",
-						"name": "Elena Voss",
-						"role": "Facilities and partnerships manager",
-						"organisation": "Eastside Commons Cooperative",
-						"portrait": {
-							"assetId": "@media:conference-speaker-elena",
-							"alt": "Elena Voss"
-						},
-						"link": {
-							"type": "url",
-							"target": "https://example.com/elena"
-						}
-					}
-				]
-			}
-		}
-	]
+  "componentId": "hero.slide",
+  "contractVersion": 1,
+  "name": "Opening slide",
+  "description": "A talk as the hall sees it before it starts: its title on the screen, when and where along the screen's foot, the people giving it below and the first rows' heads along the bottom. For conference sessions, lectures and workshops; a collection's entry fills all of it.",
+  "category": "hero",
+  "tags": [
+    "hero",
+    "session",
+    "talk",
+    "conference",
+    "lecture",
+    "workshop",
+    "speaker",
+    "slide",
+    "screen",
+    "event",
+    "entry"
+  ],
+  "icon": "presentation",
+  "properties": {
+    "backLabel": {
+      "type": "string",
+      "label": "Back link label",
+      "default": "",
+      "group": "Back link",
+      "maxLength": 72
+    },
+    "backLink": {
+      "type": "link",
+      "label": "Back link",
+      "default": {
+        "type": "none",
+        "target": ""
+      },
+      "group": "Back link"
+    },
+    "eyebrow": {
+      "type": "string",
+      "label": "Track or kind",
+      "default": "",
+      "group": "Text",
+      "description": "Optional: shown small at the top of the screen."
+    },
+    "heading": {
+      "type": "string",
+      "label": "Heading",
+      "default": "Designing a public room that works for everyone",
+      "group": "Text",
+      "sampleDefault": true
+    },
+    "headingLevel": {
+      "type": "enum",
+      "label": "Heading level",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h1",
+          "label": "Heading 1 (page title)"
+        },
+        {
+          "value": "h2",
+          "label": "Heading 2"
+        },
+        {
+          "value": "h3",
+          "label": "Heading 3"
+        },
+        {
+          "value": "h4",
+          "label": "Heading 4"
+        },
+        {
+          "value": "h5",
+          "label": "Heading 5"
+        },
+        {
+          "value": "h6",
+          "label": "Heading 6"
+        }
+      ],
+      "description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+      "group": "Text"
+    },
+    "lead": {
+      "type": "string",
+      "label": "Supporting text",
+      "default": "",
+      "multiline": true,
+      "group": "Text"
+    },
+    "when": {
+      "type": "string",
+      "label": "Date and time",
+      "default": "March 18, 2027 at 2:00 PM",
+      "group": "When and where",
+      "sampleDefault": true
+    },
+    "zone": {
+      "type": "string",
+      "label": "Time zone",
+      "default": "",
+      "group": "When and where",
+      "description": "Shown only beside the date and time. Leave blank if the time already includes a zone."
+    },
+    "length": {
+      "type": "string",
+      "label": "Length",
+      "default": "60 minutes",
+      "group": "When and where",
+      "sampleDefault": true
+    },
+    "room": {
+      "type": "string",
+      "label": "Room",
+      "default": "Main hall",
+      "group": "When and where",
+      "sampleDefault": true
+    },
+    "speakers": {
+      "type": "list",
+      "label": "Speakers",
+      "itemLabel": "Speaker",
+      "titleField": "name",
+      "group": "Speakers",
+      "fields": {
+        "name": {
+          "type": "string",
+          "label": "Name",
+          "default": "Elena Voss",
+          "sampleDefault": true
+        },
+        "role": {
+          "type": "string",
+          "label": "Role",
+          "default": ""
+        },
+        "organisation": {
+          "type": "string",
+          "label": "Organisation",
+          "default": ""
+        },
+        "portrait": {
+          "type": "image",
+          "label": "Portrait",
+          "default": {
+            "assetId": null,
+            "alt": ""
+          }
+        },
+        "link": {
+          "type": "link",
+          "label": "Speaker page",
+          "default": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      },
+      "default": [],
+      "description": "People on stage, in the order listed. A speaker needs a name. Connect a full directory with profile links to reuse it for multiple sessions."
+    },
+    "onlyListed": {
+      "type": "boolean",
+      "label": "Only show selected speakers",
+      "default": false,
+      "description": "Match each speaker’s page against the links selected for this session. No selection leaves the stage empty.",
+      "group": "Speakers"
+    },
+    "speakerLinks": {
+      "type": "richtext",
+      "label": "Selected speaker links",
+      "default": [],
+      "group": "Speakers",
+      "description": "Connect to the session’s speaker reference field with links. Only profiles whose links appear here are shown.",
+      "rules": [
+        {
+          "effect": "show",
+          "when": {
+            "prop": "onlyListed",
+            "equals": true
+          }
+        }
+      ],
+      "codeForm": "blocks"
+    },
+    "showAudience": {
+      "type": "boolean",
+      "label": "Show audience",
+      "default": true,
+      "description": "Turn off the rows of heads for a remote session or a simpler title slide.",
+      "group": "Stage"
+    },
+    "actionLabel": {
+      "type": "string",
+      "label": "Button label",
+      "default": "",
+      "group": "Action",
+      "description": "Add a label and a destination to show this button.",
+      "maxLength": 72
+    },
+    "actionLink": {
+      "type": "link",
+      "label": "Button link",
+      "default": {
+        "type": "none",
+        "target": ""
+      },
+      "group": "Action"
+    }
+  },
+  "copyFields": [
+    "backLabel",
+    "eyebrow",
+    "heading",
+    "lead",
+    "when",
+    "zone",
+    "length",
+    "room",
+    "speakers.name",
+    "speakers.role",
+    "speakers.organisation",
+    "speakers.portrait",
+    "actionLabel"
+  ],
+  "shownWhen": {
+    "backLabel": {
+      "has": [
+        "backLink"
+      ],
+      "parts": [
+        [
+          "root",
+          "container",
+          "screen",
+          "titlePanel",
+          "back"
+        ]
+      ]
+    },
+    "actionLabel": {
+      "parts": [
+        [
+          "root",
+          "container",
+          "stage",
+          "action"
+        ]
+      ]
+    },
+    "zone": {
+      "has": [
+        "when"
+      ],
+      "parts": [
+        [
+          "root",
+          "container",
+          "screen",
+          "foot",
+          "when"
+        ]
+      ]
+    },
+    "speakers.role": {
+      "has": [
+        "speakers.name"
+      ],
+      "parts": [
+        [
+          "root",
+          "container",
+          "stage",
+          "speakers",
+          "speaker",
+          "role"
+        ]
+      ]
+    },
+    "speakers.organisation": {
+      "has": [
+        "speakers.name"
+      ],
+      "parts": [
+        [
+          "root",
+          "container",
+          "stage",
+          "speakers",
+          "speaker",
+          "role"
+        ]
+      ]
+    }
+  },
+  "outline": {
+    "root": {
+      "kind": "element",
+      "id": "root",
+      "tag": "section",
+      "children": [
+        {
+          "kind": "element",
+          "id": "container",
+          "tag": "div",
+          "children": [
+            {
+              "kind": "element",
+              "id": "screen",
+              "tag": "div",
+              "children": [
+                {
+                  "kind": "element",
+                  "id": "titlePanel",
+                  "tag": "div",
+                  "children": [
+                    {
+                      "kind": "link",
+                      "id": "back",
+                      "link": {
+                        "$prop": "backLink"
+                      },
+                      "label": {
+                        "$prop": "backLabel"
+                      },
+                      "appearance": "plain",
+                      "when": {
+                        "$prop": "backLink"
+                      }
+                    },
+                    {
+                      "kind": "text",
+                      "id": "eyebrow",
+                      "tag": "p",
+                      "text": {
+                        "$prop": "eyebrow"
+                      },
+                      "when": {
+                        "$prop": "eyebrow"
+                      }
+                    },
+                    {
+                      "kind": "text",
+                      "id": "heading",
+                      "tag": {
+                        "$prop": "headingLevel"
+                      },
+                      "text": {
+                        "$prop": "heading"
+                      },
+                      "when": {
+                        "$prop": "heading"
+                      }
+                    },
+                    {
+                      "kind": "text",
+                      "id": "lead",
+                      "tag": "p",
+                      "text": {
+                        "$prop": "lead"
+                      },
+                      "when": {
+                        "$prop": "lead"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "id": "foot",
+                  "tag": "div",
+                  "children": [
+                    {
+                      "kind": "element",
+                      "id": "when",
+                      "tag": "p",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "id": "md-when",
+                          "tag": "span",
+                          "text": {
+                            "$prop": "when"
+                          }
+                        },
+                        {
+                          "kind": "text",
+                          "id": "md-zone",
+                          "tag": "span",
+                          "text": {
+                            "$prop": "zone"
+                          },
+                          "when": {
+                            "$prop": "zone"
+                          }
+                        }
+                      ],
+                      "when": {
+                        "$prop": "when"
+                      }
+                    },
+                    {
+                      "kind": "text",
+                      "id": "length",
+                      "tag": "p",
+                      "text": {
+                        "$prop": "length"
+                      },
+                      "when": {
+                        "$prop": "length"
+                      }
+                    },
+                    {
+                      "kind": "text",
+                      "id": "room",
+                      "tag": "p",
+                      "text": {
+                        "$prop": "room"
+                      },
+                      "when": {
+                        "$prop": "room"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "id": "stage",
+              "tag": "div",
+              "children": [
+                {
+                  "kind": "element",
+                  "id": "speakers",
+                  "tag": "ul",
+                  "when": {
+                    "$prop": "speakers"
+                  },
+                  "children": [
+                    {
+                      "kind": "repeat",
+                      "id": "md-speakers",
+                      "list": "speakers",
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "speaker",
+                          "tag": "li",
+                          "children": [
+                            {
+                              "kind": "element",
+                              "id": "name",
+                              "tag": "p",
+                              "children": [
+                                {
+                                  "kind": "link",
+                                  "id": "md-name-link",
+                                  "link": {
+                                    "$item": "link"
+                                  },
+                                  "label": {
+                                    "$item": "name"
+                                  },
+                                  "appearance": "plain",
+                                  "when": {
+                                    "$item": "link"
+                                  }
+                                },
+                                {
+                                  "kind": "text",
+                                  "id": "md-name",
+                                  "tag": "span",
+                                  "text": {
+                                    "$item": "name"
+                                  },
+                                  "unless": {
+                                    "$item": "link"
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "element",
+                              "id": "role",
+                              "tag": "div",
+                              "children": [
+                                {
+                                  "kind": "text",
+                                  "id": "md-role",
+                                  "tag": "p",
+                                  "text": {
+                                    "$item": "role"
+                                  },
+                                  "when": {
+                                    "$item": "role"
+                                  }
+                                },
+                                {
+                                  "kind": "text",
+                                  "id": "md-organisation",
+                                  "tag": "p",
+                                  "text": {
+                                    "$item": "organisation"
+                                  },
+                                  "when": {
+                                    "$item": "organisation"
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "when": {
+                            "$item": "name"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "unless": {
+                    "$prop": "onlyListed"
+                  }
+                },
+                {
+                  "kind": "rich",
+                  "id": "md-selected",
+                  "text": {
+                    "$prop": "speakerLinks"
+                  },
+                  "when": {
+                    "$prop": "onlyListed"
+                  }
+                },
+                {
+                  "kind": "link",
+                  "id": "action",
+                  "link": {
+                    "$prop": "actionLink"
+                  },
+                  "label": {
+                    "$prop": "actionLabel"
+                  },
+                  "appearance": "secondary",
+                  "when": {
+                    "$prop": "actionLink"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "parts": {
+    "root": {
+      "nodeId": "root",
+      "label": "Section",
+      "styleControls": [
+        "paddingBlock",
+        "background",
+        "color",
+        "minHeight"
+      ]
+    },
+    "container": {
+      "nodeId": "container",
+      "label": "Hall",
+      "styleControls": [
+        "maxWidth",
+        "gap"
+      ]
+    },
+    "screen": {
+      "nodeId": "screen",
+      "label": "Screen",
+      "styleControls": [
+        "background",
+        "color"
+      ]
+    },
+    "titlePanel": {
+      "nodeId": "titlePanel",
+      "label": "Title on the screen",
+      "styleControls": [
+        "paddingBlock",
+        "paddingInline",
+        "minHeight",
+        "rowGap"
+      ]
+    },
+    "back": {
+      "nodeId": "back",
+      "label": "Back link",
+      "styleControls": [
+        "textStyle",
+        "color"
+      ]
+    },
+    "eyebrow": {
+      "nodeId": "eyebrow",
+      "label": "Track or kind",
+      "styleControls": [
+        "textStyle",
+        "color"
+      ]
+    },
+    "heading": {
+      "nodeId": "heading",
+      "label": "Heading",
+      "styleControls": [
+        "textStyle",
+        "color",
+        "maxWidth"
+      ]
+    },
+    "lead": {
+      "nodeId": "lead",
+      "label": "Supporting text",
+      "styleControls": [
+        "textStyle",
+        "color",
+        "maxWidth"
+      ]
+    },
+    "foot": {
+      "nodeId": "foot",
+      "label": "Foot of the screen",
+      "styleControls": [
+        "background",
+        "color",
+        "paddingBlock",
+        "paddingInline",
+        "columnGap"
+      ]
+    },
+    "when": {
+      "nodeId": "when",
+      "label": "Date and time",
+      "styleControls": [
+        "textStyle",
+        "color"
+      ]
+    },
+    "length": {
+      "nodeId": "length",
+      "label": "Length",
+      "styleControls": [
+        "textStyle",
+        "color"
+      ]
+    },
+    "room": {
+      "nodeId": "room",
+      "label": "Room",
+      "styleControls": [
+        "textStyle",
+        "color"
+      ]
+    },
+    "stage": {
+      "nodeId": "stage",
+      "label": "Speakers and action",
+      "styleControls": [
+        "columnGap"
+      ]
+    },
+    "speakers": {
+      "nodeId": "speakers",
+      "label": "Speakers",
+      "styleControls": [
+        "gap"
+      ]
+    },
+    "speaker": {
+      "nodeId": "speaker",
+      "label": "Speaker",
+      "styleControls": [
+        "gap"
+      ],
+      "list": "speakers"
+    },
+    "portrait": {
+      "nodeId": "portrait",
+      "label": "Portrait",
+      "styleControls": [
+        "radius",
+        "objectPosition",
+        "width",
+        "aspectRatio"
+      ],
+      "list": "speakers"
+    },
+    "name": {
+      "nodeId": "name",
+      "label": "Speaker name",
+      "styleControls": [
+        "textStyle",
+        "color"
+      ],
+      "list": "speakers"
+    },
+    "role": {
+      "nodeId": "role",
+      "label": "Role and organisation",
+      "styleControls": [
+        "textStyle",
+        "color"
+      ],
+      "list": "speakers"
+    },
+    "action": {
+      "nodeId": "action",
+      "label": "Button",
+      "styleControls": [
+        "textStyle",
+        "color",
+        "background",
+        "border",
+        "radius",
+        "paddingBlock",
+        "paddingInline",
+        "minHeight"
+      ]
+    }
+  },
+  "variantAxes": {
+    "tone": {
+      "label": "Tone",
+      "prop": "variant_tone",
+      "default": "inverse",
+      "options": {
+        "inverse": {
+          "label": "Dark"
+        },
+        "brand": {
+          "label": "Brand"
+        },
+        "muted": {
+          "label": "Soft background"
+        },
+        "page": {
+          "label": "Page"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "description": "A live online session",
+      "variants": {
+        "tone": "muted"
+      },
+      "props": {
+        "heading": "Making space for a community garden",
+        "when": "Thursday 18 March at 11.15 am",
+        "zone": "CET",
+        "length": "30 minutes",
+        "room": "Online",
+        "showAudience": false,
+        "actionLabel": "Request a joining link",
+        "actionLink": {
+          "type": "email",
+          "target": "forum@example.org"
+        },
+        "speakers": [
+          {
+            "id": "item-1",
+            "name": "Elena Voss",
+            "role": "Facilities and partnerships manager",
+            "organisation": "Eastside Commons Cooperative",
+            "portrait": {
+              "assetId": "@media:conference-speaker-elena",
+              "alt": "Elena Voss"
+            },
+            "link": {
+              "type": "url",
+              "target": "https://example.com/elena"
+            }
+          }
+        ]
+      }
+    }
+  ]
 }

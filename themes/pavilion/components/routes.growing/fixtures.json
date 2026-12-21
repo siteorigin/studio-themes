@@ -1226,5 +1226,59 @@
 			"heading": "",
 			"items": []
 		}
+	},
+	"range-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Three groups, three rooms",
+			"lead": "Children move up when they are ready, with visits to the next room first.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "About 6 to 18 months",
+					"title": "Acorns",
+					"description": "A calm, home-like room for our youngest children.",
+					"image": {
+						"assetId": "@media:preschool-reading",
+						"alt": "A reading corner with floor cushions"
+					},
+					"linkLabel": "Visit the Acorns room",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/groups/acorns"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "About 18 months to 3 years",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/groups/saplings"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "About 3 to 5 years",
+					"title": "Oaks",
+					"description": "The pre-school room, getting ready for school through play.",
+					"image": {
+						"assetId": "@media:preschool-art-table",
+						"alt": "A low table set out with paint"
+					},
+					"linkLabel": "Visit the Oaks room",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/groups/oaks"
+					}
+				}
+			]
+		}
 	}
 }

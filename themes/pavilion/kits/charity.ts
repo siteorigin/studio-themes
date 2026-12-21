@@ -157,7 +157,6 @@ const PROGRAMMES: KitCollection = {
         ],
         practical: rows(
           ['When', 'Saturdays, 10:00 to 13:00'],
-          ['Where', 'The community garden behind Millbrook Community Hall'],
           ['How to take part', 'Drop in. No booking is needed.'],
           ['Provided', 'Tools and gloves'],
           ['Cost', NOT_SET],
@@ -188,7 +187,7 @@ const PROGRAMMES: KitCollection = {
       values: {
         purpose: 'A regular meal where anyone in the neighbourhood can sit down with others.',
         audience: 'Anyone who would like a meal and company',
-        location: 'Millbrook Community Hall',
+        location: 'Millbrook Community Hall, 12 Cedar Lane',
         participation: 'register',
         participationLabel: 'Tell us you are coming',
         participationLink: pageLink('contact'),
@@ -200,7 +199,6 @@ const PROGRAMMES: KitCollection = {
         ],
         practical: rows(
           ['When', 'Wednesdays, 12:00 to 14:00. Cooking starts at 10:00.'],
-          ['Where', 'Millbrook Community Hall, 12 Cedar Lane'],
           ['How to take part', 'Tell us you are coming so we can plan the cooking.'],
           ['Cost', NOT_SET],
           ['Food information', NOT_SET],
@@ -226,7 +224,7 @@ const PROGRAMMES: KitCollection = {
       values: {
         purpose: 'Keeping household things in use, and passing on the skills to mend them.',
         audience: 'Anyone with something to mend, and anyone who likes fixing things',
-        location: 'The workshop room at Millbrook Community Hall',
+        location: 'The workshop room, Millbrook Community Hall, 12 Cedar Lane',
         participation: 'drop-in',
         participationLabel: 'Offer to help as a fixer',
         participationLink: { ...pageLink('get-involved'), anchor: 'volunteer-form' },
@@ -238,7 +236,6 @@ const PROGRAMMES: KitCollection = {
         ],
         practical: rows(
           ['When', 'Thursdays, 18:00 to 20:30'],
-          ['Where', 'The workshop room, Millbrook Community Hall, 12 Cedar Lane'],
           ['How to take part', 'Drop in with the item. Some things cannot be mended safely, and we will say so.'],
           ['Cost', NOT_SET],
           ['Access', NOT_SET]
@@ -378,7 +375,6 @@ const ROLES: KitCollection = {
         commitment: 'One Saturday morning a month, 09:30 to 13:30',
         tasks: ['- Greet people and explain how the day works', '- Hand out the tools and put them away again', '- Keep the break table going', '- Pass on anything that needs the coordinator’s attention'],
         practical: rows(
-          ['Time asked', 'One Saturday morning a month, 09:30 to 13:30'],
           ['Where', 'The community garden behind Millbrook Community Hall'],
           ['What helps', 'Being friendly and organised. Gardening knowledge is not needed.'],
           ['Support', 'A welcome conversation, then your first session alongside an experienced host.'],
@@ -399,7 +395,6 @@ const ROLES: KitCollection = {
         commitment: 'One Thursday evening a month, 17:30 to 21:00',
         tasks: ['- Look over what people bring and say what is likely to be mendable', '- Mend it, or guide the owner while they do it', '- Say so when something cannot be mended safely', '- Keep the tools and spare parts tidy'],
         practical: rows(
-          ['Time asked', 'One Thursday evening a month, 17:30 to 21:00'],
           ['Where', 'The workshop room, Millbrook Community Hall, 12 Cedar Lane'],
           ['What helps', 'Skill in at least one kind of repair, and patience in explaining it.'],
           ['Support', 'A welcome conversation, then your first session alongside an experienced fixer.'],

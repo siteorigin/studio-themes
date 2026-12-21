@@ -1,736 +1,958 @@
 {
-	"componentId": "content.schedule",
-	"contractVersion": 1,
-	"name": "Schedule",
-	"description": "Group a programme by day, keep each session with its time and room, and offer a day filter. Put days alongside one another or choose a picture book for a tour of one day.",
-	"category": "content",
-	"tags": [
-		"schedule",
-		"agenda",
-		"itinerary",
-		"timeline",
-		"programme",
-		"program",
-		"running order",
-		"order of the day",
-		"event",
-		"conference",
-		"wedding",
-		"festival",
-		"workshop",
-		"times",
-		"sessions",
-		"tracks",
-		"two days",
-		"at a glance"
-	],
-	"icon": "calendar-clock",
-	"properties": {
-		"eyebrow": {
-			"type": "string",
-			"label": "Eyebrow",
-			"default": "Programme",
-			"group": "Text",
-			"sampleDefault": true,
-			"maxLength": 100
-		},
-		"heading": {
-			"type": "string",
-			"label": "Heading",
-			"default": "Schedule",
-			"group": "Text"
-		},
-		"headingLevel": {
-			"type": "enum",
-			"label": "Heading level",
-			"default": "h2",
-			"options": [
-				{
-					"value": "h1",
-					"label": "Heading 1 (page title)"
-				},
-				{
-					"value": "h2",
-					"label": "Heading 2"
-				},
-				{
-					"value": "h3",
-					"label": "Heading 3"
-				},
-				{
-					"value": "h4",
-					"label": "Heading 4"
-				},
-				{
-					"value": "h5",
-					"label": "Heading 5"
-				},
-				{
-					"value": "h6",
-					"label": "Heading 6"
-				}
-			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
-			"group": "Text"
-		},
-		"lead": {
-			"type": "string",
-			"label": "Supporting text",
-			"default": "Doors open half an hour before the first session. Rooms are step-free and signed from the entrance.",
-			"multiline": true,
-			"group": "Text",
-			"sampleDefault": true
-		},
-		"items": {
-			"type": "list",
-			"label": "Items",
-			"itemLabel": "Item",
-			"fields": {
-				"day": {
-					"type": "string",
-					"label": "Day",
-					"default": "",
-					"description": "Each run of items in a row with the same day is listed under it as a heading, in the order the items are in. Items without one are listed without a heading. A date and time written out, the same as the time, is shown as its date alone."
-				},
-				"time": {
-					"type": "string",
-					"label": "Time or time range",
-					"default": "9:30",
-					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening. When the day and the time are both one date and time written out (a list connected to dated entries, \"March 18, 2027 at 9:30 AM\" in each), the date is the day's heading and the row shows the time of day. Leave it empty to show none.",
-					"sampleDefault": true
-				},
-				"length": {
-					"type": "string",
-					"label": "Length",
-					"default": "",
-					"description": "How long it runs, such as 45 minutes. Shown under the time. Leave it empty to show none.",
-					"maxLength": 64
-				},
-				"label": {
-					"type": "string",
-					"label": "Label",
-					"default": "",
-					"description": "A short label above the title, such as the track or the kind of session. Words, never a colour alone.",
-					"maxLength": 80
-				},
-				"title": {
-					"type": "string",
-					"label": "Title",
-					"default": "Session title",
-					"required": true,
-					"sampleDefault": true
-				},
-				"link": {
-					"type": "link",
-					"label": "Link",
-					"default": {
-						"type": "none",
-						"target": ""
-					},
-					"description": "The item's own page, such as a session's. The title becomes the link."
-				},
-				"people": {
-					"type": "string",
-					"label": "People",
-					"default": "",
-					"description": "Who leads it, such as the speakers' names. Leave it empty to show none."
-				},
-				"details": {
-					"type": "string",
-					"label": "Details",
-					"default": "",
-					"multiline": true
-				},
-				"place": {
-					"type": "string",
-					"label": "Place",
-					"default": "",
-					"description": "Where it happens, such as a room or a stage. Leave it empty to show none."
-				},
-				"image": {
-					"type": "image",
-					"label": "Picture",
-					"default": {
-						"assetId": null,
-						"alt": ""
-					},
-					"description": "Shown in the Picture book layout only, beside the item. Without one its words take the whole width."
-				}
-			},
-			"default": [
-				{
-					"id": "item-1",
-					"day": "Saturday 13 March",
-					"time": "9:30",
-					"title": "Welcome and registration",
-					"details": "Collect your badge and programme. Tea and coffee are available.",
-					"place": "Main hall"
-				},
-				{
-					"id": "item-2",
-					"day": "Saturday 13 March",
-					"time": "10:15–11:15",
-					"title": "Opening talk",
-					"details": "An introduction to the day, followed by questions from the room.",
-					"place": "Main hall"
-				},
-				{
-					"id": "item-3",
-					"day": "Saturday 13 March",
-					"time": "11:30–12:30",
-					"title": "Small group workshops",
-					"details": "Choose one workshop when you arrive.",
-					"place": "Rooms 1 to 3"
-				},
-				{
-					"id": "item-4",
-					"day": "Saturday 13 March",
-					"time": "12:30",
-					"title": "Lunch",
-					"details": "",
-					"place": "Garden room"
-				},
-				{
-					"id": "item-5",
-					"day": "Sunday 14 March",
-					"time": "10:00",
-					"title": "Open conversation",
-					"details": "A relaxed session with no set agenda. Bring a question.",
-					"place": "Main hall"
-				},
-				{
-					"id": "item-6",
-					"day": "Sunday 14 March",
-					"time": "11:30",
-					"title": "Close and next steps",
-					"details": "",
-					"place": "Main hall"
-				}
-			],
-			"max": 80,
-			"titleField": "title",
-			"sampleDefault": true
-		},
-		"filterDays": {
-			"type": "boolean",
-			"label": "Filter by day",
-			"default": false,
-			"description": "Offer a day at a time when there are at least two named days. All shows the complete schedule, including sessions without a day.",
-			"group": "Schedule"
-		},
-		"allDaysLabel": {
-			"type": "string",
-			"label": "All days label",
-			"default": "",
-			"description": "Leave empty for the site’s translation of “All”.",
-			"maxLength": 48,
-			"rules": [
-				{
-					"effect": "show",
-					"when": {
-						"prop": "filterDays",
-						"equals": true
-					}
-				}
-			],
-			"group": "Schedule"
-		},
-		"alternatePictures": {
-			"type": "boolean",
-			"label": "Alternate pictures",
-			"default": true,
-			"description": "Switch the picture to the opposite side on every other row of the book on wide screens.",
-			"rules": [
-				{
-					"effect": "show",
-					"when": {
-						"axis": "layout",
-						"equals": "book"
-					}
-				}
-			],
-			"group": "Schedule"
-		},
-		"actionLabel": {
-			"type": "string",
-			"label": "Action label",
-			"default": "",
-			"group": "Action",
-			"maxLength": 72,
-			"description": "Add a label and destination to show the button below the programme."
-		},
-		"actionLink": {
-			"type": "link",
-			"label": "Action link",
-			"default": {
-				"type": "none",
-				"target": ""
-			},
-			"group": "Action"
-		}
-	},
-	"copyFields": [
-		"eyebrow",
-		"heading",
-		"lead",
-		"items.time",
-		"items.length",
-		"items.label",
-		"items.title",
-		"items.people",
-		"items.details",
-		"items.place",
-		"actionLabel"
-	],
-	"shownWhen": {
-		"actionLabel": {
-			"parts": [
-				[
-					"root",
-					"container",
-					"body",
-					"action"
-				]
-			]
-		}
-	},
-	"outline": {
-		"buttonsOnly": true,
-		"root": {
-			"kind": "element",
-			"id": "root",
-			"tag": "section",
-			"children": [
-				{
-					"kind": "element",
-					"id": "container",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "element",
-							"id": "body",
-							"tag": "div",
-							"children": [
-								{
-									"kind": "link",
-									"id": "action",
-									"link": {
-										"$prop": "actionLink"
-									},
-									"label": {
-										"$prop": "actionLabel"
-									},
-									"appearance": "primary",
-									"when": {
-										"$prop": "actionLabel"
-									}
-								}
-							]
-						}
-					]
-				}
-			]
-		}
-	},
-	"parts": {
-		"root": {
-			"nodeId": "root",
-			"label": "Section",
-			"styleControls": [
-				"paddingBlock",
-				"background",
-				"minHeight"
-			]
-		},
-		"container": {
-			"nodeId": "container",
-			"label": "Container",
-			"styleControls": [
-				"maxWidth",
-				"gap"
-			],
-			"variables": {
-				"pictureShare": {
-					"css": "--schedule-picture-share",
-					"kind": "number",
-					"label": "Picture width",
-					"description": "In the Picture book layout, how many of twelve columns each picture takes beside its time and text, from tablet up; the text takes the rest.",
-					"min": 5,
-					"max": 8,
-					"step": 1,
-					"default": 7,
-					"presets": [
-						{
-							"value": 5,
-							"label": "Wide text"
-						},
-						{
-							"value": 6,
-							"label": "Equal"
-						},
-						{
-							"value": 7,
-							"label": "Wide picture"
-						}
-					]
-				}
-			}
-		},
-		"intro": {
-			"nodeId": "intro",
-			"label": "Intro",
-			"styleControls": [
-				"maxWidth",
-				"gap"
-			]
-		},
-		"introColumns": {
-			"nodeId": "introColumns",
-			"label": "Heading and supporting text",
-			"styleControls": [],
-			"variables": {
-				"headingShare": {
-					"css": "--schedule-heading-share",
-					"kind": "number",
-					"label": "Heading width",
-					"description": "In the Picture book layout, how many of twelve columns the heading takes beside the supporting text on a desktop; the supporting text takes the rest.",
-					"min": 5,
-					"max": 8,
-					"step": 1,
-					"default": 7,
-					"presets": [
-						{
-							"value": 5,
-							"label": "Wide supporting text"
-						},
-						{
-							"value": 6,
-							"label": "Equal"
-						},
-						{
-							"value": 7,
-							"label": "Wide heading"
-						}
-					]
-				}
-			}
-		},
-		"headingColumn": {
-			"nodeId": "headingColumn",
-			"label": "Heading column",
-			"styleControls": []
-		},
-		"leadColumn": {
-			"nodeId": "leadColumn",
-			"label": "Supporting text column",
-			"styleControls": []
-		},
-		"heading": {
-			"nodeId": "heading",
-			"label": "Heading",
-			"styleControls": [
-				"textStyle",
-				"color",
-				"maxWidth"
-			]
-		},
-		"lead": {
-			"nodeId": "lead",
-			"label": "Supporting text",
-			"styleControls": [
-				"textStyle",
-				"color",
-				"maxWidth"
-			]
-		},
-		"filters": {
-			"nodeId": "filters",
-			"label": "Day filter",
-			"styleControls": [
-				"gap"
-			]
-		},
-		"eyebrow": {
-			"nodeId": "eyebrow",
-			"label": "Eyebrow",
-			"styleControls": [
-				"textStyle",
-				"color"
-			]
-		},
-		"body": {
-			"nodeId": "md-body",
-			"label": "Days and action",
-			"styleControls": [
-				"rowGap"
-			]
-		},
-		"day": {
-			"nodeId": "day",
-			"label": "Day headings",
-			"styleControls": [
-				"textStyle",
-				"color",
-				"paddingBlock",
-				"paddingInline"
-			]
-		},
-		"item": {
-			"nodeId": "item",
-			"label": "Items",
-			"styleControls": [
-				"paddingBlock",
-				"paddingInline",
-				"minHeight"
-			]
-		},
-		"session": {
-			"nodeId": "session",
-			"label": "Sessions",
-			"styleControls": [
-				"rowGap",
-				"paddingBlock"
-			]
-		},
-		"time": {
-			"nodeId": "time",
-			"label": "Times",
-			"styleControls": [
-				"textStyle",
-				"color"
-			]
-		},
-		"length": {
-			"nodeId": "length",
-			"label": "Lengths",
-			"styleControls": [
-				"textStyle",
-				"color"
-			]
-		},
-		"label": {
-			"nodeId": "label",
-			"label": "Labels",
-			"styleControls": [
-				"textStyle",
-				"color"
-			]
-		},
-		"title": {
-			"nodeId": "title",
-			"label": "Item titles",
-			"styleControls": [
-				"textStyle",
-				"color",
-				"maxWidth"
-			]
-		},
-		"people": {
-			"nodeId": "people",
-			"label": "People",
-			"styleControls": [
-				"textStyle",
-				"color"
-			]
-		},
-		"action": {
-			"nodeId": "action",
-			"label": "Action",
-			"styleControls": [
-				"textStyle",
-				"fontSize",
-				"fontWeight",
-				"letterSpacing",
-				"textTransform",
-				"color",
-				"background",
-				"border",
-				"radius",
-				"shadow",
-				"paddingBlock",
-				"paddingInline",
-				"minHeight"
-			]
-		},
-		"panel": {
-			"nodeId": "panel",
-			"label": "Day panels",
-			"styleControls": [
-				"background",
-				"border",
-				"radius"
-			]
-		},
-		"place": {
-			"nodeId": "place",
-			"label": "Places",
-			"styleControls": [
-				"textStyle",
-				"color"
-			]
-		},
-		"details": {
-			"nodeId": "details",
-			"label": "Details",
-			"styleControls": [
-				"textStyle",
-				"color",
-				"maxWidth"
-			]
-		},
-		"photoFrame": {
-			"nodeId": "photoFrame",
-			"label": "Picture frame",
-			"styleControls": [
-				"aspectRatio"
-			]
-		},
-		"picture": {
-			"nodeId": "picture",
-			"label": "Picture",
-			"styleControls": [
-				"objectPosition",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
-			]
-		}
-	},
-	"handles": [
-		{
-			"kind": "split",
-			"label": "Heading and supporting text",
-			"part": "introColumns",
-			"variable": "headingShare",
-			"between": [
-				"headingColumn",
-				"leadColumn"
-			],
-			"of": 12,
-			"sizing": "space"
-		}
-	],
-	"variantAxes": {
-		"tone": {
-			"label": "Tone",
-			"prop": "variant_tone",
-			"default": "default",
-			"options": {
-				"default": {
-					"label": "Default"
-				},
-				"muted": {
-					"label": "Soft background"
-				},
-				"inverse": {
-					"label": "Dark"
-				},
-				"opening": {
-					"label": "Page opening"
-				}
-			}
-		},
-		"layout": {
-			"label": "Layout",
-			"prop": "variant_layout",
-			"default": "list",
-			"options": {
-				"list": {
-					"label": "One day under another"
-				},
-				"days": {
-					"label": "Days side by side"
-				},
-				"book": {
-					"label": "Picture book, large times"
-				}
-			}
-		}
-	},
-	"examples": [
-		{
-			"description": "A short evening course timetable",
-			"props": {
-				"heading": "Term timetable",
-				"lead": "Classes run for six weeks.",
-				"items": [
-					{
-						"id": "a",
-						"day": "Tuesdays",
-						"time": "18:00–19:00",
-						"title": "Beginners",
-						"details": "No experience needed.",
-						"place": "Studio 2"
-					},
-					{
-						"id": "b",
-						"day": "Tuesdays",
-						"time": "19:15–20:15",
-						"title": "Improvers",
-						"details": "",
-						"place": "Studio 2"
-					}
-				]
-			}
-		},
-		{
-			"description": "A conference's sessions: each with its track, room and length, its title linking to the session's page (set Layout to Days side by side for two days at a glance)",
-			"props": {
-				"eyebrow": "Programme",
-				"heading": "Two days at a glance",
-				"lead": "All times are local time at the venue.",
-				"items": [
-					{
-						"id": "a",
-						"day": "Thursday 18 March",
-						"time": "9:30",
-						"length": "45 minutes",
-						"label": "Community practice",
-						"title": "Opening keynote",
-						"link": {
-							"type": "none",
-							"target": ""
-						},
-						"people": "",
-						"details": "",
-						"place": "Main hall"
-					},
-					{
-						"id": "b",
-						"day": "Thursday 18 March",
-						"time": "11:15",
-						"length": "60 minutes",
-						"label": "Shared spaces",
-						"title": "Designing a public room",
-						"link": {
-							"type": "none",
-							"target": ""
-						},
-						"people": "",
-						"details": "",
-						"place": "Lecture room"
-					},
-					{
-						"id": "c",
-						"day": "Friday 19 March",
-						"time": "9:45",
-						"length": "60 minutes",
-						"label": "Shared spaces",
-						"title": "Keeping a venue accessible",
-						"link": {
-							"type": "none",
-							"target": ""
-						},
-						"people": "",
-						"details": "",
-						"place": "Lecture room"
-					}
-				]
-			}
-		}
-	],
-	"clippedPictures": [
-		"picture"
-	]
+  "componentId": "content.schedule",
+  "contractVersion": 1,
+  "name": "Schedule",
+  "description": "Group a programme by day, keep each session with its time and room, and offer a day filter. Put days alongside one another or choose a picture book for a tour of one day.",
+  "category": "content",
+  "tags": [
+    "schedule",
+    "agenda",
+    "itinerary",
+    "timeline",
+    "programme",
+    "program",
+    "running order",
+    "order of the day",
+    "event",
+    "conference",
+    "wedding",
+    "festival",
+    "workshop",
+    "times",
+    "sessions",
+    "tracks",
+    "two days",
+    "at a glance"
+  ],
+  "icon": "calendar-clock",
+  "properties": {
+    "eyebrow": {
+      "type": "string",
+      "label": "Eyebrow",
+      "default": "Programme",
+      "group": "Text",
+      "sampleDefault": true,
+      "maxLength": 100
+    },
+    "heading": {
+      "type": "string",
+      "label": "Heading",
+      "default": "Schedule",
+      "group": "Text"
+    },
+    "headingLevel": {
+      "type": "enum",
+      "label": "Heading level",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "Heading 1 (page title)"
+        },
+        {
+          "value": "h2",
+          "label": "Heading 2"
+        },
+        {
+          "value": "h3",
+          "label": "Heading 3"
+        },
+        {
+          "value": "h4",
+          "label": "Heading 4"
+        },
+        {
+          "value": "h5",
+          "label": "Heading 5"
+        },
+        {
+          "value": "h6",
+          "label": "Heading 6"
+        }
+      ],
+      "description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+      "group": "Text"
+    },
+    "lead": {
+      "type": "string",
+      "label": "Supporting text",
+      "default": "Doors open half an hour before the first session. Rooms are step-free and signed from the entrance.",
+      "multiline": true,
+      "group": "Text",
+      "sampleDefault": true
+    },
+    "items": {
+      "type": "list",
+      "label": "Items",
+      "itemLabel": "Item",
+      "fields": {
+        "day": {
+          "type": "string",
+          "label": "Day",
+          "default": "",
+          "description": "Each run of items in a row with the same day is listed under it as a heading, in the order the items are in. Items without one are listed without a heading. A date and time written out here, with the time left empty or the same, gives the heading its date and the row its time of day."
+        },
+        "time": {
+          "type": "string",
+          "label": "Time or time range",
+          "default": "9:30",
+          "description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening. A list connected to dated entries needs only the day: a date and time in it (\"March 18, 2027 at 9:30 AM\") is shown as the day's heading and the time of day. Leave it empty to show none.",
+          "sampleDefault": true
+        },
+        "length": {
+          "type": "string",
+          "label": "Length",
+          "default": "",
+          "description": "How long it runs, such as 45 minutes. Shown under the time. Leave it empty to show none.",
+          "maxLength": 64
+        },
+        "label": {
+          "type": "string",
+          "label": "Label",
+          "default": "",
+          "description": "A short label above the title, such as the track or the kind of session. Words, never a colour alone.",
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "label": "Title",
+          "default": "Session title",
+          "required": true,
+          "sampleDefault": true
+        },
+        "link": {
+          "type": "link",
+          "label": "Link",
+          "default": {
+            "type": "none",
+            "target": ""
+          },
+          "description": "The item's own page, such as a session's. The title becomes the link."
+        },
+        "people": {
+          "type": "string",
+          "label": "People",
+          "default": "",
+          "description": "Who leads it, such as the speakers' names. Leave it empty to show none."
+        },
+        "details": {
+          "type": "string",
+          "label": "Details",
+          "default": "",
+          "multiline": true
+        },
+        "place": {
+          "type": "string",
+          "label": "Place",
+          "default": "",
+          "description": "Where it happens, such as a room or a stage. Leave it empty to show none."
+        },
+        "image": {
+          "type": "image",
+          "label": "Picture",
+          "default": {
+            "assetId": null,
+            "alt": ""
+          },
+          "description": "Shown in the Picture book layout only, beside the item. Without one its words take the whole width."
+        }
+      },
+      "default": [
+        {
+          "id": "item-1",
+          "day": "Saturday 13 March",
+          "time": "9:30",
+          "title": "Welcome and registration",
+          "details": "Collect your badge and programme. Tea and coffee are available.",
+          "place": "Main hall"
+        },
+        {
+          "id": "item-2",
+          "day": "Saturday 13 March",
+          "time": "10:15–11:15",
+          "title": "Opening talk",
+          "details": "An introduction to the day, followed by questions from the room.",
+          "place": "Main hall"
+        },
+        {
+          "id": "item-3",
+          "day": "Saturday 13 March",
+          "time": "11:30–12:30",
+          "title": "Small group workshops",
+          "details": "Choose one workshop when you arrive.",
+          "place": "Rooms 1 to 3"
+        },
+        {
+          "id": "item-4",
+          "day": "Saturday 13 March",
+          "time": "12:30",
+          "title": "Lunch",
+          "details": "",
+          "place": "Garden room"
+        },
+        {
+          "id": "item-5",
+          "day": "Sunday 14 March",
+          "time": "10:00",
+          "title": "Open conversation",
+          "details": "A relaxed session with no set agenda. Bring a question.",
+          "place": "Main hall"
+        },
+        {
+          "id": "item-6",
+          "day": "Sunday 14 March",
+          "time": "11:30",
+          "title": "Close and next steps",
+          "details": "",
+          "place": "Main hall"
+        }
+      ],
+      "max": 80,
+      "titleField": "title",
+      "sampleDefault": true
+    },
+    "filterDays": {
+      "type": "boolean",
+      "label": "Filter by day",
+      "default": false,
+      "description": "Offer a day at a time when there are at least two named days. All shows the complete schedule, including sessions without a day.",
+      "group": "Schedule"
+    },
+    "allDaysLabel": {
+      "type": "string",
+      "label": "All days label",
+      "default": "",
+      "description": "Leave empty for the site’s translation of “All”.",
+      "maxLength": 48,
+      "rules": [
+        {
+          "effect": "show",
+          "when": {
+            "prop": "filterDays",
+            "equals": true
+          }
+        }
+      ],
+      "group": "Schedule"
+    },
+    "alternatePictures": {
+      "type": "boolean",
+      "label": "Alternate pictures",
+      "default": true,
+      "description": "Switch the picture to the opposite side on every other row of the book on wide screens.",
+      "rules": [
+        {
+          "effect": "show",
+          "when": {
+            "axis": "layout",
+            "equals": "book"
+          }
+        }
+      ],
+      "group": "Schedule"
+    },
+    "actionLabel": {
+      "type": "string",
+      "label": "Action label",
+      "default": "",
+      "group": "Action",
+      "maxLength": 72,
+      "description": "Add a label and destination to show the button below the programme."
+    },
+    "actionLink": {
+      "type": "link",
+      "label": "Action link",
+      "default": {
+        "type": "none",
+        "target": ""
+      },
+      "group": "Action"
+    }
+  },
+  "copyFields": [
+    "eyebrow",
+    "heading",
+    "lead",
+    "items.time",
+    "items.length",
+    "items.label",
+    "items.title",
+    "items.people",
+    "items.details",
+    "items.place",
+    "actionLabel"
+  ],
+  "shownWhen": {
+    "actionLabel": {
+      "parts": [
+        [
+          "root",
+          "container",
+          "body",
+          "action"
+        ]
+      ]
+    }
+  },
+  "outline": {
+    "root": {
+      "kind": "element",
+      "id": "root",
+      "tag": "section",
+      "children": [
+        {
+          "kind": "element",
+          "id": "container",
+          "tag": "div",
+          "children": [
+            {
+              "kind": "element",
+              "id": "intro",
+              "tag": "div",
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "eyebrow",
+                  "tag": "p",
+                  "text": {
+                    "$prop": "eyebrow"
+                  },
+                  "when": {
+                    "$prop": "eyebrow"
+                  }
+                },
+                {
+                  "kind": "element",
+                  "id": "introColumns",
+                  "tag": "div",
+                  "children": [
+                    {
+                      "kind": "element",
+                      "id": "headingColumn",
+                      "tag": "div",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "id": "heading",
+                          "tag": {
+                            "$prop": "headingLevel"
+                          },
+                          "text": {
+                            "$prop": "heading"
+                          },
+                          "when": {
+                            "$prop": "heading"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "id": "leadColumn",
+                      "tag": "div",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "id": "lead",
+                          "tag": "p",
+                          "text": {
+                            "$prop": "lead"
+                          },
+                          "when": {
+                            "$prop": "lead"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "id": "md-body",
+              "tag": "div",
+              "children": [
+                {
+                  "kind": "element",
+                  "id": "panel",
+                  "tag": "div",
+                  "when": {
+                    "$prop": "items"
+                  },
+                  "children": [
+                    {
+                      "kind": "element",
+                      "id": "md-items",
+                      "tag": "ol",
+                      "children": [
+                        {
+                          "kind": "repeat",
+                          "id": "md-item",
+                          "list": "items",
+                          "children": [
+                            {
+                              "kind": "element",
+                              "id": "item",
+                              "tag": "li",
+                              "children": [
+                                {
+                                  "kind": "text",
+                                  "id": "day",
+                                  "tag": "p",
+                                  "text": {
+                                    "$item": "day"
+                                  },
+                                  "when": {
+                                    "$item": "day"
+                                  }
+                                },
+                                {
+                                  "kind": "element",
+                                  "id": "time",
+                                  "tag": "p",
+                                  "children": [
+                                    {
+                                      "kind": "text",
+                                      "id": "md-time",
+                                      "tag": "span",
+                                      "text": {
+                                        "$item": "time"
+                                      },
+                                      "when": {
+                                        "$item": "time"
+                                      }
+                                    },
+                                    {
+                                      "kind": "text",
+                                      "id": "length",
+                                      "tag": "span",
+                                      "text": {
+                                        "$item": "length"
+                                      },
+                                      "when": {
+                                        "$item": "length"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "text",
+                                  "id": "place",
+                                  "tag": "p",
+                                  "text": {
+                                    "$item": "place"
+                                  },
+                                  "when": {
+                                    "$item": "place"
+                                  }
+                                },
+                                {
+                                  "kind": "element",
+                                  "id": "session",
+                                  "tag": "div",
+                                  "children": [
+                                    {
+                                      "kind": "text",
+                                      "id": "label",
+                                      "tag": "p",
+                                      "text": {
+                                        "$item": "label"
+                                      },
+                                      "when": {
+                                        "$item": "label"
+                                      }
+                                    },
+                                    {
+                                      "kind": "element",
+                                      "id": "title",
+                                      "tag": "div",
+                                      "when": {
+                                        "$item": "title"
+                                      },
+                                      "link": {
+                                        "$item": "link"
+                                      },
+                                      "children": [
+                                        {
+                                          "kind": "text",
+                                          "id": "md-title",
+                                          "tag": "h3",
+                                          "text": {
+                                            "$item": "title"
+                                          },
+                                          "when": {
+                                            "$prop": "heading"
+                                          },
+                                          "itemHeading": true
+                                        },
+                                        {
+                                          "kind": "text",
+                                          "id": "md-title-untitled",
+                                          "tag": {
+                                            "$prop": "headingLevel"
+                                          },
+                                          "text": {
+                                            "$item": "title"
+                                          },
+                                          "unless": {
+                                            "$prop": "heading"
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "text",
+                                      "id": "people",
+                                      "tag": "p",
+                                      "text": {
+                                        "$item": "people"
+                                      },
+                                      "when": {
+                                        "$item": "people"
+                                      }
+                                    },
+                                    {
+                                      "kind": "text",
+                                      "id": "details",
+                                      "tag": "p",
+                                      "text": {
+                                        "$item": "details"
+                                      },
+                                      "when": {
+                                        "$item": "details"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "link",
+                  "id": "action",
+                  "link": {
+                    "$prop": "actionLink"
+                  },
+                  "label": {
+                    "$prop": "actionLabel"
+                  },
+                  "appearance": "primary",
+                  "when": {
+                    "$prop": "actionLabel"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "parts": {
+    "root": {
+      "nodeId": "root",
+      "label": "Section",
+      "styleControls": [
+        "paddingBlock",
+        "background",
+        "minHeight"
+      ]
+    },
+    "container": {
+      "nodeId": "container",
+      "label": "Container",
+      "styleControls": [
+        "maxWidth",
+        "gap"
+      ],
+      "variables": {
+        "pictureShare": {
+          "css": "--schedule-picture-share",
+          "kind": "number",
+          "label": "Picture width",
+          "description": "In the Picture book layout, how many of twelve columns each picture takes beside its time and text, from tablet up; the text takes the rest.",
+          "min": 5,
+          "max": 8,
+          "step": 1,
+          "default": 7,
+          "presets": [
+            {
+              "value": 5,
+              "label": "Wide text"
+            },
+            {
+              "value": 6,
+              "label": "Equal"
+            },
+            {
+              "value": 7,
+              "label": "Wide picture"
+            }
+          ]
+        }
+      }
+    },
+    "intro": {
+      "nodeId": "intro",
+      "label": "Intro",
+      "styleControls": [
+        "maxWidth",
+        "gap"
+      ]
+    },
+    "introColumns": {
+      "nodeId": "introColumns",
+      "label": "Heading and supporting text",
+      "styleControls": [],
+      "variables": {
+        "headingShare": {
+          "css": "--schedule-heading-share",
+          "kind": "number",
+          "label": "Heading width",
+          "description": "In the Picture book layout, how many of twelve columns the heading takes beside the supporting text on a desktop; the supporting text takes the rest.",
+          "min": 5,
+          "max": 8,
+          "step": 1,
+          "default": 7,
+          "presets": [
+            {
+              "value": 5,
+              "label": "Wide supporting text"
+            },
+            {
+              "value": 6,
+              "label": "Equal"
+            },
+            {
+              "value": 7,
+              "label": "Wide heading"
+            }
+          ]
+        }
+      }
+    },
+    "headingColumn": {
+      "nodeId": "headingColumn",
+      "label": "Heading column",
+      "styleControls": []
+    },
+    "leadColumn": {
+      "nodeId": "leadColumn",
+      "label": "Supporting text column",
+      "styleControls": []
+    },
+    "heading": {
+      "nodeId": "heading",
+      "label": "Heading",
+      "styleControls": [
+        "textStyle",
+        "color",
+        "maxWidth"
+      ]
+    },
+    "lead": {
+      "nodeId": "lead",
+      "label": "Supporting text",
+      "styleControls": [
+        "textStyle",
+        "color",
+        "maxWidth"
+      ]
+    },
+    "filters": {
+      "nodeId": "filters",
+      "label": "Day filter",
+      "styleControls": [
+        "gap"
+      ]
+    },
+    "eyebrow": {
+      "nodeId": "eyebrow",
+      "label": "Eyebrow",
+      "styleControls": [
+        "textStyle",
+        "color"
+      ]
+    },
+    "body": {
+      "nodeId": "md-body",
+      "label": "Days and action",
+      "styleControls": [
+        "rowGap"
+      ]
+    },
+    "day": {
+      "nodeId": "day",
+      "label": "Day headings",
+      "styleControls": [
+        "textStyle",
+        "color",
+        "paddingBlock",
+        "paddingInline"
+      ]
+    },
+    "item": {
+      "nodeId": "item",
+      "label": "Items",
+      "styleControls": [
+        "paddingBlock",
+        "paddingInline",
+        "minHeight"
+      ]
+    },
+    "session": {
+      "nodeId": "session",
+      "label": "Sessions",
+      "styleControls": [
+        "rowGap",
+        "paddingBlock"
+      ]
+    },
+    "time": {
+      "nodeId": "time",
+      "label": "Times",
+      "styleControls": [
+        "textStyle",
+        "color"
+      ]
+    },
+    "length": {
+      "nodeId": "length",
+      "label": "Lengths",
+      "styleControls": [
+        "textStyle",
+        "color"
+      ]
+    },
+    "label": {
+      "nodeId": "label",
+      "label": "Labels",
+      "styleControls": [
+        "textStyle",
+        "color"
+      ]
+    },
+    "title": {
+      "nodeId": "title",
+      "label": "Item titles",
+      "styleControls": [
+        "textStyle",
+        "color",
+        "maxWidth"
+      ]
+    },
+    "people": {
+      "nodeId": "people",
+      "label": "People",
+      "styleControls": [
+        "textStyle",
+        "color"
+      ]
+    },
+    "action": {
+      "nodeId": "action",
+      "label": "Action",
+      "styleControls": [
+        "textStyle",
+        "fontSize",
+        "fontWeight",
+        "letterSpacing",
+        "textTransform",
+        "color",
+        "background",
+        "border",
+        "radius",
+        "shadow",
+        "paddingBlock",
+        "paddingInline",
+        "minHeight"
+      ]
+    },
+    "panel": {
+      "nodeId": "panel",
+      "label": "Day panels",
+      "styleControls": [
+        "background",
+        "border",
+        "radius"
+      ]
+    },
+    "place": {
+      "nodeId": "place",
+      "label": "Places",
+      "styleControls": [
+        "textStyle",
+        "color"
+      ]
+    },
+    "details": {
+      "nodeId": "details",
+      "label": "Details",
+      "styleControls": [
+        "textStyle",
+        "color",
+        "maxWidth"
+      ]
+    },
+    "photoFrame": {
+      "nodeId": "photoFrame",
+      "label": "Picture frame",
+      "styleControls": [
+        "aspectRatio"
+      ]
+    },
+    "picture": {
+      "nodeId": "picture",
+      "label": "Picture",
+      "styleControls": [
+        "objectPosition",
+        "scale",
+        "transition",
+        "transitionDuration",
+        "transitionEasing"
+      ]
+    }
+  },
+  "handles": [
+    {
+      "kind": "split",
+      "label": "Heading and supporting text",
+      "part": "introColumns",
+      "variable": "headingShare",
+      "between": [
+        "headingColumn",
+        "leadColumn"
+      ],
+      "of": 12,
+      "sizing": "space"
+    }
+  ],
+  "variantAxes": {
+    "tone": {
+      "label": "Tone",
+      "prop": "variant_tone",
+      "default": "default",
+      "options": {
+        "default": {
+          "label": "Default"
+        },
+        "muted": {
+          "label": "Soft background"
+        },
+        "inverse": {
+          "label": "Dark"
+        },
+        "opening": {
+          "label": "Page opening"
+        }
+      }
+    },
+    "layout": {
+      "label": "Layout",
+      "prop": "variant_layout",
+      "default": "list",
+      "options": {
+        "list": {
+          "label": "One day under another"
+        },
+        "days": {
+          "label": "Days side by side"
+        },
+        "book": {
+          "label": "Picture book, large times"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "description": "A short evening course timetable",
+      "props": {
+        "heading": "Term timetable",
+        "lead": "Classes run for six weeks.",
+        "items": [
+          {
+            "id": "a",
+            "day": "Tuesdays",
+            "time": "18:00–19:00",
+            "title": "Beginners",
+            "details": "No experience needed.",
+            "place": "Studio 2"
+          },
+          {
+            "id": "b",
+            "day": "Tuesdays",
+            "time": "19:15–20:15",
+            "title": "Improvers",
+            "details": "",
+            "place": "Studio 2"
+          }
+        ]
+      }
+    },
+    {
+      "description": "A conference's sessions: each with its track, room and length, its title linking to the session's page (set Layout to Days side by side for two days at a glance)",
+      "props": {
+        "eyebrow": "Programme",
+        "heading": "Two days at a glance",
+        "lead": "All times are local time at the venue.",
+        "items": [
+          {
+            "id": "a",
+            "day": "Thursday 18 March",
+            "time": "9:30",
+            "length": "45 minutes",
+            "label": "Community practice",
+            "title": "Opening keynote",
+            "link": {
+              "type": "none",
+              "target": ""
+            },
+            "people": "",
+            "details": "",
+            "place": "Main hall"
+          },
+          {
+            "id": "b",
+            "day": "Thursday 18 March",
+            "time": "11:15",
+            "length": "60 minutes",
+            "label": "Shared spaces",
+            "title": "Designing a public room",
+            "link": {
+              "type": "none",
+              "target": ""
+            },
+            "people": "",
+            "details": "",
+            "place": "Lecture room"
+          },
+          {
+            "id": "c",
+            "day": "Friday 19 March",
+            "time": "9:45",
+            "length": "60 minutes",
+            "label": "Shared spaces",
+            "title": "Keeping a venue accessible",
+            "link": {
+              "type": "none",
+              "target": ""
+            },
+            "people": "",
+            "details": "",
+            "place": "Lecture room"
+          }
+        ]
+      }
+    }
+  ],
+  "clippedPictures": [
+    "picture"
+  ]
 }

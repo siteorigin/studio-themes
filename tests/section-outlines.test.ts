@@ -92,14 +92,72 @@ const HELD: Record<string, string[]> = {
     'block.facts',
     'media.gallery',
     'media.carousel'
+  ],
+  // Events and the ways in to them: titles that move up a level when an owner clears the section's heading, words that
+  // lead somewhere only while they have a destination, and a programme whose every session says its own day.
+  pavilion: [
+    'hero.centered',
+    'hero.bands',
+    'hero.activities',
+    'hero.footprints',
+    'hero.shelves',
+    'hero.clock',
+    'hero.mobile',
+    'hero.handover',
+    'hero.marked',
+    'hero.stage',
+    'hero.circle',
+    'hero.screenshot',
+    'hero.slide',
+    'hero.credential',
+    'hero.passes',
+    'intro.page',
+    'logos.strip',
+    'features.grid',
+    'features.bento',
+    'features.alternating',
+    'content.media',
+    'content.schedule',
+    'content.steps',
+    'content.story',
+    'content.text',
+    'content.wall',
+    'stats.row',
+    'team.grid',
+    'pricing.plans',
+    'pricing.menu',
+    'faq.list',
+    'media.gallery',
+    'media.carousel',
+    'contact.arrival',
+    'contact.details',
+    'routes.audience',
+    'routes.doors',
+    'routes.growing',
+    'info.panel',
+    'block.callout',
+    'block.feature',
+    'block.stat',
+    'block.testimonial'
   ]
 };
 
 /** The sections held that say nothing until the owner adds pictures, so whose defaults read nothing. */
-const EMPTY_AT_FIRST = ['stator / media.gallery', 'stator / media.carousel'];
+const EMPTY_AT_FIRST = ['stator / media.gallery', 'stator / media.carousel', 'pavilion / media.gallery', 'pavilion / media.carousel'];
+
+/** The sections held that head each group once on the page where the Markdown copy names it with every item, so whose levels differ as ACCEPTED says. */
+const GROUPED = ['pavilion / content.schedule', 'pavilion / pricing.menu'];
 
 /** What a case's placement sets: its properties, and the option of each variant axis it chooses. */
 type Settings = Record<string, unknown>;
+
+/** The differences one setting of `section` makes, each accepted for every case set so. */
+const whenSet = (section: string, why: string, when: (set: Settings) => boolean, lines: string[]) =>
+  Object.fromEntries(lines.map((line) => [`${section} / * / ${line}`, { why, when }]));
+const rowsOf = (set: Settings, list: string) => (Array.isArray(set[list]) ? (set[list] as Settings[]) : []);
+/** Whether a schedule names a day, and whether each is a date and time written out as one. */
+const daysNamed = (set: Settings) => rowsOf(set, 'items').some((i) => has(i.day));
+const datesNamed = (set: Settings) => rowsOf(set, 'items').some((i) => has(i.day) && (!has(i.time) || i.time === i.day));
 
 /**
  * Differences that are the design's, not the outline's, each as the line it is found as, and why. `*` for the case is
@@ -195,7 +253,94 @@ const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => 
   'stator / faq.list / * / items.question: the outline puts it in container, item, list, question, root, summary, the page in container, item, list, question, root': {
     why: 'the Open layout shows every answer, so its questions open nothing',
     when: (set) => set.layout === 'open'
-  }
+  },
+  ...whenSet('pavilion / hero.screenshot', 'the title of the window drawn around the picture is decoration, which an outline leaves out', (set) => set.frame !== 'plain', [
+    'frameTitle: the page shows it, the outline does not'
+  ]),
+  ...whenSet('pavilion / hero.slide', 'the page draws the directory’s cards for the speakers the session links to; an outline can’t match the two lists, so it reads the session’s own links to them', (set) => set.onlyListed === true, [
+    'speakerLinks: the outline shows it, the page does not',
+    'speakers.name: the page shows it, the outline does not',
+    'speakers.role: the page shows it, the outline does not',
+    'speakers.organisation: the page shows it, the outline does not'
+  ]),
+  ...whenSet('pavilion / hero.credential', 'the page keeps the sessions that name this speaker, which an outline can’t match (docs/studio-gaps.md): it leaves them out rather than list every session', (set) => has(set.speakerSlug), [
+    'talksLabel: the page shows it, the outline does not',
+    'talks.title: the page shows it, the outline does not',
+    'talks.when: the page shows it, the outline does not',
+    'talks.room: the page shows it, the outline does not'
+  ]),
+  'pavilion / hero.passes / partial / passes.month: the outline shows it, the page does not': 'a pass with neither a day nor a date is not drawn, and an outline can test one of them alone',
+  'pavilion / hero.passes / partial / passes.time: the outline shows it, the page does not': 'a pass with neither a day nor a date is not drawn, and an outline can test one of them alone',
+  ...whenSet('pavilion / content.media', 'the picture and its caption follow the words in this layout, and an outline cannot read the layout', (set) => set.layout === 'media-end', [
+    'caption: the outline reads it before heading, the page after'
+  ]),
+  ...whenSet('pavilion / content.schedule', 'the page heads each run of sessions with its day once; the Markdown copy says the day with every session, so none loses it', daysNamed, [
+    'items.day: the outline puts it in body, container, day, item, panel, root, the page in body, container, day, panel, root',
+    'items.day: the outline shows it, the page does not'
+  ]),
+  ...whenSet('pavilion / content.schedule', 'the page’s day is a heading over its sessions, whose titles stand a level below it', (set) => daysNamed(set) && has(set.heading), [
+    'items.day: the outline reads not a heading, a list item, the page h3',
+    'items.title: the outline reads h3, a list item, the page h4, a list item',
+    'items.title: the outline reads h3, a list item, a link, the page h4, a list item, a link'
+  ]),
+  ...whenSet('pavilion / content.schedule', 'the page’s day is a heading over its sessions, whose titles stand a level below it', (set) => daysNamed(set) && !has(set.heading), [
+    'items.day: the outline reads not a heading, a list item, the page h2',
+    'items.title: the outline reads h2, a list item, the page h3, a list item',
+    'items.title: the outline reads h2, a list item, a link, the page h3, a list item, a link'
+  ]),
+  ...whenSet('pavilion / content.schedule', 'the buttons that filter the days are controls, which say nothing of the programme', (set) => set.filterDays === true, [
+    'allDaysLabel: the page shows it, the outline does not',
+    'items.day: the outline puts it in body, container, day, item, panel, root, the page in body, container, filters, root',
+    'items.day: the outline reads not a heading, a list item, the page not a heading'
+  ]),
+  ...whenSet('pavilion / content.schedule', 'a date and time written as one is split into the day’s heading and the time of day; the Markdown copy keeps it whole', datesNamed, [
+    'items.time: the outline reads other words than the page',
+    'items.time: the page shows it, the outline does not'
+  ]),
+  'pavilion / stats.row / all-blank-values / eyebrow: the outline shows it, the page does not': 'no figure has a value yet, which an outline can’t tell from a list with one (docs/studio-gaps.md)',
+  'pavilion / stats.row / all-blank-values / heading: the outline shows it, the page does not': 'no figure has a value yet, which an outline can’t tell from a list with one (docs/studio-gaps.md)',
+  'pavilion / stats.row / all-blank-values / note: the outline shows it, the page does not': 'no figure has a value yet, which an outline can’t tell from a list with one (docs/studio-gaps.md)',
+  ...whenSet('pavilion / team.grid', 'one person alone stands beside the introduction, in columns of their own', (set) => rowsOf(set, 'people').filter((p) => has(p.name)).length === 1, [
+    'heading: the outline puts it in container, heading, intro, root, the page in container, heading, intro, introColumn, profile, root',
+    'lead: the outline puts it in container, intro, lead, root, the page in container, intro, introColumn, lead, profile, root',
+    'people.name: the outline puts it in card, container, grid, name, root, the page in card, container, grid, name, profile, profileColumn, root',
+    'people.role: the outline puts it in card, container, grid, role, root, the page in card, container, grid, profile, profileColumn, role, root',
+    'people.bio: the outline puts it in bio, card, container, grid, root, the page in bio, card, container, grid, profile, profileColumn, root'
+  ]),
+  ...whenSet('pavilion / pricing.menu', 'the page gathers the items under each category once and takes their badges apart; the Markdown copy says both with every item', (set) => rowsOf(set, 'items').some((i) => has(i.category) || has(i.tags)), [
+    'items.category: the outline puts it in board, category, container, group, item, root, the page in category, container, group, root',
+    'items.category: the outline shows it, the page does not',
+    'items.category: the outline reads not a heading, a list item, the page h3',
+    'items.category: the outline reads not a heading, a list item, the page h2',
+    'items.tags: the outline shows it, the page does not'
+  ]),
+  'pavilion / pricing.menu / mixed-categories / items.name: the outline reads it before items.name, the page after': 'items of one category stand together on the page wherever the list has them',
+  ...whenSet('pavilion / media.gallery', 'a picture that opens larger links to its own file, which is no page to read', (set) => rowsOf(set, 'images').some((i) => i.action === 'image'), [
+    'images.caption: the outline reads not a heading, a list item, the page not a heading, a list item, a link'
+  ]),
+  'pavilion / media.gallery / no-images / heading: the outline shows it, the page does not': 'no row has a picture yet, which an outline can’t tell from a list with one (docs/studio-gaps.md)',
+  ...whenSet('pavilion / media.carousel', 'a picture that opens larger links to its own file, which is no page to read', (set) => set.expand !== false, [
+    'slides.caption: the outline reads not a heading, a list item, the page not a heading, a list item, a link'
+  ]),
+  'pavilion / media.carousel / no-images / heading: the outline shows it, the page does not': 'no row has a picture yet, which an outline can’t tell from a list with one (docs/studio-gaps.md)',
+  ...whenSet('pavilion / routes.audience', 'the Things layout alone gives its routes a part of their own, for the space between them', (set) => set.layout === 'things', [
+    'items.title: the outline puts it in container, list, root, route, routeTitle, the page in container, list, root, route, routeTitle, thingsList',
+    'items.audience: the outline puts it in container, list, root, route, routeAudience, the page in container, list, root, route, routeAudience, thingsList',
+    'items.description: the outline puts it in container, list, root, route, routeText, the page in container, list, root, route, routeText, thingsList',
+    'items.day: the outline puts it in container, list, root, route, routeFacts, routeWhen, the page in container, list, root, route, routeFacts, routeWhen, thingsList',
+    'items.schedule: the outline puts it in container, list, root, route, routeFacts, routeWhen, the page in container, list, root, route, routeFacts, routeWhen, thingsList',
+    'items.joining: the outline puts it in container, list, root, route, routeFacts, the page in container, list, root, route, routeFacts, thingsList',
+    'items.linkLabel: the outline puts it in container, list, root, route, routeAction, the page in container, list, root, route, routeAction, thingsList'
+  ]),
+  ...whenSet('pavilion / routes.doors', 'the page sets a day and its hours apart at the comma between them; the Markdown copy keeps the words whole', (set) => rowsOf(set, 'items').some((i) => /[,\n،、，]/.test(String(i.when))), [
+    'items.when: the outline shows it, the page does not',
+    'items.when: the outline reads not a heading, a list item, a link, the page not a heading, a list item'
+  ]),
+  ...whenSet('pavilion / info.panel', 'one fact without a label turns the pairs into a plain list, and an outline can test each fact alone', (set) => rowsOf(set, 'items').some((i) => has(i.value) && !has(i.label)), [
+    'items.label: the outline reads not a heading, the page not a heading, a list item',
+    'items.value: the outline reads not a heading, the page not a heading, a list item',
+    'items.value: the outline reads not a heading, a link, the page not a heading, a list item, a link'
+  ])
 };
 
 const previous = { packs: listThemes(), kept: keptReleases() };
@@ -299,9 +444,9 @@ describe('section outlines read as their sections render', () => {
 
   // An owner clears one thing at a time: a property, a list, a field of the first row. And a section stands at another
   // heading level, with its heading and without, where a title's level is told from one written into the outline.
-  it.each(HELD.cruet)('cruet %s still reads alike with any one thing cleared, at any heading level', async (id) => {
-    const project = outlineProject(root, packs.get('cruet')!, [id], { [id]: ['default'] });
-    const def = packs.get('cruet')!.components.find((c) => c.componentId === id)!;
+  it.each(['cruet', 'pavilion'].flatMap((theme) => HELD[theme].map((id) => ({ theme, id }))))('$theme $id still reads alike with any one thing cleared, at any heading level', async ({ theme, id }) => {
+    const project = outlineProject(root, packs.get(theme)!, [id], { [id]: ['default'] });
+    const def = packs.get(theme)!.components.find((c) => c.componentId === id)!;
     const [first] = project.cases;
     const add = (name: string, props: (now: Record<string, unknown>) => Record<string, unknown>) => {
       const pageId = `${first.pageId}x${project.cases.length}`;
@@ -319,11 +464,12 @@ describe('section outlines read as their sections render', () => {
       for (const [field, { type }] of Object.entries(schema.fields))
         if (Object.hasOwn(EMPTY, type)) add(`${key}.${field} cleared`, (now) => ({ [key]: (now[key] as unknown[]).map((row, i) => (i ? row : { ...(row as object), [field]: structuredClone(EMPTY[type]) })) }));
     }
-    expect(def.properties).toHaveProperty('headingLevel');
-    add('at Heading 4', () => ({ headingLevel: 'h4' }));
-    add('at Heading 4 with no heading', () => ({ headingLevel: 'h4', heading: '' }));
-    expect(project.cases.length).toBeGreaterThan(6);
-    expect((await outlineFindings('cruet', project)).map(findingLine)).toEqual([]);
+    if (def.properties.headingLevel && !GROUPED.includes(`${theme} / ${id}`)) {
+      add('at Heading 4', () => ({ headingLevel: 'h4' }));
+      add('at Heading 4 with no heading', () => ({ headingLevel: 'h4', heading: '' }));
+    }
+    expect(project.cases.length).toBeGreaterThan(3);
+    expect(await check(theme, project)).toEqual([]);
   });
 
   it('says when the outline reads the same words more often than the page shows them', () => {

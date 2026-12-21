@@ -190,12 +190,12 @@ describe("Pavilion's Charity kit", () => {
     expect(facts(page(changed, after, garden.id))[0]).toEqual([AUDIENCE, '"Families with children under ten"']);
     expect(String(after.get('src/routes/programmes/+page.svelte'))).toContain('Families with children under ten');
 
-    // With no practical rows, who it is for still stands alone; with neither, the details are left out.
+    // With no practical rows, who it is for and where still stand alone; with none of them, the details are left out.
     const alone = applyOperations(changed, [{ type: 'entry.update', collectionId: programmes.settings.id, entryId: garden.id, values: { practical: [] } }]).state;
     const aloneHtml = page(alone, generateProject(alone), garden.id);
     expect(facts(aloneHtml)[0]).toEqual([AUDIENCE, '"Families with children under ten"']);
     expect(aloneHtml.split(AUDIENCE).length - 1).toBe(1);
-    const none = applyOperations(alone, [{ type: 'entry.update', collectionId: programmes.settings.id, entryId: garden.id, values: { audience: '' } }]).state;
+    const none = applyOperations(alone, [{ type: 'entry.update', collectionId: programmes.settings.id, entryId: garden.id, values: { audience: '', location: '' } }]).state;
     expect(errors(none)).toEqual([]);
     const noneHtml = page(none, generateProject(none), garden.id);
     expect(noneHtml).not.toContain(AUDIENCE);

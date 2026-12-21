@@ -28,7 +28,7 @@
 	} = $props();
 
 	const hasHead = $derived(has(eyebrow) || has(heading) || has(lead));
-	const groups = $derived((Array.isArray(items) ? items : []).filter((item) => has(item?.title) || has(item?.description) || (has(item?.linkLabel) && has(item?.link)) || so_editing));
+	const groups = $derived((Array.isArray(items) ? items : []).filter((item) => has(item?.label) || has(item?.title) || has(item?.description) || (has(item?.linkLabel) && has(item?.link)) || so_editing));
 	const shown = $derived(hasHead || groups.length > 0 || !!so_editing);
 	const groupHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 	/** How far the tree has grown over group `n`: 0 the acorn, 5 the oak. */
