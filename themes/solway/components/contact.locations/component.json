@@ -650,15 +650,60 @@
 															}
 														},
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "arrival",
-															"tag": "p",
-															"text": {
-																"$item": "arrival"
-															},
+															"tag": "div",
 															"when": {
 																"$item": "arrival"
-															}
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-arrival-if2",
+																	"tag": "div",
+																	"when": {
+																		"$item": "name"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-arrival-2",
+																			"tag": "p",
+																			"text": {
+																				"$item": "arrival"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "element",
+																	"id": "md-arrival-else2",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "name"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-arrival-if1",
+																			"tag": "div",
+																			"when": {
+																				"$item": "address"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-arrival-1",
+																					"tag": "p",
+																					"text": {
+																						"$item": "arrival"
+																					}
+																				}
+																			]
+																		}
+																	]
+																}
+															]
 														}
 													]
 												},
@@ -668,26 +713,116 @@
 													"tag": "div",
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "hours",
-															"tag": "p",
-															"text": {
-																"$item": "hours"
-															},
+															"tag": "div",
 															"when": {
 																"$item": "hours"
-															}
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-hours-if2",
+																	"tag": "div",
+																	"when": {
+																		"$item": "name"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-hours-2",
+																			"tag": "p",
+																			"text": {
+																				"$item": "hours"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "element",
+																	"id": "md-hours-else2",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "name"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-hours-if1",
+																			"tag": "div",
+																			"when": {
+																				"$item": "address"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-hours-1",
+																					"tag": "p",
+																					"text": {
+																						"$item": "hours"
+																					}
+																				}
+																			]
+																		}
+																	]
+																}
+															]
 														},
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "access",
-															"tag": "p",
-															"text": {
-																"$item": "access"
-															},
+															"tag": "div",
 															"when": {
 																"$item": "access"
-															}
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-access-if2",
+																	"tag": "div",
+																	"when": {
+																		"$item": "name"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-access-2",
+																			"tag": "p",
+																			"text": {
+																				"$item": "access"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "element",
+																	"id": "md-access-else2",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "name"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-access-if1",
+																			"tag": "div",
+																			"when": {
+																				"$item": "address"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-access-1",
+																					"tag": "p",
+																					"text": {
+																						"$item": "access"
+																					}
+																				}
+																			]
+																		}
+																	]
+																}
+															]
 														}
 													]
 												},
@@ -705,18 +840,72 @@
 															},
 															"children": [
 																{
-																	"kind": "link",
+																	"kind": "element",
 																	"id": "directions",
-																	"link": {
-																		"$item": "directionsLink"
-																	},
-																	"label": {
-																		"$item": "directionsLabel"
-																	},
-																	"appearance": "text",
+																	"tag": "div",
 																	"when": {
 																		"$item": "directionsLabel"
-																	}
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-directions-place-if2",
+																			"tag": "div",
+																			"when": {
+																				"$item": "name"
+																			},
+																			"children": [
+																				{
+																					"kind": "link",
+																					"id": "md-directions-link-2",
+																					"link": {
+																						"$item": "directionsLink"
+																					},
+																					"label": {
+																						"$item": "directionsLabel"
+																					},
+																					"appearance": "text",
+																					"when": {
+																						"$item": "directionsLabel"
+																					}
+																				}
+																			]
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-directions-place-else2",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "name"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-directions-place-if1",
+																					"tag": "div",
+																					"when": {
+																						"$item": "address"
+																					},
+																					"children": [
+																						{
+																							"kind": "link",
+																							"id": "md-directions-link-1",
+																							"link": {
+																								"$item": "directionsLink"
+																							},
+																							"label": {
+																								"$item": "directionsLabel"
+																							},
+																							"appearance": "text",
+																							"when": {
+																								"$item": "directionsLabel"
+																							}
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
 																}
 															]
 														},
@@ -729,18 +918,72 @@
 															},
 															"children": [
 																{
-																	"kind": "link",
+																	"kind": "element",
 																	"id": "contact",
-																	"link": {
-																		"$item": "contactLink"
-																	},
-																	"label": {
-																		"$item": "contactLabel"
-																	},
-																	"appearance": "text",
+																	"tag": "div",
 																	"when": {
 																		"$item": "contactLabel"
-																	}
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-contact-place-if2",
+																			"tag": "div",
+																			"when": {
+																				"$item": "name"
+																			},
+																			"children": [
+																				{
+																					"kind": "link",
+																					"id": "md-contact-link-2",
+																					"link": {
+																						"$item": "contactLink"
+																					},
+																					"label": {
+																						"$item": "contactLabel"
+																					},
+																					"appearance": "text",
+																					"when": {
+																						"$item": "contactLabel"
+																					}
+																				}
+																			]
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-contact-place-else2",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "name"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-contact-place-if1",
+																					"tag": "div",
+																					"when": {
+																						"$item": "address"
+																					},
+																					"children": [
+																						{
+																							"kind": "link",
+																							"id": "md-contact-link-1",
+																							"link": {
+																								"$item": "contactLink"
+																							},
+																							"label": {
+																								"$item": "contactLabel"
+																							},
+																							"appearance": "text",
+																							"when": {
+																								"$item": "contactLabel"
+																							}
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
 																}
 															]
 														}
@@ -815,7 +1058,7 @@
 		}
 	],
 	"rebuildReview": {
-		"implementation": "054cdd0f7683172eecd58e6362979b4def79c7f49350dba438f04449e33ff4a7",
+		"implementation": "08dbbf3a425c77dc334eb0957d5f8420cb2b1ae9ee06b7d987aebfabe2217e8f",
 		"refused": "pairs its places only where both have a picture or neither has, which a design of your own can’t work out from the list."
 	}
 }

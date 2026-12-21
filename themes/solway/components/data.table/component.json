@@ -654,6 +654,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "c1944538ab2959357ff3ba63c571ea584f699f7a8b8174dc2508a40358c45be7"
+		"implementation": "c1944538ab2959357ff3ba63c571ea584f699f7a8b8174dc2508a40358c45be7",
+		"refused": "keeps a focused link clear of the pinned column as a keyboard visitor moves along the table, which a design of your own can’t do."
 	}
 }

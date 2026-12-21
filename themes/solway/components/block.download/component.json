@@ -203,12 +203,60 @@
 													}
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "title",
-													"tag": "p",
-													"text": {
+													"tag": "div",
+													"when": {
 														"$item": "title"
-													}
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-title-if2",
+															"tag": "div",
+															"when": {
+																"$item": "file"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-title-2",
+																	"tag": "p",
+																	"text": {
+																		"$item": "title"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-title-else2",
+															"tag": "div",
+															"unless": {
+																"$item": "file"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-title-if1",
+																	"tag": "div",
+																	"when": {
+																		"$item": "paperNote"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-title-1",
+																			"tag": "p",
+																			"text": {
+																				"$item": "title"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
 												},
 												{
 													"kind": "text",
@@ -222,12 +270,60 @@
 													}
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "description",
-													"tag": "p",
-													"text": {
+													"tag": "div",
+													"when": {
 														"$item": "description"
-													}
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-description-if2",
+															"tag": "div",
+															"when": {
+																"$item": "file"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-description-2",
+																	"tag": "p",
+																	"text": {
+																		"$item": "description"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-description-else2",
+															"tag": "div",
+															"unless": {
+																"$item": "file"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-description-if1",
+																	"tag": "div",
+																	"when": {
+																		"$item": "paperNote"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-description-1",
+																			"tag": "p",
+																			"text": {
+																				"$item": "description"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
 												},
 												{
 													"kind": "text",

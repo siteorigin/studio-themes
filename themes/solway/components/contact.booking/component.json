@@ -494,15 +494,126 @@
 											},
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "title",
-													"tag": "p",
-													"text": {
-														"$item": "title"
-													},
+													"tag": "div",
 													"when": {
 														"$item": "title"
-													}
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-title-if4",
+															"tag": "div",
+															"when": {
+																"$item": "heading"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-title-4",
+																	"tag": "p",
+																	"text": {
+																		"$item": "title"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-title-else4",
+															"tag": "div",
+															"unless": {
+																"$item": "heading"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-title-if3",
+																	"tag": "div",
+																	"when": {
+																		"$item": "text"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-title-3",
+																			"tag": "p",
+																			"text": {
+																				"$item": "title"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "element",
+																	"id": "md-title-else3",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "text"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-title-if2",
+																			"tag": "div",
+																			"when": {
+																				"$item": "note"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-title-2",
+																					"tag": "p",
+																					"text": {
+																						"$item": "title"
+																					}
+																				}
+																			]
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-title-else2",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "note"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-title-if1",
+																					"tag": "div",
+																					"when": {
+																						"$item": "actionLabel"
+																					},
+																					"children": [
+																						{
+																							"kind": "element",
+																							"id": "md-title-and1",
+																							"tag": "div",
+																							"when": {
+																								"$item": "actionLink"
+																							},
+																							"children": [
+																								{
+																									"kind": "text",
+																									"id": "md-title-1",
+																									"tag": "p",
+																									"text": {
+																										"$item": "title"
+																									}
+																								}
+																							]
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
 												}
 											]
 										},
@@ -619,6 +730,6 @@
 		}
 	],
 	"rebuildReview": {
-		"implementation": "215b60cd35d866f0267e6033752080ae961a0ffabb6ebd66ef2bb0bf87affd91"
+		"implementation": "91a0fc339c18ead3d52ec5739865303518c87ee0c29ec3ee6ec784b5772e420e"
 	}
 }

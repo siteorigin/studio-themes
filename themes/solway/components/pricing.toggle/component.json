@@ -401,6 +401,33 @@
 													"tag": "p",
 													"children": [
 														{
+															"kind": "element",
+															"id": "md-monthly-label",
+															"tag": "span",
+															"when": {
+																"$item": "monthlyPrice"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-monthly-label-own",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "monthlyLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-monthly-label-given",
+																	"tag": "span",
+																	"text": "Monthly",
+																	"unless": {
+																		"$prop": "monthlyLabel"
+																	}
+																}
+															]
+														},
+														{
 															"kind": "text",
 															"id": "price",
 															"tag": "span",
@@ -423,6 +450,33 @@
 													"id": "md-annual",
 													"tag": "p",
 													"children": [
+														{
+															"kind": "element",
+															"id": "md-annual-label",
+															"tag": "span",
+															"when": {
+																"$item": "annualPrice"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-annual-label-own",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "annualLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-annual-label-given",
+																	"tag": "span",
+																	"text": "Annual",
+																	"unless": {
+																		"$prop": "annualLabel"
+																	}
+																}
+															]
+														},
 														{
 															"kind": "text",
 															"id": "md-annual-price",
@@ -706,7 +760,7 @@
 		}
 	],
 	"rebuildReview": {
-		"implementation": "2ac93326da377f2a3ad430d7364990d5fe33e2283df92dc1ff66cde8ec6f6beb",
+		"implementation": "62dab60da9a50a4aeaf6689e088d964c4c11693d72b38be815055c6c19dd6c51",
 		"refused": "offers its switch only when a plan has both prices and keeps a plan with one price in view, which a design of your own can’t work out."
 	}
 }

@@ -395,6 +395,7 @@
 		}
 	],
 	"rebuildReview": {
-		"implementation": "6b2dd3692db0b45bf61e4da75431e5e5817acc31c5ebe03c5a4d02c0c40e01a7"
+		"implementation": "6b2dd3692db0b45bf61e4da75431e5e5817acc31c5ebe03c5a4d02c0c40e01a7",
+		"refused": "shows a logo’s name in words when its picture is marked as decoration, which a design of your own can’t tell."
 	}
 }

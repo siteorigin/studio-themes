@@ -453,27 +453,37 @@
 													"children": [
 														{
 															"kind": "element",
-															"id": "hoursRow",
+															"id": "md-hours-dated",
 															"tag": "div",
 															"when": {
-																"$item": "time"
+																"$item": "day"
 															},
 															"children": [
 																{
-																	"kind": "text",
-																	"id": "hours-day",
-																	"tag": "dt",
-																	"text": {
-																		"$item": "day"
-																	}
-																},
-																{
-																	"kind": "text",
-																	"id": "hours-time",
-																	"tag": "dd",
-																	"text": {
+																	"kind": "element",
+																	"id": "hoursRow",
+																	"tag": "div",
+																	"when": {
 																		"$item": "time"
-																	}
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "hours-day",
+																			"tag": "dt",
+																			"text": {
+																				"$item": "day"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "hours-time",
+																			"tag": "dd",
+																			"text": {
+																				"$item": "time"
+																			}
+																		}
+																	]
 																}
 															]
 														}
@@ -888,7 +898,7 @@
 		"media"
 	],
 	"rebuildReview": {
-		"implementation": "9802648356a514f90522f5d013079cb408be5d6dc24228085cc36c5ac37decf4",
+		"implementation": "ed28214a1b52b420cb853bc5c316cee9f3860f8827a57af5f1547ba56595295d",
 		"refused": "sets its first way to get in touch as large as a headline, with a long one smaller, which a design of your own can’t work out."
 	}
 }

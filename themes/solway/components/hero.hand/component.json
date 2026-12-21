@@ -173,15 +173,38 @@
 									}
 								},
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "after",
-									"tag": "p",
-									"text": {
-										"$prop": "after"
-									},
+									"tag": "div",
 									"when": {
 										"$prop": "after"
-									}
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-after-heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "after"
+											},
+											"unless": {
+												"$prop": "before"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-after-rest",
+											"tag": "p",
+											"text": {
+												"$prop": "after"
+											},
+											"when": {
+												"$prop": "before"
+											}
+										}
+									]
 								}
 							]
 						},
@@ -453,7 +476,7 @@
 	],
 	"fullListingOnly": true,
 	"rebuildReview": {
-		"implementation": "568cde5574ad8b436955001e7cd46426d401058095cf39a79ab8927b29337162",
+		"implementation": "ab6d496b8c41a27c8a8ac463685243a3f0b2163d7ba0606d9492588c7a2dfb9c",
 		"refused": "measures the space around its practical details to centre them on the hand it draws, which a design of your own can’t do."
 	}
 }

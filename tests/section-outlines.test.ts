@@ -36,7 +36,7 @@ import {
   type PageText,
   type Read
 } from '../scripts/outline-check';
-import { SOLWAY_ACCEPTED, type Accepted } from './helpers/solway-outlines';
+import { SOLWAY_ACCEPTED, SOLWAY_CLEARED, type Accepted } from './helpers/solway-outlines';
 
 const root = process.cwd();
 
@@ -71,11 +71,11 @@ const HELD: Record<string, string[]> = {
     'hero.centered', 'hero.split', 'hero.looks', 'hero.hand', 'hero.hands', 'hero.between', 'hero.quiet',
     'hero.sentence', 'hero.movement', 'hero.watching', 'hero.harder', 'hero.screenshot', 'intro.page', 'logos.strip',
     'features.grid', 'features.places', 'features.locks', 'features.bento', 'content.media', 'features.alternating',
-    'tabs.showcase', 'content.steps-media', 'content.steps', 'content.letter', 'content.checklist', 'content.visit',
-    'content.signal', 'content.pause', 'content.growing', 'content.rest', 'content.progress', 'content.text',
+    'tabs.showcase', 'content.steps-media', 'content.steps', 'content.schedule', 'content.letter', 'content.checklist',
+    'content.visit', 'content.signal', 'content.pause', 'content.growing', 'content.rest', 'content.progress', 'content.text',
     'stats.row', 'testimonials.grid', 'team.grid', 'pricing.plans', 'pricing.toggle', 'pricing.pass',
-    'pricing.visits', 'pricing.walk', 'faq.list', 'content.pages', 'blog.featured', 'blog.posts', 'media.gallery',
-    'media.carousel', 'cta.banner', 'contact.details', 'contact.locations', 'contact.booking', 'site.search',
+    'pricing.visits', 'pricing.menu', 'pricing.walk', 'faq.list', 'content.pages', 'blog.featured', 'blog.posts',
+    'media.gallery', 'media.carousel', 'cta.banner', 'contact.details', 'contact.locations', 'contact.booking', 'site.search',
     'block.feature', 'block.stat', 'block.testimonial', 'block.callout', 'block.download', 'block.facts'
   ],
   // The product demonstrations: a picture, a phone's screens, a terminal and a worked example, with what each says of
@@ -301,6 +301,8 @@ describe('section outlines read as their sections render', () => {
     const held = Object.entries(HELD).flatMap(([theme, ids]) => ids.map((id) => `${theme} / ${id} / `));
     expect(new Set(held).size).toBe(held.length);
     expect(Object.keys(ACCEPTED).filter((k) => !held.some((h) => k.startsWith(h)))).toEqual([]);
+    // Every section of Solway's with an outline is held, its store's aside.
+    expect([...HELD.solway].sort()).toEqual(outlinedComponents(packs.get('solway')!).map((c) => c.componentId).filter((id) => !id.startsWith('shop.')).sort());
     // An outline of a section's buttons alone is not read as its outline.
     expect(outlinedComponents(packs.get('broadsheet')!).map((c) => c.componentId)).not.toContain('pricing.compare');
   });
@@ -322,9 +324,14 @@ describe('section outlines read as their sections render', () => {
 
   // An owner clears one thing at a time: a property, a list, a field of the first row. And a section stands at another
   // heading level, with its heading and without, where a title's level is told from one written into the outline.
-  it.each(HELD.cruet)('cruet %s still reads alike with any one thing cleared, at any heading level', async (id) => {
-    const project = outlineProject(root, packs.get('cruet')!, [id], { [id]: ['default'] });
-    const def = packs.get('cruet')!.components.find((c) => c.componentId === id)!;
+  // Solway reads a title under no heading as Heading 2, so its page titles are cleared instead (helpers/solway-outlines.ts).
+  it.each([
+    ...HELD.cruet.map((id) => ['cruet', id, 'h4', 'at Heading 4 with no heading']),
+    ...HELD.solway.map((id) => ['solway', id, 'h1', 'at Heading 1 with no heading'])
+  ])('%s %s still reads alike with any one thing cleared, at any heading level', async (theme, id, untitled, untitledCase) => {
+    const names = outlineProject(root, packs.get(theme)!, [id]).cases.map((c) => c.name);
+    const project = outlineProject(root, packs.get(theme)!, [id], { [id]: [names.includes('default') ? 'default' : names[0]] });
+    const def = packs.get(theme)!.components.find((c) => c.componentId === id)!;
     const [first] = project.cases;
     const add = (name: string, props: (now: Record<string, unknown>) => Record<string, unknown>) => {
       const pageId = `${first.pageId}x${project.cases.length}`;
@@ -338,15 +345,20 @@ describe('section outlines read as their sections render', () => {
     const EMPTY: Record<string, unknown> = { string: '', text: '', richtext: [], link: { type: 'none', target: '' }, list: [] };
     for (const [key, schema] of Object.entries(def.properties)) {
       if (Object.hasOwn(EMPTY, schema.type)) add(`${key} cleared`, () => ({ [key]: structuredClone(EMPTY[schema.type]) }));
-      if (schema.type !== 'list') continue;
+      if (schema.type !== 'list' || !Array.isArray((project.state.pages[first.pageId].nodes[project.state.pages[first.pageId].rootIds[0]] as InstanceNode).props[key])) continue;
       for (const [field, { type }] of Object.entries(schema.fields))
         if (Object.hasOwn(EMPTY, type)) add(`${key}.${field} cleared`, (now) => ({ [key]: (now[key] as unknown[]).map((row, i) => (i ? row : { ...(row as object), [field]: structuredClone(EMPTY[type]) })) }));
     }
-    expect(def.properties).toHaveProperty('headingLevel');
-    add('at Heading 4', () => ({ headingLevel: 'h4' }));
-    add('at Heading 4 with no heading', () => ({ headingLevel: 'h4', heading: '' }));
-    expect(project.cases.length).toBeGreaterThan(6);
-    expect((await outlineFindings('cruet', project)).map(findingLine)).toEqual([]);
+    // A block or a layout may have no heading of its own.
+    if (theme === 'cruet') expect(def.properties).toHaveProperty('headingLevel');
+    if (def.properties.headingLevel) {
+      add('at Heading 4', () => ({ headingLevel: 'h4' }));
+      add(untitledCase, () => ({ headingLevel: untitled, heading: '' }));
+    }
+    expect(project.cases.length).toBeGreaterThan(theme === 'cruet' ? 6 : 1);
+    const lines = theme === 'cruet' ? (await outlineFindings(theme, project)).map(findingLine) : await check(theme, project);
+    const cleared = Object.keys(SOLWAY_CLEARED).filter((line) => line.startsWith(`${theme} / ${id} / `));
+    expect(lines.sort()).toEqual(cleared.sort());
   });
 
   it('says when the outline reads the same words more often than the page shows them', () => {

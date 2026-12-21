@@ -6,8 +6,9 @@
  *
  * Two collections hold what the other pages link to: Practitioners (3) and Services (5, each naming its practitioner
  * through a reference field, so Practitioners is declared first). A third, Fees, has no pages: Home and the Fees page
- * both list it, so a visit renamed or repriced there changes on both. The words around those lists still name the first
- * visit's fee in four places (Home's opening, the First appointment and Fees headings and each service's own visits).
+ * both list it, so a visit renamed or repriced there changes on both, and no other wording names a fee. Two things are
+ * the owner's to keep in step: each Services entry holds the length and fee of its own first and later visits, since
+ * services can differ, and Home's “Your first 45 minutes”, First appointment and the FAQs say how long a visit takes.
  * The practice's facts (address, hours, phone, the fee rows) are written once below, so the kit starts in agreement.
  * The business, people, address and numbers are fictional (01632 960 numbers and .example are reserved).
  */
@@ -311,7 +312,7 @@ const fees: KitCollection = {
     hasBody: false,
     description: 'Each visit, how long it takes and what it costs. Home and the Fees page both list these.',
     fields: {
-      length: { type: 'string', label: 'How long it takes', default: '', description: 'Such as “45 minutes” or “1 hour”. The Fees page draws it as a line.' },
+      length: { type: 'string', label: 'How long it takes', default: '', description: 'With its unit, such as “45 minutes” or “1 hour”. The Fees page draws it as a line.' },
       price: { type: 'string', label: 'Fee', default: '' },
       category: { type: 'string', label: 'Group', default: '', description: 'The heading it is listed under on Home.' },
       tag: { type: 'string', label: 'Tag', default: '', description: 'A word or two, such as “Video call”.' },
@@ -351,10 +352,10 @@ const services: KitCollection = {
         collection: 'practitioners',
         default: ''
       },
-      firstMinutes: { type: 'string', label: 'First visit, in minutes', default: '45', description: 'A number, drawn to length on the service’s page. Empty leaves it out.' },
-      firstFee: { type: 'string', label: 'First visit fee', default: '' },
+      firstMinutes: { type: 'string', label: 'First visit, in minutes', default: '45', description: 'A number, or a length such as “1 hour”, drawn to scale on the service’s page. Empty leaves it out.' },
+      firstFee: { type: 'string', label: 'First visit fee', default: '', description: 'For this service. The Fees collection holds the fees Home and the Fees page list.' },
       firstNote: { type: 'string', label: 'About the first visit', default: '' },
-      nextMinutes: { type: 'string', label: 'Later visits, in minutes', default: '30', description: 'A number, drawn to length beside the first. Empty leaves it out.' },
+      nextMinutes: { type: 'string', label: 'Later visits, in minutes', default: '30', description: 'A number, or a length such as “1 hour”, drawn to scale beside the first. Empty leaves it out.' },
       nextFee: { type: 'string', label: 'Later visits fee', default: '' },
       nextNote: { type: 'string', label: 'About later visits', default: '' },
       fee: { type: 'string', label: 'Fee on the services page', default: '', description: 'Shown on the service’s card. Useful when one service costs more or less than the others.' },
@@ -538,7 +539,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           lead: 'Tell us what’s getting harder. We’ll work out a plan with you and write it down.',
           primaryLabel: REQUEST,
           primaryLink: REQUEST_LINK,
-          note: `Your first ${minutesOf(FEE_ROWS[0])} minutes cost ${FEE_ROWS[0].price}.`
+          note: 'You’ll know the fee before you book.'
         }),
         // The services by where it hurts, down the body: each place opens the service that treats it.
         b.place('features.places', {
@@ -728,7 +729,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         b.place('hero.watching', {
           heading: 'Can you show me?',
           answer: 'Only as far as you want to go.',
-          title: `Your first appointment lasts ${minutesOf(FEE_ROWS[0])} minutes and costs ${FEE_ROWS[0].price}`,
+          title: `Your first appointment lasts ${minutesOf(FEE_ROWS[0])} minutes`,
           lead: 'You pay on the day. The clinic is step-free and on the ground floor.',
           primaryLabel: REQUEST,
           primaryLink: REQUEST_LINK
@@ -771,10 +772,10 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         ];
       }),
       kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'Appointment fees at {siteName}, with cancellation, payment and insurance information.' }, (b) => [
-        // The first fee is the opening, and each of the four stands on a line as long as the time it buys.
+        // Each of the four fees stands on a line as long as the time it buys. The opening names none, so a fee is changed once.
         connect(b, b.place('pricing.walk', {
-          heading: `${FEE_ROWS[0].price} for your first ${minutesOf(FEE_ROWS[0])} minutes.`,
-          lead: 'The fee is the same whichever physiotherapist you see, and you are told it before you book.',
+          heading: 'What each visit costs.',
+          lead: 'The longer the line, the longer the visit. The fee is the same whichever physiotherapist you see.',
           fees: FEE_ROWS.map((row) => ({ name: row.name, minutes: row.duration, price: row.price, description: row.description, tag: row.tags })),
           note: 'Paid on the day, by card or cash. Please give 24 hours’ notice to change a time.'
         }), 'fees', {

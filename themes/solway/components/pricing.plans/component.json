@@ -399,6 +399,9 @@
 															"tag": "span",
 															"text": {
 																"$item": "pricePrefix"
+															},
+															"when": {
+																"$item": "price"
 															}
 														},
 														{
@@ -415,6 +418,9 @@
 															"tag": "span",
 															"text": {
 																"$item": "period"
+															},
+															"when": {
+																"$item": "price"
 															}
 														},
 														{
@@ -693,6 +699,6 @@
 		}
 	],
 	"rebuildReview": {
-		"implementation": "bf4b1134fd764ec1b6971da05a057c770008cefb7700f27a51093e94e5336c61"
+		"implementation": "19f34e6e5a7b5d763ac7981aff31d59db1ecdf462fbdf96773dd6b448d0488e0"
 	}
 }

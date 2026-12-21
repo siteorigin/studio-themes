@@ -208,6 +208,52 @@
 						},
 						{
 							"kind": "element",
+							"id": "tally",
+							"tag": "div",
+							"when": {
+								"$prop": "firstMany"
+							},
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-tally-one-kind",
+									"tag": "div",
+									"unless": {
+										"$prop": "secondOne"
+									},
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-tally-words",
+											"tag": "p",
+											"unless": {
+												"$prop": "secondMany"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-tally-count",
+													"tag": "span",
+													"text": {
+														"$prop": "total"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-tally-kind",
+													"tag": "span",
+													"text": {
+														"$prop": "firstMany"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
 							"id": "foot",
 							"tag": "div",
 							"children": [
@@ -472,7 +518,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "c538f873e1d456a4bc058e5dcdb9e9ffb063ab8a227211a2a83fd040c5100ce5",
+		"implementation": "f94d39eb5bfb383372bbec4b19d74717cc35080f6f8cf5ecbe37c227465e5dc8",
 		"refused": "counts the credits left on the pass as visitors choose their mix of classes, which a design of your own can’t do."
 	}
 }

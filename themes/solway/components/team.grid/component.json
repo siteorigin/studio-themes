@@ -495,18 +495,28 @@
 															]
 														},
 														{
-															"kind": "link",
-															"id": "md-link",
-															"link": {
-																"$item": "link"
-															},
-															"label": {
-																"$item": "linkLabel"
-															},
-															"appearance": "text",
+															"kind": "element",
+															"id": "md-link-named",
+															"tag": "div",
 															"when": {
-																"$item": "linkLabel"
-															}
+																"$item": "name"
+															},
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-link",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "linkLabel"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "linkLabel"
+																	}
+																}
+															]
 														}
 													]
 												}
@@ -839,7 +849,7 @@
 		}
 	],
 	"rebuildReview": {
-		"implementation": "fcd893c0895a3fc38a203c30a91002d217525d65038bfb6d808619abec509593",
+		"implementation": "dcd216616ec88e0c7f13e4a21e4bcce5b41a9e1e4414544bfd6e7b33d0860499",
 		"refused": "sets its portraits small beside the names when only some people have one, which a design of your own can’t work out from the list."
 	}
 }

@@ -423,7 +423,6 @@
 		"emptyMessage"
 	],
 	"outline": {
-		"buttonsOnly": true,
 		"root": {
 			"kind": "element",
 			"id": "root",
@@ -436,24 +435,248 @@
 					"children": [
 						{
 							"kind": "element",
-							"id": "md-body",
+							"id": "intro",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "link",
-									"id": "action",
-									"link": {
-										"$prop": "actionLink"
+									"kind": "text",
+									"id": "md-eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
 									},
-									"label": {
-										"$prop": "actionLabel"
-									},
-									"appearance": "primary",
 									"when": {
-										"$prop": "actionLabel"
+										"$prop": "eyebrow"
 									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "lead",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											},
+											"when": {
+												"$prop": "items"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-emptyMessage",
+											"tag": "p",
+											"text": {
+												"$prop": "emptyMessage"
+											},
+											"unless": {
+												"$prop": "items"
+											}
+										}
+									]
 								}
 							]
+						},
+						{
+							"kind": "element",
+							"id": "days",
+							"tag": "ol",
+							"when": {
+								"$prop": "items"
+							},
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "item",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "day",
+													"tag": "p",
+													"text": {
+														"$item": "day"
+													},
+													"when": {
+														"$item": "day"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "time",
+													"tag": "p",
+													"text": {
+														"$item": "time"
+													},
+													"when": {
+														"$item": "time"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "title",
+													"tag": "p",
+													"text": {
+														"$item": "title"
+													},
+													"when": {
+														"$item": "title"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "meta",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "details",
+															"tag": "p",
+															"text": {
+																"$item": "details"
+															},
+															"when": {
+																"$item": "details"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-place",
+															"tag": "p",
+															"text": {
+																"$item": "place"
+															},
+															"when": {
+																"$item": "place"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "tag",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-level",
+															"tag": "p",
+															"text": {
+																"$item": "level"
+															},
+															"when": {
+																"$item": "level"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-format",
+															"tag": "p",
+															"text": {
+																"$item": "format"
+															},
+															"when": {
+																"$item": "format"
+															}
+														}
+													]
+												},
+												{
+													"kind": "link",
+													"id": "link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-no-time",
+													"tag": "div",
+													"unless": {
+														"$item": "time"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-no-title",
+															"tag": "div",
+															"unless": {
+																"$item": "title"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-empty",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "emptyLabel"
+																	},
+																	"unless": {
+																		"$item": "details"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "items"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "secondary",
+							"when": {
+								"$prop": "actionLabel"
+							}
 						}
 					]
 				}
@@ -757,7 +980,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "a3f5633f1135a84404443ecf91a3e3d48303e4e196d99a6596f862b151ea9871",
+		"implementation": "447127986d6b74c71ff50c58e54c22f225d3e0c33176b26fc8d356c51935d420",
 		"refused": "groups its sessions by day or by class and lets visitors show one kind alone, which a design of your own can’t reproduce."
 	}
 }

@@ -799,7 +799,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
           ],
           submitLabel: REQUEST,
           successMessage: 'Thank you. Reception will contact you to agree a time.',
-          note: 'Please do not include symptoms or medical history in this form. The team will ask for what they need when they reply.'
+          note: 'Please leave out symptoms and medical history. The team will ask for what they need when they reply.'
         }, { variant: { tone: 'muted' }, anchor: 'request' }),
         b.place('layout.split', {}, {
           variant: { divider: 'none' },

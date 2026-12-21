@@ -39,7 +39,7 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       title: 'Physiotherapy for adults',
       lead: 'We start with the movement you find hard, then agree what to do about it together.',
       primaryLabel: 'Request an appointment',
-      primaryLink: '/contact/'
+      primaryLink: '/location/'
     }
   },
   {
@@ -71,7 +71,7 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       title: 'Dental care for adults and children',
       lead: 'Tell us when you ask for an appointment, and say what would help.',
       primaryLabel: 'Request an appointment',
-      primaryLink: '/contact/',
+      primaryLink: '/location/',
       secondaryLabel: 'What a first visit involves',
       secondaryLink: '/new-patients/'
     }
@@ -196,7 +196,7 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       people: [
         { portrait: NO_IMAGE, name: 'Sam Reid', role: 'Physiotherapist', bio: 'Sam likes to explain things with a drawing, and writes your exercises down.', focus: 'Getting back to sport and activity', days: 'Tuesday to Saturday', credentials: '', linkLabel: '', link: '' },
         { portrait: NO_IMAGE, name: 'Jo Hartley', role: 'Senior physiotherapist', bio: 'Jo has been part of the practice the longest and is glad to see anyone who wants a second opinion.', focus: 'Long-standing pain and second opinions', days: 'Monday, Wednesday and Friday', credentials: '', linkLabel: '', link: '' },
-        { portrait: NO_IMAGE, name: 'Alex Morgan', role: 'Physiotherapist', bio: 'Alex works one to one, and is happiest when a plan is simple enough to fit into a normal week.', focus: 'Back and neck pain', days: 'Monday to Thursday', credentials: '', linkLabel: 'About Alex', link: '/team/alex-morgan/' }
+        { portrait: NO_IMAGE, name: 'Alex Morgan', role: 'Physiotherapist', bio: 'Alex works one to one, and is happiest when a plan is simple enough to fit into a normal week.', focus: 'Back and neck pain', days: 'Monday to Thursday', credentials: '', linkLabel: '', link: '' }
       ]
     }
   },
@@ -244,7 +244,7 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       heading: 'Service menu',
       lead: 'Prices start from the figure shown; your stylist confirms the total at your consultation.',
       items: [
-        { category: 'Cut and finish', name: 'Cut and blow-dry', description: 'A consultation, a cut and a finish to suit your hair.', duration: '60 min', qualifier: 'from', price: '$55', tags: '', linkLabel: 'Ask for a time', link: '/contact/' },
+        { category: 'Cut and finish', name: 'Cut and blow-dry', description: 'A consultation, a cut and a finish to suit your hair.', duration: '60 min', qualifier: 'from', price: '$55', tags: '', linkLabel: 'Ask for a time', link: '/book/' },
         { category: 'Cut and finish', name: 'Blow-dry', description: 'Shampoo, conditioning and a finish.', duration: '40 min', qualifier: 'from', price: '$35', tags: '', linkLabel: '', link: '' },
         { category: 'Colour', name: 'Full colour', description: 'One shade, root to tip, with a gloss.', duration: '2 hrs', qualifier: 'from', price: '$95', tags: '', linkLabel: '', link: '' },
         { category: 'Colour', name: 'Colour consultation', description: 'A free chat about what you would like, before anything is booked.', duration: '15 min', qualifier: '', price: '', tags: 'Free', linkLabel: '', link: '' }
@@ -261,8 +261,8 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       heading: 'Passes and memberships',
       lead: 'Choose how you would like to come. Every option includes the same warm welcome.',
       plans: [
-        { name: 'Drop-in', pricePrefix: '', price: '$18', period: 'per class', priceNote: 'Pay when you book. Cancel up to 12 hours before the class.', description: 'Try a class, or come when it suits you.', badge: '', features: [{ type: 'check', items: [[{ text: 'Any class on the timetable' }], [{ text: 'No commitment' }]] }], actionLabel: 'Ask about this pass', actionLink: '/contact/' },
-        { name: 'Monthly membership', pricePrefix: '', price: '$89', period: 'per month', priceNote: 'Pause or cancel with 14 days’ notice.', description: 'Come as often as you like.', badge: '', features: [{ type: 'check', items: [[{ text: 'Unlimited classes' }], [{ text: 'Bring a friend once a month' }]] }], actionLabel: 'Ask about this pass', actionLink: '/contact/' }
+        { name: 'Drop-in', pricePrefix: '', price: '$18', period: 'per class', priceNote: 'Pay when you book. Cancel up to 12 hours before the class.', description: 'Try a class, or come when it suits you.', badge: '', features: [{ type: 'check', items: [[{ text: 'Any class on the timetable' }], [{ text: 'No commitment' }]] }], actionLabel: 'Ask about this pass', actionLink: '/book/' },
+        { name: 'Monthly membership', pricePrefix: '', price: '$89', period: 'per month', priceNote: 'Pause or cancel with 14 days’ notice.', description: 'Come as often as you like.', badge: '', features: [{ type: 'check', items: [[{ text: 'Unlimited classes' }], [{ text: 'Bring a friend once a month' }]] }], actionLabel: 'Ask about this pass', actionLink: '/book/' }
       ]
     }
   },
@@ -281,13 +281,13 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       lead: 'Classes repeat every week. Find a day and a time that suits you.',
       items: [
         { day: 'Monday', time: '7:30–8:30 am', title: 'Morning flow', details: 'A steady, full-body yoga class to start the week.', place: 'Studio 1', level: 'All levels', format: 'Mat', linkLabel: '', link: '' },
-        { day: 'Wednesday', time: '6:30–7:30 pm', title: 'Strength pilates', details: 'A steadier pace with light weights and resistance bands.', place: 'Studio 2', level: 'Some experience', format: 'Mat', linkLabel: 'Ask about this class', link: '/contact/' },
+        { day: 'Wednesday', time: '6:30–7:30 pm', title: 'Strength pilates', details: 'A steadier pace with light weights and resistance bands.', place: 'Studio 2', level: 'Some experience', format: 'Mat', linkLabel: 'Ask about this class', link: '/book/' },
         { day: 'Saturday', time: '9:00–10:15 am', title: 'Weekend flow', details: 'A longer class with time to unwind at the end.', place: 'Studio 1', level: 'All levels', format: 'Mat', linkLabel: '', link: '' }
       ],
       emptyLabel: 'No sessions',
       note: 'We confirm your place when we reply.',
       actionLabel: 'Ask about a class',
-      actionLink: '/contact/'
+      actionLink: '/book/'
     }
   },
   {

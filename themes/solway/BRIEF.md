@@ -150,11 +150,11 @@ kit ids below.
 | CSV | Kit id | Business | Look and opening | Static pages | Collections (route) |
 | --- | --- | --- | --- | --- | --- |
 | 33 | `solway-therapist` | Willow Counselling | Solway default; `hero.between`, "Say as much or as little as you like." | Home `/`, Approach `/approach/`, About `/about/`, Fees and practical information `/fees/`, Contact `/contact/` | Areas of support `/support/` (4, archive + detail) |
-| 34 | `solway-physiotherapist` | Move Well Practice | Morning Light; `hero.movement`, "Show me how you get up.", links by the action | Home `/`, First appointment `/first-appointment/`, Fees `/fees/`, Location and booking `/location/` | Practitioners `/team/` (3), Services `/services/` (5, references practitioners); data-only Fees (4, feeds Home and `/fees/`) |
-| 35 | `solway-dental` | Parkside Dental | Clear Clinic; `hero.hand`, "Raise a hand, and we stop." | Home `/`, New patients `/new-patients/`, Location and booking `/location/` | Treatments `/treatments/` (6), Team `/team/` (3) |
-| 36 | `solway-yoga-pilates` | Open Form Studio | First Light; `hero.sentence` lying down, on dark plum, "Resting counts as joining in.", links in the middle | Home `/`, Timetable `/timetable/`, Pricing `/pricing/`, Book `/book/` | Classes `/classes/` (5), Instructors `/instructors/` (3); data-only Sessions (8, feeds both timetables) and Passes (3) |
+| 34 | `solway-physiotherapist` | Move Well Practice | Morning Light; `hero.movement`, "Show me how you get up.", links by the action | Home `/`, About `/about/`, First appointment `/first-appointment/`, Fees `/fees/`, FAQs `/faqs/`, Location and booking `/location/` | Practitioners `/team/` (3), Services `/services/` (5, references practitioners); data-only Fees (4, feeds Home and `/fees/`) |
+| 35 | `solway-dental` | Parkside Dental | Clear Clinic; `hero.hand`, "Raise a hand, and we stop." | Home `/`, New patients `/new-patients/`, Fees `/fees/`, FAQs `/faqs/`, Location and booking `/location/` | Treatments `/treatments/` (6), Team `/team/` (3) |
+| 36 | `solway-yoga-pilates` | Open Form Studio | First Light; `hero.sentence` lying down, on dark plum, "Resting counts as joining in.", links in the middle | Home `/`, Timetable `/timetable/`, Pricing `/pricing/`, About `/about/`, FAQs `/faqs/`, Contact `/contact/`, Book `/book/` | Classes `/classes/` (5), Instructors `/instructors/` (3); data-only Sessions (8, feeds both timetables) and Passes (3) |
 | 37 | `solway-personal-trainer` | Steady Strength | Track Day; `hero.sentence` beside an object, "Strong enough for the shopping." | Home `/`, Coaching `/coaching/`, About `/about/`, Client stories `/client-stories/`, FAQs `/faqs/`, Contact `/contact/` | Programmes `/programmes/` (4) |
-| 38 | `solway-salon` | Kindred Salon | Warm Studio; `hero.looks`, "How much off?", links by the action | Home `/`, Services and prices `/services/`, Gallery `/gallery/`, Location and hours `/location/`, Book `/book/` | Stylists `/team/` (3); data-only Service menu (10, feeds Home and `/services/`) |
+| 38 | `solway-salon` | Kindred Salon | Warm Studio; `hero.looks`, "How much off?", links by the action | Home `/`, Services and prices `/services/`, First visit `/first-visit/`, Gallery `/gallery/`, Location and hours `/location/`, Book `/book/` | Stylists `/team/` (3); data-only Service menu (10, feeds Home and `/services/`) |
 
 Each kit's inner pages carry its Home's idea on:
 
@@ -189,10 +189,11 @@ Original, fictional, AI-generated pictures declared CC0-1.0, registered in `medi
   because Studio refuses an empty icon in placed list items.
 - Media: 65 original fictional CC0 pictures (portraits 4:5, places 3:2, salon gallery 1:1, two cut-outs), checked one by one.
 - Content: 18 page layouts, 13 patterns, 6 variations (and the theme's own look), 20 collection layouts, assistant guidance and 23 executable examples.
-- Kits: all six built with explicit route plans (table above), shared figures held once per kit so pages agree.
+- Kits: all six built with explicit route plans (table above); each kit's file says which figures it holds once and which it repeats.
 - Trends package classified above.
 - Owner edits, 2026-12-21 (#296, after the first visit's own in #327): each layout offers only the width controls it reads;
-  two visits are drawn to scale from hours as well as minutes; Move Well Practice's fees and Kindred Salon's menu are each
-  one collection, listed on Home and on their own page; the Markdown copies follow what each section shows and hides.
-  Every section is reviewed for Make it my own: 22 offered, 34 kept in code, mostly for what they draw or work out.
+  two visits are drawn to scale from hours as well as minutes; a form that can't send yet still says what to leave out of
+  a message; Move Well Practice's fees and Kindred Salon's menu are each one collection, listed on Home and on their own
+  page; the Markdown copies follow what each section shows and hides, every fee list and timetable among them.
+  Every section is reviewed for Make it my own: 20 offered, 36 kept in code, mostly for what they draw or work out.
 - Still open: the physiotherapist's booking form comes last on a long page, and Rehabilitation shows the reception, not a person.

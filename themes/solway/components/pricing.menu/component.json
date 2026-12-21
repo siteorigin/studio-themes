@@ -618,8 +618,242 @@
 			]
 		}
 	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"when": {
+				"$prop": "items"
+			},
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "groups",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "group",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "item",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "category",
+															"tag": "p",
+															"text": {
+																"$item": "category"
+															},
+															"when": {
+																"$item": "category"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "name",
+															"tag": "p",
+															"text": {
+																"$item": "name"
+															},
+															"when": {
+																"$item": "name"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "duration",
+															"tag": "p",
+															"text": {
+																"$item": "duration"
+															},
+															"when": {
+																"$item": "duration"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-cost",
+															"tag": "p",
+															"when": {
+																"$item": "price"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-qualifier",
+																	"tag": "span",
+																	"text": {
+																		"$item": "qualifier"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "price",
+																	"tag": "span",
+																	"text": {
+																		"$item": "price"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-unit",
+																	"tag": "span",
+																	"text": {
+																		"$item": "unit"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-description",
+															"tag": "div",
+															"when": {
+																"$prop": "showDescriptions"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "description",
+																	"tag": "p",
+																	"text": {
+																		"$item": "description"
+																	},
+																	"when": {
+																		"$item": "description"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "itemExtras",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-badges",
+																	"tag": "p",
+																	"text": {
+																		"$item": "tags"
+																	},
+																	"when": {
+																		"$item": "tags"
+																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "book",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "linkLabel"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "linkLabel"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "more",
+							"link": {
+								"$prop": "link"
+							},
+							"label": {
+								"$prop": "linkLabel"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "linkLabel"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
 	"rebuildReview": {
-		"implementation": "501b5079c5c345688f77db74e3937a2a8eb77f4c77beed1c0b50edd5616e16a6",
+		"implementation": "bcd6de9a24ed4fcd62fb52c90176341046e555cb9d2a84775e2af82063b8520c",
 		"refused": "groups its treatments under their categories and splits their labels as it shows them, which a design of your own can’t reproduce."
 	}
 }

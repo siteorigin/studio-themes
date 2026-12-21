@@ -151,15 +151,38 @@
 									}
 								},
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "after",
-									"tag": "p",
-									"text": {
-										"$prop": "after"
-									},
+									"tag": "div",
 									"when": {
 										"$prop": "after"
-									}
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-after-heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "after"
+											},
+											"unless": {
+												"$prop": "before"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-after-rest",
+											"tag": "p",
+											"text": {
+												"$prop": "after"
+											},
+											"when": {
+												"$prop": "before"
+											}
+										}
+									]
 								}
 							]
 						},
@@ -400,6 +423,6 @@
 	],
 	"fullListingOnly": true,
 	"rebuildReview": {
-		"implementation": "834c9c599e1fed2f1f67a48fa0f0d07d3ea4c0cbfe3f96097894e6ddccf3f3e5"
+		"implementation": "9e31960bd748e8d9ff426311b09b4cfd7297f9fd085de7af2ed1cc22a673c73b"
 	}
 }

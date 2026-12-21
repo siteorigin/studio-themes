@@ -327,15 +327,30 @@
 													}
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "suits",
 													"tag": "p",
-													"text": {
-														"$item": "suits"
-													},
 													"when": {
 														"$item": "suits"
-													}
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-suits-label",
+															"tag": "span",
+															"text": {
+																"$prop": "suitsLabel"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-suits-text",
+															"tag": "span",
+															"text": {
+																"$item": "suits"
+															}
+														}
+													]
 												},
 												{
 													"kind": "link",
@@ -544,7 +559,7 @@
 	],
 	"fullListingOnly": true,
 	"rebuildReview": {
-		"implementation": "15c37d6491c50321a431d518d9bbc82dd8aede03900da57c9f6a72be0bd60509",
+		"implementation": "9eded1bace57060e2a0d72cc8fc6fe1111444155d0cde8ffeb9039931e90d67e",
 		"refused": "draws a lock of hair for each service and chooses which drawing comes next, which a design of your own can’t do."
 	}
 }

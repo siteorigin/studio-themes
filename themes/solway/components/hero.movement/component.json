@@ -142,26 +142,100 @@
 									}
 								},
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "second",
-									"tag": "p",
-									"text": {
-										"$prop": "second"
-									},
+									"tag": "div",
 									"when": {
 										"$prop": "second"
-									}
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-second-heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "second"
+											},
+											"unless": {
+												"$prop": "first"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-second-rest",
+											"tag": "p",
+											"text": {
+												"$prop": "second"
+											},
+											"when": {
+												"$prop": "first"
+											}
+										}
+									]
 								},
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "third",
-									"tag": "p",
-									"text": {
-										"$prop": "third"
-									},
+									"tag": "div",
 									"when": {
 										"$prop": "third"
-									}
+									},
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-third-after-first",
+											"tag": "div",
+											"when": {
+												"$prop": "first"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-third-rest",
+													"tag": "p",
+													"text": {
+														"$prop": "third"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "md-third-without-first",
+											"tag": "div",
+											"unless": {
+												"$prop": "first"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-third-heading",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$prop": "third"
+													},
+													"unless": {
+														"$prop": "second"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-third-after-second",
+													"tag": "p",
+													"text": {
+														"$prop": "third"
+													},
+													"when": {
+														"$prop": "second"
+													}
+												}
+											]
+										}
+									]
 								}
 							]
 						},
@@ -381,7 +455,7 @@
 	],
 	"fullListingOnly": true,
 	"rebuildReview": {
-		"implementation": "86f829abf99cd17dcc0b3bb60eb3e24d50fd84f91ce9d2ab601ef28abb66ed38",
+		"implementation": "6ba8ac1c841dfeab255e41ed6e46ae4c8c6e6bbb91614a74b7c1aa18a505de38",
 		"refused": "draws someone rising from a chair in three stages and sizes the words to stand under them, which a design of your own can’t do."
 	}
 }

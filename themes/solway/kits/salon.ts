@@ -2,7 +2,8 @@
  * The Kindred Salon kit (solway-salon): a small independent hair salon. Home follows the order a visitor decides in
  * (who it is for, what is done, who does it, what it costs, the work, where, how to ask). Every price is written once
  * in `salon-data.ts`: the entries of the Service menu collection, which has no pages and which Home and Services and
- * prices both list. The four lengths of hair that open Home name their own prices.
+ * prices both list. Two places on Home hold their own words for it: the four lengths of hair that open the page name
+ * their prices, and the three kinds of service under them the range of times each takes.
  *
  * The salon has no booking provider connected, so the action everywhere is a request ("Request an appointment"): the
  * Book page sends an enquiry to a form service and carries the phone number and email beside it. Where an owner

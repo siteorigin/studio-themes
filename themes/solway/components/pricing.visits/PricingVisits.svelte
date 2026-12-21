@@ -35,28 +35,32 @@
 	} = $props();
 
 	/**
-	 * A visit's length in minutes, or nothing unless the whole entry is one length: a number, alone or with an hour or
-	 * minute unit ("40", "45 min", "1 hour", "1,5 h."). An hour unit is read first, so a word for minutes never makes an
-	 * hour one minute. Arabic and Persian digits are read too; the page keeps the owner's own words and digits.
+	 * A visit's length in minutes, or undefined unless the whole entry is one length: hours, minutes or both, a number
+	 * alone being minutes ("40", "45 min", "1 hour", "1,5 h.", "1 h 30 min"). An hour unit is read first, so a word for
+	 * minutes never makes an hour one minute. Arabic and Persian digits are read too; the page keeps the owner's own words
+	 * and digits.
 	 */
-	const digits = (visit) => String(visit.length ?? '').replace(/[٠-٩۰-۹]/g, (digit) => String(digit.charCodeAt(0) % 16)).trim();
+	const digits = (visit) => String(visit.length ?? '').replace(/[٠-٩۰-۹]/g, (digit) => String(digit.charCodeAt(0) % 16)).replace(/٫/g, '.').trim();
 	const escaped = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-	const minuteUnit = $derived(`min(?:s|utes?)?${has(unit) ? `|${escaped(String(unit).trim()).replace(/\s+/g, '\\s+')}` : ''}`);
+	const minuteUnit = $derived(`min(?:s|utes?)?|m${has(unit) ? `|${escaped(String(unit).trim()).replace(/\s+/g, '\\s+')}` : ''}`);
 	function duration(visit) {
-		const length = new RegExp(`^(\\d+(?:[.,]\\d+)?)\\s*(?:(hours?|hrs?|h)|${minuteUnit})?\\.?$`, 'i').exec(digits(visit));
-		return length ? Number(length[1].replace(',', '.')) * (length[2] ? 60 : 1) : 0;
+		const amount = '(\\d+(?:[.,]\\d+)?|[.,]\\d+)';
+		const length = new RegExp(`^(?:${amount}\\s*(?:hours?|hrs?|h)\\.?[,\\s]*(?:and\\s+)?)?(?:${amount}\\s*(?:${minuteUnit})?\\.?)?$`, 'i').exec(digits(visit));
+		if (!length?.[1] && !length?.[2]) return undefined;
+		const [hours, minutes] = [length[1], length[2]].map((part) => Number((part ?? '0').replace(',', '.')));
+		return hours * 60 + minutes;
 	}
-	/** A visit is here while its length says something: a blank or a zero leaves it out. */
+	/** A visit is here while its length says something: a blank or a zero ("0", "0 min") leaves it out. */
 	const visits = $derived([
 		{ key: 'first', title: firstTitle, length: firstMinutes, price: firstPrice, note: firstNote },
 		{ key: 'next', title: nextTitle, length: nextMinutes, price: nextPrice, note: nextNote }
-	].filter((visit) => !/^0*$/.test(digits(visit))));
+	].filter((visit) => digits(visit) !== '' && duration(visit) !== 0));
 	/** A range ("30–40") or "by arrangement" can't be measured, so it is never drawn to scale: the visits share the row. */
 	const scaled = $derived(variant_scale !== 'equal' && visits.every((visit) => duration(visit) > 0));
 	/** A visit's share, kept between five minutes and eight hours so one mistyped figure cannot squeeze out the other. */
 	const minutes = (visit) => scaled ? Math.min(480, Math.max(5, duration(visit))) : 1;
 	/** A number, or a range of two, written with no unit of its own, takes the shared word. */
-	const bare = (visit) => /^\d+(?:[.,]\d+)?(?:\s*[-–—]\s*\d+(?:[.,]\d+)?)?$/.test(digits(visit));
+	const bare = (visit) => /^\d+(?:[.,]\d+)?(?:\s*(?:[-–—]|to)\s*\d+(?:[.,]\d+)?)?$/.test(digits(visit));
 	const tracks = $derived(visits.map((visit) => `minmax(min(18rem, 45%), ${minutes(visit)}fr)`).join(' '));
 	const longest = $derived(Math.max(...visits.map(minutes), 1));
 	const acts = $derived(has(actionLabel) && has(actionLink));

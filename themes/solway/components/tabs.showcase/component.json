@@ -335,12 +335,126 @@
 													"tag": "dt",
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "md-label",
-															"tag": "span",
-															"text": {
+															"tag": "div",
+															"when": {
 																"$item": "label"
-															}
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-label-if4",
+																	"tag": "div",
+																	"when": {
+																		"$item": "heading"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-label-4",
+																			"tag": "span",
+																			"text": {
+																				"$item": "label"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "element",
+																	"id": "md-label-else4",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "heading"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-label-if3",
+																			"tag": "div",
+																			"when": {
+																				"$item": "copy"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-label-3",
+																					"tag": "span",
+																					"text": {
+																						"$item": "label"
+																					}
+																				}
+																			]
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-label-else3",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "copy"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-label-if2",
+																					"tag": "div",
+																					"when": {
+																						"$item": "image"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-label-2",
+																							"tag": "span",
+																							"text": {
+																								"$item": "label"
+																							}
+																						}
+																					]
+																				},
+																				{
+																					"kind": "element",
+																					"id": "md-label-else2",
+																					"tag": "div",
+																					"unless": {
+																						"$item": "image"
+																					},
+																					"children": [
+																						{
+																							"kind": "element",
+																							"id": "md-label-if1",
+																							"tag": "div",
+																							"when": {
+																								"$item": "actionLabel"
+																							},
+																							"children": [
+																								{
+																									"kind": "element",
+																									"id": "md-label-and1",
+																									"tag": "div",
+																									"when": {
+																										"$item": "actionLink"
+																									},
+																									"children": [
+																										{
+																											"kind": "text",
+																											"id": "md-label-1",
+																											"tag": "span",
+																											"text": {
+																												"$item": "label"
+																											}
+																										}
+																									]
+																								}
+																							]
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
 														}
 													]
 												}
@@ -672,6 +786,6 @@
 		"image"
 	],
 	"rebuildReview": {
-		"implementation": "afdefddafbf91953d55abfa03a40eafa049ec8e9b8b443b61487e4f79464ddb2"
+		"implementation": "549b14d3d6c53b78699a2fbdb4e9a2c32a4c22dd94ac02ce49279d5a6eeb1178"
 	}
 }

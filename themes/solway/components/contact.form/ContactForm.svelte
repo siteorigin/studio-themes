@@ -606,8 +606,10 @@
 				</ul>
 			{/if}
 			<p data-so-text={connected ? undefined : so_text?.('offlineMessage')} class="so-form__offline-text">{offlineText}</p>
-			{#if fallback && (phoneLink || emailLink) && has(privacyNotice)}
-				<SoRichText value={privacyNotice} class="so-form__privacy" />
+			{#if fallback && (phoneLink || emailLink)}
+				<!-- What to leave out of a message holds for a call or an email too. -->
+				{#if has(note)}<p data-so-text={so_text?.('note')} class={['so-form__note', so_o?.note]}>{note}</p>{/if}
+				{#if has(privacyNotice)}<SoRichText value={privacyNotice} class="so-form__privacy" />{/if}
 			{/if}
 		</div>
 	{/if}
