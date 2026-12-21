@@ -108,6 +108,22 @@
 					"default": "",
 					"maxLength": 24,
 					"description": "A short name for this drawing that its enlarged details give, such as A or Ground. Keep it when you move the plan or change its picture; give a new drawing a reference of its own."
+				},
+				"downloadLink": {
+					"type": "link",
+					"label": "Download link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "A separate file for this plan, such as a PDF. With no file, the link saves the plan’s own picture. A plan with a file and no picture still shows its name, area and file."
+				},
+				"downloadLabel": {
+					"type": "string",
+					"label": "Download label",
+					"default": "",
+					"description": "The words for this file, such as Download ground floor (PDF). Leave blank to use the section’s download words.",
+					"maxLength": 96
 				}
 			},
 			"default": [],
@@ -409,6 +425,7 @@
 		"plans.label",
 		"plans.area",
 		"plans.caption",
+		"plans.downloadLabel",
 		"details.text",
 		"planNote",
 		"downloadLabel",
@@ -433,304 +450,270 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "title",
+					"id": "container",
 					"tag": "div",
 					"children": [
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
 						{
 							"kind": "element",
-							"id": "summary",
-							"tag": "p",
-							"children": [
-								{
-									"kind": "text",
-									"id": "md-kind",
-									"tag": "span",
-									"text": {
-										"$prop": "kind"
-									},
-									"when": {
-										"$prop": "kind"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "md-area",
-									"tag": "span",
-									"text": {
-										"$prop": "area"
-									},
-									"when": {
-										"$prop": "area"
-									}
-								}
-							]
-						}
-					]
-				},
-				{
-					"kind": "repeat",
-					"id": "md-plans",
-					"list": "plans",
-					"children": [
-						{
-							"kind": "text",
-							"id": "md-name",
-							"tag": "span",
-							"text": {
-								"$item": "label"
-							},
-							"when": {
-								"$item": "image"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "planArea",
-							"tag": "span",
-							"text": {
-								"$item": "area"
-							},
-							"when": {
-								"$item": "image"
-							}
-						}
-					]
-				},
-				{
-					"kind": "repeat",
-					"id": "md-details",
-					"list": "details",
-					"children": [
-						{
-							"kind": "text",
-							"id": "subject",
-							"tag": "h2",
-							"text": {
-								"$item": "title"
-							},
-							"when": {
-								"$item": "title"
-							},
-							"itemHeading": true
-						},
-						{
-							"kind": "text",
-							"id": "explanation",
-							"tag": "p",
-							"text": {
-								"$item": "text"
-							},
-							"when": {
-								"$item": "title"
-							}
-						}
-					],
-					"when": {
-						"$prop": "plans"
-					}
-				},
-				{
-					"kind": "element",
-					"id": "decision",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "text",
-							"id": "planNote",
-							"tag": "p",
-							"text": {
-								"$prop": "planNote"
-							},
-							"when": {
-								"$prop": "plans"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "download",
-							"tag": "span",
-							"text": {
-								"$prop": "downloadLabel"
-							},
-							"when": {
-								"$prop": "plans"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "status",
-							"tag": "p",
-							"text": {
-								"$prop": "status"
-							},
-							"when": {
-								"$prop": "status"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "price",
-							"tag": "p",
-							"text": {
-								"$prop": "price"
-							},
-							"when": {
-								"$prop": "price"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "priceNote",
-							"tag": "p",
-							"text": {
-								"$prop": "priceNote"
-							},
-							"when": {
-								"$prop": "price"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "action",
-							"link": {
-								"$prop": "actionLink"
-							},
-							"label": {
-								"$prop": "actionLabel"
-							},
-							"appearance": "primary",
-							"when": {
-								"$prop": "actionLabel"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "secondaryAction",
-							"link": {
-								"$prop": "secondaryLink"
-							},
-							"label": {
-								"$prop": "secondaryLabel"
-							},
-							"appearance": "secondary",
-							"when": {
-								"$prop": "secondaryLabel"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "note",
-							"tag": "p",
-							"text": {
-								"$prop": "note"
-							},
-							"when": {
-								"$prop": "actionLabel"
-							}
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "account",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "repeat",
-							"id": "md-images",
-							"list": "images",
-							"children": [
-								{
-									"kind": "text",
-									"id": "caption",
-									"tag": "figcaption",
-									"text": {
-										"$item": "caption"
-									},
-									"when": {
-										"$item": "image"
-									}
-								}
-							]
-						},
-						{
-							"kind": "element",
-							"id": "copy",
+							"id": "title",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "rich",
-									"id": "body",
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
 									"text": {
-										"$prop": "body"
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
 									}
 								},
 								{
-									"kind": "repeat",
-									"id": "md-descriptions",
-									"list": "plans",
+									"kind": "element",
+									"id": "summary",
+									"tag": "p",
 									"children": [
 										{
 											"kind": "text",
-											"id": "description",
-											"tag": "p",
+											"id": "md-kind",
+											"tag": "span",
 											"text": {
-												"$item": "caption"
+												"$prop": "kind"
+											},
+											"when": {
+												"$prop": "kind"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-area",
+											"tag": "span",
+											"text": {
+												"$prop": "area"
+											},
+											"when": {
+												"$prop": "area"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "repeat",
+							"id": "md-plans",
+							"list": "plans",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-plan",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-name",
+											"tag": "span",
+											"text": {
+												"$item": "label"
 											},
 											"when": {
 												"$item": "image"
 											}
-										}
-									]
-								},
-								{
-									"kind": "element",
-									"id": "facts",
-									"tag": "dl",
-									"children": [
+										},
 										{
-											"kind": "repeat",
-											"id": "md-facts",
-											"list": "facts",
+											"kind": "element",
+											"id": "md-file-name",
+											"tag": "div",
+											"when": {
+												"$prop": "showDownloads"
+											},
+											"unless": {
+												"$item": "image"
+											},
 											"children": [
 												{
 													"kind": "element",
-													"id": "md-fact",
+													"id": "md-file-name-linked",
 													"tag": "div",
+													"when": {
+														"$item": "downloadLink"
+													},
 													"children": [
 														{
 															"kind": "text",
-															"id": "label",
-															"tag": "dt",
+															"id": "md-own-name",
+															"tag": "span",
 															"text": {
 																"$item": "label"
 															},
 															"when": {
-																"$item": "label"
+																"$item": "downloadLabel"
 															}
 														},
 														{
-															"kind": "text",
-															"id": "value",
-															"tag": "dd",
-															"text": {
-																"$item": "value"
+															"kind": "element",
+															"id": "md-shared-name",
+															"tag": "div",
+															"unless": {
+																"$item": "downloadLabel"
 															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-shared-name-text",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	},
+																	"when": {
+																		"$prop": "downloadLabel"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "planArea",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-area-value",
+													"tag": "span",
+													"text": {
+														"$item": "area"
+													},
+													"when": {
+														"$item": "image"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-file-area",
+													"tag": "div",
+													"when": {
+														"$prop": "showDownloads"
+													},
+													"unless": {
+														"$item": "image"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-file-area-linked",
+															"tag": "div",
 															"when": {
-																"$item": "value"
+																"$item": "downloadLink"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-own-area",
+																	"tag": "span",
+																	"text": {
+																		"$item": "area"
+																	},
+																	"when": {
+																		"$item": "downloadLabel"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-shared-area",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "downloadLabel"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-shared-area-text",
+																			"tag": "span",
+																			"text": {
+																				"$item": "area"
+																			},
+																			"when": {
+																				"$prop": "downloadLabel"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "download",
+											"tag": "div",
+											"when": {
+												"$prop": "showDownloads"
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-own-file",
+													"tag": "div",
+													"when": {
+														"$item": "downloadLink"
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-own-download",
+															"label": {
+																"$item": "downloadLabel"
+															},
+															"link": {
+																"$item": "downloadLink"
+															},
+															"appearance": "link",
+															"when": {
+																"$item": "downloadLabel"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "md-shared-download",
+															"label": {
+																"$prop": "downloadLabel"
+															},
+															"link": {
+																"$item": "downloadLink"
+															},
+															"appearance": "link",
+															"unless": {
+																"$item": "downloadLabel"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "md-picture-file",
+													"tag": "div",
+													"when": {
+														"$item": "image"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-download",
+															"tag": "span",
+															"text": {
+																"$prop": "downloadLabel"
+															},
+															"unless": {
+																"$item": "downloadLink"
 															}
 														}
 													]
@@ -738,43 +721,538 @@
 											]
 										}
 									]
-								},
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-plan-details",
+							"tag": "div",
+							"when": {
+								"$prop": "plans"
+							},
+							"children": [
 								{
-									"kind": "element",
-									"id": "md-items-list",
-									"tag": "ul",
+									"kind": "repeat",
+									"id": "md-details",
+									"list": "details",
 									"children": [
 										{
-											"kind": "repeat",
-											"id": "md-items",
-											"list": "items",
+											"kind": "element",
+											"id": "md-detail",
+											"tag": "div",
+											"when": {
+												"$item": "title"
+											},
 											"children": [
 												{
 													"kind": "element",
-													"id": "md-item",
-													"tag": "li",
+													"id": "subject",
+													"tag": "div",
 													"children": [
 														{
 															"kind": "text",
-															"id": "itemTitle",
-															"tag": "p",
+															"id": "md-subject",
+															"tag": "h3",
 															"text": {
 																"$item": "title"
 															},
 															"when": {
-																"$item": "title"
-															}
+																"$prop": "heading"
+															},
+															"itemHeading": true
 														},
 														{
 															"kind": "text",
-															"id": "itemText",
+															"id": "md-subject-alone",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$item": "title"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
+												},
+												{
+													"kind": "text",
+													"id": "explanation",
+													"tag": "p",
+													"text": {
+														"$item": "text"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "decision",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "planNote",
+									"tag": "p",
+									"text": {
+										"$prop": "planNote"
+									},
+									"when": {
+										"$prop": "plans"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "status",
+									"tag": "p",
+									"text": {
+										"$prop": "status"
+									},
+									"when": {
+										"$prop": "status"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "price",
+									"tag": "p",
+									"text": {
+										"$prop": "price"
+									},
+									"when": {
+										"$prop": "price"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "priceNote",
+									"tag": "p",
+									"text": {
+										"$prop": "priceNote"
+									},
+									"when": {
+										"$prop": "price"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"link": {
+										"$prop": "actionLink"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "secondaryAction",
+									"label": {
+										"$prop": "secondaryLabel"
+									},
+									"link": {
+										"$prop": "secondaryLink"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "secondaryLabel"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "note",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-note-linked",
+											"tag": "div",
+											"when": {
+												"$prop": "actionLink"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-note",
+													"tag": "p",
+													"text": {
+														"$prop": "note"
+													},
+													"when": {
+														"$prop": "actionLabel"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-note-unnamed",
+													"tag": "div",
+													"unless": {
+														"$prop": "actionLabel"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-note-second",
+															"tag": "div",
+															"when": {
+																"$prop": "secondaryLabel"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-note-second-text",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "note"
+																	},
+																	"when": {
+																		"$prop": "secondaryLink"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "md-note-unlinked",
+											"tag": "div",
+											"unless": {
+												"$prop": "actionLink"
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-note-only",
+													"tag": "div",
+													"when": {
+														"$prop": "secondaryLabel"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-note-only-text",
 															"tag": "p",
 															"text": {
-																"$item": "description"
+																"$prop": "note"
 															},
 															"when": {
-																"$item": "description"
+																"$prop": "secondaryLink"
 															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "account",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "gallery",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-images",
+											"list": "images",
+											"children": [
+												{
+													"kind": "text",
+													"id": "caption",
+													"tag": "figcaption",
+													"text": {
+														"$item": "caption"
+													},
+													"when": {
+														"$item": "image"
+													}
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "copy",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "rich",
+											"id": "body",
+											"text": {
+												"$prop": "body"
+											}
+										},
+										{
+											"kind": "repeat",
+											"id": "md-descriptions",
+											"list": "plans",
+											"children": [
+												{
+													"kind": "element",
+													"id": "description",
+													"tag": "div",
+													"when": {
+														"$item": "caption"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-described",
+															"tag": "div",
+															"when": {
+																"$item": "image"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-described-name",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-described-text",
+																	"tag": "span",
+																	"text": {
+																		"$item": "caption"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-file-only",
+															"tag": "div",
+															"when": {
+																"$prop": "showDownloads"
+															},
+															"unless": {
+																"$item": "image"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-file-described",
+																	"tag": "div",
+																	"when": {
+																		"$item": "downloadLink"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-own-described",
+																			"tag": "div",
+																			"when": {
+																				"$item": "downloadLabel"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-own-described-name",
+																					"tag": "span",
+																					"text": {
+																						"$item": "label"
+																					}
+																				},
+																				{
+																					"kind": "text",
+																					"id": "md-own-described-text",
+																					"tag": "span",
+																					"text": {
+																						"$item": "caption"
+																					}
+																				}
+																			]
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-shared-described",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "downloadLabel"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-shared-described-named",
+																					"tag": "div",
+																					"when": {
+																						"$prop": "downloadLabel"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-shared-described-name",
+																							"tag": "span",
+																							"text": {
+																								"$item": "label"
+																							}
+																						},
+																						{
+																							"kind": "text",
+																							"id": "md-shared-described-text",
+																							"tag": "span",
+																							"text": {
+																								"$item": "caption"
+																							}
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "facts",
+											"tag": "dl",
+											"children": [
+												{
+													"kind": "repeat",
+													"id": "md-facts",
+													"list": "facts",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-fact",
+															"tag": "div",
+															"when": {
+																"$item": "label"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-fact-pair",
+																	"tag": "div",
+																	"when": {
+																		"$item": "value"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "label",
+																			"tag": "dt",
+																			"text": {
+																				"$item": "label"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "value",
+																			"tag": "dd",
+																			"text": {
+																				"$item": "value"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "md-items-list",
+											"tag": "ul",
+											"children": [
+												{
+													"kind": "repeat",
+													"id": "md-items",
+													"list": "items",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-item",
+															"tag": "li",
+															"when": {
+																"$item": "title"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "group",
+																	"tag": "div",
+																	"when": {
+																		"$item": "group"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-group",
+																			"tag": "h3",
+																			"text": {
+																				"$item": "group"
+																			},
+																			"when": {
+																				"$prop": "heading"
+																			},
+																			"itemHeading": true
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-group-alone",
+																			"tag": {
+																				"$prop": "headingLevel"
+																			},
+																			"text": {
+																				"$item": "group"
+																			},
+																			"unless": {
+																				"$prop": "heading"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "text",
+																	"id": "itemTitle",
+																	"tag": "p",
+																	"text": {
+																		"$item": "title"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "itemText",
+																	"tag": "p",
+																	"text": {
+																		"$item": "description"
+																	},
+																	"when": {
+																		"$item": "description"
+																	}
+																}
+															]
 														}
 													]
 												}
@@ -1195,28 +1673,86 @@
 				"items.title"
 			]
 		},
-		"plans.caption": {
-			"has": [
-				"plans.image"
-			]
-		},
-		"plans.label": {
-			"has": [
-				"plans.image"
-			]
-		},
+		"plans.caption": [
+			{
+				"has": [
+					"plans.image"
+				]
+			},
+			{
+				"has": [
+					"showDownloads",
+					"plans.downloadLink",
+					"plans.downloadLabel"
+				]
+			},
+			{
+				"has": [
+					"showDownloads",
+					"plans.downloadLink",
+					"downloadLabel"
+				]
+			}
+		],
+		"plans.label": [
+			{
+				"has": [
+					"plans.image"
+				]
+			},
+			{
+				"has": [
+					"showDownloads",
+					"plans.downloadLink",
+					"plans.downloadLabel"
+				]
+			},
+			{
+				"has": [
+					"showDownloads",
+					"plans.downloadLink",
+					"downloadLabel"
+				]
+			}
+		],
 		"details.text": {
 			"has": [
 				"details.title"
 			]
 		},
-		"plans.area": {
+		"plans.area": [
+			{
+				"has": [
+					"plans.image"
+				]
+			},
+			{
+				"has": [
+					"showDownloads",
+					"plans.downloadLink",
+					"plans.downloadLabel"
+				]
+			},
+			{
+				"has": [
+					"showDownloads",
+					"plans.downloadLink",
+					"downloadLabel"
+				]
+			}
+		],
+		"plans.downloadLabel": {
 			"has": [
-				"plans.image"
+				"showDownloads",
+				"plans.downloadLink"
 			]
 		}
 	},
 	"clippedPictures": [
 		"picture"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "662fe9a8447e40d3824f0ca01c6fb11144719924c97c72f0f74bd1fcf63d067f",
+		"refused": "enlarges measured parts of each floorplan and keeps them with the correct drawing, which a design of your own can’t reproduce."
+	}
 }

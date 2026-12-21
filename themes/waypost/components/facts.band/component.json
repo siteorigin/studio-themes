@@ -133,42 +133,86 @@
 											"kind": "element",
 											"id": "item",
 											"tag": "div",
+											"when": {
+												"$item": "label"
+											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "label",
-													"tag": "dt",
-													"text": {
-														"$item": "label"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "value",
-													"tag": "dd",
-													"text": {
+													"kind": "element",
+													"id": "md-fact-pair",
+													"tag": "div",
+													"when": {
 														"$item": "value"
-													}
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "label",
+															"tag": "dt",
+															"text": {
+																"$item": "label"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "value",
+															"tag": "dd",
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-value-link",
+																	"label": {
+																		"$item": "value"
+																	},
+																	"link": {
+																		"$item": "link"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$item": "link"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-value",
+																	"tag": "span",
+																	"text": {
+																		"$item": "value"
+																	},
+																	"unless": {
+																		"$item": "link"
+																	}
+																}
+															]
+														}
+													]
 												}
-											],
-											"link": {
-												"$item": "link"
-											}
+											]
 										}
 									]
 								}
 							]
 						},
 						{
-							"kind": "text",
-							"id": "note",
-							"tag": "p",
-							"text": {
-								"$prop": "note"
-							},
+							"kind": "element",
+							"id": "md-note",
+							"tag": "div",
 							"when": {
-								"$prop": "note"
-							}
+								"$prop": "items"
+							},
+							"children": [
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
+								}
+							]
 						}
 					]
 				}
@@ -399,5 +443,8 @@
 				"items.label"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "75122bb061aa7d1ebfce2d5a6a6ec800d690de9480df8c93b38b09e510b2a4af"
 	}
 }

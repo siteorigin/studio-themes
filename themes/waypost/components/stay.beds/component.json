@@ -268,73 +268,110 @@
 					"tag": "ul",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-rooms",
-							"list": "rooms",
+							"kind": "element",
+							"id": "room",
+							"tag": "li",
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-room",
-									"tag": "li",
+									"id": "text",
+									"tag": "div",
 									"children": [
 										{
-											"kind": "text",
-											"id": "floor",
-											"tag": "p",
-											"text": {
-												"$item": "floor"
-											},
-											"when": {
-												"$item": "floor"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "title",
-											"tag": "h2",
-											"text": {
-												"$item": "title"
-											},
-											"when": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "beds",
-											"tag": "p",
-											"text": {
-												"$item": "beds"
-											},
-											"when": {
-												"$item": "beds"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "detail",
-											"tag": "p",
-											"text": {
-												"$item": "text"
-											},
-											"when": {
-												"$item": "text"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "roomLink",
-											"label": {
-												"$item": "linkLabel"
-											},
-											"link": {
-												"$item": "link"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
+											"kind": "repeat",
+											"id": "md-rooms",
+											"list": "rooms",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-room",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "floor",
+															"tag": "p",
+															"text": {
+																"$item": "floor"
+															},
+															"when": {
+																"$item": "floor"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "title",
+															"tag": "div",
+															"when": {
+																"$item": "title"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-title",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-title-alone",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "text",
+															"id": "beds",
+															"tag": "p",
+															"text": {
+																"$item": "beds"
+															},
+															"when": {
+																"$item": "beds"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "detail",
+															"tag": "p",
+															"text": {
+																"$item": "text"
+															},
+															"when": {
+																"$item": "text"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "roomLink",
+															"label": {
+																"$item": "linkLabel"
+															},
+															"link": {
+																"$item": "link"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "linkLabel"
+															}
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -808,5 +845,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "6bc0e7877ecc2b01a636e6c3f4fb06243b78954fd76a60ad2e66bd65661ea175",
+		"refused": "sizes the illustrated beds from their widths so visitors can compare them at one scale, which a design of your own can’t reproduce."
 	}
 }

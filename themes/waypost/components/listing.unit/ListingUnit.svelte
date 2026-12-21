@@ -57,13 +57,18 @@
 	const title = $derived(has(heading) || has(kind) || has(area));
 	const pictures = $derived((images ?? []).filter((item) => has(item.image)));
 	const sheet = $derived(variant_layout === 'sheet');
-	const downloads = $derived(showDownloads && has(downloadLabel));
 	const drawings = $derived((plans ?? []).filter((plan) => has(plan.image)));
-	const key = $derived(drawings.length && (has(planNote) || (downloads && drawings.length === 1)));
+	// A plan offers its own file, else its picture. Words written for that file stand over the section's.
+	const ownFile = (plan) => has(plan.downloadLink) && (has(plan.downloadLabel) || has(downloadLabel));
+	const offered = (plan) => showDownloads && (ownFile(plan) || has(downloadLabel));
+	// A plan whose drawing is taken away keeps its name, area and file.
+	const papers = $derived((plans ?? []).filter((plan) => has(plan.image) || (showDownloads && ownFile(plan))));
+	const sole = $derived(papers.length === 1 ? drawings[0] : undefined);
+	const key = $derived(papers.length && (has(planNote) || (sole && offered(sole))));
 	const factList = $derived((facts ?? []).filter((fact) => has(fact.label) && has(fact.value)));
 	const groupOf = (item) => item.group?.trim() || '';
 	const groups = $derived([...new Set((items ?? []).filter((item) => has(item.title)).map(groupOf))]);
-	const copy = $derived(has(body) || drawings.some((plan) => has(plan.caption)) || factList.length || groups.length);
+	const copy = $derived(has(body) || papers.some((plan) => has(plan.caption)) || factList.length || groups.length);
 	const primary = $derived(has(actionLabel) && (has(actionLink) || so_editing));
 	const secondary = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
 	const action = $derived(primary || secondary);
@@ -119,7 +124,7 @@
 			return [id, file];
 		}));
 	};
-	const saveAs = $derived(fileNames(heading, drawings.map((plan) => {
+	const saveAs = $derived(fileNames(heading, drawings.filter((plan) => !ownFile(plan)).map((plan) => {
 		const index = plans.indexOf(plan);
 		return { id: plan.id, name: planName(plan, index), number: index + 1, src: String(plan.image.src ?? '') };
 	})));
@@ -141,13 +146,14 @@
 </script>
 
 {#snippet planLink(plan, name)}
-	<SoLink link={{ href: plan.image.src, download: saveAs.get(plan.id) }} appearance="link" class={['unit__download', so_o?.download]}>
-		<span data-so-text={so_text?.('downloadLabel')}>{downloadLabel}</span>
-		<span class={drawings.length === 1 ? 'so-visually-hidden' : undefined}> ({name})</span>
+	{@const own = ownFile(plan) && has(plan.downloadLabel)}
+	<SoLink link={ownFile(plan) ? plan.downloadLink : { href: plan.image.src, download: saveAs.get(plan.id) }} appearance="link" class={['unit__download', so_o?.download]}>
+		<span data-so-text={own ? so_text?.('plans.downloadLabel', plan.id) : so_text?.('downloadLabel')}>{own ? plan.downloadLabel : downloadLabel}</span>
+		<span class={papers.length === 1 ? 'so-visually-hidden' : undefined}> ({name})</span>
 	</SoLink>
 {/snippet}
 
-{#if title || drawings.length || offer || pictures.length || copy || so_editing}
+{#if title || papers.length || offer || pictures.length || copy || so_editing}
 	<section class={['unit', 'so-section', !steps.length && 'unit--no-trail', sheet && 'unit--sheet', `unit--tone-${variant_tone}`, fitPhotos && 'unit--fit', so_o?.root, className]} id={so_id}>
 		<div class={['unit__inner', so_o?.container]}>
 			{#if steps.length}
@@ -211,7 +217,7 @@
 									{/each}
 								</div>
 							</SoAction>
-							{#if downloads && drawings.length > 1}
+							{#if papers.length > 1 && offered(plan)}
 								<div class="unit__key">{@render planLink(plan, name)}</div>
 							{/if}
 						</div>
@@ -251,6 +257,17 @@
 							</div>
 						{/if}
 					</div>
+				{:else if papers.includes(plan)}
+					{@const name = planName(plan, i)}
+					<div class="unit__paper so-surface">
+						<div class="unit__whole">
+							<div class="unit__name">
+								<span data-so-text={so_text?.('plans.label', plan.id)}>{name}</span>
+								{#if has(plan.area)}<bdi class={['unit__plan-area', so_o?.planArea, so_oi?.[plan.id]?.planArea]} data-so-text={so_text?.('plans.area', plan.id)}>{plan.area}</bdi>{/if}
+							</div>
+							<div class="unit__key">{@render planLink(plan, name)}</div>
+						</div>
+					</div>
 				{/if}
 			{/each}
 
@@ -265,8 +282,8 @@
 					{#if key}
 						<div class="unit__key">
 							{#if has(planNote)}<p class={['unit__note', so_o?.planNote]} data-so-text={so_text?.('planNote')}>{planNote}</p>{/if}
-							{#if downloads && drawings.length === 1}
-								{@render planLink(drawings[0], planName(drawings[0], plans.indexOf(drawings[0])))}
+							{#if sole && offered(sole)}
+								{@render planLink(sole, planName(sole, plans.indexOf(sole)))}
 							{/if}
 						</div>
 					{/if}
@@ -319,11 +336,11 @@
 					{#if copy}
 						<div class={['unit__copy', so_o?.copy]}>
 							{#if has(body)}<SoRichText value={body} class={['unit__body', so_o?.body]} data-so-text={so_text?.('body')} />{/if}
-							<!-- With several drawings, each description names its plan, so it still reads as that plan's once they are moved. -->
+							<!-- With several plans, each description names its plan, so it still reads as that plan's once they are moved. -->
 							{#each plans ?? [] as plan, i (plan.id)}
-								{#if has(plan.image) && has(plan.caption)}
+								{#if papers.includes(plan) && has(plan.caption)}
 									<p class={['unit__description', so_o?.description, so_oi?.[plan.id]?.description]}>
-										{#if drawings.length > 1}<span class="unit__described">{planName(plan, i)}</span>{/if}
+										{#if papers.length > 1}<span class="unit__described">{planName(plan, i)}</span>{/if}
 										<span data-so-text={so_text?.('plans.caption', plan.id)}>{plan.caption}</span>
 									</p>
 								{/if}

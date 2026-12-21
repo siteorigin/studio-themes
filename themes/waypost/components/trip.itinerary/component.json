@@ -42,121 +42,187 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "intro",
+					"id": "wrap",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "list",
-					"tag": "ol",
-					"children": [
-						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "container",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "step",
-									"tag": "li",
-									"when": {
-										"$item": "title"
-									},
+									"id": "intro",
+									"tag": "div",
 									"children": [
 										{
 											"kind": "text",
-											"id": "time",
+											"id": "eyebrow",
 											"tag": "p",
 											"text": {
-												"$item": "time"
+												"$prop": "eyebrow"
 											}
 										},
 										{
 											"kind": "text",
-											"id": "title",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
 											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "place",
-											"tag": "p",
 											"text": {
-												"$item": "place"
-											}
-										},
-										{
-											"kind": "rich",
-											"id": "text",
-											"text": {
-												"$item": "text"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "included",
-											"tag": "p",
-											"text": {
-												"$item": "included"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "caption",
-											"tag": "p",
-											"text": {
-												"$item": "caption"
+												"$prop": "heading"
 											},
 											"when": {
-												"$item": "image"
+												"$prop": "heading"
 											}
 										},
 										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "body",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "list",
+											"tag": "ol",
+											"children": [
+												{
+													"kind": "repeat",
+													"id": "md-items",
+													"list": "items",
+													"children": [
+														{
+															"kind": "element",
+															"id": "step",
+															"tag": "li",
+															"when": {
+																"$item": "title"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "time",
+																	"tag": "p",
+																	"text": {
+																		"$item": "time"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "stepContent",
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "title",
+																			"tag": "div",
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-title",
+																					"tag": "h3",
+																					"text": {
+																						"$item": "title"
+																					},
+																					"when": {
+																						"$prop": "heading"
+																					},
+																					"itemHeading": true
+																				},
+																				{
+																					"kind": "text",
+																					"id": "md-title-alone",
+																					"tag": {
+																						"$prop": "headingLevel"
+																					},
+																					"text": {
+																						"$item": "title"
+																					},
+																					"unless": {
+																						"$prop": "heading"
+																					}
+																				}
+																			]
+																		},
+																		{
+																			"kind": "text",
+																			"id": "place",
+																			"tag": "p",
+																			"text": {
+																				"$item": "place"
+																			}
+																		},
+																		{
+																			"kind": "rich",
+																			"id": "text",
+																			"text": {
+																				"$item": "text"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "included",
+																			"tag": "p",
+																			"text": {
+																				"$item": "included"
+																			}
+																		},
+																		{
+																			"kind": "element",
+																			"id": "figure",
+																			"tag": "figure",
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "caption",
+																					"tag": "p",
+																					"text": {
+																						"$item": "caption"
+																					},
+																					"when": {
+																						"$item": "image"
+																					}
+																				}
+																			]
+																		},
+																		{
+																			"kind": "link",
+																			"id": "action",
+																			"label": {
+																				"$item": "linkLabel"
+																			},
+																			"link": {
+																				"$item": "link"
+																			},
+																			"appearance": "text",
+																			"when": {
+																				"$item": "linkLabel"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "note",
+											"tag": "p",
+											"text": {
+												"$prop": "note"
 											}
 										}
 									]
@@ -164,14 +230,6 @@
 							]
 						}
 					]
-				},
-				{
-					"kind": "text",
-					"id": "note",
-					"tag": "p",
-					"text": {
-						"$prop": "note"
-					}
 				}
 			]
 		}
@@ -871,5 +929,9 @@
 				"items.link"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "64a143904b387993a90731a438f3afab36ad953eb4b605953e7b7b32ee84b549",
+		"refused": "moves long time and day descriptions out of the narrow time column and above each stop, which a design of your own can’t work out."
 	}
 }

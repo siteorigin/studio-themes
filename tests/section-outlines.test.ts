@@ -236,15 +236,53 @@ const HELD: Record<string, string[]> = {
     'block.feature',
     'block.stat',
     'block.testimonial'
+  ],
+  // The plans an owner edits, each with its name, area and download; the schedules, notices and calls to act; and the
+  // sections whose every case agrees.
+  waypost: [
+    'floorplan.sheet',
+    'listing.unit',
+    'hero.plans',
+    'hero.centered',
+    'hero.ground',
+    'hero.inset',
+    'hero.split',
+    'hero.screenshot',
+    'content.text',
+    'content.schedule',
+    'content.pages',
+    'features.alternating',
+    'facts.band',
+    'stats.row',
+    'pricing.plans',
+    'pricing.seasons',
+    'blog.posts',
+    'cta.banner',
+    'logos.strip',
+    'place.access',
+    'site.search',
+    'stay.beds',
+    'stay.cutaway',
+    'stay.shelf',
+    'stay.welcome',
+    'trip.checklist',
+    'trip.departures',
+    'trip.itinerary',
+    'block.callout',
+    'block.download',
+    'block.feature',
+    'block.stat',
+    'block.testimonial'
   ]
 };
 
-/** The sections held that say nothing until the owner adds pictures or entries, so whose defaults read nothing. */
+/** The sections held that say nothing until the owner adds pictures, pages or entries, so whose defaults read nothing. */
 const EMPTY_AT_FIRST = [
   'stator / media.gallery', 'stator / media.carousel', 'foundation / blog.featured', 'foundation / blog.posts',
   'purlin / media.gallery', 'purlin / media.carousel', 'purlin / media.before-after',
   'rondo / media.gallery', 'rondo / blog.featured', 'rondo / blog.posts',
-  'pavilion / media.gallery', 'pavilion / media.carousel'
+  'pavilion / media.gallery', 'pavilion / media.carousel',
+  'waypost / content.pages', 'waypost / blog.posts'
 ];
 
 /** How the sections held are cleared one thing at a time, by theme. */
@@ -759,7 +797,167 @@ const ACCEPTED: Record<string, string | Reason> = {
     'items.label: the outline reads not a heading, the page not a heading, a list item',
     'items.value: the outline reads not a heading, the page not a heading, a list item',
     'items.value: the outline reads not a heading, a link, the page not a heading, a list item, a link'
-  ])
+  ]),
+  'waypost / hero.screenshot / * / frameTitle: the page shows it, the outline does not': {
+    why: 'the title of the window drawn around the picture is decoration, which an outline leaves out',
+    when: (set) => has(set.frameTitle) && (set.frame ?? 'window') === 'window'
+  },
+  'waypost / site.search / * / suggestions.terms: the page shows it, the outline does not': {
+    why: 'a suggestion is a button that runs a search on this page, which a copy of the page can’t',
+    when: (set) => rows(set.suggestions).some((r) => has(r.terms))
+  },
+  'waypost / block.testimonial / * / initials: the page shows it, the outline does not': {
+    why: 'the initials stand in for a portrait, which is decoration',
+    when: (set) => has(set.initials) && !has((set.portrait as { assetId?: string } | null)?.assetId)
+  },
+  'waypost / block.stat / value-only / value: the outline puts it in figure, root, the page in figure, root, value':
+    'with no label the figure is a paragraph and not a term with its value; a part can be named once, and the section’s usual arrangement names it',
+  'waypost / block.stat / value-only / unit: the outline puts it in figure, root, the page in figure, root, unit':
+    'with no label the figure is a paragraph and not a term with its value; a part can be named once, and the section’s usual arrangement names it',
+  'waypost / pricing.seasons / * / arrivalLabel: the outline puts it in container, facts, item, list, root, the page in container, facts, item, label, list, root': {
+    why: 'every figure carries a label; a part can be named once, and the section’s usual arrangement names it',
+    when: (set) => has(set.arrivalLabel) && rows(set.items).some((r) => has(r.name) && has(r.arrival))
+  },
+  'waypost / pricing.seasons / * / rateLabel: the outline puts it in container, facts, item, list, root, the page in container, facts, item, label, list, root': {
+    why: 'every figure carries a label; a part can be named once, and the section’s usual arrangement names it',
+    when: (set) => has(set.rateLabel) && rows(set.items).some((r) => has(r.name) && has(r.rate))
+  },
+  'waypost / pricing.seasons / * / secondLabel: the outline puts it in container, facts, item, list, root, the page in container, facts, item, label, list, root': {
+    why: 'every figure carries a label; a part can be named once, and the section’s usual arrangement names it',
+    when: (set) => has(set.secondLabel) && rows(set.items).some((r) => has(r.name) && has(r.second))
+  },
+  'waypost / trip.checklist / * / items.group: the outline shows it, the page does not': {
+    why: 'a group heads its rows on the page; an outline can’t group a list, so each row says its group (docs/studio-gaps.md)',
+    when: (set) => repeated(set.items, 'group', (r) => has(r.name))
+  },
+  'waypost / trip.departures / * / endLabel: the outline puts it in container, item, list, root, times, the page in container, item, label, list, root, times': {
+    why: 'both times carry a label; a part can be named once, and the section’s usual arrangement names it',
+    when: (set) => has(set.endLabel) && rows(set.items).some((r) => has(r.name) && has(r.end))
+  },
+  'waypost / content.schedule / * / items.day: the outline reads h3, a list item, the page h3': {
+    why: 'a day heads its run of rows on the page; an outline can’t group a list, so each row says its day (docs/studio-gaps.md)',
+    when: (set) => has(set.heading)
+  },
+  'waypost / content.schedule / * / items.day: the outline shows it, the page does not': {
+    why: 'a day heads its run of rows on the page; an outline can’t group a list, so each row says its day (docs/studio-gaps.md)',
+    when: (set) => repeated(set.items, 'day', (r) => has(r.time) || has(r.title) || has(r.details) || (set.showPlaces !== false && has(r.place)), (day) => day.toLowerCase())
+  },
+  'waypost / content.schedule / activities-only / items.day: the outline reads h2, a list item, the page h2':
+    'a day heads its run of rows on the page; an outline can’t group a list, so each row says its day (docs/studio-gaps.md)',
+  'waypost / hero.plans / * / homes.text: the outline reads it before homes.name, the page after': {
+    why: 'the page names every home in its tabs before any plan; the Markdown copy reads each home with its own plan',
+    when: (set) => rows(set.homes).filter((r) => pictured(r.plan)).length > 1
+  },
+  'waypost / hero.plans / unnamed / homes.text: the outline reads it before homes.size, the page after':
+    'the page names every home in its tabs before any plan; the Markdown copy reads each home with its own plan',
+  'waypost / hero.plans / unnamed / homes.name: the page shows it, the outline does not':
+    'a home with no name is called Home and its number, which only the page counts',
+  'waypost / hero.plans / one-home / homes.name: the outline puts it in container, name, names, root, stage, the page in container, root, stage':
+    'one home has no tab to choose it by, and its name stands under its drawing',
+  'waypost / hero.plans / one-home / homes.size: the outline puts it in container, name, names, root, stage, the page in container, root, stage':
+    'one home has no tab to choose it by, and its name stands under its drawing',
+  'waypost / hero.plans / only-drawing / homes.name: the outline puts it in container, name, names, root, stage, the page in container, root, stage':
+    'one home has no tab to choose it by, and its name stands under its drawing',
+  'waypost / hero.plans / only-drawing / homes.size: the outline puts it in container, name, names, root, stage, the page in container, root, stage':
+    'one home has no tab to choose it by, and its name stands under its drawing',
+  'waypost / floorplan.sheet / * / heading: the outline shows it, the page does not': {
+    why: 'an outline can’t tell a list whose every row is unfinished from one with something to show (docs/studio-gaps.md)',
+    when: (set) => !drawn(set)
+  },
+  'waypost / floorplan.sheet / * / note: the outline shows it, the page does not': {
+    why: 'an outline can’t tell a list whose every row is unfinished from one with something to show (docs/studio-gaps.md)',
+    when: (set) => !drawn(set)
+  },
+  'waypost / floorplan.sheet / empty / eyebrow: the outline shows it, the page does not':
+    'an outline can’t tell a list whose every row is unfinished from one with something to show (docs/studio-gaps.md)',
+  'waypost / floorplan.sheet / empty / lead: the outline shows it, the page does not':
+    'an outline can’t tell a list whose every row is unfinished from one with something to show (docs/studio-gaps.md)',
+  'waypost / floorplan.sheet / * / items.label: the outline puts it in container, figure, name, panel, root, the page in container, root, tab, tabs': {
+    why: 'the page names every plan in its tabs before any plan; the Markdown copy reads each plan with its own area, words and download',
+    when: (set) => (set.layout ?? 'tabs') === 'tabs' && drawn(set) > 1
+  },
+  'waypost / floorplan.sheet / * / items.area: the outline reads it before items.label, the page after': {
+    why: 'the page names every plan in its tabs before any plan; the Markdown copy reads each plan with its own area, words and download',
+    when: (set) => (set.layout ?? 'tabs') === 'tabs' && drawn(set) > 1
+  },
+  'waypost / floorplan.sheet / * / items.caption: the outline reads it before items.label, the page after': {
+    why: 'the page names every plan in its tabs before any plan; the Markdown copy reads each plan with its own area, words and download',
+    when: (set) => (set.layout ?? 'tabs') === 'tabs' && drawn(set) > 1
+  },
+  'waypost / floorplan.sheet / picture-download / downloadLabel: the outline reads not a heading, the page not a heading, a link':
+    'a picture that opens larger links to its own file, which is no page to read',
+  'waypost / floorplan.sheet / no-captions / heading: the outline puts it in container, heading, intro, introLayout, root, titleColumn, the page in container, heading, intro, introLayout, root':
+    'with nothing beside it the heading takes the whole width, so the canvas offers no divider there',
+  'waypost / floorplan.sheet / file-uses-label / heading: the outline puts it in container, heading, intro, introLayout, root, titleColumn, the page in container, heading, intro, introLayout, root':
+    'with nothing beside it the heading takes the whole width, so the canvas offers no divider there',
+  'waypost / floorplan.sheet / compare-mixed / heading: the outline puts it in container, heading, intro, introLayout, root, titleColumn, the page in container, heading, intro, introLayout, root':
+    'with nothing beside it the heading takes the whole width, so the canvas offers no divider there',
+  'waypost / content.pages / pictures-off / items.group: the outline reads not a heading, a list item, the page not a heading':
+    'the page first lists its categories as buttons that filter it, which a copy of the page can’t',
+  'waypost / content.pages / pictures-off / items.group: the outline puts it in card, category, container, grid, main, root, the page in container, main, root':
+    'the page first lists its categories as buttons that filter it, which a copy of the page can’t',
+  'waypost / content.pages / plans / items.group: the outline reads not a heading, a list item, the page not a heading':
+    'the page first lists its categories as buttons that filter it, which a copy of the page can’t',
+  'waypost / content.pages / plans / items.group: the outline puts it in card, category, container, grid, main, root, the page in container, main, root':
+    'the page first lists its categories as buttons that filter it, which a copy of the page can’t',
+  'waypost / content.pages / long-categories / items.group: the outline reads not a heading, a list item, the page not a heading':
+    'the page first lists its categories as buttons that filter it, which a copy of the page can’t',
+  'waypost / content.pages / long-categories / items.group: the outline puts it in card, category, container, grid, main, root, the page in container, main, root':
+    'the page first lists its categories as buttons that filter it, which a copy of the page can’t',
+  'waypost / listing.unit / * / plans.label: the outline reads it 2 times, the page shows it 1': {
+    why: 'the page names a plan again beside its description, without an editing mark, when there are several; an outline can’t count a list, so it names the plan there every time',
+    when: (set) => rows(set.plans).some((r) => has(r.label) && has(r.caption) && (pictured(r.image) || (set.showDownloads !== false && filed(r) && (has(r.downloadLabel) || has(set.downloadLabel ?? 'Download plan')))))
+  },
+  'waypost / listing.unit / drawing-removed / plans.label: the outline reads it before details.title, the page after':
+    'with several plans the page reads each with its own details; a list can’t be read inside another, so the Markdown copy reads the plans and then the details',
+  'waypost / listing.unit / drawing-removed / details.title: the outline shows it, the page does not':
+    'a detail of a plan whose drawing is gone shows on none, which an outline can’t tell',
+  'waypost / listing.unit / drawing-removed / details.text: the outline shows it, the page does not':
+    'a detail of a plan whose drawing is gone shows on none, which an outline can’t tell',
+  'waypost / listing.unit / * / plans.label: the outline reads not a heading, the page not a heading, a link': {
+    why: 'a picture that opens larger links to its own file, which is no page to read',
+    when: (set) => set.openPlans !== false && rows(set.plans).some((r) => pictured(r.image) && has(r.label))
+  },
+  'waypost / listing.unit / * / plans.area: the outline reads not a heading, the page not a heading, a link': {
+    why: 'a picture that opens larger links to its own file, which is no page to read',
+    when: (set) => set.openPlans !== false && rows(set.plans).some((r) => pictured(r.image) && has(r.area))
+  },
+  'waypost / listing.unit / * / downloadLabel: the outline reads not a heading, the page not a heading, a link': {
+    why: 'a plan with no file of its own saves its picture, whose address an outline can’t give (docs/studio-gaps.md)',
+    when: (set) => set.showDownloads !== false && has(set.downloadLabel ?? 'Download plan') && rows(set.plans).some((r) => pictured(r.image) && !filed(r))
+  },
+  'waypost / listing.unit / * / images.caption: the outline reads not a heading, the page not a heading, a link': {
+    why: 'a picture that opens larger links to its own file, which is no page to read',
+    when: (set) => set.openPhotos !== false && rows(set.images).some((r) => pictured(r.image) && has(r.caption))
+  },
+  'waypost / listing.unit / * / downloadLabel: the outline puts it in container, download, root, the page in container, decision, download, root': {
+    why: 'one plan’s download stands with the note under it, and several stand each under its own; an outline can’t count a list, so it is read with its plan',
+    when: (set) => set.showDownloads !== false && has(set.downloadLabel ?? 'Download plan') && rows(set.plans).filter((r) => pictured(r.image) || filed(r)).length === 1
+  },
+  'waypost / listing.unit / * / downloadLabel: the outline reads it before details.title, the page after': {
+    why: 'one plan’s download stands with the note under it, and several stand each under its own; an outline can’t count a list, so it is read with its plan',
+    when: (set) => set.showDownloads !== false && has(set.downloadLabel ?? 'Download plan') && rows(set.plans).filter((r) => pictured(r.image) || filed(r)).length === 1 && rows(set.details).some((r) => has(r.title))
+  },
+  'waypost / listing.unit / no-detail / downloadLabel: the outline reads it before planNote, the page after':
+    'one plan’s download stands with the note under it, and several stand each under its own; an outline can’t count a list, so it is read with its plan',
+  'waypost / listing.unit / all-plans / plans.label: the outline reads it before details.title, the page after':
+    'with several plans the page reads each with its own details; a list can’t be read inside another, so the Markdown copy reads the plans and then the details',
+  'waypost / listing.unit / moved-plans / plans.label: the outline reads it before details.title, the page after':
+    'with several plans the page reads each with its own details; a list can’t be read inside another, so the Markdown copy reads the plans and then the details',
+  'waypost / listing.unit / plan-files / plans.label: the outline reads it before details.title, the page after':
+    'with several plans the page reads each with its own details; a list can’t be read inside another, so the Markdown copy reads the plans and then the details',
+  'waypost / listing.unit / one-picture / items.group: the outline reads h2, a list item, the page h2':
+    'a group heads its rows on the page; an outline can’t group a list, so each row says its group (docs/studio-gaps.md)',
+  'waypost / listing.unit / full-list / items.group: the outline reads h2, a list item, the page h2':
+    'a group heads its rows on the page; an outline can’t group a list, so each row says its group (docs/studio-gaps.md)',
+  'waypost / listing.unit / full-list / items.group: the outline shows it, the page does not':
+    'a group heads its rows on the page; an outline can’t group a list, so each row says its group (docs/studio-gaps.md)',
+  'waypost / listing.unit / incomplete / details.title: the outline shows it, the page does not':
+    'a detail whose reference no drawing gives shows on none, which an outline can’t tell',
+  'waypost / listing.unit / incomplete / details.text: the outline shows it, the page does not':
+    'a detail whose reference no drawing gives shows on none, which an outline can’t tell',
+  'waypost / listing.unit / incomplete / plans.label: the page shows it, the outline does not':
+    'a plan with no name is called Plan and its number, which only the page counts'
 };
 
 /** Differences only a cleared field makes, each as the line it is found as, and why. */
@@ -816,6 +1014,14 @@ const has = (value: unknown) => typeof value === 'string' && value.trim() !== ''
 /** Whether a link goes somewhere, and whether a session's links hold a person's own page. */
 const leads = (link: unknown) => has((link as { target?: unknown } | undefined)?.target);
 const namesPerson = (links: unknown, person: Settings) => leads(person.link) && JSON.stringify(links ?? '').includes(JSON.stringify((person.link as Settings).target));
+
+const filed = (r: Settings) => leads(r.downloadLink);
+/** How many plans the plan sheet draws: one with a drawing, or a file with words for its link. */
+const drawn = (set: Settings) =>
+  rows(set.items).filter((r) => pictured(r.image) || (filed(r) && (has(r.downloadLabel) || has(set.downloadLabel ?? 'Download plan')))).length;
+/** Whether two rows that show, one after the other, name the same day or group, so the page names it once. */
+const repeated = (value: unknown, key: string, shows: (r: Settings) => boolean, name = (words: string) => words) =>
+  rows(value).filter(shows).some((r, i, all) => i > 0 && has(r[key]) && name(String(r[key]).trim()) === name(String(all[i - 1][key] ?? '').trim()));
 
 /** What the placement of the case `name` of `component` sets. */
 function settingsOf(project: OutlineProject, component: string, name: string): Settings {

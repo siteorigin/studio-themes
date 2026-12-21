@@ -42,148 +42,155 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "intro",
+					"id": "container",
 					"tag": "div",
 					"children": [
-						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "panel",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "text",
-							"id": "address",
-							"tag": "p",
-							"text": {
-								"$prop": "address"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "directions",
-							"link": {
-								"$prop": "directionsLink"
-							},
-							"label": {
-								"$prop": "directionsLabel"
-							},
-							"appearance": "secondary",
-							"when": {
-								"$prop": "directionsLink"
-							}
-						},
 						{
 							"kind": "element",
-							"id": "list",
-							"tag": "ul",
+							"id": "body",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "repeat",
-									"id": "md-items",
-									"list": "items",
+									"kind": "element",
+									"id": "intro",
+									"tag": "div",
 									"children": [
 										{
-											"kind": "element",
-											"id": "item",
-											"tag": "li",
-											"when": {
-												"$item": "text"
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
 											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "panel",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "address",
+											"tag": "p",
+											"text": {
+												"$prop": "address"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "directions",
+											"link": {
+												"$prop": "directionsLink"
+											},
+											"label": {
+												"$prop": "directionsLabel"
+											},
+											"appearance": "secondary",
+											"when": {
+												"$prop": "directionsLabel"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "list",
+											"tag": "ul",
 											"children": [
 												{
-													"kind": "text",
-													"id": "label",
-													"tag": "p",
-													"text": {
-														"$item": "label"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "text",
-													"tag": "p",
-													"text": {
-														"$item": "text"
-													}
-												},
-												{
-													"kind": "link",
-													"id": "link",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "linkLabel"
-													},
-													"appearance": "text",
-													"when": {
-														"$item": "linkLabel"
-													}
+													"kind": "repeat",
+													"id": "md-items",
+													"list": "items",
+													"children": [
+														{
+															"kind": "element",
+															"id": "item",
+															"tag": "li",
+															"when": {
+																"$item": "text"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "label",
+																	"tag": "p",
+																	"text": {
+																		"$item": "label"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "text",
+																	"tag": "p",
+																	"text": {
+																		"$item": "text"
+																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "link",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "linkLabel"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "linkLabel"
+																	}
+																}
+															]
+														}
+													]
 												}
 											]
 										}
 									]
+								},
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "figcaption",
+									"text": {
+										"$prop": "caption"
+									},
+									"when": {
+										"$prop": "image"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "mapNote",
+									"tag": "p",
+									"text": {
+										"$prop": "mapNote"
+									}
 								}
 							]
 						}
 					]
-				},
-				{
-					"kind": "element",
-					"id": "figure",
-					"tag": "figure",
-					"when": {
-						"$prop": "image"
-					},
-					"children": [
-						{
-							"kind": "text",
-							"id": "caption",
-							"tag": "figcaption",
-							"text": {
-								"$prop": "caption"
-							}
-						}
-					]
-				},
-				{
-					"kind": "text",
-					"id": "mapNote",
-					"tag": "p",
-					"text": {
-						"$prop": "mapNote"
-					}
 				}
 			]
 		}
@@ -798,5 +805,9 @@
 	},
 	"clippedPictures": [
 		"image"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "f4c812faeb6f637301579a14864958e63e10ecb3b4c686a1026d459ce73a044e",
+		"refused": "gives longer directions labels a separate line above their details, which a design of your own can’t decide from their length."
+	}
 }

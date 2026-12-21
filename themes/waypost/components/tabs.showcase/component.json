@@ -278,58 +278,43 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
-					"kind": "repeat",
-					"id": "md-tabs",
-					"list": "tabs",
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "list",
+							"id": "intro",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-tab",
-									"tag": "dt",
-									"children": [
-										{
-											"kind": "text",
-											"id": "md-label",
-											"tag": "span",
-											"text": {
-												"$item": "label"
-											}
-										}
-									]
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
 								}
 							]
 						},
@@ -339,43 +324,106 @@
 							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-panel",
-									"tag": "div",
-									"shownWhenChosen": true,
+									"kind": "repeat",
+									"id": "md-tabs",
+									"list": "tabs",
 									"children": [
 										{
-											"kind": "text",
-											"id": "md-heading",
-											"tag": "h3",
-											"text": {
-												"$item": "heading"
-											},
-											"when": {
-												"$item": "heading"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "rich",
-											"id": "md-copy",
-											"text": {
-												"$item": "copy"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-action",
-											"link": {
-												"$item": "actionLink"
-											},
-											"label": {
-												"$item": "actionLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "actionLabel"
-											}
+											"kind": "element",
+											"id": "panel",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-tab",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "element",
+															"id": "list",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "tab",
+																	"tag": "p",
+																	"text": {
+																		"$item": "label"
+																	}
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "md-panel",
+													"tag": "div",
+													"shownWhenChosen": true,
+													"children": [
+														{
+															"kind": "element",
+															"id": "content",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "title",
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-title",
+																			"tag": "h3",
+																			"text": {
+																				"$item": "heading"
+																			},
+																			"when": {
+																				"$prop": "heading"
+																			},
+																			"itemHeading": true
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-title-alone",
+																			"tag": {
+																				"$prop": "headingLevel"
+																			},
+																			"text": {
+																				"$item": "heading"
+																			},
+																			"unless": {
+																				"$prop": "heading"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "rich",
+																	"id": "copy",
+																	"text": {
+																		"$item": "copy"
+																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "action",
+																	"link": {
+																		"$item": "actionLink"
+																	},
+																	"label": {
+																		"$item": "actionLabel"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "actionLabel"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -670,5 +718,9 @@
 				"tabs.actionLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "0568f1abb040904ba560c7e6632084dfa84d80a9d47010306357e535786778c0",
+		"refused": "measures its tab row to scroll the selected tab into view, which a design of your own can’t reproduce."
 	}
 }

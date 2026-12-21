@@ -239,6 +239,13 @@
 						"alt": ""
 					},
 					"description": "Optional. Shown over the route's name. In One home large beside an index of the others, the first home uses the Panorama picture instead."
+				},
+				"mapNumber": {
+					"type": "string",
+					"label": "Number on the map",
+					"default": "",
+					"maxLength": 3,
+					"description": "The number or letter the map gives this route, so the two still match when routes are moved or removed. Leave all of them empty to number routes by their place in the list. Once one has a number, a route without one shows none. Shown in the Map layout."
 				}
 			},
 			"default": [],
@@ -307,8 +314,29 @@
 										"$prop": "caption"
 									},
 									"when": {
-										"$prop": "caption"
+										"$prop": "image"
 									}
+								},
+								{
+									"kind": "element",
+									"id": "md-second-only",
+									"tag": "div",
+									"unless": {
+										"$prop": "image"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-second-caption",
+											"tag": "figcaption",
+											"text": {
+												"$prop": "caption"
+											},
+											"when": {
+												"$prop": "image2"
+											}
+										}
+									]
 								}
 							]
 						},
@@ -383,22 +411,35 @@
 																	"kind": "element",
 																	"id": "fact",
 																	"tag": "div",
+																	"when": {
+																		"$item": "label"
+																	},
 																	"children": [
 																		{
-																			"kind": "text",
-																			"id": "factLabel",
-																			"tag": "dt",
-																			"text": {
-																				"$item": "label"
-																			}
-																		},
-																		{
-																			"kind": "text",
-																			"id": "factValue",
-																			"tag": "dd",
-																			"text": {
+																			"kind": "element",
+																			"id": "md-fact-pair",
+																			"tag": "div",
+																			"when": {
 																				"$item": "value"
-																			}
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "factLabel",
+																					"tag": "dt",
+																					"text": {
+																						"$item": "label"
+																					}
+																				},
+																				{
+																					"kind": "text",
+																					"id": "factValue",
+																					"tag": "dd",
+																					"text": {
+																						"$item": "value"
+																					}
+																				}
+																			]
 																		}
 																	]
 																}
@@ -414,11 +455,11 @@
 														{
 															"kind": "link",
 															"id": "action",
-															"link": {
-																"$prop": "primaryLink"
-															},
 															"label": {
 																"$prop": "primaryLabel"
+															},
+															"link": {
+																"$prop": "primaryLink"
 															},
 															"appearance": "primary",
 															"when": {
@@ -428,11 +469,11 @@
 														{
 															"kind": "link",
 															"id": "secondaryAction",
-															"link": {
-																"$prop": "secondaryLink"
-															},
 															"label": {
 																"$prop": "secondaryLabel"
+															},
+															"link": {
+																"$prop": "secondaryLink"
 															},
 															"appearance": "secondary",
 															"when": {
@@ -486,14 +527,70 @@
 															"kind": "element",
 															"id": "route",
 															"tag": "li",
+															"when": {
+																"$item": "label"
+															},
 															"children": [
 																{
 																	"kind": "text",
+																	"id": "md-number",
+																	"tag": "span",
+																	"text": {
+																		"$item": "mapNumber"
+																	}
+																},
+																{
+																	"kind": "element",
 																	"id": "routeLabel",
 																	"tag": "p",
-																	"text": {
-																		"$item": "label"
-																	}
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-route-named",
+																			"tag": "span",
+																			"unless": {
+																				"$item": "linkLabel"
+																			},
+																			"children": [
+																				{
+																					"kind": "link",
+																					"id": "md-route-link",
+																					"label": {
+																						"$item": "label"
+																					},
+																					"link": {
+																						"$item": "link"
+																					},
+																					"appearance": "plain",
+																					"when": {
+																						"$item": "link"
+																					}
+																				},
+																				{
+																					"kind": "text",
+																					"id": "md-route-unlinked",
+																					"tag": "span",
+																					"text": {
+																						"$item": "label"
+																					},
+																					"unless": {
+																						"$item": "link"
+																					}
+																				}
+																			]
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-route-label",
+																			"tag": "span",
+																			"text": {
+																				"$item": "label"
+																			},
+																			"when": {
+																				"$item": "linkLabel"
+																			}
+																		}
+																	]
 																},
 																{
 																	"kind": "text",
@@ -509,11 +606,11 @@
 																{
 																	"kind": "link",
 																	"id": "routeLink",
-																	"link": {
-																		"$item": "link"
-																	},
 																	"label": {
 																		"$item": "linkLabel"
+																	},
+																	"link": {
+																		"$item": "link"
 																	},
 																	"appearance": "text",
 																	"when": {
@@ -1612,5 +1709,9 @@
 				"routes.link"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "9a67f8fb520687b9693f783201688deddb1d6c6c8d9a0240d3e730c1b530a04b",
+		"refused": "keeps the whole route map clear of the title when its proportions change, which a design of your own can’t work out."
 	}
 }

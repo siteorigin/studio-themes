@@ -317,56 +317,334 @@
 				},
 				{
 					"kind": "element",
-					"id": "summary",
+					"id": "opening",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
-						},
-						{
 							"kind": "element",
-							"id": "facts",
-							"tag": "dl",
+							"id": "summary",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "repeat",
-									"id": "md-facts",
-									"list": "facts",
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "facts",
+									"tag": "dl",
 									"children": [
 										{
+											"kind": "repeat",
+											"id": "md-facts",
+											"list": "facts",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-fact",
+													"tag": "div",
+													"when": {
+														"$item": "label"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-fact-pair",
+															"tag": "div",
+															"when": {
+																"$item": "value"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "label",
+																	"tag": "dt",
+																	"text": {
+																		"$item": "label"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "value",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "value"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "offer",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "status",
+											"tag": "p",
+											"text": {
+												"$prop": "status"
+											},
+											"when": {
+												"$prop": "status"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "price",
+											"tag": "span",
+											"text": {
+												"$prop": "price"
+											},
+											"when": {
+												"$prop": "price"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "priceNote",
+											"tag": "span",
+											"text": {
+												"$prop": "priceNote"
+											},
+											"when": {
+												"$prop": "price"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "action",
+											"label": {
+												"$prop": "actionLabel"
+											},
+											"link": {
+												"$prop": "actionLink"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "actionLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "secondaryAction",
+											"label": {
+												"$prop": "secondaryLabel"
+											},
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"appearance": "secondary",
+											"when": {
+												"$prop": "secondaryLabel"
+											}
+										},
+										{
 											"kind": "element",
-											"id": "md-fact",
+											"id": "note",
 											"tag": "div",
 											"children": [
 												{
-													"kind": "text",
-													"id": "label",
-													"tag": "dt",
-													"text": {
-														"$item": "label"
-													},
+													"kind": "element",
+													"id": "md-note-linked",
+													"tag": "div",
 													"when": {
-														"$item": "label"
-													}
+														"$prop": "actionLink"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-note",
+															"tag": "p",
+															"text": {
+																"$prop": "note"
+															},
+															"when": {
+																"$prop": "actionLabel"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-note-unnamed",
+															"tag": "div",
+															"unless": {
+																"$prop": "actionLabel"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-note-second",
+																	"tag": "div",
+																	"when": {
+																		"$prop": "secondaryLabel"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-note-second-text",
+																			"tag": "p",
+																			"text": {
+																				"$prop": "note"
+																			},
+																			"when": {
+																				"$prop": "secondaryLink"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
 												},
 												{
-													"kind": "text",
-													"id": "value",
-													"tag": "dd",
-													"text": {
-														"$item": "value"
+													"kind": "element",
+													"id": "md-note-unlinked",
+													"tag": "div",
+													"unless": {
+														"$prop": "actionLink"
 													},
-													"when": {
-														"$item": "value"
-													}
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-note-only",
+															"tag": "div",
+															"when": {
+																"$prop": "secondaryLabel"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-note-only-text",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "note"
+																	},
+																	"when": {
+																		"$prop": "secondaryLink"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "details",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "copy",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "rich",
+									"id": "body",
+									"text": {
+										"$prop": "body"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "groups",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "list",
+											"tag": "ul",
+											"children": [
+												{
+													"kind": "repeat",
+													"id": "md-items",
+													"list": "items",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-item",
+															"tag": "li",
+															"when": {
+																"$item": "title"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "group",
+																	"tag": "div",
+																	"when": {
+																		"$item": "group"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-group",
+																			"tag": "h3",
+																			"text": {
+																				"$item": "group"
+																			},
+																			"when": {
+																				"$prop": "heading"
+																			},
+																			"itemHeading": true
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-group-alone",
+																			"tag": {
+																				"$prop": "headingLevel"
+																			},
+																			"text": {
+																				"$item": "group"
+																			},
+																			"unless": {
+																				"$prop": "heading"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "text",
+																	"id": "itemTitle",
+																	"tag": "p",
+																	"text": {
+																		"$item": "title"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "description",
+																	"tag": "p",
+																	"text": {
+																		"$item": "description"
+																	},
+																	"when": {
+																		"$item": "description"
+																	}
+																}
+															]
+														}
+													]
 												}
 											]
 										}
@@ -376,150 +654,28 @@
 						},
 						{
 							"kind": "element",
-							"id": "offer",
+							"id": "gallery",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "status",
-									"tag": "p",
-									"text": {
-										"$prop": "status"
-									},
-									"when": {
-										"$prop": "status"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "price",
-									"tag": "span",
-									"text": {
-										"$prop": "price"
-									},
-									"when": {
-										"$prop": "price"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "priceNote",
-									"tag": "span",
-									"text": {
-										"$prop": "priceNote"
-									},
-									"when": {
-										"$prop": "price"
-									}
-								},
-								{
-									"kind": "link",
-									"id": "action",
-									"link": {
-										"$prop": "actionLink"
-									},
-									"label": {
-										"$prop": "actionLabel"
-									},
-									"appearance": "primary",
-									"when": {
-										"$prop": "actionLabel"
-									}
-								},
-								{
-									"kind": "link",
-									"id": "secondaryAction",
-									"link": {
-										"$prop": "secondaryLink"
-									},
-									"label": {
-										"$prop": "secondaryLabel"
-									},
-									"appearance": "secondary",
-									"when": {
-										"$prop": "secondaryLabel"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "note",
-									"tag": "p",
-									"text": {
-										"$prop": "note"
-									},
-									"when": {
-										"$prop": "actionLabel"
-									}
-								}
-							]
-						}
-					]
-				},
-				{
-					"kind": "rich",
-					"id": "body",
-					"text": {
-						"$prop": "body"
-					}
-				},
-				{
-					"kind": "element",
-					"id": "list",
-					"tag": "ul",
-					"children": [
-						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
-							"children": [
-								{
-									"kind": "element",
-									"id": "md-item",
-									"tag": "li",
+									"kind": "repeat",
+									"id": "md-images",
+									"list": "images",
 									"children": [
 										{
 											"kind": "text",
-											"id": "itemTitle",
-											"tag": "p",
+											"id": "caption",
+											"tag": "figcaption",
 											"text": {
-												"$item": "title"
+												"$item": "caption"
 											},
 											"when": {
-												"$item": "title"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "description",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											},
-											"when": {
-												"$item": "description"
+												"$item": "image"
 											}
 										}
 									]
 								}
 							]
-						}
-					]
-				},
-				{
-					"kind": "repeat",
-					"id": "md-images",
-					"list": "images",
-					"children": [
-						{
-							"kind": "text",
-							"id": "caption",
-							"tag": "figcaption",
-							"text": {
-								"$item": "caption"
-							},
-							"when": {
-								"$item": "image"
-							}
 						}
 					]
 				}
@@ -940,5 +1096,9 @@
 	"clippedPictures": [
 		"image",
 		"photo"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "81448245244577cfed65031f7f038f34c81d3735407624bea0f26ebc049ff058",
+		"refused": "carries the room’s name and the request into the enquiry form, which a design of your own can’t reproduce."
+	}
 }

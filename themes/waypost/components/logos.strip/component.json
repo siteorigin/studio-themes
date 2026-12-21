@@ -157,65 +157,86 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": "p",
-					"text": {
-						"$prop": "heading"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "row",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-logos",
-							"list": "logos",
+							"kind": "element",
+							"id": "labelColumn",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "cell",
-									"tag": "li",
+									"kind": "text",
+									"id": "heading",
+									"tag": "p",
+									"text": {
+										"$prop": "heading"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "row",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-logos",
+									"list": "logos",
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-mark",
-											"tag": "div",
-											"link": {
-												"$item": "link"
-											},
+											"id": "cell",
+											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "wordmark",
-													"tag": "span",
-													"text": {
-														"$item": "name"
-													},
-													"unless": {
-														"$item": "logo"
-													}
-												},
-												{
 													"kind": "element",
-													"id": "md-pictured",
+													"id": "md-mark",
 													"tag": "div",
-													"when": {
-														"$item": "logo"
+													"link": {
+														"$item": "link"
 													},
 													"children": [
 														{
-															"kind": "text",
-															"id": "md-caption",
+															"kind": "element",
+															"id": "wordmark",
 															"tag": "span",
-															"text": {
-																"$item": "name"
-															},
-															"when": {
-																"$prop": "showNames"
-															}
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-name",
+																	"tag": "span",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"unless": {
+																		"$item": "logo"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-pictured",
+																	"tag": "span",
+																	"when": {
+																		"$item": "logo"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-caption",
+																			"tag": "span",
+																			"text": {
+																				"$item": "name"
+																			},
+																			"when": {
+																				"$prop": "showNames"
+																			}
+																		}
+																	]
+																}
+															]
 														}
 													]
 												}
@@ -487,5 +508,8 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "a53ceccba75fcb1906ea44f0dbc2be2907fd868b601a2a5822e523ffd5ed20ad"
 	}
 }

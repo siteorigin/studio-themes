@@ -334,83 +334,122 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
+					"id": "wrap",
 					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "md-list",
-							"tag": "ul",
+							"id": "container",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "repeat",
-									"id": "md-items",
-									"list": "items",
+									"kind": "element",
+									"id": "intro",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "grid",
+									"tag": "div",
 									"children": [
 										{
 											"kind": "element",
-											"id": "card",
-											"tag": "li",
+											"id": "list",
+											"tag": "ul",
 											"children": [
 												{
-													"kind": "text",
-													"id": "cardTitle",
-													"tag": "p",
-													"text": {
-														"$item": "title"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-description",
-													"tag": "p",
-													"text": {
-														"$item": "description"
-													}
-												},
-												{
-													"kind": "link",
-													"id": "md-link",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "linkLabel"
-													},
-													"appearance": "text",
-													"when": {
-														"$item": "linkLabel"
-													}
+													"kind": "repeat",
+													"id": "md-items",
+													"list": "items",
+													"children": [
+														{
+															"kind": "element",
+															"id": "card",
+															"tag": "li",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "groupTitle",
+																	"tag": "p",
+																	"text": {
+																		"$item": "group"
+																	},
+																	"when": {
+																		"$item": "group"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "cardBody",
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "cardTitle",
+																			"tag": "p",
+																			"text": {
+																				"$item": "title"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "cardText",
+																			"tag": "p",
+																			"text": {
+																				"$item": "description"
+																			}
+																		},
+																		{
+																			"kind": "link",
+																			"id": "md-link",
+																			"link": {
+																				"$item": "link"
+																			},
+																			"label": {
+																				"$item": "linkLabel"
+																			},
+																			"appearance": "text",
+																			"when": {
+																				"$item": "linkLabel"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
 												}
 											]
 										}
@@ -710,5 +749,9 @@
 				"items.link"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "f839c0d99ff833ba0ea486593a6f716bf485ab38967c699345388acd486d7ad0",
+		"refused": "gathers amenities under the group names you give them, including expandable groups, which a design of your own can’t reproduce."
 	}
 }

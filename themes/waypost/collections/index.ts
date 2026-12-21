@@ -31,9 +31,9 @@ import { collectionLayout, collectionLink, pageLink, type ContentBuilder } from 
 const e = (field: string, fields?: Record<string, string>) => ({ $entry: field, ...(fields ? { fields } : {}) });
 const FACTS = e('field.facts', { label: 'label', value: 'value' });
 const PICTURES = e('field.gallery', { image: 'image', caption: 'caption' });
-const PLANS = e('field.plans', { image: 'image', label: 'caption', area: 'area', caption: 'description' });
+const PLANS = e('field.plans', { image: 'image', label: 'caption', area: 'area', caption: 'description', downloadLink: 'download', downloadLabel: 'downloadLabel' });
 /** A home's plans, each with the reference its enlarged details find it by. */
-const UNIT_PLANS = e('field.plans', { image: 'image', label: 'caption', area: 'area', reference: 'reference', caption: 'description' });
+const UNIT_PLANS = e('field.plans', { image: 'image', label: 'caption', area: 'area', reference: 'reference', caption: 'description', downloadLink: 'download', downloadLabel: 'downloadLabel' });
 const PARTICULARS = e('field.particulars', { group: 'group', title: 'label', description: 'detail' });
 
 type Bound = ReturnType<typeof e>;
@@ -306,7 +306,7 @@ export const TOUR_LAYOUT = layout(
         pace: e('field.fact2'),
         map: e('field.routeMap'),
         jumpLabel: 'Pace, access and price',
-        itinerary: e('field.itinerary', { time: 'time', title: 'title', place: 'place', text: 'text' }),
+        itinerary: e('field.itinerary', { time: 'time', title: 'title', place: 'place', text: 'text', mapNumber: 'mapNumber' }),
         timing: 'Times are a guide. We adjust them to suit the weather and the group.',
         facts: FACTS,
         status: e('field.status'),

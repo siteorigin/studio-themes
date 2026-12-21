@@ -159,6 +159,23 @@ const VERDICTS: Record<string, { offered: string[]; refused: string[] }> = {
       'pricing.plans', 'pricing.toggle', 'pricing.compare', 'pricing.menu', 'data.table', 'faq.list', 'cta.banner',
       'contact.arrival', 'contact.hours', 'site.search', 'layout.section', 'layout.split', 'routes.audience', 'routes.doors', 'routes.growing'
     ]
+  },
+  waypost: {
+    offered: [
+      'facts.band', 'hero.centered', 'hero.split', 'hero.screenshot', 'logos.strip', 'stay.welcome',
+      'features.bento', 'content.media', 'place.access', 'content.text', 'stats.row', 'testimonials.grid', 'pricing.plans',
+      'media.carousel', 'media.map', 'media.embed', 'cta.banner', 'contact.details', 'layout.section',
+      'layout.split'
+    ],
+    refused: [
+      'hero.panorama', 'hero.plans', 'hero.town', 'hero.ground', 'hero.inset', 'intro.page', 'notice.status',
+      'features.grid', 'listing.cards', 'listing.compare', 'listing.room', 'listing.house', 'listing.unit',
+      'stay.cutaway', 'stay.beds', 'stay.shelf', 'features.alternating', 'tabs.showcase', 'content.steps-media',
+      'content.schedule', 'content.steps', 'trip.itinerary', 'trip.route', 'trip.departures', 'trip.checklist',
+      'area.guide', 'place.arrival', 'team.grid', 'pricing.toggle', 'pricing.compare', 'pricing.menu',
+      'pricing.seasons', 'data.table', 'faq.list', 'media.gallery', 'floorplan.sheet', 'booking.panel',
+      'site.search'
+    ]
   }
 };
 const READ = Object.keys(VERDICTS);

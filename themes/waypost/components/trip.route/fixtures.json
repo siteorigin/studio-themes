@@ -4428,5 +4428,155 @@
 				"alt": "Headland Walk"
 			}
 		}
+	},
+	"mapped-stop-removed": {
+		"props": {
+			"heading": "Ridge Day",
+			"lead": "The long ridge above the valley, with views to both coasts on a clear day.",
+			"image": {
+				"assetId": "@media:ot-ridge-1",
+				"alt": "Ridge Day"
+			},
+			"jumpLabel": "Pace, access and price",
+			"itinerary": [
+				{
+					"id": "r33",
+					"time": "09:00",
+					"title": "Meet the guide",
+					"place": "Village hall car park",
+					"text": "We’ll check your kit and talk you through the route.",
+					"mapNumber": "1"
+				},
+				{
+					"id": "r35",
+					"time": "12:30",
+					"title": "Lunch",
+					"place": "Summit shelter",
+					"text": "We’ll stop just below the summit, out of the wind and with a view.",
+					"mapNumber": "3"
+				},
+				{
+					"id": "r36",
+					"time": "14:00",
+					"title": "On the level",
+					"place": "The ridge",
+					"text": "The path levels out and the views open up.",
+					"mapNumber": "4"
+				},
+				{
+					"id": "r37",
+					"time": "15:00",
+					"title": "The descent",
+					"place": "Village",
+					"text": "We take the easy descent along the valley track.",
+					"mapNumber": "5"
+				}
+			],
+			"timing": "Times are a guide. We adjust them to suit the weather and the group.",
+			"facts": [
+				{
+					"id": "r38",
+					"label": "Duration and pace",
+					"value": "We walk 15 km at a brisk pace in about 7 hours, with 600 m of climbing."
+				},
+				{
+					"id": "r39",
+					"label": "Meeting point",
+					"value": "The village hall car park"
+				},
+				{
+					"id": "r40",
+					"label": "Group size",
+					"value": "Up to 8 guests"
+				},
+				{
+					"id": "r41",
+					"label": "Who it suits",
+					"value": "Fit walkers who are used to a full day in the hills."
+				},
+				{
+					"id": "r42",
+					"label": "The climb",
+					"value": "This walk isn’t for young children or anyone who can’t climb steadily for an hour."
+				}
+			],
+			"price": "From £58 per person",
+			"priceNote": "Illustrative price",
+			"actionLabel": "Ask about this tour",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"note": "An enquiry is not a booking.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:ot-ridge-2",
+						"alt": ""
+					}
+				}
+			],
+			"items": [
+				{
+					"id": "r43",
+					"group": "Included",
+					"title": "A qualified mountain-leader guide",
+					"description": ""
+				},
+				{
+					"id": "r44",
+					"group": "Included",
+					"title": "A first-aid kit and a group shelter",
+					"description": ""
+				},
+				{
+					"id": "r45",
+					"group": "Not included",
+					"title": "Lunch",
+					"description": ""
+				},
+				{
+					"id": "r46",
+					"group": "Bring",
+					"title": "Waterproof jacket",
+					"description": ""
+				},
+				{
+					"id": "r47",
+					"group": "Bring",
+					"title": "Walking boots or sturdy shoes",
+					"description": ""
+				},
+				{
+					"id": "r48",
+					"group": "Bring",
+					"title": "Water and a packed lunch",
+					"description": ""
+				},
+				{
+					"id": "r49",
+					"group": "Bring",
+					"title": "Sun cream and a hat",
+					"description": ""
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A full day on the ridge, with the longest climb in the first hour and the views for the rest. We carry the group’s first-aid kit and a shelter."
+						}
+					]
+				}
+			],
+			"map": {
+				"assetId": "@media:ot-route-ridge",
+				"alt": "Map of the ridge route"
+			},
+			"length": "7 hours",
+			"pace": "Brisk, 15 km"
+		}
 	}
 }

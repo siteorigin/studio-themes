@@ -177,78 +177,127 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "main",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-item",
-									"tag": "li",
-									"when": {
-										"$item": "pageLink"
-									},
+									"id": "grid",
+									"tag": "ul",
 									"children": [
 										{
-											"kind": "element",
-											"id": "card",
-											"tag": "div",
-											"when": {
-												"$item": "title"
-											},
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
 											"children": [
 												{
-													"kind": "link",
-													"id": "cardTitle",
-													"link": {
+													"kind": "element",
+													"id": "md-item",
+													"tag": "li",
+													"when": {
 														"$item": "pageLink"
 													},
-													"label": {
-														"$item": "title"
-													},
-													"appearance": "plain"
-												},
-												{
-													"kind": "text",
-													"id": "cardText",
-													"tag": "p",
-													"text": {
-														"$item": "description"
-													}
+													"children": [
+														{
+															"kind": "element",
+															"id": "card",
+															"tag": "div",
+															"when": {
+																"$item": "title"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-group",
+																	"tag": "div",
+																	"when": {
+																		"$prop": "showCategory"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "category",
+																			"tag": "p",
+																			"text": {
+																				"$item": "group"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "link",
+																	"id": "cardTitle",
+																	"label": {
+																		"$item": "title"
+																	},
+																	"link": {
+																		"$item": "pageLink"
+																	},
+																	"appearance": "plain"
+																},
+																{
+																	"kind": "element",
+																	"id": "md-words",
+																	"tag": "div",
+																	"when": {
+																		"$prop": "showDescriptions"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "cardText",
+																			"tag": "p",
+																			"text": {
+																				"$item": "description"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
 												}
 											]
 										}

@@ -157,87 +157,114 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "words",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "line",
-							"tag": "p",
-							"text": {
-								"$prop": "line"
-							},
-							"when": {
-								"$prop": "line"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
-						},
-						{
-							"kind": "repeat",
-							"id": "md-facts",
-							"list": "facts",
+							"kind": "element",
+							"id": "words",
+							"tag": "div",
 							"children": [
 								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "line",
+									"tag": "p",
+									"text": {
+										"$prop": "line"
+									},
+									"when": {
+										"$prop": "line"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								},
+								{
 									"kind": "element",
-									"id": "fact",
-									"tag": "div",
+									"id": "facts",
+									"tag": "dl",
 									"children": [
 										{
-											"kind": "text",
-											"id": "md-label",
-											"tag": "dt",
-											"text": {
-												"$item": "label"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-value",
-											"tag": "dd",
-											"text": {
-												"$item": "value"
-											}
+											"kind": "repeat",
+											"id": "md-facts",
+											"list": "facts",
+											"children": [
+												{
+													"kind": "element",
+													"id": "fact",
+													"tag": "div",
+													"when": {
+														"$item": "label"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-fact-pair",
+															"tag": "div",
+															"when": {
+																"$item": "value"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-label",
+																	"tag": "dt",
+																	"text": {
+																		"$item": "label"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-value",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "value"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
 										}
 									]
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"link": {
+										"$prop": "actionLink"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
 								}
 							]
-						},
-						{
-							"kind": "link",
-							"id": "action",
-							"link": {
-								"$prop": "actionLink"
-							},
-							"label": {
-								"$prop": "actionLabel"
-							},
-							"appearance": "primary",
-							"when": {
-								"$prop": "actionLabel"
-							}
 						}
 					]
 				}
@@ -590,5 +617,8 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "3016041c98c989bb3b1728cbf410ff3a2ad2008c6786ef9424bfb0d31f015936"
 	}
 }

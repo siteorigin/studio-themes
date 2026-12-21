@@ -24,7 +24,8 @@ const ID = {
 const PRICE_NOTE = 'Illustrative price';
 
 type Step = [time: string, title: string, place: string, text: string];
-const steps = (items: Step[]) => rows(items.map(([time, title, place, text]) => ({ time, title, place, text })));
+/** A day's stops, each with the number its route's own map gives it, so the two agree when a stop is moved or removed. */
+const steps = (items: Step[]) => rows(items.map(([time, title, place, text], i) => ({ time, title, place, text, mapNumber: String(i + 1) })));
 
 const IN = 'Included';
 const OUT = 'Not included';
@@ -256,13 +257,13 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           note: 'Dates are by enquiry. We reply with dates and a price.',
           facts: [],
           routesLabel: '',
-          // In the map's order: each route is numbered by its place here, and the map carries the same numbers.
+          // Each route has the number the map draws beside it, so moving or removing one here leaves the others matched.
           routes: [
-            { id: 'r1', label: 'Headland Walk', text: 'Coast walk · 11\u00a0km · 6 hours', linkLabel: '', link: entryLink(ID.headlandWalk) },
-            { id: 'r2', label: 'Estuary Paddle', text: 'Sea kayak · 6\u00a0km · 4 hours', linkLabel: '', link: entryLink(ID.estuaryPaddle) },
-            { id: 'r3', label: 'Ridge Day', text: 'Hill walk · 15\u00a0km · 7 hours', linkLabel: '', link: entryLink(ID.ridgeDay) },
-            { id: 'r4', label: 'Marsh Birds', text: 'Wildlife walk · 3\u00a0km · 3 hours', linkLabel: '', link: entryLink(ID.marshBirds) },
-            { id: 'r5', label: 'Valley Cycle', text: 'Cycle ride · 25\u00a0km · 5 hours', linkLabel: '', link: entryLink(ID.valleyCycle) }
+            { id: 'r1', mapNumber: '1', label: 'Headland Walk', text: 'Coast walk · 11\u00a0km · 6 hours', linkLabel: '', link: entryLink(ID.headlandWalk) },
+            { id: 'r2', mapNumber: '2', label: 'Estuary Paddle', text: 'Sea kayak · 6\u00a0km · 4 hours', linkLabel: '', link: entryLink(ID.estuaryPaddle) },
+            { id: 'r3', mapNumber: '3', label: 'Ridge Day', text: 'Hill walk · 15\u00a0km · 7 hours', linkLabel: '', link: entryLink(ID.ridgeDay) },
+            { id: 'r4', mapNumber: '4', label: 'Marsh Birds', text: 'Wildlife walk · 3\u00a0km · 3 hours', linkLabel: '', link: entryLink(ID.marshBirds) },
+            { id: 'r5', mapNumber: '5', label: 'Valley Cycle', text: 'Cycle ride · 25\u00a0km · 5 hours', linkLabel: '', link: entryLink(ID.valleyCycle) }
           ]
         // The days out are places before they are products: one map of the coast, and the list is its key.
         }, { variant: { layout: 'map' } }),
@@ -313,7 +314,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'tours', title: 'Tours', route: '/tours/', description: 'Every tour from {siteName}, with its duration, meeting point, pace and group size.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Tours', heading: 'Five days out', headingLevel: 'h1', lead: 'Dates are by enquiry: tell us the tour and when you would like to come, and we reply with the dates we can run it. Prices are illustrative.', showBreadcrumbs: false }, { variant: { tone: 'default', layout: 'key' } }),
-        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '2', cardCue: 'See the itinerary', factLabel1: 'Length', factLabel2: 'Pace', factLabel3: 'Start', factLabel4: 'Suits' }, { variant: { layout: 'column' } }), 'tours'),
+        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h2', lead: '', columns: '2', cardCue: 'See the itinerary', factLabel1: 'Length', factLabel2: 'Pace', factLabel3: 'Start', factLabel4: 'Suits' }, { variant: { layout: 'column' } }), 'tours'),
         b.place('booking.panel', { eyebrow: '', heading: 'Not sure which?', lead: 'Write to us and we will suggest the tours that suit you.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'You tell us', value: 'What you like doing and how long you would like to be out' }, { id: 'd2', label: 'We reply', value: 'With the tours that suit, and their dates' }], phone: '+44 1632 960371', email: 'hello@opentrail.example', note: 'An enquiry is not a booking.' }, { variant: { layout: 'line' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The guides who lead the tours at {siteName}.' }, (b) => [
@@ -404,7 +405,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           pages: { detail: true, archive: false },
           cardFields: RECORD_FACTS,
           fields: listingFields(['Length', 'Pace', 'Start', 'Suits'], {
-            routeMap: { type: 'image', label: 'Map of the route', description: 'Its stops are numbered in the order of the itinerary.', default: { assetId: null, alt: '' } },
+            routeMap: { type: 'image', label: 'Map of the route', description: 'Give each step of the itinerary the number this map has for it.', default: { assetId: null, alt: '' } },
             itinerary: {
               type: 'list',
               label: 'Itinerary',
@@ -414,7 +415,8 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
                 time: { type: 'string', label: 'Time or day', default: '' },
                 title: { type: 'string', label: 'Step', default: '', required: true },
                 place: { type: 'string', label: 'Place', default: '' },
-                text: { type: 'string', label: 'Detail', default: '' }
+                text: { type: 'string', label: 'Detail', default: '' },
+                mapNumber: { type: 'string', label: 'Number on the map', default: '', maxLength: 3, description: 'The number the map of the route gives this step. Keep it when you move the step. Leave all of them empty to number the steps by their order. Once one has a number, a step without one shows none.' }
               },
               default: [],
               max: 16

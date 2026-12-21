@@ -315,6 +315,308 @@
 			"max": 5
 		}
 	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "item",
+											"tag": "li",
+											"when": {
+												"$item": "name"
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "period",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "element",
+															"id": "name",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-titled",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-title-alone",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "name"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "text",
+															"id": "dates",
+															"tag": "p",
+															"text": {
+																"$item": "dates"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "terms",
+															"tag": "p",
+															"text": {
+																"$item": "terms"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "facts",
+													"tag": "dl",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-minimum-named",
+															"tag": "div",
+															"when": {
+																"$prop": "minimumLabel"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-minimum-pair",
+																	"tag": "div",
+																	"when": {
+																		"$item": "minimum"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "label",
+																			"tag": "dt",
+																			"text": {
+																				"$prop": "minimumLabel"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "minimum",
+																			"tag": "dd",
+																			"text": {
+																				"$item": "minimum"
+																			}
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-arrival-named",
+															"tag": "div",
+															"when": {
+																"$prop": "arrivalLabel"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-arrival-pair",
+																	"tag": "div",
+																	"when": {
+																		"$item": "arrival"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-arrival-label",
+																			"tag": "dt",
+																			"text": {
+																				"$prop": "arrivalLabel"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "arrival",
+																			"tag": "dd",
+																			"text": {
+																				"$item": "arrival"
+																			}
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-rate-named",
+															"tag": "div",
+															"when": {
+																"$prop": "rateLabel"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-rate-pair",
+																	"tag": "div",
+																	"when": {
+																		"$item": "rate"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-rate-label",
+																			"tag": "dt",
+																			"text": {
+																				"$prop": "rateLabel"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "rate",
+																			"tag": "dd",
+																			"text": {
+																				"$item": "rate"
+																			}
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-second-named",
+															"tag": "div",
+															"when": {
+																"$prop": "secondLabel"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-second-pair",
+																	"tag": "div",
+																	"when": {
+																		"$item": "second"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-second-label",
+																			"tag": "dt",
+																			"text": {
+																				"$prop": "secondLabel"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "second",
+																			"tag": "dd",
+																			"text": {
+																				"$item": "second"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "notes",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "slot",
+									"id": "md-notes",
+									"slot": "notes"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -1050,5 +1352,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "ce8af9a6c1460af8355097ea29892351ca30abcc93c922f1b555588875507362",
+		"refused": "draws a square for each minimum night of a stay from the number entered, which a design of your own can’t calculate."
 	}
 }

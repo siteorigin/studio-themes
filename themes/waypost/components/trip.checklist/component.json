@@ -270,6 +270,166 @@
 			"max": 5
 		}
 	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "opening",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "intro",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "sheet",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "list",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "item",
+													"tag": "li",
+													"when": {
+														"$item": "name"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "group",
+															"tag": "div",
+															"when": {
+																"$item": "group"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-group",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "group"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-group-alone",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "group"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "row",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "name",
+																	"tag": "span",
+																	"text": {
+																		"$item": "name"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "detail",
+																	"tag": "span",
+																	"text": {
+																		"$item": "detail"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "notes",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "slot",
+											"id": "md-notes",
+											"slot": "notes"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -808,5 +968,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "3a1cf2bae942be8018c92bcbf254e7c136203747d56a57770c376783cfb4565d",
+		"refused": "lets visitors tick off items, see how many they have checked and clear their ticks, which a design of your own can’t reproduce."
 	}
 }
