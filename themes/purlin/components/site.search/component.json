@@ -364,5 +364,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "ef296c5482eec0d0a09590bc0f2a4910dfae09a9051619e0ac7aa088b20599fa",
+		"refused": "looks through the site for a visitor’s words and marks them in what it finds, which a design of your own can’t do."
 	}
 }

@@ -267,5 +267,8 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "646f07ded12a2c7872d1ed2f33ff35ff82a4c47261a414a72d7a0ac112e029fa"
+	}
 }

@@ -199,5 +199,8 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "0492ffd69892091063ee14adbcdd51e81285362a2b268690a1feb9989b6debb5"
+	}
 }

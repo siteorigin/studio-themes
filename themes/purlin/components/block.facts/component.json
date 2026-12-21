@@ -164,66 +164,79 @@
 							"children": [
 								{
 									"kind": "element",
-									"id": "row",
+									"id": "md-labelled",
 									"tag": "div",
+									"when": {
+										"$item": "label"
+									},
 									"children": [
 										{
 											"kind": "element",
-											"id": "label",
-											"tag": "dt",
+											"id": "row",
+											"tag": "div",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-label",
-													"tag": "span",
-													"text": {
-														"$item": "label"
-													}
-												}
-											]
-										},
-										{
-											"kind": "element",
-											"id": "value",
-											"tag": "dd",
-											"children": [
-												{
-													"kind": "link",
-													"id": "md-link",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "value"
-													},
-													"appearance": "plain",
-													"when": {
-														"$item": "link"
-													}
+													"kind": "element",
+													"id": "label",
+													"tag": "dt",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-label",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															}
+														}
+													]
 												},
 												{
-													"kind": "text",
-													"id": "md-plain",
-													"tag": "span",
-													"text": {
-														"$item": "value"
-													},
-													"unless": {
-														"$item": "link"
-													}
+													"kind": "element",
+													"id": "value",
+													"tag": "dd",
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "value"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-plain",
+															"tag": "span",
+															"text": {
+																"$item": "value"
+															},
+															"unless": {
+																"$item": "link"
+															}
+														}
+													]
 												}
-											]
+											],
+											"when": {
+												"$item": "value"
+											}
 										}
-									],
-									"when": {
-										"$item": "value"
-									}
+									]
 								}
 							]
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "items"
+			}
 		}
 	},
 	"parts": {
