@@ -274,6 +274,9 @@ describe("Studio's release checks", () => {
     expect(await releaseProblems(restyled, process.cwd())).toEqual([
       `foundation's content.text changed since its rebuildReview: read it again, then declare ${implementation(restyled, 'content.text')}.`
     ]);
+    // So does one that is offered, when only its contract changed: a property renamed.
+    const relabelled = withComponent('content.text', (c) => ({ ...c, rebuildReview: { implementation: read }, properties: { ...c.properties, heading: { ...c.properties.heading, label: 'Policy title' } } }));
+    expect(await releaseProblems(relabelled, process.cwd())).toEqual([expect.stringMatching(/^foundation's content\.text changed since its rebuildReview: /)]);
     const form = withComponent('contact.form', (c) => ({ ...c, rebuildReview: { implementation: implementation(FOUNDATION_PACK, 'contact.form') } }));
     expect(await releaseProblems(form, process.cwd())).toEqual([expect.stringMatching(/^foundation's contact\.form declares a rebuildReview that can't apply: /)]);
   });

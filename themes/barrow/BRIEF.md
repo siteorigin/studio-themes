@@ -130,12 +130,11 @@ Ask Google research (generic queries only) and the supplied trends package (`.tm
 
 What each section declares (`rebuildReview`), read against the pinned Studio's `docs/themes.md`:
 
-- **Offered:** `hero.centered`, `content.text`, `cta.banner`. A shelf an owner places in `hero.centered` moves to their
-  design as it is, still reading the store; a design with no place for it is refused.
-- **Refused, for what the owner or a visitor would lose:** the other 31 sections, each in its own `component.json`. Every
-  section a kit puts live products in (`hero.split`, `intro.page`) is among them.
+- **Offered:** `content.text`, `cta.banner`. Neither has a slot, so neither can hold a live shelf.
+- **Refused, for what the owner or a visitor would lose:** the other 32 sections, each in its own `component.json`. Every
+  section that can hold live products is among them, `hero.split`, `hero.centered` and `intro.page` first.
 - **Never offered by Studio:** the 32 store, shell, form, block, list and player components. So no copy of a store
   component, with sample prices in it, can be made this way.
 
-`tests/barrow-live-shelf.test.ts` holds the store's part of this. One gap is Studio's: a design can declare a slot and
-show it only under a condition, and the switch does not notice that the products in it are hidden.
+`tests/barrow-live-shelf.test.ts` holds this. `hero.centered` could be offered once Studio closes one gap: a design can
+declare a slot and show it only under a condition, and the switch does not notice that the products in it are hidden.

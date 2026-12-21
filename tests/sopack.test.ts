@@ -18,6 +18,7 @@ import { installPackFile } from '@builder/main/packs/install-file';
 import { PACK_SIGNATURE } from '@builder/main/packs/signing';
 import { readZipEntries } from '@builder/main/unzip';
 import { zipEntries } from '@builder/main/zip';
+import { rebuildRows } from '@builder-scripts/packs/rebuild-reviews';
 import { BUNDLED_THEMES, FOUNDATION_PACK, IN_PROGRESS_THEMES, PUBLISHED_THEMES } from '@themes/index';
 import { stageRelease } from '../shared/build';
 import { RELEASE_KEY_ID, TEST_KEY_ID, checkedManifests, difference, installed, packRelease, signedRelease, signingKey, testKey } from '../shared/sopack';
@@ -200,23 +201,26 @@ describe('a signed release', () => {
     await stageRelease(theme, process.cwd(), dir, undefined, attestations.declared);
     // Each pass's own signed bytes are what is read, whatever the checkout declares. Declared copy is checked first and
     // is not this test's: the pass declares none.
-    const pass = (implementation?: string) => {
+    const pass = (declared: Record<string, string> = {}) => {
       const own = temp('so-sopack-review-');
-      const manifest = JSON.parse(readFileSync(join(dir, PACK_MANIFEST), 'utf8')) as { components: Array<{ componentId: string; copyFields?: string[]; rebuildReview?: { implementation: string } }> };
+      const manifest = JSON.parse(readFileSync(join(dir, PACK_MANIFEST), 'utf8')) as PackManifest;
       for (const c of manifest.components) {
         delete c.copyFields;
         delete c.rebuildReview;
-        if (implementation && c.componentId === 'content.text') c.rebuildReview = { implementation };
+        if (declared[c.componentId]) c.rebuildReview = { implementation: declared[c.componentId] };
       }
       const bytes = Buffer.from(JSON.stringify(manifest));
       writeFileSync(join(own, PACK_MANIFEST), bytes);
-      return [{ dir: own, digest: createHash('sha256').update(bytes).digest('hex') }];
+      return { dir: own, digest: createHash('sha256').update(bytes).digest('hex') };
     };
-    await expect(checkedManifests(pass(), attestations, {})).resolves.toBeDefined();
-    const refused = await checkedManifests(pass('0'.repeat(64)), attestations, {}).then(() => '', (e: Error) => e.message);
-    expect(refused).toMatch(/^pass 1: its Make it my own reviews do not hold:\n {4}foundation's content\.text changed since its rebuildReview: read it again, then declare [0-9a-f]{64}\./);
-    // Declared as the refusal says, it holds.
-    await expect(checkedManifests(pass(/declare ([0-9a-f]{64})/.exec(refused)![1]), attestations, {})).resolves.toBeDefined();
+    await expect(checkedManifests([pass(), pass()], attestations, {})).resolves.toHaveLength(2);
+    const stale = pass({ 'content.text': '0'.repeat(64) });
+    const refused = await checkedManifests([pass(), stale], attestations, {}).then(() => '', (e: Error) => e.message);
+    expect(refused).toMatch(/^pass 2: its Make it my own reviews do not hold:\n {4}foundation's content\.text changed since its rebuildReview: read it again, then declare [0-9a-f]{64}\./);
+    // Declared as the refusal says, it holds; the code of a form does not, read or not, since Studio never offers one.
+    await expect(checkedManifests([pass({ 'content.text': /declare ([0-9a-f]{64})/.exec(refused)![1] })], attestations, {})).resolves.toHaveLength(1);
+    const form = rebuildRows(JSON.parse(readFileSync(join(dir, PACK_MANIFEST), 'utf8')) as PackManifest).find((r) => r.componentId === 'contact.form')!;
+    await expect(checkedManifests([pass({ 'contact.form': form.implementation })], attestations, {})).rejects.toThrow(/contact\.form declares a rebuildReview that can't apply: /);
   });
 
   it('names what differs between two builds that are not the same bytes', async () => {

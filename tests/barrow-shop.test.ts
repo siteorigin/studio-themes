@@ -1,7 +1,7 @@
 /**
- * What Barrow's search, product facts and product grid draw, rendered on the server with the site's runtime stood in for: the result
- * cards' place in the heading outline, a shop window or a sheet of facts with nothing to read, and a shelf's campaign
- * picture staying with its own product when the owner changes the order.
+ * What Barrow's search, product facts and product grid draw, rendered on the server with the site's runtime stood in for:
+ * the result cards' place in the heading outline, a shop window or a sheet of facts with nothing to read, and a shelf's
+ * campaign picture staying with its own product when the owner changes the order.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -84,9 +84,17 @@ describe("Barrow's product facts", () => {
 
   it('draw nothing once their heading and rows are cleared, so an opening that holds them closes up', async () => {
     expect((await draw('block.facts', cleared)).replace(/<!--[^>]*-->/g, '').trim()).toBe('');
-    // Either one still stands on its own.
-    expect(await draw('block.facts', { ...cleared, heading: 'Caring for twill' })).toMatch(/<h3[^>]*>(<!--[^>]*-->)*Caring for twill/);
-    expect(await draw('block.facts', { ...cleared, items: [{ id: 'wash', label: 'Wash', value: 'Cool' }] })).toMatch(/Wash[\s\S]*Cool/);
+    // Either one still stands on its own: a heading with no empty list under it, a row with no heading.
+    const heading = await draw('block.facts', { ...cleared, heading: 'Caring for twill' });
+    expect(heading).toMatch(/<h3[^>]*>(<!--[^>]*-->)*Caring for twill/);
+    expect(heading).not.toContain('<dl');
+    expect(await draw('block.facts', { ...cleared, items: [{ id: 'wash', label: 'Wash', value: 'Cool' }] })).toMatch(/<dt[\s\S]*Wash[\s\S]*Cool/);
+  });
+
+  it('show a row with no value as missing, or, with missing values hidden, not at all', async () => {
+    const items = [{ id: 'wash', label: 'Wash', value: '' }];
+    expect(await draw('block.facts', { heading: '', items })).toMatch(/<dt[\s\S]*Wash[\s\S]*—/);
+    expect((await draw('block.facts', { heading: '', items, hideMissing: true })).replace(/<!--[^>]*-->/g, '').trim()).toBe('');
   });
 
   it('stay in Edit, to be filled in again', async () => {

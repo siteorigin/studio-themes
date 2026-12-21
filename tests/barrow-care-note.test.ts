@@ -1,10 +1,14 @@
 /**
- * A care note an owner places in Barrow's opening on Stage (#293), where the picture runs under the copy. Alder Thread
- * turns the fade behind that copy off, so the note must bring the section's own ground: every word of it stands on a solid
- * one, inside its edges, on a tablet and a desktop. Drawn in Chromium through Studio's generator, from the review case.
+ * A care note an owner places in Barrow's opening (#293). On Stage the picture runs under the copy, and Alder Thread turns
+ * the fade behind that copy off, so the note must bring the section's own ground: every word of it stands on a solid one,
+ * inside its edges and clear of the copy, on a tablet and a desktop, with the owner's own colours or no picture. A note
+ * cleared again leaves no place for itself, on the site or in the editor's Preview. Drawn in Chromium through Studio's
+ * generator, from the review cases.
+ *
+ * Without Chromium the tests are skipped, unless `BARROW_NOTE_REQUIRE_BROWSER=1` (pull request CI) makes that a failure.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { Browser } from 'playwright';
+import type { Browser, Page } from 'playwright';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { BARROW_PACK } from '@themes/barrow/index';
 import { packOf } from '../shared/release';
@@ -21,8 +25,8 @@ beforeAll(async () => {
   try {
     browser = await chromium.launch();
   } catch (err) {
-    // PR CI runs `npm test` before it installs Chromium: the browser tests are skipped there.
-    if (!String(err).includes("Executable doesn't exist")) throw err;
+    // `npm test` in PR CI runs before Chromium is installed: a later step runs this file with BARROW_NOTE_REQUIRE_BROWSER.
+    if (!String(err).includes("Executable doesn't exist") || process.env.BARROW_NOTE_REQUIRE_BROWSER) throw err;
   }
 });
 afterAll(async () => {
@@ -30,42 +34,98 @@ afterAll(async () => {
   await browser?.close();
 });
 
-/** In the page: the ground the note stands on, the section's own, and each of the note's words that runs outside it. */
+/** In the page: the ground the note stands on and the section's, how the two meet, and each of the note's words outside it. */
 function note() {
-  const holder = document.querySelector<HTMLElement>('.hero__products')!;
-  const ground = holder.getBoundingClientRect();
-  const words = [...holder.querySelectorAll('h1, h2, h3, h4, dt, dd')].filter((el) => el.textContent?.trim());
+  const section = document.querySelector<HTMLElement>('section.hero')!;
+  const holder = section.querySelector<HTMLElement>('.hero__products')!;
+  const [band, ground] = [section, holder].map((el) => el.getBoundingClientRect());
+  const copy = [...section.querySelectorAll('.hero__content :is(h1, h2, p, a)')].map((el) => el.getBoundingClientRect().bottom);
+  const words = [...holder.querySelectorAll('h1, h2, h3, h4, dt, dd')].filter((el) => el.textContent?.trim() && el.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
+  const figure = section.querySelector('.hero__figure');
   return {
-    words: words.length,
+    stage: section.classList.contains('hero--layout-stage'),
+    fade: figure && figure.querySelector('img') ? getComputedStyle(figure, '::after').opacity : null,
+    words: words.map((el) => el.textContent!.trim()),
     ground: getComputedStyle(holder).backgroundColor,
-    section: getComputedStyle(holder.closest('section')!).backgroundColor,
+    section: getComputedStyle(section).backgroundColor,
+    clear: ground.top >= Math.max(...copy),
+    foot: Math.round(band.bottom - ground.bottom),
+    past: Math.max(0, Math.round(ground.right - band.right), Math.round(band.left - ground.left)),
     outside: words.filter((el) => {
       const range = document.createRange();
       range.selectNodeContents(el);
       const r = range.getBoundingClientRect();
       return r.left < ground.left || r.right > ground.right || r.top < ground.top || r.bottom > ground.bottom;
-    }).map((el) => el.textContent)
+    }).length
   };
+}
+const NOTE = ['Caring for twill', 'Wash', 'Cool, with similar colours', 'Dry', 'Flat, or tumble on low', 'Iron', 'While damp, for a crisp finish'];
+
+/** `measure` in a page of its own for each width, on the review case named. */
+async function drawn(name: string, widths: number[], measure: (page: Page, width: number) => Promise<void>) {
+  const rendered = await renderCases(componentProject(root, pack, 'barrow', 'hero.split', { only: [name] }));
+  try {
+    for (const width of widths) {
+      const page = await browser!.newPage({ viewport: { width, height: 900 } });
+      await page.setContent(rendered.html(0), { waitUntil: 'load' });
+      await measure(page, width);
+      await page.close();
+    }
+  } finally {
+    rendered.dispose();
+  }
 }
 
 describe('a care note on Barrow’s Stage opening', () => {
   it('stands on the section’s own ground with the fade behind the copy turned off', { timeout: 120_000 }, async (ctx) => {
     if (!browser) return ctx.skip();
-    const project = componentProject(root, pack, 'barrow', 'hero.split', { only: ['stage-note-no-fade'] });
-    const rendered = await renderCases(project);
-    try {
-      for (const width of [768, 1280]) {
-        const page = await browser.newPage({ viewport: { width, height: 900 } });
-        await page.setContent(rendered.html(0), { waitUntil: 'load' });
-        const found = await page.evaluate(note);
-        expect(found.words, `${width}px`).toBe(7);
-        expect(found.ground, `${width}px`).toBe(found.section);
-        expect(found.ground, `${width}px`).toMatch(/^rgb\(/);
-        expect(found.outside, `${width}px`).toEqual([]);
-        await page.close();
-      }
-    } finally {
-      rendered.dispose();
-    }
+    await drawn('stage-note-no-fade', [768, 1023, 1280], async (page, width) => {
+      const found = await page.evaluate(note);
+      expect(found, `${width}px`).toEqual({ stage: true, fade: '0', words: NOTE, ground: found.section, section: expect.stringMatching(/^rgb\(/), clear: true, foot: 0, past: 0, outside: 0 });
+      // The section in a colour of the owner's: the note stands on that one.
+      await page.evaluate(() => { document.querySelector<HTMLElement>('section.hero')!.style.background = 'rgb(0, 0, 0)'; });
+      expect((await page.evaluate(note)).ground, `${width}px`).toBe('rgb(0, 0, 0)');
+    });
+  });
+
+  it('stays clear of copy with no room of its own, and inside the band with no picture', { timeout: 120_000 }, async (ctx) => {
+    if (!browser) return ctx.skip();
+    await drawn('stage-note-no-fade', [768, 1280], async (page, width) => {
+      await page.evaluate(() => {
+        document.querySelector<HTMLElement>('.hero__content')!.style.padding = '0';
+        document.querySelector<HTMLElement>('.hero__inner')!.style.gap = '0';
+      });
+      expect(await page.evaluate(note), `${width}px`).toMatchObject({ clear: true, foot: 0, past: 0, outside: 0 });
+      await page.evaluate(() => {
+        document.querySelector('section.hero')!.classList.add('hero--no-picture');
+        document.querySelector('.hero__figure')!.remove();
+      });
+      expect(await page.evaluate(note), `${width}px`).toMatchObject({ fade: null, clear: true, past: 0, outside: 0 });
+    });
+  });
+});
+
+describe('a care note cleared again', () => {
+  /** Where the copy and the picture stand, and whether the note's place is there. */
+  const places = (page: Page) =>
+    page.evaluate(() => ({
+      place: getComputedStyle(document.querySelector('.hero__products')!).display,
+      at: ['.hero__content', '.hero__figure'].map((s) => { const r = document.querySelector(s)!.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round); })
+    }));
+  /** The note's place holding what the editor's Preview keeps there: its wrapper, round `inside`. */
+  const wrapped = (page: Page, inside: string) =>
+    page.evaluate((html) => { document.querySelector('.hero__products')!.innerHTML = `<div data-so-node="n" style="display: contents">${html}</div>`; }, inside);
+
+  it.for(['stage-note-cleared', 'wall-note-cleared', 'beside-note-cleared'])('leaves no place for itself (%s)', { timeout: 120_000 }, async (name, ctx) => {
+    if (!browser) return ctx.skip();
+    await drawn(name, [390, 1280], async (page, width) => {
+      const published = await places(page);
+      expect(published.place, `${width}px`).toBe('none');
+      await wrapped(page, '<!---->');
+      expect(await places(page), `${width}px, in Preview`).toEqual(published);
+      // A component that draws something takes its place again.
+      await wrapped(page, '<p>Wash cool</p>');
+      expect((await places(page)).place, `${width}px`).not.toBe('none');
+    });
   });
 });
