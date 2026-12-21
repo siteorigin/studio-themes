@@ -281,6 +281,24 @@
 							"tag": "figure",
 							"children": [
 								{
+									"kind": "element",
+									"id": "frame",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "windowTitle",
+											"tag": "p",
+											"text": {
+												"$prop": "frameTitle"
+											},
+											"when": {
+												"$prop": "frameTitle"
+											}
+										}
+									]
+								},
+								{
 									"kind": "text",
 									"id": "caption",
 									"tag": "figcaption",
@@ -288,7 +306,10 @@
 										"$prop": "caption"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "image"
+							}
 						}
 					]
 				}
@@ -594,5 +615,8 @@
 				"image"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "97ba5e726e051402cf6f2547ad3fdaae77fab44138c463004149b57ce305c73e"
 	}
 }

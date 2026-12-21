@@ -36,6 +36,19 @@ vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
  * verdict. The other themes join as each is read (#285); until then Studio offers none of their sections.
  */
 const VERDICTS: Record<string, { offered: string[]; refused: string[] }> = {
+  foundation: {
+    offered: [
+      'hero.centered', 'hero.split', 'hero.screenshot', 'features.grid', 'features.bento', 'content.media',
+      'features.alternating', 'tabs.showcase', 'content.steps', 'content.roles', 'content.text',
+      'content.summary', 'stats.row', 'testimonials.grid', 'team.grid', 'pricing.plans', 'pricing.toggle',
+      'data.table', 'media.carousel', 'media.map', 'media.embed', 'cta.banner', 'layout.section', 'layout.split'
+    ],
+    refused: [
+      'intro.page', 'logos.strip', 'content.steps-media', 'content.schedule', 'content.events', 'pricing.compare',
+      'pricing.menu', 'faq.list', 'media.gallery', 'media.compare', 'media.guide', 'contact.details',
+      'contact.visit', 'site.search'
+    ]
+  },
   octavo: {
     offered: [
       'hero.centered', 'hero.screenshot', 'features.grid', 'tabs.showcase', 'stats.row', 'pricing.plans',
@@ -101,6 +114,20 @@ const VERDICTS: Record<string, { offered: string[]; refused: string[] }> = {
       'testimonials.grid', 'pricing.plans', 'pricing.toggle', 'pricing.compare', 'pricing.menu', 'pricing.editions',
       'faq.list', 'media.gallery', 'media.proofs', 'media.detail', 'media.mount', 'site.search', 'media.wall',
       'media.finishes', 'media.work', 'media.sequel'
+    ]
+  },
+  purlin: {
+    offered: [
+      'hero.centered', 'hero.screenshot', 'features.grid', 'features.bento', 'content.media',
+      'features.alternating', 'content.steps', 'content.text', 'content.scope', 'stats.row', 'testimonials.grid',
+      'pricing.plans', 'media.gallery', 'media.carousel', 'media.map', 'media.embed', 'cta.banner',
+      'contact.callout', 'layout.section', 'layout.split', 'layout.job-sheet'
+    ],
+    refused: [
+      'hero.split', 'intro.page', 'logos.strip', 'content.routes', 'tabs.showcase', 'content.steps-media',
+      'content.schedule', 'content.checklist', 'team.grid', 'pricing.toggle', 'pricing.compare', 'pricing.menu',
+      'pricing.estimate', 'data.table', 'faq.list', 'media.jobs', 'media.annotated', 'media.before-after',
+      'contact.details', 'contact.areas', 'site.search'
     ]
   },
   rondo: {

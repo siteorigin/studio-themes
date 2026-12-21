@@ -354,7 +354,10 @@
 														}
 													]
 												}
-											]
+											],
+											"when": {
+												"$item": "value"
+											}
 										}
 									]
 								}
@@ -562,5 +565,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "44cd82dc1ae4af66ee0c76176f0dc3fa23b8d504e3b87dda413df9fb3dab74a5",
+		"refused": "tells search engines the business’s contact details, which a design of your own can’t."
 	}
 }

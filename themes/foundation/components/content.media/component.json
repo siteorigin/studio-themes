@@ -444,7 +444,10 @@
 										"$prop": "caption"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "image"
+							}
 						}
 					]
 				}
@@ -702,5 +705,8 @@
 	],
 	"clippedPictures": [
 		"media"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "54ad7cb8c8deaf269ffea943b600c9d352daf07b9afae6add5cbbac5798970d6"
+	}
 }

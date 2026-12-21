@@ -385,5 +385,9 @@
 			"of": 12,
 			"sizing": "tracks"
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "1095a97c74537c4678db7a82e8b3220232be02ca95cf5c5fca5c03ea61cdfd89",
+		"refused": "shows breadcrumbs that follow where each page sits in the site, which a design of your own can’t reproduce."
+	}
 }

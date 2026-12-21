@@ -266,5 +266,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "24bdabe28b70f01e0179b7b23043db1223bce590e809ce09cdcdd6976d2626f3",
+		"refused": "scrolls its logos in a ticker that measures and pauses itself, which a design of your own can’t reproduce."
 	}
 }

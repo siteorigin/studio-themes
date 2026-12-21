@@ -210,6 +210,17 @@
 													},
 													"children": [
 														{
+															"kind": "text",
+															"id": "md-group",
+															"tag": "p",
+															"text": {
+																"$item": "group"
+															},
+															"when": {
+																"$prop": "showCategories"
+															}
+														},
+														{
 															"kind": "link",
 															"id": "cardTitle",
 															"link": {
@@ -238,7 +249,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "items"
+			}
 		}
 	},
 	"parts": {

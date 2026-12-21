@@ -344,7 +344,10 @@
 																"$item": "question"
 															}
 														}
-													]
+													],
+													"when": {
+														"$item": "answer"
+													}
 												},
 												{
 													"kind": "rich",
@@ -353,7 +356,10 @@
 														"$item": "answer"
 													}
 												}
-											]
+											],
+											"when": {
+												"$item": "question"
+											}
 										}
 									]
 								}
@@ -572,5 +578,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "149da6c27191c982935693f4b4964f575e01b4e0c6435f99628808aa805c07be",
+		"refused": "tells search engines its questions and answers, which a design of your own can’t."
+	}
 }

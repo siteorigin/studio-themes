@@ -243,6 +243,329 @@
 		"items.price",
 		"items.description"
 	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-items",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-lines",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "item",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "element",
+													"id": "category",
+													"tag": "div",
+													"when": {
+														"$item": "category"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-category-by-1",
+															"tag": "div",
+															"when": {
+																"$item": "name"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-category-1",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "category"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-category-1-untitled",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "category"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-category-2-only",
+															"tag": "div",
+															"unless": {
+																"$item": "name"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-category-by-2",
+																	"tag": "div",
+																	"when": {
+																		"$item": "price"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-category-2",
+																			"tag": "h3",
+																			"text": {
+																				"$item": "category"
+																			},
+																			"when": {
+																				"$prop": "heading"
+																			},
+																			"itemHeading": true
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-category-2-untitled",
+																			"tag": {
+																				"$prop": "headingLevel"
+																			},
+																			"text": {
+																				"$item": "category"
+																			},
+																			"unless": {
+																				"$prop": "heading"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "element",
+																	"id": "md-category-3-only",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "price"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-category-by-3",
+																			"tag": "div",
+																			"when": {
+																				"$item": "description"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-category-3",
+																					"tag": "h3",
+																					"text": {
+																						"$item": "category"
+																					},
+																					"when": {
+																						"$prop": "heading"
+																					},
+																					"itemHeading": true
+																				},
+																				{
+																					"kind": "text",
+																					"id": "md-category-3-untitled",
+																					"tag": {
+																						"$prop": "headingLevel"
+																					},
+																					"text": {
+																						"$item": "category"
+																					},
+																					"unless": {
+																						"$prop": "heading"
+																					}
+																				}
+																			]
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-category-4-only",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "description"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-category-by-4",
+																					"tag": "div",
+																					"when": {
+																						"$item": "tags"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-category-4",
+																							"tag": "h3",
+																							"text": {
+																								"$item": "category"
+																							},
+																							"when": {
+																								"$prop": "heading"
+																							},
+																							"itemHeading": true
+																						},
+																						{
+																							"kind": "text",
+																							"id": "md-category-4-untitled",
+																							"tag": {
+																								"$prop": "headingLevel"
+																							},
+																							"text": {
+																								"$item": "category"
+																							},
+																							"unless": {
+																								"$prop": "heading"
+																							}
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "name",
+													"tag": "p",
+													"when": {
+														"$item": "name"
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-name-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "name"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-name-text",
+															"tag": "span",
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$item": "link"
+															}
+														}
+													]
+												},
+												{
+													"kind": "text",
+													"id": "price",
+													"tag": "p",
+													"text": {
+														"$item": "price"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "description",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "badge",
+													"tag": "p",
+													"text": {
+														"$item": "tags"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							}
+						}
+					]
+				}
+			],
+			"when": {
+				"$prop": "items"
+			}
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -432,5 +755,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "92929406f921599cea3d4b5e8bc628183c24d7de94ad7c17a7e7a88c7635efb3",
+		"refused": "gathers its prices under their categories and makes a badge of each phrase between commas, which a design of your own can’t do."
 	}
 }

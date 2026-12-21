@@ -338,7 +338,10 @@
 										"$prop": "caption"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "image"
+							}
 						}
 					]
 				}
@@ -841,5 +844,8 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "6aa9f2e33991d0b24558f8514a8f58da677df493f7bdaf001c71420557f04f6a"
 	}
 }

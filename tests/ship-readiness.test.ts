@@ -243,7 +243,8 @@ describe('the check of what Studio asks a site theme for', () => {
 
 describe("Studio's release checks", () => {
   it('name a component that reads a --so-* variable its theme does not define without a fallback, and accept one with', async () => {
-    const reading = (css: string) => withComponent('content.text', (c) => ({ ...c, source: c.source!.replace('<style>', `<style>\n\t.so-made-up-probe { color: ${css}; }`) }));
+    // Without its Make it my own review, which any change to the code ends (below).
+    const reading = (css: string) => withComponent('content.text', (c) => ({ ...c, rebuildReview: undefined, source: c.source!.replace('<style>', `<style>\n\t.so-made-up-probe { color: ${css}; }`) }));
     const problems = await releaseProblems(reading('var(--so-made-up)'), process.cwd());
     expect(problems).toHaveLength(1);
     expect(problems[0]).toMatch(/^Text section .* --so-made-up/);
@@ -257,7 +258,8 @@ describe("Studio's release checks", () => {
   });
 
   it('name a component whose code reads a property its manifest does not declare', async () => {
-    const problems = await releaseProblems(withProp('content.text', 'eyebrow', () => undefined), process.cwd());
+    const undeclared = withComponent('content.text', (c) => ({ ...c, rebuildReview: undefined, properties: Object.fromEntries(Object.entries(c.properties).filter(([id]) => id !== 'eyebrow')) }));
+    const problems = await releaseProblems(undeclared, process.cwd());
     expect(problems).toHaveLength(1);
     expect(problems[0]).toMatch(/^Component content\.text: .*eyebrow/);
   });

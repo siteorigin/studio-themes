@@ -354,13 +354,39 @@
 															}
 														},
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "title",
-															"tag": "h3",
-															"text": {
+															"tag": "div",
+															"when": {
 																"$item": "title"
 															},
-															"itemHeading": true
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-title",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-title-untitled",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",
@@ -416,7 +442,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "items"
+			}
 		}
 	},
 	"parts": {
@@ -694,5 +723,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "0c24aaab95b4309ccfbfb7112ff00ccad2dbd243c0f5ec0271ad0d89d04beaa2",
+		"refused": "lays its job sheets out afresh for each kind of work a visitor picks and keeps every job’s number, which a design of your own can’t do."
 	}
 }
