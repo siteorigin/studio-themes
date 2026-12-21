@@ -91,6 +91,12 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   - Mullion's `hero.split` second picture and `intro.page` keep a caption, its work's name and its link in a layout that
     hides them, and they still reach the copy. `faq.list`'s questions are headings on the page in its Columns and Labels
     layouts, but not in its outline.
+  - Solway's `cta.banner` reads its buttons before the details its default layout draws over them, `team.grid` reads the
+    words an owner has turned down to names or a directory, `tabs.showcase` each tab's name with its own panel, and
+    `pricing.pass` its question where the mix is fixed. A sentence said around a picture (`hero.hand`, `hero.sentence`,
+    `hero.movement`) is one heading on the page and a heading with a line after it in the copy. A list whose rows are all
+    blank keeps its heading, and an emptied one drops it, a Heading 1 included. Each is listed in
+    [the outline test's Solway file](../tests/helpers/solway-outlines.ts).
 - **A form's choices from a collection.** A site kit can connect a list to a collection (`listSources`), but not a form
   question's choices: the pinned [theme content reader](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/theme-content.ts#L246)
   drops `choiceSources` ([siteorigin/studio#7041](https://github.com/siteorigin/studio/issues/7041)). Gather Catering's
