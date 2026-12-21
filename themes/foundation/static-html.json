@@ -176,8 +176,8 @@
 	},
 	"shell.header": {
 		"check": "header",
-		"shipped": "1922db00f533b5066c12537f77acf1cd2f12b76d8d1daf4849f89259e799054f",
-		"unmarked": "24a6e6f9163af30e70c3891f4504a423621cdd145cdb935049e079724a6159ed"
+		"shipped": "ca92eed3acfccde09c9a7951370503d642b6f54849f6bf7c85f7d64f88fd970c",
+		"unmarked": "2805383e2367edc0ffc8da7a434dd0a460eab907f8954f15a494b7f3a6ef1640"
 	},
 	"logos.strip": {
 		"check": "ticker",

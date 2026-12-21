@@ -246,6 +246,8 @@ describe.concurrent.each(themes)('%s', { timeout: 90_000 }, (theme) => {
     expect(place[1]).toBe(1500);
     await v.shortcut();
     expect([await v.isOpen(), await v.at()]).toEqual([true, -1]);
+    // The page holds still behind the panel.
+    expect(await v.page.evaluate(() => getComputedStyle(document.documentElement).overflowY)).toBe('hidden');
     const here = await v.find('course');
     expect(here).toHaveLength(5);
     // Two pages with one title are told apart by where they are, to the eye and to a screen reader.
@@ -393,6 +395,19 @@ describe.concurrent.each(themes)('%s', { timeout: 90_000 }, (theme) => {
     await v.shortcut();
     await v.page.waitForFunction((d) => document.querySelector<HTMLElement>(`${d} [role="status"]`)!.innerText === '1 page matches “pottery”.', DIALOG);
     expect(await v.paths(ROWS)).toEqual(['/pottery/']);
+    // An answer that comes after a later one is dropped.
+    await v.hold();
+    await v.page.locator(`${DIALOG} input`).fill('drawing');
+    await v.page.waitForFunction((d) => document.querySelector<HTMLElement>(`${d} [role="status"]`)!.innerText === 'Searching…', DIALOG);
+    await v.page.evaluate(() => void ((globalThis as { __soIndex?: unknown }).__soIndex = undefined));
+    expect(await v.find('weaving')).toEqual(['/weaving/']);
+    await v.letGo();
+    await v.page.waitForTimeout(100);
+    expect(await v.paths(ROWS)).toEqual(['/weaving/']);
+    // Clearing the box clears what was found.
+    await v.page.locator(`${DIALOG} input`).fill('');
+    await v.page.waitForFunction((d) => document.querySelector<HTMLElement>(`${d} [role="status"]`)!.innerText === 'Type a word or phrase to search for.', DIALOG);
+    expect(await v.page.locator(`${DIALOG} a`).count()).toBe(0);
   }));
 
   it('centres the quick menu, and opens the sidebar from the author’s side, mirrored right to left', visitor(async (v) => {
@@ -402,6 +417,8 @@ describe.concurrent.each(themes)('%s', { timeout: 90_000 }, (theme) => {
       await v.shortcut();
       const quick = await v.box(DIALOG);
       expect((quick.left + quick.right) / 2, `quick ${width}`).toBeCloseTo(width / 2, 0);
+      // The room it can grow into is level with the middle of the window.
+      expect(quick.top, `quick ${width}`).toBeCloseTo(80, 0);
       expect(quick.width, `quick ${width}`).toBeLessThanOrEqual(Math.min(width - 16, 680));
       expect(quick.width, `quick ${width}`).toBeGreaterThanOrEqual(Math.min(width - 48, 400));
       // The Hebrew page shows the site's English header, and its search still opens as a page read right to left does.
@@ -426,7 +443,11 @@ describe.concurrent.each(themes)('%s', { timeout: 90_000 }, (theme) => {
       await v.find(words);
       const all = v.page.locator(`${DIALOG} a[href*="?q="]`);
       expect((await all.innerText()).replace(/[\u2066-\u2069]/g, ''), path).toBe(every);
-      expect(await all.evaluate((el) => [el.closest('[lang]')!.getAttribute('lang'), getComputedStyle(el).direction]), path).toEqual([language, language === 'en' ? 'ltr' : 'rtl']);
+      for (const part of [all, v.page.locator(`${DIALOG} [role="status"]`), v.page.locator(`${DIALOG} label`), v.page.locator(`${DIALOG} button[type="button"] > span`)])
+        expect(await part.evaluate((el) => [el.closest('[lang]')!.getAttribute('lang'), getComputedStyle(el).direction]), path).toEqual([language, language === 'en' ? 'ltr' : 'rtl']);
+      // A match in another language says so, and reads its own way.
+      expect(await v.find('pottery'), path).toEqual(['/pottery/']);
+      expect(await v.page.locator(`${ROWS} > span`).evaluate((el) => [el.closest('[lang]')!.getAttribute('lang'), getComputedStyle(el).direction]), path).toEqual(['en', 'ltr']);
     }
   }));
 
@@ -450,8 +471,10 @@ describe.concurrent.each(themes)('%s', { timeout: 90_000 }, (theme) => {
               await v.page.waitForFunction((d) => Math.abs(document.querySelector(d)!.getBoundingClientRect().top - document.querySelector('header.so-header')!.getBoundingClientRect().bottom) < 1, DIALOG);
             } else {
               // Level with the header's row, or with the navigation's where that has one under the name.
-              const nav = await v.page.locator('.so-header__nav').first().isVisible() ? await v.box('.so-header__nav') : row;
-              expect(Math.min(Math.abs(panel.top - row.top), Math.abs(panel.top - nav.top)), where).toBeLessThan(1);
+              const [nav, link] = await v.page.locator('.so-header__nav a').first().isVisible() ? [await v.box('.so-header__nav'), await v.box('.so-header__nav a')] : [row, row];
+              expect(Math.min(...[row, nav, link].map((r) => Math.abs(panel.top - r.top))), where).toBeLessThan(1);
+              // Over a row of links, no part of their words is left showing above it.
+              if (link !== row && panel.top >= brand.bottom) expect(link.top, `${where}: the links are covered`).toBeGreaterThanOrEqual(panel.top - 0.5);
               expect(panel.top, where).toBeLessThan(header.bottom);
               // The name is above the panel, or beside it wherever that leaves the panel a comfortable width.
               const beside = Math.max(brand.left, width - brand.right);
@@ -463,8 +486,8 @@ describe.concurrent.each(themes)('%s', { timeout: 90_000 }, (theme) => {
   }));
 
   it('follows a header that has scrolled away, or stays, down the page', visitor(async (v) => {
-    for (const sticky of [true, false]) {
-      await v.open('/guide/', { searchLayout: 'top', sticky });
+    for (const [sticky, searchTop] of [[true, 'below'], [false, 'below'], [false, 'cover']] as const) {
+      await v.open('/guide/', { searchLayout: 'top', searchTop, sticky });
       await v.page.evaluate(() => scrollTo(0, 1500));
       const place = await v.scrolled();
       const header = await v.box('header.so-header');
@@ -495,6 +518,12 @@ describe.concurrent.each(themes)('%s', { timeout: 90_000 }, (theme) => {
       await link.click();
       expect(await v.isOpen(), where).toBe(true);
       await v.find('course');
+      // The keyboard can also push the part in view down the window.
+      await v.page.evaluate(() => void Object.assign(visualViewport!, { offsetTop: 120 }));
+      await see(360, 1);
+      expect((await v.box(`${DIALOG} input`)).top, where).toBeGreaterThanOrEqual(120);
+      expect((await v.box(DIALOG)).bottom, where).toBeLessThanOrEqual(480.5);
+      await v.page.evaluate(() => void Object.assign(visualViewport!, { offsetTop: 0 }));
       for (const scale of [1, 2]) {
         await see(360, scale);
         const [panel, field, close, matches] = [await v.box(DIALOG), await v.box(`${DIALOG} input`), await v.box(`${DIALOG} button[type="button"]`), await v.box('.so-header__finder-body')];
@@ -515,6 +544,7 @@ describe.concurrent.each(themes)('%s', { timeout: 90_000 }, (theme) => {
 
   it('closes on a press beside the panel, never on one that starts or ends in it', visitor(async (v) => {
     await v.open('/guide/', { searchLayout: 'side' });
+    await v.mark(v.page.locator('a.so-header__search').first());
     await v.shortcut();
     const input = await v.box(`${DIALOG} input`);
     const [inside, outside] = [[input.left + 40, input.top + input.height / 2], [100, 500]] as const;
@@ -526,7 +556,7 @@ describe.concurrent.each(themes)('%s', { timeout: 90_000 }, (theme) => {
       expect(await v.isOpen()).toBe(true);
     }
     await v.page.mouse.click(outside[0], outside[1]);
-    expect(await v.isOpen()).toBe(false);
+    expect([await v.isOpen(), await v.isBack()]).toEqual([false, true]);
   }));
 });
 
@@ -538,14 +568,17 @@ describe('barrow', () => {
     try {
       await visit.open('/guide/', { searchLayout: 'quick' });
       const shownOpener = () => visit.page.evaluate(() => [...document.querySelectorAll('.so-header__search--folded, .so-header__cta--search')].findIndex((el) => el.checkVisibility({ visibilityProperty: true })));
-      const wide = await shownOpener();
-      await visit.page.locator('.so-header__search--folded:visible, .so-header__cta--search:visible').first().click();
-      expect(await visit.isOpen()).toBe(true);
-      await visit.resize(390, 780);
-      const narrow = await shownOpener();
-      expect(narrow, 'the action takes another form').not.toBe(wide);
-      await visit.press('Escape');
-      expect(await visit.page.evaluate(() => [...document.querySelectorAll('.so-header__search--folded, .so-header__cta--search')].indexOf(document.activeElement!))).toBe(narrow);
+      for (const [from, to] of [[1280, 390], [390, 1280]]) {
+        await visit.resize(from, 780);
+        const first = await shownOpener();
+        await visit.page.locator('.so-header__search--folded:visible, .so-header__cta--search:visible').first().click();
+        expect(await visit.isOpen()).toBe(true);
+        await visit.resize(to, 780);
+        const then = await shownOpener();
+        expect(then, 'the action takes another form').not.toBe(first);
+        await visit.press('Escape');
+        expect(await visit.page.evaluate(() => [...document.querySelectorAll('.so-header__search--folded, .so-header__cta--search')].indexOf(document.activeElement!)), `${from} to ${to}`).toBe(then);
+      }
     } finally {
       await visit.context.close();
     }
@@ -558,8 +591,9 @@ describe('the settings', () => {
     const manifest = JSON.parse(readFileSync(`${folder}/components/shell.header/component.json`, 'utf8')) as ComponentDefinition;
     const { searchLayout, searchSide, searchTop } = manifest.properties as unknown as Record<string, { default: string; options: Array<{ value: string; label: string }> }>;
     expect([searchLayout.default, searchSide.default, searchTop.default]).toEqual(['page', 'right', 'below']);
-    expect(searchLayout.options.map((o) => o.label)).toEqual(['Dedicated page', 'Quick menu', 'Sidebar', 'Fixed top']);
-    expect(searchSide.options.map((o) => o.label)).toEqual(['Left', 'Right']);
+    expect(searchLayout.options.map((o) => [o.value, o.label])).toEqual([['page', 'Dedicated page'], ['quick', 'Quick menu'], ['side', 'Sidebar'], ['top', 'Fixed top']]);
+    expect(searchSide.options.map((o) => [o.value, o.label])).toEqual([['left', 'Left'], ['right', 'Right']]);
+    expect(searchTop.options.map((o) => o.value)).toEqual(['below', 'cover']);
     for (const showSearch of [true, false])
       for (const layout of [undefined, 'page', 'quick', 'side', 'top']) {
         const rules = propRuleState(manifest, { props: { showSearch, ...(layout ? { searchLayout: layout } : {}) } });

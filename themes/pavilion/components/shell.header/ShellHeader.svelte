@@ -596,9 +596,11 @@
 				const brand = shownBrand.getBoundingClientRect();
 				const menuBox = nav && shown(nav) ? nav.getBoundingClientRect() : row;
 				if (menuBox.top >= brand.bottom && menuBox.bottom <= box.bottom + 1) {
-					// The navigation has a row of its own: the brand above it stays in view. An open menu is no row to match.
-					at.top = menuBox.top;
-					at.row = toggle && shown(toggle) ? 0 : menuBox.height;
+					// The navigation has a row of its own: the brand above it stays in view. The panel starts with the links,
+					// which can reach above their row, and matches the row's height; an open menu is no row to match.
+					const link = toggle && shown(toggle) ? null : nav.querySelector('a');
+					at.top = Math.max(Math.min(menuBox.top, link?.getBoundingClientRect().top ?? menuBox.top), brand.bottom);
+					at.row = link ? menuBox.bottom - at.top : 0;
 				} else {
 					at.top = row.top;
 					at.row = row.height;
@@ -613,6 +615,8 @@
 			if (at.top < from || tall - (at.top - from) < 240) Object.assign(at, { top: from, start: 0, end: 0, row: 0 });
 		}
 		at.height = tall - (at.top - from);
+		// However tall the row, the matches have half the panel.
+		at.row = Math.min(at.row, at.height / 2);
 		at.shift = (searchSide === 'left') === rtl ? 24 : -24;
 		for (const [name, value] of Object.entries(at)) finder.style.setProperty(`--so-find-${name}`, `${value}px`);
 	}
