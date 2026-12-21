@@ -216,6 +216,33 @@ do). Keyboard behaviour follows the WAI-ARIA pattern for the widget (tabs, discl
 `details`/`summary`, `figure`). Lists render with `{#each items as item (item.id)}`. Empty values render nothing (`{#if
 has(x)}`), never an empty wrapper. Unique IDs come from `$props.id()`.
 
+## Say what Make it my own can do
+
+Make it my own has the assistant rebuild a section as a design the owner can edit without Developer mode. The app
+offers it only where someone has read the code and found that a managed design can keep what the section does
+(`studio/docs/themes.md`, "Make it my own"). The manifest's `rebuildReview` records that verdict:
+
+```json
+"rebuildReview": {
+	"implementation": "5f0c…64 hex characters…",
+	"refused": "copies the selected install command, which a design of your own can’t reproduce."
+}
+```
+
+`implementation` is the hash of what was read: the Svelte, its CSS and the rest of the manifest. Leave `refused` out to
+offer the section. Otherwise it is one sentence of at most 200 characters that follows the section's name in the app,
+so it starts in lower case and says what the owner would lose.
+
+Refuse a section for what its code does, not for how it looks: state worked out from the list's items, something timed
+or measured, a search, a copy button, words split or grouped as they are shown. A managed design has bound fields,
+repeats, conditions on a field or a variant, slots, a shown tab or item, and `details` a visitor opens. Shared header
+and footer, forms, blocks, players and lists of entries are excluded already and take no declaration.
+
+Declare it last. Any later change to the section, its spacing in the file included, makes the review stale, and the app
+then stops offering the section. `tests/ship-readiness.test.ts` and `npm run sopack` fail on a stale one and print the
+new hash. Read the section again before pasting it. `tests/rebuild-reviews.test.ts` lists the themes whose every
+section has a verdict.
+
 ## Follow a change through a real component
 
 Start at what the owner can change. Locate its declaration, the code that reads it, the element that

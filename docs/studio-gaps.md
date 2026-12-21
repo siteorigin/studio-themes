@@ -68,6 +68,20 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   Foundation's sections ([`rendersAsShipped`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/shipped-copy.ts#L325-L327)).
   Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's Markdown copy and
   the heading outline Project health reads name the course or day again on every item.
+- **What an outline can't ask.** An outline's `when` and `unless` read whether a field has a value. They can't read
+  which option a choice or a variant holds, or whether any item of a list has a link. So Stator's second action is read
+  with the first where the owner has moved it over the picture (`hero.split`) or the sample output (`hero.install`), or
+  to a line of its own (`hero.screenshot`). The note under `hero.device`'s and `block.stores`'s store buttons is read
+  before any store has a link, when the page leaves both out. Each is listed, with its reason, in
+  [the outline test](../tests/section-outlines.test.ts). The smallest change upstream is a condition that compares a
+  choice or a variant with a value. No upstream issue is filed yet.
+- **FAQ and contact details in search data.** Studio writes a page's FAQ and business details as structured data from
+  Foundation's `faq.list` and `contact.details` alone
+  ([`shippedOutline`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/generator/shipped-outlines.ts#L129-L131)).
+  Another theme's sections with the same IDs and outlines publish none, though their Include in FAQ structured data
+  switch says they do: Stator's Mobile app kit has four FAQ sections and no marked-up question. So a theme's
+  `rebuildReview` must not give search engines as its reason. The smallest change upstream is to read these two through
+  `bundledOutline`, as the Markdown copy is. No upstream issue is filed yet.
 - **A query container whose parent changes layout.** The
   [container check](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/pipeline/validate.ts#L3486)
   reads a parent's rules across every screen size together. A grid aligned to its end on a desktop that becomes a

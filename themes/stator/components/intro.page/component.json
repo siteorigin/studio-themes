@@ -303,44 +303,72 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "caption",
-					"tag": "p",
-					"text": {
-						"$prop": "caption"
-					},
-					"when": {
-						"$prop": "image"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "copyColumn",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "content",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "figure",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "p",
+									"text": {
+										"$prop": "caption"
+									},
+									"when": {
+										"$prop": "image"
+									}
+								}
+							]
+						}
+					]
 				}
 			]
 		}
@@ -539,5 +567,9 @@
 			"of": 12,
 			"sizing": "tracks"
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "d22ce2152fd9e2c8b150e2ae4813f31b81be5b439ebd93f6d3504e9950b153c1",
+		"refused": "shows breadcrumbs that follow each page’s place in the site and marks a chosen phrase in its heading, which a design of your own can’t reproduce."
+	}
 }

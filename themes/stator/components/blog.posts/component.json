@@ -477,118 +477,222 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "list",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "headingColumn",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-item",
-									"tag": "li",
+									"id": "intro",
+									"tag": "div",
 									"children": [
 										{
 											"kind": "element",
-											"id": "card",
-											"tag": "article",
-											"when": {
-												"$item": "pageLink"
-											},
+											"id": "eyebrow",
+											"tag": "div",
 											"children": [
 												{
 													"kind": "text",
-													"id": "cardCategory",
+													"id": "md-eyebrow",
 													"tag": "p",
 													"text": {
-														"$item": "category"
+														"$prop": "eyebrow"
 													},
 													"when": {
-														"$prop": "showCategories"
+														"$prop": "items"
 													}
-												},
-												{
-													"kind": "link",
-													"id": "cardTitle",
-													"link": {
-														"$item": "pageLink"
-													},
-													"label": {
-														"$item": "title"
-													},
-													"appearance": "plain"
-												},
-												{
-													"kind": "element",
-													"id": "cardMeta",
-													"tag": "p",
-													"children": [
-														{
-															"kind": "text",
-															"id": "cardMeta-date",
-															"tag": "span",
-															"text": {
-																"$item": "dateLabel"
-															},
-															"when": {
-																"$prop": "showDate"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "cardMeta-byline",
-															"tag": "span",
-															"text": {
-																"$item": "byline"
-															},
-															"when": {
-																"$prop": "showAuthor"
-															}
-														}
-													]
 												},
 												{
 													"kind": "text",
-													"id": "cardText",
+													"id": "md-eyebrow-waiting",
 													"tag": "p",
 													"text": {
-														"$item": "excerpt"
+														"$prop": "eyebrow"
 													},
 													"when": {
-														"$prop": "showExcerpt"
+														"$prop": "emptyText"
+													},
+													"unless": {
+														"$prop": "items"
 													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "heading",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-heading",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$prop": "heading"
+													},
+													"when": {
+														"$prop": "items"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-heading-waiting",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$prop": "heading"
+													},
+													"when": {
+														"$prop": "emptyText"
+													},
+													"unless": {
+														"$prop": "items"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "lead",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-lead",
+													"tag": "p",
+													"text": {
+														"$prop": "lead"
+													},
+													"when": {
+														"$prop": "items"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-waiting",
+													"tag": "p",
+													"text": {
+														"$prop": "emptyText"
+													},
+													"unless": {
+														"$prop": "items"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "entriesColumn",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "list",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "entry",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "element",
+															"id": "card",
+															"tag": "article",
+															"when": {
+																"$item": "pageLink"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "cardBody",
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "cardCategory",
+																			"tag": "p",
+																			"text": {
+																				"$item": "category"
+																			},
+																			"when": {
+																				"$prop": "showCategories"
+																			}
+																		},
+																		{
+																			"kind": "link",
+																			"id": "cardTitle",
+																			"link": {
+																				"$item": "pageLink"
+																			},
+																			"label": {
+																				"$item": "title"
+																			},
+																			"appearance": "plain",
+																			"itemHeading": true
+																		},
+																		{
+																			"kind": "element",
+																			"id": "cardMeta",
+																			"tag": "p",
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "cardMeta-date",
+																					"tag": "span",
+																					"text": {
+																						"$item": "dateLabel"
+																					},
+																					"when": {
+																						"$prop": "showDate"
+																					}
+																				},
+																				{
+																					"kind": "text",
+																					"id": "cardMeta-byline",
+																					"tag": "span",
+																					"text": {
+																						"$item": "byline"
+																					},
+																					"when": {
+																						"$prop": "showAuthor"
+																					}
+																				}
+																			]
+																		},
+																		{
+																			"kind": "text",
+																			"id": "cardText",
+																			"tag": "p",
+																			"text": {
+																				"$item": "excerpt"
+																			},
+																			"when": {
+																				"$prop": "showExcerpt"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
 												}
 											]
 										}

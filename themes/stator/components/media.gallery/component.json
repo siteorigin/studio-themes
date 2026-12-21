@@ -234,7 +234,8 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"images.caption"
 	],
 	"outline": {
 		"root": {
@@ -243,77 +244,91 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-images",
-							"list": "images",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-image",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-images",
+									"list": "images",
 									"children": [
 										{
 											"kind": "element",
-											"id": "item",
-											"tag": "figure",
-											"link": {
-												"$item": "link"
-											},
-											"action": {
-												"$item": "action"
-											},
+											"id": "md-image",
+											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "caption",
-													"tag": "figcaption",
-													"text": {
-														"$item": "caption"
+													"kind": "element",
+													"id": "item",
+													"tag": "figure",
+													"link": {
+														"$item": "link"
 													},
-													"when": {
-														"$prop": "showCaptions"
-													}
+													"action": {
+														"$item": "action"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "caption",
+															"tag": "figcaption",
+															"text": {
+																"$item": "caption"
+															},
+															"when": {
+																"$prop": "showCaptions"
+															}
+														}
+													]
 												}
-											]
+											],
+											"when": {
+												"$item": "image"
+											}
 										}
-									],
-									"when": {
-										"$item": "image"
-									}
+									]
 								}
 							]
 						}
@@ -493,5 +508,9 @@
 	},
 	"clippedPictures": [
 		"image"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "d7793e08c374378be5c5a6d4e3024acd9cce46d495724bc00d3c8f19a8fd7d61",
+		"refused": "turns its numbered trail from rows into a strip that scrolls by keyboard on a small screen, which a design of your own can’t do."
+	}
 }

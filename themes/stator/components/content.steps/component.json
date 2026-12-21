@@ -250,110 +250,152 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "stepList",
-					"tag": "ol",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-step",
-							"list": "steps",
+							"kind": "element",
+							"id": "headingRail",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "step",
-									"tag": "li",
+									"id": "intro",
+									"tag": "div",
 									"children": [
 										{
 											"kind": "text",
-											"id": "stepLabel",
-											"tag": "span",
-											"text": {
-												"$item": "label"
-											},
-											"when": {
-												"$item": "label"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "stepTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "stepText",
+											"id": "eyebrow",
 											"tag": "p",
 											"text": {
-												"$item": "description"
+												"$prop": "eyebrow"
 											}
 										},
 										{
-											"kind": "link",
-											"id": "stepLink",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
+											"kind": "element",
+											"id": "titleColumn",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "heading",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$prop": "heading"
+													},
+													"when": {
+														"$prop": "heading"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "leadColumn",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "lead",
+													"tag": "p",
+													"text": {
+														"$prop": "lead"
+													}
+												}
+											]
 										}
 									]
 								}
 							]
+						},
+						{
+							"kind": "element",
+							"id": "stepColumn",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "stepList",
+									"tag": "ol",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-step",
+											"list": "steps",
+											"children": [
+												{
+													"kind": "element",
+													"id": "step",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "stepLabel",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															},
+															"when": {
+																"$item": "label"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "stepTitle",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "stepText",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "stepLink",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "linkLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "linkLabel"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "secondary",
-					"when": {
-						"$prop": "actionLabel"
-					}
 				}
 			]
 		}
@@ -895,5 +937,8 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "50210bd6a330faa3049c519dbfee9bdffcd207fa7433f9cca58e47436f92c56e"
 	}
 }

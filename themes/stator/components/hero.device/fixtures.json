@@ -481,5 +481,45 @@
 				"alt": "The Heron Hill loop with three numbered notes, a list of stops and an Add note button"
 			}
 		}
+	},
+	"home-one-platform": {
+		"variants": {
+			"tone": "stage"
+		},
+		"props": {
+			"eyebrow": "A notes app for walks",
+			"heading": "Pin a note where you found it",
+			"lead": "Write a note, add a photo and drop it on the map. Trailnote keeps your walks, with their notes, on your phone.",
+			"stores": [
+				{
+					"id": "ios",
+					"platform": "ios",
+					"label": "Download for iPhone",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/trailnote/ios"
+					}
+				},
+				{
+					"id": "android",
+					"platform": "android",
+					"label": "Download for Android",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"storesNote": "Needs iOS 16 or later on an iPhone XR or newer. Maps you save for walks without a signal take about 200 MB each, so leave room for them before you set off.",
+			"image": {
+				"assetId": "@media:trailnote-new",
+				"alt": "A new note being written at the stile, with a photo and two tags"
+			},
+			"imageSecondary": {
+				"assetId": "@media:trailnote-map",
+				"alt": "The Heron Hill loop with three numbered notes, a list of stops and an Add note button"
+			},
+			"caption": "A note being written on an example walk around Heron Hill, and the map it goes on."
+		}
 	}
 }

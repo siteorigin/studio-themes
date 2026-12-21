@@ -180,7 +180,7 @@
 				},
 				{
 					"kind": "element",
-					"id": "md-facts",
+					"id": "factsList",
 					"tag": "dl",
 					"children": [
 						{
@@ -210,7 +210,7 @@
 										},
 										{
 											"kind": "element",
-											"id": "md-value",
+											"id": "value",
 											"tag": "dd",
 											"children": [
 												{
@@ -248,7 +248,7 @@
 														},
 														{
 															"kind": "text",
-															"id": "value",
+															"id": "md-text",
 															"tag": "span",
 															"text": {
 																"$item": "value"

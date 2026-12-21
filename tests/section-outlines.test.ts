@@ -31,6 +31,7 @@ import {
   outlineReads,
   outlinedComponents,
   pageReads,
+  type OutlineFinding,
   type OutlineProject,
   type PageText,
   type Read
@@ -49,13 +50,83 @@ const HELD: Record<string, string[]> = {
   // Facts in rows, and the words the outline holds itself for a fact with no value.
   purlin: ['block.facts'],
   // A guide whose panels a visitor chooses, the first shown as the page opens.
-  foundation: ['media.guide']
+  foundation: ['media.guide'],
+  // The product demonstrations: a picture, a phone's screens, a terminal and a worked example, with what each says of
+  // itself. Then the sections whose every case agrees, and two whose layouts move a part.
+  stator: [
+    'hero.screenshot',
+    'hero.split',
+    'hero.device',
+    'hero.install',
+    'demo.example',
+    'hero.centered',
+    'intro.page',
+    'logos.strip',
+    'features.grid',
+    'features.bento',
+    'features.alternating',
+    'content.media',
+    'content.steps',
+    'content.text',
+    'stats.row',
+    'team.grid',
+    'pricing.plans',
+    'faq.list',
+    'contact.details',
+    'block.feature',
+    'block.stat',
+    'block.testimonial',
+    'block.facts'
+  ]
 };
 
-/** Differences that are the design's, not the outline's, each as the line it is found as, and why. */
+/**
+ * Differences that are the design's, not the outline's, each as the line it is found as, and why. `*` for the case is
+ * every case that shows it: an arrangement of the section, not one placement's content.
+ */
 const ACCEPTED: Record<string, string> = {
   'broadsheet / hero.split / wide-no-image / caption: the page shows it, the outline does not':
-    'the stylesheet hides the figure, its caption with it, while it holds no picture, as the outline does'
+    'the stylesheet hides the figure, its caption with it, while it holds no picture, as the outline does',
+  'stator / hero.screenshot / * / frameTitle: the page shows it, the outline does not':
+    'the title of the window drawn around the picture is decoration, which an outline leaves out',
+  'stator / hero.screenshot / * / secondaryNote: the outline puts it in actions, container, content, copy, root, the page in container, content, copy, root':
+    'read before its action, wherever that is read',
+  'stator / hero.screenshot / * / secondaryLabel: the outline puts it in actions, container, content, copy, root, secondaryAction, the page in container, content, copy, root, secondaryAction':
+    'a setting moves the action, which an outline can’t test (docs/studio-gaps.md): it is read where it first stands, with the other action',
+  'stator / hero.split / * / secondaryLabel: the outline puts it in actions, container, content, root, secondaryAction, the page in container, figure, root, secondaryAction':
+    'a setting moves the action, which an outline can’t test (docs/studio-gaps.md): it is read where it first stands, with the other action',
+  'stator / hero.install / * / secondaryLabel: the outline puts it in actions, container, content, installColumn, opening, root, secondaryAction, the page in container, figure, frame, root, secondaryAction':
+    'a setting moves the action, which an outline can’t test (docs/studio-gaps.md): it is read where it first stands, with the other action',
+  'stator / hero.install / * / secondaryLabel: the outline reads it before frameTitle, the page after':
+    'a setting moves the action, which an outline can’t test (docs/studio-gaps.md): it is read where it first stands, with the other action',
+  'stator / hero.install / one-command / commands.label: the outline shows it, the page does not':
+    'a command alone has no tab to name it; the Markdown copy says what installs it',
+  'stator / hero.device / no-links / storesNote: the outline shows it, the page does not':
+    'no store has a link yet, which an outline can’t tell from a list with one (docs/studio-gaps.md)',
+  'stator / hero.device / unlinked-only / storesNote: the outline shows it, the page does not':
+    'no store has a link yet, which an outline can’t tell from a list with one (docs/studio-gaps.md)',
+  'stator / demo.example / * / inputLabel: the outline puts it in body, container, frame, inputColumn, inputLabel, inputPanel, root, the page in body, container, frame, inputLabel, inputPanel, root':
+    'beside a check the canvas offers no divider between the columns, so they are not parts there',
+  'stator / demo.example / * / input: the outline puts it in body, container, frame, input, inputColumn, inputPanel, root, the page in body, container, frame, input, inputPanel, root':
+    'beside a check the canvas offers no divider between the columns, so they are not parts there',
+  'stator / demo.example / * / outputLabel: the outline puts it in body, container, frame, outputColumn, outputLabel, outputPanel, root, the page in body, container, frame, outputLabel, outputPanel, root':
+    'beside a check the canvas offers no divider between the columns, so they are not parts there',
+  'stator / demo.example / * / output: the outline puts it in body, container, frame, output, outputColumn, outputPanel, root, the page in body, container, frame, output, outputPanel, root':
+    'beside a check the canvas offers no divider between the columns, so they are not parts there',
+  'stator / demo.example / * / moreLabel: the outline puts it in body, container, frame, more, root, the page in body, container, frame, more, outputColumn, outputPanel, root':
+    'it ends the check where there is one and the output where there is none: it is read after both',
+  'stator / demo.example / home-changed-draft / moreLabel: the outline puts it in body, container, frame, more, root, the page in body, checkPanel, container, frame, more, root':
+    'the same link, ending the check',
+  'stator / pricing.plans / * / plans.badge: the outline puts it in badge, container, grid, plan, planLayout, plansColumn, root, the page in badge, container, grid, plan, planLayout, plansColumn, root, terms':
+    'the Statement layout alone groups a plan’s terms in a part of their own',
+  'stator / pricing.plans / * / plans.description: the outline puts it in container, description, grid, plan, planLayout, plansColumn, root, the page in container, description, grid, plan, planLayout, plansColumn, root, terms':
+    'the Statement layout alone groups a plan’s terms in a part of their own',
+  'stator / pricing.plans / * / plans.features: the outline puts it in container, features, grid, plan, planLayout, plansColumn, root, the page in container, features, grid, plan, planLayout, plansColumn, root, terms':
+    'the Statement layout alone groups a plan’s terms in a part of their own',
+  'stator / pricing.plans / * / plans.actionLabel: the outline puts it in action, container, grid, plan, planLayout, plansColumn, root, the page in action, container, grid, plan, planLayout, plansColumn, root, terms':
+    'the Statement layout alone groups a plan’s terms in a part of their own',
+  'stator / faq.list / * / items.question: the outline puts it in container, item, list, question, root, summary, the page in container, item, list, question, root':
+    'the Open layout shows every answer, so its questions open nothing'
 };
 
 const previous = { packs: listThemes(), kept: keptReleases() };
@@ -66,11 +137,12 @@ beforeAll(() => {
 });
 afterAll(() => registerPacks(previous.packs, previous.kept));
 
-const accepted = (f: Parameters<typeof findingLine>[0]) => Object.hasOwn(ACCEPTED, findingLine(f));
+/** The line `f` is accepted as: its own, or its section's for every case. */
+const acceptedAs = (f: OutlineFinding) => [findingLine(f), findingLine({ ...f, case: '*' })].find((line) => Object.hasOwn(ACCEPTED, line));
 
 /** The findings for `project`, not accepted, as lines. */
 async function check(theme: string, project: OutlineProject): Promise<string[]> {
-  return (await outlineFindings(theme, project)).filter((f) => !accepted(f)).map(findingLine);
+  return (await outlineFindings(theme, project)).filter((f) => !acceptedAs(f)).map(findingLine);
 }
 
 /** Broadsheet with its Split hero changed by `change`, registered as published in its place for `run`. */
@@ -134,15 +206,17 @@ describe('section outlines read as their sections render', () => {
     // Every case is read through its outline, and its defaults read something.
     for (const c of project.cases) expect(outlineReads(project.state, c.pageId), c.name).toBeDefined();
     expect(outlineReads(project.state, project.cases.find((c) => c.name === 'default')!.pageId)!.length).toBeGreaterThan(0);
-    const found = (await outlineFindings(theme, project)).map(findingLine);
-    expect(found.filter((f) => !Object.hasOwn(ACCEPTED, f))).toEqual([]);
+    const found = await outlineFindings(theme, project);
+    expect(found.filter((f) => !acceptedAs(f)).map(findingLine)).toEqual([]);
     // An accepted difference that no longer shows is taken out.
-    for (const key of Object.keys(ACCEPTED).filter((k) => k.startsWith(`${theme} / ${id} / `))) expect(found, key).toContain(key);
+    const used = new Set(found.map(acceptedAs));
+    for (const key of Object.keys(ACCEPTED).filter((k) => k.startsWith(`${theme} / ${id} / `))) expect(used, key).toContain(key);
   });
 
   it('reads the words the Markdown copy writes, in its order', () => {
     let read = 0;
-    const squeeze = (s: string) => s.replace(/\\(?=[^\s])/g, '').replace(/\s+/g, '');
+    // Its escapes, and the backslash it breaks a line with.
+    const squeeze = (s: string) => s.replace(/\\(?=\S|\n)/g, '').replace(/\s+/g, '');
     // The Markdown's own marks at the start of a line (headings, list and checklist items, quotes, nested) and its bold
     // item titles.
     const unmarked = (md: string) => md.replace(/^(?:[ \t]*(?:#{1,6}|[-*+](?:[ \t]+\[[ xX]\])?|\d+[.)]|>)[ \t]+)+/gm, '').replace(/\*\*/g, '');

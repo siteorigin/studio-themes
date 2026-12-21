@@ -399,218 +399,246 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "list",
-					"tag": "ol",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "entry",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ol",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
-											"kind": "text",
-											"id": "version",
-											"tag": "p",
-											"text": {
-												"$item": "version"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "date",
-											"tag": "p",
-											"text": {
-												"$item": "date"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "title",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "summary",
-											"tag": "p",
-											"text": {
-												"$item": "summary"
-											}
-										},
-										{
 											"kind": "element",
-											"id": "md-details",
-											"tag": "dl",
+											"id": "entry",
+											"tag": "li",
 											"children": [
 												{
 													"kind": "element",
-													"id": "md-added",
+													"id": "meta",
 													"tag": "div",
 													"children": [
 														{
 															"kind": "text",
-															"id": "addedLabel",
-															"tag": "dt",
+															"id": "version",
+															"tag": "p",
 															"text": {
-																"$prop": "addedLabel"
+																"$item": "version"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "date",
+															"tag": "p",
+															"text": {
+																"$item": "date"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "notes",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "title",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "summary",
+															"tag": "p",
+															"text": {
+																"$item": "summary"
 															}
 														},
 														{
 															"kind": "element",
-															"id": "md-added-text",
-															"tag": "dd",
+															"id": "md-details",
+															"tag": "dl",
 															"children": [
 																{
-																	"kind": "rich",
-																	"id": "added",
-																	"text": {
+																	"kind": "element",
+																	"id": "md-added",
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "label",
+																			"tag": "dt",
+																			"text": {
+																				"$prop": "addedLabel"
+																			}
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-added-text",
+																			"tag": "dd",
+																			"children": [
+																				{
+																					"kind": "rich",
+																					"id": "added",
+																					"text": {
+																						"$item": "added"
+																					}
+																				}
+																			]
+																		}
+																	],
+																	"when": {
 																		"$item": "added"
 																	}
-																}
-															]
-														}
-													],
-													"when": {
-														"$item": "added"
-													}
-												},
-												{
-													"kind": "element",
-													"id": "md-changed",
-													"tag": "div",
-													"children": [
-														{
-															"kind": "text",
-															"id": "changedLabel",
-															"tag": "dt",
-															"text": {
-																"$prop": "changedLabel"
-															}
-														},
-														{
-															"kind": "element",
-															"id": "md-changed-text",
-															"tag": "dd",
-															"children": [
+																},
 																{
-																	"kind": "rich",
-																	"id": "changed",
-																	"text": {
+																	"kind": "element",
+																	"id": "md-changed",
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-changed-label",
+																			"tag": "dt",
+																			"text": {
+																				"$prop": "changedLabel"
+																			}
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-changed-text",
+																			"tag": "dd",
+																			"children": [
+																				{
+																					"kind": "rich",
+																					"id": "changed",
+																					"text": {
+																						"$item": "changed"
+																					}
+																				}
+																			]
+																		}
+																	],
+																	"when": {
 																		"$item": "changed"
 																	}
-																}
-															]
-														}
-													],
-													"when": {
-														"$item": "changed"
-													}
-												},
-												{
-													"kind": "element",
-													"id": "md-fixed",
-													"tag": "div",
-													"children": [
-														{
-															"kind": "text",
-															"id": "fixedLabel",
-															"tag": "dt",
-															"text": {
-																"$prop": "fixedLabel"
-															}
-														},
-														{
-															"kind": "element",
-															"id": "md-fixed-text",
-															"tag": "dd",
-															"children": [
+																},
 																{
-																	"kind": "rich",
-																	"id": "fixed",
-																	"text": {
+																	"kind": "element",
+																	"id": "md-fixed",
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-fixed-label",
+																			"tag": "dt",
+																			"text": {
+																				"$prop": "fixedLabel"
+																			}
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-fixed-text",
+																			"tag": "dd",
+																			"children": [
+																				{
+																					"kind": "rich",
+																					"id": "fixed",
+																					"text": {
+																						"$item": "fixed"
+																					}
+																				}
+																			]
+																		}
+																	],
+																	"when": {
 																		"$item": "fixed"
 																	}
 																}
 															]
+														},
+														{
+															"kind": "link",
+															"id": "entryLink",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "linkLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "linkLabel"
+															}
 														}
-													],
-													"when": {
-														"$item": "fixed"
-													}
+													]
 												}
 											]
-										},
-										{
-											"kind": "link",
-											"id": "entryLink",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
 										}
 									]
 								}
 							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "secondary",
+							"when": {
+								"$prop": "actionLabel"
+							}
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "secondary",
-					"when": {
-						"$prop": "actionLabel"
-					}
 				}
 			]
 		}
@@ -1379,5 +1407,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "1dc4cc42783af617bb301a2c5cd71002e65389434692ec2b7a0bd85a83d6ee4e",
+		"refused": "marks the latest release and lets visitors filter releases by the kinds of changes they contain, which a design of your own can’t reproduce."
+	}
 }

@@ -186,54 +186,126 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-card",
+											"id": "fileRow",
 											"tag": "div",
-											"link": {
-												"$item": "file"
-											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "title",
-													"tag": "p",
-													"text": {
-														"$item": "title"
+													"kind": "element",
+													"id": "md-linked",
+													"tag": "div",
+													"link": {
+														"$item": "file"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "title",
+															"tag": "p",
+															"text": {
+																"$item": "title"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "tile",
+															"tag": "p",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-format",
+																	"tag": "span",
+																	"text": {
+																		"$item": "format"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "text",
+															"id": "description",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "size",
+															"tag": "p",
+															"text": {
+																"$item": "size"
+															}
+														}
+													],
+													"when": {
+														"$item": "file"
 													}
 												},
 												{
 													"kind": "element",
-													"id": "tile",
-													"tag": "p",
+													"id": "md-unlinked",
+													"tag": "div",
+													"unless": {
+														"$item": "file"
+													},
 													"children": [
 														{
-															"kind": "text",
-															"id": "md-format",
-															"tag": "span",
-															"text": {
-																"$item": "format"
-															}
+															"kind": "element",
+															"id": "md-unlinked-row",
+															"tag": "div",
+															"unless": {
+																"$prop": "hideUnlinked"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-unlinked-title",
+																	"tag": "p",
+																	"text": {
+																		"$item": "title"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-unlinked-tile",
+																	"tag": "p",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-unlinked-format",
+																			"tag": "span",
+																			"text": {
+																				"$item": "format"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "text",
+																	"id": "md-unlinked-description",
+																	"tag": "p",
+																	"text": {
+																		"$item": "description"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-unlinked-size",
+																	"tag": "p",
+																	"text": {
+																		"$item": "size"
+																	}
+																}
+															]
 														}
 													]
-												},
-												{
-													"kind": "text",
-													"id": "md-size",
-													"tag": "p",
-													"text": {
-														"$item": "size"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-description",
-													"tag": "p",
-													"text": {
-														"$item": "description"
-													}
 												}
 											]
 										}
-									]
+									],
+									"when": {
+										"$item": "title"
+									}
 								}
 							]
 						}

@@ -281,84 +281,175 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "content",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							},
-							"when": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "note",
-							"tag": "p",
-							"text": {
-								"$prop": "note"
-							},
-							"when": {
-								"$prop": "note"
-							}
-						},
-						{
-							"kind": "repeat",
-							"id": "md-commands",
-							"list": "commands",
+							"kind": "element",
+							"id": "content",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "panel",
+									"id": "opening",
 									"tag": "div",
-									"shownWhenChosen": true,
 									"children": [
 										{
-											"kind": "text",
-											"id": "md-label",
-											"tag": "span",
-											"text": {
-												"$item": "label"
-											},
-											"when": {
-												"$item": "label"
-											}
+											"kind": "element",
+											"id": "introColumn",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "intro",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "eyebrow",
+															"tag": "p",
+															"text": {
+																"$prop": "eyebrow"
+															},
+															"when": {
+																"$prop": "eyebrow"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "heading",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$prop": "heading"
+															},
+															"when": {
+																"$prop": "heading"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "lead",
+															"tag": "p",
+															"text": {
+																"$prop": "lead"
+															},
+															"when": {
+																"$prop": "lead"
+															}
+														}
+													]
+												}
+											]
 										},
 										{
-											"kind": "text",
-											"id": "command",
+											"kind": "element",
+											"id": "installColumn",
 											"tag": "div",
-											"text": {
-												"$item": "command"
-											}
+											"children": [
+												{
+													"kind": "element",
+													"id": "install",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "note",
+															"tag": "p",
+															"text": {
+																"$prop": "note"
+															},
+															"when": {
+																"$prop": "note"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "terminal",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "repeat",
+																	"id": "md-commands",
+																	"list": "commands",
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "tabs",
+																			"tag": "div",
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "tab",
+																					"tag": "span",
+																					"text": {
+																						"$item": "label"
+																					},
+																					"when": {
+																						"$item": "command"
+																					}
+																				}
+																			]
+																		},
+																		{
+																			"kind": "element",
+																			"id": "panel",
+																			"tag": "div",
+																			"shownWhenChosen": true,
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "command",
+																					"tag": "div",
+																					"text": {
+																						"$item": "command"
+																					}
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "actions",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "link",
+															"id": "action",
+															"link": {
+																"$prop": "primaryLink"
+															},
+															"label": {
+																"$prop": "primaryLabel"
+															},
+															"appearance": "primary",
+															"when": {
+																"$prop": "primaryLabel"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "secondaryAction",
+															"link": {
+																"$prop": "secondaryLink"
+															},
+															"label": {
+																"$prop": "secondaryLabel"
+															},
+															"appearance": "secondary",
+															"when": {
+																"$prop": "secondaryLabel"
+															}
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -366,78 +457,99 @@
 						},
 						{
 							"kind": "element",
-							"id": "actions",
-							"tag": "div",
+							"id": "figure",
+							"tag": "figure",
 							"children": [
 								{
-									"kind": "link",
-									"id": "action",
-									"link": {
-										"$prop": "primaryLink"
-									},
-									"label": {
-										"$prop": "primaryLabel"
-									},
-									"appearance": "primary",
-									"when": {
-										"$prop": "primaryLabel"
-									}
+									"kind": "element",
+									"id": "frame",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "frameTitle",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-frameTitle-output",
+													"tag": "p",
+													"text": {
+														"$prop": "frameTitle"
+													},
+													"when": {
+														"$prop": "output"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-frameTitle-image",
+													"tag": "p",
+													"text": {
+														"$prop": "frameTitle"
+													},
+													"when": {
+														"$prop": "image"
+													},
+													"unless": {
+														"$prop": "output"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "screen",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "output",
+													"tag": "div",
+													"text": {
+														"$prop": "output"
+													},
+													"when": {
+														"$prop": "output"
+													}
+												}
+											]
+										}
+									]
 								},
 								{
-									"kind": "link",
-									"id": "secondaryAction",
-									"link": {
-										"$prop": "secondaryLink"
-									},
-									"label": {
-										"$prop": "secondaryLabel"
-									},
-									"appearance": "secondary",
-									"when": {
-										"$prop": "secondaryLabel"
-									}
+									"kind": "element",
+									"id": "caption",
+									"tag": "figcaption",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-caption-output",
+											"tag": "p",
+											"text": {
+												"$prop": "caption"
+											},
+											"when": {
+												"$prop": "output"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-caption-image",
+											"tag": "p",
+											"text": {
+												"$prop": "caption"
+											},
+											"when": {
+												"$prop": "image"
+											},
+											"unless": {
+												"$prop": "output"
+											}
+										}
+									]
 								}
 							]
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "figure",
-					"tag": "figure",
-					"children": [
-						{
-							"kind": "text",
-							"id": "frameTitle",
-							"tag": "p",
-							"text": {
-								"$prop": "frameTitle"
-							},
-							"when": {
-								"$prop": "frameTitle"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "output",
-							"tag": "div",
-							"text": {
-								"$prop": "output"
-							},
-							"when": {
-								"$prop": "output"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "caption",
-							"tag": "figcaption",
-							"text": {
-								"$prop": "caption"
-							},
-							"when": {
-								"$prop": "caption"
-							}
 						}
 					]
 				}
@@ -1168,5 +1280,9 @@
 				"commands.command"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "f1bca815997ab5c2dafdd0b02e1befc6e122fa33bb0fa259e9701f87dc97f7de",
+		"refused": "copies the selected install command and highlights the verdict and states in its output, which a design of your own can’t reproduce."
 	}
 }

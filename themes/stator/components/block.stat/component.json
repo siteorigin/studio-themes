@@ -71,16 +71,16 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "md-figure",
+					"id": "figure",
 					"tag": "dl",
-					"when": {
-						"$prop": "label"
-					},
 					"children": [
 						{
 							"kind": "element",
 							"id": "label",
 							"tag": "dt",
+							"when": {
+								"$prop": "label"
+							},
 							"children": [
 								{
 									"kind": "text",
@@ -94,7 +94,7 @@
 						},
 						{
 							"kind": "element",
-							"id": "md-value-row",
+							"id": "md-reading",
 							"tag": "dd",
 							"children": [
 								{
@@ -119,56 +119,40 @@
 				},
 				{
 					"kind": "element",
-					"id": "md-reading",
+					"id": "footnote",
 					"tag": "p",
-					"unless": {
-						"$prop": "label"
-					},
 					"children": [
 						{
 							"kind": "text",
-							"id": "md-value",
+							"id": "md-footnote",
 							"tag": "span",
 							"text": {
-								"$prop": "value"
+								"$prop": "footnote"
+							},
+							"unless": {
+								"$prop": "sourceLink"
 							}
 						},
 						{
-							"kind": "text",
-							"id": "md-unit",
-							"tag": "span",
-							"text": {
-								"$prop": "unit"
+							"kind": "link",
+							"id": "md-source",
+							"link": {
+								"$prop": "sourceLink"
+							},
+							"label": {
+								"$prop": "footnote"
+							},
+							"appearance": "plain",
+							"when": {
+								"$prop": "sourceLink"
 							}
 						}
 					]
-				},
-				{
-					"kind": "text",
-					"id": "footnote",
-					"tag": "p",
-					"text": {
-						"$prop": "footnote"
-					},
-					"unless": {
-						"$prop": "sourceLink"
-					}
-				},
-				{
-					"kind": "link",
-					"id": "md-source",
-					"link": {
-						"$prop": "sourceLink"
-					},
-					"label": {
-						"$prop": "footnote"
-					},
-					"appearance": "plain",
-					"when": {
-						"$prop": "sourceLink"
-					}
 				}
-			]
+			],
+			"when": {
+				"$prop": "value"
+			}
 		}
 	},
 	"parts": {

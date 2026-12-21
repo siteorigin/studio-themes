@@ -183,7 +183,9 @@
 	},
 	"copyFields": [
 		"eyebrow",
-		"lead"
+		"heading",
+		"lead",
+		"slides.caption"
 	],
 	"outline": {
 		"root": {
@@ -192,74 +194,95 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-track",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-slides",
-							"list": "slides",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-item",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-track",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-slides",
+									"list": "slides",
 									"children": [
 										{
 											"kind": "element",
-											"id": "slide",
-											"tag": "div",
-											"link": {
-												"$item": "link"
-											},
+											"id": "md-item",
+											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "caption",
-													"tag": "figcaption",
-													"text": {
-														"$item": "caption"
+													"kind": "element",
+													"id": "slide",
+													"tag": "div",
+													"link": {
+														"$item": "link"
 													},
-													"when": {
-														"$prop": "showCaptions"
-													}
+													"children": [
+														{
+															"kind": "element",
+															"id": "figure",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "caption",
+																	"tag": "figcaption",
+																	"text": {
+																		"$item": "caption"
+																	},
+																	"when": {
+																		"$prop": "showCaptions"
+																	}
+																}
+															]
+														}
+													]
 												}
-											]
+											],
+											"when": {
+												"$item": "image"
+											}
 										}
-									],
-									"when": {
-										"$item": "image"
-									}
+									]
 								}
 							]
 						}
@@ -433,5 +456,8 @@
 	},
 	"clippedPictures": [
 		"image"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "85a500b0b1bc8883618882a8c6d4464dedd4a5889f4dabe906f6dc7c3255de39"
+	}
 }

@@ -150,58 +150,100 @@
 					},
 					"children": [
 						{
-							"kind": "text",
-							"id": "title",
-							"tag": "p",
-							"text": {
-								"$prop": "title"
-							},
-							"when": {
-								"$prop": "title"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "language",
-							"tag": "span",
-							"text": {
-								"$prop": "language"
-							},
-							"when": {
-								"$prop": "language"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "code",
+							"kind": "element",
+							"id": "bar",
 							"tag": "div",
-							"text": {
-								"$prop": "code"
-							}
+							"children": [
+								{
+									"kind": "text",
+									"id": "title",
+									"tag": "p",
+									"text": {
+										"$prop": "title"
+									},
+									"when": {
+										"$prop": "title"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "meta",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "language",
+											"tag": "span",
+											"text": {
+												"$prop": "language"
+											},
+											"when": {
+												"$prop": "language"
+											}
+										}
+									]
+								}
+							]
 						},
 						{
-							"kind": "text",
-							"id": "output",
+							"kind": "element",
+							"id": "scroll",
 							"tag": "div",
-							"text": {
-								"$prop": "output"
-							},
-							"when": {
-								"$prop": "output"
-							}
+							"children": [
+								{
+									"kind": "element",
+									"id": "commandBlock",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "code",
+											"tag": "div",
+											"text": {
+												"$prop": "code"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "result",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "output",
+									"tag": "div",
+									"text": {
+										"$prop": "output"
+									},
+									"when": {
+										"$prop": "output"
+									}
+								}
+							]
 						}
 					]
 				},
 				{
-					"kind": "text",
-					"id": "caption",
-					"tag": "figcaption",
-					"text": {
-						"$prop": "caption"
-					},
+					"kind": "element",
+					"id": "md-captioned",
+					"tag": "div",
 					"when": {
-						"$prop": "caption"
-					}
+						"$prop": "code"
+					},
+					"children": [
+						{
+							"kind": "text",
+							"id": "caption",
+							"tag": "figcaption",
+							"text": {
+								"$prop": "caption"
+							}
+						}
+					]
 				}
 			]
 		}

@@ -203,98 +203,112 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-people",
-							"list": "people",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "card",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-people",
+									"list": "people",
 									"children": [
 										{
 											"kind": "element",
-											"id": "name",
-											"tag": "div",
+											"id": "card",
+											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-name",
-													"tag": "h3",
-													"text": {
-														"$item": "name"
-													},
-													"unless": {
-														"$item": "link"
-													},
-													"itemHeading": true
+													"kind": "element",
+													"id": "name",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-name",
+															"tag": "h3",
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$item": "link"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "link",
+															"id": "md-name-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "name"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															},
+															"itemHeading": true
+														}
+													]
 												},
 												{
-													"kind": "link",
-													"id": "md-name-link",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "name"
-													},
-													"appearance": "plain",
-													"when": {
-														"$item": "link"
-													},
-													"itemHeading": true
+													"kind": "text",
+													"id": "role",
+													"tag": "p",
+													"text": {
+														"$item": "role"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "bio",
+													"tag": "p",
+													"text": {
+														"$item": "bio"
+													}
 												}
 											]
-										},
-										{
-											"kind": "text",
-											"id": "role",
-											"tag": "p",
-											"text": {
-												"$item": "role"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "bio",
-											"tag": "p",
-											"text": {
-												"$item": "bio"
-											}
 										}
 									]
 								}
@@ -675,5 +689,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "18304111f437b9ff31fdb849c41a5ca0695ffa95dc4e07ec55b259b607b4d7fa",
+		"refused": "draws a person’s initials from their name when they have no portrait, which a design of your own can’t reproduce as names change."
 	}
 }

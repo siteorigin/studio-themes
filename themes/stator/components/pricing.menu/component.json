@@ -414,5 +414,9 @@
 				]
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "b4460ea767150f417f7cd2dbc94d51d7201214dbd1b02e48e68743a5cd8b82ea",
+		"refused": "groups its items by category and splits their badges as it shows them, which a design of your own can’t reproduce."
 	}
 }
