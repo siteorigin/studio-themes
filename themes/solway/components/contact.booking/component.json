@@ -427,139 +427,146 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "intro",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							},
-							"when": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "routes",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "repeat",
-							"id": "reasons",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "choice",
-									"tag": "div",
-									"when": {
-										"$item": "title"
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
 									},
-									"children": [
-										{
-											"kind": "text",
-											"id": "title",
-											"tag": "p",
-											"text": {
-												"$item": "title"
-											},
-											"when": {
-												"$item": "title"
-											}
-										}
-									]
+									"when": {
+										"$prop": "eyebrow"
+									}
 								},
 								{
-									"kind": "element",
-									"id": "panel",
-									"tag": "div",
-									"when": {
-										"$item": "title"
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
 									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "routes",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "reasons",
+									"list": "items",
 									"children": [
 										{
-											"kind": "text",
-											"id": "next",
-											"tag": "p",
-											"text": {
-												"$item": "heading"
-											},
-											"when": {
-												"$item": "heading"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "text",
-											"tag": "p",
-											"text": {
-												"$item": "text"
-											},
-											"when": {
-												"$item": "text"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "note",
-											"tag": "p",
-											"text": {
-												"$item": "note"
-											},
-											"when": {
-												"$item": "note"
-											}
-										},
-										{
 											"kind": "element",
-											"id": "md-action",
+											"id": "choice",
 											"tag": "div",
 											"when": {
-												"$item": "actionLink"
+												"$item": "title"
 											},
 											"children": [
 												{
-													"kind": "link",
-													"id": "action",
-													"link": {
+													"kind": "text",
+													"id": "title",
+													"tag": "p",
+													"text": {
+														"$item": "title"
+													},
+													"when": {
+														"$item": "title"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "panel",
+											"tag": "div",
+											"when": {
+												"$item": "title"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "next",
+													"tag": "p",
+													"text": {
+														"$item": "heading"
+													},
+													"when": {
+														"$item": "heading"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "text",
+													"tag": "p",
+													"text": {
+														"$item": "text"
+													},
+													"when": {
+														"$item": "text"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "note",
+													"tag": "p",
+													"text": {
+														"$item": "note"
+													},
+													"when": {
+														"$item": "note"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-action",
+													"tag": "div",
+													"when": {
 														"$item": "actionLink"
 													},
-													"label": {
-														"$item": "actionLabel"
-													},
-													"appearance": "primary",
-													"when": {
-														"$item": "actionLabel"
-													}
+													"children": [
+														{
+															"kind": "link",
+															"id": "action",
+															"link": {
+																"$item": "actionLink"
+															},
+															"label": {
+																"$item": "actionLabel"
+															},
+															"appearance": "primary",
+															"when": {
+																"$item": "actionLabel"
+															}
+														}
+													]
 												}
 											]
 										}

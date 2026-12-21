@@ -119,98 +119,112 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "first"
-					},
-					"when": {
-						"$prop": "first"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "second",
-					"tag": "p",
-					"text": {
-						"$prop": "second"
-					},
-					"when": {
-						"$prop": "second"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "third",
-					"tag": "p",
-					"text": {
-						"$prop": "third"
-					},
-					"when": {
-						"$prop": "third"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "who",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "title",
-							"tag": "p",
-							"text": {
-								"$prop": "title"
-							},
-							"when": {
-								"$prop": "title"
-							}
+							"kind": "element",
+							"id": "heading",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-first",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "first"
+									},
+									"when": {
+										"$prop": "first"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "second",
+									"tag": "p",
+									"text": {
+										"$prop": "second"
+									},
+									"when": {
+										"$prop": "second"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "third",
+									"tag": "p",
+									"text": {
+										"$prop": "third"
+									},
+									"when": {
+										"$prop": "third"
+									}
+								}
+							]
 						},
 						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "actions",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "link",
-							"id": "action",
-							"link": {
-								"$prop": "primaryLink"
-							},
-							"label": {
-								"$prop": "primaryLabel"
-							},
-							"appearance": "primary",
-							"when": {
-								"$prop": "primaryLabel"
-							}
+							"kind": "element",
+							"id": "who",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "title",
+									"tag": "p",
+									"text": {
+										"$prop": "title"
+									},
+									"when": {
+										"$prop": "title"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
 						},
 						{
-							"kind": "text",
-							"id": "note",
-							"tag": "p",
-							"text": {
-								"$prop": "note"
-							},
-							"when": {
-								"$prop": "note"
-							}
+							"kind": "element",
+							"id": "actions",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "primaryLink"
+									},
+									"label": {
+										"$prop": "primaryLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "primaryLabel"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
+								}
+							]
 						}
 					]
 				}

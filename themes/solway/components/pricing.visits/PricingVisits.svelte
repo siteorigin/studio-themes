@@ -34,17 +34,29 @@
 		class: className = ''
 	} = $props();
 
-	// Read Arabic and Persian digits for the scale. Keep the original words and digits on the page.
-	const digits = (value) => String(value ?? '').replace(/[٠-٩۰-۹]/g, (digit) => String(digit.charCodeAt(0) % 16));
-	const duration = (visit) => Number.parseInt(digits(visit.length), 10);
+	/**
+	 * A visit's length in minutes, or nothing unless the whole entry is one length: a number, alone or with an hour or
+	 * minute unit ("40", "45 min", "1 hour", "1,5 h."). An hour unit is read first, so a word for minutes never makes an
+	 * hour one minute. Arabic and Persian digits are read too; the page keeps the owner's own words and digits.
+	 */
+	const digits = (visit) => String(visit.length ?? '').replace(/[٠-٩۰-۹]/g, (digit) => String(digit.charCodeAt(0) % 16)).trim();
+	const escaped = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+	const minuteUnit = $derived(`min(?:s|utes?)?${has(unit) ? `|${escaped(String(unit).trim()).replace(/\s+/g, '\\s+')}` : ''}`);
+	function duration(visit) {
+		const length = new RegExp(`^(\\d+(?:[.,]\\d+)?)\\s*(?:(hours?|hrs?|h)|${minuteUnit})?\\.?$`, 'i').exec(digits(visit));
+		return length ? Number(length[1].replace(',', '.')) * (length[2] ? 60 : 1) : 0;
+	}
+	/** A visit is here while its length says something: a blank or a zero leaves it out. */
 	const visits = $derived([
 		{ key: 'first', title: firstTitle, length: firstMinutes, price: firstPrice, note: firstNote },
 		{ key: 'next', title: nextTitle, length: nextMinutes, price: nextPrice, note: nextNote }
-	].filter((visit) => duration(visit) > 0));
-	/** A visit's length, kept between five minutes and eight hours so one mistyped figure cannot squeeze out the other. */
-	const minutes = (visit) => variant_scale === 'equal' ? 1 : Math.min(480, Math.max(5, duration(visit)));
-	/** A length typed as a number alone, which takes the word after it; one typed as "45 min" already has its own. */
-	const bare = (visit) => /^\s*\d+\s*$/.test(digits(visit.length));
+	].filter((visit) => !/^0*$/.test(digits(visit))));
+	/** A range ("30–40") or "by arrangement" can't be measured, so it is never drawn to scale: the visits share the row. */
+	const scaled = $derived(variant_scale !== 'equal' && visits.every((visit) => duration(visit) > 0));
+	/** A visit's share, kept between five minutes and eight hours so one mistyped figure cannot squeeze out the other. */
+	const minutes = (visit) => scaled ? Math.min(480, Math.max(5, duration(visit))) : 1;
+	/** A number, or a range of two, written with no unit of its own, takes the shared word. */
+	const bare = (visit) => /^\d+(?:[.,]\d+)?(?:\s*[-–—]\s*\d+(?:[.,]\d+)?)?$/.test(digits(visit));
 	const tracks = $derived(visits.map((visit) => `minmax(min(18rem, 45%), ${minutes(visit)}fr)`).join(' '));
 	const longest = $derived(Math.max(...visits.map(minutes), 1));
 	const acts = $derived(has(actionLabel) && has(actionLink));

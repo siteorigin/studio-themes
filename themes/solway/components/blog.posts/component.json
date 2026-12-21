@@ -359,39 +359,67 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					},
-					"when": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "link",
+							"id": "archive",
+							"label": {
+								"$prop": "archiveLabel"
+							},
+							"link": {
+								"$prop": "archiveLink"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "archiveLabel"
+							}
+						}
+					]
 				},
 				{
 					"kind": "element",
@@ -486,20 +514,6 @@
 							]
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "archive",
-					"label": {
-						"$prop": "archiveLabel"
-					},
-					"link": {
-						"$prop": "archiveLink"
-					},
-					"appearance": "text",
-					"when": {
-						"$prop": "archiveLabel"
-					}
 				}
 			]
 		}
@@ -565,6 +579,14 @@
 					"max": 8,
 					"step": 1,
 					"default": 5,
+					"variants": {
+						"layout": [
+							"image-left",
+							"image-right",
+							"alternating",
+							"featured"
+						]
+					},
 					"presets": [
 						{
 							"label": "Wide text",

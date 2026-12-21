@@ -110,7 +110,7 @@
 					"children": [
 						{
 							"kind": "text",
-							"id": "md-name",
+							"id": "name",
 							"tag": "p",
 							"text": {
 								"$prop": "name"
@@ -118,7 +118,7 @@
 						},
 						{
 							"kind": "text",
-							"id": "md-role",
+							"id": "role",
 							"tag": "p",
 							"text": {
 								"$prop": "role"
@@ -140,7 +140,7 @@
 						},
 						{
 							"kind": "text",
-							"id": "md-disclosure",
+							"id": "disclosure",
 							"tag": "p",
 							"text": {
 								"$prop": "disclosure"

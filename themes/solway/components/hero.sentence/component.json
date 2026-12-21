@@ -128,88 +128,102 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "before"
-					},
-					"when": {
-						"$prop": "before"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "after",
-					"tag": "p",
-					"text": {
-						"$prop": "after"
-					},
-					"when": {
-						"$prop": "after"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "foot",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "title",
-							"tag": "p",
-							"text": {
-								"$prop": "title"
-							},
-							"when": {
-								"$prop": "title"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
-						},
-						{
 							"kind": "element",
-							"id": "actions",
+							"id": "heading",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "link",
-									"id": "action",
-									"link": {
-										"$prop": "primaryLink"
+									"kind": "text",
+									"id": "md-before",
+									"tag": {
+										"$prop": "headingLevel"
 									},
-									"label": {
-										"$prop": "primaryLabel"
+									"text": {
+										"$prop": "before"
 									},
-									"appearance": "primary",
 									"when": {
-										"$prop": "primaryLabel"
+										"$prop": "before"
 									}
 								},
 								{
-									"kind": "link",
-									"id": "secondaryAction",
-									"link": {
-										"$prop": "secondaryLink"
+									"kind": "text",
+									"id": "after",
+									"tag": "p",
+									"text": {
+										"$prop": "after"
 									},
-									"label": {
-										"$prop": "secondaryLabel"
-									},
-									"appearance": "text",
 									"when": {
-										"$prop": "secondaryLabel"
+										"$prop": "after"
 									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "foot",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "title",
+									"tag": "p",
+									"text": {
+										"$prop": "title"
+									},
+									"when": {
+										"$prop": "title"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "primaryLink"
+											},
+											"label": {
+												"$prop": "primaryLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "primaryLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "secondaryAction",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "secondaryLabel"
+											}
+										}
+									]
 								}
 							]
 						}

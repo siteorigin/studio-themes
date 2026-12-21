@@ -172,80 +172,87 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "intro",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "foot",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "buy",
+							"id": "intro",
 							"tag": "div",
 							"children": [
 								{
 									"kind": "text",
-									"id": "price",
-									"tag": "span",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
 									"text": {
-										"$prop": "price"
+										"$prop": "heading"
 									},
 									"when": {
-										"$prop": "price"
+										"$prop": "heading"
 									}
 								},
 								{
 									"kind": "text",
-									"id": "terms",
-									"tag": "span",
+									"id": "lead",
+									"tag": "p",
 									"text": {
-										"$prop": "terms"
+										"$prop": "lead"
 									},
 									"when": {
-										"$prop": "terms"
+										"$prop": "lead"
 									}
-								},
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "foot",
+							"tag": "div",
+							"children": [
 								{
-									"kind": "link",
-									"id": "action",
-									"link": {
-										"$prop": "actionLink"
-									},
-									"label": {
-										"$prop": "actionLabel"
-									},
-									"appearance": "primary",
-									"when": {
-										"$prop": "actionLabel"
-									}
+									"kind": "element",
+									"id": "buy",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "price",
+											"tag": "span",
+											"text": {
+												"$prop": "price"
+											},
+											"when": {
+												"$prop": "price"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "terms",
+											"tag": "span",
+											"text": {
+												"$prop": "terms"
+											},
+											"when": {
+												"$prop": "terms"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "actionLink"
+											},
+											"label": {
+												"$prop": "actionLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "actionLabel"
+											}
+										}
+									]
 								}
 							]
 						}

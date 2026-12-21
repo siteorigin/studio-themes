@@ -296,5 +296,32 @@
 				"target": ""
 			}
 		}
+	},
+	"hours": {
+		"props": {
+			"firstMinutes": "1 hour",
+			"nextMinutes": "30",
+			"firstTitle": "First appointment",
+			"nextTitle": "Follow-up"
+		}
+	},
+	"range": {
+		"props": {
+			"firstMinutes": "45",
+			"nextMinutes": "30–40",
+			"firstTitle": "First appointment",
+			"nextTitle": "Follow-up"
+		}
+	},
+	"by-arrangement": {
+		"props": {
+			"firstMinutes": "1.5 hrs",
+			"nextMinutes": "By arrangement",
+			"firstTitle": "Assessment at home",
+			"nextTitle": "Home visits after that"
+		},
+		"variants": {
+			"tone": "opening"
+		}
 	}
 }

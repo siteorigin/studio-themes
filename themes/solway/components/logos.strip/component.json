@@ -176,60 +176,74 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": "p",
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "row",
-					"tag": "ul",
-					"when": {
-						"$prop": "logos"
-					},
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-logos",
-							"list": "logos",
+							"kind": "text",
+							"id": "heading",
+							"tag": "p",
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "row",
+							"tag": "ul",
+							"when": {
+								"$prop": "logos"
+							},
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-logo",
-									"tag": "li",
+									"kind": "repeat",
+									"id": "md-logos",
+									"list": "logos",
 									"children": [
 										{
-											"kind": "text",
-											"id": "wordmark",
-											"tag": "span",
-											"text": {
-												"$item": "name"
-											},
-											"when": {
-												"$item": "name"
-											}
-										},
-										{
-											"kind": "text",
-											"tag": "span",
-											"id": "detail",
-											"text": {
-												"$item": "detail"
-											},
-											"when": {
-												"$item": "detail"
+											"kind": "element",
+											"id": "md-logo",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "element",
+													"id": "mark",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "wordmark",
+															"tag": "span",
+															"text": {
+																"$item": "name"
+															},
+															"when": {
+																"$item": "name"
+															}
+														},
+														{
+															"kind": "text",
+															"tag": "span",
+															"id": "detail",
+															"text": {
+																"$item": "detail"
+															},
+															"when": {
+																"$item": "detail"
+															}
+														}
+													]
+												}
+											],
+											"link": {
+												"$item": "link"
 											}
 										}
-									],
-									"link": {
-										"$item": "link"
-									}
+									]
 								}
 							]
 						}

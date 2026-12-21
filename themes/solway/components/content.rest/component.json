@@ -71,28 +71,35 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "text",
-					"tag": "p",
-					"text": {
-						"$prop": "text"
-					},
-					"when": {
-						"$prop": "text"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "text",
+							"tag": "p",
+							"text": {
+								"$prop": "text"
+							},
+							"when": {
+								"$prop": "text"
+							}
+						}
+					]
 				}
 			]
 		}

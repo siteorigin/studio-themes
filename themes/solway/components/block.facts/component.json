@@ -173,7 +173,7 @@
 				},
 				{
 					"kind": "element",
-					"id": "md-facts",
+					"id": "list",
 					"tag": "ul",
 					"when": {
 						"$prop": "items"
@@ -282,6 +282,11 @@
 					"max": 23,
 					"step": 1,
 					"default": 14,
+					"variants": {
+						"layout": [
+							"grid"
+						]
+					},
 					"presets": [
 						{
 							"value": 11,

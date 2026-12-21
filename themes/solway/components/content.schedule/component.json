@@ -520,6 +520,11 @@
 					"max": 5,
 					"step": 1,
 					"default": 3,
+					"variants": {
+						"layout": [
+							"classes"
+						]
+					},
 					"presets": [
 						{
 							"value": 3,

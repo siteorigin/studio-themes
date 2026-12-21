@@ -186,126 +186,147 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "list",
-					"tag": "ul",
-					"when": {
-						"$prop": "kinds"
-					},
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "list-repeat",
-							"list": "kinds",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "kind",
-									"tag": "li",
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"when": {
+								"$prop": "kinds"
+							},
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "list-repeat",
+									"list": "kinds",
 									"children": [
 										{
-											"kind": "text",
-											"id": "question",
-											"tag": "p",
-											"text": {
-												"$item": "question"
-											},
-											"when": {
-												"$item": "question"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "title",
-											"tag": "p",
-											"text": {
-												"$item": "title"
-											},
-											"when": {
-												"$item": "title"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "format",
-											"tag": "p",
-											"text": {
-												"$item": "format"
-											},
-											"when": {
-												"$item": "format"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "duration",
-											"tag": "p",
-											"text": {
-												"$item": "duration"
-											},
-											"when": {
-												"$item": "duration"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "description",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											},
-											"when": {
-												"$item": "description"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "suits",
-											"tag": "p",
-											"text": {
-												"$item": "suits"
-											},
-											"when": {
-												"$item": "suits"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
+											"kind": "element",
+											"id": "kind",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "question",
+													"tag": "p",
+													"text": {
+														"$item": "question"
+													},
+													"when": {
+														"$item": "question"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "title",
+													"tag": "p",
+													"text": {
+														"$item": "title"
+													},
+													"when": {
+														"$item": "title"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "facts",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "format",
+															"tag": "p",
+															"text": {
+																"$item": "format"
+															},
+															"when": {
+																"$item": "format"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "duration",
+															"tag": "p",
+															"text": {
+																"$item": "duration"
+															},
+															"when": {
+																"$item": "duration"
+															}
+														}
+													]
+												},
+												{
+													"kind": "text",
+													"id": "description",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													},
+													"when": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "suits",
+													"tag": "p",
+													"text": {
+														"$item": "suits"
+													},
+													"when": {
+														"$item": "suits"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
+													}
+												}
+											]
 										}
 									]
 								}

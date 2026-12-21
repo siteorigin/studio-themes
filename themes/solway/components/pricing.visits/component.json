@@ -69,7 +69,7 @@
 			"label": "First visit: length in minutes",
 			"default": "45",
 			"sampleDefault": true,
-			"description": "Enter a length such as 45 or 45 min. Only a plain number takes the shared unit. Leave blank to omit the visit."
+			"description": "A number of minutes sets the width of the visit. Add a unit here (“45 min”, “1 hour”) to use it instead of the shared word. A range (“30–40”) takes the shared word; with a range or other words (“by arrangement”) the visits share the width equally. Leave blank to omit the visit."
 		},
 		"firstPrice": {
 			"type": "string",
@@ -95,7 +95,7 @@
 			"label": "Later visits: length in minutes",
 			"default": "30",
 			"sampleDefault": true,
-			"description": "Enter a length such as 45 or 45 min. Only a plain number takes the shared unit. Leave blank to omit the visit."
+			"description": "A number of minutes sets the width of the visit. Add a unit here (“45 min”, “1 hour”) to use it instead of the shared word. A range (“30–40”) takes the shared word; with a range or other words (“by arrangement”) the visits share the width equally. Leave blank to omit the visit."
 		},
 		"nextPrice": {
 			"type": "string",
@@ -152,31 +152,52 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "intro",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
 						},
 						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
 							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
 							"when": {
-								"$prop": "lead"
+								"$prop": "actionLabel"
 							}
 						}
 					]
@@ -295,20 +316,6 @@
 							]
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "primary",
-					"when": {
-						"$prop": "actionLabel"
-					}
 				}
 			]
 		}

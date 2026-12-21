@@ -107,63 +107,70 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "list",
-					"tag": "ul",
-					"when": {
-						"$prop": "answers"
-					},
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "list-repeat",
-							"list": "answers",
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"when": {
+								"$prop": "answers"
+							},
 							"children": [
 								{
-									"kind": "element",
-									"id": "answer",
-									"tag": "li",
+									"kind": "repeat",
+									"id": "list-repeat",
+									"list": "answers",
 									"children": [
 										{
-											"kind": "text",
-											"id": "answer-text",
-											"tag": "p",
-											"text": {
-												"$item": "text"
-											},
-											"when": {
-												"$item": "text"
-											}
+											"kind": "element",
+											"id": "answer",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "answer-text",
+													"tag": "p",
+													"text": {
+														"$item": "text"
+													},
+													"when": {
+														"$item": "text"
+													}
+												}
+											]
 										}
 									]
 								}
 							]
+						},
+						{
+							"kind": "text",
+							"id": "text",
+							"tag": "p",
+							"text": {
+								"$prop": "text"
+							},
+							"when": {
+								"$prop": "text"
+							}
 						}
 					]
-				},
-				{
-					"kind": "text",
-					"id": "text",
-					"tag": "p",
-					"text": {
-						"$prop": "text"
-					},
-					"when": {
-						"$prop": "text"
-					}
 				}
 			]
 		}

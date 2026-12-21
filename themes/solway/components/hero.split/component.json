@@ -314,41 +314,41 @@
 						},
 						{
 							"kind": "element",
-							"id": "card",
-							"tag": "div",
+							"id": "facts",
+							"tag": "ul",
 							"children": [
 								{
-									"kind": "element",
-									"id": "facts",
-									"tag": "ul",
+									"kind": "repeat",
+									"id": "md-facts",
+									"list": "facts",
 									"children": [
 										{
-											"kind": "repeat",
-											"id": "md-facts",
-											"list": "facts",
+											"kind": "element",
+											"id": "fact",
+											"tag": "li",
 											"children": [
 												{
-													"kind": "element",
-													"id": "fact",
-													"tag": "li",
-													"children": [
-														{
-															"kind": "text",
-															"id": "md-fact-label",
-															"tag": "span",
-															"text": {
-																"$item": "label"
-															}
-														}
-													]
+													"kind": "text",
+													"id": "md-fact-label",
+													"tag": "span",
+													"text": {
+														"$item": "label"
+													}
 												}
 											]
 										}
-									],
-									"when": {
-										"$prop": "facts"
-									}
-								},
+									]
+								}
+							],
+							"when": {
+								"$prop": "facts"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "card",
+							"tag": "div",
+							"children": [
 								{
 									"kind": "element",
 									"id": "actions",
@@ -411,6 +411,11 @@
 					"max": 1.5,
 					"step": 0.1,
 					"default": 1,
+					"variants": {
+						"facts": [
+							"card"
+						]
+					},
 					"presets": [
 						{
 							"value": 0,
@@ -446,6 +451,17 @@
 					"max": 8,
 					"step": 1,
 					"default": 7,
+					"variants": {
+						"layout": [
+							"default",
+							"media-start",
+							"upright",
+							"plate",
+							"curve",
+							"offset",
+							"scene"
+						]
+					},
 					"presets": [
 						{
 							"value": 4,
@@ -474,6 +490,11 @@
 					"max": 30,
 					"step": 1,
 					"default": 22,
+					"variants": {
+						"layout": [
+							"scene"
+						]
+					},
 					"presets": [
 						{
 							"value": 16,
@@ -498,6 +519,11 @@
 					"max": 6,
 					"step": 1,
 					"default": 4,
+					"variants": {
+						"layout": [
+							"headline"
+						]
+					},
 					"presets": [
 						{
 							"value": 3,

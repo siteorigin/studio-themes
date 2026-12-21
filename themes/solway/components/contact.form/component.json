@@ -498,6 +498,13 @@
 					"max": 7,
 					"step": 1,
 					"default": 4,
+					"variants": {
+						"layout": [
+							"default",
+							"card",
+							"questions"
+						]
+					},
 					"presets": [
 						{
 							"value": 3,

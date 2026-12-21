@@ -184,6 +184,11 @@
 					"max": 6,
 					"step": 1,
 					"default": 4,
+					"variants": {
+						"layout": [
+							"beside"
+						]
+					},
 					"presets": [
 						{
 							"value": 3,

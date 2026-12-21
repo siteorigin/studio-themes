@@ -216,93 +216,114 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-item",
-									"tag": "li",
-									"when": {
-										"$item": "pageLink"
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
 									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
 											"kind": "element",
-											"id": "card",
-											"tag": "div",
+											"id": "md-item",
+											"tag": "li",
 											"when": {
-												"$item": "title"
+												"$item": "pageLink"
 											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "cardGroup",
-													"text": {
-														"$item": "group"
-													},
-													"tag": "p",
+													"kind": "element",
+													"id": "card",
+													"tag": "div",
 													"when": {
-														"$prop": "showGroups"
-													}
-												},
-												{
-													"kind": "link",
-													"id": "cardTitle",
-													"link": {
-														"$item": "pageLink"
-													},
-													"label": {
 														"$item": "title"
 													},
-													"appearance": "plain",
-													"itemHeading": true
-												},
-												{
-													"kind": "text",
-													"id": "cardText",
-													"tag": "p",
-													"text": {
-														"$item": "description"
-													},
-													"when": {
-														"$prop": "showDescriptions"
-													}
+													"children": [
+														{
+															"kind": "element",
+															"id": "cardBody",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "cardGroup",
+																	"text": {
+																		"$item": "group"
+																	},
+																	"tag": "p",
+																	"when": {
+																		"$prop": "showGroups"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "link",
+															"id": "cardTitle",
+															"link": {
+																"$item": "pageLink"
+															},
+															"label": {
+																"$item": "title"
+															},
+															"appearance": "plain",
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "cardText",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															},
+															"when": {
+																"$prop": "showDescriptions"
+															}
+														}
+													]
 												}
 											]
 										}

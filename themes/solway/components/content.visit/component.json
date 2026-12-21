@@ -258,45 +258,52 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					},
-					"when": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "body",
+					"id": "container",
 					"tag": "div",
 					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
 						{
 							"kind": "element",
 							"id": "md-steps",
@@ -312,7 +319,7 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-step-item",
+											"id": "stage",
 											"tag": "li",
 											"children": [
 												{
@@ -389,33 +396,33 @@
 												},
 												{
 													"kind": "element",
+													"id": "md-note-label-shown",
+													"tag": "span",
+													"when": {
+														"$prop": "showLabels"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-note-label",
+															"tag": "span",
+															"text": {
+																"$prop": "noteLabel"
+															},
+															"when": {
+																"$prop": "noteLabel"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
 													"id": "stepNote",
 													"tag": "p",
 													"when": {
 														"$item": "note"
 													},
 													"children": [
-														{
-															"kind": "element",
-															"id": "md-note-label-shown",
-															"tag": "span",
-															"when": {
-																"$prop": "showLabels"
-															},
-															"children": [
-																{
-																	"kind": "text",
-																	"id": "md-note-label",
-																	"tag": "span",
-																	"text": {
-																		"$prop": "noteLabel"
-																	},
-																	"when": {
-																		"$prop": "noteLabel"
-																	}
-																}
-															]
-														},
 														{
 															"kind": "text",
 															"id": "md-note-text",

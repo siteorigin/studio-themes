@@ -161,28 +161,35 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
 				},
 				{
 					"kind": "element",
@@ -226,7 +233,7 @@
 										},
 										{
 											"kind": "text",
-											"id": "minutes",
+											"id": "duration",
 											"tag": "p",
 											"text": {
 												"$item": "minutes"
@@ -236,26 +243,33 @@
 											}
 										},
 										{
-											"kind": "text",
+											"kind": "element",
 											"id": "description",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											},
-											"when": {
-												"$item": "description"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "tag",
-											"tag": "p",
-											"text": {
-												"$item": "tag"
-											},
-											"when": {
-												"$item": "tag"
-											}
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-description",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													},
+													"when": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "tag",
+													"tag": "p",
+													"text": {
+														"$item": "tag"
+													},
+													"when": {
+														"$item": "tag"
+													}
+												}
+											]
 										}
 									]
 								}
