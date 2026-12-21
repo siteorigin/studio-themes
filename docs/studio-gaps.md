@@ -99,8 +99,8 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
     two would count as two page titles, so the second part is read as the words after it.
   - Pavilion's sections whose rows are all unusable leave the page, or their list, before their words leave the copy:
     `stats.row`, `media.gallery`, `media.carousel`, `logos.strip`, `content.pages` and `contact.hours` keep a heading,
-    and `hero.credential`, `block.download` and `content.checklist` the label or hint of their list. `tabs.showcase`
-    is read by its first tab, a blank one included, whichever its Open tab setting starts on. `content.pages` keeps
+    and `hero.credential`, `block.download` and `content.checklist` the label or hint of their list. `tabs.showcase`'s
+    heading is read from its first tab, a blank one included, whichever its Open tab setting starts on. `content.pages` keeps
     the descriptions its Titles layout hides, and `blog.posts` the summaries its Featured first layout leaves out
     beside the lead. `content.worked` keeps an answer whose question was cleared.
   - Where Pavilion's page uses a part for more than one thing, its ID is on one of them: a price for each period
@@ -119,8 +119,13 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   a list connects to one). An owner who moves one changes Home as well. Leave a time out of a page's own copy where a
   link to the entry will do, and connect every list that can be.
 - **A connected list in the order of the week.** A list sorts a choice by the letters of its value, so a list connected
-  to weekly entries can't follow their weekdays. Pavilion's Charity orders Visit's session times by title, which is the
-  week's order as the kit has it, and an owner who moves a programme may want another.
+  to weekly entries can't follow their weekdays. Pavilion's Charity orders Visit's directions and session times by title, which is the
+  week's order as the kit has it. An owner who moves a programme can sort by the collection's own order instead, and
+  set that by hand.
+- **An icon from a choice.** A connected list gives an icon the choice's label, not its value
+  ([`collection-rows.ts`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/shared/collection-rows.ts#L170)),
+  and an unknown name draws a stand-in. Pavilion's Charity labels each of its programmes' icon choices with the icon's own
+  name. The smallest change upstream is to pass the value, as a choice does.
 - **A term by its ID.** A condition compares a category's name, not its ID. Renaming a track in Pavilion's Conference
   leaves out its sessions' "More on" lists until the condition is given the new name.
 - **Structured data for a theme's FAQ and contact details.** Studio tells search engines a page's questions and answers,

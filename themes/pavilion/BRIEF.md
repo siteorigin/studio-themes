@@ -190,13 +190,14 @@ Keep the tutor's corrections, the preschool's painted world, the team portraits,
 dates. Avoid a small label above a heading that needs none, a conventional form under an original opening, big step
 numbers, panels of labels and values where the opening already says it, and one closing band for every kit.
 
-**One place for each fact.** An owner who moves an event changes its entry, and every connected list follows: a session's
-start (a date and time in Day, which `content.schedule` splits), a programme's `location`, `day` and `time` (Home's
-opening bands and Visit's session times included), a role's `commitment`, a gathering's `schedule`, an age group's
-`ageRange`. An entry's summary, text and practical rows leave its own times and place to those fields. A page's own copy
-can't follow an entry (docs/studio-gaps.md), so weekly times are typed on Home alone: Charity's week, on purpose, so its
-routes keep their own words and destinations there, and Community's opening and week. Visit's directions describe the
-rooms of the hall, and Community's opening its address. A connected list keeps the example rows it was made with:
-disconnected, Preschool's age groups go back to those, with their first ages.
+**One place for each fact.** An owner who moves an event changes its entry, and every connected list follows: a
+session's start (a date and time in Day, which `content.schedule` splits), a programme's `location`, `day`, `time` and
+`directions` (Home's opening bands and Visit's directions and session times included), a role's `commitment`, a
+gathering's `schedule`, an age group's `ageRange`. An entry's summary, text and practical rows leave its own times and
+place to those fields. A page's own copy can't follow an entry (docs/studio-gaps.md), so weekly times are typed on
+Home alone: Charity's week, on purpose, so its routes keep their own words and destinations there, and Community's
+opening, with its address, and week. Charity's opening leaves out a programme with no short name, and Visit one with
+no time or directions. A connected list keeps the example rows it was made with: disconnected, Preschool's age groups
+go back to those, with their first ages.
 
 Route plans are in each kit file's header comment. Demo dates anchor in `kits/dates.ts`; refresh them before a release.

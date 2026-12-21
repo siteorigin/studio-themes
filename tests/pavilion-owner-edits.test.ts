@@ -204,7 +204,7 @@ describe("Pavilion's Charity kit", () => {
     // With no practical rows, the programme's own fields still stand alone; one with no fixed day says only that.
     const alone = applyOperations(changed, [{ type: 'entry.update', collectionId: programmes.settings.id, entryId: garden.id, values: { practical: [] } }]).state;
     const aloneHtml = page(alone, generateProject(alone), garden.id);
-    expect(facts(aloneHtml).map(([label]) => label).slice(0, 4)).toEqual([AUDIENCE, '"Where"', '"Day"', '"Time"']);
+    expect(facts(aloneHtml).map(([label]) => label)).toEqual([AUDIENCE, '"Where"', '"Day"', '"Time"']);
     expect(facts(aloneHtml)[0]).toEqual([AUDIENCE, '"Families with children under ten"']);
     expect(aloneHtml.split(AUDIENCE).length - 1).toBe(1);
     const none = applyOperations(alone, [{ type: 'entry.update', collectionId: programmes.settings.id, entryId: garden.id, values: { audience: '', location: '', day: 'none', time: '' } }]).state;
@@ -278,7 +278,7 @@ describe('one edit in each of Pavilion’s kits, saved and opened again', () => 
     // Home's opening, Visit and its own page show its day and time, each from the programme.
     const routes = ['/', own, '/visit/'];
     for (const words of ['Thursdays', time]) expect(saying(copies(s), words).filter((route) => routes.includes(route))).toEqual(routes);
-    const now = { location: 'The Old Library, 3 Mill Street', day: 'tuesday', time: '17:00 to 19:00' };
+    const now = { location: 'The Old Library, 3 Mill Street', day: 'tuesday', time: '17:00 to 19:00', directions: 'Ring the bell at the side door.' };
     const after = edit(s, [
       setValues(s, 'Programmes', 'Repair workshop', now),
       { type: 'entry.update', collectionId: role.c.settings.id, entryId: role.e.id, values: { commitment: 'One Sunday afternoon a month, 13:00 to 16:00' } }
@@ -293,7 +293,13 @@ describe('one edit in each of Pavilion’s kits, saved and opened again', () => 
     }
     for (const words of ['Tuesdays', now.time]) expect(saying(md, words)).toEqual(routes);
     // Visit marks the new day as the one that is on today.
-    expect(rowOf(String(generateProject(after).get('src/routes/visit/+page.svelte')), entryOf(after, 'Programmes', 'Repair workshop').id, 'Repair workshop')).toContain('"weekday":"tuesday"');
+    expect(String(generateProject(after).get('src/routes/visit/+page.svelte'))).toMatch(new RegExp(`\\{"id":"${entryOf(after, 'Programmes', 'Repair workshop').id}",[^{}]*"weekday":"tuesday"`));
+    // An icon is drawn by its name: the one this programme chose, not the stand-in for an unknown one.
+    expect(String(generateProject(after).get('src/routes/visit/+page.svelte'))).toMatch(/"icon":"wrench"/);
+    // Its directions there are its own too, so none sends a visitor to the old place, and no other page says the hall is it.
+    expect(md.get('/visit/')).toContain('Ring the bell at the side door.');
+    expect(md.get('/visit/')).not.toContain('Bring your item into the hall');
+    for (const route of ['/mission/', '/donate/', '/get-involved/']) expect(md.get(route), route).not.toMatch(/Thursday|18:00|in one hall/);
     // Home's week keeps its own words, as the owner's own copy does: the one place left to change.
     expect(saying(md, 'Thursdays')).toEqual(['/']);
     expect(saying(md, time)).toEqual(['/']);
@@ -305,6 +311,14 @@ describe('one edit in each of Pavilion’s kits, saved and opened again', () => 
     expect(saying(md, 'One Saturday morning a month, 09:30 to 13:30')).toEqual([]);
     expect(exported(after, 'One Saturday morning a month, 09:30 to 13:30')).toEqual([]);
     expect(md.get(entryRoute(role.c, role.e)!)!.split('The programmes volunteers')[0]).not.toContain('Saturday');
+
+    // One with no short name is left out of Home's opening, never a band without a name; by arrangement, it stays on Visit.
+    const bare = edit(s, [setValues(s, 'Programmes', 'Repair workshop', { short: '', day: 'none', time: 'Ask for times' })]);
+    expect(errors(bare)).toEqual([]);
+    const opening = copies(bare).get('/')!.split('This week at the hall')[0];
+    expect(opening).toContain('Grow food');
+    expect(opening).not.toMatch(/Fix things|By arrangement/);
+    expect(copies(bare).get('/visit/')).toMatch(/By arrangement[\s\S]*Ask for times[\s\S]*Repair workshop/);
   });
 
   it('Community: a gathering at another hour reads so on the Gatherings page, the Visit page and its own', () => {
@@ -333,10 +347,10 @@ describe('one edit in each of Pavilion’s kits, saved and opened again', () => 
     expect(errors(after)).toEqual([]);
     const md = copies(after);
     expect(md.get(own)).toContain('Online');
-    expect(md.get(own)).not.toContain('Small group');
+    expect(md.get(own)).not.toMatch(/small group/i);
     const page = String(generateProject(after).get(entryFile(own)));
     expect(page).toContain('Online');
-    expect(page).not.toContain('Small group');
+    expect(page).not.toMatch(/small group/i);
     const id = entryOf(after, 'Programmes', 'Reading and writing club').id;
     expect(rowOf(String(generateProject(after).get('src/routes/programmes/+page.svelte')), id, 'Reading and writing club')).toContain('"Online"');
   });
