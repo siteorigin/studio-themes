@@ -131,7 +131,12 @@ whenSet('content.progress', ['stages.when'], MISSES, 'a stage with no timing of 
 // pricing.menu: the page heads each group once; the copy says the group on every row, as Cruet's does (docs/studio-gaps.md).
 const GROUPED = 'the page heads each group once, and an outline can’t group a list: the copy says the group on every row, not as a heading';
 const grouped = (set: Settings) => rows(set.items).some((item) => filled(item.category));
-whenSet('pricing.menu', ['items.category'], SHOWS, GROUPED, grouped);
+/** Two rows the page keeps in one group. */
+const together = (set: Settings) => {
+  const kept = rows(set.items).filter((item) => ['name', 'price', 'duration', 'tags', ...(set.showDescriptions === false ? [] : ['description'])].some((key) => filled(item[key]))).map((item) => String(item.category ?? '').trim().toLowerCase()).filter(Boolean);
+  return new Set(kept).size < kept.length;
+};
+whenSet('pricing.menu', ['items.category'], SHOWS, GROUPED, together);
 for (const level of ['h2', 'h3']) whenSet('pricing.menu', ['items.category'], `the outline reads not a heading, a list item, the page ${level}`, GROUPED, grouped);
 moved('pricing.menu', { 'items.category': 'category container group groups item root' }, 'item', '', GROUPED, grouped);
 whenSet('pricing.menu', ['items.tags'], SHOWS, 'the page sets each badge apart, the copy keeps the commas between them', (set) => rows(set.items).some((item) => /[,،，、]/.test(String(item.tags ?? ''))));
@@ -140,7 +145,9 @@ whenSet('pricing.menu', ['items.price', 'items.qualifier', 'items.unit'], SHOWS,
 const BY_DAY = 'the page heads each day once, and an outline can’t group a list: the copy says the day with every session, not as a heading';
 const BY_CLASS = 'the layout names each class once, with its times under it, and an outline can’t read a layout or group a list';
 const SESSION = { 'items.time': 'container days item root time', 'items.title': 'container days item root title', 'items.details': 'container days details item meta root', 'items.place': 'container days item meta root', 'items.level': 'container days item root tag', 'items.format': 'container days item root tag', 'items.linkLabel': 'container days item link root' };
-const daily = (set: Settings) => set.layout !== 'classes';
+/** By class, while there is a session to list; the days alone read as in the others. */
+const byClass = (set: Settings) => set.layout === 'classes' && rows(set.items).some(said);
+const daily = (set: Settings) => !byClass(set);
 const said = (item: Settings) => ['time', 'title', 'details', 'place', 'level', 'format'].some((key) => filled(item[key]));
 const same = (value: unknown) => String(value ?? '').trim().toLowerCase();
 /** The sessions the By class layout lists together, each with whether they share one link. */
@@ -161,20 +168,20 @@ moved('content.schedule', { 'items.day': 'container day days item root' }, 'item
 whenSet('content.schedule', ['emptyLabel'], 'the outline reads not a heading, a list item, the page not a heading', 'a day with no sessions says so under its heading, where the page has no list', daily);
 moved('content.schedule', { emptyLabel: 'container days item root' }, 'item', '', 'a day with no sessions says so under its heading, where the page has no list', daily);
 moved('content.schedule', SESSION, '', 'boardSessions', LAYOUT, layout('board'));
-moved('content.schedule', { 'items.day': 'container day days item root', 'items.time': SESSION['items.time'] }, 'item', 'slot', BY_CLASS, layout('classes'));
-moved('content.schedule', { 'items.linkLabel': SESSION['items.linkLabel'] }, 'item', 'slot', BY_CLASS, both(layout('classes'), (set) => classes(set).some((group) => !group.shared)));
-moved('content.schedule', { 'items.details': SESSION['items.details'] }, 'item meta', 'slot', BY_CLASS, layout('classes'));
-moved('content.schedule', { 'items.place': SESSION['items.place'] }, 'item meta', 'details slot', BY_CLASS, layout('classes'));
-moved('content.schedule', { 'items.title': SESSION['items.title'], 'items.level': SESSION['items.level'], 'items.format': SESSION['items.format'] }, 'item', '', BY_CLASS, layout('classes'));
-const sharing = both(layout('classes'), (set) => classes(set).some((group) => group.shared));
+moved('content.schedule', { 'items.day': 'container day days item root', 'items.time': SESSION['items.time'] }, 'item', 'slot', BY_CLASS, byClass);
+moved('content.schedule', { 'items.linkLabel': SESSION['items.linkLabel'] }, 'item', 'slot', BY_CLASS, both(byClass, (set) => classes(set).some((group) => !group.shared)));
+moved('content.schedule', { 'items.details': SESSION['items.details'] }, 'item meta', 'slot', BY_CLASS, byClass);
+moved('content.schedule', { 'items.place': SESSION['items.place'] }, 'item meta', 'details slot', BY_CLASS, byClass);
+moved('content.schedule', { 'items.title': SESSION['items.title'], 'items.level': SESSION['items.level'], 'items.format': SESSION['items.format'] }, 'item', '', BY_CLASS, byClass);
+const sharing = both(byClass, (set) => classes(set).some((group) => group.shared));
 moved('content.schedule', { 'items.linkLabel': SESSION['items.linkLabel'] }, 'item', '', BY_CLASS, sharing);
-whenSet('content.schedule', ['items.title', 'items.level', 'items.format'], SHOWS, BY_CLASS, both(layout('classes'), merged));
-whenSet('content.schedule', ['items.linkLabel'], SHOWS, 'the By class layout says a link its sessions share once', both(layout('classes'), (set) => classes(set).some((group) => group.shared && group.sessions.length > 1)));
-whenSet('content.schedule', ['emptyLabel'], SHOWS, 'the By class layout lists no day without a session', layout('classes'));
-for (const level of ['h2', 'h3']) whenSet('content.schedule', ['items.title'], `the outline reads not a heading, a list item, the page ${level}`, BY_CLASS, layout('classes'));
+whenSet('content.schedule', ['items.title', 'items.level', 'items.format'], SHOWS, BY_CLASS, both(byClass, merged));
+whenSet('content.schedule', ['items.linkLabel'], SHOWS, 'the By class layout says a link its sessions share once', both(byClass, (set) => classes(set).some((group) => group.shared && group.sessions.length > 1)));
+whenSet('content.schedule', ['emptyLabel'], SHOWS, 'the By class layout lists no day without a session', byClass);
+for (const level of ['h2', 'h3']) whenSet('content.schedule', ['items.title'], `the outline reads not a heading, a list item, the page ${level}`, BY_CLASS, byClass);
 whenSet('content.schedule', ['items.linkLabel'], 'the outline reads not a heading, a list item, a link, the page not a heading, a link', BY_CLASS, sharing);
-for (const later of ['items.title', 'actionLabel']) whenSet('content.schedule', ['items.day'], `the outline reads it before ${later}, the page after`, BY_CLASS, layout('classes'));
-moved('content.schedule', { actionLabel: 'action container root' }, '', 'intro', 'by class, a phone has the way to ask above the list, and the page has it there first', layout('classes'));
+for (const later of ['items.title', 'actionLabel']) whenSet('content.schedule', ['items.day'], `the outline reads it before ${later}, the page after`, BY_CLASS, byClass);
+moved('content.schedule', { actionLabel: 'action container root' }, '', 'intro', 'by class, a phone has the way to ask above the list, and the page has it there first', byClass);
 whenSet('pricing.pass', ['total', 'firstMany', 'firstOne'], SHOWS, 'the page counts the classes in one text, “10 classes”; of a mix it counts each kind, which an outline can’t work out', (set) => !filled(set.secondOne) && !filled(set.secondMany));
 whenSet('pricing.toggle', ['monthlyLabel'], MISSES, 'a period left unnamed is Monthly, in the outline’s own words', (set) => !filled(set.monthlyLabel));
 whenSet('pricing.toggle', ['annualLabel'], MISSES, 'a period left unnamed is Annual, in the outline’s own words', (set) => !filled(set.annualLabel));
@@ -197,7 +204,7 @@ whenSet('team.grid', ['people.bio'], 'the outline reads it before focusLabel, th
 
 // tabs.showcase: the row of tabs stands over the panels, and a single panel has no row.
 whenSet('tabs.showcase', ['tabs.heading'], 'the outline reads it before tabs.label, the page after', 'every tab’s name comes before the first panel on the page; the copy reads each name with its own panel', () => true);
-whenSet('tabs.showcase', ['tabs.label'], SHOWS, 'one tab alone is a panel with no row of tabs', (set) => rows(set.tabs).filter((tab) => filled(tab.heading) || rows(tab.copy).some((block) => rows(block.spans).some((span) => filled(span.text))) || shows(tab.image) || (filled(tab.actionLabel) && leads(tab.actionLink))).length === 1);
+whenSet('tabs.showcase', ['tabs.label'], SHOWS, 'one tab alone is a panel with no row of tabs', (set) => rows(set.tabs).filter((tab) => filled(tab.heading) || rows(tab.copy).some((block) => !block.spans || rows(block.spans).some((span) => filled(span.text))) || shows(tab.image) || (filled(tab.actionLabel) && leads(tab.actionLink))).length === 1);
 inCase('tabs.showcase', 'one-no-heading', ['tabs.label'], 'the outline reads not a heading, the page h3', 'one tab alone with no heading is headed by its name');
 inCase('tabs.showcase', 'one-no-heading', ['tabs.label'], 'the outline puts it in container, list, root, widget, the page in container, panelCopy, panelHeading, panels, root, widget', 'one tab alone with no heading is headed by its name');
 whenSet('tabs.showcase', ['tabs.label'], MISSES, 'a tab with no name takes its heading or its number', (set) => rows(set.tabs).some((tab) => !filled(tab.label)));

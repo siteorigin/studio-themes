@@ -253,6 +253,27 @@ async function check(theme: string, project: OutlineProject): Promise<string[]> 
   return (await outlineFindings(theme, project)).filter((f) => !acceptedAs(f, project)).map(findingLine);
 }
 
+/** A field cleared by its owner. A field left out takes its default instead. */
+const EMPTY: Record<string, unknown> = { string: '', text: '', richtext: [], link: { type: 'none', target: '' }, list: [] };
+/** Solway's `id` as it comes, placed once for each of `cases` with those rows in its list `prop`, blank but for what they say, and what `more` adds. */
+function withRows(id: string, prop: string, cases: Record<string, Settings[]>, more: (name: string) => { props?: Settings; variants?: Record<string, string> } = () => ({})): OutlineProject {
+  const project = outlineProject(root, packs.get('solway')!, [id], { [id]: ['default'] });
+  const [first] = project.cases.splice(0);
+  const list = packs.get('solway')!.components.find((c) => c.componentId === id)!.properties[prop] as { fields: Record<string, { type: string }> };
+  const blank = Object.fromEntries(Object.entries(list.fields).flatMap(([field, { type }]) => (Object.hasOwn(EMPTY, type) ? [[field, EMPTY[type]]] : [])));
+  for (const [name, rows] of Object.entries(cases)) {
+    const pageId = `${first.pageId}${name}`;
+    const page = structuredClone(project.state.pages[first.pageId]);
+    const node = page.nodes[page.rootIds[0]] as InstanceNode;
+    node.props = { ...node.props, ...more(name).props, [prop]: rows.map((row) => ({ ...blank, ...row })) };
+    node.variants = { ...node.variants, ...more(name).variants };
+    project.state.pages[pageId] = { ...page, id: pageId, route: `/${pageId.toLowerCase()}/` };
+    project.state.site.pageOrder.push(pageId);
+    project.cases.push({ ...first, name, pageId });
+  }
+  return project;
+}
+
 /** `theme`, Broadsheet by default, with its Split hero changed by `change`, registered as published in its place for `run`. */
 async function withHero(change: (def: ComponentDefinition) => void, run: (pack: ThemePack) => Promise<void>, theme = 'broadsheet') {
   const original = packs.get(theme)!;
@@ -345,7 +366,6 @@ describe('section outlines read as their sections render', () => {
       project.state.site.pageOrder.push(pageId);
       project.cases.push({ ...first, name, pageId });
     };
-    const EMPTY: Record<string, unknown> = { string: '', text: '', richtext: [], link: { type: 'none', target: '' }, list: [] };
     for (const [key, schema] of Object.entries(def.properties)) {
       if (Object.hasOwn(EMPTY, schema.type)) add(`${key} cleared`, () => ({ [key]: structuredClone(EMPTY[schema.type]) }));
       if (schema.type !== 'list' || !Array.isArray((project.state.pages[first.pageId].nodes[project.state.pages[first.pageId].rootIds[0]] as InstanceNode).props[key])) continue;
@@ -385,6 +405,28 @@ describe('section outlines read as their sections render', () => {
     // The whole card is the page's link; the copy links its title.
     const findings = (await outlineFindings('solway', project)).filter((f) => !/^items\.(category|dateLabel|byline|excerpt): the outline reads (not a heading.*), the page \2, a link$/.test(f.problem));
     expect(findings.map(findingLine)).toEqual([]);
+    // The posts, each to its own page, then the way to them all.
+    const { pageId } = project.cases[0];
+    const targets = [...documentMarkdown(state, { kind: 'page', pageId }, '/').matchAll(/\]\(([^)]*)\)/g)].map((m) => m[1]);
+    expect(targets).toEqual(['./notes/how-short-is-a-trim/', './notes/two-pictures-of-your-colour/', './notes/planning-occasion-hair/', 'https://example.com/notes']);
+  });
+
+  it.each([
+    ['content.schedule', ['time', 'title', 'details', 'place', 'level', 'format']],
+    ['pricing.menu', ['name', 'price', 'duration', 'tags', 'description']]
+  ])('solway %s reads a row’s link while any one of its words is left, as the page draws it', async (id, fields) => {
+    const link = { linkLabel: 'Ask about it', link: { type: 'url', target: 'https://example.com/ask' } };
+    const project = withRows(id, 'items', Object.fromEntries([...fields, ''].map((field) => [field || 'nothing', [{ id: 'kept', ...link, ...(field ? { [field]: 'Ten' } : {}) }]])));
+    for (const c of project.cases) expect(outlineReads(project.state, c.pageId)!.filter((r) => r.words === link.linkLabel).length, c.name).toBe(c.name === 'nothing' ? 0 : 1);
+    expect((await check('solway', project)).filter((line) => !line.includes(' / nothing / '))).toEqual([]);
+  });
+
+  it('solway pricing.toggle names the period of a price given in a note alone', async () => {
+    const plans = [{ id: 'one', name: 'One to one', monthlyPrice: '', monthlyNote: 'Ask for a price.', annualPrice: '', annualNote: 'Paid in two parts.' }];
+    const project = withRows('pricing.toggle', 'plans', { named: plans, unnamed: plans }, (name) => ({ props: name === 'named' ? { monthlyLabel: 'Each month', annualLabel: 'Each year' } : { monthlyLabel: '', annualLabel: '' }, variants: { period: 'both' } }));
+    const said = project.cases.map((c) => outlineReads(project.state, c.pageId)!.map((r) => r.words).slice(-4));
+    expect(said).toEqual([['Each month', 'Ask for a price.', 'Each year', 'Paid in two parts.'], ['Monthly', 'Ask for a price.', 'Annual', 'Paid in two parts.']]);
+    expect(await check('solway', project)).toEqual([]);
   });
 
   it('says when the outline reads the same words more often than the page shows them', () => {

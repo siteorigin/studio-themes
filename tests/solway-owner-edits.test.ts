@@ -28,15 +28,16 @@ import { loadedRelease } from './helpers/release';
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
 
 const MODULES = {
-  'util.js': `export const has = (v) => (typeof v === 'string' ? v.trim() !== '' : Array.isArray(v) ? v.length > 0 : !!v && v.type !== 'none'); export const isDate = () => false;`,
+  'util.js': `export const has = (v) => (typeof v === 'string' ? v.trim() !== '' : Array.isArray(v) ? v.length > 0 : !!v && v.type !== 'none'); export const isDate = () => false; export const filterCategories = () => []; export const filterKey = String;`,
   // What the form asks of the site around it.
   'app.js': `export const resolve = (path) => path; export const page = { url: new URL('https://practice.example/contact/') }; export const afterNavigate = () => {};`,
-  'visitor-text.js': `export const visitorText = () => () => new Proxy({}, { get: (_, key) => String(key) });`,
-  'site-address.js': `export const siteAddress = () => '';`
+  'visitor-text.js': `export const visitorText = () => () => new Proxy({}, { get: (_, key) => String(key) }); export const fill = String;`,
+  'site-address.js': `export const siteAddress = () => '';`,
+  'search-history.js': `export const rememberSearch = () => () => {};`
 };
 const RICH = `<script>let { value, class: c } = $props();</script><div class={c}>{JSON.stringify(value)}</div>`;
 const NOTHING = `<script>let props = $props();</script>`;
-const LINK = `<script>let { children, link, appearance, class: c } = $props();</script><a href="/next/">{@render children?.()}</a>`;
+const LINK = `<script>let { children, link, appearance, class: c } = $props();</script><a href={link?.href ?? link?.target ?? '/next/'}>{@render children?.()}</a>`;
 
 let dir: string;
 const server = (source: string) => compile(source, { generate: 'server', runes: true }).js.code;
@@ -230,7 +231,8 @@ describe('Solway’s form before it is connected', () => {
       const html = await form(way);
       expect(html).not.toContain('<form');
       expect(times(html)).toBe(1);
-      for (const said of Object.values(way)) expect(html.slice(0, html.indexOf(NOTE))).toContain(said.split('@')[0]);
+      const links = [...html.slice(0, html.indexOf(NOTE)).matchAll(/<a href="([^"]*)"/g)].map((m) => m[1]);
+      expect(links).toEqual(Object.keys(way).map((key) => (key === 'offlinePhone' ? 'tel:01632960214' : `mailto:${EMAIL}`)));
     }
     expect(await form({ offlinePhone: PHONE, note: '' })).not.toContain('so-form__note');
   });
@@ -247,6 +249,9 @@ describe('Solway’s form before it is connected', () => {
       const editing = await form({ offlinePhone: PHONE, so_editing: true }, { layout });
       expect(editing, layout).toContain('<form');
       expect(times(editing), layout).toBe(1);
+      const connected = await form({ endpoint: 'https://forms.example.com/f/sample' }, { layout });
+      expect(connected, layout).toContain('<form');
+      expect(times(connected), layout).toBe(1);
     }
   });
 
@@ -255,6 +260,15 @@ describe('Solway’s form before it is connected', () => {
     expect(connected).toContain('<form');
     expect(times(connected)).toBe(1);
     expect(times(await form({}))).toBe(0);
+  });
+});
+
+describe('Solway’s timetable by class', () => {
+  it('says a link the times of one class share once, and links that differ with each time', async () => {
+    const links = async (name: string) => [...(await draw('content.schedule', fixture('content.schedule', name))).matchAll(/<a href="([^"]*)"/g)].map((m) => m[1]);
+    expect(await links('shared-link')).toEqual(['https://example.com/time-0']);
+    const apart = fixture('content.schedule', 'no-shared-link').props.items as Array<{ linkLabel: string; link: { target: string } }>;
+    expect((await links('no-shared-link')).sort()).toEqual(apart.filter((item) => item.linkLabel && item.link.target).map((item) => item.link.target).sort());
   });
 });
 
@@ -394,7 +408,8 @@ describe('Solway’s fees, listed once for every page', () => {
       expect(node.listSources?.[prop], page).toBeDefined();
       const said = prop === 'fees' ? ['name', 'minutes', 'price', 'description', 'tag'] : ['category', 'name', 'description', 'duration', 'qualifier', 'price', 'tags'];
       for (const row of rows) expect(Object.keys(row), page).toEqual(expect.arrayContaining(said));
-      const pick = (r: Row) => Object.fromEntries(said.map((key) => [key, r[key] ?? '']));
+      // A list connected without a unit or a link has none, and neither do the rows under it.
+      const pick = (r: Row) => Object.fromEntries([...said, 'unit', 'linkLabel'].map((key) => [key, r[key] ?? '']));
       const shown = rows.map(pick);
       delete node.listSources![prop];
       const own = lists(state).find((l) => l.node === node)!.rows;
@@ -426,7 +441,7 @@ describe('Solway’s fees, listed once for every page', () => {
     const days = (list(studio, 'Sessions').settings.fields.day as { options: Array<{ value: string; label: string }> }).options;
     for (const { values } of sessions) {
       const day = days.find((d) => d.value === values.day)!.label;
-      expect(timetable.replace(/\s*\n\s*/g, ' / ')).toContain([day, values.time, values.classTitle].join(' / '));
+      expect(timetable.replace(/\s*\n\s*/g, ' / ')).toContain([day, values.time, values.classTitle, values.details].join(' / '));
     }
   });
 
@@ -443,14 +458,17 @@ describe('Solway’s fees, listed once for every page', () => {
     expect(elsewhere).toEqual([]);
 
     // With every fee in the two collections that hold them revised, no page, entry, header or footer has an old one.
+    const PRICES: Record<string, string> = { price: '£71', firstFee: '£72', nextFee: '£73' };
     for (const name of ['Fees', 'Services'])
       for (const entry of Object.values(list(state, name).entries))
-        for (const [key, value] of Object.entries(entry.values)) if (/£\s*\d/.test(String(value))) entry.values[key] = '£71';
+        for (const [key, value] of Object.entries(entry.values)) if (/£\s*\d/.test(String(value))) entry.values[key] = PRICES[key];
     const documents = [
       ...state.site.pageOrder.map((pageId) => plain(state, pageId)),
       ...Object.entries(state.collections!).flatMap(([collectionId, c]) => Object.keys(c.entries).map((entryId) => documentMarkdown(state, { kind: 'entry', collectionId, entryId }, '/')))
     ];
-    expect(documents.join('\n').match(/£\s*\d+/g)!.filter((fee) => fee !== '£71')).toEqual([]);
+    // Each service's own page quotes its first visit, then the ones after.
+    const quoted = documents.map((md) => [...md.matchAll(/£\s*\d+/g)].map((m) => m[0])).filter((prices) => prices.length);
+    expect(quoted.map((prices) => [...new Set(prices)].join(' '))).toEqual(['£71', '£71', ...Object.keys(list(state, 'Services').entries).map(() => '£72 £73')]);
     expect(JSON.stringify(state.site)).not.toMatch(/£\s*\d/);
   });
 
