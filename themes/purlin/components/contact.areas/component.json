@@ -1072,5 +1072,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "2a97058d607dfb812b3085d8bc0f8eb174661360387c6dca939a3454dc4cfe19",
+		"refused": "checks the town or postcode a visitor types against the places it lists, which a design of your own can’t do."
 	}
 }

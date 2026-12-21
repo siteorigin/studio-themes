@@ -546,5 +546,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "7bc0b44ba2f19001b5b0f8d7caf80825e6bb497e74cb7e487a0d8efc98141c87",
+		"refused": "puts entries in a row for one day under a single heading and splits them again when they move, which a design of your own can’t work out."
 	}
 }

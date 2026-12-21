@@ -731,5 +731,9 @@
 				]
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "14b49deb04d0a9b9f89fd9b0b3ac19c835a1bbbcaa2e0cb61f00b307388a5433",
+		"refused": "moves its gauge as a visitor ticks off each job and clears every tick with one button, which a design of your own can’t do."
 	}
 }

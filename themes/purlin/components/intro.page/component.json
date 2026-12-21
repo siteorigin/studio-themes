@@ -872,5 +872,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "0e363ae05b3ed92831d00c90d43d72de7b1f434dd6f937a6e6c3405c0e152f17",
+		"refused": "writes a trail of links from where its page sits in the site and keeps it right when pages move, which a design of your own can’t do."
 	}
 }

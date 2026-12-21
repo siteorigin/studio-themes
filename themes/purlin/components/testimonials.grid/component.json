@@ -620,5 +620,8 @@
 	},
 	"clippedPictures": [
 		"portrait"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "b18e5f2a1530241de942edd6b1a890df5bf02ca890ea4ce08829c5e47ac99fcb"
+	}
 }

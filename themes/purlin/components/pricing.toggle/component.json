@@ -848,5 +848,9 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "2a2fa9adce8143e9be55dc85ff630f5637b42fdc04c6de0d25857aadc8b2a5b3",
+		"refused": "offers its billing switch only while a package has two prices, and keeps a package with one price in view, which a design of your own can’t work out."
+	}
 }

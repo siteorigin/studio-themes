@@ -518,5 +518,8 @@
 	},
 	"clippedPictures": [
 		"rowImage"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "a87d21df94d7b417fa59a9d3ce3739f8c3967068126f7be49234cbec117af7c6"
+	}
 }

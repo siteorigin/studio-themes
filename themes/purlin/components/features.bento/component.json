@@ -741,5 +741,8 @@
 	"clippedPictures": [
 		"cardImage",
 		"featuredImage"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "68e70cc8c4a98d12fbfbca9705a8779be865054cede3efcd8a7f11ea976bdcc3"
+	}
 }

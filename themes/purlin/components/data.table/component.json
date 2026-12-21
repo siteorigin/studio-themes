@@ -338,5 +338,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "05c5c813b1219fb186c9be1a7ecc8efe91ffd50c757e67e7cc0b4c68aeae377a",
+		"refused": "splits a wide table across the sheets it prints on and repeats the row names on each, which a design of your own can’t do."
 	}
 }

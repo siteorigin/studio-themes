@@ -532,5 +532,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "d44f9efceae8fa8feecc876e315d66149debd68ed222af703afa007554049d42",
+		"refused": "spaces its numbered tags along the edges of the picture so that close points never cover each other, which a design of your own can’t work out."
 	}
 }

@@ -603,5 +603,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "781dcc5d09da4ed3a12b9ce54687e5ff3e911fa4f2305abf6eeba949091a2f4c",
+		"refused": "finds the first phone number among its details and sets the booking button under it, which a design of your own can’t do as the details change."
 	}
 }

@@ -550,5 +550,9 @@
 				"items.question"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "2be7af29b1dc169409d3235c903fc829b602dbc996f87a93db0530c1f18848ac",
+		"refused": "can start with its first question open and leave visitors free to open the others beside it, which a design of your own can’t do."
 	}
 }

@@ -509,5 +509,9 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "57950372cc31eb3548ece3f80bc46a3168d3d8c4c7d4987711f05ecb7da22ba9",
+		"refused": "sizes its steel props by how many steps still have no picture, and opens only the steps with more to show, which a design of your own can’t work out."
+	}
 }

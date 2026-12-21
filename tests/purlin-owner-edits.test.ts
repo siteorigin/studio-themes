@@ -214,7 +214,24 @@ function rows(html: string, list: string) {
   return [...html.slice(from, html.indexOf('</ul>', from)).matchAll(/<li\b[\s\S]*?<\/li>/g)].map(([li]) => ({ says: words(li), href: /<a\b[^>]*\shref="([^"]*)"/.exec(li)?.[1] }));
 }
 
-describe('an owner’s edit on each other kit, on the page and in its Markdown copy', () => {
+describe('an owner’s edit on each kit, on the page and in its Markdown copy', () => {
+  it('Harbour Plumbing: gives each day of its hours the section’s level once the heading over them is cleared', async () => {
+    let s = kit('harbour-plumbing');
+    const at = Object.values(s.pages).flatMap((p) => Object.values(p.nodes).map((n) => ({ owner: { kind: 'page' as const, id: p.id }, route: p.route, node: n as InstanceNode })))
+      .find((x) => x.node.kind === 'instance' && s.components[x.node.definitionId]?.componentId === 'content.schedule')!;
+    const days = (html: string) => [...html.matchAll(/<(h[1-6])\b[^>]*class="[^"]*schedule__day-heading|<(h[1-6])\b[^>]*schedule__day\b/g)].map((m) => m[1] ?? m[2]);
+    const before = days((await shown(s, at.route)).html);
+    expect(before.length).toBeGreaterThan(1);
+    expect(new Set(before)).toEqual(new Set(['h3']));
+    s = edit(s, [set(at, 'heading', '')]);
+    const after = await shown(s, at.route);
+    expect(new Set(days(after.html))).toEqual(new Set(['h2']));
+    // Its hours are in the page's Markdown copy, each with its day.
+    const [first] = at.node.props.items as Item[];
+    expect(after.md).toContain(`**${first.day}**`);
+    expect(after.md).toContain(String(first.time));
+  }, 120_000);
+
   it('Circuit & Co: names a kind of work that has no page yet, and moves the visit’s number', async () => {
     let s = kit('circuit-electrical');
     const signs = section(s, '/commercial/', 'intro.page');

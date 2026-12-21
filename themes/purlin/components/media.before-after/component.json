@@ -738,5 +738,9 @@
 	"clippedPictures": [
 		"beforeImage",
 		"afterImage"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "dc16f3a7bbceda5371103fd9c7d27ac0ef9c0b72c493e925750f36a782e6d3bd",
+		"refused": "lets a visitor slide one photograph across the other to compare the same spot, which a design of your own can’t do."
+	}
 }

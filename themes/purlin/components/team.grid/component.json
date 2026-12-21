@@ -515,5 +515,9 @@
 	},
 	"clippedPictures": [
 		"portrait"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "25889bc682cf1bba006ee4e4d2d1ca213822a96d3f3290fe1215321c0d87d4ed",
+		"refused": "letters a name plate with a person’s initials where there is no portrait, which a design of your own can’t make from the name."
+	}
 }

@@ -610,5 +610,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "f2da0e823a7f12c9f5e57be3b9bf600c2f817c1be78bd512efc99aea758f3a4e",
+		"refused": "gathers its prices under their categories and makes a badge of each phrase between commas, which a design of your own can’t do."
 	}
 }

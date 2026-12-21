@@ -727,5 +727,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "98f96212e3075238e0bcaff99271d7d2054a50ee3915b6f0dd3e692f5cda4284",
+		"refused": "adds up the extras and quantities a visitor picks, which a design of your own can’t calculate."
 	}
 }
