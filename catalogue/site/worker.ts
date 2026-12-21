@@ -11,7 +11,7 @@ import { catalogue, kitPreviews, renderPage } from './page';
 const PAGE_CACHE = 'public, max-age=60';
 const READABLE_PATH = '/themes.json';
 /** A theme's kits with every preview of them (page.ts kitsPath). */
-const KITS_PATH = /^\/kits\/([a-z0-9][a-z0-9-]*)\.json$/;
+const KITS_PATH = /^\/kits\/([a-z0-9][a-z0-9-]*)\/([0-9a-f]{64})\.json$/;
 
 /** The signed index's payload, as the catalogue publishes it (`{ keyId, signature, payload }`, payload in base64). */
 export function readIndex(signed: unknown): CatalogueIndex {
@@ -35,28 +35,24 @@ async function policy() {
   return `default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-${scriptHash}'; connect-src 'self'; base-uri 'none'; form-action 'none'`;
 }
 
-/**
- * Every picture of `release`: its previews file's, read from this site, or the index's own when it has none. Throws when
- * the file can't be had or is another release's.
- */
-async function picturesOf(theme: string, release: CatalogueRelease, site: string): Promise<Pick<CataloguePreviews, 'covers' | 'renders'>> {
-  const file = release.offers.previews;
-  if (!file) return release.offers;
-  const res = await fetch(new URL(new URL(file.url).pathname, site), { headers: { accept: 'application/json' } });
-  if (!res.ok) throw new Error(`${file.url} answered ${res.status}.`);
+/** Every picture of `release`, from its previews file on this site. Throws when that can't be had or is another release's. */
+async function picturesOf(theme: string, release: CatalogueRelease, site: string): Promise<CataloguePreviews> {
+  const { url } = release.offers.previews!;
+  const res = await fetch(new URL(new URL(url).pathname, site), { headers: { accept: 'application/json' } });
+  if (!res.ok) throw new Error(`${url} answered ${res.status}.`);
   const list = (await res.json()) as CataloguePreviews;
-  if (list.theme !== theme || list.digest !== release.digest || !Array.isArray(list.covers)) throw new Error(`${file.url} is not the previews of ${theme}.`);
+  if (list.theme !== theme || list.digest !== release.digest || !Array.isArray(list.covers)) throw new Error(`${url} is not the previews of ${theme}.`);
   return list;
 }
 
-/** `/kits/<theme>.json`: the theme's kits as the gallery previews them, or why there are none to give. */
-async function kits(id: string, index: CatalogueIndex | null, request: Request): Promise<Response> {
+/** A theme's kits as the gallery previews them, from the previews file asked for; 404 once the theme no longer offers it. */
+async function kits(id: string, previews: string, index: CatalogueIndex | null, request: Request): Promise<Response> {
   const head = request.method === 'HEAD';
   const say = (status: number, body: string) =>
     new Response(head ? null : `${body}\n`, { status, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
   if (!index) return say(503, 'The catalogue index could not be read just now.');
-  const offered = catalogue(index).find(({ theme }) => theme.id === id);
-  if (!offered) return say(404, 'The catalogue offers no such theme.');
+  const offered = catalogue(index).find(({ theme, release }) => theme.id === id && release.offers.previews?.sha256 === previews);
+  if (!offered) return say(404, 'The catalogue no longer offers this release of the theme.');
   const { theme, release } = offered;
   let list: ReturnType<typeof kitPreviews>;
   try {
@@ -80,8 +76,8 @@ export default {
     }
     const head = request.method === 'HEAD';
     const path = new URL(request.url).pathname;
-    const id = KITS_PATH.exec(path)?.[1];
-    if (id) return kits(id, index, request);
+    const asked = KITS_PATH.exec(path);
+    if (asked) return kits(asked[1], asked[2], index, request);
     if (path === READABLE_PATH) {
       if (!index) return new Response(head ? null : 'The catalogue index could not be read just now.\n', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
       return new Response(head ? null : `${JSON.stringify(index, null, 2)}\n`, {

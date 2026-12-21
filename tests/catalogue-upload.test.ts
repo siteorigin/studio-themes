@@ -1,18 +1,21 @@
 /**
  * The catalogue's uploader (shared/catalogue-upload.ts) against an in-memory bucket and public URL: many objects at
  * once, each written only where nothing is and checked where it is served, and the index last, only over the index
- * the plan was built from.
+ * the plan was built from, and only with every previews file it names served.
  */
 import { createHash } from 'node:crypto';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { IMMUTABLE_CACHE, INDEX_CACHE, INDEX_KEY, type Upload } from '../shared/catalogue';
+import { IMMUTABLE_CACHE, INDEX_CACHE, INDEX_KEY, catalogueTestKey, nextIndex, separatePreviews, signIndex, writeOutput, type Upload } from '../shared/catalogue';
 import { planProblems, publishPlan, type Answer, type CatalogueIO } from '../shared/catalogue-upload';
+import { BASE, testRelease } from './helpers/catalogue-release';
 
-const BASE = 'https://catalogue.test/';
+const NOW = new Date('2026-12-16T06:00:00Z');
 const sha = (b: Buffer) => createHash('sha256').update(b).digest('hex');
+/** A signed index that lists no theme. */
+const EMPTY = Buffer.from(signIndex(nextIndex(null, [], [], NOW).index, catalogueTestKey(), null, NOW));
 
 /** A plan of `n` covers and the index, written to a fresh folder. */
 function plan(n: number): Upload[] {
@@ -24,10 +27,9 @@ function plan(n: number): Upload[] {
     writeFileSync(file, body);
     uploads.push({ key: `covers/${sha(body)}.webp`, file, sha256: sha(body), contentType: 'image/webp', cacheControl: IMMUTABLE_CACHE, immutable: true });
   }
-  const index = Buffer.from('{"signed":"index"}');
   const file = join(dir, INDEX_KEY);
-  writeFileSync(file, index);
-  uploads.push({ key: INDEX_KEY, file, sha256: sha(index), contentType: 'application/json', cacheControl: INDEX_CACHE, immutable: false });
+  writeFileSync(file, EMPTY);
+  uploads.push({ key: INDEX_KEY, file, sha256: sha(EMPTY), contentType: 'application/json', cacheControl: INDEX_CACHE, immutable: false });
   return uploads;
 }
 
@@ -168,5 +170,60 @@ describe('the catalogue uploader', () => {
     const b = bucket();
     await expect(publishPlan(p, '*', b.io, { baseUrl: BASE })).rejects.toThrow(/Nothing was written/);
     expect(b.writes).toEqual([]);
+  });
+
+  it('refuses a plan whose index is not one, before writing anything', async () => {
+    const p = plan(1);
+    const other = Buffer.from('{"signed":"index"}');
+    writeFileSync(p[1].file, other);
+    const b = bucket();
+    await expect(publishPlan([p[0], { ...p[1], sha256: sha(other) }], '"e1"', b.io, { baseUrl: BASE })).rejects.toThrow(/Nothing was written: the plan's index can't be read/);
+    expect(b.writes).toEqual([]);
+  });
+
+  describe('the previews files the index names', () => {
+    const SMALL = { kits: 2, pages: 4, styles: 2 };
+    /** The plan of a run that releases borealis beside aurora, which an earlier run published: only borealis's previews file is in it. */
+    const partial = () => {
+      const first = separatePreviews(nextIndex(null, [testRelease('aurora', SMALL)], [], NOW).index, BASE);
+      const second = separatePreviews(nextIndex(first.index, [testRelease('borealis', SMALL)], [], NOW).index, BASE);
+      const { plan: uploads } = writeOutput(mkdtempSync(join(tmpdir(), 'so-cat-previews-')), signIndex(second.index, catalogueTestKey(), null, NOW), [], second.files);
+      return { uploads, kept: first.files[0], added: second.files[0] };
+    };
+
+    it('are written and served before it, and one a theme already had is not written again', async () => {
+      const { uploads, kept, added } = partial();
+      expect(uploads.map((u) => [u.key, u.contentType, u.immutable])).toEqual([[added.key, 'application/json', true], [INDEX_KEY, 'application/json', false]]);
+      const b = bucket();
+      b.objects.set(kept.key, Buffer.from(kept.bytes));
+      expect(await publishPlan(uploads, '"e1"', b.io, { baseUrl: BASE })).toMatchObject({ put: 1, same: 0 });
+      expect(b.writes.map((w) => w.key)).toEqual([added.key, INDEX_KEY]);
+      expect(b.writes[0].headers).toMatchObject({ 'If-None-Match': '*', 'Cache-Control': IMMUTABLE_CACHE, 'Content-Type': 'application/json' });
+    });
+
+    it('stop the index when a new one is not served as uploaded: missing, or cut short', async () => {
+      const { uploads, kept, added } = partial();
+      for (const [served, why] of [[null, /is not served: 404|failed 5 times: 404/], [added.bytes.slice(0, -1), /does not serve what was uploaded/]] as const) {
+        const b = bucket({ serve: (key, body) => (key !== added.key ? body : served && Buffer.from(served)) });
+        b.objects.set(kept.key, Buffer.from(kept.bytes));
+        await expect(publishPlan(uploads, '"e1"', b.io, { baseUrl: BASE })).rejects.toThrow(why);
+        expect(b.objects.get(INDEX_KEY)!.toString()).toBe('published');
+      }
+    });
+
+    it('stop the run before it writes anything when an unchanged theme\'s is missing, damaged or another theme\'s', async () => {
+      const { uploads, kept, added } = partial();
+      const damaged = Buffer.from(kept.bytes);
+      damaged[damaged.length - 10] ^= 1;
+      for (const [there, why] of [[null, /It answered 404/], [damaged, /not the one the theme catalog names/], [Buffer.from(added.bytes), /not the one the theme catalog names/]] as const) {
+        const b = bucket();
+        if (there) b.objects.set(kept.key, there);
+        const failed = publishPlan(uploads, '"e1"', b.io, { baseUrl: BASE });
+        await expect(failed).rejects.toThrow(/Nothing was written: the index names previews files[\s\S]*the previews file of aurora 1\.0\.0/);
+        await expect(failed).rejects.toThrow(why);
+        expect(b.writes).toEqual([]);
+        expect(b.objects.get(INDEX_KEY)!.toString()).toBe('published');
+      }
+    });
   });
 });

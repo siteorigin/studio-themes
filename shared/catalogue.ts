@@ -710,6 +710,7 @@ export function namedKeys(index: CatalogueIndex, baseUrl: string, previews: Prev
       const file = release.offers.previews;
       if (!file) continue;
       const of = `the previews file of ${theme.id} ${release.version} (${previewsKey(file.sha256)})`;
+      if (objectKeyOf(file.url, baseUrl) !== previewsKey(file.sha256)) throw new Error(`The index names ${of} at ${file.url}, which is not its address.`);
       const bytes = previews.get(file.sha256);
       if (!bytes) throw new Error(`The index names ${of}, which was not given: what it lists can't be told from what nothing names.`);
       const read = readCataloguePreviews(bytes, theme.id, release);

@@ -6,8 +6,10 @@ import type { CatalogueIndex, CatalogueRelease, CatalogueTheme } from '@catalogu
 import { PUBLISHED_THEMES } from '@themes/index';
 import { readEditorial } from '../shared/catalogue';
 import editorial from '../catalogue/editorial.json';
-import { PREVIEW_SIZES, renderExtent, renderPage, srcset } from '../catalogue/site/page';
+import { PREVIEW_SIZES, kitPreviews, renderExtent, renderPage, srcset } from '../catalogue/site/page';
 import worker, { readIndex } from '../catalogue/site/worker';
+import { catalogueTestKey, nextIndex, separatePreviews, signIndex } from '../shared/catalogue';
+import { testRelease } from './helpers/catalogue-release';
 
 const release = (version: string, digest: string, status: CatalogueRelease['status'] = 'listed'): CatalogueRelease =>
   ({
@@ -524,6 +526,8 @@ describe('the catalogue home page', () => {
       const closed = (await picture.elementHandle())!;
       await page.keyboard.press('Escape');
       await expect.poll(() => page.getByRole('dialog').isHidden()).toBe(true);
+      // The dialog's close event, which clears the notice, comes a moment after it is hidden.
+      await expect.poll(() => notice.textContent()).toBe('');
       await silent();
       await closed.evaluate((img) => img.dispatchEvent(new Event('load')));
       await silent();
@@ -764,3 +768,152 @@ describe('the catalogue home page', () => {
     }
   }, 60_000);
 });
+
+describe('a theme whose pictures are in a previews file', () => {
+  const origin = 'https://themes.example.test';
+  const NOW = new Date('2026-12-16T06:00:00Z');
+  const shape = { kits: 2, pages: 4, styles: 3 };
+  const { index: data, files } = separatePreviews(nextIndex(null, [testRelease('aurora', shape), testRelease('borealis', shape)], [], NOW).index, origin);
+  const file = signIndex(data, catalogueTestKey(), null, NOW);
+  const paths = files.map((f) => `/kits/${f.theme}/${f.sha256}.json`);
+  /** The bucket the Worker reads: the index, and each previews file unless `broken` lists its theme. */
+  const bucket = (broken: Set<string> = new Set(), signedIndex: () => string = () => file) => async (url: URL | string) => {
+    const at = new URL(url).pathname.slice(1);
+    if (at === 'index.json') return new Response(signedIndex());
+    const found = files.find((f) => f.key === at && !broken.has(f.theme));
+    return found ? new Response(Buffer.from(found.bytes)) : new Response('', { status: 404 });
+  };
+  const ask = (path: string, init?: RequestInit) => worker.fetch(new Request(origin + path, init));
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('has only its opening covers in the page, and every style, the whole page and its words from the Worker', async () => {
+    vi.stubGlobal('fetch', bucket());
+    const html = await (await ask('/')).text();
+    expect(html).toContain(`data-more="${paths[0]}"`);
+    expect(html).not.toContain('/renders/');
+    expect(html).not.toContain('Style 1 style');
+    // Far less than the previews files themselves.
+    expect(html.length).toBeLessThan(files[0].bytes.length);
+
+    const res = await ask(paths[0]);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toBe('application/json; charset=utf-8');
+    const kits = (await res.json()) as ReturnType<typeof kitPreviews>;
+    // Just what the page would have held had the index listed every picture.
+    const whole = testRelease('aurora', shape).release.offers;
+    expect(kits).toEqual(JSON.parse(JSON.stringify(kitPreviews('Theme aurora', whole))));
+    expect(kits.map((k) => [k.id, k.styles.map((s) => s.name)])).toEqual([['kit-0', ['Default', 'Style 0', 'Style 1']], ['kit-1', ['Default', 'Style 0', 'Style 1']]]);
+    const night = whole.renders!.find((r) => r.kit === 'kit-1' && r.page === 'page-0' && r.viewport === 'phone' && r.variation === 'style-1')!;
+    expect(kits[1].styles[2].phone).toEqual({ src: night.url, srcset: srcset(night), alt: night.alt, extent: 'whole' });
+    const head = await ask(paths[0], { method: 'HEAD' });
+    expect([head.status, await head.text()]).toEqual([200, '']);
+  });
+
+  it('answers only for the release the catalogue offers now, and says when its file or the index can\'t be read', async () => {
+    vi.stubGlobal('fetch', bucket(new Set(['aurora'])));
+    const status = async (path: string) => {
+      const res = await ask(path);
+      if (!res.ok) expect(res.headers.get('cache-control'), path).toBe('no-store');
+      return res.status;
+    };
+    expect(await status(paths[0])).toBe(503);
+    expect(await status(paths[1])).toBe(200);
+    // Another release's file, a theme it lacks, and one release's file under another theme.
+    expect(await status(`/kits/aurora/${'0'.repeat(64)}.json`)).toBe(404);
+    expect(await status(`/kits/corona/${files[0].sha256}.json`)).toBe(404);
+    expect(await status(paths[1].replace('borealis', 'aurora'))).toBe(404);
+    // Something else at the file's address.
+    vi.stubGlobal('fetch', async (url: URL) => (new URL(url).pathname === '/index.json' ? new Response(file) : new Response(Buffer.from(files[1].bytes))));
+    expect(await status(paths[0])).toBe(503);
+    vi.stubGlobal('fetch', async () => new Response('', { status: 500 }));
+    expect(await status(paths[0])).toBe(503);
+  });
+
+  it.skipIf(!existsSync(chromium.executablePath()))('loads its previews when one is opened, and shows the covers it has when they can\'t be loaded', async () => {
+    const broken = new Set(['borealis']);
+    let current = file;
+    vi.stubGlobal('fetch', bucket(broken, () => current));
+    const home = await ask('/');
+    const body = await home.text();
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      page.on('console', (m) => /Content Security Policy/i.test(m.text()) && errors.push(m.text()));
+      const asked: string[] = [];
+      let hold: Promise<void> | undefined;
+      await page.route('**/*', async (route) => {
+        const { pathname } = new URL(route.request().url());
+        if (pathname === '/') return route.fulfill({ body, headers: Object.fromEntries(home.headers) });
+        if (!pathname.startsWith('/kits/')) return route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="64"/>' });
+        asked.push(pathname);
+        await hold;
+        const res = await ask(pathname);
+        return route.fulfill({ status: res.status, headers: Object.fromEntries(res.headers), body: await res.text() });
+      });
+      await page.goto(origin + '/');
+      const open = (name: string) => page.getByRole('link', { name: `Preview ${name}` }).click();
+      const close = async () => {
+        await page.keyboard.press('Escape');
+        await expect.poll(() => page.locator('#ends').textContent()).toBe('');
+      };
+      const picture = page.locator('#picture');
+      const status = page.getByRole('status');
+      const styles = () => page.locator('#style option').allTextContents();
+      const url = (theme: string, folder: 'covers' | 'renders', kit: string, viewport: string, variation?: string) =>
+        testRelease(theme, shape).release.offers[folder]!.find((p) => p.kit === kit && p.page === 'page-0' && p.viewport === viewport && p.variation === variation)!.url;
+      const shows = async (src: string, notice: string) => {
+        await expect.poll(() => picture.getAttribute('src')).toBe(src);
+        await expect.poll(() => picture.isVisible()).toBe(true);
+        expect(await page.locator('#ends').textContent()).toBe(notice);
+      };
+      expect(asked).toEqual([]);
+
+      // While the rest is on its way the preview says it is loading, and shows no cover to be replaced a moment later.
+      let go = () => {};
+      hold = new Promise<void>((r) => (go = r));
+      await open('Theme aurora');
+      await expect.poll(() => status.textContent()).toBe('Loading preview…');
+      await page.locator('#kit').selectOption({ label: 'Kit 1' });
+      expect(await status.textContent()).toBe('Loading preview…');
+      expect(await picture.getAttribute('src')).toBeNull();
+      go();
+      hold = undefined;
+      // Then the kit chosen meanwhile, whole, and in every style on both screens.
+      await shows(url('aurora', 'renders', 'kit-1', 'desktop'), '');
+      expect(await page.locator('#kit').inputValue()).toBe('Kit 1');
+      expect(await styles()).toEqual(['Default', 'Style 0', 'Style 1']);
+      await page.locator('#style').selectOption({ label: 'Style 1' });
+      await page.getByRole('dialog').getByLabel('Mobile').check();
+      await shows(url('aurora', 'renders', 'kit-1', 'phone', 'style-1'), '');
+      await close();
+      // Asked for once.
+      await open('Theme aurora');
+      await shows(url('aurora', 'renders', 'kit-0', 'desktop'), '');
+      await close();
+      expect(asked).toEqual([paths[0]]);
+
+      // Another theme's can't be had: its covers, and why; asked again the next time, it has them all.
+      await open('Theme borealis');
+      await shows(url('borealis', 'covers', 'kit-0', 'desktop'), 'The full page and other styles could not be loaded. Close this preview and open it again to retry.');
+      await close();
+      broken.clear();
+      // The release this page offers was replaced meanwhile: never the new one's pictures, whose download it doesn't have.
+      const next = separatePreviews(nextIndex(data, [testRelease('borealis', { ...shape, styles: 4 }, '1.1.0')], [], NOW).index, origin);
+      current = signIndex(next.index, catalogueTestKey(), null, NOW);
+      await open('Theme borealis');
+      await shows(url('borealis', 'covers', 'kit-0', 'desktop'), 'This theme has changed since you opened this page. Reload the page to see its full preview.');
+      await close();
+      current = file;
+      await open('Theme borealis');
+      await shows(url('borealis', 'renders', 'kit-0', 'desktop'), '');
+      await close();
+      expect(asked).toEqual([paths[0], paths[1], paths[1], paths[1]]);
+      expect(errors).toEqual([]);
+    } finally {
+      await browser.close();
+    }
+  }, 60_000);
+});
+

@@ -1,4 +1,5 @@
-# The page at https://themes.siteorigin.com/, its readable /themes.json and each theme's /kits/<theme>.json (worker.ts).
+# The page at https://themes.siteorigin.com/, its readable /themes.json and each theme's /kits/<theme>/<sha256>.json
+# (worker.ts).
 # Routed to those paths alone, so the catalogue's own files (index.json, releases/, covers/, renders/, previews/) are
 # always served by the bucket. Deploy: `npx wrangler deploy` from this folder.
 name = "siteorigin-builder-themes-home"

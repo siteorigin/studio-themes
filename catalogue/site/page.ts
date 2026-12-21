@@ -107,8 +107,11 @@ const cardSizes = (pair: boolean, phone: boolean) => {
  */
 export const PREVIEW_SIZES = { desktop: '(max-width: 899px) 94vw, min(calc(90.24vw - 300.8px), 1353.6px)', phone: 'min(390px, 94vw)' } as const;
 
-/** Where the Worker serves a theme's kits with every preview of them (kitPreviews), read from its previews file. */
-export const kitsPath = (theme: string) => `/kits/${theme}.json`;
+/**
+ * Where the Worker serves a theme's kits with every preview of them (kitPreviews), read from the previews file with this
+ * SHA-256: the release this page offers for download, so a page left open never previews what a later one brought.
+ */
+export const kitsPath = (theme: string, sha256: string) => `/kits/${theme}/${sha256}.json`;
 
 /**
  * The kits of a release that `offers` them, as the gallery's script previews them, from `pictures`: those the index
@@ -172,7 +175,7 @@ function themeCard(theme: CatalogueTheme, release: CatalogueRelease, position: n
       ${position < 3 ? '' : 'loading="lazy"'}>
     <span>Preview theme ${arrow}</span>
   </a>` : `<div class="cover">${name}</div>`;
-  return `<li class="theme" data-search="${escape(search)}" data-kits="${escape(JSON.stringify(kits))}"${offers.previews ? ` data-more="${escape(kitsPath(theme.id))}"` : ''}>
+  return `<li class="theme" data-search="${escape(search)}" data-kits="${escape(JSON.stringify(kits))}"${offers.previews ? ` data-more="${escape(kitsPath(theme.id, offers.previews.sha256))}"` : ''}>
   ${preview}
   <div class="caption">
     <div>

@@ -9,6 +9,8 @@
  *   be the same (a run that stopped part-way and ran again), or publishing stops: a published path never changes.
  * - Each one is then fetched from the URL the index will give it, and must come back as those bytes: an authenticated
  *   read of the bucket does not show that the public URL serves it.
+ * - A previews file the index names that the plan does not upload (of a theme this run leaves as published) must be served
+ *   too, as the file the index names, before anything is written: without it nobody could look through that theme.
  * - Only when every object has passed both is the index written: last, and only over the index the plan was built from
  *   (If-Match with that index's ETag, or If-None-Match: * for the first). Another run that published in between makes it
  *   fail rather than overwrite that run's index. An app therefore never reads an index naming an object that isn't there.
@@ -22,7 +24,9 @@
  */
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { INDEX_KEY, SWEEPABLE_KEY, type Upload } from './catalogue';
+import type { CatalogueIndex } from '@catalogue/catalogue-index';
+import { parseCatalogueIndex, readCataloguePreviews } from '@builder/main/packs/catalogue-index';
+import { INDEX_KEY, SWEEPABLE_KEY, previewsKey, type Upload } from './catalogue';
 
 /** What the bucket or the public URL answered. */
 export interface Answer {
@@ -88,6 +92,19 @@ export function planProblems(plan: Upload[], etag: string): string[] {
   return problems;
 }
 
+/** The index in the signed file `bytes`. Its signature was checked as it was signed; the plan's SHA-256 says these are those bytes. */
+function indexIn(bytes: Buffer): CatalogueIndex {
+  let payload: unknown;
+  try {
+    ({ payload } = JSON.parse(bytes.toString('utf8')) as { payload?: unknown });
+  } catch {
+    payload = undefined;
+  }
+  const parsed = typeof payload === 'string' ? parseCatalogueIndex(Buffer.from(payload, 'base64')) : { ok: false as const, reason: 'It has no payload.' };
+  if (!parsed.ok) throw new Error(`Nothing was written: the plan's index can't be read. ${parsed.reason}`);
+  return parsed.index;
+}
+
 /** Publish `plan` over the index whose ETag is `etag` (`--first` where none is published yet). */
 export async function publishPlan(plan: Upload[], etag: string, io: CatalogueIO, options: PublishOptions): Promise<PublishSummary> {
   const problems = planProblems(plan, etag);
@@ -126,6 +143,25 @@ export async function publishPlan(plan: Upload[], etag: string, io: CatalogueIO,
 
   const objects = plan.slice(0, -1);
   const total = objects.length;
+
+  // The previews files this run leaves as published, each read from the address the index gives it.
+  const uploading = new Set(objects.map((u) => u.key));
+  const kept = indexIn(indexBytes).themes.flatMap((theme) =>
+    theme.releases.flatMap((release) => (release.offers.previews && !uploading.has(previewsKey(release.offers.previews.sha256)) ? [{ theme: theme.id, release }] : []))
+  );
+  const lacking: string[] = [];
+  const checkKept = async () => {
+    for (let k = kept.shift(); k; k = kept.shift()) {
+      const { theme, release } = k;
+      const { url } = release.offers.previews!;
+      const served = await tried(`Fetching ${url}`, () => io.fetchPublic(url));
+      const read = served.status === 200 && served.body ? readCataloguePreviews(served.body, theme, release) : { ok: false as const, reason: `It answered ${served.status}.` };
+      if (!read.ok) lacking.push(`${url}, the previews file of ${theme} ${release.version}: ${read.reason}`);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(concurrency, kept.length) }, checkKept));
+  if (lacking.length) throw new Error(`Nothing was written: the index names previews files that are not served as it names them.\n  ${lacking.sort().join('\n  ')}`);
+
   io.log(`Publishing ${total} object${total === 1 ? '' : 's'}, ${concurrency} at a time, then the index.`);
   const started = Date.now();
   let next = 0;

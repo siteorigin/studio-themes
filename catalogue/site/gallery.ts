@@ -154,18 +154,18 @@ let kits;
 let current;
 
 // A theme's kits come with their covers alone. The rest (each home page whole, and in every style) is asked for when one
-// of its previews is opened. The preview waits for it, and shows the covers it has when it can't be had, which the next
-// time it is opened asks again.
+// of its previews is opened. The preview waits for it. When it can't be had, the preview shows the covers it has and says
+// so, and asks again the next time it is opened.
 function loadMore(entry) {
   if (!entry.more || entry.loading) return;
-  entry.failed = false;
+  entry.problem = '';
   entry.loading = fetch(entry.more, { signal: AbortSignal.timeout(15000) })
     .then(answer => answer.ok ? answer.json() : Promise.reject(answer.status))
     .then(list => {
       for (const kit of entry.kits) kit.styles = list.find(k => k.id === kit.id)?.styles || kit.styles;
       entry.more = '';
     })
-    .catch(() => { entry.failed = true; })
+    .catch(why => { entry.problem = why === 404 ? replaced : missing; })
     .then(() => {
       entry.loading = undefined;
       if (dialog.open && current === entry) kit.onchange();
@@ -185,6 +185,7 @@ const extents = {
   cover: 'This preview shows only the first screen.'
 };
 const missing = 'The full page and other styles could not be loaded. Close this preview and open it again to retry.';
+const replaced = 'This theme has changed since you opened this page. Reload the page to see its full preview.';
 function setNotice(text) {
   notice.textContent = text || '';
   notice.hidden = !text;
@@ -211,7 +212,7 @@ function showPicture() {
     status.textContent = '';
     img.hidden = false;
     img.classList.toggle('cut', shot.extent === 'cut');
-    setNotice(current.failed ? missing : extents[shot.extent]);
+    setNotice(current.problem || extents[shot.extent]);
   };
   img.onerror = () => {
     if (img !== picture || !dialog.open) return;

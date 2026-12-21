@@ -13,7 +13,7 @@ import { PACK_MANIFEST, type PackManifest } from '@catalogue/pack';
 import { CATALOGUE_PICTURE_LIMITS, catalogueRelease, listedReleases, releaseForPin, type CatalogueIndex } from '@catalogue/catalogue-index';
 import { captureFile, coverFile, coverPixels, smallerSizes, type KitCapture, type KitCover } from '@catalogue/content';
 import { CAPTURES_INDEX, COVERS_INDEX, writeCaptures, writeCovers } from '@builder-scripts/packs/previews';
-import { verifyCatalogueIndex } from '@builder/main/packs/catalogue-index';
+import { readCataloguePreviews, verifyCatalogueIndex } from '@builder/main/packs/catalogue-index';
 import { designKey, type Design } from '@builder/renderer/src/lib/design-gallery';
 import { designDiscovery, sortDesigns } from '@builder/renderer/src/lib/design-order';
 import { acrossThemes } from '@builder/renderer/src/components/welcome-picks';
@@ -694,6 +694,64 @@ describe('the index', () => {
     expect(renewed.kitDebuts!.map((d) => d.firstPublishedAt)).toEqual(['business', 'studio', 'journal'].map(() => editorial.foundation.launchedAt));
     expect(renewed.releases).toEqual(first.read.index.themes[0].releases);
   }, 120_000);
+
+  it('publishes at the command line as the live catalogue will next be: every theme\'s pictures in a previews file, uploaded before the index, with the room left said first', async () => {
+    const run = await releaseRun();
+    const s = await stage(run.dir);
+    // Every published theme listed as the live index lists them, with all its pictures, Foundation at an older version.
+    const template = s.release.offers.siteKits[0];
+    const listed = PUBLISHED_THEMES.map((pack): StagedRelease => {
+      const t = pack.id === 'foundation' ? later(s, '0.0.1', 'f') : asTheme(s, pack.id);
+      const kits = pack.siteKits!.map((k) => ({ ...template, id: k.id, name: k.name, siteTypes: [...k.siteTypes!] }));
+      const as = <P extends { kit: string }>(list: readonly P[]) => kits.flatMap((k) => list.filter((p) => p.kit === template.id).map((p) => ({ ...p, kit: k.id })));
+      return { ...t, release: { ...t.release, offers: { ...t.release.offers, defaultKit: kits[0].id, siteKits: kits, covers: as(t.release.offers.covers), renders: as(t.release.offers.renders!) } } };
+    });
+    const before = publish(null, listed);
+    const dir = temp('so-cat-cli-');
+    const current = join(dir, 'current.json');
+    writeFileSync(current, before.file);
+    // Built on the pinned Studio, whose version says what it runs in.
+    const record = JSON.parse(readFileSync(join(run.dir, 'release.json'), 'utf8'));
+    const pin = execFileSync('git', ['-C', 'studio', 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+    writeFileSync(join(run.dir, 'release.json'), JSON.stringify({ ...record, source: { ...record.source, builder: pin } }));
+    const cli = (...args: string[]) =>
+      execFileSync('npx', ['tsx', '--tsconfig', 'tsconfig.json', 'scripts/catalogue.ts', ...args], { env: { ...process.env, SOPACK_CATALOGUE_KEY: '', CATALOGUE_BASE_URL: BASE }, stdio: 'pipe', encoding: 'utf8' });
+
+    const out = join(dir, 'out');
+    const said = cli('--releases', join(run.dir, '..'), '--current', current, '--out', out, '--now', LATER.toISOString());
+    const file = readFileSync(join(out, 'index.json'));
+    const { index } = readPublished(file, verifyingKeys(key), LATER);
+    const number = (n: number) => n.toLocaleString('en-US');
+    const limit = 16 * 1024 * 1024;
+    expect(said).toContain(`Projected index: ${number(file.length)} bytes signed, ${((file.length / limit) * 100).toFixed(1)}% of the ${number(limit)} Studio reads, ${number(limit - file.length)} left.`);
+    expect(said.indexOf('Projected index')).toBeLessThan(said.indexOf('Index 2 signed'));
+    expect(file.length).toBeLessThan(before.file.length / 5);
+    // One previews file for each theme, the new release's its own; the index names each, and the plan uploads them all first.
+    const plan = JSON.parse(readFileSync(join(out, 'uploads.json'), 'utf8')) as { key: string; file: string; sha256: string }[];
+    const lists = plan.filter((u) => u.key.startsWith('previews/'));
+    expect(plan.at(-1)!.key).toBe('index.json');
+    const current_ = index.themes.map((t) => ({ theme: t.id, release: t.releases.find((r) => r.status === 'listed')! }));
+    expect(current_.map((c) => c.release.version)).toEqual(PUBLISHED_THEMES.map(() => theme.version));
+    expect(lists.map((u) => u.sha256).sort()).toEqual(current_.map((c) => c.release.offers.previews!.sha256).sort());
+    const previews = new Map(lists.map((u) => [u.sha256, readFileSync(u.file)]));
+    const foundation = current_.find((c) => c.theme === 'foundation')!.release;
+    const read = readCataloguePreviews(previews.get(foundation.offers.previews!.sha256)!, 'foundation', foundation);
+    if (!read.ok) throw new Error(read.reason);
+    expect(read.previews.covers).toEqual(s.release.offers.covers);
+    expect(read.previews.renders).toEqual(s.release.offers.renders);
+    // Whatever the index or a file it names points at was already published or is in the plan.
+    const there = new Set([...namedKeys(before.read.index, BASE), ...plan.map((u) => u.key)]);
+    expect([...namedKeys(index, BASE, previews)].filter((k) => !there.has(k))).toEqual([]);
+
+    // The weekly renewal writes the index alone, so it lists each release as it was: one with a previews file, or without.
+    for (const [from, was] of [[join(out, 'index.json'), index], [current, before.read.index]] as const) {
+      const renewed = join(dir, 'renewed');
+      cli('--renew', '--current', from, '--out', renewed, '--now', '2026-12-28T06:00:00Z');
+      expect((JSON.parse(readFileSync(join(renewed, 'uploads.json'), 'utf8')) as { key: string }[]).map((u) => u.key)).toEqual(['index.json']);
+      const again = readPublished(readFileSync(join(renewed, 'index.json')), verifyingKeys(key), LATER).index;
+      expect(again.themes.map((t) => t.releases)).toEqual(was.themes.map((t) => t.releases));
+    }
+  }, 180_000);
 
   it('sets two themes released in one run apart under Studio\'s Newest order by their launch dates', async () => {
     const s = await stage((await releaseRun()).dir);
