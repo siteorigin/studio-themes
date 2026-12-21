@@ -416,7 +416,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
                 title: { type: 'string', label: 'Step', default: '', required: true },
                 place: { type: 'string', label: 'Place', default: '' },
                 text: { type: 'string', label: 'Detail', default: '' },
-                mapNumber: { type: 'string', label: 'Number on the map', default: '', maxLength: 3, description: 'The number the map of the route gives this step. Keep it when you move the step. Leave it empty to number the steps by their order.' }
+                mapNumber: { type: 'string', label: 'Number on the map', default: '', maxLength: 3, description: 'The number the map of the route gives this step. Keep it when you move the step. Leave all of them empty to number the steps by their order. Once one has a number, a step without one shows none.' }
               },
               default: [],
               max: 16

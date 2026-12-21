@@ -31,8 +31,9 @@ What an owner changes, and what keeps with it. [The kit edits](../../tests/waypo
 list) are separate fields, because a page carries more facts than a card and may word them differently. Change both. Each
 card fact's description says so. A Stonewater home's Size is its area on its card, on Home and at the top of its page, and
 its Facts list doesn't repeat it, but each of its plans gives its own floor area, since a plan may show one floor of two.
-Home's opening names Roof Four and its 117 m² in words of its own: a section outside a list can't read an entry, so change
-them there too.
+Home's opening names Roof Four and its 117 m² in words of its own, since a section outside a list can't read an entry, and
+Homes opens on one picture of every home with its size drawn in. Change those too: the Size and Drawing for comparing
+fields say so.
 
 **On another theme.** `floorplan.sheet` on Broadsheet at 360, 768 and 1280 px, and in the second column of its
 `layout.split` (317, 325 and 552 px wide), takes Broadsheet's type, link and rules, keeps every drawing with its area and

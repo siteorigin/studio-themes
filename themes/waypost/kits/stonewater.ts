@@ -408,9 +408,9 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           cardFields: RECORD_FACTS,
           fields: listingFields(['Bedrooms', 'Size', 'Outside'], {
             // The home's whole area, which its page, its card and the plans on Home all read. Each plan below gives its own.
-            fact2: { type: 'string', label: 'Size', default: '', description: 'The home’s whole floor area, with its units, such as 76 m². Its card, the plans on Home and the top of its own page all show it. Each plan has a floor area of its own, so change that too.' },
+            fact2: { type: 'string', label: 'Size', default: '', description: 'The home’s whole floor area, with its units, such as 76 m². Its card, the plans on Home and the top of its own page all show it. Each plan has a floor area of its own, so change that too. The drawing that opens the Homes page, and the one that opens Home, give sizes of their own: replace the drawing or its words when they change.' },
             plan: { type: 'image', label: 'Plan on the card', default: { assetId: null, alt: '' }, description: 'The plan the homes list shows for this home, whole, in place of its picture.' },
-            comparePlan: { type: 'image', label: 'Drawing for comparing', default: { assetId: null, alt: '' }, description: 'The home from above on a transparent ground, trimmed to its walls, for a section that draws every home at one scale. A home without one is left out of it.' },
+            comparePlan: { type: 'image', label: 'Drawing for comparing', default: { assetId: null, alt: '' }, description: 'The home from above on a transparent ground, trimmed to its walls, for a section that draws every home at one scale. A home without one is left out of it. The drawing that opens the Homes page is one picture of them all, so replace it when a home changes.' },
             compareWidth: { type: 'number', label: 'Width of that drawing', default: 10, min: 1, max: 200, step: 0.1, description: 'How wide the drawing is, in metres or any unit you keep to for every home. Change it with the drawing.' },
             compareLine: { type: 'string', label: 'Line beside that drawing', default: '' },
             plans: planList('Floorplans'),

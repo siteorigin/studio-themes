@@ -520,6 +520,7 @@
 		"note"
 	],
 	"outline": {
+		"buttonsOnly": true,
 		"root": {
 			"kind": "element",
 			"id": "root",
@@ -527,323 +528,120 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "container",
+					"id": "action",
 					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "intro",
+							"id": "md-planOne",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
+									"kind": "link",
+									"id": "md-planOne-action",
+									"link": {
+										"$prop": "planOne",
+										"field": "actionLink"
 									},
-									"text": {
-										"$prop": "heading"
+									"label": {
+										"$prop": "planOne",
+										"field": "actionLabel"
 									},
+									"appearance": "secondary",
 									"when": {
-										"$prop": "heading"
+										"$prop": "planOne",
+										"field": "actionLabel"
 									}
-								},
+								}
+							],
+							"when": {
+								"$prop": "planOne",
+								"field": "name"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "md-planTwo",
+							"tag": "div",
+							"children": [
 								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
+									"kind": "link",
+									"id": "md-planTwo-action",
+									"link": {
+										"$prop": "planTwo",
+										"field": "actionLink"
+									},
+									"label": {
+										"$prop": "planTwo",
+										"field": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "planTwo",
+										"field": "actionLabel"
+									}
+								}
+							],
+							"when": {
+								"$prop": "planTwo",
+								"field": "name"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "md-planThree",
+							"tag": "div",
+							"when": {
+								"$prop": "planThree",
+								"field": "name"
+							},
+							"children": [
+								{
+									"kind": "link",
+									"id": "md-planThree-action",
+									"link": {
+										"$prop": "planThree",
+										"field": "actionLink"
+									},
+									"label": {
+										"$prop": "planThree",
+										"field": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "planThree",
+										"field": "actionLabel"
 									}
 								}
 							]
 						},
 						{
 							"kind": "element",
-							"id": "plans",
+							"id": "md-planFour",
 							"tag": "div",
+							"when": {
+								"$prop": "planFour",
+								"field": "name"
+							},
 							"children": [
 								{
-									"kind": "element",
-									"id": "plan",
-									"tag": "div",
-									"when": {
-										"$prop": "planOne",
-										"field": "name"
+									"kind": "link",
+									"id": "md-planFour-action",
+									"link": {
+										"$prop": "planFour",
+										"field": "actionLink"
 									},
-									"children": [
-										{
-											"kind": "text",
-											"id": "planName",
-											"tag": "p",
-											"text": {
-												"$prop": "planOne",
-												"field": "name"
-											}
-										},
-										{
-											"kind": "element",
-											"id": "md-planOne-rate",
-											"tag": "div",
-											"when": {
-												"$prop": "planOne",
-												"field": "price"
-											},
-											"children": [
-												{
-													"kind": "text",
-													"id": "price",
-													"tag": "p",
-													"text": {
-														"$prop": "planOne",
-														"field": "price"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-planOne-period",
-													"tag": "p",
-													"text": {
-														"$prop": "planOne",
-														"field": "period"
-													}
-												}
-											]
-										},
-										{
-											"kind": "link",
-											"id": "action",
-											"label": {
-												"$prop": "planOne",
-												"field": "actionLabel"
-											},
-											"link": {
-												"$prop": "planOne",
-												"field": "actionLink"
-											},
-											"appearance": "secondary",
-											"when": {
-												"$prop": "planOne",
-												"field": "actionLabel"
-											}
-										}
-									]
-								},
-								{
-									"kind": "element",
-									"id": "md-planTwo",
-									"tag": "div",
-									"when": {
-										"$prop": "planTwo",
-										"field": "name"
+									"label": {
+										"$prop": "planFour",
+										"field": "actionLabel"
 									},
-									"children": [
-										{
-											"kind": "text",
-											"id": "md-planTwo-name",
-											"tag": "p",
-											"text": {
-												"$prop": "planTwo",
-												"field": "name"
-											}
-										},
-										{
-											"kind": "element",
-											"id": "md-planTwo-rate",
-											"tag": "div",
-											"when": {
-												"$prop": "planTwo",
-												"field": "price"
-											},
-											"children": [
-												{
-													"kind": "text",
-													"id": "md-planTwo-price",
-													"tag": "p",
-													"text": {
-														"$prop": "planTwo",
-														"field": "price"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-planTwo-period",
-													"tag": "p",
-													"text": {
-														"$prop": "planTwo",
-														"field": "period"
-													}
-												}
-											]
-										},
-										{
-											"kind": "link",
-											"id": "md-planTwo-action",
-											"label": {
-												"$prop": "planTwo",
-												"field": "actionLabel"
-											},
-											"link": {
-												"$prop": "planTwo",
-												"field": "actionLink"
-											},
-											"appearance": "secondary",
-											"when": {
-												"$prop": "planTwo",
-												"field": "actionLabel"
-											}
-										}
-									]
-								},
-								{
-									"kind": "element",
-									"id": "md-planThree",
-									"tag": "div",
-									"when": {
-										"$prop": "planThree",
-										"field": "name"
-									},
-									"children": [
-										{
-											"kind": "text",
-											"id": "md-planThree-name",
-											"tag": "p",
-											"text": {
-												"$prop": "planThree",
-												"field": "name"
-											}
-										},
-										{
-											"kind": "element",
-											"id": "md-planThree-rate",
-											"tag": "div",
-											"when": {
-												"$prop": "planThree",
-												"field": "price"
-											},
-											"children": [
-												{
-													"kind": "text",
-													"id": "md-planThree-price",
-													"tag": "p",
-													"text": {
-														"$prop": "planThree",
-														"field": "price"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-planThree-period",
-													"tag": "p",
-													"text": {
-														"$prop": "planThree",
-														"field": "period"
-													}
-												}
-											]
-										},
-										{
-											"kind": "link",
-											"id": "md-planThree-action",
-											"label": {
-												"$prop": "planThree",
-												"field": "actionLabel"
-											},
-											"link": {
-												"$prop": "planThree",
-												"field": "actionLink"
-											},
-											"appearance": "secondary",
-											"when": {
-												"$prop": "planThree",
-												"field": "actionLabel"
-											}
-										}
-									]
-								},
-								{
-									"kind": "element",
-									"id": "md-planFour",
-									"tag": "div",
+									"appearance": "secondary",
 									"when": {
 										"$prop": "planFour",
-										"field": "name"
-									},
-									"children": [
-										{
-											"kind": "text",
-											"id": "md-planFour-name",
-											"tag": "p",
-											"text": {
-												"$prop": "planFour",
-												"field": "name"
-											}
-										},
-										{
-											"kind": "element",
-											"id": "md-planFour-rate",
-											"tag": "div",
-											"when": {
-												"$prop": "planFour",
-												"field": "price"
-											},
-											"children": [
-												{
-													"kind": "text",
-													"id": "md-planFour-price",
-													"tag": "p",
-													"text": {
-														"$prop": "planFour",
-														"field": "price"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-planFour-period",
-													"tag": "p",
-													"text": {
-														"$prop": "planFour",
-														"field": "period"
-													}
-												}
-											]
-										},
-										{
-											"kind": "link",
-											"id": "md-planFour-action",
-											"label": {
-												"$prop": "planFour",
-												"field": "actionLabel"
-											},
-											"link": {
-												"$prop": "planFour",
-												"field": "actionLink"
-											},
-											"appearance": "secondary",
-											"when": {
-												"$prop": "planFour",
-												"field": "actionLabel"
-											}
-										}
-									]
+										"field": "actionLabel"
+									}
 								}
 							]
-						},
-						{
-							"kind": "text",
-							"id": "note",
-							"tag": "p",
-							"text": {
-								"$prop": "note"
-							}
 						}
 					]
 				}
@@ -1151,7 +949,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "d5bc5b2e37cc8534900b8fdf9e9c85fa4ce9afe9e7c48216eef96106ca4b35e9",
+		"implementation": "4dc141a698d456969b83f1d3652cc68d778b9839283c4e0a74aced771e6ff161",
 		"refused": "measures the table so its arrows move by one plan and focused links stay fully visible, which a design of your own can’t reproduce."
 	}
 }

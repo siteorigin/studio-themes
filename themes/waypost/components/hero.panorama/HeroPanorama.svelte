@@ -703,6 +703,10 @@
 	:is(.hero__route-label, .hero__route-text):where(.hero--map .hero__route:not(:has(> .hero__route-media)) > *) {
 		grid-column: 2;
 	}
+	/* The words stay in their column beside a route with no number too. */
+	:where(.hero--map .hero__route:not(:has(> .hero__route-media))) > :global(.hero__route-link) {
+		grid-column: 2;
+	}
 	.hero__title:where(.hero--map *):where(:not(:has(.hero__eyebrow))) {
 		padding-block-start: var(--so-space-md);
 	}

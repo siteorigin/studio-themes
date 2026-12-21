@@ -273,4 +273,19 @@ describe('a home page’s plans with files of their own', () => {
       { name: 'Quay One, one floor 54 m²', offers: [{ href: urlOf(state, plans[2].image), file: 'quay-two-quay-one-one-floor.webp' }], says: 'Download plan (Quay One, one floor)' }
     ]);
   });
+
+  it('keeps a plan’s name, area, words and file when its drawing is taken away, and drops one whose file has no words', async () => {
+    const [kept, dropped] = await Promise.all(['drawing-removed', 'file-without-words'].map(async (name) => {
+      const { state, cases } = componentProject(root, waypost, 'waypost', 'listing.unit', { only: [name] });
+      return (await drawn(state, cases))[0];
+    }));
+    const [first, ...others] = pieces(kept, 'unit__paper');
+    expect(others).toHaveLength(2);
+    expect(words(first)).toMatch(/^Terrace Three, both floors 104 m² Download both floors \(PDF\)/);
+    expect(links(first, 'unit__download')).toEqual([{ href: 'https://example.com/plans/terrace-three.pdf', file: undefined }]);
+    expect(first).not.toContain('<img');
+    expect(pieces(kept, 'unit__description').map((p) => words(p))[0]).toMatch(/^Terrace Three, both floors The cloakroom is off the hall/);
+    expect(pieces(dropped, 'unit__paper')).toHaveLength(1);
+    expect(words(dropped)).not.toContain('Terrace Three');
+  });
 });

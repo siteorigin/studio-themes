@@ -1061,20 +1061,66 @@
 																	},
 																	"children": [
 																		{
-																			"kind": "text",
-																			"id": "md-file-described-name",
-																			"tag": "span",
-																			"text": {
-																				"$item": "label"
-																			}
+																			"kind": "element",
+																			"id": "md-own-described",
+																			"tag": "div",
+																			"when": {
+																				"$item": "downloadLabel"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-own-described-name",
+																					"tag": "span",
+																					"text": {
+																						"$item": "label"
+																					}
+																				},
+																				{
+																					"kind": "text",
+																					"id": "md-own-described-text",
+																					"tag": "span",
+																					"text": {
+																						"$item": "caption"
+																					}
+																				}
+																			]
 																		},
 																		{
-																			"kind": "text",
-																			"id": "md-file-described-text",
-																			"tag": "span",
-																			"text": {
-																				"$item": "caption"
-																			}
+																			"kind": "element",
+																			"id": "md-shared-described",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "downloadLabel"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-shared-described-named",
+																					"tag": "div",
+																					"when": {
+																						"$prop": "downloadLabel"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-shared-described-name",
+																							"tag": "span",
+																							"text": {
+																								"$item": "label"
+																							}
+																						},
+																						{
+																							"kind": "text",
+																							"id": "md-shared-described-text",
+																							"tag": "span",
+																							"text": {
+																								"$item": "caption"
+																							}
+																						}
+																					]
+																				}
+																			]
 																		}
 																	]
 																}
@@ -1706,7 +1752,7 @@
 		"picture"
 	],
 	"rebuildReview": {
-		"implementation": "220cf7afdf8f54b80a6ab432bef4bb8b2ed0755a36f58833c1d580666d83a6e7",
+		"implementation": "662fe9a8447e40d3824f0ca01c6fb11144719924c97c72f0f74bd1fcf63d067f",
 		"refused": "enlarges measured parts of each floorplan and keeps them with the correct drawing, which a design of your own can’t reproduce."
 	}
 }

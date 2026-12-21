@@ -3554,10 +3554,10 @@
 					"id": "r2",
 					"label": "Estuary Paddle",
 					"text": "Sea kayak · 4 hours · easy",
-					"linkLabel": "",
+					"linkLabel": "See the paddle",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.com/estuary-paddle"
 					},
 					"mapNumber": ""
 				},
