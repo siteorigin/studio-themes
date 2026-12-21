@@ -235,13 +235,17 @@ describe('Field Notes Quarterly’s Home after a change of lead', () => {
     expect(new Set(shown)).toEqual(routes);
   });
 
-  it('keeps a topic’s stories in its section when the topic is renamed', async () => {
-    const taxonomies = structuredClone(collection.settings.taxonomies)!;
-    taxonomies.categories.terms.rooms.label = 'Interiors, mostly';
-    const s = applyOperations(start, [{ type: 'collection.update', collectionId: collection.settings.id, taxonomies }] as never).state;
-    expect(s.collections[collection.settings.id].settings.taxonomies?.categories.terms.rooms.label).toBe('Interiors, mostly');
+  it('keeps a topic’s stories in its section, and its link to their archive, when the topic is renamed', async () => {
+    // A rename as the app makes it gives the topic a new ID and address too; the section follows both.
+    const s = applyOperations(start, [
+      { type: 'collection.renameTerm', collectionId: collection.settings.id, taxonomyId: 'categories', termId: 'rooms', label: 'Interiors' }
+    ]).state;
+    const terms = s.collections[collection.settings.id].settings.taxonomies!.categories.terms;
+    expect(terms.rooms).toBeUndefined();
+    const [id] = Object.entries(terms).find(([, t]) => t.label === 'Interiors')!;
     const [, , rooms] = lists(await home(s));
     expect(entryLinks(rooms, routes).map(topicOf)).toEqual(['rooms', 'rooms']);
+    expect(rooms).toContain(`href="${collection.settings.route}category/${id}/"`);
   });
 
   it('keeps a topic’s stories on Home however many newer stories the other topics have', async () => {
@@ -376,6 +380,22 @@ describe('the Markdown copy of a front page', () => {
         expect(linked(section, at, new Set([archive]))).toEqual([archive]);
       }
     }
+  });
+
+  it('leaves out a topic’s section with nothing left to show, as the page does', async () => {
+    const start = site('niche-publication', true);
+    const collection = articles(start);
+    const rooms = byDate(collection).filter((e) => e.terms?.categories?.includes('rooms'));
+    const s = applyOperations(
+      start,
+      rooms.map((e) => ({ type: 'entry.update' as const, collectionId: collection.settings.id, entryId: e.id, terms: { categories: ['objects'] } }))
+    ).state;
+    expect(lists(await home(s))).toHaveLength(2);
+    const { md, at } = markdown(s, homeId(s));
+    expect(md).toMatch(/^### Streets$/m);
+    expect(md).not.toMatch(/^#+ Rooms$/m);
+    expect(md).not.toContain('[More in Rooms](');
+    expect(linked(under(md, 'Streets'), at, routesOf(collection))).not.toEqual([]);
   });
 
   it('lists the Home: publication layout’s stories once, the rest under More to read', () => {

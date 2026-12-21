@@ -168,6 +168,7 @@ node scripts/shoot-showcase.mjs <dir>  # every page of the built showcase at 360
 npm run foundations -- --theme <id>    # a theme's foundations sheet: tokens, contrast, type, core actions on each ground
 npm run outlines -- --theme <id> --component <componentId>   # each case read as its outline says (docs/SVELTE.md)
 npm run copy-check -- --theme <id> [--component <componentId>]   # its declared copy read against its Svelte (docs/SVELTE.md)
+npm run check:rebuild -- dist/packs/<id> [componentId …]   # what Make it my own can rebuild, and the review to declare (docs/CREATION.md)
 npm run new-theme -- <id> "<Name>"     # a new theme, in progress, registered in themes/index.ts
 npm run new-component -- <theme> <componentId>   # a component stub in a theme
 npm run run-state -- show <id>         # a new-theme run's step and gate; also start, next, score, audit, packet (SKILL.md "Run state")
