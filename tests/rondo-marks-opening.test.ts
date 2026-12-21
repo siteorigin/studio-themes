@@ -14,8 +14,10 @@ import type { Browser, Page } from 'playwright';
 import { listThemes, registerPacks } from '@catalogue/index';
 import type { StarterId } from '@catalogue/starters';
 import { sampleAssetId } from '@engine/theme-content';
-import type { AssetRecord } from '@shared/types';
+import type { AssetRecord, TokenValue } from '@shared/types';
 import { THEMES } from '@themes/index';
+import { RONDO_FONTS } from '../themes/rondo/fonts';
+import { RONDO_TOKENS } from '../themes/rondo/tokens';
 import { sampleFiles } from '../shared/media';
 import { packOf } from '../shared/release';
 import { componentProject, renderCases, starterProject, type CaptureProject } from '../scripts/capture-project';
@@ -443,7 +445,30 @@ describe('Rondo’s marks, one of them wide', () => {
       expect(reading.cut, where).toEqual([]);
       expect(reading.overflow, where).toBe(0);
     }
-    // The kits' own names fit as they are, so none is set smaller.
+  });
+
+  // The fonts Site styles offers for a heading: a monospaced one gives an i as much room as an m.
+  it.for(RONDO_FONTS.map((font) => font.name))('keeps every word of a print’s name whole with Heading 2 in %s', { timeout: 60_000 }, async (name, ctx) => {
+    if (!page) return ctx.skip();
+    for (const lead of ['Fritillaria', 'Wormproof Programmer']) {
+      const project = starterProject('rondo', 'branding-agency' as StarterId);
+      const h2 = RONDO_TOKENS.find((token) => token.id === 'text.h2')!.value as object;
+      project.state.tokens.overrides['text.h2'] = { ...h2, family: RONDO_FONTS.find((font) => font.name === name)!.stack, weight: 700 } as TokenValue;
+      const entries = Object.values(project.state.collections.projects.entries);
+      entries.find((e) => e.title === 'Kettle & Fold')!.title = lead;
+      entries.find((e) => e.title === 'Marrow Health Co-op')!.title = 'Commonwealth Illumination';
+      project.cases = project.cases.filter((c) => c.name === 'home');
+      const read = async () => ({ ...(await readCuts('.posts--layout-prints .posts__title')()), family: await page!.evaluate(`getComputedStyle(document.querySelector('.posts--layout-prints .posts__title')).fontFamily`) });
+      for (const { where, reading } of await readings(project, read)) {
+        expect(reading.family, where).toContain(name.replace(' Italic', ''));
+        expect(reading.titles[0], where).toBe(lead);
+        expect(reading, `${lead}: ${where}`).toMatchObject({ cut: [], overflow: 0 });
+      }
+    }
+  });
+
+  it('sets none of the kits’ own print names smaller', async (ctx) => {
+    if (!page) return ctx.skip();
     for (const kit of ['branding-agency', 'freelance-designer']) {
       const own = starterProject('rondo', kit as StarterId);
       own.cases = own.cases.filter((c) => c.name === 'home');
