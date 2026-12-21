@@ -470,5 +470,9 @@
 				"actionLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "c538f873e1d456a4bc058e5dcdb9e9ffb063ab8a227211a2a83fd040c5100ce5",
+		"refused": "counts the credits left on the pass as visitors choose their mix of classes, which a design of your own can’t do."
 	}
 }

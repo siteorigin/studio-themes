@@ -768,5 +768,8 @@
 	},
 	"clippedPictures": [
 		"featuredImage"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "e69d7f5e0947d580550a98081723faf0f37afc98082e2ae7d06626d4279294e7"
+	}
 }

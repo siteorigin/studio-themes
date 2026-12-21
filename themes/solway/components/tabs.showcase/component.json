@@ -670,5 +670,8 @@
 	"fullListingOnly": true,
 	"clippedPictures": [
 		"image"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "afdefddafbf91953d55abfa03a40eafa049ec8e9b8b443b61487e4f79464ddb2"
+	}
 }

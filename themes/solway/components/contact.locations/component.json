@@ -813,5 +813,9 @@
 				"layout": "pair"
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "054cdd0f7683172eecd58e6362979b4def79c7f49350dba438f04449e33ff4a7",
+		"refused": "pairs its places only where both have a picture or neither has, which a design of your own can’t work out from the list."
+	}
 }

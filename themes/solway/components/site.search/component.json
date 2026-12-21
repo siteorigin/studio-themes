@@ -519,5 +519,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "a7c401c929768e65daff6f433a04d23fddfe40976d1dce0f929f1fa8514a837b",
+		"refused": "searches the site, marks the words it finds and keeps the search when a visitor comes back, which a design of your own can’t do."
+	}
 }

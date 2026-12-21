@@ -379,5 +379,9 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "86f829abf99cd17dcc0b3bb60eb3e24d50fd84f91ce9d2ab601ef28abb66ed38",
+		"refused": "draws someone rising from a chair in three stages and sizes the words to stand under them, which a design of your own can’t do."
+	}
 }

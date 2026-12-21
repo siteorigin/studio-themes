@@ -306,5 +306,9 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "660bf64d35b808c8e56b6681d8da238fea95c2929175797ef355cb7c8f941880",
+		"refused": "sets each answer larger than the last and fits its longest word to the column, which a design of your own can’t work out."
+	}
 }

@@ -469,5 +469,9 @@
 	],
 	"clippedPictures": [
 		"image"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "f33d0ac2226f53b830eaaa6868cd40964b14881bbaac86b203b25af9760f1d74",
+		"refused": "gives its first photograph the large place and stands a lone one beside the words, which a design of your own can’t reproduce."
+	}
 }

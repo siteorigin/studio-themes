@@ -276,5 +276,9 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "04094209ad0c294a84acf457f4f2c4958dd30717878d8b06b79b5d725d2ff5c7",
+		"refused": "draws someone listening or speaking, and sets its sentence smaller when it runs long, which a design of your own can’t do."
+	}
 }

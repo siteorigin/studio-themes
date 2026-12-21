@@ -347,5 +347,9 @@
 	"fullListingOnly": true,
 	"clippedPictures": [
 		"media"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "27e9148d2494c8846467ead293808b6e4d63142787b3ad32ec508552dcf8f868",
+		"refused": "draws two people facing each other across its words, out to the edges of any screen, which a design of your own can’t draw."
+	}
 }

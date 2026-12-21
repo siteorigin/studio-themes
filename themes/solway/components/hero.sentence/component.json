@@ -398,5 +398,8 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "834c9c599e1fed2f1f67a48fa0f0d07d3ea4c0cbfe3f96097894e6ddccf3f3e5"
+	}
 }

@@ -542,5 +542,9 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "15c37d6491c50321a431d518d9bbc82dd8aede03900da57c9f6a72be0bd60509",
+		"refused": "draws a lock of hair for each service and chooses which drawing comes next, which a design of your own can’t do."
+	}
 }

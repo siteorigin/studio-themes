@@ -704,5 +704,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "2ac93326da377f2a3ad430d7364990d5fe33e2283df92dc1ff66cde8ec6f6beb",
+		"refused": "offers its switch only when a plan has both prices and keeps a plan with one price in view, which a design of your own can’t work out."
+	}
 }

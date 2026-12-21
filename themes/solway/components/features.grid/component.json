@@ -887,5 +887,9 @@
 	],
 	"clippedPictures": [
 		"cardImage"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "4694e3095a31de8151e8b0d2ef81c9cc94f3907643518f35f3eb9eed2c5622ba",
+		"refused": "sets its photographs small beside the words when only some services have one, which a design of your own can’t work out from the list."
+	}
 }

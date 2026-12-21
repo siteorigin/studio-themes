@@ -660,5 +660,9 @@
 				"actionLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "54823ff3b46ce4dd9e597fa1a07bf504fb816622e41e240dc8051bf1513a9fb8",
+		"refused": "can open its first answer as the page opens and keep only one open at a time, which a design of your own can’t reproduce."
 	}
 }

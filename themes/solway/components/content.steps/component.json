@@ -683,5 +683,8 @@
 				"actionLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "153244103294c587266cfe7f6a5170c79072e88473aa81c3642807457492dbbd"
 	}
 }

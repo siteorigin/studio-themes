@@ -837,5 +837,9 @@
 				"layout": "profile"
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "fcd893c0895a3fc38a203c30a91002d217525d65038bfb6d808619abec509593",
+		"refused": "sets its portraits small beside the names when only some people have one, which a design of your own can’t work out from the list."
+	}
 }

@@ -497,5 +497,9 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "81dd663936ddb636bcee234c2476f420e1fe5a6102b6804aed777ba73528e56f",
+		"refused": "becomes a tour visitors step through only when every stage has a title and something to show, which a design of your own can’t work out from the list."
+	}
 }

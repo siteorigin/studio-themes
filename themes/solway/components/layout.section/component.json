@@ -169,5 +169,8 @@
 				"spacing": "compact"
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "52776bffe1ae065e111bdb7371193239fcb330d0c143a23cc372d27f881f7e27"
+	}
 }

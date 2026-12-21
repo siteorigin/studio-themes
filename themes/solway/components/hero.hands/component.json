@@ -339,5 +339,9 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "83d190656adaebac28a8b79113137156b7844f451890ec655b52f31daf6c842b",
+		"refused": "draws a grown-up’s hand and a child’s in the site’s colours, which a design of your own can’t draw."
+	}
 }

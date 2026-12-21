@@ -755,5 +755,9 @@
 				"actionLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "a3f5633f1135a84404443ecf91a3e3d48303e4e196d99a6596f862b151ea9871",
+		"refused": "groups its sessions by day or by class and lets visitors show one kind alone, which a design of your own can’t reproduce."
 	}
 }

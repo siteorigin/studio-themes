@@ -851,5 +851,9 @@
 				"highlight": "none"
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "86f091330cc66ce63d23c589ad5c28b1d483b15dd929e48bcbfcf0dc366a6d71",
+		"refused": "builds its comparison table from the plans and their features, which a design of your own can’t reproduce."
+	}
 }

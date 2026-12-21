@@ -751,5 +751,9 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "b278399d8440034f5c40c7f13247e20fe11682c4ffb67a2c9e5a7aad98d5c7f2",
+		"refused": "lets visitors tick off each task as they get ready, which a design of your own can’t do."
+	}
 }

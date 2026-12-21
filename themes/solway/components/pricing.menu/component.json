@@ -617,5 +617,9 @@
 				"link"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "501b5079c5c345688f77db74e3937a2a8eb77f4c77beed1c0b50edd5616e16a6",
+		"refused": "groups its treatments under their categories and splits their labels as it shows them, which a design of your own can’t reproduce."
 	}
 }

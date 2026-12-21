@@ -752,5 +752,9 @@
 				"altLabel"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "f3029a30603d1a3a96e27a174e3f1d36cef28a642f47dc32c442ace1574b13f7",
+		"refused": "moves its buttons onto the visit card with the details, and marks its other link as a call or an email by where it goes, which a design of your own can’t work out."
 	}
 }

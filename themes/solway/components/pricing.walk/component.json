@@ -463,5 +463,9 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "f413199c17506e3c0e3982c4e6c1b944702cb6238588a0057fcab2086ec8b391",
+		"refused": "draws a line beside each fee as long as the appointment, which a design of your own can’t work out."
+	}
 }

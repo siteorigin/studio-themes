@@ -451,5 +451,9 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "568cde5574ad8b436955001e7cd46426d401058095cf39a79ab8927b29337162",
+		"refused": "measures the space around its practical details to centre them on the hand it draws, which a design of your own can’t do."
+	}
 }

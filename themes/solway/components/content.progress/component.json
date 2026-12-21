@@ -606,5 +606,9 @@
 				"actionLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "0facc87d2599f5f931d6c21569255dabff969d35e9eaa4f9814b1b5e9e6af777",
+		"refused": "works out the effort of every week between the stages and draws it, which a design of your own can’t do."
 	}
 }

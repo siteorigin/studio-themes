@@ -690,5 +690,9 @@
 				"actionLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "baa377779e6e3d9a857818a973849e9be96ec6e4d6486c22bc4fb737b6eb7d8f",
+		"refused": "shows breadcrumbs that follow where each page sits in the site, which a design of your own can’t reproduce."
 	}
 }

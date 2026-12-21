@@ -631,5 +631,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "4cc393bdce0c3b70ae62f96da9d8c63077dfbc5aeda2fd656dd43e21c5f960ce",
+		"refused": "draws a spine whose curve and bones follow the number of places listed, which a design of your own can’t work out."
+	}
 }

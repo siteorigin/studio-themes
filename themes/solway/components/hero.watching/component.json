@@ -291,5 +291,9 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "e4744a5221d571bdb5ab1e50ff000de9badc8ad8b5a032016fa4129961e341d1",
+		"refused": "draws a practitioner watching someone move, which a design of your own can’t draw."
+	}
 }

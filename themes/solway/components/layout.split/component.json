@@ -222,5 +222,8 @@
 				"sticky": "pin-secondary"
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "618172064987bab5385d5c5e9c74edb730a9cca0e5eaa4f93d5e493fb331849c"
+	}
 }

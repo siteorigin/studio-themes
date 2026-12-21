@@ -581,5 +581,9 @@
 				"nextMinutes"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "eba1f9b315c64c43169d5dd0c0c1e2d6b50d5f980338edbaa3d7d9c418646204",
+		"refused": "draws each visit as wide as its minutes, which a design of your own can’t work out."
 	}
 }
