@@ -58,12 +58,16 @@ export const footer = ({ mark, tagline, route, linksHeading, contactHeading, con
   })
 ];
 
-/** The search and privacy pages every kit has, kept out of the main menu. */
-export const visitorPages = ({ search, purpose, email, browse }: { search: string; purpose: string; email: string; browse?: { label: string; page: string; advice?: string } }) => [
-  // No site name in the page's own words: an import writes it in as text, and a rename would leave the old one here.
+type Browse = { label: string; page: string; advice?: string };
+
+export const searchPage = (lead: string, browse?: Browse) =>
   kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search this site.', inMenu: false }, (b) => [
-    b.place('site.search', { heading: 'Search this site', headingLevel: 'h1', lead: search, ...(browse ? { browseLabel: browse.label, browseLink: pageLink(browse.page), noResultsMessage: browse.advice ?? '' } : {}) })
-  ]),
+    b.place('site.search', { heading: 'Search this site', headingLevel: 'h1', lead, ...(browse ? { browseLabel: browse.label, browseLink: pageLink(browse.page), noResultsMessage: browse.advice ?? '' } : {}) })
+  ]);
+
+/** The search and privacy pages stay out of the main menu. */
+export const visitorPages = ({ search, purpose, email, browse }: { search: string; purpose: string; email: string; browse?: Browse }) => [
+  searchPage(search, browse),
   kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'How we use the details you send.', inMenu: false }, (b) => [
     intro(b, { lead: 'What happens to the details you send us, in plain words.' }),
     b.place('content.text', {

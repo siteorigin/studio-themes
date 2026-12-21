@@ -43,6 +43,10 @@ visual prescriptions. D10 and the functional decisions still apply.
 | D23 | Use boxes for Foldwell’s quote fields. Put each instruction with its question and show how to reach the printer before the fields. | Get a quote, round 10. |
 | D24 | Put the field under the search heading, keep the default label for screen readers and group the count with the results. | Foldwell Search, round 13. |
 
+## Round 14 — Foldwell Privacy, 21 December 2026
+
+Andrew chose prompts under real headings so site owners can describe their own practices before publishing. The examples cover the quote form and print files. The workshop email stays on its own line.
+
 ## Round 13 — Foldwell Search, 20 December 2026
 
 Andrew wanted an empty field without a suggested query. The clear button uses the header search icon’s heavier stroke on hover and keeps its background clear. The 45 rem column holds the field and results. Each title gets a 2 px underline on hover. A short description or matching passage keeps form labels out of the summaries. With no matches, visitors can browse the services instead.
