@@ -113,3 +113,35 @@ repeat within a page.
   its captions say, a row beside a picture becomes a ruled entry.
 - Example words are a real business's, never instructions to the author, except where only the author can have them (a
   client's own words, a client's name).
+
+## What an owner can change
+
+Reviewed in December 2026 (#286, after #282's Supporting block): all 69 components, by family, and one edit in each kit.
+
+- **An opening and its facts.** On Business Home, Key facts goes into the hero's Supporting block, the photograph becomes
+  a portrait, changes side and is taken out, and the theme is switched to the fixture and back. The block stays under the
+  action, in the words' column, with the same room above it, and no other section moves
+  (`tests/foundation-hero-slot.test.ts`). A new picture keeps the hero's Picture layout: a portrait in a panorama is
+  cropped until the owner chooses Inset portrait or Original proportions. Set the block's Heading level to 2 under a page
+  title.
+- **A hero inside a column.** The split follows the screen's width, not the column's, so beside a picture in half a
+  desktop page its words are left about 200px. Full-width panorama stacks there and reads well: the Picture layout
+  setting says so.
+- **What the kits repeat.** Studio's evenings are typed in the event list and again as the form's choices and the visit
+  hours; an owner who moves one changes all three. A form choice keeps the value it is sent as when it is renamed, so a
+  moved evening is a new choice, not a renamed one. Business's $350 visit stands on Home, First visit and the facts
+  block's sample. A journal entry's date alone brings it to the front of Home, the archive and About.
+
+## Make it my own
+
+What each section declares (`rebuildReview`), read against the pinned Studio's `docs/themes.md`:
+
+- **Offered, 24:** the openings (`hero.centered`, `hero.split`, `hero.screenshot`), the features, `content.media`,
+  `content.steps`, `content.roles`, `content.text`, `content.summary`, `tabs.showcase`, `stats.row`,
+  `testimonials.grid`, `team.grid`, `pricing.plans`, `pricing.toggle`, `data.table`, `media.carousel`, `media.map`,
+  `media.embed`, `cta.banner`, `layout.section` and `layout.split`.
+- **Kept in code, 14:** `intro.page`, `logos.strip`, `content.steps-media`, `content.schedule`, `content.events`,
+  `pricing.compare`, `pricing.menu`, `faq.list`, `media.gallery`, `media.compare`, `media.guide`, `contact.details`,
+  `contact.visit` and `site.search`, each with what would be lost in its own `component.json`. Studio writes search
+  engines' data from Foundation's `faq.list` and `contact.details` alone, so for these two it is a real loss.
+- **Never offered by Studio, 31:** the shell, lists of pages and posts, players, the form, blocks and store sections.

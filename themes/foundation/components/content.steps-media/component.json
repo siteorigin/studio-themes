@@ -643,5 +643,9 @@
 				"steps.link"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "adff39d119421407716d3be251bda8582253d58481484e06a3660c7eea26fe2c",
+		"refused": "shares one picture area once every step has a picture, and keeps the step just opened in view, which a design of your own can’t reproduce."
 	}
 }

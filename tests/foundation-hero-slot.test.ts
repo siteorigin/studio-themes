@@ -16,6 +16,7 @@ import { join } from 'node:path';
 import type { Browser } from 'playwright';
 import type { InstanceNode, ProjectState } from '@shared/types';
 import type { ThemePack } from '@catalogue/pack';
+import { examplesFor } from '@agent/examples';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
 import { applyOperations } from '@pipeline/apply';
@@ -547,6 +548,28 @@ describe('an owner’s facts on Business Home while its hero changes', () => {
     } finally {
       rendered.dispose();
     }
+  });
+
+  it('gives the assistant an example of each, which together make a hero with its facts', () => {
+    const state = createStarterState('business', 'Millbrook Interiors', false, 'foundation');
+    const owner = { kind: 'page' as const, id: state.site.homePageId };
+    const example = (componentId: string, id: string) => {
+      const found = examplesFor(state, componentId).find((e) => e.id === id);
+      expect(found, id).toBeDefined();
+      return found!;
+    };
+    const opening = example('hero.split', 'hero-split-studio');
+    const hours = example('block.facts', 'block-facts-hours');
+    const placed = applyOperations(state, [{ type: 'node.insert', owner, componentId: 'hero.split', props: opening.props, variants: opening.variants } as never]);
+    const heroId = placed.results[0].nodeId as string;
+    const filled = applyOperations(placed.state, [
+      { type: 'node.insert', owner, parentId: heroId, slot: SLOT, componentId: 'block.facts', props: { ...hours.props, headingLevel: 'h2' } } as never
+    ]).state;
+    expect(validateState(filled).filter((d) => d.severity === 'error')).toEqual([]);
+    const markdown = documentMarkdown(filled, { kind: 'page', pageId: owner.id }, '/');
+    const at = [String(opening.props.heading), `[${String(opening.props.primaryLabel)}]`, 'Opening hours', 'Saturday', '9am – 1pm'].map((w) => markdown.indexOf(w));
+    expect(at.every((i) => i >= 0)).toBe(true);
+    expect(at).toEqual([...at].sort((x, y) => x - y));
   });
 
   it('styles a linked fact as the others', async () => {

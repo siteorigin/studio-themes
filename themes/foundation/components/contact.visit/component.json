@@ -465,5 +465,9 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "2e9e6fb597237750009be57c3039b9dc3c66597ed083af9f97dfb6d881a17741",
+		"refused": "moves the address beside the opening hours once its Location slot is filled, which a design of your own can’t do."
+	}
 }

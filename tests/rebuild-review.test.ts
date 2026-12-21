@@ -36,6 +36,19 @@ vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
  * verdict. The other themes join as each is read (#285); until then Studio offers none of their sections.
  */
 const VERDICTS: Record<string, { offered: string[]; refused: string[] }> = {
+  foundation: {
+    offered: [
+      'hero.centered', 'hero.split', 'hero.screenshot', 'features.grid', 'features.bento', 'content.media',
+      'features.alternating', 'tabs.showcase', 'content.steps', 'content.roles', 'content.text',
+      'content.summary', 'stats.row', 'testimonials.grid', 'team.grid', 'pricing.plans', 'pricing.toggle',
+      'data.table', 'media.carousel', 'media.map', 'media.embed', 'cta.banner', 'layout.section', 'layout.split'
+    ],
+    refused: [
+      'intro.page', 'logos.strip', 'content.steps-media', 'content.schedule', 'content.events', 'pricing.compare',
+      'pricing.menu', 'faq.list', 'media.gallery', 'media.compare', 'media.guide', 'contact.details',
+      'contact.visit', 'site.search'
+    ]
+  },
   octavo: {
     offered: [
       'hero.centered', 'hero.screenshot', 'features.grid', 'tabs.showcase', 'stats.row', 'pricing.plans',

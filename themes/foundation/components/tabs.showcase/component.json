@@ -808,5 +808,8 @@
 				"tabs.actionLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "22c5e469f30fd2523807e1fdae1c7fe5b95efa7626cb94e882fcbe85ac7e9d6b"
 	}
 }
