@@ -183,12 +183,15 @@ describe("Pavilion's Charity kit", () => {
     /** The visit details: each row's label and words, in order. */
     const facts = (html: string) => [...html.matchAll(/<dt[^>]*>\{(.*?)\}<\/dt>\s*<dd[^>]*>\{(.*?)\}<\/dd>/g)].map((m) => [m[1], m[2]]);
     const AUDIENCE = '"Who it is for"';
+    /** A programme's day as its choice words it. */
+    const days = (programmes.settings.fields!.day as { options: Array<{ value: string; label: string }> }).options;
+    const dayOf = (e: { values?: Record<string, unknown> }) => days.find((d) => d.value === e.values!.day)!.label;
 
     // Every programme leads with its own field, and no practical row says it again.
     const before = generateProject(s);
     for (const e of entries) {
       const html = page(s, before, e.id);
-      expect(facts(html).slice(0, 3), e.title).toEqual([[AUDIENCE, JSON.stringify(e.values!.audience)], ['"Where"', JSON.stringify(e.values!.location)], ['"When"', JSON.stringify(e.values!.schedule)]]);
+      expect(facts(html).slice(0, 4), e.title).toEqual([[AUDIENCE, JSON.stringify(e.values!.audience)], ['"Where"', JSON.stringify(e.values!.location)], ['"Day"', JSON.stringify(dayOf(e))], ['"Time"', JSON.stringify(e.values!.time)]]);
       expect(html.split(AUDIENCE).length - 1, e.title).toBe(1);
     }
 
@@ -198,17 +201,17 @@ describe("Pavilion's Charity kit", () => {
     expect(facts(page(changed, after, garden.id))[0]).toEqual([AUDIENCE, '"Families with children under ten"']);
     expect(String(after.get('src/routes/programmes/+page.svelte'))).toContain('Families with children under ten');
 
-    // With no practical rows, the programme's own fields still stand alone; with none of them, the details are left out.
+    // With no practical rows, the programme's own fields still stand alone; one with no fixed day says only that.
     const alone = applyOperations(changed, [{ type: 'entry.update', collectionId: programmes.settings.id, entryId: garden.id, values: { practical: [] } }]).state;
     const aloneHtml = page(alone, generateProject(alone), garden.id);
-    expect(facts(aloneHtml).map(([label]) => label)).toEqual([AUDIENCE, '"Where"', '"When"', '{$item: "label"}'].slice(0, facts(aloneHtml).length));
+    expect(facts(aloneHtml).map(([label]) => label).slice(0, 4)).toEqual([AUDIENCE, '"Where"', '"Day"', '"Time"']);
     expect(facts(aloneHtml)[0]).toEqual([AUDIENCE, '"Families with children under ten"']);
     expect(aloneHtml.split(AUDIENCE).length - 1).toBe(1);
-    const none = applyOperations(alone, [{ type: 'entry.update', collectionId: programmes.settings.id, entryId: garden.id, values: { audience: '', location: '', schedule: '' } }]).state;
+    const none = applyOperations(alone, [{ type: 'entry.update', collectionId: programmes.settings.id, entryId: garden.id, values: { audience: '', location: '', day: 'none', time: '' } }]).state;
     expect(errors(none)).toEqual([]);
     const noneHtml = page(none, generateProject(none), garden.id);
     expect(noneHtml).not.toContain(AUDIENCE);
-    expect(noneHtml).not.toContain('<dl');
+    expect(facts(noneHtml)).toEqual([['"Day"', '"By arrangement"']]);
   });
 
   it('leaves a route title its placement hides out of the Markdown copy, with or without the section’s heading', () => {
@@ -268,12 +271,14 @@ const words = (markup: string) => markup.replace(/<[^>]+>/g, ' ').replace(/\u206
 describe('one edit in each of Pavilion’s kits, saved and opened again', () => {
   it('Charity: a programme that moves says its new place and time, and a role its new hours, wherever each is shown', () => {
     const s = createStarterState('charity', 'Open Hands Initiative', false, 'pavilion');
-    const { location, schedule } = entryOf(s, 'Programmes', 'Repair workshop').values as Record<string, string>;
+    const { location, time } = entryOf(s, 'Programmes', 'Repair workshop').values as Record<string, string>;
     const role = Object.values(s.collections).flatMap((c) => Object.values(c.entries).map((e) => ({ c, e }))).find(({ e }) => e.values?.commitment === 'One Saturday morning a month, 09:30 to 13:30')!;
     const own = '/programmes/repair-workshop/';
     expect(saying(copies(s), location)).toContain(own);
-    expect(saying(copies(s), schedule)).toContain(own);
-    const now = { location: 'The Old Library, 3 Mill Street', schedule: 'Tuesdays, 17:00 to 19:00' };
+    // Home's opening, Visit and its own page show its day and time, each from the programme.
+    const routes = ['/', own, '/visit/'];
+    for (const words of ['Thursdays', time]) expect(saying(copies(s), words).filter((route) => routes.includes(route))).toEqual(routes);
+    const now = { location: 'The Old Library, 3 Mill Street', day: 'tuesday', time: '17:00 to 19:00' };
     const after = edit(s, [
       setValues(s, 'Programmes', 'Repair workshop', now),
       { type: 'entry.update', collectionId: role.c.settings.id, entryId: role.e.id, values: { commitment: 'One Sunday afternoon a month, 13:00 to 16:00' } }
@@ -282,10 +287,16 @@ describe('one edit in each of Pavilion’s kits, saved and opened again', () => 
     const md = copies(after);
     // Its card among the programmes and its own page say both, and nothing else on its page says when or where it was.
     const card = rowOf(String(generateProject(after).get('src/routes/programmes/+page.svelte')), entryOf(after, 'Programmes', 'Repair workshop').id, 'Repair workshop');
-    for (const words of Object.values(now)) {
+    for (const words of [now.location, 'Tuesdays', now.time]) {
       expect(card).toContain(JSON.stringify(words));
       expect(saying(md, words)).toContain(own);
     }
+    for (const words of ['Tuesdays', now.time]) expect(saying(md, words)).toEqual(routes);
+    // Visit marks the new day as the one that is on today.
+    expect(rowOf(String(generateProject(after).get('src/routes/visit/+page.svelte')), entryOf(after, 'Programmes', 'Repair workshop').id, 'Repair workshop')).toContain('"weekday":"tuesday"');
+    // Home's week keeps its own words, as the owner's own copy does: the one place left to change.
+    expect(saying(md, 'Thursdays')).toEqual(['/']);
+    expect(saying(md, time)).toEqual(['/']);
     expect(md.get(own)).not.toMatch(/Thursday|18:00|20:30|workshop room|the hall/);
     // No other entry or page repeats the old place, the volunteer role that serves the workshop included.
     expect(saying(md, location)).toEqual([]);
@@ -309,6 +320,7 @@ describe('one edit in each of Pavilion’s kits, saved and opened again', () => 
     // Its page says no other hour, its summary included. Home's week lists gatherings and groups together, so it is that
     // page's own copy: the one place left to change. (The shared supper is another event, at 6:30 on its own evening.)
     expect([...copies(after)].filter(([, text]) => /6:30/.test(text)).map(([route]) => route)).toEqual(['/', '/events/shared-supper/']);
+    expect(copies(after).get('/gatherings/midweek-shared-meal/')).not.toMatch(/6:30|8:00/);
     // The door is the one drawn from the collection, and still leads to the gathering.
     expect(copies(after).get('/gatherings/')).toContain('](./gatherings/midweek-shared-meal/)');
   });
@@ -377,6 +389,7 @@ describe('one edit in each of Pavilion’s kits, saved and opened again', () => 
     const speaker = /\]\(\.(\/speakers\/[a-z-]+\/)\)/.exec(copies(after).get(entryRoute(sessionsOf(after), sessionsOf(after).entries[first.id])!)!)![1];
     for (const route of [...track.map((e) => entryRoute(sessionsOf(after), e)!), speaker]) {
       const page = String(files.get(entryFile(route)));
+      expect(rowOf(page, first.id, first.title), route).toContain(OTHER_ROOM[String(first.values!.room)]);
       expect(page, route).toContain('8:40 AM');
       expect(page, route).not.toContain(` at ${formatted(String(first.values!.start).slice(11, 16))}`);
     }

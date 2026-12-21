@@ -99,13 +99,14 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
     two would count as two page titles, so the second part is read as the words after it.
   - Pavilion's sections whose rows are all unusable leave the page, or their list, before their words leave the copy:
     `stats.row`, `media.gallery`, `media.carousel`, `logos.strip`, `content.pages` and `contact.hours` keep a heading,
-    and `hero.credential`, `block.download` and `content.checklist` the label or hint of their list. `tabs.showcase` is
-    read by its first tab, a blank one included. `content.pages` keeps the descriptions its Titles layout hides, and
-    `blog.posts` the summaries its Featured first layout leaves out beside the lead. `content.worked` keeps an answer
-    whose question was cleared.
-  - Where a part appears twice on Pavilion's page, its ID is on one of the two: a price for each period
-    (`pricing.toggle`), a step without its number (`content.worked`), an attribution (`testimonials.grid`) and a column
-    (`hero.split`). A part hidden there is still read at the other.
+    and `hero.credential`, `block.download` and `content.checklist` the label or hint of their list. `tabs.showcase`
+    is read by its first tab, a blank one included, whichever its Open tab setting starts on. `content.pages` keeps
+    the descriptions its Titles layout hides, and `blog.posts` the summaries its Featured first layout leaves out
+    beside the lead. `content.worked` keeps an answer whose question was cleared.
+  - Where Pavilion's page uses a part for more than one thing, its ID is on one of them: a price for each period
+    (`pricing.toggle`), a step with and without its number (`content.worked`), an attribution under either size of
+    quotation (`testimonials.grid`) and the columns whose contents a layout trades (`hero.split`). Hidden, its other use
+    is still read.
 - **A form's choices from a collection.** A site kit can connect a list to a collection (`listSources`), but not a form
   question's choices: the pinned [theme content reader](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/theme-content.ts#L246)
   drops `choiceSources` ([siteorigin/studio#7041](https://github.com/siteorigin/studio/issues/7041)). Gather Catering's
@@ -113,10 +114,13 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   volunteer roles, and an owner connects the question in Studio.
 - **One detail of an entry outside a list.** On an ordinary page a whole list connects to a collection (`listSources`).
   One word, line or cell can't, so a time an opening, a notice, a banner or the footer repeats is the page's own copy.
-  Pavilion's Charity and Community kits write their weekly times into Home's opening and week, Get involved, Visit, the
-  notice and the footer as well as into each programme and gathering, and an owner who moves one changes them all.
-  Community's week also lists gatherings and groups together, which are two collections, and a list connects to one.
-  Leave a time out of a page's own copy where a link to the entry will do, and connect every list that can be.
+  Pavilion's Charity and Community kits type their weekly times on Home alone: Community's opening names its gathering's
+  day, and each kit's week is typed too (Community's lists gatherings and groups together, which are two collections, and
+  a list connects to one). An owner who moves one changes Home as well. Leave a time out of a page's own copy where a
+  link to the entry will do, and connect every list that can be.
+- **A connected list in the order of the week.** A list sorts a choice by the letters of its value, so a list connected
+  to weekly entries can't follow their weekdays. Pavilion's Charity orders Visit's session times by title, which is the
+  week's order as the kit has it, and an owner who moves a programme may want another.
 - **A term by its ID.** A condition compares a category's name, not its ID. Renaming a track in Pavilion's Conference
   leaves out its sessions' "More on" lists until the condition is given the new name.
 - **Structured data for a theme's FAQ and contact details.** Studio tells search engines a page's questions and answers,

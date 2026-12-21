@@ -824,7 +824,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
             facts: [
             { label: 'Phone', value: PHONE, link: tel(PHONE_LINK) },
             { label: 'Email', value: EMAIL, link: email(EMAIL) },
-            { label: 'Sundays', value: '10:30 to 11:45 am' }
+            { label: 'Gatherings', value: 'Days and times', link: pageLink('gatherings') }
             ],
             note: '',
             image: sampleImage('community-faith-pair')
@@ -905,7 +905,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
         contactHeading: 'Visit and contact',
         contact: [
           { term: 'Where', label: ADDRESS, link: pageLink('visit') },
-          { term: 'Gathering', label: 'Sundays, 10:30 to 11:45 am', link: pageLink('gatherings') },
+          { term: 'Gatherings', label: 'Days and times', link: pageLink('gatherings') },
           { term: 'Phone', label: PHONE, link: tel(PHONE_LINK) },
           { term: 'Email', label: EMAIL, link: email(EMAIL) }
         ],

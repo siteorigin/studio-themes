@@ -33,8 +33,8 @@ function neighbours(b: ContentBuilder, labels: { newer: string; older: string })
 
 /**
  * Visit details in a loose column beside the account of the session. Either can stand alone. Who it is for, where it
- * meets and when lead, each read from the programme's own field (the ones its index shows), so changing one once changes both
- * pages; the rest are the programme's practical rows.
+ * meets, its day and its time lead, each read from the programme's own field (the ones its index shows), so changing
+ * one once changes both pages; the rest are the programme's practical rows.
  */
 function programmeVisit(b: ContentBuilder): string {
   const own = (id: string, label: string, field: string) =>
@@ -44,7 +44,8 @@ function programmeVisit(b: ContentBuilder): string {
     ]);
   const audience = own('audience', 'Who it is for', 'field.audience');
   const where = own('where', 'Where', 'field.location');
-  const when = own('when', 'When', 'field.schedule');
+  const day = own('day', 'Day', 'field.day');
+  const time = own('time', 'Time', 'field.time');
   const detail = b.el('detail', 'div', { name: 'Visit detail', when: { $item: 'value' }, styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
     b.text('label', 'dt', { $item: 'label' }, { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
     b.text('value', 'dd', { $item: 'value' }, { name: 'Detail', styles: { textStyle: tok('text.h3'), customCss: 'font-variant-numeric: tabular-nums; white-space: pre-line; text-wrap: pretty' } })
@@ -59,7 +60,7 @@ function programmeVisit(b: ContentBuilder): string {
       b.el('facts', 'dl', { name: 'Visit details', collapseEmpty: true, styles: {
         base: { layout: 'stack', gap: tok('space.lg'), maxWidth: tok('container.reading'), customCss: 'flex: 5 1 0; min-width: 0' },
         phone: { customCss: 'flex: auto' }
-      } }, [audience, where, when, details]),
+      } }, [audience, where, day, time, details]),
       b.el('account', 'div', { name: 'About the session', when: { $entry: 'body' } as never, styles: {
         base: { textStyle: tok('text.lead'), customCss: 'flex: 7 1 0; min-width: 0; max-width: 29em' },
         phone: { customCss: 'flex: auto' }
@@ -296,7 +297,7 @@ export const CHARITY_PROGRAMMES_INDEX_LAYOUT = collectionLayout(
   },
   (b) => {
     const intro = lead(b, 'Each programme is open, local and run by volunteers. Choose one to see what a session is like and how to take part.');
-    const list = entries(b, card(b, 'programme-card', { ratio: '3/2', moreLabel: 'View the programme', facts: ['field.schedule', 'field.audience', 'field.location'] }), 3, 'Programmes');
+    const list = entries(b, card(b, 'programme-card', { ratio: '3/2', moreLabel: 'View the programme', facts: ['field.day', 'field.time', 'field.audience', 'field.location'] }), 3, 'Programmes');
     const close = b.place(
       'cta.banner',
       { eyebrow: '', heading: 'Want to help one of them run?', lead: 'Every programme depends on volunteers. See the roles and how volunteering starts.', primaryLabel: 'Get involved', primaryLink: pageLink('get-involved') },

@@ -287,7 +287,7 @@ const ACCEPTED: Record<string, string | { why: string; when: When }> = {
   ...whenSet('pavilion / hero.credential', 'the page keeps the sessions that name this speaker, which an outline can’t match (docs/studio-gaps.md): it leaves them out rather than list every session', (set) => has(set.speakerSlug), [
     'talksLabel: the page shows it, the outline does not'
   ]),
-  ...whenSet('pavilion / hero.credential', 'the page keeps the sessions that name this speaker, which an outline can’t match (docs/studio-gaps.md): it leaves them out rather than list every session', (set, keys) => has(set.speakerSlug) && onRows('talks', (t) => JSON.stringify(t.speakers ?? '').includes(`/${String(set.speakerSlug).trim()}`))(set, keys), [
+  ...whenSet('pavilion / hero.credential', 'the page keeps the sessions that name this speaker, which an outline can’t match (docs/studio-gaps.md): it leaves them out rather than list every session', (set, keys) => has(set.speakerSlug) && onRows('talks', (t) => new RegExp(`/${String(set.speakerSlug).trim()}/?["?#]`).test(JSON.stringify(t.speakers ?? '')))(set, keys), [
     'talks.title: the page shows it, the outline does not',
     'talks.when: the page shows it, the outline does not',
     'talks.room: the page shows it, the outline does not'
