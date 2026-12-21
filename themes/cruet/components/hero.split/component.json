@@ -359,6 +359,35 @@
 									}
 								},
 								{
+									"kind": "element",
+									"id": "dish",
+									"tag": "p",
+									"when": {
+										"$prop": "dishName"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-dish-name",
+											"tag": "span",
+											"text": {
+												"$prop": "dishName"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-dish-price",
+											"tag": "span",
+											"text": {
+												"$prop": "dishPrice"
+											},
+											"when": {
+												"$prop": "dishPrice"
+											}
+										}
+									]
+								},
+								{
 									"kind": "text",
 									"id": "lead",
 									"tag": "p",

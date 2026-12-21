@@ -328,57 +328,71 @@
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
+									"kind": "element",
+									"id": "headingColumn",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										}
+									]
 								},
 								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
-								}
-							]
-						},
-						{
-							"kind": "element",
-							"id": "md-stripLink",
-							"tag": "div",
-							"when": {
-								"$prop": "link"
-							},
-							"children": [
-								{
-									"kind": "link",
-									"id": "stripLink",
-									"link": {
-										"$prop": "link"
-									},
-									"label": {
-										"$prop": "linkLabel"
-									},
-									"appearance": "text",
-									"when": {
-										"$prop": "linkLabel"
-									}
+									"kind": "element",
+									"id": "aside",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-stripLink",
+											"tag": "div",
+											"when": {
+												"$prop": "link"
+											},
+											"children": [
+												{
+													"kind": "link",
+													"id": "stripLink",
+													"link": {
+														"$prop": "link"
+													},
+													"label": {
+														"$prop": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$prop": "linkLabel"
+													}
+												}
+											]
+										}
+									]
 								}
 							]
 						},
@@ -436,7 +450,7 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "item",
+											"id": "md-stop",
 											"tag": "li",
 											"children": [
 												{
@@ -475,58 +489,65 @@
 													]
 												},
 												{
-													"kind": "text",
-													"id": "time",
-													"tag": "p",
-													"text": {
-														"$item": "time"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "title",
-													"tag": "p",
-													"text": {
-														"$item": "title"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "details",
-													"tag": "p",
-													"text": {
-														"$item": "details"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "place",
-													"tag": "p",
-													"text": {
-														"$item": "place"
-													}
-												},
-												{
 													"kind": "element",
-													"id": "md-directions",
+													"id": "item",
 													"tag": "div",
-													"when": {
-														"$item": "actionLink"
-													},
 													"children": [
 														{
-															"kind": "link",
-															"id": "directions",
-															"link": {
+															"kind": "text",
+															"id": "time",
+															"tag": "p",
+															"text": {
+																"$item": "time"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "title",
+															"tag": "p",
+															"text": {
+																"$item": "title"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "details",
+															"tag": "p",
+															"text": {
+																"$item": "details"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "place",
+															"tag": "p",
+															"text": {
+																"$item": "place"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-directions",
+															"tag": "div",
+															"when": {
 																"$item": "actionLink"
 															},
-															"label": {
-																"$item": "actionLabel"
-															},
-															"appearance": "text",
-															"when": {
-																"$item": "actionLabel"
-															}
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "directions",
+																	"link": {
+																		"$item": "actionLink"
+																	},
+																	"label": {
+																		"$item": "actionLabel"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "actionLabel"
+																	}
+																}
+															]
 														}
 													]
 												}

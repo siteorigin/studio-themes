@@ -379,140 +379,252 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-plans",
-							"list": "plans",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "plan",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-plans",
+									"list": "plans",
 									"children": [
 										{
-											"kind": "text",
-											"id": "md-name",
-											"tag": "h3",
-											"text": {
-												"$item": "name"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "md-badge",
-											"tag": "span",
-											"text": {
-												"$item": "badge"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-description",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
-										},
-										{
 											"kind": "element",
-											"id": "md-monthly",
-											"tag": "p",
+											"id": "plan",
+											"tag": "li",
 											"children": [
 												{
+													"kind": "element",
+													"id": "name",
+													"tag": "div",
+													"when": {
+														"$item": "name"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-name",
+															"tag": "h3",
+															"text": {
+																"$item": "name"
+															},
+															"when": {
+																"$prop": "heading"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "md-name-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
+												},
+												{
 													"kind": "text",
-													"id": "md-monthly-price",
+													"id": "badge",
 													"tag": "span",
 													"text": {
-														"$item": "monthlyPrice"
+														"$item": "badge"
 													}
 												},
 												{
 													"kind": "text",
-													"id": "md-monthly-note",
-													"tag": "span",
+													"id": "description",
+													"tag": "p",
 													"text": {
-														"$item": "monthlyNote"
-													}
-												}
-											]
-										},
-										{
-											"kind": "element",
-											"id": "md-annual",
-											"tag": "p",
-											"children": [
-												{
-													"kind": "text",
-													"id": "md-annual-price",
-													"tag": "span",
-													"text": {
-														"$item": "annualPrice"
+														"$item": "description"
 													}
 												},
 												{
-													"kind": "text",
-													"id": "md-annual-note",
-													"tag": "span",
+													"kind": "element",
+													"id": "md-monthly",
+													"tag": "p",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-monthly-price",
+															"tag": "span",
+															"text": {
+																"$item": "monthlyPrice"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-monthly-note",
+															"tag": "span",
+															"text": {
+																"$item": "monthlyNote"
+															},
+															"when": {
+																"$item": "monthlyPrice"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-monthly-name",
+															"tag": "span",
+															"when": {
+																"$item": "monthlyPrice"
+															},
+															"unless": {
+																"$item": "monthlyNote"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-monthly-label",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "monthlyLabel"
+																	},
+																	"when": {
+																		"$prop": "monthlyLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-monthly-label-default",
+																	"tag": "span",
+																	"text": "Per guest",
+																	"unless": {
+																		"$prop": "monthlyLabel"
+																	}
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "md-annual",
+													"tag": "p",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-annual-price",
+															"tag": "span",
+															"text": {
+																"$item": "annualPrice"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-annual-note",
+															"tag": "span",
+															"text": {
+																"$item": "annualNote"
+															},
+															"when": {
+																"$item": "annualPrice"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-annual-name",
+															"tag": "span",
+															"when": {
+																"$item": "annualPrice"
+															},
+															"unless": {
+																"$item": "annualNote"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-annual-label",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "annualLabel"
+																	},
+																	"when": {
+																		"$prop": "annualLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-annual-label-default",
+																	"tag": "span",
+																	"text": "For 20 guests",
+																	"unless": {
+																		"$prop": "annualLabel"
+																	}
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "rich",
+													"id": "features",
 													"text": {
-														"$item": "annualNote"
+														"$item": "features"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$item": "actionLink"
+													},
+													"label": {
+														"$item": "actionLabel"
+													},
+													"appearance": "secondary",
+													"when": {
+														"$item": "actionLabel"
 													}
 												}
 											]
-										},
-										{
-											"kind": "rich",
-											"id": "md-features",
-											"text": {
-												"$item": "features"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$item": "actionLink"
-											},
-											"label": {
-												"$item": "actionLabel"
-											},
-											"appearance": "secondary",
-											"when": {
-												"$item": "actionLabel"
-											}
 										}
 									]
 								}

@@ -260,29 +260,29 @@
 											"when": {
 												"$prop": "heading"
 											}
+										},
+										{
+											"kind": "rich",
+											"id": "body",
+											"text": {
+												"$prop": "body"
+											}
 										}
 									]
-								},
-								{
-									"kind": "rich",
-									"id": "body",
-									"text": {
-										"$prop": "body"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "note",
-									"tag": "p",
-									"text": {
-										"$prop": "note"
-									}
 								},
 								{
 									"kind": "element",
 									"id": "detail",
 									"tag": "div",
 									"children": [
+										{
+											"kind": "text",
+											"id": "note",
+											"tag": "p",
+											"text": {
+												"$prop": "note"
+											}
+										},
 										{
 											"kind": "element",
 											"id": "points",

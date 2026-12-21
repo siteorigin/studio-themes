@@ -133,29 +133,42 @@
 													"tag": "li",
 													"children": [
 														{
-															"kind": "link",
-															"id": "title-link",
+															"kind": "element",
+															"id": "title",
+															"tag": "div",
+															"when": {
+																"$item": "title"
+															},
 															"link": {
 																"$item": "link"
 															},
-															"label": {
-																"$item": "title"
-															},
-															"appearance": "plain",
-															"when": {
-																"$item": "link"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "title",
-															"tag": "h3",
-															"text": {
-																"$item": "title"
-															},
-															"unless": {
-																"$item": "link"
-															}
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-title",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-title-untitled",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",

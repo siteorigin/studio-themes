@@ -257,6 +257,9 @@
 													"kind": "element",
 													"id": "name",
 													"tag": "div",
+													"link": {
+														"$item": "link"
+													},
 													"children": [
 														{
 															"kind": "text",
@@ -265,25 +268,23 @@
 															"text": {
 																"$item": "name"
 															},
-															"unless": {
-																"$item": "link"
+															"when": {
+																"$prop": "heading"
 															},
 															"itemHeading": true
 														},
 														{
-															"kind": "link",
-															"id": "md-name-link",
-															"link": {
-																"$item": "link"
+															"kind": "text",
+															"id": "md-name-untitled",
+															"tag": {
+																"$prop": "headingLevel"
 															},
-															"label": {
+															"text": {
 																"$item": "name"
 															},
-															"appearance": "plain",
-															"when": {
-																"$item": "link"
-															},
-															"itemHeading": true
+															"unless": {
+																"$prop": "heading"
+															}
 														}
 													]
 												},

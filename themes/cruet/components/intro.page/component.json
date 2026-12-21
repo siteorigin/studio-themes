@@ -200,141 +200,155 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "facts",
-					"tag": "ul",
-					"when": {
-						"$prop": "facts"
-					},
-					"children": [
-						{
-							"kind": "repeat",
-							"id": "md-fact",
-							"list": "facts",
-							"children": [
-								{
-									"kind": "element",
-									"id": "fact",
-									"tag": "li",
-									"children": [
-										{
-											"kind": "text",
-											"id": "factLabel",
-											"tag": "p",
-											"text": {
-												"$item": "label"
-											},
-											"when": {
-												"$item": "label"
-											}
-										},
-										{
-											"kind": "element",
-											"tag": "p",
-											"id": "factText",
-											"children": [
-												{
-													"kind": "link",
-													"id": "md-linked",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "text"
-													},
-													"appearance": "plain",
-													"when": {
-														"$item": "link"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-plain",
-													"tag": "span",
-													"text": {
-														"$item": "text"
-													},
-													"unless": {
-														"$item": "link"
-													}
-												}
-											]
-										}
-									],
-									"when": {
-										"$item": "text"
-									}
-								}
-							]
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "links",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "jumps",
-							"tag": "ul",
+							"id": "content",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "repeat",
-									"id": "md-link",
-									"list": "links",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "links",
+									"tag": "div",
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-link-item",
+											"id": "jumps",
+											"tag": "ul",
+											"children": [
+												{
+													"kind": "repeat",
+													"id": "md-link",
+													"list": "links",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-link-item",
+															"tag": "li",
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "jump",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "linkLabel"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "link"
+																	}
+																}
+															],
+															"when": {
+																"$item": "linkLabel"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "facts",
+							"tag": "ul",
+							"when": {
+								"$prop": "facts"
+							},
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-fact",
+									"list": "facts",
+									"children": [
+										{
+											"kind": "element",
+											"id": "fact",
 											"tag": "li",
 											"children": [
 												{
-													"kind": "link",
-													"id": "jump",
-													"link": {
-														"$item": "link"
+													"kind": "text",
+													"id": "factLabel",
+													"tag": "p",
+													"text": {
+														"$item": "label"
 													},
-													"label": {
-														"$item": "linkLabel"
-													},
-													"appearance": "text",
 													"when": {
-														"$item": "link"
+														"$item": "label"
 													}
+												},
+												{
+													"kind": "element",
+													"tag": "p",
+													"id": "factText",
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-linked",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "text"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-plain",
+															"tag": "span",
+															"text": {
+																"$item": "text"
+															},
+															"unless": {
+																"$item": "link"
+															}
+														}
+													]
 												}
 											],
 											"when": {
-												"$item": "linkLabel"
+												"$item": "text"
 											}
 										}
 									]

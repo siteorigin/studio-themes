@@ -7,6 +7,7 @@ import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { PIECE_FIELD } from '../collections/serving-piece';
 import { SHELF_FIELD } from '../collections/event-type';
+import { connectChoices, connectItems, entryLink } from './connections';
 import { choices, faqs, field, footerLinks, intro, privacyNotice, visitorPages, visitorTools } from './shared';
 
 const PHONE = { phone: '+1 555 0163', phoneLink: { type: 'tel', target: '+15550163' } };
@@ -20,10 +21,10 @@ const FIELDS = {
 };
 
 /**
- * The four kinds of event, written once: the home page's comparison and the collection's entries both read these, so
- * the guest numbers, service and notice say the same thing in both places when the site is made. An entry's excerpt
- * is its summary alone: its numbers are its fields, which its page and the index show beside it. Each entry keeps a
- * short fixed address (its slug).
+ * The kinds of event, written once as the collection's entries. Home's comparison and the brief's first question
+ * are connected to the collection, so an owner who renames a type, changes its numbers or adds one changes all three.
+ * An entry's excerpt is its summary alone: its numbers are its fields, which its page and the index show beside it.
+ * Each entry keeps a short fixed address (its slug).
  */
 export const EVENT_TYPES = [
   {
@@ -79,6 +80,12 @@ export const EVENT_TYPES = [
     body: 'For a birthday or an anniversary, a chef and a server come to your kitchen, cook the courses and clear up. We ask about your kitchen first, since we cook in it.'
   }
 ];
+
+/** The entry's fixed ID, for links that hold when an owner changes its address. */
+const eventId = (slug: string) => `en_${slug.replace(/[^a-z0-9]/g, '')}`;
+
+/** Every type of event, in the order above: the newest entry first, as the collection's own index lists them. */
+const EVENT_ORDER = { collectionId: 'event-types', sort: [{ field: 'publishedAt', direction: 'desc' as const }] };
 
 /** The first sample menu, set in full on the home page and on the menus page. */
 const GARDEN_TABLE = [
@@ -218,24 +225,23 @@ export const CATERER_KIT: SiteKit = siteKit(
           image: sampleImage('feast-table', 'A table laid from edge to edge with roast vegetables, sliced lamb, peas, tomatoes and a plum tart, seen from above, two guests reaching in'),
           phoneImage: sampleImage('upright-table', 'A dark green table seen from above with a plum tart, peas, sliced lamb and tomatoes round its edges, two guests helping themselves')
         }, { variant: { tone: 'inverse', layout: 'banquet' } }),
-        // 2. The four kinds of event, a plate each in one stack: how many guests largest, then service and notice.
-        b.place('services.compare', {
+        // 2. The kinds of event, a plate each in one stack: how many guests largest, then service and notice.
+        connectItems(b, b.place('services.compare', {
           eyebrow: '',
-          heading: 'Four kinds of event',
+          heading: 'Events we cater for',
           lead: '',
           nameLabel: 'Event',
           labelOne: 'Guests',
           labelTwo: 'Service',
           labelThree: 'Notice',
-          // Kit content cannot name an entry's page (entries get their IDs when the site is made), so the comparison links
-          // to the collection's index under its rows, and an owner can link each name to its own page.
-          items: EVENT_TYPES.map((e) => ({ title: e.title, summary: e.summary, one: e.guests, two: e.service, three: e.notice })),
+          // The rows wait here while the list is connected to the collection: what the section shows if it is disconnected.
+          items: EVENT_TYPES.map((e) => ({ title: e.title, summary: e.summary, one: e.guests, two: e.service, three: e.notice, link: entryLink(eventId(e.slug)) })),
           note: 'The numbers are a guide. If yours sits outside them, ask and we’ll check what we can offer.',
           linkLabel: '',
           link: { type: 'none', target: '' },
           actionLabel: 'See each kind of event',
           actionLink: collectionLink('event-types')
-        }, { variant: { layout: 'stack', tone: 'muted' }, anchor: 'events' }),
+        }, { variant: { layout: 'stack', tone: 'muted' }, anchor: 'events' }), EVENT_ORDER, { title: 'title', summary: 'excerpt', link: 'entryLink', one: 'field.guests', two: 'field.service', three: 'field.notice' }),
         // 3. A sample menu, set in full, with the way to the other two.
         b.place('pricing.menu', {
           eyebrow: 'A sample menu',
@@ -376,12 +382,12 @@ export const CATERER_KIT: SiteKit = siteKit(
             { label: 'A reply', text: 'Within two working days', link: { type: 'none', target: '' } }
           ]
         }, { tone: 'brand', layout: 'centered' }),
-        b.place('contact.form', {
+        connectChoices(b, b.place('contact.form', {
           eyebrow: '',
           heading: 'The event brief',
           lead: 'We reply within two working days with questions and a first quote.',
           fields: [
-            field('Kind of event', 'event-type', 'select', { required: true, options: choices(...EVENT_TYPES.map((e) => e.title), 'Something else'), placeholder: 'Choose an event', group: 'The event' }),
+            field('Kind of event', 'event-type', 'select', { id: 'kind-of-event', required: true, options: choices(...EVENT_TYPES.map((e) => e.title), 'Something else'), placeholder: 'Choose an event', group: 'The event' }),
             field('Date', 'date', 'date', { required: true, minDate: 'today' }),
             field('Approximate number of guests', 'guests', 'number', { required: true, minNumber: '1' }),
             field('Where is it?', 'location', 'text', { required: true, placeholder: 'A venue name or a town' }),
@@ -399,7 +405,7 @@ export const CATERER_KIT: SiteKit = siteKit(
           privacyNotice: privacyNotice('We use this brief to check dates and prepare your quote.'),
           successMessage: 'We’ve received your brief. We’ll be in touch within two working days.',
           submitLabel: 'Send the brief'
-        }, { variant: { layout: 'brief' } })
+        }, { variant: { layout: 'brief' } }), 'kind-of-event', EVENT_ORDER, 'Something else')
       ]),
       ...visitorPages({
         search: 'Look up a menu, a way to serve it or the next step in planning your event.',
@@ -425,6 +431,7 @@ export const CATERER_KIT: SiteKit = siteKit(
         archiveLayout: 'event-types',
         inMenu: true,
         entries: EVENT_TYPES.map((e) => ({
+          entryId: eventId(e.slug),
           title: e.title,
           slug: e.slug,
           publishedAt: e.publishedAt,

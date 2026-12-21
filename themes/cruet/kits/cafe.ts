@@ -100,6 +100,8 @@ export const CAFE_KIT: SiteKit = siteKit(
           ...PHONE,
           primaryLabel: 'Order ahead',
           primaryLink: pageLink('orders'),
+          // The bag prints the address on its fold, with no heading over it.
+          addressHeading: '',
           address: '9 Cooper Street\nOld Market',
           addressNote: 'Beside the flower stall. Eight seats inside, a bench outside and no step at the door; first come, first served.',
           addressLabel: 'Directions, dogs and oat milk',
