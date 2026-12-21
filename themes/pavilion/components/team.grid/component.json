@@ -341,31 +341,87 @@
 											"tag": "div",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-name",
-													"tag": "h3",
-													"text": {
-														"$item": "name"
+													"kind": "element",
+													"id": "md-names",
+													"tag": "div",
+													"when": {
+														"$prop": "heading"
 													},
-													"unless": {
-														"$item": "link"
-													},
-													"itemHeading": true
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-name",
+															"tag": "h3",
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$item": "link"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "link",
+															"id": "md-name-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "name"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															},
+															"itemHeading": true
+														}
+													]
 												},
 												{
-													"kind": "link",
-													"id": "md-name-link",
-													"link": {
-														"$item": "link"
+													"kind": "element",
+													"id": "md-names-untitled",
+													"tag": "div",
+													"unless": {
+														"$prop": "heading"
 													},
-													"label": {
-														"$item": "name"
-													},
-													"appearance": "plain",
-													"when": {
-														"$item": "link"
-													},
-													"itemHeading": true
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-name-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-name-link-untitled",
+															"tag": "div",
+															"link": {
+																"$item": "link"
+															},
+															"when": {
+																"$item": "link"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-name-link-untitled-title",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "name"
+																	}
+																}
+															]
+														}
+													]
 												}
 											]
 										},

@@ -58,15 +58,16 @@ checked against it so no two are the same theme in different colours.
 You need git, Node 24 (what CI runs) and npm.
 
 ```sh
-git clone https://github.com/siteorigin/studio-themes.git builder-themes
-cd builder-themes
+git clone https://github.com/siteorigin/studio-themes.git
+cd studio-themes
 npm run setup
 npx playwright install chromium
 npm run build -- --only foundation
 ```
 
-Clone it into a `builder-themes` folder: Studio finds this checkout by that name beside its own, or through
-`SITEORIGIN_BUILDER_THEMES`. `npm run setup` checks out the Studio submodule (`studio/`) and installs dependencies; run it again after the submodule
+Keep the `studio-themes` folder name: Studio finds this checkout by that name beside its own, or through
+`SITEORIGIN_BUILDER_THEMES`. It no longer looks for a `builder-themes` folder: rename one, or set that variable.
+`npm run setup` checks out the Studio submodule (`studio/`) and installs dependencies; run it again after the submodule
 moves. A checkout from before the submodule moved from `builder/` to `studio/` keeps the old folder untracked after
 the pull: once nothing of yours is in it, delete it (`rm -rf builder`), or release preflight finds the tree unclean.
 Playwright's Chromium draws the thumbnails and review captures. The build writes Foundation's release to

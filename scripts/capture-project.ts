@@ -244,9 +244,9 @@ const NO_STYLES = '\0no-styles';
 const APP: Record<string, string> = {
   '$app/paths': "export const resolve = (p) => p; export const asset = (p) => '/' + p; export const base = '';",
   '$app/state':
-    "const at = () => globalThis.__soCapturePage ?? { route: '/', url: 'https://site.test/' }; export const page = { get route() { return { id: at().route }; }, get url() { return new URL(at().url); }, params: {}, data: {}, status: 200, error: null, form: null, state: {} }; export const navigating = { from: null, to: null, type: null };",
+    "const at = () => globalThis.__soCapturePage ?? { route: '/', url: 'https://site.test/' }; export const page = { get route() { return { id: at().route }; }, get url() { return new URL(at().url); }, params: {}, data: {}, status: 200, error: null, form: null, state: {} }; export const navigating = { from: null, to: null, type: null }; export const updated = { current: false, check: async () => false };",
   '$app/navigation':
-    'const none = () => {}; export const afterNavigate = none; export const beforeNavigate = none; export const onNavigate = none; export const snapshot = none; export const replaceState = none; export const goto = async () => {}; export const invalidate = async () => {};',
+    'const none = () => {}; export const afterNavigate = none; export const beforeNavigate = none; export const onNavigate = none; export const snapshot = none; export const replaceState = none; export const pushState = none; export const goto = async () => {}; export const invalidate = async () => {}; export const invalidateAll = async () => {};',
   '$app/env': 'export const browser = false; export const dev = false; export const building = false; export const version = "capture";',
   '$app/environment': 'export const browser = false; export const dev = false; export const building = false; export const version = "capture";'
 };

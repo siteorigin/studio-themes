@@ -59,7 +59,7 @@ themes, then those in progress. This repository's build, scripts and tests use i
   (`@generator/*`), and the pack build, preview and loader code
   (`@builder/main/packs/*`, `@builder-scripts/packs/previews`). A release built here is validated by the same
   `loadPackDir` the app runs, so if it builds here it loads there.
-- Studio finds this checkout through `SITEORIGIN_BUILDER_THEMES`, or a `builder-themes` folder beside its own,
+- Studio finds this checkout through `SITEORIGIN_BUILDER_THEMES`, or a `studio-themes` folder beside its own,
   and builds `BUNDLED_THEMES` with its own copy of the modules above. So Foundation's and its fixture's files import
   only relatively (`../../shared/…`) or through Studio's aliases (`@shared/*`, `@catalogue/*`), never
   `@themes/*`.
@@ -276,6 +276,12 @@ to everything above, and `npm run sopack` (scripts/sopack.ts) builds what the ca
   page both covers in the kit's own style and in each of the theme's other style variations, and both full-length
   captures in the kit's own style.
 
+Before a release is signed, a new site from each of its site kits, with sample pictures and without, is held to
+Studio's Project health (`shared/kit-health.ts`, the check `npm test` runs on every theme): an error fails it, and so
+does a warning about the theme's own headings or layout (`THEME_WARNINGS`, the one list of those codes), named by
+theme, kit, place and Studio's message. The owner's own setup (a form with no destination, sample content, missing
+contact details) passes.
+
 Before a release is recorded as built, each of its site kits is built as the production website Studio's Export files
 builds (`shared/kit-websites.ts`): made as New project makes it, with its own style, examples, fonts and sample pictures
 (a shop from its sample products, offline, the template's store rule allowing only their addresses as pages it does
@@ -394,7 +400,7 @@ commit here:
    `npm run build:packs -- --release-dir=<dir>`, `<dir>` being that production run's `sopack-release` artifact, downloaded (`gh run download
    <run> -R siteorigin/studio-themes -n sopack-release -D .tmp/sopack-release`): Foundation's committed release is
    that signed, publishable release, unpacked as it was signed, and the fixture is built from a checkout of the commit
-   it was built from (`SITEORIGIN_BUILDER_THEMES`, or a `builder-themes` folder beside Studio's): clean, with its
+   it was built from (`SITEORIGIN_BUILDER_THEMES`, or a `studio-themes` folder beside Studio's): clean, with its
    dependencies installed (`npm ci`, for its fonts), and with Playwright's Chromium to draw the thumbnails. It needs
    Studio's whole history, not a shallow clone. Without `--release-dir` it only checks the committed releases. Commit
    the releases and `resources/packs.lock.json` it writes.

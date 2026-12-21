@@ -134,9 +134,10 @@ async function build(theme: AuthoredPack): Promise<void> {
     return { first: first!, digests };
   });
   // A new site from each of its kits, made from the release just staged as the app loads it, starts with no error in
-  // Studio's Project health: nothing is recorded as built, so nothing is signed, while one does.
+  // Studio's Project health, and no warning about its headings or layout: nothing is recorded as built, so nothing is
+  // signed, while one does.
   const health = await releaseKitHealthProblems(passDir(dir, 1, theme.id), dirname(passDir(dir, 1, theme.id)));
-  if (health.length) throw new Error(`a new site from its kits starts with errors in Project health:\n    ${health.join('\n    ')}`);
+  if (health.length) throw new Error(`a new site from its kits starts with problems in Project health:\n    ${health.join('\n    ')}`);
   const { pack } = first.release;
   const built: Built = { id: pack.id, name: pack.name, version: pack.version, passes, digests, source: from };
   // Each of its kits built as the production website Studio's Export files builds, from the release just staged:
