@@ -579,7 +579,7 @@ describe('an owner’s facts on Business Home while its hero changes', () => {
     const COLUMN = { in: 'layout.split', slot: 'primary' };
     /** Styles the owner puts on the Container of the hero, or of the section around it. */
     type Set = Record<string, unknown>;
-    const place = (name: string, host: { in?: string; slot?: string; styles?: Set; hero?: Set }, pictureFormat: string, layout: string, picture: unknown = image) => {
+    const place = (name: string, host: { in?: string; slot?: string; styles?: Set; hero?: Set; alone?: boolean }, pictureFormat: string, layout: string, picture: unknown = image) => {
       const base = structuredClone(state);
       base.pages[owner.id].rootIds = [];
       base.pages[owner.id].nodes = {};
@@ -591,9 +591,10 @@ describe('an owner’s facts on Business Home while its hero changes', () => {
         ...(around ? { parentId: around.results[0].nodeId, slot: host.slot } : {}),
         componentId: 'hero.split',
         variants: { layout },
-        props: { heading: 'Try the room before we build it', lead: 'We design homes in Millbrook.', primaryLabel: 'Start a project', primaryLink: { type: 'url', target: 'https://example.com/start' }, image: picture, pictureFormat }
+        props: { heading: 'Try the room before we build it', lead: 'We design homes in Millbrook.', primaryLabel: 'Start a project', primaryLink: { type: 'url', target: 'https://example.com/start' }, ...(host.alone ? BLANK : {}), image: picture, pictureFormat }
       });
-      const done = insert(style(hero.state, hero.results[0].nodeId, host.hero), { parentId: hero.results[0].nodeId, slot: SLOT, componentId: 'block.facts', props: FACTS }).state;
+      const styled = style(hero.state, hero.results[0].nodeId, host.hero);
+      const done = host.alone ? styled : insert(styled, { parentId: hero.results[0].nodeId, slot: SLOT, componentId: 'block.facts', props: FACTS }).state;
       const pageId = `pg_case${cases.length}`;
       state = { ...state, components: { ...state.components, ...done.components }, pages: { ...state.pages, [pageId]: { ...done.pages[owner.id], id: pageId, route: `/${pageId}/` } } };
       state.site.pageOrder.push(pageId);
@@ -604,39 +605,54 @@ describe('an owner’s facts on Business Home while its hero changes', () => {
     place('no picture', COLUMN, 'edge', 'default', { assetId: null, alt: '' });
     place('a quarter of the page', { ...COLUMN, styles: { 'var:primaryShare': 3 } }, 'portrait', 'default');
     for (const share of [4, 8]) place(`a narrow Container, ${share} columns of words`, { hero: { maxWidth: '22rem', 'var:copyShare': share } }, 'edge', 'default');
+    place('no gap', { ...COLUMN, hero: { rowGap: '0px' } }, 'portrait', 'default');
+    place('the picture alone', { ...COLUMN, alone: true }, 'edge', 'default');
     place('across the page', {}, 'edge', 'default');
     place('across the page, in a centred section', { in: 'layout.section', slot: 'content', styles: { align: 'center' } }, 'edge', 'default');
-    const rendered = await renderCases({ state, cases });
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-    try {
-      for (const [i, { name }] of cases.entries()) {
-        await page.route('**/*', (route) => (route.request().url().endsWith('/page.html') ? route.fulfill({ contentType: 'text/html; charset=utf-8', body: rendered.html(i) }) : route.abort()));
-        await page.goto('http://narrow-hero.local/page.html', { waitUntil: 'load' });
-        const m = await page.evaluate(() => {
-          const box = (selector: string) => document.querySelector(`section.hero ${selector}`)?.getBoundingClientRect().toJSON() as { top: number; bottom: number; left: number; right: number; width: number } | undefined;
-          return { room: box('.hero__inner')!.width, wider: document.documentElement.scrollWidth - window.innerWidth, copy: box('.hero__content')!, heading: box('.hero__heading')!, lead: box('.hero__lead')!, actions: box('.hero__actions')!, block: box('.hero__supplement')!, figure: box('.hero__figure') };
-        });
-        await page.unroute('**/*');
-        expect(m.wider, name).toBeLessThanOrEqual(0);
-        if (name.startsWith('across the page')) {
-          expect(m.room, name).toBeGreaterThan(1000);
-          expect(m.figure!.left, name).toBeGreaterThanOrEqual(m.copy.right - 1);
-          continue;
+    // The same pages on a wider screen, and on a site with the most columns a theme may have.
+    const columns = applyOperations(state, [{ type: 'token.set', tokenId: 'grid.columns', value: '24' }] as never).state;
+    await Promise.all(
+      [{ site: state, widths: [1280, 1920] }, { site: columns, widths: [1280] }].map(async ({ site, widths }) => {
+        const rendered = await renderCases({ state: site, cases });
+        const page = await browser!.newPage();
+        try {
+          for (const width of widths)
+            for (const [i, { name }] of cases.entries()) {
+              const where = `${name} at ${width}${site === columns ? ' on 24 columns' : ''}`;
+              await page.setViewportSize({ width, height: 900 });
+              await page.route('**/*', (route) => (route.request().url().endsWith('/page.html') ? route.fulfill({ contentType: 'text/html; charset=utf-8', body: rendered.html(i) }) : route.abort()));
+              await page.goto('http://narrow-hero.local/page.html', { waitUntil: 'load' });
+              const m = await page.evaluate(() => {
+                const box = (selector: string) => document.querySelector(`section.hero${selector}`)?.getBoundingClientRect().toJSON() as { top: number; bottom: number; left: number; right: number; width: number } | undefined;
+                return { hero: box('')!, room: box(' .hero__inner')!.width, wider: document.documentElement.scrollWidth - window.innerWidth, copy: box(' .hero__content')!, heading: box(' .hero__heading')!, lead: box(' .hero__lead')!, actions: box(' .hero__actions')!, block: box(' .hero__supplement')!, figure: box(' .hero__figure') };
+              });
+              await page.unroute('**/*');
+              expect(m.wider, where).toBeLessThanOrEqual(0);
+              if (name.startsWith('across the page')) {
+                expect(m.room, where).toBeGreaterThan(1000);
+                expect(m.figure!.left, where).toBeGreaterThanOrEqual(m.copy.right - 1);
+                continue;
+              }
+              // The picture reaches the section's edges at most, and none of it is cut off there.
+              if (m.figure) expect(m.figure.width, where).toBeLessThanOrEqual(m.hero.width + 1);
+              if (name === 'the picture alone') continue;
+              // The words have the Container's whole width, one under another from its start.
+              expect(m.copy.width, where).toBeCloseTo(m.room, 0);
+              for (const [above, below] of [[m.heading, m.lead], [m.lead, m.actions], [m.actions, m.block]]) {
+                expect(below.top, where).toBeGreaterThanOrEqual(above.bottom);
+                expect(below.left, where).toBeCloseTo(above.left, 0);
+              }
+              if (name === 'no picture') continue;
+              const between = name.endsWith('media-start') ? m.copy.top - m.figure!.bottom : m.figure!.top - m.copy.bottom;
+              if (name === 'no gap') expect(between, where).toBeCloseTo(0, 0);
+              else expect(between, where).toBeGreaterThanOrEqual(-1);
+            }
+        } finally {
+          await page.close();
+          rendered.dispose();
         }
-        // The words have the column's whole width, one under another from its start.
-        expect(m.copy.width, name).toBeCloseTo(m.room, 0);
-        for (const [above, below] of [[m.heading, m.lead], [m.lead, m.actions], [m.actions, m.block]]) {
-          expect(below.top, name).toBeGreaterThanOrEqual(above.bottom);
-          expect(below.left, name).toBeCloseTo(above.left, 0);
-        }
-        if (name === 'no picture') continue;
-        const first = name.endsWith('media-start');
-        expect(first ? m.copy.top - m.figure!.bottom : m.figure!.top - m.copy.bottom, name).toBeGreaterThanOrEqual(-1);
-      }
-    } finally {
-      await page.close();
-      rendered.dispose();
-    }
+      })
+    );
   });
 
   it('gives the assistant an example of each, which together make a hero with its facts', () => {

@@ -274,7 +274,8 @@
 			display: grid;
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
 			align-items: center;
-			column-gap: min(var(--so-grid-gutter), 5%);
+			/* However many columns the site has, their gutters are never wider than a narrow container. */
+			column-gap: min(var(--so-grid-gutter), 100% / var(--so-grid-columns));
 		}
 		.hero__content {
 			grid-row: 1;
@@ -408,6 +409,10 @@
 	@media (min-width: 1024px) {
 		:where(.hero--format-inset, .hero--format-portrait, .hero--format-natural) .hero__content {
 			padding-block: 0;
+		}
+		/* Between the copy and the picture where a narrow container stacks them; on one row it does nothing. */
+		:where(.hero--format-inset, .hero--format-portrait, .hero--format-natural) .hero__inner {
+			row-gap: var(--so-space-xl);
 		}
 	}
 
@@ -560,8 +565,10 @@
 				grid-column: 1 / -1;
 				padding-inline: 0;
 			}
-			.hero__figure:where(:not(:only-child)) {
+			.hero__figure {
 				--hero-bleed: var(--so-container-gutter);
+			}
+			.hero__figure:where(:not(:only-child)) {
 				grid-column: 1 / -1;
 				grid-row: 2;
 				width: calc(100% + 2 * var(--hero-bleed));
@@ -580,12 +587,6 @@
 			:where(.hero--format-inset, .hero--format-portrait, .hero--format-natural) .hero__figure {
 				width: 100%;
 				margin-inline: 0;
-			}
-			:where(.hero--format-inset, .hero--format-portrait, .hero--format-natural) .hero__figure:where(:not(:only-child)) {
-				margin-block-start: var(--so-space-xl);
-			}
-			:where(.hero--layout-media-start:where(.hero--format-inset, .hero--format-portrait, .hero--format-natural)) .hero__figure:where(:not(:only-child)) {
-				margin-block: 0 var(--so-space-xl);
 			}
 			:where(.hero--format-panorama) .hero__figure {
 				aspect-ratio: 16 / 9;
