@@ -181,7 +181,7 @@ describe('a signed release', () => {
     await expect(checkedManifests(passes, baseline(older), copy)).rejects.toThrow(/logos\.strip is attested as ticker, and the baseline holds no review of it/);
     // So does a pass whose own manifest uses declared copy as something else: each pass's signed bytes are what is
     // read, its declarations and its Svelte, not the checkout's.
-    type Manifest = { components: Array<{ componentId: string; source?: string; copyFields?: string[] }> };
+    type Manifest = { components: Array<{ componentId: string; source?: string; copyFields?: string[]; rebuildReview?: unknown }> };
     const pass = (edit: (manifest: Manifest) => void) => {
       const own = temp('so-sopack-copy-');
       const manifest = JSON.parse(readFileSync(join(dir, PACK_MANIFEST), 'utf8')) as Manifest;
@@ -210,7 +210,12 @@ describe('a signed release', () => {
     await expect(checkedManifests(unread.slice(1), attestations, copy)).rejects.toThrow(
       /^pass 1: its copy fields are not what its components show as copy:\n {4}foundation \/ block\.video \/ caption: .*Nothing in themes\/foundation\/copy-review\.json records it as reviewed/
     );
-    const declared = pass((m) => m.components.find((c) => c.componentId === 'faq.list')!.copyFields!.push('startOpen'));
+    // A declaration that is never copy. Its Make it my own review is of the declarations it had, and would stop it first.
+    const declared = pass((m) => {
+      const faq = m.components.find((c) => c.componentId === 'faq.list')!;
+      faq.copyFields!.push('startOpen');
+      delete faq.rebuildReview;
+    });
     await expect(checkedManifests(declared, attestations, copy)).rejects.toThrow(
       /^pass 2: its copy fields are not what its components show as copy:\n {4}foundation \/ faq\.list \/ startOpen: .* A copy field never does this/
     );
