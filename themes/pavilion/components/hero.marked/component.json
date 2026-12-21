@@ -364,28 +364,37 @@
 							}
 						},
 						{
-							"kind": "text",
+							"kind": "element",
 							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "addition",
-							"tag": "span",
-							"text": {
-								"$prop": "addition"
-							},
-							"when": {
-								"$prop": "addition"
-							}
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "addition",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "addition"
+									},
+									"when": {
+										"$prop": "addition"
+									}
+								}
+							]
 						},
 						{
 							"kind": "element",

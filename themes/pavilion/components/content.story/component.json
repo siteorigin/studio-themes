@@ -339,18 +339,36 @@
 									}
 								},
 								{
-									"kind": "link",
+									"kind": "element",
 									"id": "about",
-									"link": {
-										"$prop": "aboutLink"
-									},
-									"label": {
-										"$prop": "aboutLabel"
-									},
-									"appearance": "plain",
-									"when": {
-										"$prop": "aboutLabel"
-									}
+									"tag": "p",
+									"children": [
+										{
+											"kind": "link",
+											"id": "md-about-link",
+											"link": {
+												"$prop": "aboutLink"
+											},
+											"label": {
+												"$prop": "aboutLabel"
+											},
+											"appearance": "plain",
+											"when": {
+												"$prop": "aboutLink"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-about",
+											"tag": "span",
+											"text": {
+												"$prop": "aboutLabel"
+											},
+											"unless": {
+												"$prop": "aboutLink"
+											}
+										}
+									]
 								}
 							]
 						}

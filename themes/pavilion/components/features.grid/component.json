@@ -240,79 +240,119 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "card",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
-											"kind": "text",
-											"id": "cardTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "md-description",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "cardLink",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
+											"kind": "element",
+											"id": "card",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "element",
+													"id": "cardTitle",
+													"tag": "div",
+													"when": {
+														"$item": "title"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-cardTitle",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"when": {
+																"$prop": "heading"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "md-cardTitle-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$item": "title"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
+												},
+												{
+													"kind": "text",
+													"id": "cardText",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "cardLink",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
+													}
+												}
+											]
 										}
 									]
 								}

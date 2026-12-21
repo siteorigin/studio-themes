@@ -429,7 +429,21 @@
 															"label": {
 																"$item": "value"
 															},
-															"appearance": "plain"
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-fact-value",
+															"tag": "span",
+															"text": {
+																"$item": "value"
+															},
+															"unless": {
+																"$item": "link"
+															}
 														}
 													]
 												}

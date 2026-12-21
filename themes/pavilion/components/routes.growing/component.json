@@ -381,15 +381,49 @@
 															}
 														},
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "linkLabel",
 															"tag": "p",
-															"text": {
-																"$item": "linkLabel"
-															},
 															"when": {
 																"$item": "linkLabel"
-															}
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-cue",
+																	"tag": "span",
+																	"when": {
+																		"$item": "link"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-cue-label",
+																			"tag": "span",
+																			"text": {
+																				"$item": "linkLabel"
+																			},
+																			"when": {
+																				"$item": "title"
+																			}
+																		},
+																		{
+																			"kind": "link",
+																			"id": "md-cue-link",
+																			"link": {
+																				"$item": "link"
+																			},
+																			"label": {
+																				"$item": "linkLabel"
+																			},
+																			"appearance": "plain",
+																			"unless": {
+																				"$item": "title"
+																			}
+																		}
+																	]
+																}
+															]
 														}
 													]
 												}

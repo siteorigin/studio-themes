@@ -279,6 +279,27 @@
 					"children": [
 						{
 							"kind": "element",
+							"id": "frame",
+							"tag": "figure",
+							"children": [
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "figcaption",
+									"text": {
+										"$prop": "caption"
+									},
+									"when": {
+										"$prop": "caption"
+									}
+								}
+							],
+							"when": {
+								"$prop": "image"
+							}
+						},
+						{
+							"kind": "element",
 							"id": "content",
 							"tag": "div",
 							"children": [
@@ -389,27 +410,6 @@
 									]
 								}
 							]
-						},
-						{
-							"kind": "element",
-							"id": "frame",
-							"tag": "figure",
-							"children": [
-								{
-									"kind": "text",
-									"id": "caption",
-									"tag": "figcaption",
-									"text": {
-										"$prop": "caption"
-									},
-									"when": {
-										"$prop": "caption"
-									}
-								}
-							],
-							"when": {
-								"$prop": "image"
-							}
 						}
 					]
 				}

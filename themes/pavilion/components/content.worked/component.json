@@ -309,6 +309,9 @@
 							"kind": "element",
 							"id": "md-steps",
 							"tag": "ol",
+							"when": {
+								"$prop": "numbered"
+							},
 							"children": [
 								{
 									"kind": "repeat",
@@ -329,13 +332,39 @@
 													}
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "stepTitle",
-													"tag": "h3",
-													"text": {
+													"tag": "div",
+													"when": {
 														"$item": "title"
 													},
-													"itemHeading": true
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-stepTitle-under",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"when": {
+																"$prop": "heading"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "md-stepTitle-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$item": "title"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
 													"kind": "text",
@@ -346,29 +375,44 @@
 													}
 												},
 												{
-													"kind": "text",
-													"id": "solution",
-													"tag": "p",
-													"text": {
-														"$item": "solution"
-													},
+													"kind": "element",
+													"id": "md-check",
+													"tag": "div",
 													"when": {
 														"$item": "solution"
-													}
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-solution-label",
+															"tag": "p",
+															"text": {
+																"$prop": "solutionLabel"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "solution",
+															"tag": "p",
+															"text": {
+																"$item": "solution"
+															}
+														}
+													]
 												}
 											]
 										}
 									]
 								}
-							],
-							"when": {
-								"$prop": "numbered"
-							}
+							]
 						},
 						{
 							"kind": "element",
 							"id": "md-lines",
 							"tag": "ul",
+							"unless": {
+								"$prop": "numbered"
+							},
 							"children": [
 								{
 									"kind": "repeat",
@@ -389,13 +433,39 @@
 													}
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "md-line-stepTitle",
-													"tag": "h3",
-													"text": {
+													"tag": "div",
+													"when": {
 														"$item": "title"
 													},
-													"itemHeading": true
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-line-stepTitle-under",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"when": {
+																"$prop": "heading"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "md-line-stepTitle-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$item": "title"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
 													"kind": "text",
@@ -406,24 +476,36 @@
 													}
 												},
 												{
-													"kind": "text",
-													"id": "md-line-solution",
-													"tag": "p",
-													"text": {
-														"$item": "solution"
-													},
+													"kind": "element",
+													"id": "md-line-check",
+													"tag": "div",
 													"when": {
 														"$item": "solution"
-													}
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-line-solution-label",
+															"tag": "p",
+															"text": {
+																"$prop": "solutionLabel"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-line-solution",
+															"tag": "p",
+															"text": {
+																"$item": "solution"
+															}
+														}
+													]
 												}
 											]
 										}
 									]
 								}
-							],
-							"unless": {
-								"$prop": "numbered"
-							}
+							]
 						}
 					]
 				}

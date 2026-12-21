@@ -358,19 +358,7 @@
 									"kind": "element",
 									"id": "frame",
 									"tag": "div",
-									"children": [
-										{
-											"kind": "text",
-											"id": "frameTitle",
-											"tag": "p",
-											"text": {
-												"$prop": "frameTitle"
-											},
-											"when": {
-												"$prop": "frameTitle"
-											}
-										}
-									]
+									"children": []
 								},
 								{
 									"kind": "text",

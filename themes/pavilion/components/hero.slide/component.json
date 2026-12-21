@@ -311,53 +311,60 @@
 							"tag": "div",
 							"children": [
 								{
-									"kind": "link",
-									"id": "back",
-									"link": {
-										"$prop": "backLink"
-									},
-									"label": {
-										"$prop": "backLabel"
-									},
-									"appearance": "plain",
-									"when": {
-										"$prop": "backLink"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									},
-									"when": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									},
-									"when": {
-										"$prop": "lead"
-									}
+									"kind": "element",
+									"id": "titlePanel",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "back",
+											"link": {
+												"$prop": "backLink"
+											},
+											"label": {
+												"$prop": "backLabel"
+											},
+											"appearance": "plain",
+											"when": {
+												"$prop": "backLink"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											},
+											"when": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											},
+											"when": {
+												"$prop": "lead"
+											}
+										}
+									]
 								},
 								{
 									"kind": "element",
@@ -375,9 +382,6 @@
 													"tag": "span",
 													"text": {
 														"$prop": "when"
-													},
-													"when": {
-														"$prop": "when"
 													}
 												},
 												{
@@ -391,7 +395,10 @@
 														"$prop": "zone"
 													}
 												}
-											]
+											],
+											"when": {
+												"$prop": "when"
+											}
 										},
 										{
 											"kind": "text",
@@ -421,83 +428,115 @@
 						},
 						{
 							"kind": "element",
-							"id": "speakers",
-							"tag": "ul",
-							"when": {
-								"$prop": "speakers"
-							},
+							"id": "stage",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "repeat",
-									"id": "md-speakers",
-									"list": "speakers",
+									"kind": "element",
+									"id": "speakers",
+									"tag": "ul",
+									"when": {
+										"$prop": "speakers"
+									},
 									"children": [
 										{
-											"kind": "element",
-											"id": "speaker",
-											"tag": "li",
+											"kind": "repeat",
+											"id": "md-speakers",
+											"list": "speakers",
 											"children": [
 												{
-													"kind": "link",
-													"id": "name",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "name"
-													},
-													"appearance": "plain",
+													"kind": "element",
+													"id": "speaker",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "element",
+															"id": "name",
+															"tag": "p",
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-name-link",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "name"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$item": "link"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-name",
+																	"tag": "span",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"unless": {
+																		"$item": "link"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "role",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-role",
+																	"tag": "p",
+																	"text": {
+																		"$item": "role"
+																	},
+																	"when": {
+																		"$item": "role"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-organisation",
+																	"tag": "p",
+																	"text": {
+																		"$item": "organisation"
+																	},
+																	"when": {
+																		"$item": "organisation"
+																	}
+																}
+															]
+														}
+													],
 													"when": {
 														"$item": "name"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "role",
-													"tag": "p",
-													"text": {
-														"$item": "role"
-													},
-													"when": {
-														"$item": "role"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-organisation",
-													"tag": "p",
-													"text": {
-														"$item": "organisation"
-													},
-													"when": {
-														"$item": "organisation"
 													}
 												}
-											],
-											"when": {
-												"$item": "name"
-											}
+											]
 										}
-									]
+									],
+									"unless": {
+										"$prop": "onlyListed"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "actionLink"
+									}
 								}
-							],
-							"unless": {
-								"$prop": "onlyListed"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "action",
-							"link": {
-								"$prop": "actionLink"
-							},
-							"label": {
-								"$prop": "actionLabel"
-							},
-							"appearance": "secondary",
-							"when": {
-								"$prop": "actionLink"
-							}
+							]
 						}
 					]
 				}
