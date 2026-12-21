@@ -1,4 +1,4 @@
-/* Rondo’s paper, ink, field and type. The header and opening follow their parent colors until set separately. */
+/* Rondo’s paper, ink, field and type. The solid field, header and opening follow their parent colors until set separately. */
 import type { TokenDef } from '@shared/types';
 
 const display = { token: 'font.display' };
@@ -14,16 +14,18 @@ export const RONDO_TOKENS: TokenDef[] = [
   { id: 'color.brand', label: 'Brand', group: 'color', value: '#5222ca' },
   { id: 'color.brand-strong', label: 'Brand (strong)', group: 'color', value: '#3d14a0' },
   { id: 'color.on-brand', label: 'Text on brand color', group: 'color', value: '#ffffff' },
-  // The large solid field (the panel with oversize type, the board a hero picture steps off). Violet as shipped, so the
-  // one field and the one action share a colour; a variation may set it apart (Mono's field is ink). Components that
-  // read it give the brand colour as a fallback, so they keep working on another theme's site.
-  { id: 'color.field', label: 'Solid field', group: 'color', value: '#5222ca' },
+  // The large solid field (the panel with oversize type, the board a hero picture steps off). It follows Brand, so the
+  // one field and the one action share a colour whatever Brand a site sets; a variation may set it apart (Mono's field
+  // is a pale grey). Components that read it give the brand colour as a fallback, so they keep working on another
+  // theme's site.
+  { id: 'color.field', label: 'Solid field', group: 'color', value: { token: 'color.brand' } },
   // The action on a solid field (the opening's, the closing invitation's) and the bar at the top of every page: shipped
-  // as the field's own ink and the page's own colours, and what a style variation changes to give a site another face.
+  // as the field's own ink with Brand (strong) on it and the page's own colours, and what a style variation changes to
+  // give a site another face.
   { id: 'color.on-field', label: 'Text on the solid field', group: 'color', value: '#ffffff' },
   { id: 'color.field-accent', label: 'Accent on the solid field', group: 'color', value: '#e2fb73' },
   { id: 'color.field-action', label: 'Button on the solid field', group: 'color', value: '#ffffff' },
-  { id: 'color.on-field-action', label: 'Button text on the solid field', group: 'color', value: '#3d14a0' },
+  { id: 'color.on-field-action', label: 'Button text on the solid field', group: 'color', value: { token: 'color.brand-strong' } },
   { id: 'color.header', label: 'Header', group: 'color', value: { token: 'color.background' } },
   { id: 'color.on-header', label: 'Text on the header', group: 'color', value: { token: 'color.text' } },
   { id: 'color.header-action', label: 'Header button', group: 'color', value: { token: 'color.brand' } },

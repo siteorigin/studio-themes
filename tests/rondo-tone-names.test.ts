@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { RONDO_TOKENS } from '../themes/rondo/tokens';
 
 // A tone is where an owner learns which colour paints a section, so one painted with the solid field carries the
-// name of that setting in Site styles, not Brand's: the two colours are set apart from each other.
+// name of that setting in Site styles, not Brand's: the field follows Brand only until it is given its own colour.
 
 type Rules = Record<string, { background?: { token?: string } | string }>;
 type Node = { rules?: Rules; children?: Node[] };

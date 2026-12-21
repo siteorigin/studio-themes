@@ -6,7 +6,7 @@
  *
  * Applying a variation sets its tokens over the site's current values, so one chosen after another would keep what
  * the first set and the second leaves out. Each is therefore completed below with Rondo's own value for every token
- * any of them sets.
+ * any of them sets. Proof leaves out the solid field and its button's text, so they follow Proof's own Brand.
  */
 import type { StyleVariation } from '@catalogue/content';
 import { styleVariation } from '@catalogue/content-dsl';
@@ -158,10 +158,8 @@ const VARIATIONS: StyleVariation[] = [
       'color.brand': '#c7300f',
       'color.brand-strong': '#9c230a',
       'color.on-brand': '#ffffff',
-      'color.field': '#c7300f',
       'color.field-accent': '#ffffff',
       'color.field-action': '#ffffff',
-      'color.on-field-action': '#9c230a',
       'color.footer': '#141414',
       'color.on-footer': '#ffffff',
       'color.header-action': '#141414',
