@@ -2,7 +2,8 @@
 	/**
 	 * The split follows the site grid. A photograph can fill its whole side,
 	 * keep to its columns, or run the full width above or below the words.
-	 * With no image the headline and supporting words share those columns.
+	 * With no image the headline and supporting words share those columns. The Supporting block slot puts one block,
+	 * key facts or a project card, under the words and buttons in their column, still beside the picture.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -22,6 +23,7 @@
 		pictureFormat = 'edge',
 		variant_tone = 'default',
 		variant_layout = 'default',
+		slot_supplement = undefined,
 		so_text,
 		so_editing = false,
 		so_o = undefined,
@@ -41,7 +43,8 @@
 	const longHeading = $derived(String(heading ?? '').length > 34);
 	// On the site, a picture not chosen yet is left out and the words take its place; the editor keeps its empty frame to fill.
 	const pictured = $derived(has(image) || so_editing);
-	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
+	// The editor gives an empty slot its placeholder while editing, and nothing anywhere else, so an empty one adds no row.
+	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || !!slot_supplement);
 </script>
 
 <section
@@ -80,6 +83,11 @@
 						{#if secondary}
 							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={primary ? 'secondary' : 'primary'} class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 						{/if}
+					</div>
+				{/if}
+				{#if slot_supplement}
+					<div class="hero__supplement">
+						{@render slot_supplement()}
 					</div>
 				{/if}
 			</div>
@@ -218,6 +226,15 @@
 	/* On the surround's deeper colour the second button's edge is drawn a step stronger. */
 	:where(.hero--tone-muted .hero__actions) :global(.hero__secondary:where(.so-btn--secondary)) {
 		border-color: color-mix(in srgb, currentColor 62%, transparent);
+	}
+
+	/* The Supporting block slot: one block under the words and buttons, no wider than a reading measure, with the same
+	   room above it as the buttons. Empty, it renders nothing, so the copy keeps its spacing. */
+	.hero__supplement {
+		width: 100%;
+		min-width: 0;
+		max-width: var(--so-container-reading);
+		margin-block-start: var(--so-space-lg);
 	}
 
 	/* The Image container part: the picture's side of the page. Stacked, it is as wide as the screen and ends the section. */
@@ -449,6 +466,10 @@
 		:where(.hero--format-panorama) .hero__eyebrow {
 			grid-column: 1 / -1;
 		}
+		/* A block under the panorama's words takes the row below them, from the start. */
+		:where(.hero--format-panorama) .hero__supplement {
+			grid-column: 1 / -1;
+		}
 		:where(.hero--format-panorama) .hero__actions {
 			justify-self: end;
 			min-width: 0;
@@ -499,7 +520,7 @@
 			grid-column: 1 / -1;
 			padding: 0;
 		}
-		.hero__content:where(.hero--grounded *):where(:has(> .hero__heading):has(> .hero__lead, > .hero__actions)) {
+		.hero__content:where(.hero--grounded *):where(:has(> .hero__heading):has(> .hero__lead, > .hero__actions, > .hero__supplement)) {
 			display: grid;
 			grid-template-columns: subgrid;
 			grid-template-rows: auto 1fr auto;
@@ -520,11 +541,16 @@
 			grid-area: 3 / var(--hero-line) / 4 / -1;
 			margin-block-start: var(--so-space-sm);
 		}
+		/* A block follows the supporting words, on their columns, in a row of its own below the title. */
+		:where(.hero--grounded) .hero__supplement {
+			grid-area: 4 / var(--hero-line) / 5 / -1;
+		}
 	}
 
 	/* Keep a single line of copy or a row of actions centred in its own right. */
 	.hero__lead:where(:first-child),
-	.hero__actions:where(:first-child) {
+	.hero__actions:where(:first-child),
+	.hero__supplement:where(:first-child) {
 		margin-block-start: 0;
 	}
 </style>

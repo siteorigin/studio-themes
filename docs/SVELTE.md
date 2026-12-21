@@ -65,7 +65,9 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
 - `outline`: what the section shows, as the site's Markdown copies read it (`studio/docs/themes.md`, "What a
   section's Markdown copy reads"): a tree of `element`, `text`, `rich`, `link` and `repeat` nodes holding the words
   the markup shows, in its order, inside the elements that make them headings, lists, quotes and links, each with the
-  `when`/`unless` that decides whether it shows. Give an element the ID of the part the markup styles on it. Leave out
+  `when`/`unless` that decides whether it shows, and one `slot` node for each slot it declares, where the markup renders
+  it outside any repeat (Foundation's [`hero.split`](../themes/foundation/components/hero.split/component.json)). Studio
+  refuses a release whose outline leaves a slot out. Give an element the ID of the part the markup styles on it. Leave out
   styles, pictures, icons, controls and decoration. Studio reads an item title marked `itemHeading` one level below the
   section's Heading level even when the section's heading is empty. Where the markup then draws it at that level, say
   both: the `itemHeading` node `when` the heading is set, and one `unless` it is with `tag: {"$prop": "headingLevel"}`
@@ -78,6 +80,8 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
   (defaults, variant options, fixtures) and reads it as the Markdown copy reads the outline, then names each field
   the two show differently (`theme / component / case / field: problem`): words one shows and the other does not,
   another order of the texts both mark, another kind of text, or other parts around them (`scripts/outline-check.ts`).
+  A block placed in a slot is held to where the outline's `slot` node puts it, its fields named under the slot
+  (`supplement/heading`).
   It reads the server's HTML, so words the stylesheet hides are not seen as hidden. `tests/section-outlines.test.ts`
   holds the sections it lists to that on every run.
 - `paint`: how the section paints its own text, for Studio's element contrast check (`studio/docs/themes.md`,

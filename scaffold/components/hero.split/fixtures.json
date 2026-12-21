@@ -28,5 +28,63 @@
 	"panorama": {
 		"props": { "pictureFormat": "panorama" },
 		"variants": { "layout": "wide-start" }
+	},
+	"supporting-block": {
+		"slots": {
+			"supplement": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "A short heading",
+						"headingLevel": "h2",
+						"items": [
+							{
+								"id": "fact-1",
+								"label": "A label",
+								"value": "A value",
+								"link": {
+									"type": "none",
+									"target": ""
+								}
+							},
+							{
+								"id": "fact-2",
+								"label": "Another label",
+								"value": "A longer value that runs onto a second line on a phone",
+								"link": {
+									"type": "none",
+									"target": ""
+								}
+							}
+						]
+					}
+				}
+			]
+		}
+	},
+	"supporting-block-alone": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"slots": {
+			"supplement": [
+				{
+					"component": "block.feature",
+					"props": {
+						"title": "A short title",
+						"headingLevel": "h1",
+						"badge": "",
+						"description": "A sentence about one piece of work.",
+						"linkLabel": "An action",
+						"link": {
+							"type": "url",
+							"target": "https://example.com/work"
+						}
+					}
+				}
+			]
+		}
 	}
 }
