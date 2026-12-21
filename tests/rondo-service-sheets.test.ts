@@ -26,7 +26,7 @@ import { packOf } from '../shared/release';
 
 const root = process.cwd();
 const ORIGIN = 'http://rondo-services.local';
-const WIDTHS = [390, 768, 1024, 1280];
+const WIDTHS = [390, 767, 768, 1023, 1024, 1280];
 const previous = listThemes();
 const theme = THEMES.find((t) => t.id === 'rondo')!;
 const rondo = packOf(theme, root);
@@ -99,6 +99,9 @@ afterAll(async () => {
 
 interface Sheet {
   title: string;
+  /** How many headings it has, and its words as read. */
+  headings: number;
+  text: string;
   left: number;
   right: number;
   top: number;
@@ -107,9 +110,11 @@ interface Sheet {
   over: number;
   /** The parts of it that show nothing, the quarter circle aside. */
   empty: string[];
-  /** The foot's top edge, and how far down the picture above it reaches, where it has one. */
+  /** The foot's top edge, and how far down what stands over it reaches: the picture, or the ground its last words are on. */
   foot: number;
-  picture: number | null;
+  reach: number;
+  /** How its picture is fitted to its frame, where it has one. */
+  picture: string | null;
   /** The ground its title stands on, with that ground's edges; the quarter circle's colour. */
   ground: { color: string; top: number; bottom: number };
   quarter: string;
@@ -118,23 +123,38 @@ interface Index {
   left: number;
   right: number;
   overflow: number;
+  /** The fonts and pictures that did not load, without which nothing here is measured as a visitor sees it. */
+  missing: string[];
   sheets: Sheet[];
 }
 
-/** The index laid out at this width. */
-async function layOut(html: string, width: number): Promise<Index> {
+/** Opens a page at this width, its fonts and pictures in place. */
+async function open(html: string, width: number): Promise<void> {
   current = html;
   await page!.setViewportSize({ width, height: 900 });
   await page!.goto(`${ORIGIN}/page.html`, { waitUntil: 'load' });
   await page!.evaluate('document.fonts.ready.then(() => undefined)');
   await page!.evaluate(`Promise.all([...document.images].map((img) => { img.loading = 'eager'; return img.decode().catch(() => null); }))`);
+}
+
+/** What of `scope` shows nothing though it takes up room, as a function for the page. */
+const EMPTY = `(scope, but) => [...scope.querySelectorAll('*')].filter((el) => {
+  const b = el.getBoundingClientRect();
+  return el !== but && !el.closest('svg, img') && !el.textContent.trim() && !el.querySelector('img') && b.width >= 1 && b.height >= 1;
+}).map((el) => el.className + ' ' + Math.round(el.getBoundingClientRect().height) + 'px')`;
+
+/** The index laid out at this width. */
+async function layOut(html: string, width: number): Promise<Index> {
+  await open(html, width);
   return (await page!.evaluate(`(() => {
+    const empty = ${EMPTY};
     const sheets = [...document.querySelectorAll('main a.so-card-link')];
     const list = sheets[0].parentElement.getBoundingClientRect();
     const clear = 'rgba(0, 0, 0, 0)';
     return {
       left: list.left, right: list.right,
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      missing: [...[...document.fonts].filter((f) => f.status === 'error').map((f) => f.family), ...[...document.querySelectorAll('main img')].filter((i) => !i.naturalWidth).map((i) => i.src)],
       sheets: sheets.map((sheet) => {
         const r = sheet.getBoundingClientRect();
         const title = sheet.querySelector('h2');
@@ -144,11 +164,11 @@ async function layOut(html: string, width: number): Promise<Index> {
         let ground = title;
         while (ground !== sheet && getComputedStyle(ground).backgroundColor === clear) ground = ground.parentElement;
         const g = ground.getBoundingClientRect();
-        const shown = (el) => { const b = el.getBoundingClientRect(); return b.width > 1 && b.height > 1; };
+        const last = [...sheet.querySelectorAll('h2, p, img')].filter((el) => !foot.contains(el)).at(-1);
         return {
-          title: title.textContent, left: r.left, right: r.right, top: r.top, bottom: r.bottom, over: sheet.scrollWidth - sheet.clientWidth,
-          empty: [...sheet.querySelectorAll('*')].filter((el) => el !== quarter && !el.closest('svg, img') && !el.textContent.trim() && !el.querySelector('img') && shown(el)).map((el) => el.className + ' ' + Math.round(el.getBoundingClientRect().height) + 'px'),
-          foot: foot.getBoundingClientRect().top, picture: img && img.getBoundingClientRect().bottom,
+          title: title.textContent, headings: sheet.querySelectorAll('h2').length, text: sheet.textContent.replace(/\\s+/g, ' ').trim(), left: r.left, right: r.right, top: r.top, bottom: r.bottom, over: sheet.scrollWidth - sheet.clientWidth,
+          empty: empty(sheet, quarter),
+          foot: foot.getBoundingClientRect().top, reach: (last === img ? img : last.parentElement).getBoundingClientRect().bottom, picture: img && getComputedStyle(img).objectFit,
           ground: { color: getComputedStyle(ground).backgroundColor, top: g.top, bottom: g.bottom }, quarter: getComputedStyle(quarter).backgroundColor
         };
       })
@@ -176,6 +196,7 @@ describe('Form & Signal’s joined service sheets', () => {
       const at = `${count} at ${width}px`;
       expect(index.sheets, at).toHaveLength(count);
       expect(index.overflow, at).toBeLessThanOrEqual(0);
+      expect(index.missing, at).toEqual([]);
       const across = width < 768 ? 1 : width < 1024 ? 2 : 3;
       const rows = rowsOf(index);
       expect(rows.map((r) => r.length), at).toEqual([...Array<number>(Math.floor(count / across)).fill(across), ...(count % across ? [count % across] : [])]);
@@ -188,24 +209,26 @@ describe('Form & Signal’s joined service sheets', () => {
           expect(s.bottom, `${at}: ${s.title}`).toBeCloseTo(row[0].bottom, 0);
           expect(s.empty, `${at}: ${s.title}`).toEqual([]);
           expect(s.over, `${at}: ${s.title}`).toBeLessThanOrEqual(0);
+          expect(s.reach, `${at}: ${s.title}`).toBeCloseTo(s.foot, 0);
         }
         if (i) expect(row[0].top, at).toBeCloseTo(rows[i - 1][0].bottom, 0);
         // A full row on a wide screen is 4:5:4; a short one is shared evenly.
-        const wide = row.map((s) => (s.right - s.left) / (index.right - index.left));
+        const wide = row.map((s) => s.right - s.left);
         const share = row.length === 3 ? [4 / 13, 5 / 13, 4 / 13] : row.map(() => 1 / row.length);
-        for (const [j, w] of wide.entries()) expect(w, `${at}: ${row[j].title}`).toBeCloseTo(share[j], 2);
+        for (const [j, w] of wide.entries()) expect(w, `${at}: ${row[j].title}`).toBeCloseTo(share[j] * (index.right - index.left), 0);
       }
     }
   });
 
-  it('set a service with only a name and a summary on the field, down to its quarter circle', async (ctx) => {
+  // Added after two services it is the third sheet of a wide row and alone on a tablet's second; after three it stands
+  // beside a filled one there, and alone on a wide screen's second row.
+  it.for([2, 3])('set a service with only a name and a summary on the field, down to its quarter circle, after %i others', async (others, ctx) => {
     if (!page) return ctx.skip();
-    // Last of three, beside the two services with examples.
-    const s = edit(withServices(2), [added(1)]);
-    const [html] = await draw(s, ['/services/']);
+    const [html] = await draw(edit(withServices(others), [added(1)]), ['/services/']);
     for (const width of WIDTHS) {
       const { sheets } = await layOut(html, width);
       const plain = sheets.find((x) => x.title === 'Added service 1')!;
+      expect(plain.text, `${width}px`).toBe('Added service 1 What the added service 1 does, in a sentence. See the service');
       expect(plain.ground.color, `${width}px`).toBe(plain.quarter);
       expect(plain.ground.top, `${width}px`).toBeCloseTo(plain.top, 0);
       expect(plain.ground.bottom, `${width}px`).toBeCloseTo(plain.foot, 0);
@@ -214,7 +237,7 @@ describe('Form & Signal’s joined service sheets', () => {
     }
   });
 
-  it('run an example picture with no line under it, or a cover, down to the foot', async (ctx) => {
+  it('fill the room over the foot with an example picture that has no line under it, or with a cover', async (ctx) => {
     if (!page) return ctx.skip();
     const s = edit(withServices(2), [added(1, { featuredImage: service(kit, 'brand-strategy').featuredImage! })]);
     const [html] = await draw(s, ['/services/']);
@@ -222,53 +245,82 @@ describe('Form & Signal’s joined service sheets', () => {
       const { sheets } = await layOut(html, width);
       for (const title of ['Identity and visual system', 'Added service 1']) {
         const sheet = sheets.find((x) => x.title === title)!;
-        expect(sheet.picture, `${title} at ${width}px`).toBeCloseTo(sheet.foot, 0);
+        const at = `${title} at ${width}px`;
+        expect(sheet.picture, at).toBe('cover');
+        expect(sheet.reach, at).toBeCloseTo(sheet.foot, 0);
+        expect(sheet.empty, at).toEqual([]);
+        expect(sheet.headings, at).toBe(1);
       }
     }
+  });
+
+  it('take a Grow the owner sets on them all', async (ctx) => {
+    if (!page) return ctx.skip();
+    const [html] = await draw(kit, ['/services/']);
+    const sheet = /<a\b[^>]*\bclass="so-card-link ([^\s"]+)/.exec(main(html))![1];
+    const { sheets, left, right } = await layOut(html.replace('</head>', `<style>.${sheet} { flex-grow: 1; }</style></head>`), 1280);
+    for (const s of sheets) expect(s.right - s.left, s.title).toBeCloseTo((right - left) / 3, 0);
   });
 });
 
 describe('Form & Signal’s example of a service', () => {
   const HEADLINE = 'A headline of its own';
   const CREDIT = 'Made for a client of its own';
+  const TEXT = 'Words that explain the example.';
+  const NONE: ImageValue = { assetId: null, alt: '' };
 
-  it('shows on the index and on the service’s page alike', async () => {
+  it.for([
+    ['with a cover to fall back on', true],
+    ['with no cover', false]
+  ] as const)('shows on the index and on the service’s page alike, %s', async ([, covered]) => {
     const cover = service(kit, 'brand-strategy').featuredImage!;
     const picture = service(kit, 'identity-and-visual-system').values!.sampleImage as ImageValue;
     expect(picture.assetId).not.toBe(cover);
-    const NONE: ImageValue = { assetId: null, alt: '' };
     const cases: Array<[string, Record<string, unknown>, { line: boolean; picture: boolean }]> = [
-      ['headline and credit', { sampleHeading: HEADLINE, sampleCredit: CREDIT }, { line: true, picture: false }],
+      ['headline, text and credit', { sampleHeading: HEADLINE, sampleText: TEXT, sampleCredit: CREDIT }, { line: true, picture: false }],
       ['headline', { sampleHeading: HEADLINE, sampleCredit: '' }, { line: true, picture: false }],
       ['picture and credit', { sampleImage: picture, sampleCredit: CREDIT }, { line: false, picture: true }],
       ['picture', { sampleImage: picture }, { line: false, picture: true }],
-      ['both', { sampleHeading: HEADLINE, sampleImage: picture, sampleCredit: CREDIT }, { line: true, picture: true }],
+      ['both', { sampleHeading: HEADLINE, sampleImage: picture, sampleText: TEXT, sampleCredit: CREDIT }, { line: true, picture: true }],
       ['credit', { sampleCredit: CREDIT }, { line: false, picture: false }],
-      ['text', { sampleText: 'Words with no headline over them.' }, { line: false, picture: false }],
+      ['text', { sampleText: TEXT }, { line: false, picture: false }],
       ['blank headline', { sampleHeading: '   ', sampleImage: NONE, sampleCredit: CREDIT }, { line: false, picture: false }],
       ['nothing', {}, { line: false, picture: false }]
     ];
-    const s = edit(kit, cases.map(([title, values], i) => added(i + 1, { title, values, featuredImage: cover })));
+    const s = edit(kit, cases.map(([title, values], i) => added(i + 1, { title, values, ...(covered ? { featuredImage: cover } : {}) })));
     const c = services(s);
     const routes = cases.map(([title]) => entryRoute(c, Object.values(c.entries).find((e) => e.title === title)!)!);
     const [index, ...pages] = await draw(s, ['/services/', ...routes]);
     const sheets = sheetsIn(index);
     for (const [i, [title, values, example]] of cases.entries()) {
       const shows = (html: string) => ({ line: html.includes(HEADLINE), picture: html.includes(picture.assetId!), cover: html.includes(cover) });
-      // Without an example, both fall back to the service's cover.
-      const expected = { ...example, cover: !example.line && !example.picture };
-      expect(shows(sheets.get(routes[i])!), `${title}: index`).toEqual(expected);
+      const any = example.line || example.picture;
+      const expected = { ...example, cover: covered && !any };
+      const sheet = sheets.get(routes[i])!;
+      expect(shows(sheet), `${title}: index`).toEqual(expected);
       // The page's own content, without the way on to the next service.
       const own = main(pages[i]).split(/<nav\b/)[0];
       expect(shows(own), `${title}: page`).toEqual(expected);
-      // Whose it is stands under an example and never alone, and shows once.
-      expect(own.split(CREDIT).length - 1, `${title}: credit`).toBe(values.sampleCredit && !expected.cover ? 1 : 0);
+      // Whose it is and the text are the page's alone. The credit stands once, after an example; the text under a headline.
+      for (const words of [CREDIT, TEXT]) expect(sheet, `${title}: index`).not.toContain(words);
+      expect(own.split(CREDIT).length - 1, `${title}: credit`).toBe(values.sampleCredit && any ? 1 : 0);
+      if (values.sampleCredit && any) expect(own.indexOf(CREDIT), `${title}: credit`).toBeGreaterThan(Math.max(own.indexOf(HEADLINE), own.indexOf(picture.assetId!)));
+      expect(own.includes(TEXT), `${title}: text`).toBe(!!values.sampleText && example.line);
+      // Nothing on the page is kept open around an example or a cover that is not there.
+      if (!page) continue;
+      await open(pages[i], 1280);
+      expect(await page.evaluate(`(${EMPTY})(document.querySelector('main article'))`), `${title}: page`).toEqual([]);
     }
   });
 
   it('is described to the owner by where it shows', () => {
     const fields = services(kit).settings.fields as Record<string, { description?: string }>;
-    for (const field of ['sampleHeading', 'sampleImage']) expect(fields[field].description, field).toMatch(/service’s page and on its sheet on the Services index/);
-    for (const field of ['sampleText', 'sampleCredit']) expect(fields[field].description, field).toMatch(/on the service’s page only/);
+    const both = /on the service’s page and on its sheet on the Services index/;
+    expect(fields.sampleHeading.description).toMatch(both);
+    expect(fields.sampleHeading.description).toMatch(/With no headline or picture there is no example: both show the service’s featured image/);
+    expect(fields.sampleImage.description).toMatch(both);
+    expect(fields.sampleImage.description).toMatch(/in place of the service’s featured image/);
+    expect(fields.sampleText.description).toMatch(/under the example’s headline on the service’s page only/);
+    expect(fields.sampleCredit.description).toMatch(/on the service’s page only\. It needs a headline or a picture/);
   });
 });

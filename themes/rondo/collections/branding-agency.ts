@@ -27,11 +27,12 @@ const at = (start: number, span: number, extra: Record<string, unknown> = {}) =>
 /**
  * A band of the page: padded to the gutters, its content held to the content width. Its twelve columns hold from tablet
  * up, where its children's places on them apply, and collapse to one on a phone. A `railed` band (a label in the
- * rail beside its content) keeps the label close over its content once the columns collapse.
+ * rail beside its content) keeps the label close over its content once the columns collapse. With nothing in it, it goes,
+ * its padding with it.
  */
 function band(b: ContentBuilder, id: string, name: string, children: string[], opts: { outer?: Record<string, unknown>; inner?: Record<string, unknown>; tag?: string; when?: { $entry: string }; unless?: { $entry: string }; railed?: boolean } = {}): string {
   const collapsed = opts.railed ? RAILED_COLUMN : ONE_COLUMN;
-  const inner = b.el(`${id}-inner`, 'div', { name: `${name} (content)`, styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, ...opts.inner }, phone: collapsed } }, children);
+  const inner = b.el(`${id}-inner`, 'div', { name: `${name} (content)`, collapseEmpty: true, styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, ...opts.inner }, phone: collapsed } }, children);
   return b.el(id, (opts.tag ?? 'div') as 'div', { name, ...(opts.when ? { when: opts.when } : {}), ...(opts.unless ? { unless: opts.unless } : {}), collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), ...opts.outer } } }, [inner]);
 }
 
@@ -276,12 +277,12 @@ export const WORK_INDEX_LAYOUT = collectionLayout(
 );
 
 /**
- * How the joined sheets share a row: three to a row on a wide screen, two on a tablet and one on a phone, and those of a
- * short last row grow to fill it, so any number of services leaves no gap. A sheet starts at four thirteenths of the row;
- * the middle one of three takes the thirteenth left over (`data-rondo-sheets`, base.css), which makes the row 4:5:4.
+ * How the joined sheets share a row: three to a row on a wide screen, two on a tablet and one on a phone. A sheet starts at
+ * four thirteenths of a wide row and grows (`data-rondo-sheets`, base.css): the middle one of three takes the thirteenth
+ * left over, which makes the row 4:5:4, and those of a short last row fill it, so any number of services leaves no gap.
  */
 const SHEET_SHARE = {
-  base: { flexGrow: 1, customCss: 'flex-basis: 30.769%' },
+  base: { customCss: 'flex-basis: 30.769%' },
   tablet: { customCss: 'flex-basis: 50%' },
   phone: { customCss: 'flex-basis: 100%' }
 };
@@ -340,15 +341,15 @@ function serviceSheet(b: ContentBuilder): string {
 }
 
 /**
- * The services index: a lead, then joined sheets, three to a row and the middle one wider, each with what that service made
- * for the same example client and the quarter circle its guidelines ask for; the whole sheet is one link to the service. On a
- * phone the sheets stack.
+ * The services index: a lead, then joined sheets, each with what that service made for the same example client and the
+ * quarter circle its guidelines ask for; the whole sheet is one link to the service. They stand three to a row with the
+ * middle one wider, two on a tablet, and stack on a phone.
  */
 export const SERVICES_INDEX_LAYOUT = collectionLayout(
   {
     id: 'branding-agency-services',
     name: 'Services index (Form & Signal)',
-    description: 'The index of services: a stepped lead, then joined sheets, three to a row with the middle one wider and a short last row filled across, one for each service: its name and summary, what it made for an example client (else its cover, else its words on a solid field) and a quarter circle in the bottom corner; the whole sheet is one link to the service.',
+    description: 'The index of services: a stepped lead, then joined sheets, one for each service, a short last row filled across and the middle one of three wider on a wide screen: its name and summary, what it made for an example client (else its cover, else its words on a solid field) and a quarter circle in the bottom corner; the whole sheet is one link to the service.',
     tags: ['services', 'index', 'branding', 'agency'],
     target: 'archive',
     kind: 'editorial'
