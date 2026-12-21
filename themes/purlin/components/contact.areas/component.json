@@ -502,29 +502,40 @@
 																	"tag": "li",
 																	"children": [
 																		{
-																			"kind": "link",
-																			"id": "md-area-link",
-																			"link": {
-																				"$item": "link"
-																			},
-																			"label": {
-																				"$item": "name"
-																			},
-																			"appearance": "plain",
-																			"itemHeading": true,
+																			"kind": "element",
+																			"id": "md-area-title",
+																			"tag": "div",
 																			"when": {
-																				"$item": "link"
-																			}
-																		},
-																		{
-																			"kind": "text",
-																			"id": "md-area-name",
-																			"tag": "h3",
-																			"text": {
 																				"$item": "name"
 																			},
-																			"itemHeading": true,
-																			"unless": {
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-md-area-title",
+																					"tag": "h3",
+																					"text": {
+																						"$item": "name"
+																					},
+																					"when": {
+																						"$prop": "heading"
+																					},
+																					"itemHeading": true
+																				},
+																				{
+																					"kind": "text",
+																					"id": "md-md-area-title-untitled",
+																					"tag": {
+																						"$prop": "headingLevel"
+																					},
+																					"text": {
+																						"$item": "name"
+																					},
+																					"unless": {
+																						"$prop": "heading"
+																					}
+																				}
+																			],
+																			"link": {
 																				"$item": "link"
 																			}
 																		},
@@ -567,16 +578,39 @@
 											"tag": "div",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-edge-heading",
-													"tag": "h3",
-													"text": {
-														"$prop": "edgeHeading"
-													},
-													"itemHeading": true,
+													"kind": "element",
+													"id": "md-edge-titled",
+													"tag": "div",
 													"when": {
 														"$prop": "edgeHeading"
-													}
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-edge-heading",
+															"tag": "h3",
+															"text": {
+																"$prop": "edgeHeading"
+															},
+															"itemHeading": true,
+															"when": {
+																"$prop": "heading"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-edge-heading-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$prop": "edgeHeading"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
 													"kind": "text",
@@ -1038,5 +1072,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "2a97058d607dfb812b3085d8bc0f8eb174661360387c6dca939a3454dc4cfe19",
+		"refused": "checks the town or postcode a visitor types against the places it lists, which a design of your own can’t do."
 	}
 }

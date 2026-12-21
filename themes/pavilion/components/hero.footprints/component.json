@@ -261,15 +261,39 @@
 													"tag": "div",
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "title",
-															"tag": "h2",
-															"text": {
-																"$item": "title"
-															},
+															"tag": "div",
 															"when": {
 																"$item": "title"
-															}
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-title",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-title-untitled",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",
@@ -487,5 +511,9 @@
 				}
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "94781d1779ef3241edba35b7cdf664bf483003da28a5a165dad6ff3cc49b3ec3",
+		"refused": "draws a trail of footprints from step to step by where each one stands, which a design of your own can’t reproduce."
+	}
 }

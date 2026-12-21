@@ -144,44 +144,72 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "caption",
-					"tag": "p",
-					"text": {
-						"$prop": "caption"
-					},
-					"when": {
-						"$prop": "image"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "titleSide",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "content",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "figure",
+							"tag": "figure",
+							"children": [
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "p",
+									"text": {
+										"$prop": "caption"
+									},
+									"when": {
+										"$prop": "image"
+									}
+								}
+							]
+						}
+					]
 				}
 			]
 		}
@@ -393,5 +421,9 @@
 				"tone": "default"
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "8fb765263e0572f39795dc6cbf076d5b4e9ebfad6b3a2a46d1c7d7c32a07d6ec",
+		"refused": "shows breadcrumbs that follow each page’s place in the site, which a design of your own can’t reproduce."
+	}
 }

@@ -586,5 +586,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "6ddceaa01a8a40fa775c5c9189e0410f7368594b9534dfe09330bc3666daed6f",
+		"refused": "swings its picture into place as the page opens and fits the title to its longest word, which a design of your own can’t reproduce."
 	}
 }

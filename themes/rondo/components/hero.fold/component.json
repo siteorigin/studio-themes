@@ -602,5 +602,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "9042d6bee78c6bf8e020c7399d4f7ebb3b756440d2eda3bcb2e41e1eaae54a5c",
+		"refused": "keeps a long statement clear of the fold by setting it a size smaller, which a design of your own can’t do as the words change."
 	}
 }

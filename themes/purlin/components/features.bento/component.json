@@ -269,33 +269,353 @@
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
+									"kind": "element",
+									"id": "md-eyebrow",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-eyebrow-1",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											},
+											"when": {
+												"$prop": "items"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-md-eyebrow-2-only",
+											"tag": "div",
+											"unless": {
+												"$prop": "items"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-eyebrow-2",
+													"tag": "p",
+													"text": {
+														"$prop": "eyebrow"
+													},
+													"when": {
+														"$prop": "featuredTitle"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-md-eyebrow-3-only",
+													"tag": "div",
+													"unless": {
+														"$prop": "featuredTitle"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-eyebrow-3",
+															"tag": "p",
+															"text": {
+																"$prop": "eyebrow"
+															},
+															"when": {
+																"$prop": "featuredDescription"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-md-eyebrow-4-only",
+															"tag": "div",
+															"unless": {
+																"$prop": "featuredDescription"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-eyebrow-4",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "eyebrow"
+																	},
+																	"when": {
+																		"$prop": "featuredImage"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-md-eyebrow-5-only",
+																	"tag": "div",
+																	"unless": {
+																		"$prop": "featuredImage"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-md-eyebrow-5-action",
+																			"tag": "div",
+																			"when": {
+																				"$prop": "featuredLinkLabel"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-eyebrow-5",
+																					"tag": "p",
+																					"text": {
+																						"$prop": "eyebrow"
+																					},
+																					"when": {
+																						"$prop": "featuredLink"
+																					}
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
 								},
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
+									"tag": "div",
 									"when": {
 										"$prop": "heading"
-									}
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-heading-1",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "items"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-heading-2-only",
+											"tag": "div",
+											"unless": {
+												"$prop": "items"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-heading-2",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$prop": "heading"
+													},
+													"when": {
+														"$prop": "featuredTitle"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-heading-3-only",
+													"tag": "div",
+													"unless": {
+														"$prop": "featuredTitle"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-heading-3",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$prop": "heading"
+															},
+															"when": {
+																"$prop": "featuredDescription"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-heading-4-only",
+															"tag": "div",
+															"unless": {
+																"$prop": "featuredDescription"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-heading-4",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$prop": "heading"
+																	},
+																	"when": {
+																		"$prop": "featuredImage"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-heading-5-only",
+																	"tag": "div",
+																	"unless": {
+																		"$prop": "featuredImage"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-heading-5-action",
+																			"tag": "div",
+																			"when": {
+																				"$prop": "featuredLinkLabel"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-heading-5",
+																					"tag": {
+																						"$prop": "headingLevel"
+																					},
+																					"text": {
+																						"$prop": "heading"
+																					},
+																					"when": {
+																						"$prop": "featuredLink"
+																					}
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
 								},
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-lead-1",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											},
+											"when": {
+												"$prop": "items"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-lead-2-only",
+											"tag": "div",
+											"unless": {
+												"$prop": "items"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-lead-2",
+													"tag": "p",
+													"text": {
+														"$prop": "lead"
+													},
+													"when": {
+														"$prop": "featuredTitle"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-lead-3-only",
+													"tag": "div",
+													"unless": {
+														"$prop": "featuredTitle"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-lead-3",
+															"tag": "p",
+															"text": {
+																"$prop": "lead"
+															},
+															"when": {
+																"$prop": "featuredDescription"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-lead-4-only",
+															"tag": "div",
+															"unless": {
+																"$prop": "featuredDescription"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-lead-4",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "lead"
+																	},
+																	"when": {
+																		"$prop": "featuredImage"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-lead-5-only",
+																	"tag": "div",
+																	"unless": {
+																		"$prop": "featuredImage"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-lead-5-action",
+																			"tag": "div",
+																			"when": {
+																				"$prop": "featuredLinkLabel"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-lead-5",
+																					"tag": "p",
+																					"text": {
+																						"$prop": "lead"
+																					},
+																					"when": {
+																						"$prop": "featuredLink"
+																					}
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
 								}
 							]
 						},
@@ -315,13 +635,39 @@
 											"tag": "div",
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "featuredTitle",
-													"tag": "h3",
-													"text": {
+													"tag": "div",
+													"when": {
 														"$prop": "featuredTitle"
 													},
-													"itemHeading": true
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-featuredTitle",
+															"tag": "h3",
+															"text": {
+																"$prop": "featuredTitle"
+															},
+															"when": {
+																"$prop": "heading"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "md-featuredTitle-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$prop": "featuredTitle"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
 													"kind": "text",
@@ -365,13 +711,39 @@
 													"tag": "div",
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "cardTitle",
-															"tag": "h3",
-															"text": {
+															"tag": "div",
+															"when": {
 																"$item": "title"
 															},
-															"itemHeading": true
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-cardTitle",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-cardTitle-untitled",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",
@@ -615,5 +987,8 @@
 	"clippedPictures": [
 		"cardImage",
 		"featuredImage"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "68da222e43013b7b6b35347bb68c850a10d5b4bc27e67125ef85cfff98f45a75"
+	}
 }

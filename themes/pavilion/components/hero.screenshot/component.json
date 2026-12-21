@@ -358,19 +358,7 @@
 									"kind": "element",
 									"id": "frame",
 									"tag": "div",
-									"children": [
-										{
-											"kind": "text",
-											"id": "frameTitle",
-											"tag": "p",
-											"text": {
-												"$prop": "frameTitle"
-											},
-											"when": {
-												"$prop": "frameTitle"
-											}
-										}
-									]
+									"children": []
 								},
 								{
 									"kind": "text",
@@ -649,5 +637,8 @@
 	},
 	"clippedPictures": [
 		"media"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "ec3c9d9616c2dd9597ec29870aeff4ef0eda4a97e0962eaead855325ad08505b"
+	}
 }

@@ -216,29 +216,65 @@
 									"tag": "li",
 									"children": [
 										{
-											"kind": "text",
-											"id": "time",
-											"tag": "p",
-											"text": {
-												"$item": "time"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "title",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "caption",
-											"tag": "p",
-											"text": {
-												"$item": "caption"
-											}
+											"kind": "element",
+											"id": "words",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "time",
+													"tag": "p",
+													"text": {
+														"$item": "time"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "title",
+													"tag": "div",
+													"when": {
+														"$item": "title"
+													},
+													"link": {
+														"$item": "link"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-title",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"itemHeading": true,
+															"when": {
+																"$prop": "heading"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-title-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$item": "title"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
+												},
+												{
+													"kind": "text",
+													"id": "caption",
+													"tag": "p",
+													"text": {
+														"$item": "caption"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -426,5 +462,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "14fa67193d40c9c9190327aae56269551b05fcb82dc146b053d373bd7f9cf7a4",
+		"refused": "gives a frame with a long caption more room and sizes its time to the longest word, which a design of your own can’t work out."
 	}
 }

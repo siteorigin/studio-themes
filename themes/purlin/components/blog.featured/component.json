@@ -284,15 +284,42 @@
 											}
 										},
 										{
-											"kind": "link",
+											"kind": "element",
 											"id": "cardTitle",
-											"link": {
-												"$item": "pageLink"
-											},
-											"label": {
+											"tag": "div",
+											"when": {
 												"$item": "title"
 											},
-											"appearance": "plain"
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-cardTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"when": {
+														"$prop": "heading"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "md-cardTitle-untitled",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$item": "title"
+													},
+													"unless": {
+														"$prop": "heading"
+													}
+												}
+											],
+											"link": {
+												"$item": "pageLink"
+											}
 										},
 										{
 											"kind": "element",
@@ -340,7 +367,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "items"
+			}
 		}
 	},
 	"parts": {

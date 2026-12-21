@@ -296,14 +296,80 @@
 													"tag": "li",
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "stepTitle",
-															"tag": "h3",
-															"text": {
-																"$item": "title"
-															},
-															"itemHeading": true,
-															"headingInMarkdownOnly": true
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-title-1",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$item": "description"
+																	},
+																	"itemHeading": true,
+																	"headingInMarkdownOnly": true
+																},
+																{
+																	"kind": "element",
+																	"id": "md-title-not-1",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "description"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-title-2",
+																			"tag": "h3",
+																			"text": {
+																				"$item": "title"
+																			},
+																			"when": {
+																				"$item": "image"
+																			},
+																			"itemHeading": true,
+																			"headingInMarkdownOnly": true
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-title-not-2",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "image"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-title-link",
+																					"tag": "div",
+																					"when": {
+																						"$item": "link"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-title-3",
+																							"tag": "h3",
+																							"text": {
+																								"$item": "title"
+																							},
+																							"when": {
+																								"$item": "linkLabel"
+																							},
+																							"itemHeading": true,
+																							"headingInMarkdownOnly": true
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
 														},
 														{
 															"kind": "element",
@@ -577,5 +643,9 @@
 				"steps.link"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "adff39d119421407716d3be251bda8582253d58481484e06a3660c7eea26fe2c",
+		"refused": "shares one picture area once every step has a picture, and keeps the step just opened in view, which a design of your own can’t reproduce."
 	}
 }

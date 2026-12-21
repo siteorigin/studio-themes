@@ -389,22 +389,57 @@
 															}
 														},
 														{
-															"kind": "text",
-															"id": "rate",
-															"tag": "span",
-															"text": {
-																"$item": "rate"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "unit",
-															"tag": "span",
-															"text": {
-																"$item": "unit"
-															}
+															"kind": "element",
+															"id": "md-price",
+															"tag": "p",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-currency",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "currency"
+																	},
+																	"when": {
+																		"$prop": "currency"
+																	},
+																	"unless": {
+																		"$prop": "suffix"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "rate",
+																	"tag": "span",
+																	"text": {
+																		"$item": "rate"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-currency-after",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "currency"
+																	},
+																	"when": {
+																		"$prop": "suffix"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "unit",
+																	"tag": "span",
+																	"text": {
+																		"$item": "unit"
+																	}
+																}
+															]
 														}
-													]
+													],
+													"when": {
+														"$item": "title"
+													}
 												}
 											]
 										}
@@ -446,7 +481,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "items"
+			}
 		}
 	},
 	"parts": {
@@ -689,5 +727,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "98f96212e3075238e0bcaff99271d7d2054a50ee3915b6f0dd3e692f5cda4284",
+		"refused": "adds up the extras and quantities a visitor picks, which a design of your own can’t calculate."
 	}
 }

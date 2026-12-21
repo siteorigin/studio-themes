@@ -927,5 +927,42 @@
 			"heading": "The lunch shift",
 			"lead": "From turning the key at ten to putting the last chair away."
 		}
+	},
+	"blank-middle": {
+		"props": {
+			"steps": [
+				{
+					"id": "arrive",
+					"title": "Come to the hall",
+					"description": "We open the garden door at ten on Wednesday mornings.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "A community hall set up for a session, with tables, chairs and a tea urn"
+					}
+				},
+				{
+					"id": "cook",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "eat",
+					"title": "Take a seat",
+					"description": "Lunch is ready at noon. Arrive then if you’d prefer to join us just for the meal.",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours passing bread and ladling out soup at a long table"
+					}
+				}
+			]
+		},
+		"variants": {
+			"display": "all",
+			"layout": "media-first"
+		}
 	}
 }

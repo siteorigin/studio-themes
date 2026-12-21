@@ -243,12 +243,19 @@
 													},
 													"children": [
 														{
-															"kind": "text",
-															"id": "caption",
-															"tag": "figcaption",
-															"text": {
-																"$item": "caption"
-															}
+															"kind": "element",
+															"id": "figure",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "caption",
+																	"tag": "figcaption",
+																	"text": {
+																		"$item": "caption"
+																	}
+																}
+															]
 														}
 													],
 													"action": {
@@ -417,5 +424,9 @@
 	},
 	"clippedPictures": [
 		"image"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "55abb7ad5e8c7a9fb4e8c50e881ffb968c4b35ee889de3884be668e1344b5146",
+		"refused": "drops every second slide a step and shares its width out when there are only two, which a design of your own can’t work out."
+	}
 }

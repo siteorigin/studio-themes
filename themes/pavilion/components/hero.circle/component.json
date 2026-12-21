@@ -213,59 +213,66 @@
 						},
 						{
 							"kind": "element",
-							"id": "words",
+							"id": "scene",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
+									"kind": "element",
+									"id": "words",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "schedule",
+											"tag": "p",
+											"text": {
+												"$prop": "schedule"
+											},
+											"when": {
+												"$prop": "schedule"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "place",
+											"tag": "p",
+											"text": {
+												"$prop": "place"
+											},
+											"when": {
+												"$prop": "place"
+											}
+										}
+									]
 								},
 								{
-									"kind": "text",
-									"id": "schedule",
-									"tag": "p",
-									"text": {
-										"$prop": "schedule"
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
 									},
-									"when": {
-										"$prop": "schedule"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "place",
-									"tag": "p",
-									"text": {
-										"$prop": "place"
+									"label": {
+										"$prop": "actionLabel"
 									},
+									"appearance": "primary",
 									"when": {
-										"$prop": "place"
+										"$prop": "actionLink"
 									}
 								}
 							]
-						},
-						{
-							"kind": "link",
-							"id": "action",
-							"link": {
-								"$prop": "actionLink"
-							},
-							"label": {
-								"$prop": "actionLabel"
-							},
-							"appearance": "primary",
-							"when": {
-								"$prop": "actionLink"
-							}
 						},
 						{
 							"kind": "text",
@@ -444,5 +451,9 @@
 				"invitation": "Come from 10 am if you would like to cook."
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "6d1abc84f36a5dda084daa777818419371fd4ef13448ed87c926b23dc3cc61dc",
+		"refused": "draws its ring of chairs and cups in the theme’s own colours, which a design of your own can’t hold."
+	}
 }

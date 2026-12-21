@@ -363,65 +363,95 @@
 							"children": [
 								{
 									"kind": "element",
-									"id": "band",
+									"id": "md-band",
 									"tag": "li",
 									"children": [
 										{
 											"kind": "element",
-											"id": "words",
+											"id": "band",
 											"tag": "div",
 											"children": [
 												{
-													"kind": "link",
-													"id": "name",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "title"
-													},
-													"appearance": "plain",
-													"when": {
-														"$item": "title"
-													},
-													"itemHeading": true
+													"kind": "element",
+													"id": "words",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "element",
+															"id": "name",
+															"tag": "div",
+															"when": {
+																"$item": "title"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-name",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-name-untitled",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "when",
+															"tag": "p",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-day",
+																	"tag": "span",
+																	"text": {
+																		"$item": "day"
+																	},
+																	"when": {
+																		"$item": "day"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-time",
+																	"tag": "span",
+																	"text": {
+																		"$item": "time"
+																	},
+																	"when": {
+																		"$item": "time"
+																	}
+																}
+															]
+														}
+													]
 												},
 												{
 													"kind": "element",
-													"id": "when",
-													"tag": "p",
-													"children": [
-														{
-															"kind": "text",
-															"id": "md-day",
-															"tag": "span",
-															"text": {
-																"$item": "day"
-															},
-															"when": {
-																"$item": "day"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "md-time",
-															"tag": "span",
-															"text": {
-																"$item": "time"
-															},
-															"when": {
-																"$item": "time"
-															}
-														}
-													]
+													"id": "frame",
+													"tag": "div",
+													"children": []
 												}
-											]
-										},
-										{
-											"kind": "element",
-											"id": "frame",
-											"tag": "div",
-											"children": []
+											],
+											"link": {
+												"$item": "link"
+											}
 										}
 									]
 								}
@@ -762,5 +792,9 @@
 	],
 	"clippedPictures": [
 		"picture"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "e4176e180d7b892ed5c340e7120045b94a348a513a1dddc910c7b0f09ea04162",
+		"refused": "arranges all its bands by the longest of their names, which a design of your own can’t work out."
+	}
 }

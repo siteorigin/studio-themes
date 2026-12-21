@@ -48,34 +48,39 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   distinguish first-party release content from development or changed code. Markdown and Project health's
   heading outline can read more themes than search and button checks. Keep labels and destinations together in every
   kit. Test missing targets by looking at the real page even when the automated check passes.
-- **Items under a section with no heading.** Studio reads an `itemHeading` title one level below the section's
-  Heading level ([`itemHeadingFor`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/shared/item-heading.ts#L10-L13)) even
-  when the section's heading is empty, where the themes draw it at that level. Project health then reports a skipped
-  level the page does not have (`HEADING_LEVEL_SKIP`), which fails [the kit check](../shared/kit-health.ts). An
+- **Items under a section with no heading.** Studio reads an `itemHeading` title one level below the section's Heading
+  level
+  ([`itemHeadingFor`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/shared/item-heading.ts#L10-L13))
+  even when the section's heading is empty, where the themes draw it at that level. Project health then reports a
+  skipped level the page does not have (`HEADING_LEVEL_SKIP`), which fails [the kit check](../shared/kit-health.ts). An
   outline can say both cases ([SVELTE](SVELTE.md#the-manifest)). Those of Cruet's `pricing.menu` and
-  `content.schedule`, Rondo's `features.grid` and `features.alternating`, Pavilion's `team.grid` and `routes.growing`,
-  and Waypost's `team.grid`, `blog.posts`, `features.alternating`, `pricing.menu`, `pricing.seasons`, `place.access`,
-  `content.schedule`, `stay.beds`, `listing.*` and `trip.*` sections do. Any other theme's section needs the same before
-  a kit leaves its heading empty. The smallest change upstream is an outline flag for a title that takes the section's own level when
-  the heading is empty: not every section does, and Foundation's `features.grid` always goes one lower. No upstream
-  issue is filed yet. [The untitled section tests](../tests/untitled-sections.test.ts) hold what the pages
-  themselves serve.
+  `content.schedule`, Purlin's sections with titled items, Rondo's `features.grid` and `features.alternating`,
+  Pavilion's `team.grid` and `routes.growing`, and Waypost's `team.grid`, `blog.posts`, `features.alternating`,
+  `pricing.menu`, `pricing.seasons`, `place.access`, `content.schedule`, `stay.beds`, `listing.*` and `trip.*` sections
+  do. Any other theme's section needs the same before a kit leaves its heading empty. The smallest change upstream is
+  an outline flag for a title that takes the section's own level when the heading is empty: not every section does, and
+  Foundation's `features.grid` always goes one lower. No upstream issue is filed yet. [The untitled section
+  tests](../tests/untitled-sections.test.ts) hold what the pages themselves serve.
 - **A heading level the markup limits.** An outline names a level or the property that holds it, never a calculation.
   Waypost's `blog.posts`, `listing.cards`, `listing.compare`, `area.guide`, `place.access`, `pricing.seasons`,
-  `trip.departures`, `trip.itinerary` and `trip.checklist` draw their entries no higher than Heading 2, so with the heading empty and Heading level set to
-  Heading 1, Project health reads entries at Heading 1 that the page draws at Heading 2. It then reports page titles that
-  are not there, or, with one entry and no other title, misses that the page has none. No kit sets that. Set Heading
-  level to Heading 2, which draws the same, and give the page a title of its own.
+  `trip.departures`, `trip.itinerary` and `trip.checklist`, and Purlin's sections with titled items, draw their entries
+  no higher than Heading 2, so with the heading empty and Heading level set to Heading 1, Project health reads entries
+  at Heading 1 that the page draws at Heading 2. It then reports page titles that are not there, or, with one entry and
+  no other title, misses that the page has none. No kit sets that. Set Heading level to Heading 2, which draws the
+  same, and give the page a title of its own.
 - **Grouped lists in the Markdown copy.** Studio groups a menu's courses and a schedule's days itself only for
-  Foundation's sections ([`rendersAsShipped`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/shipped-copy.ts#L325-L327)).
-  Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's Markdown copy and
-  the heading outline Project health reads name the course or day again on every item, and Waypost's Markdown copy
-  does the same for a day (`content.schedule`), a course (`pricing.menu`) or a group (`listing.room`, `listing.house`,
-  `listing.unit`, `trip.route` and `trip.checklist`).
-- **A comparison table in the Markdown copy.** An outline has no table, and it names each part once, so four plans' prices
-  can't all follow the Plan price part an owner may hide. `pricing.compare` in Waypost, Mullion, Stator, Octavo and Cruet
-  declares only its buttons and its Markdown copy holds none of the rates. `data.table` is read whole. The smallest change upstream is an outline node for a table. No
-  upstream issue is filed yet.
+  Foundation's sections
+  ([`rendersAsShipped`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/shipped-copy.ts#L325-L327)).
+  Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's, Purlin's and
+  Rondo's Markdown copy and the heading outline Project health reads name the course or day again on every item.
+  Pavilion's copy does too, as a line of each item, so its days and categories are headings on the page that Project
+  health doesn't list. Waypost's Markdown copy names again a day (`content.schedule`), a course (`pricing.menu`) or a
+  group (`listing.room`, `listing.house`, `listing.unit`, `trip.route` and `trip.checklist`).
+- **A comparison table in the Markdown copy.** An outline has no node for a table, and it names each part once, so four
+  plans' prices can't all follow the Plan price part an owner may hide. So in every theme but Foundation, whose table
+  Studio writes itself, `pricing.compare` declares its buttons alone and the copy holds none of its prices. Put the
+  prices that matter on a page with `pricing.plans` too. `data.table` is read whole. The smallest change upstream is an
+  outline node for a table. No upstream issue is filed yet.
 - **What an outline can't ask.** An outline's node takes one `when` and one `unless`, and each reads whether a property
   or an item's field has a value. They can't read a layout option, another choice, a heading level, a slot, or whether
   any row of a list shows or has a link, though `shownWhen` can read a layout, and a node can't hold two of either. An empty list can be asked about
@@ -90,6 +95,14 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
     words over its list twice, once for each. A part's ID belongs to one node, so one of those parts hidden on an empty
     list that still shows is read as shown. The line an empty front page shows as its Heading 1 is read as a paragraph,
     since the other layouts draw it as one.
+  - Foundation's `tabs.showcase` reads each label with the panel it opens, and `pricing.toggle` names the period with
+    every price, where the page lists the tabs and the two periods once. `shop.search` and `shop.collection-grid` are
+    read by their heading before the site has a store. A block hidden in `hero.split`'s Supporting block leaves its room
+    above it, since a section can't ask whether what fills a slot is shown. `contact.visit` reads a captioned map
+    before its address, though with no introduction or no hours the page shows the address first. `content.roles`
+    reads its column labels over a stage with no words in it, and `blog.posts` reads an excerpt under each title
+    Featured first lists alone. Project health reads the first tab's heading, though the Opening tab setting opens
+    another.
   - Stator's second action is read with the first where the owner has moved it over the picture (`hero.split`) or the
     sample output (`hero.install`), or to a line of its own (`hero.screenshot`). The note under `hero.device`'s and
     `block.stores`'s store buttons is read before any store has a link, when the page leaves both out. `media.gallery`
@@ -99,6 +112,34 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   - Mullion's `hero.split` second picture and `intro.page` keep a caption, its work's name and its link in a layout that
     hides them, and they still reach the copy. `faq.list`'s questions are headings on the page in its Columns and Labels
     layouts, but not in its outline.
+  - Purlin's `content.media` reads its caption where the picture stands in the first layout, and `contact.details` reads
+    its action after the opening words, where the call card puts it under the first method. `content.routes` leaves its
+    calendar's marked days out, so say how often in the choice's own words, as Clear Day does. `hero.screenshot` reads
+    its picture's title in the plain frame, which hides it, and `pricing.menu` reads its categories as headings where
+    the Groups layout makes them the labels of its folds.
+  - In Purlin's `content.scope` hiding Lists side leaves the eyebrow and heading out of the copy, which the page keeps in the
+    Shutter layout alone.
+  - Rondo's `pricing.toggle` is read with both prices under each plan, where the page's switch shows one at a time, and
+    without the "Not offered" the page prints for a period only the other plans have. `tabs.showcase` is always read by
+    its first tab, whichever its Open on tab setting starts on. `media.gallery` and `block.download` are read by their
+    heading or their files' names before one has a picture or a file. `media.carousel` and `media.gallery` name a
+    picture that opens larger without a link, since it goes to no page. A step or picture with no title is called by
+    its place in the list on the page alone.
+  - Pavilion's `hero.credential` leaves out the sessions of a connected speaker, which only its code can match to the
+    speaker's address, and `hero.slide` names a session's speakers by the session's own links, without the role and
+    organisation their cards show, the ones with no page or not in the directory included, who have no card. A title in
+    two parts (`hero.handover`, `hero.marked`) is one heading on the page. An outline's heading holds one property, and
+    two would count as two page titles, so the second part is read as the words after it.
+  - Pavilion's sections whose rows are all unusable leave the page, or their list, before their words leave the copy:
+    `stats.row`, `media.gallery`, `media.carousel`, `logos.strip`, `content.pages` and `contact.hours` keep a heading,
+    and `hero.credential`, `block.download` and `content.checklist` the label or hint of their list. `tabs.showcase`'s
+    heading is read from its first tab, a blank one included, whichever its Open tab setting starts on. `content.pages` keeps
+    the descriptions its Titles layout hides, and `blog.posts` the summaries its Featured first layout leaves out
+    beside the lead. `content.worked` keeps an answer whose question was cleared.
+  - Where Pavilion's page uses a part for more than one thing, its ID is on one of them: a price for each period
+    (`pricing.toggle`), a step with and without its number (`content.worked`), an attribution under either size of
+    quotation (`testimonials.grid`) and the columns whose contents a layout trades (`hero.split`). Hidden, its other use
+    is still read.
   - Waypost's `floorplan.sheet` and `hero.plans` name every plan in their tabs before the first drawing, where the copy
     reads each plan with its own name, area, words and download. `floorplan.sheet` also keeps its heading and note over
     a list with no drawing and no file, which the page leaves out. `listing.unit` shows the details of a plan beside it
@@ -111,7 +152,24 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
 - **A form's choices from a collection.** A site kit can connect a list to a collection (`listSources`), but not a form
   question's choices: the pinned [theme content reader](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/theme-content.ts#L246)
   drops `choiceSources` ([siteorigin/studio#7041](https://github.com/siteorigin/studio/issues/7041)). Gather Catering's
-  quote form lists its kinds of event by hand, and an owner connects the question in Studio.
+  quote form lists its kinds of event by hand, as Pavilion's Clear Path and Charity kits list their programmes and
+  volunteer roles, and an owner connects the question in Studio.
+- **One detail of an entry outside a list.** On an ordinary page a whole list connects to a collection (`listSources`).
+  One word, line or cell can't, so a time an opening, a notice, a banner or the footer repeats is the page's own copy.
+  Pavilion's Charity and Community kits type their weekly times on Home alone: Community's opening names its gathering's
+  day, and each kit's week is typed too (Community's lists gatherings and groups together, which are two collections, and
+  a list connects to one). An owner who moves one changes Home as well. Leave a time out of a page's own copy where a
+  link to the entry will do, and connect every list that can be.
+- **A connected list in the order of the week.** A list sorts a choice by the letters of its value, so a list connected
+  to weekly entries can't follow their weekdays. Pavilion's Charity orders Visit's directions and session times by title, which is the
+  week's order as the kit has it. An owner who moves a programme can sort by the collection's own order instead, and
+  set that by hand.
+- **An icon from a choice.** A connected list gives an icon the choice's label, not its value
+  ([`collection-rows.ts`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/shared/collection-rows.ts#L170)),
+  and an unknown name draws a stand-in. Pavilion's Charity labels each of its programmes' icon choices with the icon's own
+  name. The smallest change upstream is to pass the value, as a choice does.
+- **A term by its ID.** A condition compares a category's name, not its ID. Renaming a track in Pavilion's Conference
+  leaves out its sessions' "More on" lists until the condition is given the new name.
 - **Structured data for a theme's FAQ and contact details.** Studio tells search engines a page's questions and answers,
   and a contact section's details, from Foundation's `faq.list` and `contact.details` alone
   ([`structuredContent`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/generator/checks.ts#L1188-L1194)

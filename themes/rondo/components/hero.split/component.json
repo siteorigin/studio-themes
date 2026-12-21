@@ -148,7 +148,7 @@
 					"children": [
 						{
 							"kind": "element",
-							"id": "content",
+							"id": "md-content",
 							"tag": "div",
 							"children": [
 								{
@@ -173,45 +173,52 @@
 									}
 								},
 								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
-								},
-								{
 									"kind": "element",
-									"id": "actions",
+									"id": "content",
 									"tag": "div",
 									"children": [
 										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$prop": "primaryLink"
-											},
-											"label": {
-												"$prop": "primaryLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "primaryLabel"
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
 											}
 										},
 										{
-											"kind": "link",
-											"id": "secondaryAction",
-											"link": {
-												"$prop": "secondaryLink"
-											},
-											"label": {
-												"$prop": "secondaryLabel"
-											},
-											"appearance": "secondary",
-											"when": {
-												"$prop": "secondaryLabel"
-											}
+											"kind": "element",
+											"id": "actions",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$prop": "primaryLink"
+													},
+													"label": {
+														"$prop": "primaryLabel"
+													},
+													"appearance": "primary",
+													"when": {
+														"$prop": "primaryLabel"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "secondaryAction",
+													"link": {
+														"$prop": "secondaryLink"
+													},
+													"label": {
+														"$prop": "secondaryLabel"
+													},
+													"appearance": "secondary",
+													"when": {
+														"$prop": "secondaryLabel"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -669,5 +676,9 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "1472566473ae9a78a4e82901471173c8cea5996e86a530499f3c3071aaf5f36b",
+		"refused": "fits its heading to the longest word and the length of the sentence, which a design of your own can’t do as the words change."
 	}
 }

@@ -204,20 +204,34 @@
 							}
 						},
 						{
-							"kind": "repeat",
-							"id": "md-variants",
-							"list": "items",
+							"kind": "element",
+							"id": "choices",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "md-label",
-									"tag": "p",
-									"text": {
-										"$item": "label"
-									},
-									"when": {
-										"$item": "image"
-									}
+									"kind": "repeat",
+									"id": "md-variants",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "tab",
+											"tag": "div",
+											"when": {
+												"$item": "image"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-label",
+													"tag": "p",
+													"text": {
+														"$item": "label"
+													}
+												}
+											]
+										}
+									]
 								}
 							]
 						},
@@ -464,5 +478,9 @@
 	],
 	"clippedPictures": [
 		"image"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "02a785de3b0bdf71fb2d6c8b3739ac8a5dd4dc4d64e677a67ae6c64ab9378b7f",
+		"refused": "stands its names in a list once one is long, with arrow keys to match, which a design of your own can’t reproduce."
+	}
 }

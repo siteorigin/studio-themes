@@ -36,7 +36,7 @@
 						{#if !has(item.value)}
 							<span class="facts__empty">—</span>
 						{:else if has(item.link)}
-							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" class="facts__value-link">{item.value}</SoLink>
+							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" class={['facts__value-link', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</SoLink>
 						{:else}
 							<span data-so-text={so_text?.('items.value', item.id)} class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
 						{/if}

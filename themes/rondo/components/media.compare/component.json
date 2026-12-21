@@ -548,5 +548,9 @@
 				"secondNote": "Ink fills the smallest spaces."
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "b7188b65e55b8d9cf57f791a2c0a03b9cb46a3e5426142c0a6a06eab77132565",
+		"refused": "lets visitors slide the line between its two pictures, which a design of your own can’t do."
+	}
 }

@@ -580,5 +580,8 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "0c15ec14c109c3eed4fd76f6a423b89a6829a3dc9914f16716f2cb35bff2e13d"
+	}
 }

@@ -351,7 +351,7 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-point",
+											"id": "point",
 											"tag": "li",
 											"children": [
 												{
@@ -704,5 +704,8 @@
 	},
 	"clippedPictures": [
 		"media"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "c64bc86746e36bbf68afb00f4fe5130a4022d7e7a4dc27bf37e2640088223a63"
+	}
 }

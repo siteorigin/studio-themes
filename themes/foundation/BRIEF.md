@@ -113,3 +113,40 @@ repeat within a page.
   its captions say, a row beside a picture becomes a ruled entry.
 - Example words are a real business's, never instructions to the author, except where only the author can have them (a
   client's own words, a client's name).
+
+## What an owner can change
+
+Reviewed in December 2026 (#286, after #282's Supporting block): all 69 components, by family, and one edit in each kit.
+
+- **An opening and its facts.** On Business Home, Key facts goes into the hero's Supporting block, the photograph becomes
+  a portrait, changes side and is taken out, and the theme is switched to the fixture and back. The block stays under the
+  action, in the words' column, with the same room above it, and no other section moves
+  (`tests/foundation-hero-slot.test.ts`). A new picture keeps the hero's Picture layout: a portrait in a panorama is
+  cropped until the owner chooses Inset portrait or Original proportions. Set the block's Heading level to 2 under a page
+  title.
+- **A hero inside a column.** The split follows its Container's width as well as the screen's: narrower than 48rem, as in
+  half a desktop page or under a maximum width of the owner's, the copy and the picture stack as they do on a tablet, in
+  every Picture layout.
+- **What the kits repeat.** Studio's evenings are typed in the event list and again as the form's choices and the visit
+  hours; an owner who moves one changes all three. A form choice keeps the value it is sent as when it is renamed, so a
+  moved evening is a new choice, not a renamed one. Business's $350 visit stands on Home, First visit and the facts
+  block's sample. A journal entry's date alone brings it to the front of Home, the archive and About.
+
+## Make it my own
+
+What each section declares (`rebuildReview`), read against the pinned Studio's `docs/themes.md`:
+
+- **Offered, 24:** the openings (`hero.centered`, `hero.split`, `hero.screenshot`), the features, `content.media`,
+  `content.steps`, `content.roles`, `content.text`, `content.summary`, `tabs.showcase`, `stats.row`,
+  `testimonials.grid`, `team.grid`, `pricing.plans`, `pricing.toggle`, `data.table`, `media.carousel`, `media.map`,
+  `media.embed`, `cta.banner`, `layout.section` and `layout.split`.
+- **Kept in code, 14:** `intro.page`, `logos.strip`, `content.steps-media`, `content.schedule`, `content.events`,
+  `pricing.compare`, `pricing.menu`, `faq.list`, `media.gallery`, `media.compare`, `media.guide`, `contact.details`,
+  `contact.visit` and `site.search`, each with what would be lost in its own `component.json`. Studio writes search
+  engines' data from Foundation's `faq.list` and `contact.details` alone, so for these two it is a real loss.
+- **What an offered section gives up.** A design of an owner's own keeps what a visitor sees when it is made, and is then
+  changed by hand. `tabs.showcase` keeps its opening tab, not the Opening tab setting, and its index takes the sideways
+  arrow keys. `hero.split` and `content.roles` keep one size of type, however long the words. `media.carousel` stops
+  listing captions once every picture is cleared, and `media.map` and `media.embed` keep their heading over an address
+  that can't be shown. `stator` and the other reviewed themes offer sections with the same devices.
+- **Never offered by Studio, 31:** the shell, lists of pages and posts, players, the form, blocks and store sections.

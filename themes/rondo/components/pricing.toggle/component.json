@@ -426,13 +426,39 @@
 											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-name",
-													"tag": "h3",
-													"text": {
+													"kind": "element",
+													"id": "planName",
+													"tag": "div",
+													"when": {
 														"$item": "name"
 													},
-													"itemHeading": true
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-planName",
+															"tag": "h3",
+															"text": {
+																"$item": "name"
+															},
+															"itemHeading": true,
+															"when": {
+																"$prop": "heading"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-planName-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
 													"kind": "text",
@@ -444,7 +470,7 @@
 												},
 												{
 													"kind": "text",
-													"id": "md-description",
+													"id": "description",
 													"tag": "p",
 													"text": {
 														"$item": "description"
@@ -871,5 +897,9 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "8b01fd7a124d3b182efc6132c680bda738f8ee6d5451f51293507d10899b5bdd",
+		"refused": "offers its billing switch only when the plans give both periods and sizes each price to its words, which a design of your own can’t work out."
 	}
 }

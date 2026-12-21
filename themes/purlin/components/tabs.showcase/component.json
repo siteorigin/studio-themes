@@ -319,12 +319,95 @@
 											"tag": "dt",
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "md-label",
 													"tag": "span",
-													"text": {
-														"$item": "label"
-													}
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-label-1",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															},
+															"when": {
+																"$item": "heading"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-md-label-2-only",
+															"tag": "span",
+															"unless": {
+																"$item": "heading"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-label-2",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	},
+																	"when": {
+																		"$item": "copy"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-md-label-3-only",
+																	"tag": "span",
+																	"unless": {
+																		"$item": "copy"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-label-3",
+																			"tag": "span",
+																			"text": {
+																				"$item": "label"
+																			},
+																			"when": {
+																				"$item": "image"
+																			}
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-md-label-4-only",
+																			"tag": "span",
+																			"unless": {
+																				"$item": "image"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-md-label-4-action",
+																					"tag": "span",
+																					"when": {
+																						"$item": "actionLabel"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-label-4",
+																							"tag": "span",
+																							"text": {
+																								"$item": "label"
+																							},
+																							"when": {
+																								"$item": "actionLink"
+																							}
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
 												}
 											]
 										}
@@ -342,16 +425,39 @@
 											"shownWhenChosen": true,
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "panelTitle",
-													"tag": "h3",
-													"text": {
-														"$item": "heading"
-													},
+													"tag": "div",
 													"when": {
 														"$item": "heading"
 													},
-													"itemHeading": true
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-panelTitle",
+															"tag": "h3",
+															"text": {
+																"$item": "heading"
+															},
+															"when": {
+																"$prop": "heading"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "md-panelTitle-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$item": "heading"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
 													"kind": "rich",
@@ -382,7 +488,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "tabs"
+			}
 		}
 	},
 	"parts": {
@@ -612,5 +721,9 @@
 	"fullListingOnly": true,
 	"clippedPictures": [
 		"image"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "013dd83b0b75ff751d5e043bb45f6641dbe2e6399233c2fdd02960ad49e91264",
+		"refused": "opens on the tab you choose from those that still have something to show, so it never starts on an empty one, which a design of your own can’t do."
+	}
 }

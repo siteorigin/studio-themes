@@ -107,6 +107,17 @@
 					"children": [
 						{
 							"kind": "text",
+							"id": "md-initials",
+							"tag": "p",
+							"text": {
+								"$prop": "initials"
+							},
+							"unless": {
+								"$prop": "portrait"
+							}
+						},
+						{
+							"kind": "text",
 							"id": "md-name",
 							"tag": "p",
 							"text": {

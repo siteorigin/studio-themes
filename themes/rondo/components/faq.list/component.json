@@ -537,5 +537,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "9eb06b37616e149d7b42ac7caeee13786e12899dbfd2de604bfc05a97c984330",
+		"refused": "opens the first question that has an answer and can keep one open at a time, which a design of your own can’t reproduce."
+	}
 }
