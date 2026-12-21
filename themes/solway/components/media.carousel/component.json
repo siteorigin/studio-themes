@@ -152,6 +152,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "slides"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -208,6 +211,9 @@
 											"kind": "element",
 											"id": "md-item",
 											"tag": "li",
+											"when": {
+												"$item": "image"
+											},
 											"children": [
 												{
 													"kind": "element",

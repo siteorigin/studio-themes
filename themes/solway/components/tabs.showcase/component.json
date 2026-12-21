@@ -358,22 +358,43 @@
 													"shownWhenChosen": true,
 													"children": [
 														{
-															"kind": "text",
-															"id": "md-heading",
-															"tag": "h3",
-															"text": {
-																"$item": "heading"
-															},
-															"when": {
-																"$item": "heading"
-															},
-															"itemHeading": true
-														},
-														{
 															"kind": "element",
 															"id": "panelCopy",
 															"tag": "div",
 															"children": [
+																{
+																	"kind": "element",
+																	"id": "panelHeading",
+																	"tag": "div",
+																	"when": {
+																		"$item": "heading"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-panelHeading",
+																			"tag": "h3",
+																			"text": {
+																				"$item": "heading"
+																			},
+																			"when": {
+																				"$prop": "heading"
+																			},
+																			"itemHeading": true
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-panelHeading-untitled",
+																			"tag": "h2",
+																			"text": {
+																				"$item": "heading"
+																			},
+																			"unless": {
+																				"$prop": "heading"
+																			}
+																		}
+																	]
+																},
 																{
 																	"kind": "rich",
 																	"id": "panelText",

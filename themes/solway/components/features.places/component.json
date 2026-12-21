@@ -285,25 +285,25 @@
 													"kind": "element",
 													"id": "placeRow",
 													"tag": "div",
+													"link": {
+														"$item": "link"
+													},
+													"when": {
+														"$item": "name"
+													},
 													"children": [
 														{
-															"kind": "link",
+															"kind": "text",
 															"id": "placeName",
-															"link": {
-																"$item": "link"
-															},
-															"label": {
-																"$item": "name"
-															},
-															"appearance": "plain",
-															"when": {
+															"tag": "span",
+															"text": {
 																"$item": "name"
 															}
 														},
 														{
 															"kind": "text",
 															"id": "placeDetail",
-															"tag": "p",
+															"tag": "span",
 															"text": {
 																"$item": "detail"
 															},
@@ -320,63 +320,73 @@
 							]
 						},
 						{
-							"kind": "text",
-							"id": "othersLabel",
-							"tag": "p",
-							"text": {
-								"$prop": "othersLabel"
-							},
-							"when": {
-								"$prop": "othersLabel"
-							}
-						},
-						{
 							"kind": "element",
-							"id": "md-others",
-							"tag": "ul",
+							"id": "md-others-shown",
+							"tag": "div",
 							"when": {
 								"$prop": "others"
 							},
 							"children": [
 								{
-									"kind": "repeat",
-									"id": "md-others-repeat",
-									"list": "others",
+									"kind": "text",
+									"id": "othersLabel",
+									"tag": "p",
+									"text": {
+										"$prop": "othersLabel"
+									},
+									"when": {
+										"$prop": "othersLabel"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "md-others",
+									"tag": "ul",
+									"when": {
+										"$prop": "others"
+									},
 									"children": [
 										{
-											"kind": "element",
-											"id": "md-others-item",
-											"tag": "li",
+											"kind": "repeat",
+											"id": "md-others-repeat",
+											"list": "others",
 											"children": [
 												{
 													"kind": "element",
-													"id": "otherRow",
-													"tag": "div",
+													"id": "md-others-item",
+													"tag": "li",
 													"children": [
 														{
-															"kind": "link",
-															"id": "otherName",
+															"kind": "element",
+															"id": "otherRow",
+															"tag": "div",
 															"link": {
 																"$item": "link"
 															},
-															"label": {
-																"$item": "name"
-															},
-															"appearance": "plain",
 															"when": {
 																"$item": "name"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "md-other-detail",
-															"tag": "p",
-															"text": {
-																"$item": "detail"
 															},
-															"when": {
-																"$item": "detail"
-															}
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "otherName",
+																	"tag": "span",
+																	"text": {
+																		"$item": "name"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-other-detail",
+																	"tag": "span",
+																	"text": {
+																		"$item": "detail"
+																	},
+																	"when": {
+																		"$item": "detail"
+																	}
+																}
+															]
 														}
 													]
 												}

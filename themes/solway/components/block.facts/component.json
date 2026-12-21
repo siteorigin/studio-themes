@@ -157,6 +157,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "div",
+			"when": {
+				"$prop": "items"
+			},
 			"children": [
 				{
 					"kind": "text",
@@ -188,6 +191,9 @@
 									"kind": "element",
 									"id": "row",
 									"tag": "li",
+									"when": {
+										"$item": "value"
+									},
 									"children": [
 										{
 											"kind": "text",
@@ -228,6 +234,9 @@
 													},
 													"when": {
 														"$item": "value"
+													},
+													"unless": {
+														"$item": "link"
 													}
 												}
 											]

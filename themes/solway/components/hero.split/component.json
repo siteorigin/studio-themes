@@ -314,41 +314,41 @@
 						},
 						{
 							"kind": "element",
-							"id": "facts",
-							"tag": "ul",
-							"children": [
-								{
-									"kind": "repeat",
-									"id": "md-facts",
-									"list": "facts",
-									"children": [
-										{
-											"kind": "element",
-											"id": "fact",
-											"tag": "li",
-											"children": [
-												{
-													"kind": "text",
-													"id": "md-fact-label",
-													"tag": "span",
-													"text": {
-														"$item": "label"
-													}
-												}
-											]
-										}
-									]
-								}
-							],
-							"when": {
-								"$prop": "facts"
-							}
-						},
-						{
-							"kind": "element",
 							"id": "card",
 							"tag": "div",
 							"children": [
+								{
+									"kind": "element",
+									"id": "facts",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-facts",
+											"list": "facts",
+											"children": [
+												{
+													"kind": "element",
+													"id": "fact",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-fact-label",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															}
+														}
+													]
+												}
+											]
+										}
+									],
+									"when": {
+										"$prop": "facts"
+									}
+								},
 								{
 									"kind": "element",
 									"id": "actions",

@@ -7,7 +7,7 @@
  *
  * Between them the sections listed cover a heading level a property chooses, repeated lists with item headings,
  * conditional actions, a heading only the Markdown reads, words the outline holds itself, a panel a visitor reveals,
- * a block placed in a slot, and a part the placement hides, in six themes' markup. A section is listed once all its cases agree, or differ only
+ * a block placed in a slot, and a part the placement hides, in seven themes' markup. A section is listed once all its cases agree, or differ only
  * as ACCEPTED says, in the case it names, with the reason.
  *
  * To reproduce a failure, or to see how any other section reads:
@@ -36,6 +36,7 @@ import {
   type PageText,
   type Read
 } from '../scripts/outline-check';
+import { SOLWAY_ACCEPTED, type Accepted } from './helpers/solway-outlines';
 
 const root = process.cwd();
 
@@ -64,6 +65,19 @@ const HELD: Record<string, string[]> = {
   purlin: ['block.facts'],
   // A guide whose panels a visitor chooses, the first shown as the page opens; a block in a slot, after two buttons.
   foundation: ['media.guide', 'hero.split'],
+  // Every outline Solway declares outside its shop sections, whose words wait for a shop. What an outline can't say of
+  // them is listed in tests/helpers/solway-outlines.ts.
+  solway: [
+    'hero.centered', 'hero.split', 'hero.looks', 'hero.hand', 'hero.hands', 'hero.between', 'hero.quiet',
+    'hero.sentence', 'hero.movement', 'hero.watching', 'hero.harder', 'hero.screenshot', 'intro.page', 'logos.strip',
+    'features.grid', 'features.places', 'features.locks', 'features.bento', 'content.media', 'features.alternating',
+    'tabs.showcase', 'content.steps-media', 'content.steps', 'content.visit', 'content.signal', 'content.pause',
+    'content.growing', 'content.rest', 'content.progress', 'content.text', 'stats.row', 'testimonials.grid',
+    'team.grid', 'pricing.plans', 'pricing.toggle', 'pricing.pass', 'pricing.visits', 'pricing.walk', 'faq.list',
+    'content.pages', 'blog.featured', 'blog.posts', 'media.gallery', 'media.carousel', 'cta.banner',
+    'contact.details', 'contact.locations', 'contact.booking', 'site.search', 'block.feature', 'block.stat',
+    'block.testimonial', 'block.callout', 'block.download', 'block.facts'
+  ],
   // The product demonstrations: a picture, a phone's screens, a terminal and a worked example, with what each says of
   // itself. Then the sections whose every case agrees, and two whose layouts move a part.
   stator: [
@@ -95,8 +109,16 @@ const HELD: Record<string, string[]> = {
   ]
 };
 
-/** The sections held that say nothing until the owner adds pictures, so whose defaults read nothing. */
-const EMPTY_AT_FIRST = ['stator / media.gallery', 'stator / media.carousel'];
+/** The sections held that say nothing until the site has pictures, posts or pages for them, so whose defaults read nothing. */
+const EMPTY_AT_FIRST = [
+  'stator / media.gallery',
+  'stator / media.carousel',
+  'solway / media.gallery',
+  'solway / media.carousel',
+  'solway / blog.featured',
+  'solway / blog.posts',
+  'solway / content.pages'
+];
 
 /** What a case's placement sets: its properties, and the option of each variant axis it chooses. */
 type Settings = Record<string, unknown>;
@@ -105,7 +127,8 @@ type Settings = Record<string, unknown>;
  * Differences that are the design's, not the outline's, each as the line it is found as, and why. `*` for the case is
  * every case whose settings make it (`when`), and those alone: found on any other, it is a mistake in the outline.
  */
-const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => boolean }> = {
+const ACCEPTED: Accepted = {
+  ...SOLWAY_ACCEPTED,
   'broadsheet / hero.split / wide-no-image / caption: the page shows it, the outline does not':
     'the stylesheet hides the figure, its caption with it, while it holds no picture, as the outline does',
   'mullion / hero.split / pair-after-switch / detailTitle: the outline shows it, the page does not':

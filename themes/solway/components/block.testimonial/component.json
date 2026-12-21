@@ -87,6 +87,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "figure",
+			"when": {
+				"$prop": "quote"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -125,18 +128,25 @@
 							}
 						},
 						{
-							"kind": "link",
+							"kind": "element",
 							"id": "source",
+							"tag": "div",
 							"link": {
 								"$prop": "sourceLink"
 							},
-							"label": {
-								"$prop": "sourceLabel"
-							},
-							"appearance": "text",
 							"when": {
 								"$prop": "sourceLabel"
-							}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-source-label",
+									"tag": "span",
+									"text": {
+										"$prop": "sourceLabel"
+									}
+								}
+							]
 						},
 						{
 							"kind": "text",

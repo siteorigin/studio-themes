@@ -184,6 +184,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "kinds"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -251,32 +254,43 @@
 													}
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "title",
-													"tag": "p",
-													"text": {
-														"$item": "title"
-													},
+													"tag": "div",
 													"when": {
 														"$item": "title"
-													}
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-title",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"when": {
+																"$prop": "heading"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "md-title-untitled",
+															"tag": "h2",
+															"text": {
+																"$item": "title"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
 													"kind": "element",
 													"id": "facts",
 													"tag": "div",
 													"children": [
-														{
-															"kind": "text",
-															"id": "format",
-															"tag": "p",
-															"text": {
-																"$item": "format"
-															},
-															"when": {
-																"$item": "format"
-															}
-														},
 														{
 															"kind": "text",
 															"id": "duration",
@@ -286,6 +300,17 @@
 															},
 															"when": {
 																"$item": "duration"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "format",
+															"tag": "p",
+															"text": {
+																"$item": "format"
+															},
+															"when": {
+																"$item": "format"
 															}
 														}
 													]

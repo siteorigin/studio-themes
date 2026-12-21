@@ -315,16 +315,37 @@
 													"tag": "div",
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "featuredTitle",
-															"tag": "h3",
-															"text": {
-																"$prop": "featuredTitle"
-															},
-															"itemHeading": true,
+															"tag": "div",
 															"when": {
 																"$prop": "featuredTitle"
-															}
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-featuredTitle",
+																	"tag": "h3",
+																	"text": {
+																		"$prop": "featuredTitle"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-featuredTitle-untitled",
+																	"tag": "h2",
+																	"text": {
+																		"$prop": "featuredTitle"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",
@@ -379,16 +400,37 @@
 																	"tag": "div",
 																	"children": [
 																		{
-																			"kind": "text",
+																			"kind": "element",
 																			"id": "cardTitle",
-																			"tag": "h3",
-																			"text": {
-																				"$item": "title"
-																			},
-																			"itemHeading": true,
+																			"tag": "div",
 																			"when": {
 																				"$item": "title"
-																			}
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-cardTitle",
+																					"tag": "h3",
+																					"text": {
+																						"$item": "title"
+																					},
+																					"when": {
+																						"$prop": "heading"
+																					},
+																					"itemHeading": true
+																				},
+																				{
+																					"kind": "text",
+																					"id": "md-cardTitle-untitled",
+																					"tag": "h2",
+																					"text": {
+																						"$item": "title"
+																					},
+																					"unless": {
+																						"$prop": "heading"
+																					}
+																				}
+																			]
 																		},
 																		{
 																			"kind": "text",

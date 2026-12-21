@@ -534,6 +534,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "items"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -603,16 +606,37 @@
 													"tag": "div",
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "name",
-															"tag": "h3",
-															"text": {
-																"$item": "name"
-															},
+															"tag": "div",
 															"when": {
 																"$item": "name"
 															},
-															"itemHeading": true
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-name",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-name-untitled",
+																	"tag": "h2",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",

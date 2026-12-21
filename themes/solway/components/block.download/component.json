@@ -148,6 +148,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "div",
+			"when": {
+				"$prop": "files"
+			},
 			"children": [
 				{
 					"kind": "text",
@@ -176,6 +179,9 @@
 									"kind": "element",
 									"id": "md-file",
 									"tag": "li",
+									"when": {
+										"$item": "title"
+									},
 									"children": [
 										{
 											"kind": "element",

@@ -274,6 +274,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "items"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -342,49 +345,62 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "item",
-											"tag": "details",
+											"id": "md-answered",
+											"tag": "div",
+											"when": {
+												"$item": "answer"
+											},
 											"children": [
 												{
 													"kind": "element",
-													"id": "summary",
-													"tag": "summary",
+													"id": "item",
+													"tag": "details",
+													"when": {
+														"$item": "question"
+													},
 													"children": [
 														{
-															"kind": "text",
-															"id": "question",
-															"tag": "span",
-															"text": {
-																"$item": "question"
-															}
-														}
-													]
-												},
-												{
-													"kind": "element",
-													"id": "answer",
-													"tag": "div",
-													"children": [
-														{
-															"kind": "rich",
-															"id": "md-answer",
-															"text": {
-																"$item": "answer"
-															}
+															"kind": "element",
+															"id": "summary",
+															"tag": "summary",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "question",
+																	"tag": "span",
+																	"text": {
+																		"$item": "question"
+																	}
+																}
+															]
 														},
 														{
-															"kind": "link",
-															"id": "answerLink",
-															"label": {
-																"$item": "linkLabel"
-															},
-															"link": {
-																"$item": "link"
-															},
-															"appearance": "text",
-															"when": {
-																"$item": "linkLabel"
-															}
+															"kind": "element",
+															"id": "answer",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "rich",
+																	"id": "md-answer",
+																	"text": {
+																		"$item": "answer"
+																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "answerLink",
+																	"label": {
+																		"$item": "linkLabel"
+																	},
+																	"link": {
+																		"$item": "link"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "linkLabel"
+																	}
+																}
+															]
 														}
 													]
 												}

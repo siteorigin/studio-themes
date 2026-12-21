@@ -194,6 +194,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "images"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -250,6 +253,9 @@
 											"kind": "element",
 											"id": "md-image",
 											"tag": "li",
+											"when": {
+												"$item": "image"
+											},
 											"children": [
 												{
 													"kind": "element",

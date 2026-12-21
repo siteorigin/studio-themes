@@ -217,6 +217,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "stages"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -290,16 +293,37 @@
 											}
 										},
 										{
-											"kind": "text",
+											"kind": "element",
 											"id": "stageTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
+											"tag": "div",
 											"when": {
 												"$item": "title"
 											},
-											"itemHeading": true
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-stageTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"when": {
+														"$prop": "heading"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "md-stageTitle-untitled",
+													"tag": "h2",
+													"text": {
+														"$item": "title"
+													},
+													"unless": {
+														"$prop": "heading"
+													}
+												}
+											]
 										},
 										{
 											"kind": "text",

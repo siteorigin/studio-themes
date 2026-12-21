@@ -314,6 +314,9 @@
 											"kind": "element",
 											"id": "alt",
 											"tag": "div",
+											"when": {
+												"$prop": "altLink"
+											},
 											"children": [
 												{
 													"kind": "text",

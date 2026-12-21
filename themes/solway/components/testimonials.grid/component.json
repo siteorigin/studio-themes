@@ -214,255 +214,161 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "items"
+			},
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					},
-					"when": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
-					"when": {
-						"$prop": "items"
-					},
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "featuredCard",
-									"tag": "li",
-									"children": [
-										{
-											"kind": "element",
-											"id": "featuredCard-quote",
-											"tag": "blockquote",
-											"children": [
-												{
-													"kind": "text",
-													"id": "featuredQuote",
-													"tag": "p",
-													"text": {
-														"$item": "quote"
-													}
-												}
-											],
-											"when": {
-												"$item": "quote"
-											}
-										},
-										{
-											"kind": "element",
-											"id": "featuredCard-person",
-											"tag": "div",
-											"children": [
-												{
-													"kind": "text",
-													"id": "featuredCard-name",
-													"tag": "span",
-													"text": {
-														"$item": "name"
-													},
-													"when": {
-														"$item": "name"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "featuredCard-role",
-													"tag": "span",
-													"text": {
-														"$item": "role"
-													},
-													"when": {
-														"$item": "role"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "featuredCard-source",
-													"tag": "span",
-													"text": {
-														"$item": "source"
-													},
-													"when": {
-														"$item": "source"
-													},
-													"unless": {
-														"$item": "sourceLink"
-													}
-												},
-												{
-													"kind": "link",
-													"id": "featuredCard-sourceLink",
-													"label": {
-														"$item": "source"
-													},
-													"link": {
-														"$item": "sourceLink"
-													},
-													"appearance": "link",
-													"when": {
-														"$item": "sourceLink"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "featuredCard-date",
-													"tag": "span",
-													"text": {
-														"$item": "date"
-													},
-													"when": {
-														"$item": "date"
-													}
-												}
-											],
-											"when": {
-												"$item": "quote"
-											}
-										}
-									],
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
 									"when": {
-										"$item": "featured"
+										"$prop": "eyebrow"
 									}
 								},
 								{
-									"kind": "element",
-									"id": "card",
-									"tag": "li",
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
 											"kind": "element",
-											"id": "card-quote",
-											"tag": "blockquote",
-											"children": [
-												{
-													"kind": "text",
-													"id": "quote",
-													"tag": "p",
-													"text": {
-														"$item": "quote"
-													}
-												}
-											],
+											"id": "card",
+											"tag": "li",
 											"when": {
 												"$item": "quote"
-											}
-										},
-										{
-											"kind": "element",
-											"id": "caption",
-											"tag": "div",
+											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "name",
-													"tag": "span",
-													"text": {
-														"$item": "name"
-													},
-													"when": {
-														"$item": "name"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "role",
-													"tag": "span",
-													"text": {
-														"$item": "role"
-													},
-													"when": {
-														"$item": "role"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "source",
-													"tag": "span",
-													"text": {
-														"$item": "source"
-													},
-													"when": {
-														"$item": "source"
-													},
-													"unless": {
-														"$item": "sourceLink"
-													}
-												},
-												{
-													"kind": "link",
-													"id": "sourceLink",
-													"label": {
-														"$item": "source"
-													},
-													"link": {
-														"$item": "sourceLink"
-													},
-													"appearance": "link",
-													"when": {
-														"$item": "sourceLink"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "date",
-													"tag": "span",
-													"text": {
-														"$item": "date"
-													},
-													"when": {
-														"$item": "date"
-													}
+													"kind": "element",
+													"id": "quoteBody",
+													"tag": "figure",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-quote",
+															"tag": "blockquote",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "quote",
+																	"tag": "p",
+																	"text": {
+																		"$item": "quote"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "caption",
+															"tag": "figcaption",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "name",
+																	"tag": "span",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"when": {
+																		"$item": "name"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "role",
+																	"tag": "span",
+																	"text": {
+																		"$item": "role"
+																	},
+																	"when": {
+																		"$item": "role"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "source",
+																	"tag": "div",
+																	"link": {
+																		"$item": "sourceLink"
+																	},
+																	"when": {
+																		"$item": "source"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-source",
+																			"tag": "span",
+																			"text": {
+																				"$item": "source"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "text",
+																	"id": "date",
+																	"tag": "span",
+																	"text": {
+																		"$item": "date"
+																	},
+																	"when": {
+																		"$item": "date"
+																	}
+																}
+															]
+														}
+													]
 												}
-											],
-											"when": {
-												"$item": "quote"
-											}
+											]
 										}
-									],
-									"unless": {
-										"$item": "featured"
-									},
-									"when": {
-										"$item": "quote"
-									}
+									]
 								}
 							]
 						}

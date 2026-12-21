@@ -385,6 +385,9 @@
 													"kind": "element",
 													"id": "method",
 													"tag": "li",
+													"when": {
+														"$item": "value"
+													},
 													"children": [
 														{
 															"kind": "text",
@@ -452,6 +455,9 @@
 															"kind": "element",
 															"id": "hoursRow",
 															"tag": "div",
+															"when": {
+																"$item": "time"
+															},
 															"children": [
 																{
 																	"kind": "text",

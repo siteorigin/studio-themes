@@ -187,6 +187,151 @@
 							]
 						},
 						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ol",
+							"children": [
+								{
+									"kind": "element",
+									"id": "visit",
+									"tag": "li",
+									"when": {
+										"$prop": "firstMinutes"
+									},
+									"children": [
+										{
+											"kind": "element",
+											"id": "time",
+											"tag": "p",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-first-length",
+													"tag": "span",
+													"text": {
+														"$prop": "firstMinutes"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-first-unit",
+													"tag": "span",
+													"text": {
+														"$prop": "unit"
+													},
+													"when": {
+														"$prop": "unit"
+													}
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "title",
+											"tag": "span",
+											"text": {
+												"$prop": "firstTitle"
+											},
+											"when": {
+												"$prop": "firstTitle"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "price",
+											"tag": "span",
+											"text": {
+												"$prop": "firstPrice"
+											},
+											"when": {
+												"$prop": "firstPrice"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "note",
+											"tag": "p",
+											"text": {
+												"$prop": "firstNote"
+											},
+											"when": {
+												"$prop": "firstNote"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "md-next-visit",
+									"tag": "li",
+									"when": {
+										"$prop": "nextMinutes"
+									},
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-next-time",
+											"tag": "p",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-next-length",
+													"tag": "span",
+													"text": {
+														"$prop": "nextMinutes"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-next-unit",
+													"tag": "span",
+													"text": {
+														"$prop": "unit"
+													},
+													"when": {
+														"$prop": "unit"
+													}
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "md-next-title",
+											"tag": "span",
+											"text": {
+												"$prop": "nextTitle"
+											},
+											"when": {
+												"$prop": "nextTitle"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-next-price",
+											"tag": "span",
+											"text": {
+												"$prop": "nextPrice"
+											},
+											"when": {
+												"$prop": "nextPrice"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-next-note",
+											"tag": "p",
+											"text": {
+												"$prop": "nextNote"
+											},
+											"when": {
+												"$prop": "nextNote"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
 							"kind": "link",
 							"id": "action",
 							"link": {
@@ -199,121 +344,6 @@
 							"when": {
 								"$prop": "actionLabel"
 							}
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "list",
-					"tag": "ol",
-					"children": [
-						{
-							"kind": "element",
-							"id": "first",
-							"tag": "li",
-							"when": {
-								"$prop": "firstMinutes"
-							},
-							"children": [
-								{
-									"kind": "text",
-									"id": "firstTitle",
-									"tag": "p",
-									"text": {
-										"$prop": "firstTitle"
-									},
-									"when": {
-										"$prop": "firstTitle"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "firstMinutes",
-									"tag": "p",
-									"text": {
-										"$prop": "firstMinutes"
-									},
-									"when": {
-										"$prop": "firstMinutes"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "firstPrice",
-									"tag": "p",
-									"text": {
-										"$prop": "firstPrice"
-									},
-									"when": {
-										"$prop": "firstPrice"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "firstNote",
-									"tag": "p",
-									"text": {
-										"$prop": "firstNote"
-									},
-									"when": {
-										"$prop": "firstNote"
-									}
-								}
-							]
-						},
-						{
-							"kind": "element",
-							"id": "next",
-							"tag": "li",
-							"when": {
-								"$prop": "nextMinutes"
-							},
-							"children": [
-								{
-									"kind": "text",
-									"id": "nextTitle",
-									"tag": "p",
-									"text": {
-										"$prop": "nextTitle"
-									},
-									"when": {
-										"$prop": "nextTitle"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "nextMinutes",
-									"tag": "p",
-									"text": {
-										"$prop": "nextMinutes"
-									},
-									"when": {
-										"$prop": "nextMinutes"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "nextPrice",
-									"tag": "p",
-									"text": {
-										"$prop": "nextPrice"
-									},
-									"when": {
-										"$prop": "nextPrice"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "nextNote",
-									"tag": "p",
-									"text": {
-										"$prop": "nextNote"
-									},
-									"when": {
-										"$prop": "nextNote"
-									}
-								}
-							]
 						}
 					]
 				}

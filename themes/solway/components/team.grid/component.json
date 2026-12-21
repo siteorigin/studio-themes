@@ -256,6 +256,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "people"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -323,16 +326,83 @@
 											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "name",
-													"tag": "h3",
-													"text": {
-														"$item": "name"
-													},
-													"itemHeading": true,
+													"tag": "div",
 													"when": {
 														"$item": "name"
-													}
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-name-named",
+															"tag": "div",
+															"when": {
+																"$item": "linkLabel"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-name-plain",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-name-plain-untitled",
+																	"tag": "h2",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-name-linked",
+															"tag": "div",
+															"link": {
+																"$item": "link"
+															},
+															"unless": {
+																"$item": "linkLabel"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-name-link",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-name-link-untitled",
+																	"tag": "h2",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
+														}
+													]
 												},
 												{
 													"kind": "text",

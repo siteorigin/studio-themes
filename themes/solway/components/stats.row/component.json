@@ -146,6 +146,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "items"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -205,54 +208,67 @@
 											"children": [
 												{
 													"kind": "element",
-													"id": "figure",
+													"id": "md-labelled",
 													"tag": "div",
+													"when": {
+														"$item": "label"
+													},
 													"children": [
 														{
 															"kind": "element",
-															"id": "label",
-															"tag": "dt",
+															"id": "figure",
+															"tag": "div",
+															"when": {
+																"$item": "value"
+															},
 															"children": [
 																{
-																	"kind": "text",
-																	"id": "md-label",
-																	"tag": "span",
-																	"text": {
-																		"$item": "label"
-																	}
-																}
-															]
-														},
-														{
-															"kind": "element",
-															"id": "md-value-row",
-															"tag": "dd",
-															"children": [
+																	"kind": "element",
+																	"id": "label",
+																	"tag": "dt",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-label",
+																			"tag": "span",
+																			"text": {
+																				"$item": "label"
+																			}
+																		}
+																	]
+																},
 																{
-																	"kind": "text",
-																	"id": "value",
-																	"tag": "span",
-																	"text": {
-																		"$item": "value"
-																	}
+																	"kind": "element",
+																	"id": "md-value-row",
+																	"tag": "dd",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "value",
+																			"tag": "span",
+																			"text": {
+																				"$item": "value"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "unit",
+																			"tag": "span",
+																			"text": {
+																				"$item": "unit"
+																			}
+																		}
+																	]
 																},
 																{
 																	"kind": "text",
-																	"id": "unit",
-																	"tag": "span",
+																	"id": "context",
+																	"tag": "dd",
 																	"text": {
-																		"$item": "unit"
+																		"$item": "context"
 																	}
 																}
 															]
-														},
-														{
-															"kind": "text",
-															"id": "context",
-															"tag": "dd",
-															"text": {
-																"$item": "context"
-															}
 														}
 													]
 												}

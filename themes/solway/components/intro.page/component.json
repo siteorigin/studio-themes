@@ -235,7 +235,14 @@
 											"text": {
 												"$prop": "lead"
 											}
-										},
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "card",
+									"tag": "div",
+									"children": [
 										{
 											"kind": "element",
 											"id": "facts",

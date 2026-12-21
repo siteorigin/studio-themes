@@ -131,19 +131,6 @@
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "title",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "title"
-							},
-							"when": {
-								"$prop": "title"
-							}
-						},
-						{
 							"kind": "element",
 							"id": "md-badge",
 							"tag": "p",
@@ -157,6 +144,19 @@
 									}
 								}
 							]
+						},
+						{
+							"kind": "text",
+							"id": "title",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "title"
+							},
+							"when": {
+								"$prop": "title"
+							}
 						},
 						{
 							"kind": "text",

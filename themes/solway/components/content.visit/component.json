@@ -256,6 +256,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "steps"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -344,13 +347,37 @@
 													]
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "stepTitle",
-													"tag": "h3",
-													"text": {
+													"tag": "div",
+													"when": {
 														"$item": "title"
 													},
-													"itemHeading": true
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-stepTitle",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"when": {
+																"$prop": "heading"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "md-stepTitle-untitled",
+															"tag": "h2",
+															"text": {
+																"$item": "title"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
 													"kind": "element",
@@ -396,40 +423,47 @@
 												},
 												{
 													"kind": "element",
-													"id": "md-note-label-shown",
-													"tag": "span",
-													"when": {
-														"$prop": "showLabels"
-													},
-													"children": [
-														{
-															"kind": "text",
-															"id": "md-note-label",
-															"tag": "span",
-															"text": {
-																"$prop": "noteLabel"
-															},
-															"when": {
-																"$prop": "noteLabel"
-															}
-														}
-													]
-												},
-												{
-													"kind": "element",
-													"id": "stepNote",
-													"tag": "p",
+													"id": "md-note",
+													"tag": "div",
 													"when": {
 														"$item": "note"
 													},
 													"children": [
 														{
-															"kind": "text",
-															"id": "md-note-text",
+															"kind": "element",
+															"id": "md-note-label-shown",
 															"tag": "span",
-															"text": {
-																"$item": "note"
-															}
+															"when": {
+																"$prop": "showLabels"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-note-label",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "noteLabel"
+																	},
+																	"when": {
+																		"$prop": "noteLabel"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "stepNote",
+															"tag": "p",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-note-text",
+																	"tag": "span",
+																	"text": {
+																		"$item": "note"
+																	}
+																}
+															]
 														}
 													]
 												}

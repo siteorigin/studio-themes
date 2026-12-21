@@ -212,6 +212,17 @@
 							"tag": "div",
 							"children": [
 								{
+									"kind": "text",
+									"id": "md-question",
+									"tag": "p",
+									"text": {
+										"$prop": "question"
+									},
+									"when": {
+										"$prop": "question"
+									}
+								},
+								{
 									"kind": "element",
 									"id": "buy",
 									"tag": "div",

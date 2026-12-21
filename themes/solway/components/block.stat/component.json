@@ -56,19 +56,22 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "div",
+			"when": {
+				"$prop": "value"
+			},
 			"children": [
 				{
 					"kind": "element",
 					"id": "figure",
 					"tag": "dl",
-					"when": {
-						"$prop": "label"
-					},
 					"children": [
 						{
 							"kind": "element",
 							"id": "label",
 							"tag": "dt",
+							"when": {
+								"$prop": "label"
+							},
 							"children": [
 								{
 									"kind": "text",
@@ -99,31 +102,8 @@
 									"tag": "span",
 									"text": {
 										"$prop": "unit"
-									}
-								}
-							]
-						},
-						{
-							"kind": "element",
-							"id": "md-reading",
-							"tag": "p",
-							"unless": {
-								"$prop": "label"
-							},
-							"children": [
-								{
-									"kind": "text",
-									"id": "md-value",
-									"tag": "span",
-									"text": {
-										"$prop": "value"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "md-unit",
-									"tag": "span",
-									"text": {
+									},
+									"when": {
 										"$prop": "unit"
 									}
 								}

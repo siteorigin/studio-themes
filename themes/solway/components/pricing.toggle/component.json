@@ -286,6 +286,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "plans"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -344,13 +347,37 @@
 											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "name",
-													"tag": "h3",
-													"text": {
+													"tag": "div",
+													"when": {
 														"$item": "name"
 													},
-													"itemHeading": true
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-name",
+															"tag": "h3",
+															"text": {
+																"$item": "name"
+															},
+															"when": {
+																"$prop": "heading"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "md-name-untitled",
+															"tag": "h2",
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
 													"kind": "text",
@@ -375,7 +402,7 @@
 													"children": [
 														{
 															"kind": "text",
-															"id": "md-monthly-price",
+															"id": "price",
 															"tag": "span",
 															"text": {
 																"$item": "monthlyPrice"
@@ -383,7 +410,7 @@
 														},
 														{
 															"kind": "text",
-															"id": "md-monthly-note",
+															"id": "note",
 															"tag": "span",
 															"text": {
 																"$item": "monthlyNote"
