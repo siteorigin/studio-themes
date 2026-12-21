@@ -23,11 +23,12 @@ export const STATOR_TOKENS: TokenDef[] = [
   { id: 'color.error', label: 'Errors', group: 'color', value: '#b42318' },
   { id: 'color.error-on-inverse', label: 'Errors on dark sections', group: 'color', value: '#fda29b' },
   // The product stage: the field a product frame stands on, in heroes, feature rows and the closing band. A look can
-  // make it a colour, a dark room or a pale sheet; the ink, the action and the fine rings drawn on it follow.
-  { id: 'color.stage', label: 'Product stage', group: 'color', value: '#1944c7', description: 'The field behind the product in heroes and closing panels.' },
-  { id: 'color.on-stage', label: 'Text on the product stage', group: 'color', value: '#ffffff' },
-  { id: 'color.stage-action', label: 'Button on the product stage', group: 'color', value: '#ffffff' },
-  { id: 'color.on-stage-action', label: 'Button text on the product stage', group: 'color', value: '#12339a' },
+  // make it a colour, a dark room or a pale sheet; the ink, the action and the fine rings drawn on it follow. As
+  // shipped it is the brand's own field, so it, its ink and its action follow Brand; the rings keep a shade of their own.
+  { id: 'color.stage', label: 'Product stage', group: 'color', value: { token: 'color.brand' }, description: 'The field behind the product in heroes and closing panels.' },
+  { id: 'color.on-stage', label: 'Text on the product stage', group: 'color', value: { token: 'color.on-brand' } },
+  { id: 'color.stage-action', label: 'Button on the product stage', group: 'color', value: { token: 'color.on-brand' } },
+  { id: 'color.on-stage-action', label: 'Button text on the product stage', group: 'color', value: { token: 'color.brand-strong' } },
   { id: 'color.stage-line', label: 'Rings on the product stage', group: 'color', value: '#3159d8', description: 'The fine rings drawn on the stage. Give it the stage’s own colour to leave them out.' },
   { id: 'color.stage-soft', label: 'Soft product stage', group: 'color', value: '#c7d7ff', description: 'The quieter field behind the product in feature rows.' },
   { id: 'color.stage-soft-line', label: 'Rings on the soft stage', group: 'color', value: '#b5c9fb' },
