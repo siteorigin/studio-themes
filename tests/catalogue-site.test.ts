@@ -849,9 +849,11 @@ describe('a theme whose pictures are in a previews file', () => {
       page.on('console', (m) => /Content Security Policy/i.test(m.text()) && errors.push(m.text()));
       const asked: string[] = [];
       let hold: Promise<void> | undefined;
+      let coversFail = false;
       await page.route('**/*', async (route) => {
         const { pathname } = new URL(route.request().url());
         if (pathname === '/') return route.fulfill({ body, headers: Object.fromEntries(home.headers) });
+        if (pathname.startsWith('/covers/') && coversFail) return route.fulfill({ status: 404 });
         if (!pathname.startsWith('/kits/')) return route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="64"/>' });
         asked.push(pathname);
         if (pathname === paths[0]) await hold;
@@ -907,6 +909,13 @@ describe('a theme whose pictures are in a previews file', () => {
       await open('Theme borealis');
       await shows(url('borealis', 'covers', 'kit-0', 'desktop'), 'The full page and other styles could not be loaded. Close this preview and open it again to retry.');
       await close();
+      // With no cover to show either, it still says why.
+      coversFail = true;
+      await open('Theme borealis');
+      await page.locator('#kit').selectOption({ label: 'Kit 1' });
+      await expect.poll(() => status.textContent()).toBe('This preview is unavailable. The full page and other styles could not be loaded. Close this preview and open it again to retry.');
+      await close();
+      coversFail = false;
       broken.clear();
       // The release this page offers was replaced meanwhile: never the new one's pictures, whose download it doesn't have.
       const next = separatePreviews(nextIndex(data, [testRelease('borealis', { ...shape, styles: 4 }, '1.1.0')], [], NOW).index, origin);
@@ -918,7 +927,7 @@ describe('a theme whose pictures are in a previews file', () => {
       await open('Theme borealis');
       await shows(url('borealis', 'renders', 'kit-0', 'desktop'));
       await close();
-      expect(asked).toEqual([paths[0], paths[1], paths[1], paths[1]]);
+      expect(asked).toEqual([paths[0], paths[1], paths[1], paths[1], paths[1]]);
 
       // One closed while its previews are on their way, and opened again: asked for once. And what comes for it once
       // another theme is open changes nothing there.

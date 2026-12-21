@@ -40,7 +40,10 @@ const artifact = (listed: Record<string, string>) => {
   dirs.push(dir);
   mkdirSync(join(dir, 'aurora'));
   const { version, digest } = staged.release;
-  writeFileSync(join(dir, 'aurora', 'release.json'), JSON.stringify({ id: 'aurora', version, manifestDigest: digest, archive: { sha256: sha256(archive) }, offers }));
+  // As a release records them: each picture by its file beside the release, where the index has its URL.
+  const recorded = (folder: 'covers' | 'renders') =>
+    offers[folder]!.map(({ url: _u, sizes, ...p }, i) => ({ ...p, file: `${folder}/${i}.webp`, sizes: sizes!.map(({ url: _w, ...w }) => ({ ...w, file: `${folder}/${i}.${w.width}w.webp` })) }));
+  writeFileSync(join(dir, 'aurora', 'release.json'), JSON.stringify({ id: 'aurora', version, manifestDigest: digest, archive: { sha256: sha256(archive) }, offers: { ...offers, covers: recorded('covers'), renders: recorded('renders') } }));
   writeFileSync(join(dir, 'listed.json'), JSON.stringify(listed));
   return dir;
 };

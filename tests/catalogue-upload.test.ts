@@ -204,7 +204,9 @@ describe('the catalogue uploader', () => {
     it('stop the index when a new one is not served as uploaded: missing, cut short, or as long and not the same', async () => {
       const { uploads, kept, added } = partial();
       const altered = Buffer.from(added.bytes);
-      altered[altered.length - 10] ^= 1;
+      // Another word in a picture's label, so it still reads as a list of previews.
+      altered.write('Tame', altered.indexOf('Theme borealis'));
+      expect(JSON.parse(altered.toString()).theme).toBe('borealis');
       for (const [served, why] of [[null, /is not served: 404|failed 5 times: 404/], [added.bytes.slice(0, -1), /does not serve what was uploaded/], [altered, /does not serve what was uploaded/]] as const) {
         const b = bucket({ serve: (key, body) => (key !== added.key ? body : served && Buffer.from(served)) });
         b.objects.set(kept.key, Buffer.from(kept.bytes));
