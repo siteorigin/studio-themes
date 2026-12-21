@@ -192,76 +192,97 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "panel",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "action",
-							"link": {
-								"$prop": "primaryLink"
-							},
-							"label": {
-								"$prop": "primaryLabel"
-							},
-							"appearance": "primary",
-							"when": {
-								"$prop": "primaryLabel"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "link",
-							"link": {
-								"$prop": "secondaryLink"
-							},
-							"label": {
-								"$prop": "secondaryLabel"
-							},
-							"appearance": "text",
-							"when": {
-								"$prop": "secondaryLabel"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "note",
-							"tag": "p",
-							"text": {
-								"$prop": "note"
-							},
-							"when": {
-								"$prop": "note"
-							}
+							"kind": "element",
+							"id": "panel",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "content",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "primaryLink"
+											},
+											"label": {
+												"$prop": "primaryLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "primaryLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "link",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "secondaryLabel"
+											}
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
+								}
+							]
 						}
 					]
 				}
@@ -471,5 +492,8 @@
 				"secondaryLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "0dde6ad59b30aefa0dec2e199dbce484ab6c8ad8ed9ef52b9b65ff21b7da6ae5"
 	}
 }

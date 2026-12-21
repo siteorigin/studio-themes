@@ -937,12 +937,13 @@
 		}
 	}
 	/* A wide page: the verdict runs the width of the stage, as large as its characters allow, with the table it is drawn
-	   from under it at the end and what qualifies it at the start of the same lines. Without those lines it is a page's
-	   width of one answer, read before anything else. */
+	   from under it at the end and what qualifies it at the start of the same lines. Beside a table that leaves too little
+	   room to read it, the qualifier takes a line of its own, with the table starting under it. Without those lines the
+	   verdict is a page's width of one answer, read before anything else. */
 	@media (min-width: 1024px) {
 		.install__output:where(:has(> .install__evidence)) {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) auto;
+			display: flex;
+			flex-wrap: wrap;
 			column-gap: var(--so-space-xl);
 		}
 		.install__result:where(:has(~ .install__evidence)) {
@@ -950,17 +951,25 @@
 		}
 		.install__asked,
 		.install__verdict {
-			grid-column: 1 / -1;
+			flex: 0 0 100%;
 		}
 		.install__verdict {
 			margin-block: 0 var(--so-space-md);
 			line-height: 1.1;
 		}
+		.install__aside {
+			flex: 1 1 16ch;
+			min-width: 0;
+			margin-block-end: var(--so-space-md);
+		}
 		/* Room at the end for a solid mark's edge, which the panel would cut. */
 		.install__evidence {
-			grid-column: 2;
+			flex: none;
 			padding-inline-end: var(--so-space-xs);
 			line-height: 1.4;
+		}
+		.install__evidence:where(.install__result:not(:has(.install__aside)) ~ *) {
+			margin-inline-start: auto;
 		}
 	}
 	/* The stage gives its table room to finish above a laptop's fold. */

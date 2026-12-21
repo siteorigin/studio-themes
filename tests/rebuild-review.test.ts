@@ -74,6 +74,20 @@ const VERDICTS: Record<string, { offered: string[]; refused: string[] }> = {
       'media.gallery', 'media.carousel', 'media.map', 'media.embed', 'cta.banner', 'contact.details', 'site.search',
       'layout.section', 'layout.split'
     ]
+  },
+  stator: {
+    offered: [
+      'hero.centered', 'hero.split', 'hero.screenshot', 'hero.device', 'features.grid', 'features.bento',
+      'content.media', 'features.alternating', 'tabs.showcase', 'content.steps', 'content.text', 'stats.row',
+      'testimonials.grid', 'pricing.plans', 'media.carousel', 'media.map', 'media.embed', 'cta.banner',
+      'layout.section', 'layout.split'
+    ],
+    refused: [
+      'hero.install', 'intro.page', 'logos.strip', 'features.integrations', 'demo.example', 'demo.revision',
+      'content.steps-media', 'content.schedule', 'docs.reference', 'docs.shortcuts', 'team.grid', 'pricing.toggle',
+      'pricing.compare', 'pricing.menu', 'data.table', 'faq.list', 'content.changelog', 'media.gallery',
+      'contact.details', 'site.search'
+    ]
   }
 };
 const READ = Object.keys(VERDICTS);
@@ -168,7 +182,11 @@ describe('Make it my own reviews', () => {
     ['octavo', 'hero.centered', 'another property', (c) => ({ properties: { ...c.properties, added: { type: 'boolean', label: 'Added', default: false } } })],
     ['cruet', 'hero.centered', 'other code', (c) => ({ source: `${c.source}\n<!-- changed -->` })],
     ['cruet', 'layout.counter', 'a part fewer', (c) => ({ parts: Object.fromEntries(Object.entries(c.parts ?? {}).slice(1)) })],
-    ['cruet', 'pricing.menu', 'a line more, though it is refused', (c) => ({ source: `${c.source}\n` })]
+    ['cruet', 'pricing.menu', 'a line more, though it is refused', (c) => ({ source: `${c.source}\n` })],
+    ['stator', 'hero.split', 'a space more in its markup', (c) => ({ source: c.source!.replace('</section>', '</section> ') })],
+    ['stator', 'hero.split', 'another default', (c) => ({ properties: { ...c.properties, heading: { ...c.properties.heading, default: 'Another heading' } as ComponentDefinition['properties'][string] } })],
+    ['stator', 'hero.split', 'no outline', () => ({ outline: undefined })],
+    ['stator', 'hero.install', 'a space more, though it is refused', (c) => ({ source: `${c.source} ` })]
   ])('stop holding once %s %s has %s', (id, componentId, _what, change) => {
     const pack = changed(id, componentId, change);
     const now = rebuildRows(pack).find((r) => r.componentId === componentId)!;
@@ -180,10 +198,12 @@ describe('Make it my own reviews', () => {
   it('hold through a change to how the section is listed, which is no part of what was read', () => {
     expect(rebuildReviewsUnheld(changed('octavo', 'hero.centered', () => ({ name: 'Opening', description: 'Another line.' })))).toEqual([]);
     expect(rebuildReviewsUnheld(changed('cruet', 'hero.centered', () => ({ name: 'Title page' })))).toEqual([]);
+    expect(rebuildReviewsUnheld(changed('stator', 'hero.split', () => ({ description: 'Listed in other words.' })))).toEqual([]);
   });
 
   it('leave a section unread once taken out, and say when one is malformed', () => {
     expect(inState(changed('cruet', 'cta.banner', () => ({ rebuildReview: undefined })), 'unreviewed')).toEqual(['cta.banner']);
+    expect(inState(changed('stator', 'hero.split', () => ({ rebuildReview: undefined })), 'unreviewed')).toEqual(['hero.split']);
     expect(rebuildReviewsUnheld(changed('octavo', 'hero.centered', (c) => ({ rebuildReview: { ...c.rebuildReview!, refused: '' } })))).toEqual([
       expect.stringMatching(/^octavo's hero\.centered: .*must be one line/)
     ]);
@@ -192,7 +212,8 @@ describe('Make it my own reviews', () => {
   // A live list, a form and a shared header are excluded for what they are, whatever their review says.
   it.each([
     ['octavo', 'blog.posts'],
-    ['cruet', 'contact.form']
+    ['cruet', 'contact.form'],
+    ['stator', 'shell.header']
   ])('can’t say that %s offers %s', (id, componentId) => {
     expect(rebuildExclusion(packs.get(id)!.components.find((c) => c.componentId === componentId)!)).toBeTruthy();
     expect(rebuildReviewsUnheld(changed(id, componentId, (c) => ({ rebuildReview: { implementation: rebuildImplementation(c) } })))).toEqual([

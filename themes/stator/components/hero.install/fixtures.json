@@ -617,5 +617,52 @@
 			"commands": [],
 			"note": ""
 		}
+	},
+	"home-longer-result": {
+		"variants": {
+			"layout": "stage"
+		},
+		"props": {
+			"eyebrow": "A command line tool for git",
+			"heading": "Know which branches are safe to delete",
+			"lead": "See each branch’s distance from main and its state, then delete the merged ones safely.",
+			"commands": [
+				{
+					"id": "brew",
+					"label": "Homebrew",
+					"command": "brew install example/tools/branchkit-example"
+				},
+				{
+					"id": "npm",
+					"label": "npm",
+					"command": "npm install --global --registry=https://packages.example.com branchkit-example@latest"
+				},
+				{
+					"id": "cargo",
+					"label": "Cargo",
+					"command": "cargo install branchkit-example --locked"
+				},
+				{
+					"id": "none",
+					"label": "Scoop",
+					"command": ""
+				}
+			],
+			"note": "Sample commands. Needs git 2.30 or newer on macOS, Linux and Windows.",
+			"output": "$ branchkit status --all --sort=distance\n3 safe to tidy · 2 protected · 1 needs another look\n\nbranch                                   ahead behind state\nfix/login-typo                               0      2 merged\nchore/bump-dependencies-for-node-24          0     13 merged\nfeat/export-timesheets-as-spreadsheets      16      1 failing\nrelease/2.4                                  0      4 protected",
+			"frameTitle": "Sample output · ~/my-app",
+			"primaryLabel": "Get started",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/docs"
+			},
+			"secondaryLabel": "Read the docs",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reference"
+			},
+			"secondaryPlace": "output",
+			"caption": ""
+		}
 	}
 }

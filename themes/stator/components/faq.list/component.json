@@ -266,84 +266,118 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
-					"kind": "link",
-					"id": "link",
-					"link": {
-						"$prop": "link"
-					},
-					"label": {
-						"$prop": "linkLabel"
-					},
-					"appearance": "text",
-					"when": {
-						"$prop": "linkLabel"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-list",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "link",
+									"link": {
+										"$prop": "link"
+									},
+									"label": {
+										"$prop": "linkLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "linkLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "item",
-									"tag": "details",
+									"id": "md-list",
+									"tag": "div",
 									"children": [
 										{
-											"kind": "element",
-											"id": "md-summary",
-											"tag": "summary",
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
 											"children": [
 												{
-													"kind": "text",
-													"id": "question",
-													"tag": "span",
-													"text": {
+													"kind": "element",
+													"id": "md-answered",
+													"tag": "div",
+													"when": {
 														"$item": "question"
-													}
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "item",
+															"tag": "details",
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "summary",
+																	"tag": "summary",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "question",
+																			"tag": "span",
+																			"text": {
+																				"$item": "question"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "rich",
+																	"id": "answer",
+																	"text": {
+																		"$item": "answer"
+																	}
+																}
+															],
+															"when": {
+																"$item": "answer"
+															}
+														}
+													]
 												}
 											]
-										},
-										{
-											"kind": "rich",
-											"id": "answer",
-											"text": {
-												"$item": "answer"
-											}
 										}
 									]
 								}
@@ -548,5 +582,9 @@
 				"link"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "6dfdc70d84e755d35e54e7e08be9bd0fea6b62d116279ec5f5081da6189b77fb",
+		"refused": "starts with the answers open that its layout and settings choose and can keep one open at a time, which a design of your own can’t reproduce."
 	}
 }

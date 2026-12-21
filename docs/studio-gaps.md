@@ -70,8 +70,10 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   the heading outline Project health reads name the course or day again on every item.
 - **What an outline can't ask.** An outline's node takes one `when` and one `unless`, and each reads whether a property
   or an item's field has a value. They can't read a layout option, another choice, a heading level, a slot, or whether
-  any row of a list shows, and a node can't hold two of either. An empty list can be asked about
-  (`when: {"$prop": "items"}`). So the Markdown copy differs from the page in these:
+  any row of a list shows or has a link, and a node can't hold two of either. An empty list can be asked about
+  (`when: {"$prop": "items"}`). The smallest change upstream is a condition that compares a choice or a variant with a
+  value. No upstream issue is filed yet. The cases the tests hold are listed, with their reasons, in
+  [the outline test](../tests/section-outlines.test.ts). So the Markdown copy differs from the page in these:
   - Cruet keeps one reading order where a layout moves the actions into a strip or the hours before the address
     (`hero.split`, `visit.strip`, `intro.page`), prints `layout.counter`'s label for a card left empty, and reads the
     heading over a list whose rows are all blank. `media.carousel` and `media.map` keep only a Heading 1 once they are
@@ -80,6 +82,12 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
     words over its list twice, once for each. A part's ID belongs to one node, so one of those parts hidden on an empty
     list that still shows is read as shown. The line an empty front page shows as its Heading 1 is read as a paragraph,
     since the other layouts draw it as one.
+  - Stator's second action is read with the first where the owner has moved it over the picture (`hero.split`) or the
+    sample output (`hero.install`), or to a line of its own (`hero.screenshot`). The note under `hero.device`'s and
+    `block.stores`'s store buttons is read before any store has a link, when the page leaves both out. `media.gallery`
+    and `media.carousel` are read by their heading before they hold a picture, `blog.posts` and `blog.featured` by
+    theirs before the site has an entry, and `tabs.showcase` always by its first tab, whichever its Open tab setting
+    starts on.
 - **A form's choices from a collection.** A site kit can connect a list to a collection (`listSources`), but not a form
   question's choices: the pinned [theme content reader](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/theme-content.ts#L246)
   drops `choiceSources` ([siteorigin/studio#7041](https://github.com/siteorigin/studio/issues/7041)). Gather Catering's
@@ -89,9 +97,10 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   ([`structuredContent`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/generator/checks.ts#L1188-L1194)
   reads them through `shippedOutline`, which answers only for Foundation;
   [siteorigin/studio#7042](https://github.com/siteorigin/studio/issues/7042)). In any other theme, an FAQ's Include in
-  FAQ structured data changes nothing yet. Keep the property, which Studio reads by name, rely on the visible questions,
-  and never give search engines as the reason to refuse Make it my own. When Studio reads the other themes, look again
-  at whether it should be offered on their `contact.details`.
+  FAQ structured data changes nothing yet: Stator's Mobile app kit has four FAQ sections and no marked-up question. The
+  smallest change upstream is to read both through `bundledOutline`, as the Markdown copy is. Keep the property,
+  which Studio reads by name, rely on the visible questions, and never give search engines as the reason to refuse Make
+  it my own. When Studio reads the other themes, look again at whether it should be offered on their `contact.details`.
 - **A query container whose parent changes layout.** The
   [container check](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/pipeline/validate.ts#L3486)
   reads a parent's rules across every screen size together. A grid aligned to its end on a desktop that becomes a

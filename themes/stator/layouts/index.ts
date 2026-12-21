@@ -193,6 +193,7 @@ export const STATOR_LAYOUTS: PageLayout[] = [
   ]),
   pageLayout({ id: 'blog', name: 'Blog', description: "An introduction, then the latest posts in a grid: the site's news or journal page.", category: 'blog', tags: ['blog', 'news', 'journal', 'posts', 'articles'] }, (b) => [
     intro(b),
-    b.place('blog.posts', { heading: '', count: 6 })
+    // No heading of its own: each post's title comes right under the page's.
+    b.place('blog.posts', { heading: '', headingLevel: 'h1', count: 6 })
   ])
 ];

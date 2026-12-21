@@ -273,12 +273,17 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"exampleLabel",
+		"inputLabel",
 		"input",
+		"outputLabel",
+		"transcript",
 		"output",
-		"note",
+		"moreLabel",
+		"checkLabel",
 		"checkQuote",
 		"check",
-		"transcript"
+		"note"
 	],
 	"outline": {
 		"root": {
@@ -287,166 +292,556 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					},
-					"when": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "frame",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "tab",
-							"tag": "p",
-							"text": {
-								"$prop": "exampleLabel"
-							},
-							"when": {
-								"$prop": "exampleLabel"
-							}
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "frame",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "bar",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "tab",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-tab-input",
+													"tag": "p",
+													"text": {
+														"$prop": "exampleLabel"
+													},
+													"when": {
+														"$prop": "input"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-tab-no-input",
+													"tag": "div",
+													"unless": {
+														"$prop": "input"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-tab-transcript",
+															"tag": "p",
+															"text": {
+																"$prop": "exampleLabel"
+															},
+															"when": {
+																"$prop": "transcript"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-tab-no-transcript",
+															"tag": "div",
+															"unless": {
+																"$prop": "transcript"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-tab-output",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "exampleLabel"
+																	},
+																	"when": {
+																		"$prop": "output"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-tab-no-output",
+																	"tag": "div",
+																	"unless": {
+																		"$prop": "output"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-tab-checkQuote",
+																			"tag": "p",
+																			"text": {
+																				"$prop": "exampleLabel"
+																			},
+																			"when": {
+																				"$prop": "checkQuote"
+																			}
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-tab-no-checkQuote",
+																			"tag": "div",
+																			"unless": {
+																				"$prop": "checkQuote"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-tab-check",
+																					"tag": "p",
+																					"text": {
+																						"$prop": "exampleLabel"
+																					},
+																					"when": {
+																						"$prop": "check"
+																					}
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "provenance",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-provenance-input",
+													"tag": "p",
+													"text": {
+														"$prop": "provenance"
+													},
+													"when": {
+														"$prop": "input"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-provenance-no-input",
+													"tag": "div",
+													"unless": {
+														"$prop": "input"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-provenance-transcript",
+															"tag": "p",
+															"text": {
+																"$prop": "provenance"
+															},
+															"when": {
+																"$prop": "transcript"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-provenance-no-transcript",
+															"tag": "div",
+															"unless": {
+																"$prop": "transcript"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-provenance-output",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "provenance"
+																	},
+																	"when": {
+																		"$prop": "output"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-provenance-no-output",
+																	"tag": "div",
+																	"unless": {
+																		"$prop": "output"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-provenance-checkQuote",
+																			"tag": "p",
+																			"text": {
+																				"$prop": "provenance"
+																			},
+																			"when": {
+																				"$prop": "checkQuote"
+																			}
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-provenance-no-checkQuote",
+																			"tag": "div",
+																			"unless": {
+																				"$prop": "checkQuote"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-provenance-check",
+																					"tag": "p",
+																					"text": {
+																						"$prop": "provenance"
+																					},
+																					"when": {
+																						"$prop": "check"
+																					}
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "body",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "inputColumn",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "inputPanel",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "inputLabel",
+															"tag": "p",
+															"text": {
+																"$prop": "inputLabel"
+															},
+															"when": {
+																"$prop": "inputLabel"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "input",
+															"tag": "p",
+															"text": {
+																"$prop": "input"
+															}
+														}
+													]
+												}
+											],
+											"when": {
+												"$prop": "input"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "outputColumn",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "outputPanel",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "element",
+															"id": "outputLabel",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-outputLabel-transcript",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "outputLabel"
+																	},
+																	"when": {
+																		"$prop": "transcript"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-outputLabel-output",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "outputLabel"
+																	},
+																	"when": {
+																		"$prop": "output"
+																	},
+																	"unless": {
+																		"$prop": "transcript"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "output",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "transcript",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "transcript"
+																	},
+																	"when": {
+																		"$prop": "transcript"
+																	}
+																},
+																{
+																	"kind": "rich",
+																	"id": "md-output",
+																	"text": {
+																		"$prop": "output"
+																	},
+																	"unless": {
+																		"$prop": "transcript"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "checkPanel",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "checkLabel",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-checkLabel-check",
+															"tag": "p",
+															"text": {
+																"$prop": "checkLabel"
+															},
+															"when": {
+																"$prop": "check"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-checkLabel-checkQuote",
+															"tag": "p",
+															"text": {
+																"$prop": "checkLabel"
+															},
+															"when": {
+																"$prop": "checkQuote"
+															},
+															"unless": {
+																"$prop": "check"
+															}
+														}
+													]
+												},
+												{
+													"kind": "text",
+													"id": "quote",
+													"tag": "p",
+													"text": {
+														"$prop": "checkQuote"
+													},
+													"when": {
+														"$prop": "checkQuote"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "checkAdvice",
+													"tag": "p",
+													"text": {
+														"$prop": "check"
+													},
+													"when": {
+														"$prop": "check"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "more",
+											"tag": "div",
+											"when": {
+												"$prop": "moreLabel"
+											},
+											"children": [
+												{
+													"kind": "link",
+													"id": "md-more-transcript",
+													"link": {
+														"$prop": "moreLink"
+													},
+													"label": {
+														"$prop": "moreLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$prop": "transcript"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-more-no-transcript",
+													"tag": "div",
+													"unless": {
+														"$prop": "transcript"
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-more-output",
+															"link": {
+																"$prop": "moreLink"
+															},
+															"label": {
+																"$prop": "moreLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$prop": "output"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-more-no-output",
+															"tag": "div",
+															"unless": {
+																"$prop": "output"
+															},
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-more-checkQuote",
+																	"link": {
+																		"$prop": "moreLink"
+																	},
+																	"label": {
+																		"$prop": "moreLabel"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$prop": "checkQuote"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-more-no-checkQuote",
+																	"tag": "div",
+																	"unless": {
+																		"$prop": "checkQuote"
+																	},
+																	"children": [
+																		{
+																			"kind": "link",
+																			"id": "md-more-check",
+																			"link": {
+																				"$prop": "moreLink"
+																			},
+																			"label": {
+																				"$prop": "moreLabel"
+																			},
+																			"appearance": "text",
+																			"when": {
+																				"$prop": "check"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
 						},
 						{
 							"kind": "text",
-							"id": "provenance",
+							"id": "note",
 							"tag": "p",
 							"text": {
-								"$prop": "provenance"
+								"$prop": "note"
 							},
 							"when": {
-								"$prop": "provenance"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "inputLabel",
-							"tag": "p",
-							"text": {
-								"$prop": "inputLabel"
-							},
-							"when": {
-								"$prop": "inputLabel"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "input",
-							"tag": "p",
-							"text": {
-								"$prop": "input"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "outputLabel",
-							"tag": "p",
-							"text": {
-								"$prop": "outputLabel"
-							},
-							"when": {
-								"$prop": "outputLabel"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "transcript",
-							"tag": "p",
-							"text": {
-								"$prop": "transcript"
-							},
-							"when": {
-								"$prop": "transcript"
-							}
-						},
-						{
-							"kind": "rich",
-							"id": "output",
-							"text": {
-								"$prop": "output"
-							},
-							"unless": {
-								"$prop": "transcript"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "more",
-							"link": {
-								"$prop": "moreLink"
-							},
-							"label": {
-								"$prop": "moreLabel"
-							},
-							"appearance": "text",
-							"when": {
-								"$prop": "moreLabel"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "quote",
-							"tag": "p",
-							"text": {
-								"$prop": "checkQuote"
-							},
-							"when": {
-								"$prop": "checkQuote"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "checkAdvice",
-							"tag": "p",
-							"text": {
-								"$prop": "check"
-							},
-							"when": {
-								"$prop": "check"
+								"$prop": "note"
 							}
 						}
 					]
-				},
-				{
-					"kind": "text",
-					"id": "note",
-					"tag": "p",
-					"text": {
-						"$prop": "note"
-					},
-					"when": {
-						"$prop": "note"
-					}
 				}
 			]
 		}
@@ -1251,5 +1646,9 @@
 				"transcript"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "90a9a83fc3142d1da670b61299938f8200ad963bc60903a16327ab67b3249df7",
+		"refused": "adjusts its cut to keep the marked words in an example legible as the text and screen change, which a design of your own can’t reproduce."
 	}
 }

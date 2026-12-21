@@ -607,5 +607,9 @@
 				"items.link"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "f45a0d1ab4cd88938c858e1b2ab7568975a9482b19a4fb5f665317b8cc699525",
+		"refused": "lists its sessions under a heading for each day and lets visitors choose a day, which a design of your own can’t reproduce."
 	}
 }

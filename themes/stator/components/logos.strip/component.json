@@ -149,38 +149,59 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": "p",
-					"text": {
-						"$prop": "heading"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "row",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-logos",
-							"list": "logos",
+							"kind": "element",
+							"id": "headingRail",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": "p",
+									"text": {
+										"$prop": "heading"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "logoStage",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-logo",
-									"tag": "li",
+									"id": "row",
+									"tag": "ul",
 									"children": [
 										{
-											"kind": "text",
-											"id": "wordmark",
-											"tag": "span",
-											"text": {
-												"$item": "name"
-											},
-											"unless": {
-												"$item": "logo"
-											}
+											"kind": "repeat",
+											"id": "md-logos",
+											"list": "logos",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-logo",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "wordmark",
+															"tag": "span",
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$item": "logo"
+															}
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -478,5 +499,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "6cc1ee1954606014dae0cd2a848a30ae13c9f62a9cc4d862a27c6bb52bad167e",
+		"refused": "scrolls its logos in a ticker that measures and pauses itself, which a design of your own can’t reproduce."
 	}
 }
