@@ -23,106 +23,142 @@ import { WAYPOST_VARIATIONS } from '../themes/waypost/variations';
 // only), and what these themes paint in their brand changes with it. A color a look only shares with its brand by
 // chance, or sets apart on purpose, keeps its own value.
 
+/** What a look paints in its brand, each list the token IDs without `color.`. */
+interface Look {
+  /** These follow Brand, Brand (strong), and Text on brand color for the words and buttons on them. */
+  brand?: string;
+  strong?: string;
+  onBrand?: string;
+  /** These equal the look's Brand and are something else: its ink, or the paper a picture is drawn on. */
+  apart?: string;
+}
+
 interface Theme {
   tokens: TokenDef[];
-  looks: StyleVariation[];
+  variations: StyleVariation[];
   pairs: ContrastPair[];
-  /** The theme's own look: what follows Brand, and Brand (strong). */
-  brand: string[];
-  strong: string[];
-  /** Where a look's color equals its brand and is something else: the look's ink, or the paper a picture is drawn on. */
-  apart?: Record<string, string[]>;
+  /** The theme's own look, then each of its style variations. A new look says here what follows its brand. */
+  looks: Record<string, Look>;
 }
+
+const PAVILION_BOARD: Look = {
+  brand: 'board-link board-action strip closing-action header-mark header-action',
+  strong: 'board-action-hover',
+  onBrand: 'on-board-action on-strip on-closing-action on-header-action'
+};
 
 const THEMES: Record<string, Theme> = {
   pavilion: {
     tokens: PAVILION_TOKENS,
-    looks: PAVILION_VARIATIONS,
+    variations: PAVILION_VARIATIONS,
     pairs: PAVILION_CONTRAST_PAIRS,
-    brand: ['color.board-link', 'color.board-action', 'color.strip', 'color.closing', 'color.header-mark', 'color.header-action'],
-    strong: ['color.board-action-hover', 'color.on-closing-action']
+    looks: {
+      own: {
+        brand: 'board-link board-action strip closing header-mark header-action',
+        strong: 'board-action-hover on-closing-action',
+        onBrand: 'on-board-action on-strip on-closing closing-action on-header-action'
+      },
+      civic: { brand: 'opening board closing header', onBrand: 'on-opening on-board on-closing on-header' },
+      gather: PAVILION_BOARD,
+      learning: PAVILION_BOARD,
+      quiet: PAVILION_BOARD
+    }
   },
   stator: {
     tokens: STATOR_TOKENS,
-    looks: STATOR_VARIATIONS,
+    variations: STATOR_VARIATIONS,
     pairs: STATOR_CONTRAST_PAIRS,
-    brand: ['color.stage'],
-    strong: ['color.on-stage-action'],
-    apart: { marker: ['color.on-stage', 'color.frame-edge'] }
+    looks: {
+      own: { brand: 'stage', strong: 'on-stage-action', onBrand: 'on-stage stage-action' },
+      clear: { brand: 'stage-action', onBrand: 'on-stage-action' },
+      midnight: { brand: 'stage-action', onBrand: 'on-stage-action' },
+      neutral: {},
+      marker: { brand: 'stage-action', onBrand: 'on-stage-action', apart: 'on-stage frame-edge' },
+      field: {},
+      console: { brand: 'stage', strong: 'on-stage-action', onBrand: 'on-stage stage-action' }
+    }
   },
   waypost: {
     tokens: WAYPOST_TOKENS,
-    looks: WAYPOST_VARIATIONS,
+    variations: WAYPOST_VARIATIONS,
     pairs: WAYPOST_CONTRAST_PAIRS,
-    brand: ['color.header-action', 'color.panel-accent', 'color.panel-action', 'color.key'],
-    strong: [],
-    apart: { slate: ['color.sky'] }
+    looks: {
+      own: { brand: 'header-action panel-accent panel-action sky-action key', onBrand: 'header-action-text panel-action-text sky-action-text' },
+      coastal: { brand: 'panel sky-action intro', strong: 'header-action panel-action-text key-text', onBrand: 'header-action-text sky-action-text' },
+      countryside: { brand: 'header-action panel-action sky-action key', onBrand: 'sky-action-text' },
+      headland: { brand: 'header-action panel-action sky-action', onBrand: 'header-action-text panel-action-text sky-action-text' },
+      city: {
+        brand: 'header header-action-text panel-accent panel-action sky-action intro key',
+        onBrand: 'header-text header-action panel-action-text sky-action-text intro-text key-text'
+      },
+      slate: { brand: 'header-action panel-action key', onBrand: 'header-action-text panel-action-text key-text', apart: 'sky' }
+    }
   },
   purlin: {
     tokens: PURLIN_TOKENS,
-    looks: PURLIN_VARIATIONS,
+    variations: PURLIN_VARIATIONS,
     pairs: PURLIN_CONTRAST_PAIRS,
-    brand: ['color.sign', 'color.sheet-mark'],
-    strong: [],
-    apart: { 'site-board': ['color.on-sign', 'color.on-call', 'color.on-sheet', 'color.on-accent'] }
+    looks: {
+      own: { brand: 'sign sheet-mark' },
+      workshop: { brand: 'sign-action call sign-mark sheet', onBrand: 'on-sign-action on-call on-sheet sheet-mark' },
+      'blue-service': { brand: 'sign', strong: 'on-sign-action', onBrand: 'on-sign sign-action' },
+      neighbourhood: { brand: 'sign-action call sign-mark', onBrand: 'on-sign-action on-call' },
+      'site-board': { brand: 'sign-action sign-mark sheet-mark', onBrand: 'on-sign-action', apart: 'on-sign on-call on-sheet on-accent' },
+      hedgerow: { brand: 'sign-mark', strong: 'sign-action', onBrand: 'on-sign-action' },
+      daylight: { brand: 'sign-mark sheet-mark' },
+      forecourt: { brand: 'sign call', strong: 'on-sign-action', onBrand: 'on-sign sign-action on-call' }
+    }
   }
 };
 
-/** Colors no theme here ships, so whatever shows one follows the token it was given to. */
-const NEW = { 'color.brand': '#010203', 'color.brand-strong': '#040506', 'color.on-brand': '#f7f8f9' };
-type Role = keyof typeof NEW;
-
+const ids = (list = '') => list.split(' ').filter(Boolean).map((id) => `color.${id}`).sort();
 const core = new Set<string>(CORE_TOKEN_IDS);
 const withValues = (tokens: TokenDef[], values: StyleVariation['tokens']) =>
   tokens.map((t) => (Object.hasOwn(values, t.id) ? { ...t, value: values[t.id] } : t));
 
-/** The theme's own look and each of its style variations, as a site that chose it has them. */
+/** Every look with its tokens as a site that chose it has them. */
 const looks = Object.entries(THEMES).flatMap(([id, theme]) =>
-  [{ id: 'own', tokens: {} }, ...theme.looks].map((look) => ({ name: `${id}: ${look.id}`, look: look.id, theme, tokens: withValues(theme.tokens, look.tokens) }))
+  [{ id: 'own', tokens: {} }, ...theme.variations].map((v) => ({
+    name: `${id}: ${v.id}`,
+    theme,
+    look: theme.looks[v.id],
+    tokens: withValues(theme.tokens, v.tokens)
+  }))
 );
 
 describe('brand-colored parts', () => {
-  it.each(Object.entries(THEMES))('%s ships its own as Brand and Brand (strong)', (_, { tokens, brand, strong }) => {
-    const value = (id: string) => tokens.find((t) => t.id === id)!.value;
-    for (const id of brand) expect(value(id), id).toEqual({ token: 'color.brand' });
-    for (const id of strong) expect(value(id), id).toEqual({ token: 'color.brand-strong' });
+  it.each(looks)('$name repaints what follows its brand, and nothing else', ({ look, tokens }) => {
+    // Colors no look ships, so whatever shows one follows it.
+    const repainted = withValues(tokens, { 'color.brand': '#010203', 'color.brand-strong': '#040506', 'color.on-brand': '#f7f8f9' });
+    const own = tokens.filter((t) => t.group === 'color' && !core.has(t.id)).map((t) => t.id);
+    const shows = (hex: string) => own.filter((id) => resolvedCss(repainted, id) === hex).sort();
+    const follows = { brand: shows('#010203'), strong: shows('#040506'), onBrand: shows('#f7f8f9') };
+    expect(follows).toEqual({ brand: ids(look.brand), strong: ids(look.strong), onBrand: ids(look.onBrand) });
+
+    const followers = Object.values(follows).flat();
+    for (const id of own.filter((o) => !followers.includes(o))) expect(resolvedCss(repainted, id), id).toBe(resolvedCss(tokens, id));
   });
 
-  it.each(looks)('$name repaints what repeats its brand, and nothing else', ({ look, theme, tokens }) => {
-    const repainted = withValues(tokens, NEW);
-    const apart = theme.apart?.[look] ?? [];
-    for (const { id, group } of tokens) {
-      if (group !== 'color' || core.has(id)) continue;
-      const [was, now] = [resolvedCss(tokens, id), resolvedCss(repainted, id)];
-      const role = (['color.brand', 'color.brand-strong'] as const).find((r) => resolvedCss(tokens, r) === was);
-      if (role && !apart.includes(id)) expect(now, `${id} repeats ${role}`).toBe(NEW[role]);
-      // Text on the brand is a plain white or ink in most looks, so a card can share it: only what follows it moves.
-      else expect([was, NEW['color.on-brand']], id).toContain(now);
-    }
+  it.each(looks)('$name repeats its brand by hand only where that is another color', ({ look, tokens }) => {
+    const brands = ['color.brand', 'color.brand-strong'].map((id) => resolvedCss(tokens, id));
+    const copies = tokens.filter((t) => t.group === 'color' && !core.has(t.id) && typeof t.value === 'string' && brands.includes(t.value));
+    expect(copies.map((t) => t.id).sort()).toEqual(ids(look.apart));
   });
 
-  it.each(looks)('$name takes the words on them from Text on brand color', ({ theme, tokens }) => {
-    const repainted = withValues(tokens, NEW);
-    const follows = (id: string, roles: Role[]) => roles.some((r) => resolvedCss(repainted, id) === NEW[r]);
-    const onBrand = resolvedCss(tokens, 'color.on-brand');
-    for (const { fg, bg } of theme.pairs) {
-      if (typeof bg !== 'string' || core.has(bg) || core.has(fg) || !follows(bg, ['color.brand', 'color.brand-strong'])) continue;
-      if (resolvedCss(tokens, fg) === onBrand) expect(follows(fg, ['color.on-brand']), `${fg} on ${bg}`).toBe(true);
-    }
-  });
-
-  // Stator asks owners for 3:1 where a stage ring crosses supporting text; its own looks keep to the text's 4.5.
-  it('keeps supporting text readable across the rings of every look Stator ships', () => {
-    const pair = STATOR_CONTRAST_PAIRS.filter((p) => p.id === 'stage-text-soft-line').map((p) => ({ ...p, min: undefined }));
-    for (const { name, tokens } of looks.filter((l) => l.theme === THEMES.stator))
-      expect(evaluatePairs(tokens, pair, parseColor).map((r) => r.status), name).toEqual(['pass']);
-  });
-
-  // Parts that follow Brand count in the palette's readability, so a color fixed beside them can rule a brand out.
+  // The parts that follow Brand count in the palette's readability, so a color fixed beside one can rule a brand out.
   it.each(looks)('$name still makes a readable palette from common brands', ({ theme, tokens }) => {
     for (const brand of ['#dc2626', '#e11d48', '#2563eb', '#ffd836', '#1f2937']) {
       const palette = harmonizePalette({ brand, mood: 'neutral', tokens, pairs: theme.pairs });
+      expect(palette.results.length, brand).toBeGreaterThan(0);
       expect(palette.unreadable.map((r) => r.pair.id), brand).toEqual([]);
     }
+  });
+
+  // Stator asks owners for 4:1 where a stage ring crosses supporting text; its own looks keep to the 4.5 of all text.
+  it('keeps supporting text readable across the rings of every look Stator ships', () => {
+    const ring = STATOR_CONTRAST_PAIRS.find((p) => p.id === 'stage-text-soft-line')!;
+    expect(ring).toMatchObject({ fg: 'color.stage-line', bg: { mix: ['color.on-stage', 84, 'color.stage'] }, min: 4 });
+    for (const { name, tokens } of looks.filter((l) => l.theme === THEMES.stator))
+      expect(evaluatePairs(tokens, [{ ...ring, min: 4.5 }], parseColor).map((r) => r.status), name).toEqual(['pass']);
   });
 });
