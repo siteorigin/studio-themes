@@ -14,3 +14,32 @@ theme. Gate A2 (the usage map) is recorded as approved by the supplied specifica
 | D5 | Lines and edges: a hairline closes a row or opens a rail, never boxes a card; the header, sections and footer share the 1280 px content edge. The page reads as ruled, not boxed | A2 | spec: hairlines over shadows | base.css.ts; every component | `lint:design` |
 | D6 | Composition: pages open with a panorama (start-aligned panel, never text on the photograph), then facts, then the index, then practical detail, then one dark closing band; tones alternate default and muted, inverse only for the closing band and the footer | A2 | brief: overview to detail to enquiry | kits; collections/index.ts | captures of each kit |
 | D7 | Honesty: every action says what it does ("Request availability"), a form never says a stay or property is reserved, renderings are labelled beside the image, and no proof is invented. A visitor is never misled about what a button commits to | A2 | spec: no fabricated proof | kits; booking.panel, notice.status | review only |
+
+## Owner edits (#299)
+
+What an owner changes, and what keeps with it. [The kit edits](../../tests/waypost-kit-edits.test.ts) and
+[the listing edits](../../tests/waypost-owner-edits.test.ts) hold each of these.
+
+| Family | What was tried | Result |
+|---|---|---|
+| Plans: `floorplan.sheet`, `listing.unit`, `hero.plans` | Change a drawing and its area, reorder plans, remove one, move between tabs, comparison and stack | The enlarged drawing, name, area and download stay together. An entry's plan can name a file of its own (`downloadLink`, `downloadLabel`); without one the drawing itself downloads under the home's and plan's names. Stonewater's Home reads its plans from Homes, so a home changed or removed there changes here too |
+| Listings: `listing.cards`, `listing.compare`, `listing.room`, `listing.house` | Change a fact's label on one entry, clear a price, clear a label | `listing.compare` shows each listing's own labels, and the section's Fact labels only override them. A label never comes from a neighbour |
+| Routes: `hero.panorama`, `trip.route` | Reorder and remove a route or a stop | Map number holds the number printed on the map, so the list still matches the picture. Left empty, the row's position is used |
+| Stays, trips, practical detail, prices, media, calls to act | Properties, variants, canvas handles, slots and phone adjustments read against each section's own page | The existing edit already works. No setting was added |
+
+**Two places for one measurement.** A card's facts (`Size` on an entry) and the facts on the entry's own page (its Facts
+list) are separate fields, because a page carries more facts than a card and may word them differently. Change both. Each
+card fact's description says so.
+
+**On another theme.** `floorplan.sheet` on Broadsheet at 360, 768 and 1280 px, and in the second column of its
+`layout.split` (317, 325 and 552 px wide), takes Broadsheet's type, link and rules, keeps every drawing with its area and
+download, and never overflows. In a column that narrow Comparison becomes one plan above the next, and a drawing's own
+lettering is too small to read until the drawing is opened, so leave Open plans full size on there.
+
+**Make it my own.** The 58 sections it can apply to are all reviewed (`rebuildReview`): 19 can be remade, and 39 say what
+would be lost, such as drawing homes at one scale, comparing a shortlist or carrying the enquiry's subject. Studio never
+offers it on the shell, the blocks, post lists, forms, players or the shop.
+
+**Still open.** An enquiry form's list of homes or rooms is typed by hand, so renaming an entry leaves the old name there
+until siteorigin/studio#7041 lets a kit connect it. What the Markdown copy can't say is in
+[Studio gaps](../../docs/studio-gaps.md).

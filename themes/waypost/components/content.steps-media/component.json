@@ -508,5 +508,9 @@
 	],
 	"clippedPictures": [
 		"picture"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "30fa6032382dc2ecdfb22b1296dac39105d898bbe3d17b4aaa0330d6d76c861d",
+		"refused": "keeps the newly opened step’s button in view when another step closes, which a design of your own can’t reproduce."
+	}
 }

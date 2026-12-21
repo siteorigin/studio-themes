@@ -506,5 +506,9 @@
 	},
 	"clippedPictures": [
 		"image"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "b9b809a7ed598b92fbfa99d521b2dcb0f96e33bdeec991471dd67686ac503381",
+		"refused": "balances the pictures after the opening photograph into even rows by working out each picture’s width, which a design of your own can’t reproduce."
+	}
 }

@@ -726,5 +726,9 @@
 	},
 	"clippedPictures": [
 		"picture"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "e035a408ab0e5e524ea4eea670d7d45ed45a9e1e1785761a5a607e4edefdab23",
+		"refused": "draws the homes at one scale from the widths you enter, so visitors can compare their sizes, which a design of your own can’t reproduce."
+	}
 }

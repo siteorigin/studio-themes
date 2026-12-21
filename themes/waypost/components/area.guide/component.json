@@ -816,5 +816,9 @@
 				"items.name"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "cbb2c0b940d32640a2f60f74661423d3610162c4b320fbd50c27c19c1c066d74",
+		"refused": "sets each place along a line by the distance you give it, which a design of your own can’t work out."
 	}
 }

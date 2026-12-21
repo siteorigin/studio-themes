@@ -947,5 +947,9 @@
 				"features.feature"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "78b2617d55a73f7c70cd75dc2f9707678a0c3b3cc6ae8e24362396fb57bc7d63",
+		"refused": "measures the table so its arrows move by one plan and focused links stay fully visible, which a design of your own can’t reproduce."
 	}
 }

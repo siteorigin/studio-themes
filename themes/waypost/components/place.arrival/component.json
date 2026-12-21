@@ -805,5 +805,9 @@
 	},
 	"clippedPictures": [
 		"image"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "f4c812faeb6f637301579a14864958e63e10ecb3b4c686a1026d459ce73a044e",
+		"refused": "gives longer directions labels a separate line above their details, which a design of your own can’t decide from their length."
+	}
 }

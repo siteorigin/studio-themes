@@ -251,21 +251,31 @@
 																{
 																	"kind": "link",
 																	"id": "cardTitle",
-																	"link": {
-																		"$item": "pageLink"
-																	},
 																	"label": {
 																		"$item": "title"
+																	},
+																	"link": {
+																		"$item": "pageLink"
 																	},
 																	"appearance": "plain"
 																},
 																{
-																	"kind": "text",
-																	"id": "cardText",
-																	"tag": "p",
-																	"text": {
-																		"$item": "description"
-																	}
+																	"kind": "element",
+																	"id": "md-words",
+																	"tag": "div",
+																	"when": {
+																		"$prop": "showDescriptions"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "cardText",
+																			"tag": "p",
+																			"text": {
+																				"$item": "description"
+																			}
+																		}
+																	]
 																}
 															]
 														}

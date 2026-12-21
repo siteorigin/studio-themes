@@ -810,5 +810,9 @@
 	},
 	"clippedPictures": [
 		"portrait"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "08d56fff241ecd3b30d21a039d4abafd84ead80f4ff20f711e1f3b392e2f56d6",
+		"refused": "changes the Who to ask layout when a name, introduction or biography becomes long, which a design of your own can’t work out."
+	}
 }

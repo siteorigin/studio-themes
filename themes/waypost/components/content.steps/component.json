@@ -577,5 +577,9 @@
 				"actionLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "283ba5a5257604618ef8f2cad5c6f4efa5bf3df9701741319d9f18885390988b",
+		"refused": "numbers the steps consecutively from the starting number you give them, which a design of your own can’t work out."
 	}
 }

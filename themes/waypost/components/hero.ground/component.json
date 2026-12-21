@@ -393,5 +393,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "27dee028fd2e353387c9a39d8a210d2fb7d59a85d5416f803da954d9fdeef8df",
+		"refused": "keeps portraits and unusually wide pictures whole when the faded edge is chosen, which a design of your own can’t work out."
 	}
 }

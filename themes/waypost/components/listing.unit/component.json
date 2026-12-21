@@ -1369,5 +1369,9 @@
 	},
 	"clippedPictures": [
 		"picture"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "9bc8b1e97ae979535ab2c82b15d0b1f13f54a8b472b465c5de539b2a7c22daf9",
+		"refused": "enlarges measured parts of each floorplan and keeps them with the correct drawing, which a design of your own can’t reproduce."
+	}
 }

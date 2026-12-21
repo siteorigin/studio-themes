@@ -1003,5 +1003,9 @@
 	"clippedPictures": [
 		"image",
 		"photo"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "5b16ce293da5a8aa263cfc30b1f8a4cb7bfdc15e90e25f81866abcf3155c3d49",
+		"refused": "carries the room’s name and the request into the enquiry form, which a design of your own can’t reproduce."
+	}
 }

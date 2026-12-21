@@ -1688,5 +1688,9 @@
 				"routes.link"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "17fb886ebb9874f019b18d88128715932e89045b428f63426ccf831e41091cad",
+		"refused": "keeps the whole route map clear of the title when its proportions change, which a design of your own can’t work out."
 	}
 }

@@ -946,5 +946,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "a9507a44220ed302ec7b93e0c72b9639fddbe46204d7140bbcb6a06ec46b1499",
+		"refused": "gathers consecutive activities under their day’s heading as their order changes, which a design of your own can’t reproduce."
 	}
 }

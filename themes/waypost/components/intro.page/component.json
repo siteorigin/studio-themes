@@ -457,5 +457,9 @@
 				"image"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "3e814fb0911f81279cb5520cdc675f5d7bb9d47b126045e6295f935d4b910b1f",
+		"refused": "shows breadcrumbs that follow the page’s place in the site, which a design of your own can’t reproduce."
 	}
 }

@@ -929,5 +929,9 @@
 				"items.link"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "64a143904b387993a90731a438f3afab36ad953eb4b605953e7b7b32ee84b549",
+		"refused": "moves long time and day descriptions out of the narrow time column and above each stop, which a design of your own can’t work out."
 	}
 }

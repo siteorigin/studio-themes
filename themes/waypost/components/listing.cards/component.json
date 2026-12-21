@@ -1627,5 +1627,9 @@
 	},
 	"clippedPictures": [
 		"view"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "28f29e1e24b5403119db18a1701d3ba816f45992510826a1709d8c9145570e0b",
+		"refused": "tells whether a listing is open, pending or closed from the words of its status, and quietens closed ones, which a design of your own can’t work out."
+	}
 }

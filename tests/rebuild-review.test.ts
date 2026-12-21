@@ -89,6 +89,23 @@ const VERDICTS: Record<string, { offered: string[]; refused: string[] }> = {
       'contact.details', 'site.search'
     ]
   },
+  waypost: {
+    offered: [
+      'facts.band', 'hero.centered', 'hero.split', 'hero.screenshot', 'logos.strip', 'stay.welcome',
+      'features.bento', 'content.media', 'place.access', 'content.text', 'testimonials.grid', 'pricing.plans',
+      'media.carousel', 'media.map', 'media.embed', 'cta.banner', 'contact.details', 'layout.section',
+      'layout.split'
+    ],
+    refused: [
+      'hero.panorama', 'hero.plans', 'hero.town', 'hero.ground', 'hero.inset', 'intro.page', 'notice.status',
+      'features.grid', 'listing.cards', 'listing.compare', 'listing.room', 'listing.house', 'listing.unit',
+      'stay.cutaway', 'stay.beds', 'stay.shelf', 'features.alternating', 'tabs.showcase', 'content.steps-media',
+      'content.schedule', 'content.steps', 'trip.itinerary', 'trip.route', 'trip.departures', 'trip.checklist',
+      'area.guide', 'place.arrival', 'stats.row', 'team.grid', 'pricing.toggle', 'pricing.compare', 'pricing.menu',
+      'pricing.seasons', 'data.table', 'faq.list', 'media.gallery', 'floorplan.sheet', 'booking.panel',
+      'site.search'
+    ]
+  },
   mullion: {
     offered: [
       'hero.centered', 'hero.screenshot', 'logos.strip', 'features.grid', 'features.bento', 'content.media',

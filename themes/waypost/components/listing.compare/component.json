@@ -2070,5 +2070,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "ec0fa54146ff8795d3a54e9dd492b677571c65917114b1bad179980b369b4177",
+		"refused": "lets visitors choose which homes to compare and keeps their choice when they come back, which a design of your own can’t reproduce."
 	}
 }

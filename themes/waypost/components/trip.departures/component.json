@@ -1293,5 +1293,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "b7124f2e3d4eef7475e683920c60111421cc4a6a51f3c0693e3fc634306db560",
+		"refused": "draws each trip on a common time scale from its start and finish times, which a design of your own can’t calculate."
 	}
 }

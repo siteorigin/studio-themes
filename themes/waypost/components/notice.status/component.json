@@ -643,5 +643,9 @@
 				"linkLabel"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "a1f5962e15e06dad381b3bd716ac346ef00122b3134cb168536f31a4f2e80268",
+		"refused": "chooses its availability mark from the words of the status, which a design of your own can’t work out."
 	}
 }

@@ -744,5 +744,9 @@
 	},
 	"clippedPictures": [
 		"rowImage"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "c4fea6fc2bfb3c370772120f17915949140e3e71a28434676474b6ea42d16c18",
+		"refused": "alternates pictures from side to side while skipping rows without a picture or words, which a design of your own can’t work out."
+	}
 }

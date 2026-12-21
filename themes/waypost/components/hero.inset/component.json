@@ -542,5 +542,9 @@
 	},
 	"clippedPictures": [
 		"picture"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "dcfa32672af3c9f1e0093546ed375cb2ffc0857950cc9c33cbd0d73dad37507c",
+		"refused": "moves long picture captions onto a separate line above the building, which a design of your own can’t decide from their length."
+	}
 }

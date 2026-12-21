@@ -582,5 +582,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "d6237a25aad8046206f0d8301bc4885c42c923cffe37e5e56125c9a91e010dee",
+		"refused": "can open the first complete question and close an open answer when another is chosen, which a design of your own can’t reproduce."
+	}
 }

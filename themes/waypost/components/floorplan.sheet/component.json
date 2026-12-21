@@ -787,5 +787,9 @@
 				"items.downloadLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "0ed96c754ef147d98f73b7423ed8950a2f390156b9ab337169f899b69b417a40",
+		"refused": "names each downloaded drawing after its home and plan, so no two share a file name, which a design of your own can’t work out."
 	}
 }

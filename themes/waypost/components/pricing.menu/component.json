@@ -736,5 +736,9 @@
 				}
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "77dbfeea829265ab094386f2851362c0a140878d24a47d9e8908ddf218e902c8",
+		"refused": "gathers extras under their categories and separates their comma-delimited badges, which a design of your own can’t reproduce."
 	}
 }

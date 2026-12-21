@@ -643,5 +643,9 @@
 				"items"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "9a9cd13bf22d47c85ad4ba41145b80792549c4ab0d0df6965ff45eeb0b2f0721",
+		"refused": "sizes every figure according to the length of the longest one, which a design of your own can’t work out."
 	}
 }

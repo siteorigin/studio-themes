@@ -412,5 +412,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "23f210f040b5c1643185dd2e23c750dc4c15104db04c810823f743fec2976833",
+		"refused": "splits the shelf across two rows on phones when its picture is wide enough, which a design of your own can’t work out."
 	}
 }

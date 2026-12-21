@@ -718,5 +718,9 @@
 				"tabs.actionLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "0568f1abb040904ba560c7e6632084dfa84d80a9d47010306357e535786778c0",
+		"refused": "measures its tab row to scroll the selected tab into view, which a design of your own can’t reproduce."
 	}
 }

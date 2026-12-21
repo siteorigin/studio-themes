@@ -992,5 +992,9 @@
 				"plans.name"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "21d367396c8a884145341daa21c1cb922d7d25e0746f13799935f11b22521c66",
+		"refused": "offers the price switch only when both kinds of rate are supplied and identifies missing rates, which a design of your own can’t work out."
 	}
 }

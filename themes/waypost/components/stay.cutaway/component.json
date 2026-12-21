@@ -558,5 +558,9 @@
 				"secondaryLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "ce52c8f154ad2a26e77c80d190e2ad8cba907292168ab44fae115d078b3b4665",
+		"refused": "aligns room labels to their measured widths and moves visitors through the drawing a room at a time, which a design of your own can’t reproduce."
 	}
 }

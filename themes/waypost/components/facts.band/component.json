@@ -433,5 +433,8 @@
 				"items.label"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "01b70d08e4ad4bb8c1b844c77cff58a7922878b16c5adc764c9ce09d2f673e9b"
 	}
 }

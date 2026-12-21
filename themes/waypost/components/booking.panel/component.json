@@ -805,5 +805,9 @@
 				"email"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "7c1198a0d29883931ba10bbd0db0500eaf15c0df8f197265ab9d3fe394998773",
+		"refused": "carries what the visitor is asking about into the enquiry form, which a design of your own can’t reproduce."
 	}
 }

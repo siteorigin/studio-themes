@@ -749,5 +749,9 @@
 				"items.link"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "f839c0d99ff833ba0ea486593a6f716bf485ab38967c699345388acd486d7ad0",
+		"refused": "gathers amenities under the group names you give them, including expandable groups, which a design of your own can’t reproduce."
 	}
 }

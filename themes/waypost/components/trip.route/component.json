@@ -1400,5 +1400,9 @@
 	},
 	"clippedPictures": [
 		"photo"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "68e0b05bbbc5299ca4d7c266c8bd6261fe726e270ba90088b762c696131077dd",
+		"refused": "draws a continuous winding route that joins the stops as their number and order change, which a design of your own can’t reproduce."
+	}
 }

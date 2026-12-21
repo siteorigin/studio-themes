@@ -1037,5 +1037,9 @@
 	"clippedPictures": [
 		"image",
 		"photo"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "cdc155e62dc989dd756a747b16c640b66f50218039a50767db44de87529c7bf0",
+		"refused": "carries the home’s name and the viewing request into the enquiry form, which a design of your own can’t reproduce."
+	}
 }
