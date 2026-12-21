@@ -548,14 +548,18 @@ describe('a new Listing cards section', () => {
       })
     );
 
-  /** The same, in the inserted section alone, on Home as published. */
-  async function facts(s: ProjectState): Promise<Record<string, Pair[]>> {
+  /** The column each of a card's facts stands in, card by card. */
+  const columns = (html: string) => pieces(html, 'listing__item').map((card) => tags(card, 'div', 'listing__fact').map((t) => /listing__fact--(\d)/.exec(t)?.[1]).join(''));
+
+  /** The inserted section alone, on Home as published. */
+  async function section(s: ProjectState): Promise<string> {
     expect(errors(s)).toEqual([]);
     const [html] = await drawn(s, [{ name: 'home', pageId: s.site.homePageId }]);
     const own = body(html).split(/(?=<section\b)/).filter((section) => section.includes('Added by the owner'));
     expect(own).toHaveLength(1);
-    return cardFacts(own[0]);
+    return own[0];
   }
+  const facts = async (s: ProjectState) => cardFacts(await section(s));
 
   it.each(Object.keys(KITS) as Kit[])('connected to the collection of %s names every entry’s facts as the collection does', async (kit) => {
     const { name, facts: names, title, values } = KITS[kit];
@@ -611,8 +615,20 @@ describe('a new Listing cards section', () => {
     const start = placed('open-trail');
     const s = connected(start, collectionOf(start, 'Tours'));
     const before = await facts(s);
-    const cleared = await facts(edit(s, [update(collectionOf(s, 'Tours'), 'Headland Walk', { factLabel2: '' })]));
-    expect(cleared).toEqual({ ...before, 'Headland Walk': before['Headland Walk'].filter(([label]) => label !== 'Pace') });
+    const cleared = await section(edit(s, [update(collectionOf(s, 'Tours'), 'Headland Walk', { factLabel2: '' })]));
+    expect(cardFacts(cleared)).toEqual({ ...before, 'Headland Walk': before['Headland Walk'].filter(([label]) => label !== 'Pace') });
+    // Its other facts stay in the columns the other tours show them in.
+    expect(columns(cleared).sort()).toEqual(['1234', '1234', '1234', '1234', '134']);
+  });
+
+  it('closes the column of a fact the owner fills from nothing', async () => {
+    const start = placed('open-trail');
+    const s = connected(start, collectionOf(start, 'Tours'));
+    const { query, fields: { fact2: _pace, ...rest } } = nodeOf(s).listSources!.items;
+    const without = await section(edit(s, [{ type: 'instance.setListSource', owner: homeOf(s), nodeId: NODE, prop: 'items', source: { query: { ...query }, fields: rest } }]));
+    expect(cardFacts(without)['Headland Walk'].map(([label]) => label)).toEqual(['Length', 'Start', 'Suits']);
+    expect(tags(without, 'section', 'listing--slots-3')).toHaveLength(1);
+    expect(new Set(columns(without))).toEqual(new Set(['123']));
   });
 
   it('reads the section’s label over the entries’, each entry under its own label and never another’s, in one set of columns', async () => {
@@ -626,8 +642,7 @@ describe('a new Listing cards section', () => {
     expect(cardFacts(html)).toEqual(expected);
     // Start and Suits are named by the second entry alone, and their columns are kept for every card.
     expect(tags(html, 'section', 'listing--slots-4')).toHaveLength(1);
-    const columns = pieces(html, 'listing__item').map((card) => tags(card, 'div', 'listing__fact').map((t) => /listing__fact--(\d)/.exec(t)?.[1]));
-    expect(columns).toEqual([['1', '2'], ['1', '2', '3', '4'], ['1']]);
+    expect(columns(html)).toEqual(['12', '1234', '1']);
     // The site's Markdown copy reads the same labels over the same facts.
     const read = outlineReads(state, cases[0].pageId)!.filter(({ key }) => /(?:^|\.)fact/.test(key)).map(({ words }) => words);
     expect(read).toEqual(Object.values(expected).flat(2));
@@ -639,7 +654,8 @@ describe('a new Listing cards section', () => {
       const { name, facts: names, title, values } = KITS[kit];
       const collection = collectionOf(state, name);
       const entry = Object.values(collection.entries).find((e) => e.title === title)!;
-      expect(recordFacts(state, collection, entry).slice(-2), kit).toEqual([0, 1].map((i) => ({ label: names[i], value: values[i] })));
+      const kind = entry.values!.kicker ? [{ label: 'Kind', value: entry.values!.kicker }] : [];
+      expect(recordFacts(state, collection, entry), kit).toEqual([...kind, ...[0, 1].map((i) => ({ label: names[i], value: values[i] }))]);
       expect(recordFacts(state, collection, { ...entry, values: {} }), kit).toEqual([]);
     }
   });

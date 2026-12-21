@@ -78,7 +78,7 @@
 
 	/**
 	 * The fact columns, in order: each a fact, the entry's own label for it and the section's. A column is kept for every
-	 * entry once the section or any entry names it, so each fact reads down the same column.
+	 * entry once the section names it or any entry shows a fact of its own there, so each fact reads down the same column.
 	 */
 	const slots = $derived(
 		[
@@ -86,7 +86,7 @@
 			['fact2', 'factLabel2', factLabel2],
 			['fact3', 'factLabel3', factLabel3],
 			['fact4', 'factLabel4', factLabel4]
-		].filter(([, own, label]) => has(label) || entries.some((item) => has(item[own])))
+		].filter(([field, own, label]) => has(label) || entries.some((item) => has(item[own]) && has(item[field])))
 	);
 	/** One entry's facts, each under the section's label or else the entry's own: never one another entry gives. */
 	const factsOf = (item) =>

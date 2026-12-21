@@ -10,7 +10,7 @@
 		}
 	},
 	"listing.cards": {
-		"source": "6a4d5f7a98fb097fe02d606b2f3088afdaab1b09a3c11bffe8ee702ddb51d6c0",
+		"source": "f4de4f5c37772607a119119fe7f7a93b2a0a515463db77929010ee43415b5d4e",
 		"reviewed": {
 			"heading": "Shown as the section’s heading. The other use only tests that it is set, to put the entries’ titles one level below it.",
 			"cardCue": "Shown whole at the foot of each linked card: it is split so its last word stays with the arrow, and put back in the same order. Whether it is set decides if the cue is there to name the link by its own ID, never by these words.",
