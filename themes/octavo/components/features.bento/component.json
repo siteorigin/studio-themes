@@ -668,5 +668,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "a8d502afce4a4daeb1879c5f5893df1c973020bfa185f2fdbbbe5c7a3bbd519a",
+		"refused": "sizes its first and last tiles from how many there are, so no row is left short, which a design of your own can’t work out."
 	}
 }

@@ -1156,5 +1156,9 @@
 				"runningHead": "The Salt Ledger"
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "fb99cd45ae4eb094954b88b8eefeb1d5f4634597d43d2f774610436bac803e03",
+		"refused": "turns its pages one at a time, with a list to go straight to any of them, which a design of your own can’t reproduce."
+	}
 }
