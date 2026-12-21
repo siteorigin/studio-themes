@@ -98,7 +98,8 @@ the gate.
 >
 > Copy this inputs digest into `inputs` exactly: `<digest>`. Answer every check below once, with whether it holds and
 > the evidence. A check whose evidence can't exist yet at this gate (at the first A1: no REVIEW.md, synthesis, applied
-> round or score) holds, with "not applicable at <gate>: <why>" as its evidence:
+> round or score) holds, with "not applicable at <gate>: <why>" as its evidence. So does a check on a round that
+> `REVIEW.md` carries from before this run: the run state's history has no `notes` step for it.
 >
 > - `pool-from-brief`: the pool's traits come from the brief, and its values sites fit them by their scores and reasons
 >   (no site of the right page type but another character).
@@ -106,8 +107,8 @@ the gate.
 >   its recorded range supports the value, or the decision gives the brief's reason for going outside it, or the brief
 >   itself settles the value and the decision says so, or DESIGN.md sets a range to design to for that role (not §7's
 >   wider limits), the decision names it and the value sits inside it. A value the author's notes call wrong is never
->   settled by a range alone. A page that doesn't keep a settled value may be listed under the Decisions table at A2,
->   and none may be left unmet there at B.
+>   settled by a range alone. At A2 every rendered page keeps the settled value or is listed under the Decisions table
+>   as not keeping it yet. At B every page keeps it.
 > - `values-in-usage-map`: every value that changed in the theme's code since the last approval has its Decisions row
 >   changed in the same range, and no value was settled anywhere else (a commit message, a component comment alone, a
 >   chat-only choice the notes record). A component, kit or style variation may instead be brought to a usage-map row

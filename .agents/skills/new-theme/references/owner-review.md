@@ -77,16 +77,17 @@ A published theme can come to its first owner review with a `BRIEF.md`, no usage
 seeing its pages. It still goes through A1, then A2, then B. Most of what those gates show already exists, and
 `run-state` goes from A1 to `foundations` without the scaffold.
 
-1. **Start with no approvals:** `npm run run-state -- start <id>`. Publishing a theme doesn't approve its brief, and
-   nor does a specification the author accepted before there were pages to see. Start the same way when the records do
-   give the author's own A1 or A2, and leave out `--approved`: A1 is asked again anyway, for the reference pool, and an
+1. **Start with no approvals:** `npm run run-state -- start <id>`, in a new worktree if this one holds a finished run
+   of the theme, since `start` would only bring that one back. Publishing a theme doesn't approve its brief, and nor
+   does a specification the author accepted before there were pages to see. Start the same way when the records do give
+   the author's own A1 or A2, and leave out `--approved`: A1 is asked again anyway, for the reference pool, and an
    adopted A2 that has moved goes from A1 straight back to A2, with no step in which to correct the map.
 2. **At `brief`, make the records true.** Correct the brief where the theme has moved away from it. List A1, A2 and B
    as pending in its `## Progress`, adding that section if there is none. An earlier approval stays only as history,
    wherever the brief states it: the author's own with its date and commit, a specification as a specification.
    Then build [the pool](#the-pool-built-from-the-brief). `REVIEW.md` can't change until the run is at A1. If it claims
-   an approval or leaves a value open, correct it there, before the packet: an open row says what ships until step 3
-   settles it.
+   an approval or leaves a value open, correct it there, before the packet. Rewrite an open row as the value that
+   ships, with nothing in it still to decide. Step 3 settles it.
 3. **At `foundations`, seed the usage map from the theme as it ships.** Measure every kit's home at 1280, 768 and 360
    with `measure.mjs`, and a page or showcase section for each role no home has, such as prose or a form. Count
    [line lengths](../../theme-design/references/captures.md#check-line-length-by-role) from a capture of every kit page
