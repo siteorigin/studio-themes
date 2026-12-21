@@ -42,8 +42,20 @@ const root = process.cwd();
 const HELD: Record<string, string[]> = {
   // A heading level its placement chooses, two conditional buttons, a figure with its caption.
   broadsheet: ['hero.split'],
-  // Steps as list items, each with a title the Markdown copy reads as a heading and the page does not.
-  cruet: ['content.steps-media'],
+  // Steps as list items, each with a title the Markdown copy reads as a heading and the page does not. Then the
+  // lists whose titles move up a level when an owner clears the section's heading, and that show nothing when emptied.
+  cruet: [
+    'content.steps-media',
+    'content.events',
+    'content.steps',
+    'features.alternating',
+    'features.bento',
+    'features.grid',
+    'pricing.drinks',
+    'pricing.plans',
+    'team.grid',
+    'contact.details'
+  ],
   // Plans repeated as list items, each titled one level below the section's heading, with its own button.
   mullion: ['pricing.plans'],
   // Facts in rows, and the words the outline holds itself for a fact with no value.
@@ -142,7 +154,8 @@ describe('section outlines read as their sections render', () => {
 
   it('reads the words the Markdown copy writes, in its order', () => {
     let read = 0;
-    const squeeze = (s: string) => s.replace(/\\(?=[^\s])/g, '').replace(/\s+/g, '');
+    // Without Markdown's escapes, and the one that keeps a line break of the author's.
+    const squeeze = (s: string) => s.replace(/\\(?=[^\s]|\n)/g, '').replace(/\s+/g, '');
     // The Markdown's own marks at the start of a line (headings, list and checklist items, quotes, nested) and its bold
     // item titles.
     const unmarked = (md: string) => md.replace(/^(?:[ \t]*(?:#{1,6}|[-*+](?:[ \t]+\[[ xX]\])?|\d+[.)]|>)[ \t]+)+/gm, '').replace(/\*\*/g, '');

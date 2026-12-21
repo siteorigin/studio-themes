@@ -217,7 +217,7 @@
 										},
 										{
 											"kind": "link",
-											"id": "address-link",
+											"id": "directions",
 											"link": {
 												"$prop": "addressLink"
 											},
@@ -418,29 +418,36 @@
 											}
 										},
 										{
-											"kind": "link",
-											"id": "phone-link",
-											"link": {
-												"$prop": "phoneLink"
-											},
-											"label": {
-												"$prop": "phone"
-											},
-											"appearance": "link",
-											"when": {
-												"$prop": "phoneLink"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "phone-text",
-											"tag": "span",
-											"text": {
-												"$prop": "phone"
-											},
-											"unless": {
-												"$prop": "phoneLink"
-											}
+											"kind": "element",
+											"id": "phone",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "link",
+													"id": "phone-link",
+													"link": {
+														"$prop": "phoneLink"
+													},
+													"label": {
+														"$prop": "phone"
+													},
+													"appearance": "link",
+													"when": {
+														"$prop": "phoneLink"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "phone-text",
+													"tag": "span",
+													"text": {
+														"$prop": "phone"
+													},
+													"unless": {
+														"$prop": "phoneLink"
+													}
+												}
+											]
 										},
 										{
 											"kind": "link",

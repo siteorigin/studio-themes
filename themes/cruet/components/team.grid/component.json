@@ -196,6 +196,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "people"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -252,6 +255,9 @@
 											"kind": "element",
 											"id": "card",
 											"tag": "li",
+											"when": {
+												"$item": "name"
+											},
 											"children": [
 												{
 													"kind": "element",

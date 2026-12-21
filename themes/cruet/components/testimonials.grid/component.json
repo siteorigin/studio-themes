@@ -227,6 +227,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "items"
+			},
 			"children": [
 				{
 					"kind": "element",

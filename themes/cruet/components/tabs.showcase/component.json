@@ -288,6 +288,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "tabs"
+			},
 			"children": [
 				{
 					"kind": "element",

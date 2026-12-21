@@ -144,6 +144,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "logos"
+			},
 			"children": [
 				{
 					"kind": "element",

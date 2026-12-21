@@ -156,6 +156,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "items"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -217,6 +220,9 @@
 													"kind": "element",
 													"id": "figure",
 													"tag": "div",
+													"when": {
+														"$item": "value"
+													},
 													"children": [
 														{
 															"kind": "element",

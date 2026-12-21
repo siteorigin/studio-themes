@@ -377,6 +377,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "plans"
+			},
 			"children": [
 				{
 					"kind": "element",

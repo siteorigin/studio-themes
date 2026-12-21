@@ -12,6 +12,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { EditOperation } from '@shared/ops';
 import type { InstanceNode, ProjectState } from '@shared/types';
+import { examplesFor } from '@agent/examples';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
 import { documentMarkdown } from '@generator/llms';
@@ -293,5 +294,54 @@ describe('Rolling Ember: the week and the specials', () => {
     expect(shown).toContain('Per tray');
     s = edit(s, [{ type: 'entry.update', collectionId: 'specials', entryId: tray, values: { price: '' } }]);
     expect(words(await board())).not.toContain('Per tray');
+  }, 120_000);
+});
+
+describe('a cleared or hidden part, as the page and its Markdown copy show it', () => {
+  it('moves the kinds of event up a level when the heading over them is cleared', async () => {
+    let s = kit('gather-catering');
+    const home = s.site.homePageId;
+    const [list] = placed(s, home, 'services.compare');
+    const kinds = async () => headings(section(await html(s, home), 'Office lunches and meetings'));
+    expect(await kinds()).toEqual(['h2 Events we cater for', 'h3 Weddings and celebrations', 'h3 Office lunches and meetings', 'h3 Receptions and cocktail parties', 'h3 Private dinners at home']);
+    s = edit(s, [{ type: 'instance.setProp', owner: list.owner, nodeId: list.nodeId, prop: 'heading', value: '' }]);
+    expect(await kinds()).toEqual(['h2 Weddings and celebrations', 'h2 Office lunches and meetings', 'h2 Receptions and cocktail parties', 'h2 Private dinners at home']);
+    expect(markdown(s, home)).not.toContain('Events we cater for');
+  }, 120_000);
+
+  it('takes the featured dish out of the Markdown when it is hidden on the page', async () => {
+    let s = kit('juniper-table');
+    const home = s.site.homePageId;
+    const [hero] = placed(s, home, 'hero.split');
+    s = edit(s, [{ type: 'node.setStyle', owner: hero.owner, nodeId: hero.nodeId, partId: 'dish', scope: 'base', property: 'hidden', value: true } as EditOperation]);
+    expect(markdown(s, home)).not.toContain('Handmade pappardelle');
+    expect(markdown(s, home)).toContain('Hand-rolled pasta and harbour fish');
+  }, 120_000);
+});
+
+describe('the assistant’s worked examples', () => {
+  /** One example Studio offers in the kit, filled into the section it is for on a page, in place of what was there. */
+  it.each([
+    ['rolling-ember', '/', 'content.schedule', 'schedule-truck-painted'],
+    ['juniper-table', '/', 'hero.split', 'hero-split-restaurant'],
+    ['morning-crumb', '/menu/', 'pricing.menu', 'pricing-menu-bakery']
+  ])('%s offers one for %s%s that reads the same on the page and in Markdown', async (kitId, route, componentId, exampleId) => {
+    let s = kit(kitId);
+    const page = pageAt(s, route);
+    const example = examplesFor(s, componentId).find((e) => e.id === exampleId);
+    expect(example, `${exampleId} offered`).toBeDefined();
+    const [target] = placed(s, page, componentId);
+    s = edit(s, [
+      ...(target.node.listSources?.items ? [{ type: 'instance.setListSource', owner: target.owner, nodeId: target.nodeId, prop: 'items', source: null }] : []),
+      ...Object.entries(example!.props ?? {}).map(([prop, value]) => ({ type: 'instance.setProp', owner: target.owner, nodeId: target.nodeId, prop, value }))
+    ] as EditOperation[]);
+    expect(errors(s)).toEqual([]);
+    const shown = words(await html(s, page));
+    const md = markdown(s, page).replace(/\\/g, '');
+    const rows = (example!.props?.items ?? []) as Array<Record<string, string>>;
+    for (const text of [example!.props?.heading, example!.props?.dishName, ...rows.flatMap((r) => [r.title, r.name, r.price, r.place])].filter(Boolean) as string[]) {
+      expect(shown).toContain(text);
+      expect(md).toContain(text);
+    }
   }, 120_000);
 });
