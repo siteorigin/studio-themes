@@ -630,4 +630,7 @@ section.so-not-found .so-not-found__links { border-block-start: var(--so-space-r
     font-size: min(18vw, calc(3 * var(--so-text-display-size)));
   }
 }
+/* Form & Signal's joined service sheets (collections/branding-agency.ts): the middle sheet of a row of three takes the
+   room the three leave over, for a 4:5:4 row. A row of two or one leaves the last sheet to grow with the others. */
+[data-rondo-sheets] > :nth-child(3n + 2):not(:last-child) { flex-grow: 999; }
 `;

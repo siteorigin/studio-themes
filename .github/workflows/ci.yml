@@ -73,6 +73,10 @@ jobs:
       - name: Waypost phone listing in Chromium
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: WAYPOST_LISTING_REQUIRE_BROWSER=1 npx vitest run tests/waypost-listing-phone.test.ts
+      # Form & Signal's joined service sheets at any count (tests/rondo-service-sheets.test.ts), in the same headless shell.
+      - name: Rondo service sheets in Chromium
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: SERVICE_SHEETS_REQUIRE_BROWSER=1 npx vitest run tests/rondo-service-sheets.test.ts
       - name: Release build without thumbnails
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run build:fast
