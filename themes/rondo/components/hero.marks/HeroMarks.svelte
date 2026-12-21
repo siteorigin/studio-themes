@@ -5,7 +5,8 @@
 	 * marks and the picture make one block with no ground left over. Each mark can open a page. A solid strip under it all
 	 * says what the business does and holds the one action. A phone keeps the stair whole, across the page under the
 	 * heading, and the picture follows it. Standing, the picture is a cut-out on the stair's own line, its last and tallest
-	 * step, at every width, and there is no strip: the link follows the heading.
+	 * step, at every width, and there is no strip: the link follows the heading. A photo fills that step. Without marks the
+	 * opening is shorter, and the words stand level with the middle of the picture.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -35,6 +36,10 @@
 	/** The editor keeps an empty picture's place, to be filled; the published page closes it. */
 	const shown = $derived(marks.filter((mark) => so_editing === true || has(mark.image)));
 	const pictured = $derived(so_editing === true || has(image));
+	const ratio = $derived(image?.width > 0 && image?.height > 0 ? image.width / image.height : undefined);
+	/** Standing, only an upright picture that may have a see-through ground is kept whole. A JPEG never has one, and a square
+	 *  or wide picture would leave empty ground over it. */
+	const fills = $derived(has(image) && (/\.jpe?g$/i.test(image.src) || ratio >= 1));
 	/** A long heading, or one with a long word, takes a smaller size so that it holds its column. */
 	const long = $derived(String(heading ?? '').length > 44 || /\S{12,}/.test(String(heading ?? '')));
 	const action = $derived(has(actionLabel));
@@ -78,7 +83,7 @@
 			</div>
 		{/if}
 		{#if pictured}
-			<div class={['marks__figure', so_o?.figure]}>
+			<div class={['marks__figure', fills && 'marks__figure--fills', so_o?.figure]} style:--marks-ratio={ratio}>
 				<SoImage {image} eager={so_eager} sizes={words ? '(min-width: 768px) 67vw, 100vw' : '100vw'} class={['marks__picture', so_o?.picture]} />
 			</div>
 		{/if}
@@ -221,6 +226,12 @@
 	:where(.marks--layout-standing .marks__container:not(.marks__container--stair)) :global(.marks__picture) {
 		object-position: 50% 100%;
 	}
+	:where(.marks--layout-standing .marks__figure--fills) :global(.marks__picture) {
+		inline-size: calc(100% + 2px);
+		max-inline-size: none;
+		object-fit: cover;
+		object-position: 50% 50%;
+	}
 	:where(.marks:not(.marks--layout-standing)) .marks__strip {
 		--so-surface-ink: var(--so-color-on-brand);
 		--so-surface-ink-secondary: currentColor;
@@ -313,6 +324,14 @@
 			min-block-size: 0;
 			aspect-ratio: 0.73;
 		}
+		/* A picture kept whole gives its frame its own shape, so that no ground is left over it. */
+		.marks__figure:where(.marks--layout-standing .marks__container--stair .marks__figure:not(.marks__figure--fills)) {
+			aspect-ratio: max(0.73, var(--marks-ratio, 0));
+		}
+		/* With no stair to finish, the picture takes the page's width, up to most of the screen's height. */
+		.marks__figure:where(.marks--layout-standing .marks__container:not(.marks__container--stair) *) {
+			min-block-size: max(18rem, min(60svh, 100cqi / var(--marks-ratio, 1.5)));
+		}
 	}
 
 	@media (min-width: 768px) {
@@ -336,7 +355,22 @@
 			min-block-size: clamp(28rem, min(100svh - 10.5rem, 72vw), 46rem);
 		}
 		.marks__figure:where(.marks--layout-standing *) {
-			min-block-size: clamp(24rem, min(100svh - var(--so-header-offset, 4.5rem), 56vw), 50rem);
+			--marks-height: clamp(24rem, min(100svh - var(--so-header-offset, 4.5rem), 56vw), 50rem);
+			min-block-size: var(--marks-height);
+		}
+		/* Without marks there is only the heading and its link beside the picture: a shorter opening, the words at its middle. */
+		.marks__figure:where(.marks--layout-standing .marks__container--pictured:not(.marks__container--stair) *) {
+			--marks-height: clamp(18rem, min(100svh - var(--so-header-offset, 4.5rem), 38vw), 32rem);
+		}
+		.marks__words:where(.marks--layout-standing .marks__container--pictured:not(.marks__container--stair) *) {
+			justify-content: center;
+		}
+		.marks__strip:where(.marks--layout-standing .marks__container--pictured:not(.marks__container--stair) *) {
+			margin-block-end: 0;
+		}
+		/* A picture kept whole stands no lower than its frame's top: the frame is only as tall as the picture is at this width. */
+		.marks__figure:where(.marks--layout-standing .marks__container--pictured .marks__figure:not(.marks__figure--fills)) {
+			min-block-size: min(var(--marks-height), 100cqi * var(--marks-picture-split) / 12 / var(--marks-ratio, 0.01));
 		}
 	}
 	@media (min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference) {

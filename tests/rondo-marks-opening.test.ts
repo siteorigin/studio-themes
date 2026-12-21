@@ -1,0 +1,211 @@
+/**
+ * Rondo's marks opening with its picture standing as the last step (#377). Form & Signal's Home fills the marks from its
+ * projects, so they go when no project has one: the words then stand beside the picture with no column of empty ground
+ * under them. A photo in place of the cut-out fills its side of the opening, where a cut-out stays whole on the marks'
+ * line.
+ *
+ * Without Chromium the tests are skipped, unless `MARKS_OPENING_REQUIRE_BROWSER=1` (pull request CI) makes that a failure.
+ */
+import { readFileSync } from 'node:fs';
+import { posix } from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type { Browser, Page } from 'playwright';
+import { listThemes, registerPacks } from '@catalogue/index';
+import type { StarterId } from '@catalogue/starters';
+import { sampleAssetId } from '@engine/theme-content';
+import { THEMES } from '@themes/index';
+import { sampleFiles } from '../shared/media';
+import { packOf } from '../shared/release';
+import { componentProject, renderCases, starterProject, type CaptureProject } from '../scripts/capture-project';
+
+const root = process.cwd();
+const ORIGIN = 'http://rondo-marks.local';
+const VIEWPORTS = [[390, 844], [768, 1024], [1280, 800]] as const;
+const previous = listThemes();
+const theme = THEMES.find((t) => t.id === 'rondo')!;
+const rondo = packOf(theme, root);
+const fonts = new Map([...rondo.files].filter(([rel]) => rel.startsWith('fonts/')).map(([rel, abs]) => [rel.slice('fonts/'.length), readFileSync(abs)]));
+const images = sampleFiles(rondo.pack.id, theme.media);
+
+let browser: Browser | undefined;
+let page: Page | undefined;
+let current = '';
+
+beforeAll(async () => {
+  registerPacks([rondo.pack]);
+  const { chromium } = await import('playwright');
+  try {
+    browser = await chromium.launch();
+  } catch (err) {
+    // PR CI runs without `npx playwright install chromium`: the browser tests are skipped there.
+    // PR CI installs the headless shell after `npm test` and runs this file with MARKS_OPENING_REQUIRE_BROWSER.
+    if (!String(err).includes("Executable doesn't exist") || process.env.MARKS_OPENING_REQUIRE_BROWSER) throw err;
+    return;
+  }
+  page = await browser.newPage({ deviceScaleFactor: 1, colorScheme: 'light', reducedMotion: 'reduce' });
+  await page.route('**/*', async (route) => {
+    const url = new URL(route.request().url());
+    if (url.origin !== ORIGIN) return route.abort();
+    if (url.pathname === '/page.html') return route.fulfill({ contentType: 'text/html; charset=utf-8', body: current });
+    const font = url.pathname.startsWith('/fonts/') ? fonts.get(url.pathname.slice('/fonts/'.length)) : undefined;
+    if (font) return route.fulfill({ contentType: 'font/woff2', body: font });
+    // A sample is the same picture whatever its record calls it (`asJpeg` below).
+    const image = images.get(posix.basename(url.pathname)) ?? images.get(posix.basename(url.pathname).replace(/\.jpg$/, '.webp'));
+    if (image) return route.fulfill({ path: image });
+    return route.abort();
+  });
+});
+
+afterAll(async () => {
+  await browser?.close();
+  registerPacks(previous);
+});
+
+interface Box {
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+}
+interface Opening {
+  section: Box;
+  /** The heading's and the link's own letters, not the room their boxes keep. */
+  heading: Box;
+  link: Box;
+  marks: Box[];
+  frame: Box;
+  /** The picture as drawn: its own shape inside the frame when it is contained, the part of it that shows when it covers. */
+  picture: Box;
+  /** Whether any of the picture is cut away. */
+  cropped: boolean;
+  overflow: number;
+}
+
+const readOpening = () =>
+  page!.evaluate(`(() => {
+    const box = (r) => ({ top: r.top, bottom: r.bottom, left: r.left, right: r.right });
+    const letters = (el) => { const range = document.createRange(); range.selectNodeContents(el); return box(range.getBoundingClientRect()); };
+    const s = document.querySelector('.marks');
+    const img = s.querySelector('.marks__picture');
+    if (!img.naturalWidth) throw new Error('The opening picture did not load.');
+    const r = img.getBoundingClientRect();
+    const style = getComputedStyle(img);
+    const [x, y] = style.objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+    const scales = [r.width / img.naturalWidth, r.height / img.naturalHeight];
+    const scale = style.objectFit === 'cover' ? Math.max(...scales) : Math.min(...scales);
+    const [w, h] = [img.naturalWidth * scale, img.naturalHeight * scale];
+    const left = r.left + (r.width - w) * x;
+    const top = r.top + (r.height - h) * y;
+    return {
+      section: box(s.getBoundingClientRect()),
+      heading: letters(s.querySelector('.marks__heading')),
+      link: letters(s.querySelector('.marks__action')),
+      marks: [...s.querySelectorAll('.marks__mark')].map((el) => box(el.getBoundingClientRect())),
+      frame: box(s.querySelector('.marks__figure').getBoundingClientRect()),
+      picture: { left: Math.max(left, r.left), right: Math.min(left + w, r.right), top: Math.max(top, r.top), bottom: Math.min(top + h, r.bottom) },
+      cropped: w > r.width + 1 || h > r.height + 1,
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
+    };
+  })()`) as Promise<Opening>;
+
+/** Each case's opening at each viewport. */
+async function openings(project: CaptureProject, viewports: ReadonlyArray<readonly [number, number]> = VIEWPORTS) {
+  const rendered = await renderCases(project);
+  const out: Array<{ name: string; width: number; where: string; opening: Opening }> = [];
+  try {
+    for (const [width, height] of viewports) {
+      await page!.setViewportSize({ width, height });
+      for (const [i, c] of project.cases.entries()) {
+        current = rendered.html(i);
+        await page!.goto(`${ORIGIN}/page.html`, { waitUntil: 'load' });
+        await page!.evaluate('document.fonts.ready.then(() => undefined)');
+        await page!.evaluate(`Promise.all([...document.images].map((img) => { img.loading = 'eager'; return img.decode().catch(() => null); }))`);
+        out.push({ name: c.name, width, where: `${c.name} at ${width}×${height}`, opening: await readOpening() });
+      }
+    }
+  } finally {
+    rendered.dispose();
+  }
+  return out;
+}
+
+const fixtures = (only: string[]) => componentProject(root, rondo.pack, 'rondo', 'hero.marks', { only });
+
+/** The words beside the picture, or above it on a phone, with no large empty ground around them. */
+function expectNoGap(where: string, o: Opening, width: number) {
+  expect(o.marks, `${where}: no mark is drawn`).toHaveLength(0);
+  expect(o.overflow, `${where}: the page scrolls sideways`).toBe(0);
+  if (width < 768) {
+    expect(o.picture.top - o.link.bottom, `${where}: ground between the link and the picture`).toBeLessThanOrEqual(80);
+    expect(o.picture.right - o.picture.left, `${where}: the picture is small on the page`).toBeGreaterThanOrEqual(width * 0.8);
+  } else {
+    const above = o.heading.top - o.section.top;
+    const below = o.section.bottom - o.link.bottom;
+    // At most an eighth of the page's width on either side of the words, and the same on both.
+    expect(Math.max(above, below), `${where}: empty ground above or below the words`).toBeLessThanOrEqual(width / 8);
+    expect(Math.abs(above - below), `${where}: the words are off the picture's middle`).toBeLessThanOrEqual(24);
+  }
+  expect(o.section.bottom - o.picture.bottom, `${where}: the picture stands on the section's foot`).toBeLessThanOrEqual(1);
+}
+
+/** A picture that covers its whole side of the opening. */
+function expectFilled(where: string, o: Opening) {
+  for (const edge of ['top', 'left'] as const) expect(o.picture[edge], `${where}: ground inside the frame at its ${edge}`).toBeLessThanOrEqual(o.frame[edge] + 0.5);
+  for (const edge of ['bottom', 'right'] as const) expect(o.picture[edge], `${where}: ground inside the frame at its ${edge}`).toBeGreaterThanOrEqual(o.frame[edge] - 0.5);
+  expect(o.overflow, `${where}: the page scrolls sideways`).toBe(0);
+}
+
+describe('Rondo’s marks opening, its picture standing as the last step', () => {
+  it('leaves no tall gap when no project has a mark', async (ctx) => {
+    if (!page) return ctx.skip();
+    for (const { width, where, opening } of await openings(fixtures(['standing-no-marks']))) {
+      expectNoGap(where, opening, width);
+      expect(opening.cropped, `${where}: the cut-out is cropped`).toBe(false);
+    }
+  });
+
+  it('leaves none on Form & Signal’s Home once its projects’ marks are cleared', async (ctx) => {
+    if (!page) return ctx.skip();
+    const project = starterProject('rondo', 'branding-agency' as StarterId);
+    let cleared = 0;
+    for (const entry of Object.values(project.state.collections.projects.entries)) {
+      const mark = entry.values.mark as { assetId: string | null };
+      if (mark.assetId) cleared++;
+      mark.assetId = null;
+    }
+    expect(cleared, 'the kit’s projects start with marks').toBe(4);
+    project.cases = project.cases.filter((c) => c.name === 'home');
+    for (const { width, where, opening } of await openings(project)) expectNoGap(where, opening, width);
+  });
+
+  it('fills its side with a photo in place of the cut-out, with marks and without', async (ctx) => {
+    if (!page) return ctx.skip();
+    for (const { name, width, where, opening } of await openings(fixtures(['standing-photo', 'standing-photo-no-marks']))) {
+      expectFilled(where, opening);
+      if (name === 'standing-photo-no-marks') expectNoGap(where, opening, width);
+      else expect(opening.frame.top, `${where}: the photo is shorter than the last mark`).toBeLessThan(opening.marks.at(-1)!.top);
+    }
+  });
+
+  it('fills it with an upright JPEG too, which cannot be a cut-out', async (ctx) => {
+    if (!page) return ctx.skip();
+    const project = fixtures(['standing-upright-photo']);
+    const asJpeg = project.state.assets.assets[sampleAssetId('rondo', 'gm-pieces-tall')];
+    Object.assign(asJpeg, { file: asJpeg.file.replace(/\.webp$/, '.jpg'), mime: 'image/jpeg' });
+    for (const { where, opening } of await openings(project)) expectFilled(where, opening);
+  });
+
+  it('keeps an upright picture that may be a cut-out whole, on the marks’ line and with little ground above it', async (ctx) => {
+    if (!page) return ctx.skip();
+    for (const { name, width, where, opening: o } of await openings(fixtures(['bag', 'last-step-five', 'last-step-rtl', 'standing-upright-photo']))) {
+      const last = o.marks.at(-1)!;
+      expect(o.cropped, `${where}: the picture is cropped`).toBe(false);
+      expect(Math.abs(o.picture.bottom - last.bottom), `${where}: the picture is off the marks' line`).toBeLessThanOrEqual(1);
+      const seam = name === 'last-step-rtl' ? last.left - o.picture.right : o.picture.left - last.right;
+      expect(seam, `${where}: ground shows between the last mark and the picture`).toBeLessThanOrEqual(0);
+      expect(o.picture.top, `${where}: the picture is shorter than the last mark`).toBeLessThan(last.top);
+      expect(o.picture.top - o.frame.top, `${where}: ground above the picture`).toBeLessThanOrEqual(width / 12);
+      expect(o.overflow, `${where}: the page scrolls sideways`).toBe(0);
+    }
+  });
+});

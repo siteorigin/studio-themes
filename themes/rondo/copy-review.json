@@ -9,5 +9,16 @@
 			"details.value": "Rows with nothing to show are left out and the rest repeat in order. The first value with a link can be offered again where the form cannot send, and is when sending fails. The link has its own field, so the words are only shown.",
 			"actionNote": "Only ever the note beside the button. While the form cannot send, it moves under the other ways to write, if any are listed."
 		}
+	},
+	"hero.marks": {
+		"source": "5ba650f3e0d666ebd5175986392f80d83916f1dc8b4e39150380ad9c84dcdbd4",
+		"reviewed": {
+			"heading": "The heading's words. Their length and longest word only choose a smaller size, so a long one holds its column.",
+			"marks.label": "The mark's name, read out as the name of the link around its artwork, or the artwork's own description when it is blank. With neither, the artwork is shown without its link.",
+			"marks.image": "The artwork itself. A mark without one is left out of the published page, and its description names the link when the mark has no name.",
+			"image": "The picture itself. Its file type and shape only decide whether it is shown whole or fills its frame, and how tall that frame is.",
+			"note": "The line's words, shown as text in the strip, or under the heading when the picture is the last step.",
+			"actionLabel": "The link's visible words. Where it goes is a field of its own."
+		}
 	}
 }
