@@ -6,7 +6,8 @@
 	 * says what the business does and holds the one action. A phone keeps the stair whole, across the page under the
 	 * heading, and the picture follows it. Standing, the picture is a cut-out on the stair's own line, its last and tallest
 	 * step, at every width, and there is no strip: the link follows the heading. A photo fills that step. Without marks the
-	 * opening is shorter, and the words stand level with the middle of the picture.
+	 * opening is shorter, and the words stand level with the middle of the picture. A wordmark, or any mark its
+	 * owner asks for whole, stands on a square of a quiet ground instead of filling it, so the stair keeps every step.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -69,7 +70,7 @@
 					<ul class={['marks__stair', so_o?.stair]} role="list">
 						{#each marks as mark (mark.id)}
 							{#if so_editing === true || has(mark.image)}
-								<li class="marks__step">
+								<li class={['marks__step', mark.whole === true && 'marks__step--whole']}>
 									{#if has(mark.link) && has(linkName(mark))}
 										<SoLink link={mark.link} appearance="plain" class="marks__link" aria-label={linkName(mark)}>
 											<SoImage image={mark.image} eager={so_eager} sizes={shown.length === 1 ? '60vw' : '(min-width: 768px) 30vw, 50vw'} class={['marks__mark', so_o?.mark, so_oi?.[mark.id]?.mark]} />
@@ -185,6 +186,12 @@
 		inline-size: 100%;
 		aspect-ratio: 1;
 		object-fit: cover;
+	}
+	/* The square a whole mark stands on: a tint of the words' own colour, on every tone, until the owner gives it the mark's. */
+	:where(.marks__step--whole) :global(.marks__mark) {
+		padding-inline: 8%;
+		background: color-mix(in srgb, currentColor 8%, transparent);
+		object-fit: contain;
 	}
 	:where(.marks__step) :global(.marks__link:where(:focus-visible)) {
 		position: relative;

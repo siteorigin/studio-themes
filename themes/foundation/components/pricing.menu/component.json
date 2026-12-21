@@ -509,5 +509,9 @@
 				"layout": "columns"
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "bcf4cd19c054ac0ec50ed45ae0e5a788ea07a65d6324bd0be114db49dc2e887e",
+		"refused": "groups its items by category and splits their badges as it shows them, which a design of your own can’t reproduce."
+	}
 }

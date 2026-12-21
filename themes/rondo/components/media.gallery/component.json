@@ -282,7 +282,10 @@
 														}
 													]
 												}
-											]
+											],
+											"when": {
+												"$item": "image"
+											}
 										}
 									]
 								}
@@ -290,7 +293,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "images"
+			}
 		}
 	},
 	"parts": {
@@ -468,5 +474,9 @@
 	},
 	"clippedPictures": [
 		"image"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "99ec664636b6385bc9cb32aa672cf26fd440a71336b3250f175a46f326130982",
+		"refused": "varies its prints’ sizes in runs of four and balances its contact sheet by how many there are, which a design of your own can’t work out."
+	}
 }

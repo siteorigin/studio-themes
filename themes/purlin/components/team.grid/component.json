@@ -285,6 +285,9 @@
 													"kind": "element",
 													"id": "name",
 													"tag": "div",
+													"when": {
+														"$item": "name"
+													},
 													"children": [
 														{
 															"kind": "text",
@@ -293,27 +296,28 @@
 															"text": {
 																"$item": "name"
 															},
-															"unless": {
-																"$item": "link"
+															"when": {
+																"$prop": "heading"
 															},
 															"itemHeading": true
 														},
 														{
-															"kind": "link",
-															"id": "md-name-link",
-															"link": {
-																"$item": "link"
+															"kind": "text",
+															"id": "md-name-untitled",
+															"tag": {
+																"$prop": "headingLevel"
 															},
-															"label": {
+															"text": {
 																"$item": "name"
 															},
-															"appearance": "plain",
-															"when": {
-																"$item": "link"
-															},
-															"itemHeading": true
+															"unless": {
+																"$prop": "heading"
+															}
 														}
-													]
+													],
+													"link": {
+														"$item": "link"
+													}
 												},
 												{
 													"kind": "text",
@@ -339,7 +343,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "people"
+			}
 		}
 	},
 	"parts": {
@@ -508,5 +515,9 @@
 	},
 	"clippedPictures": [
 		"portrait"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "25889bc682cf1bba006ee4e4d2d1ca213822a96d3f3290fe1215321c0d87d4ed",
+		"refused": "can letter a name plate with a person’s initials where there is no portrait, which a design of your own can’t make from the name."
+	}
 }

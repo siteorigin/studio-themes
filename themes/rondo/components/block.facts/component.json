@@ -164,7 +164,7 @@
 				},
 				{
 					"kind": "element",
-					"id": "md-facts",
+					"id": "list",
 					"tag": "dl",
 					"children": [
 						{
@@ -208,7 +208,7 @@
 												},
 												{
 													"kind": "element",
-													"id": "md-shown",
+													"id": "value",
 													"tag": "span",
 													"when": {
 														"$item": "value"
@@ -216,7 +216,7 @@
 													"children": [
 														{
 															"kind": "link",
-															"id": "md-link",
+															"id": "md-shown-link",
 															"link": {
 																"$item": "link"
 															},
@@ -230,7 +230,7 @@
 														},
 														{
 															"kind": "text",
-															"id": "value",
+															"id": "md-shown",
 															"tag": "span",
 															"text": {
 																"$item": "value"
@@ -254,7 +254,10 @@
 												}
 											]
 										}
-									]
+									],
+									"when": {
+										"$item": "label"
+									}
 								}
 							]
 						}

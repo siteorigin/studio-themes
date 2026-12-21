@@ -265,37 +265,105 @@
 											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-label",
+													"kind": "element",
+													"id": "md-labelled",
 													"tag": "span",
-													"text": {
-														"$item": "label"
-													}
-												},
-												{
-													"kind": "link",
-													"id": "md-value",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "value"
-													},
-													"appearance": "plain",
 													"when": {
-														"$item": "link"
-													}
+														"$item": "label"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "label",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															},
+															"when": {
+																"$item": "value"
+															}
+														}
+													]
 												},
 												{
-													"kind": "text",
-													"id": "md-value-text",
+													"kind": "element",
+													"id": "value",
 													"tag": "span",
-													"text": {
-														"$item": "value"
-													},
-													"unless": {
-														"$item": "link"
-													}
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-shown",
+															"tag": "span",
+															"when": {
+																"$item": "value"
+															},
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-value",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "value"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$item": "link"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-value-text",
+																	"tag": "span",
+																	"text": {
+																		"$item": "value"
+																	},
+																	"unless": {
+																		"$item": "link"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-own",
+															"tag": "span",
+															"when": {
+																"$item": "label"
+															},
+															"unless": {
+																"$item": "value"
+															},
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-own-link",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "label"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$item": "link"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-own-text",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	},
+																	"unless": {
+																		"$item": "link"
+																	}
+																}
+															]
+														}
+													]
 												}
 											]
 										}
@@ -515,5 +583,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "8c8f2bb3de5fec85fa12ca1578ccd0682952c0771c4e1b908d34d7fd6ebf3dd6",
+		"refused": "breaks a long email address only at its dots, its plus signs and after the @, which a design of your own can’t do as it changes."
 	}
 }

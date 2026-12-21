@@ -207,15 +207,43 @@
 											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "wordmark",
-													"tag": "span",
-													"text": {
-														"$item": "name"
-													},
-													"unless": {
-														"$item": "logo"
-													}
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-name",
+															"tag": "span",
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$item": "logo"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-name-beside",
+															"tag": "span",
+															"when": {
+																"$item": "logo"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-name-shown",
+																	"tag": "span",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"when": {
+																		"$prop": "showNames"
+																	}
+																}
+															]
+														}
+													]
 												}
 											]
 										}
@@ -318,5 +346,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "c59e42d04c5b4095cc866ba7989c22086f0e159a1b940a30ae5dbb6fae30cc72",
+		"refused": "runs its logos and names as a ticker only while they are too wide for the screen, with a button to pause it, which a design of your own can’t do."
 	}
 }

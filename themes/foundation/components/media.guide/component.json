@@ -585,5 +585,9 @@
 				"notes.actionLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "326d0a2a76c405d889946ff0de7c8f277eeb668c0d5e6e57df3300b60e65825d",
+		"refused": "measures its picture to set its numbers on it or under it, which a design of your own can’t reproduce."
 	}
 }

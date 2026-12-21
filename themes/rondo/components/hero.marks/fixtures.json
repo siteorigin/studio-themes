@@ -935,5 +935,107 @@
 			"actionLabel": "More",
 			"actionLink": { "type": "none", "target": "" }
 		}
+	},
+	"whole-marks": {
+		"props": {
+			"heading": "We design brand identities.",
+			"marks": [
+				{
+					"id": "tall",
+					"label": "Good Measure",
+					"image": { "assetId": "@media:gm-pieces-tall", "alt": "A tall picture, standing whole on its square" },
+					"whole": true,
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "orchard",
+					"label": "Orchard Row",
+					"image": { "assetId": "@media:fs-orchard-mark", "alt": "Three houses in a row, cream on green" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "wide",
+					"label": "Kettle & Fold, the range",
+					"image": { "assetId": "@media:fs-kettle-cover", "alt": "A wide picture, standing whole on its square" },
+					"whole": true,
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "kettle",
+					"label": "Kettle & Fold",
+					"image": { "assetId": "@media:fs-kettle-mark", "alt": "An upright and two leaves forming a K, brown on kraft" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				}
+			],
+			"image": { "assetId": "@media:fs-kettle-detail", "alt": "A folded kraft bag printed with a brown K" },
+			"note": "",
+			"actionLabel": "See the work",
+			"actionLink": { "type": "url", "target": "https://example.com/work" }
+		},
+		"variants": { "layout": "default" }
+	},
+	"whole-marks-standing": {
+		"props": {
+			"heading": "We design brand identities.",
+			"marks": [
+				{
+					"id": "orchard",
+					"label": "Orchard Row",
+					"image": { "assetId": "@media:fs-orchard-mark", "alt": "Three houses in a row, cream on green" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "kettle",
+					"label": "Kettle & Fold",
+					"image": { "assetId": "@media:fs-kettle-mark", "alt": "An upright and two leaves forming a K, brown on kraft" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "tall",
+					"label": "Good Measure",
+					"image": { "assetId": "@media:gm-pieces-tall", "alt": "A tall picture, standing whole on its square" },
+					"whole": true,
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "wide",
+					"label": "Kettle & Fold, the range",
+					"image": { "assetId": "@media:fs-kettle-cover", "alt": "A wide picture, standing whole on its square" },
+					"whole": true,
+					"link": { "type": "url", "target": "https://example.com/work" }
+				}
+			],
+			"image": { "assetId": "@media:fs-kettle-bag", "alt": "A folded kraft bag printed with a brown K" },
+			"note": "",
+			"actionLabel": "See the work",
+			"actionLink": { "type": "url", "target": "https://example.com/work" }
+		},
+		"variants": { "layout": "standing", "tone": "inverse" }
+	},
+	"whole-marks-ground": {
+		"props": {
+			"heading": "We design brand identities.",
+			"marks": [
+				{
+					"id": "orchard",
+					"label": "Orchard Row",
+					"image": { "assetId": "@media:fs-orchard-mark", "alt": "Three houses in a row, cream on green" },
+					"link": { "type": "url", "target": "https://example.com/work" }
+				},
+				{
+					"id": "wide",
+					"label": "Kettle & Fold, the range",
+					"image": { "assetId": "@media:fs-kettle-cover", "alt": "A wide picture, standing whole on its square" },
+					"whole": true,
+					"link": { "type": "url", "target": "https://example.com/work" }
+				}
+			],
+			"image": { "assetId": "@media:fs-kettle-detail", "alt": "A folded kraft bag printed with a brown K" },
+			"note": "",
+			"actionLabel": "See the work",
+			"actionLink": { "type": "url", "target": "https://example.com/work" }
+		},
+		"variants": { "layout": "default" },
+		"overrides": { "mark": { "base": { "background": { "token": "color.brand" } } } }
 	}
 }

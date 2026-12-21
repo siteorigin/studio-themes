@@ -332,33 +332,40 @@
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
 						},
 						{
 							"kind": "element",
@@ -389,15 +396,49 @@
 															"tag": "div",
 															"children": [
 																{
-																	"kind": "link",
+																	"kind": "element",
 																	"id": "cardTitle",
-																	"link": {
-																		"$item": "pageLink"
-																	},
-																	"label": {
-																		"$item": "title"
-																	},
-																	"appearance": "plain"
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "link",
+																			"id": "md-cardTitle",
+																			"link": {
+																				"$item": "pageLink"
+																			},
+																			"label": {
+																				"$item": "title"
+																			},
+																			"appearance": "plain",
+																			"itemHeading": true,
+																			"when": {
+																				"$prop": "heading"
+																			}
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-cardTitle-untitled",
+																			"tag": "div",
+																			"link": {
+																				"$item": "pageLink"
+																			},
+																			"unless": {
+																				"$prop": "heading"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-cardTitle-untitled-title",
+																					"tag": {
+																						"$prop": "headingLevel"
+																					},
+																					"text": {
+																						"$item": "title"
+																					}
+																				}
+																			]
+																		}
+																	]
 																},
 																{
 																	"kind": "text",
@@ -462,7 +503,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "items"
+			}
 		}
 	},
 	"parts": {

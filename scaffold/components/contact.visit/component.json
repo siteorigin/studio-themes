@@ -430,6 +430,216 @@
 		"notice",
 		"actionLabel"
 	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "place",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "intro",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "address",
+									"tag": "p",
+									"text": {
+										"$prop": "address"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "directions",
+									"link": {
+										"$prop": "directionsLink"
+									},
+									"label": {
+										"$prop": "directionsLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "directionsLabel"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "access",
+									"tag": "p",
+									"text": {
+										"$prop": "access"
+									}
+								},
+								{
+									"kind": "slot",
+									"id": "map-or-entrance",
+									"slot": "location"
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "schedule",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-hours",
+									"tag": "div",
+									"when": {
+										"$prop": "hours"
+									},
+									"children": [
+										{
+											"kind": "element",
+											"id": "hoursHeading",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-hours-under-heading",
+													"tag": "h3",
+													"text": {
+														"$prop": "hoursHeading"
+													},
+													"when": {
+														"$prop": "heading"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "md-hours-alone",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$prop": "hoursHeading"
+													},
+													"unless": {
+														"$prop": "heading"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "md-ledger",
+											"tag": "ul",
+											"children": [
+												{
+													"kind": "repeat",
+													"id": "md-rows",
+													"list": "hours",
+													"children": [
+														{
+															"kind": "element",
+															"id": "row",
+															"tag": "li",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "day",
+																	"tag": "p",
+																	"text": {
+																		"$item": "day"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "time",
+																	"tag": "p",
+																	"text": {
+																		"$item": "time"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "note",
+																	"tag": "p",
+																	"text": {
+																		"$item": "note"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "notice",
+									"tag": "p",
+									"text": {
+										"$prop": "notice"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
 	"slots": {
 		"location": {
 			"label": "Map or entrance",

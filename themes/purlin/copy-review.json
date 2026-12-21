@@ -12,5 +12,14 @@
 			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it.",
 			"privacyNotice": "Only ever the notice’s text, under the questions. No part of the form’s sending reads it."
 		}
+	},
+	"content.schedule": {
+		"source": "b77eb454a434583eb1969c9d9ca360e4c584fb79267201d5ad186ea31465a815",
+		"reviewed": {
+			"items.time": "Shown as the entry’s time, inside a bdi. The list is grouped by day alone, and a time decides only whether an entry has something to show.",
+			"items.title": "Shown as the entry’s name, linked or plain. The list is grouped by day alone, and a name decides only whether an entry has something to show.",
+			"items.details": "Shown as the line under the entry’s name. It decides only whether an entry has something to show.",
+			"items.place": "Shown as the entry’s last line. It decides only whether an entry has something to show, and no map or link reads it."
+		}
 	}
 }

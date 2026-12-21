@@ -109,17 +109,47 @@
 										"$prop": "unit"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "value"
+							}
 						}
 					]
 				},
 				{
-					"kind": "text",
+					"kind": "element",
 					"id": "footnote",
 					"tag": "p",
-					"text": {
+					"when": {
 						"$prop": "footnote"
-					}
+					},
+					"children": [
+						{
+							"kind": "link",
+							"id": "md-footnote-link",
+							"link": {
+								"$prop": "sourceLink"
+							},
+							"label": {
+								"$prop": "footnote"
+							},
+							"appearance": "plain",
+							"when": {
+								"$prop": "sourceLink"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "md-footnote",
+							"tag": "span",
+							"text": {
+								"$prop": "footnote"
+							},
+							"unless": {
+								"$prop": "sourceLink"
+							}
+						}
+					]
 				}
 			]
 		}

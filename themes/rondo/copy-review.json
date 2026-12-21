@@ -11,7 +11,7 @@
 		}
 	},
 	"hero.marks": {
-		"source": "d89d999439ed3cfeb46c4b8b2d0673f16af3e8c8cebcb6e70971e9f12c5b409a",
+		"source": "88b5c8b1eaafd9b54e3e4c27b4d41fdffad924586dd57fda40e0b46b183617b5",
 		"reviewed": {
 			"heading": "The heading's words. Their length and longest word only choose a smaller size, so a long one holds its column.",
 			"marks.label": "The mark's name, read out as the name of the link around its artwork, or the artwork's own description when it is blank. With neither, the artwork is shown without its link.",
@@ -19,6 +19,12 @@
 			"image": "The picture itself. Its file type and shape only decide whether it is shown whole or fills its frame, how tall that frame is and which size of it is loaded.",
 			"note": "The line's words, shown as text in the strip, or under the heading when the picture is the last step.",
 			"actionLabel": "The link's visible words. Where it goes is a field of its own."
+		}
+	},
+	"blog.posts": {
+		"source": "209ef79cfb749d52ee8b7d2cfe4fa301bb1466a102aae1eabe8d95482181b7b7",
+		"reviewed": {
+			"readMoreLabel": "The cue's words, shown beside the arrow on each entry. The entry's title is the link."
 		}
 	}
 }

@@ -651,5 +651,9 @@
 				"tone": "muted"
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "a780d5ce0ba82ced9d94b815849d5cd8017bbc65d1543c636397b1b29816f107",
+		"refused": "works out each colour’s RGB values and the height of its strip from the ones beside it, which a design of your own can’t do."
+	}
 }
