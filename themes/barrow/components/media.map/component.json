@@ -427,5 +427,9 @@
 			],
 			"max": 1
 		}
+	},
+	"rebuildReview": {
+		"implementation": "faeb03dbee6d44c95411f5fe61f85b3301b57ffe7e172ba79a23553043628859",
+		"refused": "shows a street address in the map’s place until its pin is found, which a design of your own can’t work out."
 	}
 }

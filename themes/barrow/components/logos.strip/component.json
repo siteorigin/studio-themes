@@ -541,5 +541,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "84cd27ae551565b664d3a1658ed6dce375bf053490d0d47a7545e2cbe3239ec7",
+		"refused": "moves its logos in a ticker that measures itself and pauses for visitors, which a design of your own can’t reproduce."
 	}
 }

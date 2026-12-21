@@ -287,7 +287,8 @@
 		outline-color: currentColor;
 		outline-offset: -4px;
 	}
-	/* The Products slot: what is placed there sits flush under the copy, on the panel's own ground. */
+	/* The Products slot: what is placed there sits flush under the copy, on the panel's own ground. The rules below that
+	   ask whether it holds anything pass over a component that draws nothing: the editor's Preview keeps its wrapper. */
 	.hero__products {
 		--shelf-end: 0px;
 		--shelf-inset: 0px;
@@ -431,11 +432,30 @@
 			margin-block: calc(-1 * var(--so-space-2xl)) var(--so-space-xl);
 			margin-inline-start: var(--hero-edge);
 		}
-		/* Facts, such as how to look after what is shown, have no width of their own: they keep to the copy's column, on
-		   the same ground, under the copy. */
+		/* Facts, such as how to look after what is shown, have no width of their own: they keep to the copy's column, under
+		   the copy. They bring the section's ground with them, whichever it is set to, from the band's edge to its foot, so
+		   they read on any photograph, and with the fade behind the copy turned off. */
+		.hero__inner:where(.hero--layout-stage *):where(:has(.hero__products > :global(.facts), .hero__products > :global([data-so-node]) > :global(.facts))) {
+			background-color: inherit;
+		}
 		.hero__products:where(.hero--layout-stage *):where(:has(> :global(.facts), > :global([data-so-node]) > :global(.facts))) {
+			box-sizing: content-box;
 			width: min(44%, 40rem);
-			padding-inline: 0;
+			max-width: none;
+			margin-block: auto 0;
+			margin-inline-start: 0;
+			padding-block: var(--so-space-lg);
+			padding-inline: var(--hero-edge) var(--so-space-lg);
+			background: linear-gradient(var(--hero-ground), var(--hero-ground));
+			background-color: inherit;
+		}
+		/* The section's colour over its tone's: one the owner makes see-through is still solid here. */
+		.hero__products:where(.hero--layout-stage *):where(:has(> :global(.facts), > :global([data-so-node]) > :global(.facts)))::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background-color: inherit;
 		}
 	}
 
@@ -502,15 +522,15 @@
 			grid-column: 1 / var(--hero-line);
 		}
 		/* Over a shelf the copy starts where the first product's name does. */
-		.hero__content:where(.hero--layout-media-start .hero__inner:has(.hero__products > :global(*)) *) {
+		.hero__content:where(.hero--layout-media-start .hero__inner:has(.hero__products > :global(:not([data-so-node]:empty))) *) {
 			padding-inline-start: var(--so-container-gutter);
 		}
 
 		/* Products beside the picture: the copy above them, the shelf on the band's foot, the picture as tall as both. */
-		.hero__inner:where(:has(.hero__products > :global(*))) {
+		.hero__inner:where(:has(.hero__products > :global(:not([data-so-node]:empty)))) {
 			grid-template-rows: minmax(0, 1fr) auto;
 		}
-		.hero__figure:where(.hero__inner:has(.hero__products > :global(*)) *) {
+		.hero__figure:where(.hero__inner:has(.hero__products > :global(:not([data-so-node]:empty))) *) {
 			grid-row: 1 / 3;
 		}
 		.hero__products {
@@ -532,7 +552,7 @@
 
 		/* The wall: the shelf takes the far columns and the band's whole height, two rows deep; the copy and the picture
 		   share the near ones, parted where the shelf's second row starts. With no products the picture takes their place. */
-		.hero__inner:where(.hero--layout-wall *):where(:has(.hero__products > :global(*))) {
+		.hero__inner:where(.hero--layout-wall *):where(:has(.hero__products > :global(:not([data-so-node]:empty)))) {
 			grid-template-rows: repeat(2, minmax(0, 1fr));
 		}
 		.hero__products:where(.hero--layout-wall *) {
@@ -547,7 +567,7 @@
 		.hero__content:where(.hero--layout-wall *) {
 			padding-block: var(--so-space-lg);
 		}
-		.hero__figure:where(.hero--layout-wall .hero__inner:has(.hero__products > :global(*)) *) {
+		.hero__figure:where(.hero--layout-wall .hero__inner:has(.hero__products > :global(:not([data-so-node]:empty))) *) {
 			grid-row: 2;
 			grid-column: 1 / var(--hero-line);
 		}
@@ -556,6 +576,9 @@
 		.hero__products:where(.hero--layout-stage *) {
 			grid-column: 1 / -1;
 			margin-block: 0 var(--so-space-2xl);
+		}
+		.hero__products:where(.hero--layout-stage *):where(:has(> :global(.facts), > :global([data-so-node]) > :global(.facts))) {
+			margin-block: 0;
 		}
 		.hero__inner:where(.hero--layout-bays *) {
 			grid-template-columns: minmax(0, 1fr);
@@ -581,7 +604,7 @@
 		}
 
 		/* On stage: the copy and the picture in the same cell. */
-		.hero__inner:where(.hero--layout-stage *):where(:not(:has(.hero__products > :global(*)))) {
+		.hero__inner:where(.hero--layout-stage *):where(:not(:has(.hero__products > :global(:not([data-so-node]:empty))))) {
 			grid-template-rows: minmax(0, 1fr);
 		}
 		.hero__content:where(.hero--layout-stage *) {
@@ -598,7 +621,7 @@
 
 	/* A whole first screen with products keeps its halves on a tablet: the copy over the products, the picture beside both. */
 	@container storefront (min-width: 768px) and (max-width: 1023.98px) {
-		.hero__inner:where(:is(.hero--layout-default, .hero--layout-media-start).hero--height-screen *):where(:has(.hero__products > :global(*))) {
+		.hero__inner:where(:is(.hero--layout-default, .hero--layout-media-start).hero--height-screen *):where(:has(.hero__products > :global(:not([data-so-node]:empty)))) {
 			/* Six columns the owner's split falls on, the two in the middle narrower: five and six twelfths are both half the
 			   screen, and each column has a width, so the divider has lines to stand on. */
 			--hero-take: round(6 * var(--hero-split) / 12, 1);
@@ -610,7 +633,7 @@
 			gap: 0;
 			min-height: 38rem;
 		}
-		.hero__content:where(:is(.hero--layout-default, .hero--layout-media-start).hero--height-screen .hero__inner:has(.hero__products > :global(*)) *) {
+		.hero__content:where(:is(.hero--layout-default, .hero--layout-media-start).hero--height-screen .hero__inner:has(.hero__products > :global(:not([data-so-node]:empty))) *) {
 			grid-column: 1 / var(--hero-line);
 			padding-block: var(--so-space-xl);
 			padding-inline: var(--hero-edge) var(--so-space-lg);
@@ -618,7 +641,7 @@
 		.hero__products:where(.hero--layout-default.hero--height-screen *) {
 			grid-column: 1 / var(--hero-line);
 		}
-		.hero__figure:where(:is(.hero--layout-default, .hero--layout-media-start).hero--height-screen .hero__inner:has(.hero__products > :global(*)) *) {
+		.hero__figure:where(:is(.hero--layout-default, .hero--layout-media-start).hero--height-screen .hero__inner:has(.hero__products > :global(:not([data-so-node]:empty))) *) {
 			order: 0;
 			grid-row: 1 / 3;
 			grid-column: var(--hero-line) / -1;
@@ -628,19 +651,19 @@
 			contain: size;
 		}
 		/* Picture first: the halves change places. */
-		.hero__inner:where(.hero--layout-media-start.hero--height-screen *):where(:has(.hero__products > :global(*))) {
+		.hero__inner:where(.hero--layout-media-start.hero--height-screen *):where(:has(.hero__products > :global(:not([data-so-node]:empty)))) {
 			--hero-line: calc(7 - var(--hero-take));
 		}
-		.hero__figure:where(.hero--layout-media-start.hero--height-screen .hero__inner:has(.hero__products > :global(*)) *) {
+		.hero__figure:where(.hero--layout-media-start.hero--height-screen .hero__inner:has(.hero__products > :global(:not([data-so-node]:empty))) *) {
 			grid-column: 1 / var(--hero-line);
 		}
-		.hero__content:where(.hero--layout-media-start.hero--height-screen .hero__inner:has(.hero__products > :global(*)) *),
+		.hero__content:where(.hero--layout-media-start.hero--height-screen .hero__inner:has(.hero__products > :global(:not([data-so-node]:empty))) *),
 		.hero__products:where(.hero--layout-media-start.hero--height-screen *) {
 			grid-column: var(--hero-line) / -1;
 		}
 
 		/* The wall on a tablet: the copy and the picture share a row, the shelf runs the full width under both. */
-		.hero__inner:where(.hero--layout-wall *):where(:has(.hero__content):has(.hero__products > :global(*))) {
+		.hero__inner:where(.hero--layout-wall *):where(:has(.hero__content):has(.hero__products > :global(:not([data-so-node]:empty)))) {
 			display: grid;
 			/* Twelve columns for the owner's split, drawn so that the five the copy starts with are half the screen. */
 			--hero-line: calc(var(--hero-wall-tablet-split) + 1);
@@ -648,7 +671,7 @@
 			grid-template-rows: minmax(21rem, auto) auto;
 			gap: 0;
 		}
-		.hero__content:where(.hero--layout-wall .hero__inner:has(.hero__products > :global(*)) *) {
+		.hero__content:where(.hero--layout-wall .hero__inner:has(.hero__products > :global(:not([data-so-node]:empty))) *) {
 			grid-column: 1 / var(--hero-line);
 		}
 		.hero__content:where(.hero--layout-wall *) {
@@ -656,7 +679,7 @@
 			padding-block: var(--so-space-xl);
 			padding-inline: var(--hero-edge) var(--so-space-lg);
 		}
-		.hero__figure:where(.hero--layout-wall .hero__inner:has(.hero__content):has(.hero__products > :global(*)) *) {
+		.hero__figure:where(.hero--layout-wall .hero__inner:has(.hero__content):has(.hero__products > :global(:not([data-so-node]:empty))) *) {
 			grid-column: var(--hero-line) / -1;
 			align-self: stretch;
 			aspect-ratio: auto;
@@ -686,7 +709,7 @@
 		:where(.hero--phone-products) .hero__figure {
 			order: 2;
 		}
-		:where(.hero--phone-products.hero--layout-wall .hero__inner:has(.hero__products > :global(*))) .hero__figure {
+		:where(.hero--phone-products.hero--layout-wall .hero__inner:has(.hero__products > :global(:not([data-so-node]:empty)))) .hero__figure {
 			margin-block-start: calc(-1 * var(--so-space-md));
 		}
 	}
@@ -701,7 +724,7 @@
 		}
 	}
 
-	:global(:where(html:not([data-so-editing]))) .hero__products:where(:not(:has(> :global(*)))) {
+	:global(:where(html:not([data-so-editing]))) .hero__products:where(:not(:has(> :global(:not([data-so-node]:empty))))) {
 		display: none;
 	}
 	/* With the words gone, a wall uses the full height on both sides. A picture
@@ -716,12 +739,12 @@
 		}
 	}
 	@container storefront (min-width: 48rem) {
-		:where(.hero--no-copy) .hero__inner:where(:not(:has(.hero__products > :global(*)))) {
+		:where(.hero--no-copy) .hero__inner:where(:not(:has(.hero__products > :global(:not([data-so-node]:empty))))) {
 			display: grid;
 			grid-template-columns: minmax(0, 1fr);
 			grid-template-rows: auto;
 		}
-		:where(.hero--no-copy .hero__inner:not(:has(.hero__products > :global(*)))) .hero__figure {
+		:where(.hero--no-copy .hero__inner:not(:has(.hero__products > :global(:not([data-so-node]:empty))))) .hero__figure {
 			grid-column: 1 / -1;
 			grid-row: 1;
 		}
@@ -755,23 +778,24 @@
 	}
 	/* Facts keep the copy's edges here too, however Stage set them beside a picture. */
 	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture) .hero__products:where(:has(> :global(.facts), > :global([data-so-node]) > :global(.facts))) {
+		box-sizing: border-box;
 		max-width: 56rem;
 		padding-inline: var(--so-container-gutter);
 	}
-	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture .hero__inner:has(.hero__products > :global(*))) .hero__content {
+	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture .hero__inner:has(.hero__products > :global(:not([data-so-node]:empty)))) .hero__content {
 		padding-block: var(--so-space-xl) var(--so-space-lg);
 	}
 	/* The wall keeps its two sides from desktop: the words beside the products, over both rows. */
 	@container storefront (min-width: 1024px) {
-		:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture.hero--layout-wall:not(.hero--no-copy)) .hero__inner:where(:has(.hero__products > :global(*))) {
+		:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture.hero--layout-wall:not(.hero--no-copy)) .hero__inner:where(:has(.hero__products > :global(:not([data-so-node]:empty)))) {
 			display: grid;
 		}
-		:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture.hero--layout-wall:not(.hero--no-copy) .hero__inner:has(.hero__products > :global(*))) .hero__content {
+		:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture.hero--layout-wall:not(.hero--no-copy) .hero__inner:has(.hero__products > :global(:not([data-so-node]:empty)))) .hero__content {
 			grid-row: 1 / -1;
 			grid-column: 1 / var(--hero-line);
 		}
 	}
-	:global(:where(html:not([data-so-editing]))) .hero:where(.hero--no-picture:not(:has(.hero__content, .hero__products > :global(*)))) {
+	:global(:where(html:not([data-so-editing]))) .hero:where(.hero--no-picture:not(:has(.hero__content, .hero__products > :global(:not([data-so-node]:empty))))) {
 		display: none;
 	}
 </style>

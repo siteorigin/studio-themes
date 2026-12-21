@@ -2,8 +2,8 @@
  * What each theme says of its sections for Studio's Make it my own (`rebuildReview`, docs/SVELTE.md "Say what Make it my
  * own can do"), held to the code beside it by the pinned Studio's own reading. A review names the code someone read by
  * its hash, so an edit to a reviewed section ends it: the app stops offering the section, or stops saying why it can't,
- * without a word to anyone. Here that fails until the section is read again, and `npm run sopack` holds each release to
- * the same.
+ * without a word to anyone. Here that fails until the section is read again. tests/ship-readiness.test.ts and
+ * `npm run sopack` hold the published themes to the same.
  *
  * To see where a built theme stands, and the review to declare for a section once it has been read:
  *
@@ -60,6 +60,19 @@ const VERDICTS: Record<string, { offered: string[]; refused: string[] }> = {
     refused: [
       'hero.split', 'intro.page', 'content.schedule', 'testimonials.grid', 'team.grid', 'pricing.toggle',
       'pricing.compare', 'pricing.menu', 'services.compare', 'data.table', 'faq.list', 'media.gallery', 'site.search'
+    ]
+  },
+  barrow: {
+    offered: [
+      'content.text'
+    ],
+    refused: [
+      'hero.centered', 'hero.split', 'hero.screenshot', 'intro.page', 'logos.strip', 'features.grid',
+      'features.bento', 'content.media', 'features.alternating', 'tabs.showcase', 'content.steps-media',
+      'content.schedule', 'content.steps', 'content.ratio', 'content.guide', 'stats.row', 'testimonials.grid',
+      'team.grid', 'pricing.plans', 'pricing.toggle', 'pricing.compare', 'pricing.menu', 'data.table', 'faq.list',
+      'media.gallery', 'media.carousel', 'media.map', 'media.embed', 'cta.banner', 'contact.details', 'site.search',
+      'layout.section', 'layout.split'
     ]
   }
 };

@@ -435,5 +435,9 @@
 	"copyFields": [
 		"eyebrow",
 		"lead"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "f6c2403c146c93165106043c1558287bb65d61dec2ee77dc949591cd35287adc",
+		"refused": "works out its measurements in centimetres or inches for visitors to switch between, which a design of your own can’t do."
+	}
 }

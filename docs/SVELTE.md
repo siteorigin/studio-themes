@@ -268,9 +268,9 @@ npm run check:rebuild -- dist/packs/<theme> <componentId>
 
 Declare it last. Any later change to the Svelte, its spacing included, or to the properties, parts, slots, options,
 outline or other declarations makes the review stale, and Studio stops offering the section. The name, description, tags,
-icon and examples can change freely. `tests/rebuild-review.test.ts` and `npm run sopack` refuse a stale one and print the
-new hash: read the section again before pasting it. The same test lists the themes whose every section has a verdict,
-and what each is.
+icon and examples can change freely. `tests/rebuild-review.test.ts`, `tests/ship-readiness.test.ts` and `npm run sopack`
+refuse a stale one and print the new hash: read the section again before pasting it. The first of them lists the themes
+whose every section has a verdict, and what each is.
 
 ## Follow a change through a real component
 

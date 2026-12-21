@@ -968,5 +968,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "bfe42cada0e949592eb7540aacc0b92e3cad24f0ae5686f0c0423890a21a29d1",
+		"refused": "lets visitors drag a handle to compare two photographs, which a design of your own can’t do."
 	}
 }

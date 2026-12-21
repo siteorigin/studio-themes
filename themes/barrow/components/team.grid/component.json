@@ -798,5 +798,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "d82323a312c17f7e3def3c72c101544748f6ce7d56aa22e06f4bed67e7c9d909",
+		"refused": "makes initials from a person’s name where a portrait is missing, which a design of your own can’t do."
 	}
 }

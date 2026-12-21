@@ -60,7 +60,7 @@ Those belong to other themes. If a Barrow page has no product, price or way to b
 
 ## Kits
 
-Each is a different shop front in a colour scheme of its own, so that side by side they read as four shops.
+Each is a different shop front in a colour scheme of its own, so that side by side they read as five shops.
 
 | Kit | Look | First screen | Pages |
 |---|---|---|---|
@@ -68,6 +68,7 @@ Each is a different shop front in a colour scheme of its own, so that side by si
 | Form & Grain (furniture) | Warm goods | The title across the page over one shop window: the shelving, the stool and the lamp on one floor against a rust wall, each priced in its own bay | Home, Shop, 3 collections, 10 products, Rooms, Materials and care, About, Delivery and returns, Search, Contact; Guides |
 | Kindred Form (skin care) | Fresh goods | A cleanser, a serum and a cream with their ingredients on the labels fill the near half; the copy stands over the same three, priced, in the far half | Home, Shop, 3 collections, 8 products, Routine, Ingredients, About, Delivery and returns, Search, Contact; Guides |
 | Ember Parcel (coffee) | Bright goods | Orange over a dark brewing picture, beside a wall of six bags | Home, Shop, 3 collections, 9 products, Brewing, About, Delivery and returns, Search, Contact; Brew guides and Producers |
+| Relay Sound (audio) | Cool goods | Over-ear headphones on a morning commute beside four columns of copy, over a midnight shelf six pieces wide | Home, Shop, 3 collections, 9 products, Connections, About, Delivery and returns, Search, Contact; Listening notes |
 
 Past Home each shop keeps a system of its own:
 
@@ -77,6 +78,7 @@ Past Home each shop keeps a system of its own:
 | Form & Grain | title and categories in a column beside one large piece and the rest | Measured: one dimension, very large, beside the piece; then every piece on one floor, at one scale | workshop visits, sizes and delivery beside the form |
 | Kindred Form | picture and title in halves; Shop opens on the categories | Label: the full ingredient list as the headline; then how much to use | the words on the label, to touch, as the form's first question |
 | Ember Parcel | a large title on orange over an edge-to-edge wall; Brewing gear opens on a tool in use | Counter: the tasting notes at display size; then the recipe and the other tastes | how the last cup tasted, with the email address, then a form about an order |
+| Relay Sound | breadcrumbs and a title over the categories; Headphones goes on to a comparison of the three pairs | Bench: one connection, very large; then the piece that goes with it | the form, then the questions people bring to the counter |
 
 The index of a collection opens on the campaign ground, then has a layout of its own: tall pictures side by side
 (Windows: Form & Grain's guides), a ruled list of titles (Titles: Kindred Form's guides), large titles beside a column of
@@ -120,6 +122,26 @@ Ask Google research (generic queries only) and the supplied trends package (`.tm
 
 ## State
 
-- 63 components, five looks, four kits, the page layouts and patterns, and the assistant's examples.
-- 136 original, fictional CC0 pictures, declared in `media/index.ts`.
-- Cool goods is no kit's default; all four kits have been drawn in it.
+- 66 components, five looks, five kits, the page layouts and patterns, and the assistant's examples.
+- 152 original, fictional CC0 pictures, declared in `media/index.ts`.
+- Cool goods is Relay Sound's look; every kit has been drawn in it.
+
+## Make it my own
+
+What each section declares (`rebuildReview`), read against the pinned Studio's `docs/themes.md`:
+
+- **Offered:** `content.text`. It has no slot, so it can't hold a live shelf.
+- **Refused, for what the owner or a visitor would lose:** the other 33 sections, each in its own `component.json`. Every
+  section that can hold live products is among them, `hero.split`, `hero.centered` and `intro.page` first.
+- **Never offered by Studio:** the 32 store, shell, form, block, list and player components. So no copy of a store
+  component, with sample prices in it, can be made this way.
+
+`tests/barrow-live-shelf.test.ts` holds this. Two of the refusals wait on Studio, whose switch to the new design says
+nothing of what is lost:
+
+- `hero.centered`: a design can declare a slot and show it only under a condition, so the products in it are hidden.
+- `cta.banner`: a picture left on the side its layout gives it (after the words when Start-aligned, as in Relay Sound's
+  Goes with panels) moves to the other side.
+
+`content.text` has a small case of the second: in Notice, the rule above that the layout turns on is off after the
+switch, until the owner turns Rule above on. No kit uses Notice, and the design can draw the line itself.

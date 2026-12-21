@@ -85,6 +85,10 @@ jobs:
       - name: Split hero's supporting block in Chromium
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: SUPPORTING_BLOCK_REQUIRE_BROWSER=1 npx vitest run tests/foundation-hero-slot.test.ts
+      # A care note in Barrow's opening, on any picture and cleared again (tests/barrow-care-note.test.ts), in the same shell.
+      - name: Barrow care note in Chromium
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: BARROW_NOTE_REQUIRE_BROWSER=1 npx vitest run tests/barrow-care-note.test.ts
       - name: Release build without thumbnails
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run build:fast
