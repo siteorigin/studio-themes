@@ -45,8 +45,8 @@ const pageAt = (s: ProjectState, route: string) => {
   return id!;
 };
 const markdown = (s: ProjectState, pageId: string) => documentMarkdown(s, { kind: 'page', pageId }, '/');
-async function html(s: ProjectState, pageId: string) {
-  const rendered = await renderCases({ state: s, cases: [{ name: 'page', pageId }] });
+async function html(s: ProjectState, pageId: string, shell = false) {
+  const rendered = await renderCases({ state: s, cases: [{ name: 'page', pageId }] }, { shell });
   try {
     return rendered.html(0).replace(/<!--[\s\S]*?-->/g, '');
   } finally {
@@ -315,7 +315,8 @@ describe('Rolling Ember: the week and the specials', () => {
       expect(md).toContain('/find-us/');
     }
     // The header and footer are on every page and in no Markdown copy.
-    const contact = words((await html(s, pageAt(s, '/contact/'))).replace(/^[\s\S]*<body\b/, '<body'));
+    const contact = words((await html(s, pageAt(s, '/contact/'), true)).replace(/^[\s\S]*<body\b/, '<body'));
+    expect(contact).toContain('Flatbreads off the grill');
     expect(said.filter((text) => contact.includes(text))).toEqual([]);
   }, 120_000);
 
@@ -331,6 +332,10 @@ describe('Rolling Ember: the week and the specials', () => {
     expect(errors(s)).toEqual([]);
     expect(read()[1]).toContain('Canal evening');
     for (const md of read()) expect(md).not.toContain('Brewery yard');
+    // Off the site, it is named nowhere: a special never sends anyone to a stop that is cancelled.
+    const off = edit(s, [{ type: 'entry.update', collectionId: STOPS, entryId: stop(s, 'Canal evening'), draft: true }]);
+    expect(errors(off)).toEqual([]);
+    expect(documentMarkdown(off, { kind: 'entry', collectionId: 'specials', entryId: supper }, '/')).not.toContain('Canal evening');
     const rendered = await renderCases({ state: s, cases: [{ name: 'special', pageId: s.site.homePageId, entry: { collectionId: 'specials', entryId: supper } }] });
     try {
       expect(rendered.html(0)).toMatch(/special__service[^>]*>(?:<!--[^>]*-->)*Canal evening/);

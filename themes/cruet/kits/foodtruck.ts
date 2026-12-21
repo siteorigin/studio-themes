@@ -280,7 +280,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           kind: 'structured',
           hasBody: true,
           pages: { detail: true, archive: true },
-          fields: { ...SPECIAL_FIELDS, service: { type: 'reference', label: 'Stop', collection: 'stops', default: '', description: 'The stop it is served at. The board shows the name the stop has now.' } }
+          fields: { ...SPECIAL_FIELDS, service: { type: 'reference', label: 'Stop', collection: 'stops', default: '', description: 'The stop it is served at. The board shows the name the stop has now, and none while the stop is off the site.' } }
         },
         entryLayout: 'special',
         archiveLayout: 'specials',

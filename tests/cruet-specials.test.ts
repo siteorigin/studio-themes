@@ -105,5 +105,11 @@ describe('Rolling Ember', () => {
     expect(bare).not.toContain('$');
     expect(bare.match(/<div\b/g)).toHaveLength(1);
     expect(html).not.toContain('stat__');
+
+    // A stop given another name is called by it on the board.
+    Object.values(s.collections.stops.entries).find((e) => e.title === 'Dockside lunch')!.title = 'Quayside lunch';
+    const renamed = await render(s, '/specials/');
+    expect(renamed).toMatch(/<p\b[^>]*>Quayside lunch<\/p>/);
+    expect(renamed).not.toContain('Dockside lunch');
   });
 });
