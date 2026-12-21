@@ -59,7 +59,7 @@ what it showed").
 header and footer. It is the first place the values are seen together. Measure it at 1280, 768 and 360
 (`node scripts/measure.mjs http://localhost:4173/ --width <w>`) and bring every role to its decision before Gate A2:
 the author approves the map and the slice beside the sheet. In a published theme the slice is the showcase and every
-kit, and a component that breaks its row is listed in Progress and changed after A2.
+kit, and a component that breaks its row is listed under the Decisions table and changed after A2.
 
 ## The sheet
 

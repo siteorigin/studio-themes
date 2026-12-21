@@ -38,7 +38,7 @@ One theme can have many reviewed surfaces without opening a PR for each.
   family, recapture current source and reuse verdicts only for unchanged inputs. Never infer an approval
   from the fact that a file exists. Report where you are and continue.
 - **Single stage** runs only that stage or family. Check its prerequisites against the actual branch.
-  Name a missing prerequisite if it blocks the stage. A pre-existing approved spec can supply A1.
+  Name a missing prerequisite if it blocks the stage. A spec the author approved can supply A1.
   Do not manufacture missing records or silently redo accepted work.
 - **A published theme's owner review** starts at A1 with no approvals, unless its records give the author's own.
   Follow [Reviewing a published theme](references/owner-review.md#reviewing-a-published-theme) for the brief,
@@ -171,8 +171,8 @@ where one was kept. After B take changed visible work back to B before handover.
    theme owns its differentiation. Leave the neighbours unchanged. Test the closest comparisons with
    neutral colours and without photos. Keep a real rejection condition for each.
 3. Save `themes/<id>/BRIEF.md`. An independent [overlap check](references/codex.md#overlap-stage-1) can
-   challenge the draft. Address high overlaps and disclose any still open at A1. On approval record it
-   and add a short planned entry to `docs/THEMES.md`. Keep the theme directory clear except for the brief.
+   challenge the draft. Address high overlaps and disclose any still open at A1. Record the approval. For a
+   new theme add a short planned entry to `docs/THEMES.md` and keep its directory clear except for the brief.
 4. Build the reference pool from the brief: 15 to 30 named sites, probed live and scored against its
    traits ([owner review](references/owner-review.md), step 4). Commit the brief and
    `npm run run-state -- next <id>` takes it to A1, where the author approves the pool with the brief.

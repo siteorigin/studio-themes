@@ -916,33 +916,62 @@ describe('a new-theme run, held to its steps', () => {
     }
   });
 
-  it('takes a published theme with no approvals through Gate A1 to its foundations, never the scaffold', () => {
+  // A published theme's way into owner review (.agents/skills/new-theme/references/owner-review.md): built already, with
+  // no usage map, with one never put to the author, or with an earlier review's rounds and its author's own Gate A1.
+  const MAP = '# Quill: review\n\n## Decisions\n\n| ID | Decision | From |\n|---|---|---|\n| D1 | Body is 18 px, so a phone line keeps 45 characters | Seeded |\n';
+  const ROUND = '\n## Round 6: Gate B\n\n### Notes\n\n- The body reads small.\n';
+  const FINDINGS = '\n### Findings\n\n| # | Observation | Gate | Decision |\n|---|---|---|---|\n| 6.1 | Small body | A2 | D1 |\n';
+  it.each([
+    { theme: 'with no usage map', review: undefined, adopt: false, round: 0 },
+    { theme: 'with a usage map the author never saw', review: MAP, adopt: false, round: 0 },
+    { theme: 'with an earlier review and its Gate A1', review: MAP + ROUND, adopt: true, round: 6 },
+  ])('takes a published theme $theme through Gate A1 to its foundations, never the scaffold', ({ review, adopt, round }) => {
     const start = sh('git', ['rev-parse', 'HEAD']).trim();
     const stateDir = join(dir, '.git/new-theme', T);
+    const reviewFile = `themes/${T}/REVIEW.md`;
     renameSync(stateDir, `${stateDir}-saved`);
-    rmSync(join(dir, MARKER));
     try {
-      // Built and published with a brief, and never reviewed: no REVIEW.md, no gate on record.
-      rmSync(join(dir, `themes/${T}/REVIEW.md`));
-      const published = commit('as published');
-      expect(cli('start', T, '--at', 'review').out).toMatch(/needs the revision Gate A1 approved/);
-      let r = cli('start', T);
+      rmSync(join(dir, MARKER));
+      rmSync(join(dir, reviewFile));
+      let shown = commit('published, never reviewed');
+      if (review) {
+        write(reviewFile, review);
+        shown = commit('its review');
+      }
+      let r = cli('start', T, '--at', 'review', '--approved', `A1=${shown}`);
+      expect(r.code).not.toBe(0);
+      expect(r.out).toMatch(/needs the revision Gate A2 approved/);
+      r = adopt ? cli('start', T, '--at', 'foundations', '--approved', `A1=${shown}`) : cli('start', T);
       expect(r.code, r.out).toBe(0);
-      expect(state()).toMatchObject({ step: 'brief', round: 0, approvals: {} });
-      r = cli('next', T);
-      expect(r.code, r.out).toBe(0);
+      expect(state()).toMatchObject({ step: adopt ? 'gate-A1' : 'brief', round });
+      expect(state().approvals.A1?.provenance).toBe(adopt ? 'adopted' : undefined);
+      if (!adopt) expect(cli('next', T).code).toBe(0);
       expect(state().step).toBe('gate-A1');
       r = auditAndPacket();
+      if (round) {
+        // The round an earlier review ended on needs its findings before any packet passes.
+        expect(r.code).not.toBe(0);
+        expect(r.out).toMatch(/no Findings for round 6/);
+        write(reviewFile, `${review}${FINDINGS}`);
+        shown = commit('its findings');
+        r = auditAndPacket();
+      }
       expect(r.code, r.out).toBe(0);
-      gateAnswer('Approve', 'q-published');
+      gateAnswer('Approve', `q-published-${round}-${Boolean(review)}`);
       r = cli('next', T);
       expect(r.code, r.out).toBe(0);
       expect(state().step).toBe('foundations');
-      expect(state().approvals.A1).toMatchObject({ commit: published, provenance: 'dialog' });
+      expect(state().approvals.A1).toMatchObject({ commit: shown, provenance: 'dialog' });
+      expect(state().approvals.A1?.pool).toMatch(/^[0-9a-f]{64}$/);
       expect(state().approvals.A2).toBeUndefined();
-      // The usage map comes next: a round of notes and Gate A2 both wait for it.
-      expect(cli('next', T, 'notes').out).toMatch(/foundations moves to gate-A2, not notes/);
-      expect(cli('next', T).out).toMatch(/REVIEW\.md has no Decisions: write the usage map/);
+      // Notes wait for Gate A2, which waits for the usage map.
+      r = cli('next', T, 'notes');
+      expect(r.code).not.toBe(0);
+      expect(r.out).toMatch(/foundations moves to gate-A2, not notes/);
+      r = cli('next', T);
+      if (review) expect(r.code, r.out).toBe(0);
+      else expect(r.out).toMatch(/REVIEW\.md has no Decisions: write the usage map/);
+      expect(state().step).toBe(review ? 'gate-A2' : 'foundations');
     } finally {
       rmSync(stateDir, { recursive: true, force: true });
       renameSync(`${stateDir}-saved`, stateDir);
