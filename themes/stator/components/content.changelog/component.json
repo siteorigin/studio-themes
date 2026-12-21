@@ -489,6 +489,9 @@
 															"text": {
 																"$item": "title"
 															},
+															"when": {
+																"$item": "title"
+															},
 															"itemHeading": true
 														},
 														{
@@ -510,12 +513,31 @@
 																	"tag": "div",
 																	"children": [
 																		{
-																			"kind": "text",
+																			"kind": "element",
 																			"id": "label",
 																			"tag": "dt",
-																			"text": {
-																				"$prop": "addedLabel"
-																			}
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-added-named",
+																					"tag": "span",
+																					"text": {
+																						"$prop": "addedLabel"
+																					},
+																					"when": {
+																						"$prop": "addedLabel"
+																					}
+																				},
+																				{
+																					"kind": "text",
+																					"id": "md-added-own",
+																					"tag": "span",
+																					"text": "Added",
+																					"unless": {
+																						"$prop": "addedLabel"
+																					}
+																				}
+																			]
 																		},
 																		{
 																			"kind": "element",
@@ -542,12 +564,31 @@
 																	"tag": "div",
 																	"children": [
 																		{
-																			"kind": "text",
+																			"kind": "element",
 																			"id": "md-changed-label",
 																			"tag": "dt",
-																			"text": {
-																				"$prop": "changedLabel"
-																			}
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-changed-named",
+																					"tag": "span",
+																					"text": {
+																						"$prop": "changedLabel"
+																					},
+																					"when": {
+																						"$prop": "changedLabel"
+																					}
+																				},
+																				{
+																					"kind": "text",
+																					"id": "md-changed-own",
+																					"tag": "span",
+																					"text": "Changed",
+																					"unless": {
+																						"$prop": "changedLabel"
+																					}
+																				}
+																			]
 																		},
 																		{
 																			"kind": "element",
@@ -574,12 +615,31 @@
 																	"tag": "div",
 																	"children": [
 																		{
-																			"kind": "text",
+																			"kind": "element",
 																			"id": "md-fixed-label",
 																			"tag": "dt",
-																			"text": {
-																				"$prop": "fixedLabel"
-																			}
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-fixed-named",
+																					"tag": "span",
+																					"text": {
+																						"$prop": "fixedLabel"
+																					},
+																					"when": {
+																						"$prop": "fixedLabel"
+																					}
+																				},
+																				{
+																					"kind": "text",
+																					"id": "md-fixed-own",
+																					"tag": "span",
+																					"text": "Fixed",
+																					"unless": {
+																						"$prop": "fixedLabel"
+																					}
+																				}
+																			]
 																		},
 																		{
 																			"kind": "element",
@@ -1409,7 +1469,7 @@
 		}
 	],
 	"rebuildReview": {
-		"implementation": "1dc4cc42783af617bb301a2c5cd71002e65389434692ec2b7a0bd85a83d6ee4e",
+		"implementation": "e9869c4dde38e6d977b6fa8bbb83a6b088487d1f1b1c03b664583c22a88332a3",
 		"refused": "marks the latest release and lets visitors filter releases by the kinds of changes they contain, which a design of your own can’t reproduce."
 	}
 }

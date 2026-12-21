@@ -262,6 +262,9 @@
 													"kind": "element",
 													"id": "name",
 													"tag": "div",
+													"when": {
+														"$item": "name"
+													},
 													"children": [
 														{
 															"kind": "text",
@@ -270,25 +273,35 @@
 															"text": {
 																"$item": "name"
 															},
+															"when": {
+																"$item": "name"
+															},
 															"unless": {
 																"$item": "link"
 															},
 															"itemHeading": true
 														},
 														{
-															"kind": "link",
-															"id": "md-name-link",
+															"kind": "element",
+															"id": "md-name-linked",
+															"tag": "div",
 															"link": {
 																"$item": "link"
 															},
-															"label": {
-																"$item": "name"
-															},
-															"appearance": "plain",
 															"when": {
 																"$item": "link"
 															},
-															"itemHeading": true
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-name-link",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"itemHeading": true
+																}
+															]
 														}
 													]
 												},
@@ -691,7 +704,7 @@
 		]
 	},
 	"rebuildReview": {
-		"implementation": "18304111f437b9ff31fdb849c41a5ca0695ffa95dc4e07ec55b259b607b4d7fa",
+		"implementation": "c2e8d0a90c57b6635a0450a11b87d95cab0f3019bfbae468a2433c857ffdaf09",
 		"refused": "draws a person’s initials from their name when they have no portrait, which a design of your own can’t reproduce as names change."
 	}
 }

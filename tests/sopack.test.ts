@@ -131,16 +131,22 @@ describe('a signed release', () => {
     expect(await placementProblems({ ...pack, signed: false })).toEqual([`${theme.id} is not loaded as signed, so Studio takes none of its attestations.`]);
   });
 
-  it('is never signed with a section changed since it was read for Make it my own', async () => {
+  it('is never signed with a section whose Make it my own review does not hold', async () => {
     const { dir } = await build();
-    const manifest = JSON.parse(readFileSync(join(dir, PACK_MANIFEST), 'utf8')) as { components: Array<{ componentId: string; rebuildReview?: { implementation: string } }> };
-    manifest.components.find((c) => c.componentId === 'hero.split')!.rebuildReview = { implementation: '0'.repeat(64) };
-    const own = temp('so-sopack-rebuild-');
-    const bytes = Buffer.from(JSON.stringify(manifest));
-    writeFileSync(join(own, PACK_MANIFEST), bytes);
-    const stale = { dir: own, digest: createHash('sha256').update(bytes).digest('hex') };
-    await expect(checkedManifests([stale], attestations, copy)).rejects.toThrow(
+    const built = readFileSync(join(dir, PACK_MANIFEST));
+    const pass = (rebuildReview: unknown) => {
+      const manifest = JSON.parse(built.toString('utf8')) as { components: Array<{ componentId: string; rebuildReview?: unknown }> };
+      manifest.components.find((c) => c.componentId === 'hero.split')!.rebuildReview = rebuildReview;
+      const own = temp('so-sopack-rebuild-');
+      const bytes = Buffer.from(JSON.stringify(manifest));
+      writeFileSync(join(own, PACK_MANIFEST), bytes);
+      return { dir: own, digest: createHash('sha256').update(bytes).digest('hex') };
+    };
+    await expect(checkedManifests([pass({ implementation: '0'.repeat(64) })], attestations, copy)).rejects.toThrow(
       /^pass 1: what it says of Make it my own does not hold:\n {4}foundation's hero\.split changed since its rebuildReview: read it again, then declare [0-9a-f]{64}\./
+    );
+    await expect(checkedManifests([pass({ implementation: 'unread' })], attestations, copy)).rejects.toThrow(
+      /^pass 1: what it says of Make it my own does not hold:\n {4}foundation's hero\.split: rebuildReview\.implementation must be /
     );
   });
 

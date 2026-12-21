@@ -534,6 +534,9 @@
 																	"text": {
 																		"$item": "name"
 																	},
+																	"when": {
+																		"$item": "name"
+																	},
 																	"itemHeading": true
 																},
 																{
@@ -1276,7 +1279,7 @@
 		}
 	],
 	"rebuildReview": {
-		"implementation": "85860b33b31074ed3eefeb8407ff4c63bb81784af1c873ae75e68cd75a19ba02",
+		"implementation": "c40b441114f0d0e881e7bea189f537bdef057f63843b8cf8a52c8075469c061b",
 		"refused": "lets visitors choose and copy commands and switch between their examples and results, which a design of your own can’t reproduce."
 	}
 }

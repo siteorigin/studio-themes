@@ -214,15 +214,37 @@
 											"tag": "dd",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-none",
+													"kind": "element",
+													"id": "md-empty",
 													"tag": "span",
-													"text": {
-														"$prop": "emptyValue"
+													"when": {
+														"$item": "label"
 													},
 													"unless": {
 														"$item": "value"
-													}
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-none",
+															"tag": "span",
+															"text": {
+																"$prop": "emptyValue"
+															},
+															"when": {
+																"$prop": "emptyValue"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-dash",
+															"tag": "span",
+															"text": "—",
+															"unless": {
+																"$prop": "emptyValue"
+															}
+														}
+													]
 												},
 												{
 													"kind": "element",

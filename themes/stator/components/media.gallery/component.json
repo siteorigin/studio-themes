@@ -511,6 +511,6 @@
 	],
 	"rebuildReview": {
 		"implementation": "d7793e08c374378be5c5a6d4e3024acd9cce46d495724bc00d3c8f19a8fd7d61",
-		"refused": "turns its numbered trail from rows into a strip that scrolls by keyboard on a small screen, which a design of your own can’t do."
+		"refused": "arranges its numbered trail by how many pictures it has and lets the arrow keys scroll it where it overflows, which a design of your own can’t reproduce."
 	}
 }

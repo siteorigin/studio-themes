@@ -530,6 +530,9 @@
 													"text": {
 														"$item": "name"
 													},
+													"when": {
+														"$item": "name"
+													},
 													"itemHeading": true
 												},
 												{
@@ -554,6 +557,36 @@
 													"tag": "p",
 													"children": [
 														{
+															"kind": "element",
+															"id": "md-monthly-period",
+															"tag": "span",
+															"when": {
+																"$item": "monthlyPrice"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-monthly-label",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "monthlyLabel"
+																	},
+																	"when": {
+																		"$prop": "monthlyLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-monthly-own",
+																	"tag": "span",
+																	"text": "Monthly",
+																	"unless": {
+																		"$prop": "monthlyLabel"
+																	}
+																}
+															]
+														},
+														{
 															"kind": "text",
 															"id": "price",
 															"tag": "span",
@@ -576,6 +609,36 @@
 													"id": "md-annual",
 													"tag": "p",
 													"children": [
+														{
+															"kind": "element",
+															"id": "md-annual-period",
+															"tag": "span",
+															"when": {
+																"$item": "annualPrice"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-annual-label",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "annualLabel"
+																	},
+																	"when": {
+																		"$prop": "annualLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-annual-own",
+																	"tag": "span",
+																	"text": "Annual",
+																	"unless": {
+																		"$prop": "annualLabel"
+																	}
+																}
+															]
+														},
 														{
 															"kind": "text",
 															"id": "md-annual-price",
@@ -862,7 +925,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "2a0cb1fd93c3cf31e7183ca5727a0c1798598c0355613d061acc00669ba99d8b",
+		"implementation": "d3a3a2f046041bcddd299e6be597cffb4428e2f1f57b9a9fa3eadf89701d9e43",
 		"refused": "calculates prices and limits for the visitor’s team size and billing period, which a design of your own can’t reproduce."
 	}
 }

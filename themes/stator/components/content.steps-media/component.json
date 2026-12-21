@@ -394,6 +394,9 @@
 																	"text": {
 																		"$item": "title"
 																	},
+																	"when": {
+																		"$item": "title"
+																	},
 																	"itemHeading": true,
 																	"headingInMarkdownOnly": true
 																},
@@ -731,7 +734,7 @@
 		"phonePicture"
 	],
 	"rebuildReview": {
-		"implementation": "a4276ed6bdbf16e6d1b1e9d60291ccba51235991b23c33df6d8bb14276fd7cc3",
+		"implementation": "f481bda692b7af0fd3b5574877c594e20081c43b9e401ad6a87afeb842c69a4a",
 		"refused": "selects the steps that have pictures or details and keeps the chosen explanation with its picture, which a design of your own can’t reproduce as the list changes."
 	}
 }

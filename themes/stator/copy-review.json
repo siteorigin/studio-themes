@@ -43,7 +43,7 @@
 	"media.gallery": {
 		"source": "acc732291157625ba409041439055e690b97dd64cbf3476d6fcc3a9fe7c8291e",
 		"reviewed": {
-			"images.caption": "Shown under its picture, inside the picture’s link or the button that opens it, and so part of that name. A picture with neither a caption nor a description is not linked, since the link would have no name. Which pictures show is read from the pictures alone."
+			"images.caption": "Shown under its picture, inside the picture’s link, to a page or to the picture itself larger, and so part of that name. A picture with neither a caption nor a description is not linked, since the link would have no name; one that opens larger always is, named by the words the viewer’s link adds as well. Which pictures show is read from the pictures alone."
 		}
 	}
 }

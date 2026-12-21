@@ -330,6 +330,9 @@
 															"text": {
 																"$item": "title"
 															},
+															"when": {
+																"$item": "title"
+															},
 															"itemHeading": true
 														},
 														{
@@ -638,6 +641,6 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "b22446f86d55cb0865311a8a4e83c75e4252a8ad7aaa396dda8d90766f241992"
+		"implementation": "15a118165d807ee1889a6789305a9c141657a7fa917e244085c4e8364825e536"
 	}
 }

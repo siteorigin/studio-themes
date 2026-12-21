@@ -235,11 +235,14 @@ so it starts in lower case and says what the owner would lose.
 
 Refuse a section for what its code does, not for how it looks: state worked out from the list's items, something timed
 or measured, a search, a copy button, words split or grouped as they are shown. A managed design has bound fields,
-repeats, conditions on a field or a variant, slots, a shown tab or item, and `details` a visitor opens. Shared header
+repeats, conditions on a property, an item's field or its own state, slots, a tab, step or switch with the one it
+starts on, `details` a visitor opens, and a button that copies words written into the design, not a bound field. Shared header
 and footer, forms, blocks, players and lists of entries are excluded already and take no declaration.
 
-Declare it last. Any later change to the section, its spacing in the file included, makes the review stale, and the app
-then stops offering the section. `tests/ship-readiness.test.ts` and `npm run sopack` fail on a stale one and print the
+A fallback that only fills in what an owner left out (a phone picture described by the main one) is no reason to refuse.
+
+Declare it last. Any later change to the Svelte, its spacing included, or to what the manifest declares makes the review
+stale, and the app then stops offering the section. The name, description, tags, icon and examples can change freely. `tests/ship-readiness.test.ts` and `npm run sopack` fail on a stale one and print the
 new hash. Read the section again before pasting it. `tests/rebuild-reviews.test.ts` lists the themes whose every
 section has a verdict.
 

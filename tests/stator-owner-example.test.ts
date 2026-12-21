@@ -107,8 +107,9 @@ beforeAll(async () => {
   try {
     browser = await chromium.launch();
   } catch (err) {
-    // PR CI runs without `npx playwright install chromium`: the browser tests are skipped there.
-    if (!String(err).includes("Executable doesn't exist")) throw err;
+    // `npm test` in PR CI runs without `npx playwright install chromium`: these skip there, and a later step installs it
+    // and runs this file with OWNER_EXAMPLE_REQUIRE_BROWSER.
+    if (!String(err).includes("Executable doesn't exist") || process.env.OWNER_EXAMPLE_REQUIRE_BROWSER) throw err;
     return;
   }
   [script, install] = await Promise.all([bundle('harness'), bundle('install')]);
@@ -271,7 +272,7 @@ describe("Stator's Install hero", () => {
           if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) broken.push(word[0]);
         }
       }
-      return { broken, beside: box.top < table.bottom && table.top < box.bottom, start: Math.round(table.left - box.left), overflow: document.documentElement.scrollWidth - innerWidth };
+      return { words: aside.textContent!.replace(/\s+/g, ' ').trim(), seen: box.width > 0 && box.height > 0 && getComputedStyle(aside).visibility === 'visible', broken, beside: box.top < table.bottom && table.top < box.bottom, start: Math.round(table.left - box.left), overflow: document.documentElement.scrollWidth - innerWidth };
     });
     expect(errors).toEqual([]);
     return read;
@@ -280,14 +281,14 @@ describe("Stator's Install hero", () => {
   it('sets what qualifies the verdict beside a table that leaves it room', async (ctx) => {
     if (!browser) return ctx.skip();
     const read = await result(1280, RESULT);
-    expect(read).toMatchObject({ broken: [], beside: true, overflow: 0 });
+    expect(read).toMatchObject({ words: '· 1 protected', seen: true, broken: [], beside: true, overflow: 0 });
     expect(read.start).toBeGreaterThan(0);
   });
 
   for (const width of [360, 1024, 1280]) {
     it(`breaks none of its words beside a longer result at ${width}px`, async (ctx) => {
       if (!browser) return ctx.skip();
-      expect(await result(width, LONGER)).toMatchObject({ broken: [], beside: false, start: 0, overflow: 0 });
+      expect(await result(width, LONGER)).toMatchObject({ words: '· 2 protected · 1 needs another look', seen: true, broken: [], beside: false, start: 0, overflow: 0 });
     });
   }
 });

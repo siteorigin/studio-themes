@@ -191,29 +191,77 @@
 											"children": [
 												{
 													"kind": "element",
-													"id": "md-linked",
+													"id": "title",
 													"tag": "div",
-													"link": {
-														"$item": "file"
-													},
 													"children": [
 														{
-															"kind": "text",
-															"id": "title",
-															"tag": "p",
-															"text": {
-																"$item": "title"
-															}
-														},
-														{
 															"kind": "element",
-															"id": "tile",
-															"tag": "p",
+															"id": "md-title-linked",
+															"tag": "div",
+															"link": {
+																"$item": "file"
+															},
+															"when": {
+																"$item": "file"
+															},
 															"children": [
 																{
 																	"kind": "text",
-																	"id": "md-format",
-																	"tag": "span",
+																	"id": "md-title-file",
+																	"tag": "p",
+																	"text": {
+																		"$item": "title"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-title-unlinked",
+															"tag": "div",
+															"unless": {
+																"$item": "file"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-title-kept",
+																	"tag": "div",
+																	"unless": {
+																		"$prop": "hideUnlinked"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-title-waiting",
+																			"tag": "p",
+																			"text": {
+																				"$item": "title"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "tile",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-tile-linked",
+															"tag": "div",
+															"when": {
+																"$item": "file"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-tile-file",
+																	"tag": "p",
 																	"text": {
 																		"$item": "format"
 																	}
@@ -221,80 +269,136 @@
 															]
 														},
 														{
-															"kind": "text",
-															"id": "description",
-															"tag": "p",
-															"text": {
-																"$item": "description"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "size",
-															"tag": "p",
-															"text": {
-																"$item": "size"
-															}
-														}
-													],
-													"when": {
-														"$item": "file"
-													}
-												},
-												{
-													"kind": "element",
-													"id": "md-unlinked",
-													"tag": "div",
-													"unless": {
-														"$item": "file"
-													},
-													"children": [
-														{
 															"kind": "element",
-															"id": "md-unlinked-row",
+															"id": "md-tile-unlinked",
 															"tag": "div",
 															"unless": {
-																"$prop": "hideUnlinked"
+																"$item": "file"
 															},
 															"children": [
 																{
-																	"kind": "text",
-																	"id": "md-unlinked-title",
-																	"tag": "p",
-																	"text": {
-																		"$item": "title"
-																	}
-																},
-																{
 																	"kind": "element",
-																	"id": "md-unlinked-tile",
-																	"tag": "p",
+																	"id": "md-tile-kept",
+																	"tag": "div",
+																	"unless": {
+																		"$prop": "hideUnlinked"
+																	},
 																	"children": [
 																		{
 																			"kind": "text",
-																			"id": "md-unlinked-format",
-																			"tag": "span",
+																			"id": "md-tile-waiting",
+																			"tag": "p",
 																			"text": {
 																				"$item": "format"
 																			}
 																		}
 																	]
-																},
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "description",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-description-linked",
+															"tag": "div",
+															"when": {
+																"$item": "file"
+															},
+															"children": [
 																{
 																	"kind": "text",
-																	"id": "md-unlinked-description",
+																	"id": "md-description-file",
 																	"tag": "p",
 																	"text": {
 																		"$item": "description"
 																	}
-																},
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-description-unlinked",
+															"tag": "div",
+															"unless": {
+																"$item": "file"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-description-kept",
+																	"tag": "div",
+																	"unless": {
+																		"$prop": "hideUnlinked"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-description-waiting",
+																			"tag": "p",
+																			"text": {
+																				"$item": "description"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "size",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-size-linked",
+															"tag": "div",
+															"when": {
+																"$item": "file"
+															},
+															"children": [
 																{
 																	"kind": "text",
-																	"id": "md-unlinked-size",
+																	"id": "md-size-file",
 																	"tag": "p",
 																	"text": {
 																		"$item": "size"
 																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-size-unlinked",
+															"tag": "div",
+															"unless": {
+																"$item": "file"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-size-kept",
+																	"tag": "div",
+																	"unless": {
+																		"$prop": "hideUnlinked"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-size-waiting",
+																			"tag": "p",
+																			"text": {
+																				"$item": "size"
+																			}
+																		}
+																	]
 																}
 															]
 														}

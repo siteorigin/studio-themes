@@ -524,40 +524,17 @@
 											]
 										},
 										{
-											"kind": "element",
+											"kind": "text",
 											"id": "heading",
-											"tag": "div",
-											"children": [
-												{
-													"kind": "text",
-													"id": "md-heading",
-													"tag": {
-														"$prop": "headingLevel"
-													},
-													"text": {
-														"$prop": "heading"
-													},
-													"when": {
-														"$prop": "items"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-heading-waiting",
-													"tag": {
-														"$prop": "headingLevel"
-													},
-													"text": {
-														"$prop": "heading"
-													},
-													"when": {
-														"$prop": "emptyText"
-													},
-													"unless": {
-														"$prop": "items"
-													}
-												}
-											]
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
 										},
 										{
 											"kind": "element",
@@ -637,16 +614,26 @@
 																			}
 																		},
 																		{
-																			"kind": "link",
+																			"kind": "element",
 																			"id": "cardTitle",
+																			"tag": "div",
 																			"link": {
 																				"$item": "pageLink"
 																			},
-																			"label": {
-																				"$item": "title"
-																			},
-																			"appearance": "plain",
-																			"itemHeading": true
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-title",
+																					"tag": "h3",
+																					"text": {
+																						"$item": "title"
+																					},
+																					"when": {
+																						"$item": "title"
+																					},
+																					"itemHeading": true
+																				}
+																			]
 																		},
 																		{
 																			"kind": "element",

@@ -399,6 +399,9 @@
 													"text": {
 														"$prop": "featuredTitle"
 													},
+													"when": {
+														"$prop": "featuredTitle"
+													},
 													"itemHeading": true
 												},
 												{
@@ -447,6 +450,9 @@
 															"id": "cardTitle",
 															"tag": "h3",
 															"text": {
+																"$item": "title"
+															},
+															"when": {
 																"$item": "title"
 															},
 															"itemHeading": true
@@ -846,6 +852,6 @@
 		"featuredImage"
 	],
 	"rebuildReview": {
-		"implementation": "cb1ae7dbc1f25ed5671fb3b0fba9107673b873c4dbcb7cb729e92cef209ac996"
+		"implementation": "1f716428043ac183b1e18a5ab85272e2ac39538b1d9f84853a817b658b3e415b"
 	}
 }

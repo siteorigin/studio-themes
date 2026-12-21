@@ -15,11 +15,29 @@ import { rebuildReviewStops, rebuildRows } from '@builder-scripts/packs/rebuild-
 import { THEMES } from '../themes/index';
 import { packOf } from '../shared/release';
 
-/** The themes whose every section has been read: one added later needs a verdict too. */
-const COMPLETE = ['stator'];
+/**
+ * The themes whose every section has been read, and what was decided for each: one added later needs a verdict too, and
+ * a decision changes here as well as in the manifest.
+ */
+const VERDICTS: Record<string, { offered: string[]; refused: string[] }> = {
+  stator: {
+    offered: [
+    'content.media', 'content.steps', 'content.text', 'cta.banner', 'features.alternating', 'features.bento',
+    'features.grid', 'hero.centered', 'hero.device', 'hero.screenshot', 'hero.split', 'layout.section',
+    'layout.split', 'media.carousel', 'media.embed', 'media.map', 'pricing.plans', 'stats.row', 'tabs.showcase',
+    'testimonials.grid'
+    ],
+    refused: [
+    'contact.details', 'content.changelog', 'content.schedule', 'content.steps-media', 'data.table', 'demo.example',
+    'demo.revision', 'docs.reference', 'docs.shortcuts', 'faq.list', 'features.integrations', 'hero.install',
+    'intro.page', 'logos.strip', 'media.gallery', 'pricing.compare', 'pricing.menu', 'pricing.toggle', 'site.search',
+    'team.grid'
+    ]
+  }
+};
 
 const themes = THEMES.map((t) => [t.id, t] as const);
-const complete = themes.filter(([id]) => COMPLETE.includes(id));
+const complete = themes.filter(([id]) => Object.hasOwn(VERDICTS, id));
 type Theme = (typeof THEMES)[number];
 
 /** The sections of `theme` that Make it my own could apply to, with no verdict on the code they have now. */
@@ -50,6 +68,12 @@ describe('what a section says of Make it my own', () => {
     expect(rebuildRows(theme).filter((r) => r.state === 'excluded' && r.declared).map((r) => r.componentId)).toEqual([]);
   });
 
+  it.each(complete)('%s offers and refuses the sections decided for it', (id, theme) => {
+    const rows = rebuildRows(theme);
+    const ids = (state: string) => rows.filter((r) => r.state === state).map((r) => r.componentId).sort();
+    expect({ offered: ids('offered'), refused: ids('refused') }).toEqual(VERDICTS[id]);
+  });
+
   it.each(complete)('%s says why it refuses a section in words that follow its name', (_id, theme) => {
     const reasons = rebuildRows(theme).flatMap((r) => (r.refused === undefined ? [] : [r.refused]));
     expect(reasons.length).toBeGreaterThan(0);
@@ -58,9 +82,13 @@ describe('what a section says of Make it my own', () => {
     expect(new Set(reasons).size).toBe(reasons.length);
   });
 
-  it.each(complete)('%s ships the code that was read', (_id, theme) => {
-    const shipped = new Map(packOf(theme, process.cwd()).pack.components.map((c) => [c.componentId, rebuildImplementation(c)]));
-    for (const c of theme.components.filter((c) => c.rebuildReview)) expect(shipped.get(c.componentId), c.componentId).toBe(c.rebuildReview!.implementation);
+  it.each(complete)('%s ships each declaration, for the code it ships', (_id, theme) => {
+    const shipped = new Map(packOf(theme, process.cwd()).pack.components.map((c) => [c.componentId, c]));
+    for (const c of theme.components.filter((c) => c.rebuildReview)) {
+      const ships = shipped.get(c.componentId)!;
+      expect(ships.rebuildReview, c.componentId).toEqual(c.rebuildReview);
+      expect(rebuildImplementation(ships), c.componentId).toBe(c.rebuildReview!.implementation);
+    }
   });
 
   it('is ended by a change to the section, whatever changed, and by nothing else', () => {
@@ -71,6 +99,9 @@ describe('what a section says of Make it my own', () => {
     expect(stops((def) => void ((def.properties.heading as { default?: unknown }).default = 'Another heading'))).toEqual(stale);
     expect(stops((def) => void (def.outline = undefined))).toEqual(stale);
     expect(stops((def) => void (def.description = 'Listed in other words.'))).toEqual([]);
+    // A refusal is of the code that was read too.
+    const refusal = withSection(stator, 'hero.install', (def) => void (def.source = `${def.source} `));
+    expect(rebuildReviewStops(refusal)).toEqual([expect.stringMatching(/^stator's hero\.install changed since its rebuildReview: /)]);
     // One taken out is a section nobody has read.
     expect(unread(withSection(stator, 'hero.split', (def) => void delete def.rebuildReview))).toEqual(['hero.split']);
     // A shared header is never offered, so it can't say it is.

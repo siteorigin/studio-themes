@@ -439,15 +439,34 @@
 															"tag": "span",
 															"children": [
 																{
-																	"kind": "text",
+																	"kind": "element",
 																	"id": "platform",
 																	"tag": "span",
-																	"text": {
-																		"$prop": "firstLabel"
-																	},
 																	"when": {
 																		"$prop": "twoPlatforms"
-																	}
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-first",
+																			"tag": "span",
+																			"text": {
+																				"$prop": "firstLabel"
+																			},
+																			"when": {
+																				"$prop": "firstLabel"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-first-own",
+																			"tag": "span",
+																			"text": "Mac",
+																			"unless": {
+																				"$prop": "firstLabel"
+																			}
+																		}
+																	]
 																},
 																{
 																	"kind": "text",
@@ -468,15 +487,34 @@
 															"tag": "span",
 															"children": [
 																{
-																	"kind": "text",
+																	"kind": "element",
 																	"id": "md-second",
 																	"tag": "span",
-																	"text": {
-																		"$prop": "secondLabel"
-																	},
 																	"when": {
 																		"$item": "otherKeys"
-																	}
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-second-label",
+																			"tag": "span",
+																			"text": {
+																				"$prop": "secondLabel"
+																			},
+																			"when": {
+																				"$prop": "secondLabel"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-second-own",
+																			"tag": "span",
+																			"text": "Windows",
+																			"unless": {
+																				"$prop": "secondLabel"
+																			}
+																		}
+																	]
 																},
 																{
 																	"kind": "text",
@@ -1094,7 +1132,7 @@
 		}
 	],
 	"rebuildReview": {
-		"implementation": "71647822d7c8d02f9ece6ca8fade21f82c38579f1317b915eef267f50b5553de",
+		"implementation": "80331e7a0dec582eef3084454172e6402d80f685609a24f17ace53738ea6cc35",
 		"refused": "draws individual keys from its shortcuts and finds them by their names or combinations, which a design of your own can’t reproduce."
 	}
 }

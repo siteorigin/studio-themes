@@ -536,6 +536,9 @@
 													"text": {
 														"$item": "name"
 													},
+													"when": {
+														"$item": "name"
+													},
 													"itemHeading": true
 												},
 												{
@@ -1115,7 +1118,7 @@
 		}
 	],
 	"rebuildReview": {
-		"implementation": "fb6d0e677c148a80a837b8d37d9ba644d8c1407c412b6851bca873ac31a4ad37",
+		"implementation": "c1df4f4308e10bff0385798398a8c8ce2047c45952f1bb6fdd65c439355f8968",
 		"refused": "lets visitors search its integrations and filter them by the categories the integrations name, which a design of your own can’t reproduce."
 	}
 }

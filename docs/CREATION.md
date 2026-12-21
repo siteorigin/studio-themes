@@ -281,7 +281,7 @@ For each family, and once for the IDs that share a decision, check and record in
 4. **Rebuild.** Decide what Make it my own can do with each section, and declare it in its manifest as
    [`rebuildReview`](SVELTE.md#say-what-make-it-my-own-can-do). `npm run check:rebuild -- dist/packs/<id>` lists the
    offered, refused, unread and stale sections of a built theme, and one component ID after it prints the hash to
-   declare. The app offers it only from a signed release, so a development build shows the reason it can't be used yet.
+   declare. The app offers it only from a release SiteOrigin signed, so a development build shows the reason it can't be used yet.
 5. **Another host.** Place the source on an unlike theme's site and repeat the edit there
    ([#281](https://github.com/siteorigin/studio-themes/issues/281)).
 

@@ -76,57 +76,105 @@ const HELD: Record<string, string[]> = {
     'block.feature',
     'block.stat',
     'block.testimonial',
-    'block.facts'
+    'block.facts',
+    'media.gallery',
+    'media.carousel'
   ]
 };
 
+/** The sections held that say nothing until the owner adds pictures, so whose defaults read nothing. */
+const EMPTY_AT_FIRST = ['stator / media.gallery', 'stator / media.carousel'];
+
+/** What a case's placement sets: its properties, and the option of each variant axis it chooses. */
+type Settings = Record<string, unknown>;
+
 /**
  * Differences that are the design's, not the outline's, each as the line it is found as, and why. `*` for the case is
- * every case that shows it: an arrangement of the section, not one placement's content.
+ * every case whose settings make it (`when`), and those alone: found on any other, it is a mistake in the outline.
  */
-const ACCEPTED: Record<string, string> = {
+const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => boolean }> = {
   'broadsheet / hero.split / wide-no-image / caption: the page shows it, the outline does not':
     'the stylesheet hides the figure, its caption with it, while it holds no picture, as the outline does',
-  'stator / hero.screenshot / * / frameTitle: the page shows it, the outline does not':
-    'the title of the window drawn around the picture is decoration, which an outline leaves out',
-  'stator / hero.screenshot / * / secondaryNote: the outline puts it in actions, container, content, copy, root, the page in container, content, copy, root':
-    'read before its action, wherever that is read',
-  'stator / hero.screenshot / * / secondaryLabel: the outline puts it in actions, container, content, copy, root, secondaryAction, the page in container, content, copy, root, secondaryAction':
-    'a setting moves the action, which an outline can’t test (docs/studio-gaps.md): it is read where it first stands, with the other action',
-  'stator / hero.split / * / secondaryLabel: the outline puts it in actions, container, content, root, secondaryAction, the page in container, figure, root, secondaryAction':
-    'a setting moves the action, which an outline can’t test (docs/studio-gaps.md): it is read where it first stands, with the other action',
-  'stator / hero.install / * / secondaryLabel: the outline puts it in actions, container, content, installColumn, opening, root, secondaryAction, the page in container, figure, frame, root, secondaryAction':
-    'a setting moves the action, which an outline can’t test (docs/studio-gaps.md): it is read where it first stands, with the other action',
-  'stator / hero.install / * / secondaryLabel: the outline reads it before frameTitle, the page after':
-    'a setting moves the action, which an outline can’t test (docs/studio-gaps.md): it is read where it first stands, with the other action',
+  'stator / hero.screenshot / * / frameTitle: the page shows it, the outline does not': {
+    why: 'the title of the window drawn around the picture is decoration, which an outline leaves out',
+    when: (set) => set.frame !== 'plain'
+  },
+  'stator / hero.screenshot / * / secondaryNote: the outline puts it in actions, container, content, copy, root, the page in container, content, copy, root': {
+    why: 'read before its action, wherever that is read',
+    when: (set) => set.secondaryPlace === 'note'
+  },
+  'stator / hero.screenshot / * / secondaryLabel: the outline puts it in actions, container, content, copy, root, secondaryAction, the page in container, content, copy, root, secondaryAction': {
+    why: 'a setting moves the action, which an outline can’t test (docs/studio-gaps.md): it is read where it first stands, with the other action',
+    when: (set) => set.secondaryPlace === 'note'
+  },
+  'stator / hero.split / * / secondaryLabel: the outline puts it in actions, container, content, root, secondaryAction, the page in container, figure, root, secondaryAction': {
+    why: 'a setting moves the action, which an outline can’t test (docs/studio-gaps.md): it is read where it first stands, with the other action',
+    when: (set) => set.secondaryPlace === 'picture'
+  },
+  'stator / hero.install / * / secondaryLabel: the outline puts it in actions, container, content, installColumn, opening, root, secondaryAction, the page in container, figure, frame, root, secondaryAction': {
+    why: 'a setting moves the action, which an outline can’t test (docs/studio-gaps.md): it is read where it first stands, with the other action',
+    when: (set) => set.secondaryPlace === 'output'
+  },
+  'stator / hero.install / * / secondaryLabel: the outline reads it before frameTitle, the page after': {
+    why: 'a setting moves the action, which an outline can’t test (docs/studio-gaps.md): it is read where it first stands, with the other action',
+    when: (set) => set.secondaryPlace === 'output'
+  },
   'stator / hero.install / one-command / commands.label: the outline shows it, the page does not':
     'a command alone has no tab to name it; the Markdown copy says what installs it',
   'stator / hero.device / no-links / storesNote: the outline shows it, the page does not':
     'no store has a link yet, which an outline can’t tell from a list with one (docs/studio-gaps.md)',
   'stator / hero.device / unlinked-only / storesNote: the outline shows it, the page does not':
     'no store has a link yet, which an outline can’t tell from a list with one (docs/studio-gaps.md)',
-  'stator / demo.example / * / inputLabel: the outline puts it in body, container, frame, inputColumn, inputLabel, inputPanel, root, the page in body, container, frame, inputLabel, inputPanel, root':
-    'beside a check the canvas offers no divider between the columns, so they are not parts there',
-  'stator / demo.example / * / input: the outline puts it in body, container, frame, input, inputColumn, inputPanel, root, the page in body, container, frame, input, inputPanel, root':
-    'beside a check the canvas offers no divider between the columns, so they are not parts there',
-  'stator / demo.example / * / outputLabel: the outline puts it in body, container, frame, outputColumn, outputLabel, outputPanel, root, the page in body, container, frame, outputLabel, outputPanel, root':
-    'beside a check the canvas offers no divider between the columns, so they are not parts there',
-  'stator / demo.example / * / output: the outline puts it in body, container, frame, output, outputColumn, outputPanel, root, the page in body, container, frame, output, outputPanel, root':
-    'beside a check the canvas offers no divider between the columns, so they are not parts there',
-  'stator / demo.example / * / moreLabel: the outline puts it in body, container, frame, more, root, the page in body, container, frame, more, outputColumn, outputPanel, root':
-    'it ends the check where there is one and the output where there is none: it is read after both',
+  'stator / demo.example / * / inputLabel: the outline puts it in body, container, frame, inputColumn, inputLabel, inputPanel, root, the page in body, container, frame, inputLabel, inputPanel, root': {
+    why: 'beside a check the canvas offers no divider between the columns, so they are not parts there',
+    when: (set) => has(set.check) || has(set.checkQuote)
+  },
+  'stator / demo.example / * / input: the outline puts it in body, container, frame, input, inputColumn, inputPanel, root, the page in body, container, frame, input, inputPanel, root': {
+    why: 'beside a check the canvas offers no divider between the columns, so they are not parts there',
+    when: (set) => has(set.check) || has(set.checkQuote)
+  },
+  'stator / demo.example / * / outputLabel: the outline puts it in body, container, frame, outputColumn, outputLabel, outputPanel, root, the page in body, container, frame, outputLabel, outputPanel, root': {
+    why: 'beside a check the canvas offers no divider between the columns, so they are not parts there',
+    when: (set) => has(set.check) || has(set.checkQuote)
+  },
+  'stator / demo.example / * / output: the outline puts it in body, container, frame, output, outputColumn, outputPanel, root, the page in body, container, frame, output, outputPanel, root': {
+    why: 'beside a check the canvas offers no divider between the columns, so they are not parts there',
+    when: (set) => has(set.check) || has(set.checkQuote)
+  },
+  'stator / demo.example / * / moreLabel: the outline puts it in body, container, frame, more, root, the page in body, container, frame, more, outputColumn, outputPanel, root': {
+    why: 'it ends the check where there is one and the output where there is none: it is read after both',
+    when: (set) => !has(set.check) && !has(set.checkQuote)
+  },
   'stator / demo.example / home-changed-draft / moreLabel: the outline puts it in body, container, frame, more, root, the page in body, checkPanel, container, frame, more, root':
     'the same link, ending the check',
-  'stator / pricing.plans / * / plans.badge: the outline puts it in badge, container, grid, plan, planLayout, plansColumn, root, the page in badge, container, grid, plan, planLayout, plansColumn, root, terms':
-    'the Statement layout alone groups a plan’s terms in a part of their own',
-  'stator / pricing.plans / * / plans.description: the outline puts it in container, description, grid, plan, planLayout, plansColumn, root, the page in container, description, grid, plan, planLayout, plansColumn, root, terms':
-    'the Statement layout alone groups a plan’s terms in a part of their own',
-  'stator / pricing.plans / * / plans.features: the outline puts it in container, features, grid, plan, planLayout, plansColumn, root, the page in container, features, grid, plan, planLayout, plansColumn, root, terms':
-    'the Statement layout alone groups a plan’s terms in a part of their own',
-  'stator / pricing.plans / * / plans.actionLabel: the outline puts it in action, container, grid, plan, planLayout, plansColumn, root, the page in action, container, grid, plan, planLayout, plansColumn, root, terms':
-    'the Statement layout alone groups a plan’s terms in a part of their own',
-  'stator / faq.list / * / items.question: the outline puts it in container, item, list, question, root, summary, the page in container, item, list, question, root':
-    'the Open layout shows every answer, so its questions open nothing'
+  'stator / pricing.plans / * / plans.badge: the outline puts it in badge, container, grid, plan, planLayout, plansColumn, root, the page in badge, container, grid, plan, planLayout, plansColumn, root, terms': {
+    why: 'the Statement layout alone groups a plan’s terms in a part of their own',
+    when: (set) => set.layout === 'statement'
+  },
+  'stator / pricing.plans / * / plans.description: the outline puts it in container, description, grid, plan, planLayout, plansColumn, root, the page in container, description, grid, plan, planLayout, plansColumn, root, terms': {
+    why: 'the Statement layout alone groups a plan’s terms in a part of their own',
+    when: (set) => set.layout === 'statement'
+  },
+  'stator / pricing.plans / * / plans.features: the outline puts it in container, features, grid, plan, planLayout, plansColumn, root, the page in container, features, grid, plan, planLayout, plansColumn, root, terms': {
+    why: 'the Statement layout alone groups a plan’s terms in a part of their own',
+    when: (set) => set.layout === 'statement'
+  },
+  'stator / pricing.plans / * / plans.actionLabel: the outline puts it in action, container, grid, plan, planLayout, plansColumn, root, the page in action, container, grid, plan, planLayout, plansColumn, root, terms': {
+    why: 'the Statement layout alone groups a plan’s terms in a part of their own',
+    when: (set) => set.layout === 'statement'
+  },
+  'stator / media.gallery / * / images.caption: the outline reads not a heading, a list item, the page not a heading, a list item, a link': {
+    why: 'a picture that opens larger links to its own file, which is no page to read',
+    when: (set) => Array.isArray(set.images) && set.images.some((i: Settings) => i.action === 'image')
+  },
+  'stator / media.gallery / * / images.caption: the outline puts it in caption, container, grid, item, root, the page in caption, container, grid, item, root, strip': {
+    why: 'the scrolling strip alone wraps the pictures in a part that scrolls them',
+    when: (set) => set.arrangement === 'strip'
+  },
+  'stator / faq.list / * / items.question: the outline puts it in container, item, list, question, root, summary, the page in container, item, list, question, root': {
+    why: 'the Open layout shows every answer, so its questions open nothing',
+    when: (set) => set.layout === 'open'
+  }
 };
 
 const previous = { packs: listThemes(), kept: keptReleases() };
@@ -137,12 +185,25 @@ beforeAll(() => {
 });
 afterAll(() => registerPacks(previous.packs, previous.kept));
 
-/** The line `f` is accepted as: its own, or its section's for every case. */
-const acceptedAs = (f: OutlineFinding) => [findingLine(f), findingLine({ ...f, case: '*' })].find((line) => Object.hasOwn(ACCEPTED, line));
+const has = (value: unknown) => typeof value === 'string' && value.trim() !== '';
+
+/** What the placement of the case `name` of `component` sets. */
+function settingsOf(project: OutlineProject, component: string, name: string): Settings {
+  const page = project.state.pages[project.cases.find((c) => c.component === component && c.name === name)!.pageId];
+  const node = page.nodes[page.rootIds[0]] as { props: Settings; variants?: Settings };
+  return { ...node.props, ...node.variants };
+}
+
+/** The line `f` is accepted as: its own, or its section's for every case set as its case in `project` is. */
+const acceptedAs = (f: OutlineFinding, project: OutlineProject) =>
+  [findingLine(f), findingLine({ ...f, case: '*' })].find((line) => {
+    const accepted = Object.hasOwn(ACCEPTED, line) ? ACCEPTED[line] : undefined;
+    return accepted !== undefined && (typeof accepted === 'string' || accepted.when(settingsOf(project, f.component, f.case)));
+  });
 
 /** The findings for `project`, not accepted, as lines. */
 async function check(theme: string, project: OutlineProject): Promise<string[]> {
-  return (await outlineFindings(theme, project)).filter((f) => !acceptedAs(f)).map(findingLine);
+  return (await outlineFindings(theme, project)).filter((f) => !acceptedAs(f, project)).map(findingLine);
 }
 
 /** Broadsheet with its Split hero changed by `change`, registered as published in its place for `run`. */
@@ -205,18 +266,20 @@ describe('section outlines read as their sections render', () => {
     expect(project.cases.length).toBeGreaterThan(1);
     // Every case is read through its outline, and its defaults read something.
     for (const c of project.cases) expect(outlineReads(project.state, c.pageId), c.name).toBeDefined();
-    expect(outlineReads(project.state, project.cases.find((c) => c.name === 'default')!.pageId)!.length).toBeGreaterThan(0);
+    const first = outlineReads(project.state, project.cases.find((c) => c.name === 'default')!.pageId)!;
+    if (EMPTY_AT_FIRST.includes(`${theme} / ${id}`)) expect(first).toEqual([]);
+    else expect(first.length).toBeGreaterThan(0);
     const found = await outlineFindings(theme, project);
-    expect(found.filter((f) => !acceptedAs(f)).map(findingLine)).toEqual([]);
+    expect(found.filter((f) => !acceptedAs(f, project)).map(findingLine)).toEqual([]);
     // An accepted difference that no longer shows is taken out.
-    const used = new Set(found.map(acceptedAs));
+    const used = new Set(found.map((f) => acceptedAs(f, project)));
     for (const key of Object.keys(ACCEPTED).filter((k) => k.startsWith(`${theme} / ${id} / `))) expect(used, key).toContain(key);
   });
 
   it('reads the words the Markdown copy writes, in its order', () => {
     let read = 0;
-    // Its escapes, and the backslash it breaks a line with.
-    const squeeze = (s: string) => s.replace(/\\(?=\S|\n)/g, '').replace(/\s+/g, '');
+    // Its escapes, which are of punctuation alone, and the backslash it breaks a line with.
+    const squeeze = (s: string) => s.replace(/\\(?=[!-/:-@[-`{-~]|\n)/g, '').replace(/\s+/g, '');
     // The Markdown's own marks at the start of a line (headings, list and checklist items, quotes, nested) and its bold
     // item titles.
     const unmarked = (md: string) => md.replace(/^(?:[ \t]*(?:#{1,6}|[-*+](?:[ \t]+\[[ xX]\])?|\d+[.)]|>)[ \t]+)+/gm, '').replace(/\*\*/g, '');

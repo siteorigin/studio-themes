@@ -257,16 +257,26 @@
 															}
 														},
 														{
-															"kind": "link",
+															"kind": "element",
 															"id": "cardTitle",
+															"tag": "div",
 															"link": {
 																"$item": "pageLink"
 															},
-															"label": {
-																"$item": "title"
-															},
-															"appearance": "plain",
-															"itemHeading": true
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-title",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$item": "title"
+																	},
+																	"itemHeading": true
+																}
+															]
 														},
 														{
 															"kind": "text",

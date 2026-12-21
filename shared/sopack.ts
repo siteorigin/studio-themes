@@ -17,6 +17,7 @@ import { PACK_SIGNATURE, TRUSTED_PACK_KEYS, checkPackSignature, signPackManifest
 import { installPackFile } from '@builder/main/packs/install-file';
 import { loadPackDir } from '@builder/main/packs/loader';
 import { zipEntries } from '@builder/main/zip';
+import { rebuildReviewProblems } from '@engine/rebuild-review';
 import { rebuildReviewStops } from '@builder-scripts/packs/rebuild-reviews';
 import { placementProblems, stopsSigning, type Attestations } from './static-html';
 import { copyReport, copyReviewProblems, type CopyReview } from './copy-check';
@@ -143,8 +144,8 @@ export async function installed(file: string, key: Pick<SigningKey, 'keyId' | 'p
 /**
  * Each built pass's `pack.json` (`dir` is a release folder; `digest` is its manifest's SHA-256 as it was built), read
  * once and checked before any is signed: a release changed since it was built, one whose static-HTML attestations
- * are not the reviewed baseline (stopsSigning), one with a section changed since its `rebuildReview`
- * (rebuildReviewStops), or one whose components declare as copy what their Svelte does not show only as copy, unless
+ * are not the reviewed baseline (stopsSigning), one with a section whose `rebuildReview` is malformed or
+ * was made for other code (rebuildReviewProblems, rebuildReviewStops), or one whose components declare as copy what their Svelte does not show only as copy, unless
  * `copy` (the theme's themes/<id>/copy-review.json) records it as read in that source (copyReviewProblems), is never
  * signed at all. Returns the bytes to sign, in order.
  */
@@ -156,7 +157,8 @@ export async function checkedManifests(passes: readonly { dir: string; digest: s
     const parsed = JSON.parse(manifest.toString('utf8')) as PackManifest;
     const stop = await stopsSigning(parsed, attestations);
     if (stop) throw new Error(`pass ${i + 1}: ${stop}`);
-    const rebuild = rebuildReviewStops(parsed);
+    // Studio's own check passes over a declaration it can't read, as one nobody made.
+    const rebuild = [...parsed.components.flatMap((c) => rebuildReviewProblems(c).map((p) => `${parsed.id}'s ${c.componentId}: ${p}`)), ...rebuildReviewStops(parsed)];
     if (rebuild.length) throw new Error(`pass ${i + 1}: what it says of Make it my own does not hold:\n    ${rebuild.join('\n    ')}`);
     const unread = copyReviewProblems(copyReport(parsed.id, parsed.components, copy));
     if (unread.length) throw new Error(`pass ${i + 1}: its copy fields are not what its components show as copy:\n    ${unread.join('\n    ')}`);

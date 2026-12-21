@@ -255,6 +255,11 @@ describe("Studio's release checks", () => {
     expect(FOUNDATION_PACK.siteKits!.map((k) => [k.id, k.siteTypes])).toEqual([['business', ['business']], ['studio', ['portfolio', 'business']], ['journal', ['publication', 'personal']]]);
   });
 
+  it('name a section changed since it was read for Make it my own', async () => {
+    const stale = withComponent('content.text', (c) => ({ ...c, rebuildReview: { implementation: '0'.repeat(64) } }));
+    expect(await releaseProblems(stale, process.cwd())).toEqual([expect.stringMatching(/^foundation's content\.text changed since its rebuildReview: /)]);
+  });
+
   it('name a component whose code reads a property its manifest does not declare', async () => {
     const problems = await releaseProblems(withProp('content.text', 'eyebrow', () => undefined), process.cwd());
     expect(problems).toHaveLength(1);

@@ -960,7 +960,7 @@
 		.install__aside {
 			flex: 1 1 16ch;
 			min-width: 0;
-			margin-block-end: var(--so-space-sm);
+			margin-block-end: var(--so-space-md);
 		}
 		/* Room at the end for a solid mark's edge, which the panel would cut. */
 		.install__evidence {

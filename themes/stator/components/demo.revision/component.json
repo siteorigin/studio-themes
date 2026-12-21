@@ -513,6 +513,9 @@
 											"text": {
 												"$prop": "title"
 											},
+											"when": {
+												"$prop": "title"
+											},
 											"itemHeading": true
 										},
 										{
@@ -563,6 +566,18 @@
 																			"id": "editLabel",
 																			"tag": "span",
 																			"text": {
+																				"$prop": "editLabel"
+																			},
+																			"when": {
+																				"$prop": "editLabel"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-edit-own",
+																			"tag": "span",
+																			"text": "Suggested edit",
+																			"unless": {
 																				"$prop": "editLabel"
 																			}
 																		},
@@ -1245,7 +1260,7 @@
 		}
 	],
 	"rebuildReview": {
-		"implementation": "11c4023b0d4e8454ff9362c15842288b3cef7fce00c25d87d13493d31a93801e",
+		"implementation": "81900da9596e399c4615999010bdd7c4b4c375a7a185b5d4057b768ef2560a6d",
 		"refused": "lets visitors decide which revisions to keep, then read and copy the draft their choices produce, which a design of your own can’t reproduce."
 	}
 }

@@ -72,8 +72,10 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   which option a choice or a variant holds, or whether any item of a list has a link. So Stator's second action is read
   with the first where the owner has moved it over the picture (`hero.split`) or the sample output (`hero.install`), or
   to a line of its own (`hero.screenshot`). The note under `hero.device`'s and `block.stores`'s store buttons is read
-  before any store has a link, when the page leaves both out. Each is listed, with its reason, in
-  [the outline test](../tests/section-outlines.test.ts). The smallest change upstream is a condition that compares a
+  before any store has a link, when the page leaves both out. `media.gallery` and `media.carousel` are read by their
+  heading before they hold a picture, `blog.posts` and `blog.featured` by theirs before the site has an entry, `tabs.showcase` always by its first tab, whichever its Open tab setting starts on,
+  and `demo.example` by its label when nothing is left in the example. The hero, phone and example cases are listed, with
+  their reasons, in [the outline test](../tests/section-outlines.test.ts). The smallest change upstream is a condition that compares a
   choice or a variant with a value. No upstream issue is filed yet.
 - **FAQ and contact details in search data.** Studio writes a page's FAQ and business details as structured data from
   Foundation's `faq.list` and `contact.details` alone
