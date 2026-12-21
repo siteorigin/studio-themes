@@ -690,8 +690,7 @@
 	"empty-hidden": {
 		"props": {
 			"hideWhenEmpty": true,
-			"skip": 6,
-			"count": 6
+			"collection": "no-entries"
 		}
 	},
 	"cleared": {
@@ -701,14 +700,12 @@
 			"lead": "",
 			"railLabel": "",
 			"leadLabel": "",
-			"collection": "",
+			"collection": "no-entries",
 			"category": "",
 			"tag": "",
 			"emptyText": "",
 			"readMoreLabel": "",
-			"actionLabel": "",
-			"skip": 6,
-			"count": 6
+			"actionLabel": ""
 		}
 	},
 	"rtl-index": {
@@ -817,9 +814,8 @@
 	"after-lead": {
 		"props": {
 			"heading": "The rest of the issue",
-			"count": 10,
-			"skip": 7,
-			"limit": 3
+			"count": 3,
+			"skipShown": true
 		},
 		"variants": {
 			"layout": "ledger"
@@ -828,18 +824,16 @@
 	"last-entry": {
 		"props": {
 			"heading": "From the back page",
-			"count": 24,
-			"skip": 23
+			"count": 1
 		},
 		"variants": {
 			"layout": "rows"
 		}
 	},
-	"skip-and-limit": {
+	"limited": {
 		"props": {
 			"heading": "Notes from the archive",
-			"count": 12,
-			"skip": 3,
+			"count": 3,
 			"limit": 2
 		},
 		"variants": {
@@ -851,16 +845,15 @@
 			"heading": "Streets",
 			"eyebrow": "",
 			"railLabel": "Also in Streets",
-			"count": 24,
-			"skip": 7,
-			"topic": "Streets",
-			"limit": 3,
+			"count": 3,
 			"hideWhenEmpty": true,
 			"actionLabel": "More in Streets",
 			"actionLink": {
 				"type": "url",
 				"target": "https://example.com/articles/category/streets/"
-			}
+			},
+			"category": "streets",
+			"skipShown": true
 		},
 		"variants": {
 			"layout": "feature",

@@ -148,27 +148,18 @@
 		},
 		"count": {
 			"type": "number",
-			"label": "Entries to fetch",
+			"label": "Entries to show",
 			"default": 6,
 			"min": 1,
 			"max": 24,
-			"description": "How many entries to take from the collection, in its order (newest first unless you have put it in an order of your own). Include any entries you plan to skip.",
+			"description": "The most entries to show, in the collection’s order (newest first unless you have put it in an order of your own).",
 			"group": "Entries shown"
 		},
-		"skip": {
-			"type": "number",
-			"label": "Leave out the first",
-			"default": 0,
-			"min": 0,
-			"max": 23,
-			"description": "Skip entries you have already shown higher up the page. To show the next three after a lead group of seven, fetch ten and skip seven.",
-			"group": "Entries shown"
-		},
-		"topic": {
-			"type": "string",
-			"label": "Then only this topic",
-			"default": "",
-			"description": "After skipping, keep only entries filed first under this category, by its name (read up to any comma in it). For a topic's section under a lead group, leave Category empty and skip as many as the group shows: the section then holds that topic's stories the group leaves out, whichever story leads.",
+		"skipShown": {
+			"type": "boolean",
+			"label": "Leave out entries shown above",
+			"default": false,
+			"description": "Leave out the entries the lists above this one on the page already show, and fill the list with the next ones. A topic’s section under a lead group then holds that topic’s other stories, whichever story leads.",
 			"group": "Entries shown"
 		},
 		"limit": {
@@ -177,7 +168,7 @@
 			"default": 0,
 			"min": 0,
 			"max": 24,
-			"description": "Cap the list after skipping and excluding entries. Set to zero to show everything left.",
+			"description": "Cap the list after leaving out a second entry, for a list that asks for one more than it shows. Set to zero to show everything left.",
 			"group": "Entries shown"
 		},
 		"leaveOut": {
@@ -608,17 +599,11 @@
 					"kind": "element",
 					"id": "list",
 					"tag": "ul",
-					"unless": {
-						"$prop": "topic"
-					},
 					"children": [
 						{
 							"kind": "repeat",
 							"id": "md-items",
 							"list": "items",
-							"unless": {
-								"$prop": "skip"
-							},
 							"children": [
 								{
 									"kind": "element",
