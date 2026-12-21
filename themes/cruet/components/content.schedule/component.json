@@ -65,7 +65,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks. If you clear the heading, the days use this level, or Heading 2 when it is Heading 1.",
 			"group": "Text"
 		},
 		"lead": {

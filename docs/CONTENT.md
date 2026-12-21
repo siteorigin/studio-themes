@@ -218,7 +218,10 @@ component's manifest does not have.
 then uses every layout, pattern, variation and kit through Studio's operations, generating each result
 (`tests/content.test.ts`, each theme on its own content, with the checks in `tests/helpers/theme-checks.ts`; a theme
 with no content yet has nothing to fail). Whatever it makes must keep no placeholder, link to no missing page or section, and leave no
-button with a label and nowhere to go. Run the [affected checks](CREATION.md#choose-the-checks).
+button with a label and nowhere to go. A new site from a kit, with sample pictures and without, must also open with no
+error in Studio's Project health, and no warning about its headings or layout
+([`THEME_WARNINGS`](../shared/kit-health.ts)): one Heading 1 a page, no level skipped, no heading without words, and
+no box that collapses or falls out of its grid. The owner's own setup may still be waiting. Run the [affected checks](CREATION.md#choose-the-checks).
 Compare coverage using these commands.
 
 ```sh

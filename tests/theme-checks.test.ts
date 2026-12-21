@@ -18,7 +18,7 @@ import { FOUNDATION_PACK } from '@themes/index';
 import { loadedRelease } from './helpers/release';
 import { createStarterState } from '@catalogue/starters';
 import { generateProject } from '@generator/index';
-import { kitHealthProblems, kitStartErrors, kitStarts, NEW_SITE_NAME, newSiteHealth, releaseKitHealthProblems, withOnly } from '../shared/kit-health';
+import { kitHealthProblems, kitStartProblems, kitStarts, NEW_SITE_NAME, newSiteHealth, releaseKitHealthProblems, THEME_WARNINGS, withOnly } from '../shared/kit-health';
 import { descriptionProblems, formProblems, kitProblems, layoutProblems, patternProblems, sampleDefaultProblems, variationProblems } from './helpers/theme-checks';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
@@ -67,6 +67,33 @@ const healthKit = (id: string, description: string, home: (b: ContentBuilder) =>
     { header: (b) => [b.place('shell.header', { siteName: '{siteName}' })], footer: (b) => [b.place('shell.footer', { siteName: '{siteName}' })] }
   );
 
+/**
+ * A kit with no error and every warning that is the theme's to answer for (THEME_WARNINGS), each once: a home page with
+ * the faults of a heading outline and of a layout, and a page with no title. Its form is the owner's to connect.
+ */
+const misbuiltKit = siteKit(
+  {
+    id: 'misbuilt',
+    name: 'Misbuilt',
+    description: 'A site whose headings and layout are wrong as it opens.',
+    pages: [
+      kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
+        b.text('title', 'h1', 'Repairs and restoration'),
+        b.text('skipped', 'h3', 'What a repair costs'),
+        b.text('second-title', 'h1', 'Another title'),
+        b.text('no-words', 'h2', ''),
+        b.el('row', 'div', { styles: { base: { layout: 'row' } } }, [b.el('collapsing', 'div', { styles: { base: { containerType: 'inline-size' } } }, [b.text('squeezed', 'p', 'Words with no room.')])]),
+        b.el('clips', 'div', { styles: { base: { overflow: 'hidden' } } }, [b.el('stuck', 'div', { styles: { base: { position: 'sticky', top: '0' } } }, [b.text('stuck-words', 'p', 'Words that should stay in view.')])]),
+        b.el('loose', 'div', { styles: { base: { position: 'absolute', top: '0' } } }, [b.text('loose-words', 'p', 'Words placed against the page.')]),
+        b.el('two-columns', 'div', { styles: { base: { layout: 'grid', columns: 2 } } }, [b.el('three-wide', 'div', { styles: { base: { columnSpan: 3 } } }, [b.text('wide-words', 'p', 'Words wider than their grid.')])])
+      ]),
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/' }, (b) => [b.text('untitled', 'h2', 'Write to us')]),
+      kitPage({ key: 'quote', title: 'Quote', route: '/quote/' }, (b) => [b.place('contact.form', { headingLevel: 'h1', provider: 'endpoint', endpoint: '' })])
+    ]
+  },
+  { header: (b) => [b.place('shell.header', { siteName: '{siteName}' })], footer: (b) => [b.place('shell.footer', { siteName: '{siteName}' })] }
+);
+
 /** Foundation's components and tokens, under another ID, with content of its own that is broken in every kind. */
 function brokenTheme(): AuthoredPack {
   const { components, pageLayouts: _l, patterns: _p, siteKits: _k, styleVariations: _v, collectionLayouts: _c, media: _m, defaults: _d, switchFamily: _f, ...meta } = FOUNDATION_PACK;
@@ -96,11 +123,13 @@ function brokenTheme(): AuthoredPack {
       // A site that generates, with a binding Studio's Project health refuses: a page has no properties to show.
       // and a link to a section no page has, which only the whole of Project health (its section links) reports.
       healthKit('bad-binding', 'A heading bound to a property no page has.', (b) => [
+        b.text('title', 'h1', 'Repairs and restoration'),
         b.place('intro.page', { heading: { $prop: 'missingHeading' } }),
         b.el('onward', 'div', {}, [b.link('to-nowhere', { type: 'anchor', target: 'no-such-section' }, 'Read on', 'primary')])
       ]),
       // A clean site whose one finding is the owner's setup: a contact form that sends nowhere until they say where.
-      healthKit('setup-only', 'A contact form with no destination yet.', (b) => [b.place('contact.form', { headingLevel: 'h1', provider: 'endpoint', endpoint: '' })])
+      healthKit('setup-only', 'A contact form with no destination yet.', (b) => [b.place('contact.form', { headingLevel: 'h1', provider: 'endpoint', endpoint: '' })]),
+      misbuiltKit
     ]
   });
   return pack.define(components.map((d) => pack.adopt(broken(d))));
@@ -169,10 +198,29 @@ describe('a broken theme', () => {
     expect(kitHealthProblems(loaded, [{ id: 'bad-binding' }]).filter((p) => p.startsWith(run))).toEqual([section, binding]);
   });
 
+  it.each([true, false])('fails a kit whose new site starts with a warning about its headings or layout, sample pictures %s', (samples) => {
+    const run = `${BROKEN}: the misbuilt kit ${samples ? 'with' : 'without'} sample pictures: `;
+    const { problems, warnings } = newSiteHealth(createStarterState('misbuilt', NEW_SITE_NAME, samples, BROKEN));
+    // Each code on the list is one the pinned Studio gives, as a warning: a code it renames is found here.
+    expect(problems.map((d) => d.severity)).toEqual(problems.map(() => 'warning'));
+    expect(problems.map((d) => d.code).sort()).toEqual([...THEME_WARNINGS].sort());
+    // The form that sends nowhere yet is still the owner's.
+    expect(warnings.map((d) => d.code)).toContain('FORM_UNCONNECTED');
+    const lines = kitHealthProblems(loaded, [{ id: 'misbuilt' }]).filter((p) => p.startsWith(run));
+    expect(lines).toHaveLength(THEME_WARNINGS.size);
+    // The kit, the place and Studio's message.
+    expect(lines).toContainEqual(expect.stringMatching(new RegExp(`^${run}reports HEADING_LEVEL_SKIP \\(page /, #[\\w-]+\\): Home: “What a repair costs” is a Heading 3 right after a Heading 1`)));
+    expect(lines).toContainEqual(expect.stringMatching(new RegExp(`^${run}reports HEADING_MISSING_H1 \\(page /contact/[^)]*\\): Contact: no heading is a Heading 1`)));
+    expect(lines).toContainEqual(expect.stringMatching(new RegExp(`^${run}reports CONTAINER_COLLAPSE \\(page /, #`)));
+    // The tests' own check finds the same, on a site of its own with other element IDs.
+    const named = (found: string[]) => found.map((p) => p.replace(/\bn_\w+/g, 'n_'));
+    expect(named(kitProblems(loaded).filter((p) => p.startsWith(`${run}reports `)))).toEqual(named(lines));
+  });
+
   it.each([true, false])('passes a kit whose new site has only its owner’s setup to do, sample pictures %s', (samples) => {
     const s = createStarterState('setup-only', NEW_SITE_NAME, samples, BROKEN);
-    const { errors, warnings } = newSiteHealth(s);
-    expect(errors).toEqual([]);
+    const { problems, warnings } = newSiteHealth(s);
+    expect(problems).toEqual([]);
     expect(warnings.map((d) => d.code)).toContain('FORM_UNCONNECTED');
     expect(kitProblems(loaded).filter((p) => p.includes('the setup-only kit'))).toEqual([]);
     expect(kitHealthProblems(loaded, [{ id: 'setup-only' }])).toEqual([]);
@@ -183,6 +231,7 @@ describe('a broken theme', () => {
     for (const run of ['with', 'without']) {
       expectFaults(problems.filter((p) => p.startsWith(`${BROKEN}: the bad-binding kit ${run} `)), `${run} sample pictures: reports BINDING_SCOPE (page /, ${BROKEN}.intro.page #`, `${run} sample pictures: reports LINK_SECTION_MISSING (page /, #`);
       expectFaults(problems.filter((p) => p.startsWith(`${BROKEN}: the stranded kit ${run} `)), `${run} sample pictures: reports STYLE_STATE_PROPERTY (page /`);
+      expectFaults(problems.filter((p) => p.startsWith(`${BROKEN}: the misbuilt kit ${run} `)), ...[...THEME_WARNINGS].map((code) => `${run} sample pictures: reports ${code} (page /`));
     }
     expect(problems.filter((p) => p.includes('setup-only'))).toEqual([]);
     expect(listThemes()).toEqual([loaded]);
@@ -214,7 +263,7 @@ describe('a broken theme', () => {
       expect(kitHealthProblems(loaded, [{ id: 'setup-only' }])).toEqual([]);
       expect(listThemes()).toEqual([other, loaded]);
       // Beside the others, as the themes are registered.
-      expectFaults(kitStartErrors(loaded, [{ id: 'bad-binding' }]), 'reports BINDING_SCOPE', 'reports LINK_SECTION_MISSING');
+      expectFaults(kitStartProblems(loaded, [{ id: 'bad-binding' }]), 'reports BINDING_SCOPE', 'reports LINK_SECTION_MISSING');
       expect(listThemes()).toEqual([other, loaded]);
     } finally {
       registerPacks([loaded]);

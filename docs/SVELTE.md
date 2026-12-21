@@ -66,7 +66,12 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
   section's Markdown copy reads"): a tree of `element`, `text`, `rich`, `link` and `repeat` nodes holding the words
   the markup shows, in its order, inside the elements that make them headings, lists, quotes and links, each with the
   `when`/`unless` that decides whether it shows. Give an element the ID of the part the markup styles on it. Leave out
-  styles, pictures, icons, controls and decoration. Studio's `tests/unit/shipped-outlines.test.ts` holds the
+  styles, pictures, icons, controls and decoration. Studio reads an item title marked `itemHeading` one level below the
+  section's Heading level even when the section's heading is empty. Where the markup then draws it at that level, say
+  both: the `itemHeading` node `when` the heading is set, and one `unless` it is with `tag: {"$prop": "headingLevel"}`
+  (Rondo's [`features.grid`](../themes/rondo/components/features.grid/component.json)). Project health reads the
+  page's heading levels from here, and [the kit check](../shared/kit-health.ts) fails on a level it finds skipped
+  ([Studio gaps](studio-gaps.md)). Studio's `tests/unit/shipped-outlines.test.ts` holds the
   outlines of every release committed to it to its markup (every `data-so-text` in order, inside the same parts), so a
   section with words and no outline needs a reason listed there. Only Foundation and its fixture are committed there:
   for every theme, `npm run outlines -- --theme <theme> --component <componentId>` renders each case of the section

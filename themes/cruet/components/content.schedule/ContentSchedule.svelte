@@ -78,10 +78,13 @@
 	const longHeading = $derived(typeof heading === 'string' && heading.trim().length > 40);
 	/** A title of a word or three (Find us) can be set as large as a poster's. */
 	const briefHeading = $derived(typeof heading === 'string' && heading.trim().length <= 14);
-	/** Each day's heading sits one level below the section's (Heading 6 at most), or at its level when it has none, so the outline skips none. */
+	/**
+	 * Each day's heading sits one level below the section's (Heading 6 at most), or at its level when it has none, never
+	 * above Heading 2, so the outline skips none and no day is a second page title.
+	 */
 	const dayHeading = $derived.by(() => {
 		const level = Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2);
-		return `h${has(heading) ? Math.min(level + 1, 6) : level}`;
+		return `h${has(heading) ? Math.min(level + 1, 6) : Math.max(level, 2)}`;
 	});
 	/** A value's words, a number a collection's field gives among them. */
 	const words = (value) => (typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '');

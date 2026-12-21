@@ -199,8 +199,9 @@ export function variationProblems(pack: ThemePack, variations: readonly StyleVar
  * it (shared/kit-health.ts, `withOnly`), with and without sample pictures:
  * its pages in order, nothing left behind, no pictures without samples and with them every one it or the layouts it
  * names (`layouts`) shows, every menu page in the header's menu, and a site that generates. Nor does the new site
- * start with an error in Studio's Project health (shared/kit-health.ts), so its owner has nothing to repair before
- * the first edit; its warnings (a form that sends nowhere yet, sample text) are the owner's setup, and pass.
+ * start with an error in Studio's Project health, or a warning about its headings or layout (shared/kit-health.ts,
+ * `THEME_WARNINGS`), so its owner has nothing to repair before the first edit; its other warnings (a form that sends
+ * nowhere yet, sample text) are the owner's setup, and pass.
  */
 export function kitProblems(pack: ThemePack, kits: readonly SiteKit[] = pack.siteKits ?? [], layouts: readonly PageLayout[] = pack.pageLayouts ?? []): string[] {
   const themeId = pack.id;
@@ -215,7 +216,7 @@ export function kitProblems(pack: ThemePack, kits: readonly SiteKit[] = pack.sit
       const titles = s.site.pageOrder.map((id) => s.pages[id].title);
       if (!isDeepStrictEqual(titles, kit.pages.map((p) => p.title))) out.push(`titles its pages ${titles.join(', ')}`);
       out.push(...leftovers(s));
-      for (const d of newSiteHealth(s).errors) out.push(`reports ${describeDiagnostic(s, d)}`);
+      for (const d of newSiteHealth(s).problems) out.push(`reports ${describeDiagnostic(s, d)}`);
       if (!samples && Object.keys(s.assets.assets).length) out.push(`has pictures: ${Object.keys(s.assets.assets).join(', ')}`);
       // With them, every sample picture it shows is in the site's library.
       const named = layouts.filter((l) => kit.pages.some((p) => p.layout === l.id));

@@ -137,11 +137,11 @@ already has, and say when to choose it:
   as **Book the first visit**, linked to Contact.
 
 Write the help where Studio shows it. Read from the source of the pinned Studio
-([`d6683c386`](https://github.com/siteorigin/studio/commit/d6683c3866f420a073e36719e361e7354dc57ea5)):
+([`135299bf2`](https://github.com/siteorigin/studio/commit/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a)):
 
 | Where the help is written | What the owner sees |
 | --- | --- |
-| `description` of a text, single-choice, link or switch property | An info button beside the field's label ([`scalar-field.tsx`](https://github.com/siteorigin/studio/blob/d6683c3866f420a073e36719e361e7354dc57ea5/src/renderer/src/panels/prop-editors/scalar-field.tsx#L170-L171)). Foundation's **Picture layout** already says “Choose Original proportions for a picture that must stay whole.” Its options show their labels alone, so the advice goes in the field's own description. A multiple-choice field shows its description under the choices |
+| `description` of a text, single-choice, link or switch property | An info button beside the field's label ([`scalar-field.tsx`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/renderer/src/panels/prop-editors/scalar-field.tsx#L174-L175)). Foundation's **Picture layout** already says “Choose Original proportions for a picture that must stay whole.” Its options show their labels alone, so the advice goes in the field's own description. A multiple-choice field shows its description under the choices |
 | `description` of an image property, or of a collection's image field | Not on the image card, in the Inspector or the entry editor: the card gets the label alone. Only developer mode's **View source → Properties** shows a component's, and **Collection settings** a field's (as **Hint (optional)**). Write it anyway, and put the same advice in a visible choice and the handover. See [Studio gaps](studio-gaps.md#boundaries-that-still-matter) |
 | A plain `b.image` element | No help text. Its `name` labels the layer in Layers and the Inspector, so name what it is for: “Before”, “After”, “The wall above” |
 | The handover | The route, the layer names and what to do with unrelated photos |

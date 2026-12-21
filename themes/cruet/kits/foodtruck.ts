@@ -111,7 +111,8 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
             { label: 'Paying', text: 'Card or cash at the hatch', link: { type: 'none', target: '' } }
           ]
         }, { layout: 'poster' }),
-        b.place('pricing.menu', { eyebrow: '', heading: '', lead: '', showNav: false, items: MENU, note: MENU_NOTE }, { variant: { layout: 'board' } }),
+        // With no heading of its own, the courses sit next below the page’s title, which is where Studio reads them at Heading 1.
+        b.place('pricing.menu', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', showNav: false, items: MENU, note: MENU_NOTE }, { variant: { layout: 'board' } }),
         // A text link: the header's action already goes to the week, so the page keeps one filled action.
         b.place('cta.banner', { eyebrow: '', heading: 'What’s on at your stop?', lead: 'Look for the lunch tray, the supper for two and the market breakfast.', primaryLabel: '', secondaryLabel: 'See the specials', secondaryLink: collectionLink('specials') }, { variant: { layout: 'band' } })
       ]),

@@ -96,7 +96,7 @@ export function installedStudioPaths(platform: NodeJS.Platform, env: Record<stri
 
 /**
  * Studio to start: the one `given` (`--studio`) or SITEORIGIN_STUDIO names, which must be a Studio; else a
- * checkout named `studio` beside this repository (Studio finds this one beside it as `builder-themes`); else the
+ * checkout named `studio` beside this repository (Studio finds this one beside it as `studio-themes`); else the
  * installed app. `from` says which, for the command to report. Throws when a path named is not a Studio; null when
  * none is named and none is found.
  */
