@@ -431,11 +431,18 @@
 			margin-block: calc(-1 * var(--so-space-2xl)) var(--so-space-xl);
 			margin-inline-start: var(--hero-edge);
 		}
-		/* Facts, such as how to look after what is shown, have no width of their own: they keep to the copy's column, on
-		   the same ground, under the copy. */
+		/* Facts, such as how to look after what is shown, have no width of their own: they keep to the copy's column, under
+		   the copy. They bring the section's ground with them, from the band's edge to its foot, so they read on any
+		   photograph, and with the fade behind the copy turned off. */
 		.hero__products:where(.hero--layout-stage *):where(:has(> :global(.facts), > :global([data-so-node]) > :global(.facts))) {
+			box-sizing: content-box;
 			width: min(44%, 40rem);
-			padding-inline: 0;
+			max-width: none;
+			margin-block: calc(var(--so-space-lg) - var(--so-space-2xl)) 0;
+			margin-inline-start: 0;
+			padding-block: var(--so-space-lg);
+			padding-inline: var(--hero-edge) var(--so-space-lg);
+			background: var(--hero-ground);
 		}
 	}
 
@@ -556,6 +563,9 @@
 		.hero__products:where(.hero--layout-stage *) {
 			grid-column: 1 / -1;
 			margin-block: 0 var(--so-space-2xl);
+		}
+		.hero__products:where(.hero--layout-stage *):where(:has(> :global(.facts), > :global([data-so-node]) > :global(.facts))) {
+			margin-block: 0;
 		}
 		.hero__inner:where(.hero--layout-bays *) {
 			grid-template-columns: minmax(0, 1fr);

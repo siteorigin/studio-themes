@@ -707,5 +707,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "43de98eaf8f86a8a7951632e30f115de22a8d12a24709f3f60568111a918f854",
+		"refused": "hides its heading too once every photograph is cleared, even with the slides kept, which a design of your own can’t reproduce."
 	}
 }

@@ -1,7 +1,7 @@
 /**
- * What Barrow's search and product grid draw, rendered on the server with the site's runtime stood in for: the result
- * cards' place in the heading outline, a shop window with nothing to read, and a shelf's campaign picture staying with
- * its own product when the owner changes the order.
+ * What Barrow's search, product facts and product grid draw, rendered on the server with the site's runtime stood in for: the result
+ * cards' place in the heading outline, a shop window or a sheet of facts with nothing to read, and a shelf's campaign
+ * picture staying with its own product when the owner changes the order.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -76,6 +76,21 @@ describe("Barrow's search results", () => {
     expect(await draw('shop.search', { heading: '', headingLevel: 'h2' })).toMatch(/<h2[^>]*>(<!--[^>]*-->)*Lambswool scarf/);
     // A cleared page title does not make every result a page title.
     expect(await draw('shop.search', { heading: '', headingLevel: 'h1' })).toMatch(/<h2[^>]*>(<!--[^>]*-->)*Lambswool scarf/);
+  });
+});
+
+describe("Barrow's product facts", () => {
+  const cleared = { heading: '', items: [{ id: 'wash', label: '', value: '' }] };
+
+  it('draw nothing once their heading and rows are cleared, so an opening that holds them closes up', async () => {
+    expect((await draw('block.facts', cleared)).replace(/<!--[^>]*-->/g, '').trim()).toBe('');
+    // Either one still stands on its own.
+    expect(await draw('block.facts', { ...cleared, heading: 'Caring for twill' })).toMatch(/<h3[^>]*>(<!--[^>]*-->)*Caring for twill/);
+    expect(await draw('block.facts', { ...cleared, items: [{ id: 'wash', label: 'Wash', value: 'Cool' }] })).toMatch(/Wash[\s\S]*Cool/);
+  });
+
+  it('stay in Edit, to be filled in again', async () => {
+    expect(await draw('block.facts', { ...cleared, so_editing: true })).toMatch(/<div class="facts /);
   });
 });
 

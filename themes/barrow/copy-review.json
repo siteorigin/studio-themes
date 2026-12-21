@@ -1,4 +1,11 @@
 {
+	"block.facts": {
+		"source": "06a88fabd01924d1580c637ab93e679b229933c1dc5b1c7281a8828398ca4c16",
+		"reviewed": {
+			"items.label": "The words are the row’s label. Whether there are any only decides if the row shows, and if any row does, the list and the sheet around it.",
+			"items.value": "The words are the row’s value, or its link’s text; the link itself is a field of its own. Whether there are any only decides if a dash stands in for them, or, with Hide missing on, if the row shows."
+		}
+	},
 	"block.signup": {
 		"source": "e366ab40a67a7c5212c41a40635927c2f8eb100cabb6cae1948808c38ad76433",
 		"reviewed": {

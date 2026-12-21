@@ -17,6 +17,7 @@ import { PACK_SIGNATURE, TRUSTED_PACK_KEYS, checkPackSignature, signPackManifest
 import { installPackFile } from '@builder/main/packs/install-file';
 import { loadPackDir } from '@builder/main/packs/loader';
 import { zipEntries } from '@builder/main/zip';
+import { rebuildReviewStops } from '@builder-scripts/packs/rebuild-reviews';
 import { placementProblems, stopsSigning, type Attestations } from './static-html';
 import { copyReport, copyReviewProblems, type CopyReview } from './copy-check';
 
@@ -142,9 +143,10 @@ export async function installed(file: string, key: Pick<SigningKey, 'keyId' | 'p
 /**
  * Each built pass's `pack.json` (`dir` is a release folder; `digest` is its manifest's SHA-256 as it was built), read
  * once and checked before any is signed: a release changed since it was built, one whose static-HTML attestations
- * are not the reviewed baseline (stopsSigning), or one whose components declare as copy what their Svelte does not
+ * are not the reviewed baseline (stopsSigning), one whose components declare as copy what their Svelte does not
  * show only as copy, unless `copy` (the theme's themes/<id>/copy-review.json) records it as read in that source
- * (copyReviewProblems), is never signed at all. Returns the bytes to sign, in order.
+ * (copyReviewProblems), or one with a section whose Make it my own review no longer holds (Studio's own
+ * `npm run pack:sopack` refuses it too), is never signed at all. Returns the bytes to sign, in order.
  */
 export async function checkedManifests(passes: readonly { dir: string; digest: string }[], attestations: Attestations, copy: CopyReview): Promise<Buffer[]> {
   const out: Buffer[] = [];
@@ -156,6 +158,8 @@ export async function checkedManifests(passes: readonly { dir: string; digest: s
     if (stop) throw new Error(`pass ${i + 1}: ${stop}`);
     const unread = copyReviewProblems(copyReport(parsed.id, parsed.components, copy));
     if (unread.length) throw new Error(`pass ${i + 1}: its copy fields are not what its components show as copy:\n    ${unread.join('\n    ')}`);
+    const reviews = rebuildReviewStops(parsed);
+    if (reviews.length) throw new Error(`pass ${i + 1}: its Make it my own reviews do not hold:\n    ${reviews.join('\n    ')}`);
     out.push(manifest);
   }
   return out;

@@ -661,5 +661,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "a437abdd5b5fa7b93584d54e664eb922e5a53a139db6fe12366371bcb770d781",
+		"refused": "searches the site, marks the words it found and keeps the search in the page’s address, which a design of your own can’t do."
 	}
 }

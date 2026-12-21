@@ -1035,5 +1035,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "752af8d75f38c2fa01b1c7659d789522eec8ab87405de1dba1243a855a762eb3",
+		"refused": "sets its columns by how many plans show and lines plans without a picture up with the rest, which a design of your own can’t reproduce."
 	}
 }

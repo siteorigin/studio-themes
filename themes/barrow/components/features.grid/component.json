@@ -993,5 +993,9 @@
 	},
 	"clippedPictures": [
 		"cardImage"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "5c6c129ea7bc873554e910d61db3d520becdc745269dff11a79b965824141632",
+		"refused": "chooses how to show its photographs from their shapes and numbers the cards that show, which a design of your own can’t reproduce."
+	}
 }

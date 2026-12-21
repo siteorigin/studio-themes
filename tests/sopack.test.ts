@@ -195,6 +195,30 @@ describe('a signed release', () => {
     );
   });
 
+  it('is not signed with a section that changed since it was read for Make it my own', async () => {
+    const dir = join(temp('so-sopack-'), theme.id);
+    await stageRelease(theme, process.cwd(), dir, undefined, attestations.declared);
+    // Each pass's own signed bytes are what is read, whatever the checkout declares. Declared copy is checked first and
+    // is not this test's: the pass declares none.
+    const pass = (implementation?: string) => {
+      const own = temp('so-sopack-review-');
+      const manifest = JSON.parse(readFileSync(join(dir, PACK_MANIFEST), 'utf8')) as { components: Array<{ componentId: string; copyFields?: string[]; rebuildReview?: { implementation: string } }> };
+      for (const c of manifest.components) {
+        delete c.copyFields;
+        delete c.rebuildReview;
+        if (implementation && c.componentId === 'content.text') c.rebuildReview = { implementation };
+      }
+      const bytes = Buffer.from(JSON.stringify(manifest));
+      writeFileSync(join(own, PACK_MANIFEST), bytes);
+      return [{ dir: own, digest: createHash('sha256').update(bytes).digest('hex') }];
+    };
+    await expect(checkedManifests(pass(), attestations, {})).resolves.toBeDefined();
+    const refused = await checkedManifests(pass('0'.repeat(64)), attestations, {}).then(() => '', (e: Error) => e.message);
+    expect(refused).toMatch(/^pass 1: its Make it my own reviews do not hold:\n {4}foundation's content\.text changed since its rebuildReview: read it again, then declare [0-9a-f]{64}\./);
+    // Declared as the refusal says, it holds.
+    await expect(checkedManifests(pass(/declare ([0-9a-f]{64})/.exec(refused)![1]), attestations, {})).resolves.toBeDefined();
+  });
+
   it('names what differs between two builds that are not the same bytes', async () => {
     const a = await build();
     const b = await build();

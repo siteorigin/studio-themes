@@ -1213,5 +1213,163 @@
 				}
 			]
 		}
+	},
+	"stage-note-no-fade": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Twill with a real weight to it",
+			"headingLevel": "h2",
+			"lead": "The field overshirt, against our heavyweight tee.",
+			"primaryLabel": "See the field overshirt",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/products/field-overshirt"
+			},
+			"secondaryLabel": "",
+			"image": {
+				"assetId": "@media:alder-weight",
+				"alt": "A wooden pole hung from a rope at its middle, tipped low by an olive field overshirt at one end and high with a white T-shirt at the other"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "stage",
+			"height": "story"
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "Caring for twill",
+						"items": [
+							{
+								"id": "wash",
+								"label": "Wash",
+								"value": "Cool, with similar colours"
+							},
+							{
+								"id": "dry",
+								"label": "Dry",
+								"value": "Flat, or tumble on low"
+							},
+							{
+								"id": "iron",
+								"label": "Iron",
+								"value": "While damp, for a crisp finish"
+							}
+						]
+					}
+				}
+			]
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"var:stageInset": 0,
+					"var:stageFade": 0
+				}
+			}
+		}
+	},
+	"stage-note-cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Twill with a real weight to it",
+			"headingLevel": "h2",
+			"lead": "The field overshirt, against our heavyweight tee.",
+			"primaryLabel": "See the field overshirt",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/products/field-overshirt"
+			},
+			"secondaryLabel": "",
+			"image": {
+				"assetId": "@media:alder-weight",
+				"alt": "A wooden pole hung from a rope at its middle, tipped low by an olive field overshirt at one end and high with a white T-shirt at the other"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "stage",
+			"height": "story"
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "",
+						"items": []
+					}
+				}
+			]
+		}
+	},
+	"wall-note-cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Twill with a real weight to it",
+			"headingLevel": "h2",
+			"lead": "The field overshirt, against our heavyweight tee.",
+			"primaryLabel": "See the field overshirt",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/products/field-overshirt"
+			},
+			"secondaryLabel": "",
+			"image": {
+				"assetId": "@media:alder-weight",
+				"alt": "A wooden pole hung from a rope at its middle, tipped low by an olive field overshirt at one end and high with a white T-shirt at the other"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "wall"
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "",
+						"items": []
+					}
+				}
+			]
+		}
+	},
+	"beside-note-cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Twill with a real weight to it",
+			"headingLevel": "h2",
+			"lead": "The field overshirt, against our heavyweight tee.",
+			"primaryLabel": "See the field overshirt",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/products/field-overshirt"
+			},
+			"secondaryLabel": "",
+			"image": {
+				"assetId": "@media:alder-weight",
+				"alt": "A wooden pole hung from a rope at its middle, tipped low by an olive field overshirt at one end and high with a white T-shirt at the other"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "",
+						"items": []
+					}
+				}
+			]
+		}
 	}
 }

@@ -702,5 +702,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "3be48aa8f5c160a5cab8e4848a2fae7b9e85be2be52bc2ccb065b653aaba12c7",
+		"refused": "shows breadcrumbs that follow where each page sits in the site, which a design of your own can’t reproduce."
 	}
 }

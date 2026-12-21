@@ -1042,5 +1042,9 @@
 	"fullListingOnly": true,
 	"clippedPictures": [
 		"picture"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "545a3ff8c46f121d100f8c1f39b65ccb15b4cb98aab93b0fc37aa28a31991e9f",
+		"refused": "builds its table from the plans and features and can show only their differences, which a design of your own can’t reproduce."
+	}
 }

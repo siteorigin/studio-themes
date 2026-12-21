@@ -11,6 +11,7 @@
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -23,32 +24,36 @@
 	const filled = $derived(items.some(visible));
 </script>
 
-<div class={['facts', `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, variant_finish === 'plain' && 'facts--plain', !filled && 'facts--empty', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	{#if has(heading)}
-		<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
-	{/if}
-	{#if filled}
-		<!-- A part only as a grid: the other layouts have one column, with no gap between columns to set. -->
-		<dl class={['facts__list', variant_layout === 'grid' && so_o?.list]}>
-			{#each items as item (item.id)}
-				{#if visible(item)}
-					<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
-						<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-						<dd class="facts__value-cell">
-							{#if !has(item.value)}
-								<span class="facts__empty">—</span>
-							{:else if has(item.link)}
-								<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" class={['facts__value-link', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</SoLink>
-							{:else}
-								<span data-so-text={so_text?.('items.value', item.id)} class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
-							{/if}
-						</dd>
-					</div>
-				{/if}
-			{/each}
-		</dl>
-	{/if}
-</div>
+<!-- An owner can clear the heading and every row. Published, nothing is left, so a section that lays itself out
+     around its details (an opening's Products area) closes up; in Edit the sheet stays, to be filled in again. -->
+{#if filled || has(heading) || so_editing}
+	<div class={['facts', `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, variant_finish === 'plain' && 'facts--plain', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+		{#if has(heading)}
+			<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
+		{/if}
+		{#if filled}
+			<!-- A part only as a grid: the other layouts have one column, with no gap between columns to set. -->
+			<dl class={['facts__list', variant_layout === 'grid' && so_o?.list]}>
+				{#each items as item (item.id)}
+					{#if visible(item)}
+						<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
+							<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+							<dd class="facts__value-cell">
+								{#if !has(item.value)}
+									<span class="facts__empty">—</span>
+								{:else if has(item.link)}
+									<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" class={['facts__value-link', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</SoLink>
+								{:else}
+									<span data-so-text={so_text?.('items.value', item.id)} class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
+								{/if}
+							</dd>
+						</div>
+					{/if}
+				{/each}
+			</dl>
+		{/if}
+	</div>
+{/if}
 
 <style>
 	.facts {
@@ -73,9 +78,6 @@
 	.facts:where(.facts--tone-inverse) {
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
-	}
-	:global(:where(html:not([data-so-editing]))) .facts:where(.facts--empty:not(:has(.facts__heading))) {
-		display: none;
 	}
 	.facts__heading {
 		font-family: var(--so-text-eyebrow-family);

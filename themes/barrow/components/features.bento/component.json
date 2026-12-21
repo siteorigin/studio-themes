@@ -746,5 +746,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "f4bb7b4ca2f60f1219f1c1e7ce7b2d069eb780c495a086990e83055aad27ad93",
+		"refused": "sizes its cards by their order and how many show, which a design of your own can’t reproduce."
 	}
 }

@@ -605,5 +605,9 @@
 				"items.link"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "e7b7038f4cc355ace9b548824c75e66bda3e736688e34568a07f7c8d8837b641",
+		"refused": "groups its sessions under a heading for each day and links to those days, which a design of your own can’t reproduce."
 	}
 }

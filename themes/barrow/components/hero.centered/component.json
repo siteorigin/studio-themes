@@ -597,5 +597,8 @@
 				"slot": "products"
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "80bfed90194cdd180d0775f53f4b6a8fc431db000e58424821464dce228e349f"
 	}
 }

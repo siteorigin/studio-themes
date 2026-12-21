@@ -948,5 +948,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "5ccad61ffdca56a35044f826724c0711b7b16bb55af01cc63d8787c886314c69",
+		"refused": "arranges its quotes by how many show and which are featured, which a design of your own can’t reproduce."
 	}
 }
