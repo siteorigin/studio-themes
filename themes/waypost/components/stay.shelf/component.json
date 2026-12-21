@@ -132,46 +132,53 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "words",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "action",
-							"link": {
-								"$prop": "actionLink"
-							},
-							"label": {
-								"$prop": "actionLabel"
-							},
-							"appearance": "primary",
-							"when": {
-								"$prop": "actionLabel"
-							}
+							"kind": "element",
+							"id": "words",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
 						}
 					]
 				}

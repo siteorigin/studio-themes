@@ -38,8 +38,8 @@ export const pictureList = (label: string) => ({
 });
 
 /**
- * Floorplans: a list of pictures whose rows also carry the area each drawing shows and the reference enlarged details
- * name it by. Every kit's plans have both, so either layout that shows plans reads any kit's. A detail finds its drawing by that reference, never by its place in the list,
+ * Floorplans: a list of pictures whose rows also carry the area each drawing shows, a file of its own to download where
+ * the owner has one, and the reference enlarged details name it by. Every kit's plans have both, so either layout that shows plans reads any kit's. A detail finds its drawing by that reference, never by its place in the list,
  * so moving or removing a plan leaves every other plan's details where they were.
  */
 export const planList = (label: string) => {
@@ -51,7 +51,9 @@ export const planList = (label: string) => {
       ...list.fields,
       caption: text('Name', { description: 'The plan’s name, such as Ground floor.' }),
       area: text('Floor area', { maxLength: 44, description: 'The area this drawing shows, with its units, such as 82 m². Leave empty when the plan has no area of its own.' }),
-      reference: text('Reference', { maxLength: 24, description: 'A short name for this drawing that its enlarged details give, such as A or Ground. Keep it when you move the plan or change its picture; give a new drawing a reference of its own. Only a page with enlarged details uses it.' })
+      reference: text('Reference', { maxLength: 24, description: 'A short name for this drawing that its enlarged details give, such as A or Ground. Keep it when you move the plan or change its picture; give a new drawing a reference of its own. Only a page with enlarged details uses it.' }),
+      download: { type: 'link', label: 'File to download', default: { type: 'none', target: '' }, description: 'A separate file for this plan, such as a PDF. With no file, the link saves the plan’s own picture.' },
+      downloadLabel: text('Download label', { maxLength: 96, description: 'The words for this file, such as Download ground floor (PDF). Leave empty to use the page’s download words.' })
     }
   };
 };

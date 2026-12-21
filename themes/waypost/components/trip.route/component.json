@@ -199,6 +199,13 @@
 					"label": "What happens",
 					"default": "",
 					"multiline": true
+				},
+				"mapNumber": {
+					"type": "string",
+					"label": "Number on the map",
+					"default": "",
+					"maxLength": 3,
+					"description": "The number or letter the map gives this stop, so the two still match when stops are moved or removed. Leave it empty to number stops by their place in the list. Shown beside a map, and in the Numbered layout."
 				}
 			},
 			"default": [
@@ -488,142 +495,182 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "intro",
+					"id": "field",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
-						},
-						{
 							"kind": "element",
-							"id": "brief",
-							"tag": "p",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "text",
-									"id": "md-length",
-									"tag": "span",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
 									"text": {
-										"$prop": "length"
+										"$prop": "heading"
 									},
 									"when": {
-										"$prop": "length"
+										"$prop": "heading"
 									}
 								},
 								{
 									"kind": "text",
-									"id": "md-pace",
-									"tag": "span",
+									"id": "lead",
+									"tag": "p",
 									"text": {
-										"$prop": "pace"
+										"$prop": "lead"
 									},
 									"when": {
-										"$prop": "pace"
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "brief",
+									"tag": "p",
+									"when": {
+										"$prop": "showBrief"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-length",
+											"tag": "span",
+											"text": {
+												"$prop": "length"
+											},
+											"when": {
+												"$prop": "length"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-pace",
+											"tag": "span",
+											"text": {
+												"$prop": "pace"
+											},
+											"when": {
+												"$prop": "pace"
+											}
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "credit",
+									"tag": "p",
+									"text": {
+										"$prop": "imageCaption"
+									},
+									"when": {
+										"$prop": "image"
 									}
 								}
 							]
 						},
 						{
-							"kind": "text",
-							"id": "credit",
-							"tag": "p",
-							"text": {
-								"$prop": "imageCaption"
-							},
-							"when": {
-								"$prop": "image"
-							}
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "md-stops",
-					"tag": "ol",
-					"children": [
-						{
-							"kind": "repeat",
-							"id": "md-itinerary",
-							"list": "itinerary",
+							"kind": "element",
+							"id": "md-stops",
+							"tag": "ol",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-stop",
-									"tag": "li",
-									"when": {
-										"$item": "title"
-									},
+									"kind": "repeat",
+									"id": "md-itinerary",
+									"list": "itinerary",
 									"children": [
 										{
-											"kind": "text",
-											"id": "time",
-											"tag": "p",
-											"text": {
-												"$item": "time"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "title",
-											"tag": "h3",
-											"text": {
+											"kind": "element",
+											"id": "md-stop",
+											"tag": "li",
+											"when": {
 												"$item": "title"
 											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "place",
-											"tag": "p",
-											"text": {
-												"$item": "place"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "text",
-											"text": {
-												"$item": "text"
-											},
-											"tag": "p"
+											"children": [
+												{
+													"kind": "element",
+													"id": "words",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "time",
+															"tag": "p",
+															"text": {
+																"$item": "time"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "title",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-title",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-title-alone",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "text",
+															"id": "place",
+															"tag": "p",
+															"text": {
+																"$item": "place"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "text",
+															"tag": "p",
+															"text": {
+																"$item": "text"
+															}
+														}
+													]
+												}
+											]
 										}
 									]
 								}
 							]
+						},
+						{
+							"kind": "text",
+							"id": "timing",
+							"tag": "p",
+							"text": {
+								"$prop": "timing"
+							},
+							"when": {
+								"$prop": "itinerary"
+							}
 						}
 					]
-				},
-				{
-					"kind": "text",
-					"id": "timing",
-					"tag": "p",
-					"text": {
-						"$prop": "timing"
-					},
-					"when": {
-						"$prop": "itinerary"
-					}
 				},
 				{
 					"kind": "element",
@@ -632,7 +679,7 @@
 					"children": [
 						{
 							"kind": "element",
-							"id": "md-facts-list",
+							"id": "facts",
 							"tag": "dl",
 							"children": [
 								{
@@ -644,28 +691,35 @@
 											"kind": "element",
 											"id": "md-fact",
 											"tag": "div",
+											"when": {
+												"$item": "label"
+											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "label",
-													"tag": "dt",
-													"text": {
-														"$item": "label"
-													},
-													"when": {
-														"$item": "label"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "value",
-													"tag": "dd",
-													"text": {
-														"$item": "value"
-													},
+													"kind": "element",
+													"id": "md-fact-pair",
+													"tag": "div",
 													"when": {
 														"$item": "value"
-													}
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "label",
+															"tag": "dt",
+															"text": {
+																"$item": "label"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "value",
+															"tag": "dd",
+															"text": {
+																"$item": "value"
+															}
+														}
+													]
 												}
 											]
 										}
@@ -740,15 +794,25 @@
 									}
 								},
 								{
-									"kind": "text",
-									"id": "note",
-									"tag": "p",
-									"text": {
-										"$prop": "note"
-									},
+									"kind": "element",
+									"id": "md-note",
+									"tag": "div",
 									"when": {
-										"$prop": "actionLabel"
-									}
+										"$prop": "actionLink"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "note",
+											"tag": "p",
+											"text": {
+												"$prop": "note"
+											},
+											"when": {
+												"$prop": "actionLabel"
+											}
+										}
+									]
 								}
 							]
 						}
@@ -768,15 +832,26 @@
 									"kind": "element",
 									"id": "md-item",
 									"tag": "li",
+									"when": {
+										"$item": "title"
+									},
 									"children": [
+										{
+											"kind": "text",
+											"id": "group",
+											"tag": "p",
+											"text": {
+												"$item": "group"
+											},
+											"when": {
+												"$item": "group"
+											}
+										},
 										{
 											"kind": "text",
 											"id": "itemTitle",
 											"tag": "p",
 											"text": {
-												"$item": "title"
-											},
-											"when": {
 												"$item": "title"
 											}
 										},
@@ -805,20 +880,27 @@
 					}
 				},
 				{
-					"kind": "repeat",
-					"id": "md-images",
-					"list": "images",
+					"kind": "element",
+					"id": "gallery",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "caption",
-							"tag": "figcaption",
-							"text": {
-								"$item": "caption"
-							},
-							"when": {
-								"$item": "image"
-							}
+							"kind": "repeat",
+							"id": "md-images",
+							"list": "images",
+							"children": [
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "figcaption",
+									"text": {
+										"$item": "caption"
+									},
+									"when": {
+										"$item": "image"
+									}
+								}
+							]
 						}
 					]
 				}

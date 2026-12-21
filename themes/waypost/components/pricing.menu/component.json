@@ -556,148 +556,183 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-list",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "group",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "item",
-									"tag": "li",
-									"when": {
-										"$item": "name"
-									},
+									"id": "md-list",
+									"tag": "ul",
 									"children": [
 										{
-											"kind": "text",
-											"id": "md-category",
-											"tag": "p",
-											"text": {
-												"$item": "category"
-											},
-											"when": {
-												"$item": "category"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-name",
-											"tag": "p",
-											"text": {
-												"$item": "name"
-											},
-											"when": {
-												"$item": "name"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-price",
-											"tag": "p",
-											"text": {
-												"$item": "price"
-											},
-											"when": {
-												"$item": "price"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-priceNote",
-											"tag": "p",
-											"text": {
-												"$item": "priceNote"
-											},
-											"when": {
-												"$item": "priceNote"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-description",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											},
-											"when": {
-												"$item": "description"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-tags",
-											"tag": "p",
-											"text": {
-												"$item": "tags"
-											},
-											"when": {
-												"$item": "tags"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "item",
+													"tag": "li",
+													"when": {
+														"$item": "name"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "category",
+															"tag": "p",
+															"text": {
+																"$item": "category"
+															},
+															"when": {
+																"$item": "category"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "name",
+															"tag": "p",
+															"text": {
+																"$item": "name"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-amount",
+															"tag": "div",
+															"when": {
+																"$item": "price"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "price",
+																	"tag": "p",
+																	"text": {
+																		"$item": "price"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "basis",
+																	"tag": "p",
+																	"text": {
+																		"$item": "priceNote"
+																	},
+																	"when": {
+																		"$item": "priceNote"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "text",
+															"id": "description",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															},
+															"when": {
+																"$item": "description"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "labels",
+															"tag": "p",
+															"text": {
+																"$item": "tags"
+															},
+															"when": {
+																"$item": "tags"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "action",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "linkLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "linkLabel"
+															}
+														}
+													]
+												}
+											]
 										}
 									]
 								}
 							]
+						},
+						{
+							"kind": "element",
+							"id": "md-note",
+							"tag": "div",
+							"when": {
+								"$prop": "items"
+							},
+							"children": [
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
+								}
+							]
 						}
 					]
-				},
-				{
-					"kind": "text",
-					"id": "note",
-					"tag": "p",
-					"text": {
-						"$prop": "note"
-					},
-					"when": {
-						"$prop": "note"
-					}
 				}
 			]
 		}

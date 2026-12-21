@@ -3464,5 +3464,56 @@
 			"layout": "panel-beside",
 			"tone": "muted"
 		}
+	},
+	"map-routes-moved": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Guided days on the coast",
+			"lead": "A local guide, a small group and a written plan for the day.",
+			"primaryLabel": "See the tours",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/tours"
+			},
+			"secondaryLabel": "Ask about dates",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"note": "An enquiry is not a booking.",
+			"image": {
+				"assetId": "@media:ot-map",
+				"alt": "Map of the coast with five numbered routes"
+			},
+			"facts": [],
+			"routesLabel": "",
+			"routes": [
+				{
+					"id": "r3",
+					"label": "Ridge Day",
+					"text": "Hill walk · 7 hours · brisk",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"mapNumber": "3"
+				},
+				{
+					"id": "r1",
+					"label": "Headland Walk",
+					"text": "Coast walk · 6 hours · moderate",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"mapNumber": "1"
+				}
+			]
+		},
+		"variants": {
+			"layout": "map"
+		}
 	}
 }

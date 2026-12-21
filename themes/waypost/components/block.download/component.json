@@ -169,68 +169,89 @@
 					"tag": "ul",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-files",
-							"list": "files",
+							"kind": "element",
+							"id": "row",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-file",
-									"tag": "li",
+									"kind": "repeat",
+									"id": "md-files",
+									"list": "files",
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-card",
-											"tag": "div",
-											"link": {
-												"$item": "file"
-											},
+											"id": "md-file",
+											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "title",
-													"tag": "p",
-													"text": {
-														"$item": "title"
-													}
-												},
-												{
 													"kind": "element",
-													"id": "tile",
-													"tag": "p",
+													"id": "md-card",
+													"tag": "div",
+													"link": {
+														"$item": "file"
+													},
 													"children": [
 														{
 															"kind": "text",
-															"id": "md-format",
-															"tag": "span",
+															"id": "title",
+															"tag": "p",
 															"text": {
-																"$item": "format"
+																"$item": "title"
 															}
+														},
+														{
+															"kind": "element",
+															"id": "tile",
+															"tag": "p",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-format",
+																	"tag": "span",
+																	"text": {
+																		"$item": "format"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "size",
+															"tag": "p",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-size",
+																	"tag": "p",
+																	"text": {
+																		"$item": "size"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "description",
+															"tag": "p",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-description",
+																	"tag": "p",
+																	"text": {
+																		"$item": "description"
+																	}
+																}
+															]
 														}
 													]
-												},
-												{
-													"kind": "text",
-													"id": "md-size",
-													"tag": "p",
-													"text": {
-														"$item": "size"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-description",
-													"tag": "p",
-													"text": {
-														"$item": "description"
-													}
 												}
-											]
+											],
+											"when": {
+												"$item": "title"
+											}
 										}
-									],
-									"when": {
-										"$item": "title"
-									}
+									]
 								}
 							]
 						}

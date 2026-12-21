@@ -133,27 +133,61 @@
 											"kind": "element",
 											"id": "item",
 											"tag": "div",
+											"when": {
+												"$item": "label"
+											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "label",
-													"tag": "dt",
-													"text": {
-														"$item": "label"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "value",
-													"tag": "dd",
-													"text": {
+													"kind": "element",
+													"id": "md-fact-pair",
+													"tag": "div",
+													"when": {
 														"$item": "value"
-													}
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "label",
+															"tag": "dt",
+															"text": {
+																"$item": "label"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "value",
+															"tag": "dd",
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-value-link",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "value"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$item": "link"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-value",
+																	"tag": "span",
+																	"text": {
+																		"$item": "value"
+																	},
+																	"unless": {
+																		"$item": "link"
+																	}
+																}
+															]
+														}
+													]
 												}
-											],
-											"link": {
-												"$item": "link"
-											}
+											]
 										}
 									]
 								}

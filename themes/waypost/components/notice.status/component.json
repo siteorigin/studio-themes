@@ -323,82 +323,69 @@
 							}
 						},
 						{
-							"kind": "text",
+							"kind": "element",
 							"id": "text",
-							"tag": "p",
-							"text": {
-								"$prop": "text"
-							},
-							"when": {
-								"$prop": "text"
-							},
-							"unless": {
-								"$prop": "showPrice"
-							}
-						},
-						{
-							"kind": "element",
-							"tag": "div",
-							"id": "figure",
-							"when": {
-								"$prop": "showPrice"
-							},
-							"children": [
-								{
-									"kind": "text",
-									"id": "price",
-									"tag": "p",
-									"text": {
-										"$prop": "price"
-									},
-									"when": {
-										"$prop": "price"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "priceNote",
-									"tag": "p",
-									"text": {
-										"$prop": "priceNote"
-									},
-									"when": {
-										"$prop": "price"
-									}
-								}
-							]
-						},
-						{
-							"kind": "element",
-							"id": "meta",
 							"tag": "div",
 							"children": [
 								{
 									"kind": "text",
-									"id": "updated",
+									"id": "md-text",
 									"tag": "p",
 									"text": {
-										"$prop": "updated"
-									},
-									"when": {
-										"$prop": "updated"
+										"$prop": "text"
 									},
 									"unless": {
 										"$prop": "showPrice"
 									}
 								},
 								{
-									"kind": "link",
-									"id": "link",
-									"link": {
-										"$prop": "link"
+									"kind": "text",
+									"id": "md-price",
+									"tag": "p",
+									"text": {
+										"$prop": "price"
 									},
-									"label": {
-										"$prop": "linkLabel"
-									},
-									"appearance": "plain",
 									"when": {
-										"$prop": "link"
+										"$prop": "showPrice"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "updated",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-price-basis",
+									"tag": "div",
+									"when": {
+										"$prop": "price"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-price-note",
+											"tag": "p",
+											"text": {
+												"$prop": "priceNote"
+											},
+											"when": {
+												"$prop": "showPrice"
+											}
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "md-updated",
+									"tag": "p",
+									"text": {
+										"$prop": "updated"
+									},
+									"unless": {
+										"$prop": "showPrice"
 									}
 								}
 							]
@@ -411,6 +398,20 @@
 								"$prop": "link"
 							},
 							"children": [
+								{
+									"kind": "link",
+									"id": "link",
+									"link": {
+										"$prop": "link"
+									},
+									"label": {
+										"$prop": "linkLabel"
+									},
+									"appearance": "plain",
+									"when": {
+										"$prop": "linkLabel"
+									}
+								},
 								{
 									"kind": "text",
 									"id": "note",

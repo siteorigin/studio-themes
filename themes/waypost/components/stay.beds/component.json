@@ -268,73 +268,87 @@
 					"tag": "ul",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-rooms",
-							"list": "rooms",
+							"kind": "element",
+							"id": "room",
+							"tag": "li",
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-room",
-									"tag": "li",
+									"id": "text",
+									"tag": "div",
 									"children": [
 										{
-											"kind": "text",
-											"id": "floor",
-											"tag": "p",
-											"text": {
-												"$item": "floor"
-											},
-											"when": {
-												"$item": "floor"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "title",
-											"tag": "h2",
-											"text": {
-												"$item": "title"
-											},
-											"when": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "beds",
-											"tag": "p",
-											"text": {
-												"$item": "beds"
-											},
-											"when": {
-												"$item": "beds"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "detail",
-											"tag": "p",
-											"text": {
-												"$item": "text"
-											},
-											"when": {
-												"$item": "text"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "roomLink",
-											"label": {
-												"$item": "linkLabel"
-											},
-											"link": {
-												"$item": "link"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
+											"kind": "repeat",
+											"id": "md-rooms",
+											"list": "rooms",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-room",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "floor",
+															"tag": "p",
+															"text": {
+																"$item": "floor"
+															},
+															"when": {
+																"$item": "floor"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "title",
+															"tag": "h2",
+															"text": {
+																"$item": "title"
+															},
+															"when": {
+																"$item": "title"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "beds",
+															"tag": "p",
+															"text": {
+																"$item": "beds"
+															},
+															"when": {
+																"$item": "beds"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "detail",
+															"tag": "p",
+															"text": {
+																"$item": "text"
+															},
+															"when": {
+																"$item": "text"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "roomLink",
+															"label": {
+																"$item": "linkLabel"
+															},
+															"link": {
+																"$item": "link"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "linkLabel"
+															}
+														}
+													]
+												}
+											]
 										}
 									]
 								}

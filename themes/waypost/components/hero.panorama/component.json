@@ -239,6 +239,13 @@
 						"alt": ""
 					},
 					"description": "Optional. Shown over the route's name. In One home large beside an index of the others, the first home uses the Panorama picture instead."
+				},
+				"mapNumber": {
+					"type": "string",
+					"label": "Number on the map",
+					"default": "",
+					"maxLength": 3,
+					"description": "The number or letter the map gives this route, so the two still match when routes are moved or removed. Leave it empty to number routes by their place in the list. Shown in the Map layout."
 				}
 			},
 			"default": [],
@@ -307,8 +314,29 @@
 										"$prop": "caption"
 									},
 									"when": {
-										"$prop": "caption"
+										"$prop": "image"
 									}
+								},
+								{
+									"kind": "element",
+									"id": "md-second-only",
+									"tag": "div",
+									"unless": {
+										"$prop": "image"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-second-caption",
+											"tag": "figcaption",
+											"text": {
+												"$prop": "caption"
+											},
+											"when": {
+												"$prop": "image2"
+											}
+										}
+									]
 								}
 							]
 						},
@@ -486,14 +514,62 @@
 															"kind": "element",
 															"id": "route",
 															"tag": "li",
+															"when": {
+																"$item": "label"
+															},
 															"children": [
 																{
-																	"kind": "text",
+																	"kind": "element",
 																	"id": "routeLabel",
 																	"tag": "p",
-																	"text": {
-																		"$item": "label"
-																	}
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-route-named",
+																			"tag": "span",
+																			"unless": {
+																				"$item": "linkLabel"
+																			},
+																			"children": [
+																				{
+																					"kind": "link",
+																					"id": "md-route-link",
+																					"link": {
+																						"$item": "link"
+																					},
+																					"label": {
+																						"$item": "label"
+																					},
+																					"appearance": "plain",
+																					"when": {
+																						"$item": "link"
+																					}
+																				},
+																				{
+																					"kind": "text",
+																					"id": "md-route-unlinked",
+																					"tag": "span",
+																					"text": {
+																						"$item": "label"
+																					},
+																					"unless": {
+																						"$item": "link"
+																					}
+																				}
+																			]
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-route-label",
+																			"tag": "span",
+																			"text": {
+																				"$item": "label"
+																			},
+																			"when": {
+																				"$item": "linkLabel"
+																			}
+																		}
+																	]
 																},
 																{
 																	"kind": "text",

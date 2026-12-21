@@ -16,7 +16,7 @@
 	 * the content's width on the picture's foot, for a facts.band to join; sequence adds a second picture beside the
 	 * first; inside is flush again, taller, and opens on the second picture where there is one, so a list can show a place
 	 * from outside and its own page can start within; map is Index with a drawn map for its picture, seen whole, its title
-	 * on a plate at the map's foot and each route numbered in order, to match the numbers on the map. On a phone every layout is the picture, then the stepped title and plain blocks under it, except homes, whose
+	 * on a plate at the map's foot and each route under the map's number for it, or its place in the list. On a phone every layout is the picture, then the stepped title and plain blocks under it, except homes, whose
 	 * title comes first. With no picture, the frame shows quiet contour lines.
 	 */
 	import { has } from '../runtime/util.js';
@@ -217,15 +217,17 @@
 								{#each routes ?? [] as route (route.id)}
 									{#if routeList.includes(route)}
 										{@const number = routeList.indexOf(route) + 1}
+										<!-- The map's own number for the route, so moving the row never parts it from its line on the map. -->
+										{@const shownNumber = has(route.mapNumber) ? route.mapNumber : number}
 										{@const routeId = `route-${uid}-${number}`}
 										<li class={['hero__route', so_o?.route, so_oi?.[route.id]?.route]}>
 											{#if has(route.image)}
 												<div class={['hero__route-media', so_o?.routeImage, so_oi?.[route.id]?.routeImage]}>
 													<SoImage image={route.image} eager={so_eager} sizes={arrangement === 'index' ? '104px' : '(min-width: 768px) 30vw, 104px'} class="hero__route-image" />
-													{#if map}<span class="hero__number">{number}</span>{/if}
+													{#if map}<span class="hero__number">{shownNumber}</span>{/if}
 												</div>
 											{:else if map}
-												<span class="hero__number">{number}</span>
+												<span class="hero__number">{shownNumber}</span>
 											{/if}
 											<p id={routeId} class={['hero__route-label', so_o?.routeLabel, so_oi?.[route.id]?.routeLabel]}>
 												{#if has(route.link) && !has(route.linkLabel)}
@@ -669,7 +671,7 @@
 		outline: 2px solid currentColor;
 		outline-offset: -2px;
 	}
-	/* Map: the routes are numbered in their order, as the map numbers them. */
+	/* Map: each route carries the map's number for it, or else its place in the list. */
 	.hero__route:where(.hero--map *):where(:not(:has(> .hero__route-media))) {
 		grid-template-columns: 2rem minmax(0, 1fr);
 		column-gap: var(--so-space-md);

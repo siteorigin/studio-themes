@@ -37,107 +37,209 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "intro",
+					"id": "wrap",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "list",
-					"tag": "ul",
-					"children": [
-						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "container",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "item",
-									"tag": "li",
-									"when": {
-										"$item": "name"
-									},
+									"id": "headingRail",
+									"tag": "div",
 									"children": [
 										{
+											"kind": "element",
+											"id": "intro",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "eyebrow",
+													"tag": "p",
+													"text": {
+														"$prop": "eyebrow"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "heading",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$prop": "heading"
+													},
+													"when": {
+														"$prop": "heading"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "lead",
+													"tag": "p",
+													"text": {
+														"$prop": "lead"
+													}
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "main",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "list",
+											"tag": "ul",
+											"children": [
+												{
+													"kind": "repeat",
+													"id": "md-items",
+													"list": "items",
+													"children": [
+														{
+															"kind": "element",
+															"id": "item",
+															"tag": "li",
+															"when": {
+																"$item": "name"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "kind",
+																	"tag": "p",
+																	"text": {
+																		"$item": "kind"
+																	},
+																	"when": {
+																		"$prop": "showKinds"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "name",
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-name-titled",
+																			"tag": "div",
+																			"when": {
+																				"$prop": "heading"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-name",
+																					"tag": "h3",
+																					"text": {
+																						"$item": "name"
+																					},
+																					"unless": {
+																						"$item": "link"
+																					},
+																					"itemHeading": true
+																				},
+																				{
+																					"kind": "link",
+																					"id": "md-name-link",
+																					"link": {
+																						"$item": "link"
+																					},
+																					"label": {
+																						"$item": "name"
+																					},
+																					"appearance": "plain",
+																					"when": {
+																						"$item": "link"
+																					},
+																					"itemHeading": true
+																				}
+																			]
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-name-untitled",
+																			"tag": "div",
+																			"unless": {
+																				"$prop": "heading"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-name-alone",
+																					"tag": {
+																						"$prop": "headingLevel"
+																					},
+																					"text": {
+																						"$item": "name"
+																					},
+																					"unless": {
+																						"$item": "link"
+																					}
+																				},
+																				{
+																					"kind": "element",
+																					"id": "md-name-alone-link",
+																					"tag": "div",
+																					"link": {
+																						"$item": "link"
+																					},
+																					"when": {
+																						"$item": "link"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-name-alone-linked",
+																							"tag": {
+																								"$prop": "headingLevel"
+																							},
+																							"text": {
+																								"$item": "name"
+																							}
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																},
+																{
+																	"kind": "text",
+																	"id": "distance",
+																	"tag": "p",
+																	"text": {
+																		"$item": "distance"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "text",
+																	"tag": "p",
+																	"text": {
+																		"$item": "text"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
 											"kind": "text",
-											"id": "kind",
+											"id": "note",
 											"tag": "p",
 											"text": {
-												"$item": "kind"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-name",
-											"tag": "h3",
-											"text": {
-												"$item": "name"
-											},
-											"unless": {
-												"$item": "link"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "link",
-											"id": "md-name-link",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "name"
-											},
-											"appearance": "plain",
-											"when": {
-												"$item": "link"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "distance",
-											"tag": "p",
-											"text": {
-												"$item": "distance"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "text",
-											"tag": "p",
-											"text": {
-												"$item": "text"
+												"$prop": "note"
 											}
 										}
 									]
@@ -145,14 +247,6 @@
 							]
 						}
 					]
-				},
-				{
-					"kind": "text",
-					"id": "note",
-					"tag": "p",
-					"text": {
-						"$prop": "note"
-					}
 				}
 			]
 		}

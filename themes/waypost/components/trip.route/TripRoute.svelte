@@ -215,7 +215,7 @@
 									{#each itinerary as step (step.id)}
 										{#if stops.includes(step)}
 											<li class="route__call">
-												<span class={['route__number', so_o?.number, so_oi?.[step.id]?.number]}>{stops.indexOf(step) + 1}</span>
+												<span class={['route__number', so_o?.number, so_oi?.[step.id]?.number]}>{has(step.mapNumber) ? step.mapNumber : stops.indexOf(step) + 1}</span>
 												<div class={['route__words', so_o?.words, so_oi?.[step.id]?.words]}>
 													{#if has(step.time)}
 														<p data-so-text={so_text?.('itinerary.time', step.id)} class={['route__time', so_o?.time, so_oi?.[step.id]?.time]}>

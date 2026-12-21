@@ -124,7 +124,8 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"description": "The words of this home’s link. Leave it empty to use the words for every home."
 				}
 			},
 			"default": [
@@ -161,6 +162,13 @@
 					"linkLabel": ""
 				}
 			]
+		},
+		"homeLinkLabel": {
+			"type": "string",
+			"label": "Link words for every home",
+			"default": "",
+			"maxLength": 60,
+			"description": "The words of each home’s link, such as See this home, for homes with no link label of their own. Homes shown from a collection have none, so write them here."
 		},
 		"firstHome": {
 			"type": "number",
@@ -239,6 +247,7 @@
 		"homes.plan",
 		"homes.text",
 		"homes.linkLabel",
+		"homeLinkLabel",
 		"primaryLabel",
 		"secondaryLabel",
 		"note",
@@ -253,184 +262,239 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "title",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							},
-							"when": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "stage",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "repeat",
-							"id": "md-homes",
-							"list": "homes",
+							"kind": "element",
+							"id": "title",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-home",
-									"tag": "div",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "stage",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-homes",
+									"list": "homes",
 									"children": [
 										{
-											"kind": "text",
-											"id": "name",
-											"tag": "span",
-											"text": {
-												"$item": "name"
-											},
-											"when": {
-												"$item": "name"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-size",
-											"tag": "span",
-											"text": {
-												"$item": "size"
-											},
-											"when": {
-												"$item": "size"
-											}
-										},
-										{
 											"kind": "element",
-											"id": "about",
+											"id": "md-home",
 											"tag": "div",
+											"when": {
+												"$item": "plan"
+											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "words",
-													"tag": "p",
-													"text": {
-														"$item": "text"
-													},
-													"when": {
-														"$item": "text"
-													}
+													"kind": "element",
+													"id": "names",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "element",
+															"id": "name",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-name",
+																	"tag": "span",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"when": {
+																		"$item": "name"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-size",
+																	"tag": "span",
+																	"text": {
+																		"$item": "size"
+																	},
+																	"when": {
+																		"$item": "size"
+																	}
+																}
+															]
+														}
+													]
 												},
 												{
-													"kind": "link",
-													"id": "link",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "linkLabel"
-													},
-													"appearance": "text",
-													"when": {
-														"$item": "linkLabel"
-													}
+													"kind": "element",
+													"id": "about",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "words",
+															"tag": "p",
+															"text": {
+																"$item": "text"
+															},
+															"when": {
+																"$item": "text"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "link",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-own-link",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "linkLabel"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "linkLabel"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-shared-link",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "linkLabel"
+																	},
+																	"children": [
+																		{
+																			"kind": "link",
+																			"id": "md-every-link",
+																			"link": {
+																				"$item": "link"
+																			},
+																			"label": {
+																				"$prop": "homeLinkLabel"
+																			},
+																			"appearance": "text",
+																			"when": {
+																				"$prop": "homeLinkLabel"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
 												}
 											]
 										}
 									]
 								}
 							]
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "text",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
 						},
 						{
 							"kind": "element",
-							"id": "actions",
+							"id": "text",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "link",
-									"id": "primary",
-									"link": {
-										"$prop": "primaryLink"
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
 									},
-									"label": {
-										"$prop": "primaryLabel"
-									},
-									"appearance": "primary",
 									"when": {
-										"$prop": "primaryLabel"
+										"$prop": "lead"
 									}
 								},
 								{
-									"kind": "link",
-									"id": "secondary",
-									"link": {
-										"$prop": "secondaryLink"
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "primary",
+											"link": {
+												"$prop": "primaryLink"
+											},
+											"label": {
+												"$prop": "primaryLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "primaryLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "secondary",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "secondaryLabel"
+											}
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
 									},
-									"label": {
-										"$prop": "secondaryLabel"
-									},
-									"appearance": "text",
 									"when": {
-										"$prop": "secondaryLabel"
+										"$prop": "note"
 									}
 								}
 							]
 						},
 						{
 							"kind": "text",
-							"id": "note",
+							"id": "caption",
 							"tag": "p",
 							"text": {
-								"$prop": "note"
+								"$prop": "caption"
 							},
 							"when": {
-								"$prop": "note"
+								"$prop": "image"
 							}
 						}
 					]
-				},
-				{
-					"kind": "text",
-					"id": "caption",
-					"tag": "p",
-					"text": {
-						"$prop": "caption"
-					},
-					"when": {
-						"$prop": "caption"
-					}
 				}
 			]
 		}

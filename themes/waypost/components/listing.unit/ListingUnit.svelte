@@ -57,9 +57,11 @@
 	const title = $derived(has(heading) || has(kind) || has(area));
 	const pictures = $derived((images ?? []).filter((item) => has(item.image)));
 	const sheet = $derived(variant_layout === 'sheet');
-	const downloads = $derived(showDownloads && has(downloadLabel));
 	const drawings = $derived((plans ?? []).filter((plan) => has(plan.image)));
-	const key = $derived(drawings.length && (has(planNote) || (downloads && drawings.length === 1)));
+	// A plan offers its own file, else its picture. Words written for that file stand over the section's.
+	const ownFile = (plan) => has(plan.downloadLink) && (has(plan.downloadLabel) || has(downloadLabel));
+	const offered = (plan) => showDownloads && (ownFile(plan) || has(downloadLabel));
+	const key = $derived(drawings.length && (has(planNote) || (drawings.length === 1 && offered(drawings[0]))));
 	const factList = $derived((facts ?? []).filter((fact) => has(fact.label) && has(fact.value)));
 	const groupOf = (item) => item.group?.trim() || '';
 	const groups = $derived([...new Set((items ?? []).filter((item) => has(item.title)).map(groupOf))]);
@@ -119,7 +121,7 @@
 			return [id, file];
 		}));
 	};
-	const saveAs = $derived(fileNames(heading, drawings.map((plan) => {
+	const saveAs = $derived(fileNames(heading, drawings.filter((plan) => !ownFile(plan)).map((plan) => {
 		const index = plans.indexOf(plan);
 		return { id: plan.id, name: planName(plan, index), number: index + 1, src: String(plan.image.src ?? '') };
 	})));
@@ -141,8 +143,9 @@
 </script>
 
 {#snippet planLink(plan, name)}
-	<SoLink link={{ href: plan.image.src, download: saveAs.get(plan.id) }} appearance="link" class={['unit__download', so_o?.download]}>
-		<span data-so-text={so_text?.('downloadLabel')}>{downloadLabel}</span>
+	{@const own = ownFile(plan) && has(plan.downloadLabel)}
+	<SoLink link={ownFile(plan) ? plan.downloadLink : { href: plan.image.src, download: saveAs.get(plan.id) }} appearance="link" class={['unit__download', so_o?.download]}>
+		<span data-so-text={own ? so_text?.('plans.downloadLabel', plan.id) : so_text?.('downloadLabel')}>{own ? plan.downloadLabel : downloadLabel}</span>
 		<span class={drawings.length === 1 ? 'so-visually-hidden' : undefined}> ({name})</span>
 	</SoLink>
 {/snippet}
@@ -211,7 +214,7 @@
 									{/each}
 								</div>
 							</SoAction>
-							{#if downloads && drawings.length > 1}
+							{#if drawings.length > 1 && offered(plan)}
 								<div class="unit__key">{@render planLink(plan, name)}</div>
 							{/if}
 						</div>
@@ -265,7 +268,7 @@
 					{#if key}
 						<div class="unit__key">
 							{#if has(planNote)}<p class={['unit__note', so_o?.planNote]} data-so-text={so_text?.('planNote')}>{planNote}</p>{/if}
-							{#if downloads && drawings.length === 1}
+							{#if drawings.length === 1 && offered(drawings[0])}
 								{@render planLink(drawings[0], planName(drawings[0], plans.indexOf(drawings[0])))}
 							{/if}
 						</div>

@@ -175,25 +175,21 @@
 									"kind": "element",
 									"id": "row",
 									"tag": "div",
+									"when": {
+										"$item": "label"
+									},
 									"children": [
 										{
-											"kind": "element",
+											"kind": "text",
 											"id": "label",
 											"tag": "dt",
-											"children": [
-												{
-													"kind": "text",
-													"id": "md-label",
-													"tag": "span",
-													"text": {
-														"$item": "label"
-													}
-												}
-											]
+											"text": {
+												"$item": "label"
+											}
 										},
 										{
 											"kind": "element",
-											"id": "md-value",
+											"id": "value",
 											"tag": "dd",
 											"children": [
 												{
@@ -231,7 +227,7 @@
 														},
 														{
 															"kind": "text",
-															"id": "value",
+															"id": "md-value",
 															"tag": "span",
 															"text": {
 																"$item": "value"
@@ -244,10 +240,7 @@
 												}
 											]
 										}
-									],
-									"when": {
-										"$item": "label"
-									}
+									]
 								}
 							]
 						}

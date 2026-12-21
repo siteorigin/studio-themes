@@ -220,100 +220,264 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "words",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
-						}
-					]
-				},
-				{
-					"kind": "repeat",
-					"id": "md-homes",
-					"list": "homes",
-					"children": [
-						{
 							"kind": "element",
-							"id": "home",
-							"tag": "li",
+							"id": "words",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "text",
-									"id": "md-name",
-									"tag": "span",
-									"text": {
-										"$item": "name"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "price",
-									"tag": "span",
-									"text": {
-										"$item": "price"
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
 									},
-									"unless": {
-										"$item": "showStatus"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "status",
-									"tag": "span",
 									"text": {
-										"$item": "status"
+										"$prop": "heading"
 									},
 									"when": {
-										"$item": "showStatus"
+										"$prop": "heading"
 									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "primaryLink"
+											},
+											"label": {
+												"$prop": "primaryLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "primaryLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "secondaryAction",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "secondaryLabel"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-homes-list",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-homes",
+									"list": "homes",
+									"children": [
+										{
+											"kind": "element",
+											"id": "home",
+											"tag": "li",
+											"when": {
+												"$item": "name"
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "plate",
+													"tag": "div",
+													"unless": {
+														"$item": "away"
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-name",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "name"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-name-alone",
+															"tag": "span",
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "price",
+															"tag": "span",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-price",
+																	"tag": "span",
+																	"text": {
+																		"$item": "price"
+																	},
+																	"unless": {
+																		"$item": "showStatus"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "status",
+																	"tag": "span",
+																	"text": {
+																		"$item": "status"
+																	},
+																	"when": {
+																		"$item": "showStatus"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
 								}
 							]
 						}
 					]
 				},
 				{
-					"kind": "text",
-					"id": "awayLabel",
-					"tag": "p",
-					"text": {
-						"$prop": "awayLabel"
-					},
-					"when": {
-						"$prop": "awayLabel"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "note",
-					"tag": "p",
-					"text": {
-						"$prop": "note"
-					},
-					"when": {
-						"$prop": "note"
-					}
+					"kind": "element",
+					"id": "foot",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "awayLabel",
+							"tag": "p",
+							"text": {
+								"$prop": "awayLabel"
+							},
+							"when": {
+								"$prop": "awayLabel"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "md-away-list",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-away",
+									"list": "homes",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-away-home",
+											"tag": "li",
+											"when": {
+												"$item": "away"
+											},
+											"children": [
+												{
+													"kind": "link",
+													"id": "md-away-name",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "name"
+													},
+													"appearance": "plain",
+													"when": {
+														"$item": "link"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-away-name-alone",
+													"tag": "span",
+													"text": {
+														"$item": "name"
+													},
+													"unless": {
+														"$item": "link"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-away-price",
+													"tag": "span",
+													"text": {
+														"$item": "price"
+													},
+													"unless": {
+														"$item": "showStatus"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-away-status",
+													"tag": "span",
+													"text": {
+														"$item": "status"
+													},
+													"when": {
+														"$item": "showStatus"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					]
 				}
 			]
 		}

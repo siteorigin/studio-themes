@@ -172,80 +172,132 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "title",
+					"id": "container",
 					"tag": "div",
-					"children": [
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						}
-					]
-				},
-				{
-					"kind": "repeat",
-					"id": "md-rooms",
-					"list": "rooms",
 					"children": [
 						{
 							"kind": "element",
-							"id": "room",
-							"tag": "li",
+							"id": "title",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "text",
-									"id": "roomName",
-									"tag": "p",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
 									"text": {
-										"$item": "name"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "roomText",
-									"tag": "p",
-									"text": {
-										"$item": "text"
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
 									}
 								}
 							]
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "copy",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
 						},
 						{
-							"kind": "text",
-							"id": "note",
-							"tag": "p",
-							"text": {
-								"$prop": "note"
-							},
-							"when": {
-								"$prop": "note"
-							}
+							"kind": "element",
+							"id": "rooms",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-rooms",
+									"list": "rooms",
+									"children": [
+										{
+											"kind": "element",
+											"id": "room",
+											"tag": "li",
+											"when": {
+												"$item": "name"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "roomName",
+													"tag": "p",
+													"text": {
+														"$item": "name"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "roomText",
+													"tag": "p",
+													"text": {
+														"$item": "text"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "copy",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "primaryLink"
+											},
+											"label": {
+												"$prop": "primaryLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "primaryLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "secondaryAction",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLabel"
+											},
+											"appearance": "secondary",
+											"when": {
+												"$prop": "secondaryLabel"
+											}
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
+								}
+							]
 						}
 					]
 				}

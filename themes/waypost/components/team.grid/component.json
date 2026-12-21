@@ -217,182 +217,224 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "wrap",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-people",
-							"list": "people",
+							"kind": "element",
+							"id": "container",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "card",
-									"tag": "li",
-									"when": {
-										"$item": "name"
-									},
+									"id": "introColumn",
+									"tag": "div",
 									"children": [
 										{
-											"kind": "text",
-											"id": "line",
-											"tag": "p",
-											"text": {
-												"$item": "line"
-											},
-											"when": {
-												"$item": "line"
-											}
-										},
-										{
 											"kind": "element",
-											"id": "name",
+											"id": "intro",
 											"tag": "div",
 											"children": [
 												{
-													"kind": "element",
-													"id": "md-names",
-													"tag": "div",
-													"when": {
-														"$prop": "heading"
-													},
-													"children": [
-														{
-															"kind": "text",
-															"id": "md-name",
-															"tag": "h3",
-															"text": {
-																"$item": "name"
-															},
-															"unless": {
-																"$item": "link"
-															},
-															"itemHeading": true
-														},
-														{
-															"kind": "link",
-															"id": "md-name-link",
-															"link": {
-																"$item": "link"
-															},
-															"label": {
-																"$item": "name"
-															},
-															"appearance": "plain",
-															"when": {
-																"$item": "link"
-															},
-															"itemHeading": true
-														}
-													]
+													"kind": "text",
+													"id": "eyebrow",
+													"tag": "p",
+													"text": {
+														"$prop": "eyebrow"
+													}
 												},
 												{
-													"kind": "element",
-													"id": "md-names-untitled",
-													"tag": "div",
-													"unless": {
+													"kind": "text",
+													"id": "heading",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
 														"$prop": "heading"
+													},
+													"when": {
+														"$prop": "heading"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "lead",
+													"tag": "p",
+													"text": {
+														"$prop": "lead"
+													}
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "grid",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-people",
+											"list": "people",
+											"children": [
+												{
+													"kind": "element",
+													"id": "card",
+													"tag": "li",
+													"when": {
+														"$item": "name"
 													},
 													"children": [
 														{
 															"kind": "text",
-															"id": "md-name-untitled",
-															"tag": {
-																"$prop": "headingLevel"
-															},
+															"id": "line",
+															"tag": "p",
 															"text": {
-																"$item": "name"
+																"$item": "line"
 															},
-															"unless": {
-																"$item": "link"
+															"when": {
+																"$item": "line"
 															}
 														},
 														{
 															"kind": "element",
-															"id": "md-name-link-untitled",
+															"id": "name",
 															"tag": "div",
-															"link": {
-																"$item": "link"
-															},
-															"when": {
-																"$item": "link"
-															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-names",
+																	"tag": "div",
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-name",
+																			"tag": "h3",
+																			"text": {
+																				"$item": "name"
+																			},
+																			"unless": {
+																				"$item": "link"
+																			},
+																			"itemHeading": true
+																		},
+																		{
+																			"kind": "link",
+																			"id": "md-name-link",
+																			"link": {
+																				"$item": "link"
+																			},
+																			"label": {
+																				"$item": "name"
+																			},
+																			"appearance": "plain",
+																			"when": {
+																				"$item": "link"
+																			},
+																			"itemHeading": true
+																		}
+																	]
+																},
+																{
+																	"kind": "element",
+																	"id": "md-names-untitled",
+																	"tag": "div",
+																	"unless": {
+																		"$prop": "heading"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-name-untitled",
+																			"tag": {
+																				"$prop": "headingLevel"
+																			},
+																			"text": {
+																				"$item": "name"
+																			},
+																			"unless": {
+																				"$item": "link"
+																			}
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-name-link-untitled",
+																			"tag": "div",
+																			"link": {
+																				"$item": "link"
+																			},
+																			"when": {
+																				"$item": "link"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-name-link-untitled-title",
+																					"tag": {
+																						"$prop": "headingLevel"
+																					},
+																					"text": {
+																						"$item": "name"
+																					}
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "role",
+															"tag": "p",
 															"children": [
 																{
 																	"kind": "text",
-																	"id": "md-name-link-untitled-title",
-																	"tag": {
-																		"$prop": "headingLevel"
-																	},
+																	"id": "md-role",
+																	"tag": "p",
 																	"text": {
-																		"$item": "name"
+																		"$item": "role"
 																	}
 																}
 															]
+														},
+														{
+															"kind": "element",
+															"id": "bio",
+															"tag": "p",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-bio",
+																	"tag": "p",
+																	"text": {
+																		"$item": "bio"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "link",
+															"id": "contact",
+															"link": {
+																"$item": "contact"
+															},
+															"label": {
+																"$item": "contactLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "contactLabel"
+															}
 														}
 													]
 												}
 											]
-										},
-										{
-											"kind": "text",
-											"id": "md-role",
-											"tag": "p",
-											"text": {
-												"$item": "role"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-bio",
-											"tag": "p",
-											"text": {
-												"$item": "bio"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "contact",
-											"link": {
-												"$item": "contact"
-											},
-											"label": {
-												"$item": "contactLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "contactLabel"
-											}
 										}
 									]
 								}
