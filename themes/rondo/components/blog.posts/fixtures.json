@@ -1727,12 +1727,12 @@
         {
           "id": "e2",
           "pageLink": { "type": "url", "target": "https://example.com/work/2" },
-          "title": "The Harbour and Lantern Neighbourhood Housing Association, Northern Quarter",
+          "title": "Neighbourhood Physiotherapy and Occupational Health Cooperative",
           "date": "",
           "dateLabel": "",
           "byline": "",
-          "excerpt": "How a one-colour stamp and a kraft bag made a brand that works at 6am.",
-          "category": "Identity, Packaging",
+          "excerpt": "A calm identity and a set of pictograms for people who read in a hurry.",
+          "category": "Strategy, Wayfinding",
           "image": { "assetId": "@media:fs-marrow-cover", "alt": "Folded leaflet, appointment card and entrance sign" }
         },
         {
@@ -1742,8 +1742,8 @@
           "date": "",
           "dateLabel": "",
           "byline": "",
-          "excerpt": "How a one-colour stamp and a kraft bag made a brand that works at 6am.",
-          "category": "Identity, Packaging",
+          "excerpt": "One orange mark for an apron, a tag and an enamel sign.",
+          "category": "Identity, Print",
           "image": { "assetId": "@media:fs-lowtide-cover", "alt": "An apron, a tag and an enamel sign with one orange mark" }
         }
       ]

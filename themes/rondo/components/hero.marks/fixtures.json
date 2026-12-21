@@ -943,7 +943,7 @@
 				{
 					"id": "tall",
 					"label": "Good Measure",
-					"image": { "assetId": "@media:gm-pieces-tall", "alt": "A tall mark, standing whole on its square" },
+					"image": { "assetId": "@media:gm-pieces-tall", "alt": "A tall picture, standing whole on its square" },
 					"whole": true,
 					"link": { "type": "url", "target": "https://example.com/work" }
 				},
@@ -955,8 +955,8 @@
 				},
 				{
 					"id": "wide",
-					"label": "Quay Street Bakery",
-					"image": { "assetId": "@media:fs-kettle-cover", "alt": "A wide mark, standing whole on its square" },
+					"label": "Kettle & Fold, the range",
+					"image": { "assetId": "@media:fs-kettle-cover", "alt": "A wide picture, standing whole on its square" },
 					"whole": true,
 					"link": { "type": "url", "target": "https://example.com/work" }
 				},
@@ -993,14 +993,14 @@
 				{
 					"id": "tall",
 					"label": "Good Measure",
-					"image": { "assetId": "@media:gm-pieces-tall", "alt": "A tall mark, standing whole on its square" },
+					"image": { "assetId": "@media:gm-pieces-tall", "alt": "A tall picture, standing whole on its square" },
 					"whole": true,
 					"link": { "type": "url", "target": "https://example.com/work" }
 				},
 				{
 					"id": "wide",
-					"label": "Quay Street Bakery",
-					"image": { "assetId": "@media:fs-kettle-cover", "alt": "A wide mark, standing whole on its square" },
+					"label": "Kettle & Fold, the range",
+					"image": { "assetId": "@media:fs-kettle-cover", "alt": "A wide picture, standing whole on its square" },
 					"whole": true,
 					"link": { "type": "url", "target": "https://example.com/work" }
 				}
@@ -1024,8 +1024,8 @@
 				},
 				{
 					"id": "wide",
-					"label": "Quay Street Bakery",
-					"image": { "assetId": "@media:fs-kettle-cover", "alt": "A wide mark, standing whole on its square" },
+					"label": "Kettle & Fold, the range",
+					"image": { "assetId": "@media:fs-kettle-cover", "alt": "A wide picture, standing whole on its square" },
 					"whole": true,
 					"link": { "type": "url", "target": "https://example.com/work" }
 				}

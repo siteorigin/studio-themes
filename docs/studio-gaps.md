@@ -93,7 +93,9 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   - Mullion's `hero.split` second picture and `intro.page` keep a caption, its work's name and its link in a layout that
     hides them, and they still reach the copy. `faq.list`'s questions are headings on the page in its Columns and Labels
     layouts, but not in its outline.
-  - Rondo's `pricing.toggle` is read with both prices under each plan, where the page's switch shows one at a time.
+  - Rondo's `pricing.toggle` is read with both prices under each plan, where the page's switch shows one at a time, and
+    without the "Not offered" the page prints for a period only the other plans have. `tabs.showcase` is always read by
+    its first tab, whichever its Open on tab setting starts on.
     `media.gallery` and `block.download` are read by their heading or their files' names before one has a picture or
     a file. `media.carousel` and `media.gallery` name a picture that opens larger without a link, since it goes to no
     page. A step or picture with no title is called by its place in the list on the page alone.

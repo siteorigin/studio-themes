@@ -281,8 +281,8 @@ export const WORK_INDEX_LAYOUT = collectionLayout(
       half('row-picture', 'Cover', 'featuredImage', 3, [b.image('row-picture-image', { $item: 'featuredImage' }, { name: 'Cover', styles: { width: 'fill', height: '100%', objectFit: 'cover' } })])
     ]);
     const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'grid', gridTemplate: 'minmax(auto, 1fr) minmax(0, 1fr)', columnGap: tok('space.xl'), rowGap: tok('space.xs'), width: 'fill', paddingBlock: 'var(--so-space-lg) var(--so-space-2xl)', paddingInline: 'max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2)' }, phone: { gridTemplate: '1fr', paddingBlock: 'var(--so-space-md) var(--so-space-xl)' } } }, [
-      // The title's column widens to its longest word, up to three fifths of the screen, so a long name is never cut in two.
-      b.text('row-title', 'h2', { $item: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.h1'), minWidth: 'auto', maxWidth: '60vw', overflowWrap: 'break-word' }, phone: { minWidth: '0', maxWidth: 'none' } } }),
+      // The title's column widens to its longest word, up to three fifths of the page, so a long name is never cut in two.
+      b.text('row-title', 'h2', { $item: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.h1'), minWidth: 'auto', maxWidth: 'min(60vw, var(--so-container-content) * 0.6)', overflowWrap: 'break-word' }, phone: { minWidth: '0', maxWidth: 'none' } } }),
       b.el('row-about', 'div', { name: 'About the project', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
         b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.lead') } }),
         b.text('row-disciplines', 'p', { $item: 'categories' }, { name: 'Disciplines', when: { $item: 'categories' }, styles: { color: tok('color.muted') } })

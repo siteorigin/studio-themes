@@ -218,6 +218,44 @@
 									"when": {
 										"$prop": "heading"
 									}
+								},
+								{
+									"kind": "element",
+									"id": "stair",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-marks",
+											"list": "marks",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-step",
+													"tag": "li",
+													"when": {
+														"$item": "image"
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-mark",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "label"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
 								}
 							]
 						},
@@ -644,7 +682,7 @@
 		]
 	},
 	"rebuildReview": {
-		"implementation": "524dafbfb8e0114dbe72827c0ed1d051eef189b06e704a6f2003343dbd0b5845",
+		"implementation": "16d60e5764f5b79d560609705e1fd592a9ed9c1dcfe3cd36887f589ff21489e4",
 		"refused": "grows each mark from the last and fits the closing picture by its shape and file type, which a design of your own can’t work out."
 	}
 }

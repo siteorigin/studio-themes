@@ -265,6 +265,9 @@
 															"tag": "p",
 															"text": {
 																"$item": "description"
+															},
+															"when": {
+																"$prop": "showDescriptions"
 															}
 														}
 													]

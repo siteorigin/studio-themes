@@ -123,6 +123,9 @@ const HELD: Record<string, string[]> = {
     'faq.list',
     'portfolio.index',
     'portfolio.brief',
+    'portfolio.palette',
+    'content.pages',
+    'site.search',
     'media.gallery',
     'media.carousel',
     'media.sequence',
@@ -138,7 +141,9 @@ const HELD: Record<string, string[]> = {
     'block.testimonial',
     'block.callout',
     'block.facts',
-    'block.download'
+    'block.download',
+    'shop.search',
+    'shop.collection-grid'
   ]
 };
 
@@ -273,13 +278,17 @@ const ACCEPTED: Record<string, string | Reason> = {
     why: 'Standing alone closes the words with the strip, which the other layouts run under the picture',
     when: (set) => set.layout === 'standing'
   },
+  'rondo / hero.marks / * / marks.label: the outline shows it, the page does not': {
+    why: 'a mark is a picture whose link is named by its project, for a screen reader: the Markdown copy, which has no pictures, links the name',
+    when: (set) => rows(set.marks).some((mark) => pictured(mark.image) && !['none', undefined].includes((mark.link as { type?: string } | undefined)?.type))
+  },
   ...alsoIn('rondo / intro.page', 'copy', { eyebrow: ['container', 'content', 'eyebrow', 'root'], heading: ['container', 'content', 'heading', 'root'], lead: ['container', 'content', 'lead', 'root'] }, {
     why: 'the canvas offers a divider only beside a picture, so the words are a column of their own there alone',
     when: (set) => set.layout === 'default' && pictured(set.image)
   }),
   ...alsoIn('rondo / intro.page', 'sideCopy', { eyebrow: ['container', 'content', 'eyebrow', 'root'], heading: ['container', 'content', 'heading', 'root'], lead: ['container', 'content', 'lead', 'root'] }, {
     why: 'the canvas offers a divider only beside a picture, so the words are a column of their own there alone',
-    when: (set) => set.layout === 'side'
+    when: (set) => set.layout === 'side' && pictured(set.image)
   }),
   ...alsoIn('rondo / content.steps', 'rail', { eyebrow: ['container', 'intro', 'root'], heading: ['container', 'heading', 'intro', 'root'], lead: ['container', 'intro', 'lead', 'root'] }, {
     why: 'the Split layout alone sets the introduction in a rail, with a divider on the canvas',
@@ -294,14 +303,14 @@ const ACCEPTED: Record<string, string | Reason> = {
       lead: ['container', 'content', 'lead', 'panel', 'root'],
       primaryLabel: ['action', 'actions', 'container', 'panel', 'root']
     },
-    { why: 'the canvas offers a divider only beside a picture, so the panel is a column of its own there alone', when: (set) => set.layout === 'picture' }
+    { why: 'the canvas offers a divider only beside a picture, so the panel is a column of its own there alone', when: (set) => set.layout === 'picture' && pictured(set.image) }
   ),
   ...alsoIn('rondo / testimonials.grid', 'name', { 'items.name': ['container', 'featuredCard', 'grid', 'root'] }, {
-    why: 'a part names one node of an outline: here the name of a card that is not featured',
+    why: 'a part names one node of an outline, here the name on an ordinary card: a featured card’s is read outside it',
     when: (set) => rows(set.items).some((item) => item.featured === true)
   }),
   ...alsoIn('rondo / testimonials.grid', 'source', { 'items.source': ['container', 'featuredCard', 'grid', 'root'] }, {
-    why: 'a part names one node of an outline: here the source of a card that is not featured',
+    why: 'a part names one node of an outline, here the source on an ordinary card: a featured card’s is read outside it',
     when: (set) => rows(set.items).some((item) => item.featured === true)
   }),
   'rondo / content.steps-media / * / steps.title: the page shows it, the outline does not': {
@@ -318,7 +327,7 @@ const ACCEPTED: Record<string, string | Reason> = {
   },
   'rondo / portfolio.index / * / items.title: the outline reads not a heading, a list item, a link, the page not a heading, a list item': {
     why: 'the row’s arrow is the link, named by the title: the Markdown copy links the title itself',
-    when: (set) => rows(set.items).some((item) => (item.link as Settings | undefined)?.type !== 'none')
+    when: (set) => rows(set.items).some((item) => !['none', undefined].includes((item.link as { type?: string } | undefined)?.type))
   },
   'rondo / media.gallery / * / images.caption: the outline reads not a heading, a list item, the page not a heading, a list item, a link': {
     why: 'a picture that opens larger links to its own file, which is no page to read',

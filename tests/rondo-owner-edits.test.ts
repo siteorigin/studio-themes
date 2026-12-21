@@ -46,10 +46,11 @@ const placed = (s: ProjectState, pageId: string, componentId: string) => {
   const [nodeId, node] = Object.entries(s.pages[pageId].nodes).find(([, n]) => (n as InstanceNode).definitionId === `rondo.${componentId}`)!;
   return { owner: { kind: 'page' as const, id: pageId }, nodeId, node: node as InstanceNode };
 };
-async function html(s: ProjectState, at: Omit<Case, 'name'>) {
+async function html(s: ProjectState, at: Omit<Case, 'name'>, { styles = false } = {}) {
   const rendered = await renderCases({ state: s, cases: [{ name: 'page', ...at }] });
   try {
     const page = rendered.html(0);
+    if (styles) return page;
     return page.slice(page.indexOf('<body')).replace(/<!--[\s\S]*?-->/g, '');
   } finally {
     rendered.dispose();
@@ -68,7 +69,7 @@ describe('Form & Signal: a wordmark, a long name and credits', () => {
       href: step.match(/href="([^"]*)"/)?.[1],
       whole: classes.includes('marks__step--whole')
     }));
-  const marks = (page: string) => [...page.matchAll(/<img\b[^>]*alt="The mark"[^>]*>/g)].length;
+  const marks = (page: string, alt = 'The mark') => [...page.matchAll(/<img\b[^>]*alt="([^"]*)"[^>]*>/g)].filter((img) => words(img[1]) === alt).length;
 
   it('crops every mark to its square and shows no credits until someone asks', async () => {
     const s = kit('branding-agency');
@@ -76,7 +77,11 @@ describe('Form & Signal: a wordmark, a long name and credits', () => {
     expect(stair(await html(s, { pageId: s.site.homePageId }))).toEqual(
       ORDER.map((name) => ({ name, href: `/work/${entry(s, 'projects', name).slug}/`, whole: false }))
     );
-    const study = await html(s, { pageId: s.site.homePageId, entry: { collectionId: 'projects', entryId: entry(s, 'projects', KETTLE).id } });
+    const kettle = entry(s, 'projects', KETTLE);
+    const study = await html(s, { pageId: s.site.homePageId, entry: { collectionId: 'projects', entryId: kettle.id } });
+    // Two steps of the mark, not one for each way of showing it, and the picture of it in use.
+    expect(marks(study, (kettle.values.mark as { alt: string }).alt)).toBe(2);
+    expect(marks(study, (kettle.values.made as { alt: string }).alt)).toBe(1);
     expect(study).not.toMatch(/Photography:|>Credits</);
   }, 120_000);
 
@@ -110,10 +115,12 @@ describe('Form & Signal: a wordmark, a long name and credits', () => {
     const study = await html(s, { pageId: s.site.homePageId, entry: { collectionId: 'projects', entryId: id } });
     expect(words(study.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)![1])).toBe(NAME);
     // Two steps, and the third shows the mark at work, which the edit left alone.
-    expect((values.made as { assetId: string }).assetId).toBeTruthy();
+    expect(marks(study, (values.made as { alt: string }).alt)).toBe(1);
     expect(marks(study)).toBe(2);
-    expect(words(study)).toContain('Photography: Ada Quist Signwriting: Port Street Signs');
+    // The credits close the client's column, and are in the page's Markdown copy.
+    expect(words(study)).toContain(`${values.clientLabel} ${values.sector} ${values.year} Photography: Ada Quist Signwriting: Port Street Signs`);
     expect(study).toMatch(/<a\b[^>]*href="https:\/\/example\.com\/ada"[^>]*>/);
+    expect(documentMarkdown(s, { kind: 'entry', collectionId: 'projects', entryId: id }, '/')).toContain('[Ada Quist](https://example.com/ada)');
     // Without that picture the largest step is the mark too: once, not once for each way of showing it.
     const bare = edit(s, [{ type: 'entry.update', collectionId: 'projects', entryId: id, values: { made: { assetId: null, alt: '' } } }]);
     expect(marks(await html(bare, { pageId: bare.site.homePageId, entry: { collectionId: 'projects', entryId: id } }))).toBe(3);
@@ -122,7 +129,9 @@ describe('Form & Signal: a wordmark, a long name and credits', () => {
   it('drops a project’s step with its mark, and keeps the others in order', async () => {
     const s = kit('branding-agency');
     const cleared = edit(s, [{ type: 'entry.update', collectionId: 'projects', entryId: entry(s, 'projects', 'Lowtide Cycles').id, values: { mark: { assetId: null, alt: '' } } }]);
-    expect(stair(await html(cleared, { pageId: cleared.site.homePageId })).map((step) => step.name)).toEqual(['Orchard Row', 'Marrow Health Co-op', KETTLE]);
+    expect(stair(await html(cleared, { pageId: cleared.site.homePageId }))).toEqual(
+      ['Orchard Row', 'Marrow Health Co-op', KETTLE].map((name) => ({ name, href: `/work/${entry(s, 'projects', name).slug}/`, whole: false }))
+    );
   }, 120_000);
 });
 
@@ -143,6 +152,12 @@ describe('Good Measure: another picture in the opening', () => {
     const overrides = placed(edited, edited.site.homePageId, 'hero.cutout').node.overrides!.media;
     expect(overrides.base).toMatchObject({ objectPosition: '50% 20%' });
     expect(overrides.phone ?? {}).not.toHaveProperty('objectPosition');
+    // The kit's own focus on a phone goes, and the owner's reaches the page.
+    const focused = (page: string) => [...page.matchAll(/object-position:\s*([^;}]+)/g)].map((m) => m[1].replace('!important', '').trim());
+    const at50 = focused(await html(edited, { pageId: edited.site.homePageId }, { styles: true }));
+    expect(at50).toContain('50% 20%');
+    expect(at50).not.toContain('45% 0%');
+    expect(focused(await html(s, { pageId: s.site.homePageId }, { styles: true }))).toContain('45% 0%');
   }, 120_000);
 });
 
@@ -169,6 +184,7 @@ describe('Alex Rowan: one more in the series', () => {
     for (const [i, tab] of tabs.entries()) {
       const panel = page.match(new RegExp(`<div\\b[^>]*id="${tab[0].match(/aria-controls="([^"]*)"/)![1]}"[^>]*>([\\s\\S]*?)</figure>`))!;
       expect(words(panel[1])).toBe(names[i]);
+      expect(panel[1]).toContain(`alt="${[(rest[1].image as { alt: string }).alt, (rest[0].image as { alt: string }).alt, 'A fourth cover'][i]}"`);
     }
     expect(page).not.toContain('Essays');
   }, 120_000);
@@ -197,9 +213,14 @@ describe('Frame Current: a recut film', () => {
     const row = [...home.matchAll(/<li\b[^>]*sequence__frame[\s\S]*?<\/li>/g)].map((m) => m[0]).find((li) => li.includes('The Last Ferry'))!;
     expect(row).toContain(`href="/projects/${slug}/"`);
     expect(words(row)).toContain('1 h 24 min');
+    expect(words(row)).toContain('recut for the festival with the crew’s own radio.');
     expect(markdown(s, s.site.homePageId)).toContain(`[The Last Ferry](./projects/${slug}/)`);
     const film = await html(s, { pageId: s.site.homePageId, entry: { collectionId: 'projects', entryId: id } });
+    // The credits already there stay, the new one after them; the still kept is as it was, the new one with its own line.
+    for (const line of values.credits as Array<{ spans: Array<{ text: string }> }>) expect(words(film)).toContain(line.spans.map((span) => span.text).join('').trim());
     expect(words(film)).toContain('Colour: Noor Haddad');
+    expect(words(film)).toContain(String(stills[0].caption));
+    expect(words(film)).toContain('The radio, turned down for the length of the crossing and up again at the ramp.');
     expect(film).toContain('alt="Lena at the rail"');
     expect(words(film)).toContain('1:02:40');
     expect(film).not.toContain(String(stills[1].caption));
@@ -218,12 +239,13 @@ describe('Gathered Days: a fourth package', () => {
     const cake = [...(await html(s, { pageId })).matchAll(/<details\b([^>]*)>([\s\S]*?)<\/details>/g)].map(([, attrs, tier]) => ({
       open: /\sopen\b/.test(attrs),
       says: words(tier.match(/<summary\b[^>]*>([\s\S]*?)<\/summary>/)![1]),
-      asks: words(tier.match(/<a\b[^>]*>([\s\S]*?)<\/a>/)![1])
+      asks: words(tier.match(/<a\b[^>]*>([\s\S]*?)<\/a>/)![1]),
+      where: tier.match(/<a\b[^>]*href="([^"]*)"/)![1]
     }));
     expect(cake).toEqual([
-      { open: false, says: 'Elopement £650 to £900, depending on the day', asks: 'Ask about an elopement' },
-      { open: false, says: `${tiers[2].name} From ${tiers[2].price}`, asks: tiers[2].actionLabel },
-      { open: false, says: 'Day Coordination From £1,400', asks: 'Ask about Day Coordination' }
+      { open: false, says: 'Elopement £650 to £900, depending on the day', asks: 'Ask about an elopement', where: '/enquire/' },
+      { open: false, says: `${tiers[2].name} From ${tiers[2].price}`, asks: tiers[2].actionLabel, where: '/enquire/' },
+      { open: false, says: 'Day Coordination From £1,400', asks: 'Ask about Day Coordination', where: '/enquire/' }
     ]);
     // The Markdown copy has each price with its own words before it, and where to ask.
     const md = markdown(s, pageId);
@@ -240,14 +262,21 @@ describe('A timetable', () => {
     ['wedding-planner', '/process/'],
     ['video-production', '/treatment/'],
     ['video-production', '/kiln-season-transcript/']
-  ])('reaches the Markdown copy whole, one more line with it: %s %s', (id, route) => {
+  ])('reaches the Markdown copy whole, one more line with it: %s %s', async (id, route) => {
     let s = kit(id);
     const pageId = pageAt(s, route);
     const at = placed(s, pageId, 'content.schedule');
     const items = at.node.props.items as Array<Record<string, string>>;
-    const added = { ...items[0], id: 'added', time: '18:45', title: 'A walk to the harbour', speaker: '', details: 'With the band, if it is dry.' };
+    const added: Record<string, string> = { ...items[0], id: 'added', time: '18:45', title: 'A walk to the harbour', speaker: '', details: 'With the band, if it is dry.' };
     s = edit(s, [{ type: 'instance.setProp', owner: at.owner, nodeId: at.nodeId, prop: 'items', value: [...items, added] as never }]);
     expect(errors(s)).toEqual([]);
+    // On the page the new line ends the last day, and each run of one day has its heading.
+    const page = await html(s, { pageId });
+    const timetable = page.slice(page.search(/<section\b[^>]*class="schedule\b/));
+    const titles = [...timetable.matchAll(/class="schedule__name[^>]*>([\s\S]*?)<\/span>/g)].map((m) => words(m[1]));
+    expect(titles).toEqual([...items, added].map((item) => words(item.title)));
+    const days = [...items, added].map((item) => item.day.trim()).filter((day, i, all) => day && day !== all[i - 1]);
+    expect([...timetable.matchAll(/<h[2-6]\b[^>]*schedule__day-heading[^>]*>([\s\S]*?)<\/h[2-6]>/g)].map((m) => words(m[1]))).toEqual(days);
     // Without the marks the copy adds, so that a line is found however it is set.
     const plain = (text: string) => text.replace(/[\\*]/g, '').replace(/\s+/g, ' ').trim();
     const md = plain(markdown(s, pageId));
@@ -259,5 +288,5 @@ describe('A timetable', () => {
         expect(found, `${item.title}: ${field}`).toBeGreaterThanOrEqual(0);
         from = found;
       }
-  });
+  }, 120_000);
 });

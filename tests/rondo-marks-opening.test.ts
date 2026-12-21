@@ -162,6 +162,7 @@ interface Mark {
   /** The step it stands in. */
   step: Box;
   whole: boolean;
+  fit: string;
   /** How far its artwork, as drawn, runs past the box, and how much room it leaves in it, on the side with least. */
   cropped: number;
   room: number;
@@ -182,13 +183,17 @@ const readMarks = (selector = '.marks__mark') => () =>
       box: box(r),
       step: box((img.closest('.marks__step') || img).getBoundingClientRect()),
       whole: style.objectFit === 'contain',
+      fit: style.objectFit,
       cropped: Math.max(0, -Math.min(...slack)),
       room: Math.min(...slack),
       background: style.backgroundColor
     };
   }))()`) as Promise<Mark[]>;
 
-/** The words of each title matching `selector` that are cut across two lines, at a hyphen of their own or a space aside. */
+/**
+ * The titles matching `selector`, how many are set smaller than Heading 2, and the words of them cut across two lines,
+ * at a hyphen of their own or a space aside.
+ */
 const readCuts = (selector: string) => () =>
   page!.evaluate(`(() => {
     const titles = [...document.querySelectorAll('${selector}')].filter((el) => el.getClientRects().length);
@@ -203,8 +208,12 @@ const readCuts = (selector: string) => () =>
           if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) cut.push(word[0]);
         }
     }
-    return { titles: titles.length, cut, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
-  })()`) as Promise<{ titles: number; cut: string[]; overflow: number }>;
+    const full = document.body.appendChild(document.createElement('i'));
+    full.style.fontSize = 'var(--so-text-h2-size)';
+    const smaller = titles.filter((title) => parseFloat(getComputedStyle(title).fontSize) < parseFloat(getComputedStyle(full).fontSize) - 0.5).length;
+    full.remove();
+    return { titles: titles.map((title) => title.textContent.trim()), smaller, cut, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  })()`) as Promise<{ titles: string[]; smaller: number; cut: string[]; overflow: number }>;
 
 /** Sets a sample's library record, as an owner's own picture of that type or shape would have it. */
 const record = (project: CaptureProject, id: string, change: Partial<AssetRecord>) => Object.assign(project.state.assets.assets[sampleAssetId('rondo', id)], change);
@@ -355,6 +364,8 @@ describe('Rondo’s marks, one of them wide', () => {
         expect(Math.abs(m.box.right - m.box.left - (m.box.bottom - m.box.top)), `${at}: its step is no square`).toBeLessThanOrEqual(1);
         expect(Math.abs(m.box.bottom - marks[0].box.bottom), `${at}: it is off the marks' line`).toBeLessThanOrEqual(1);
         if (i) expect(Math.abs(m.box.left - marks[i - 1].box.right), `${at}: ground shows before it`).toBeLessThanOrEqual(1);
+        if (i) expect(m.box.right - m.box.left, `${at}: it is no larger than the one before`).toBeGreaterThan(marks[i - 1].box.right - marks[i - 1].box.left);
+        if (!m.whole) expect(m.fit, `${at}: its fit`).toBe('cover');
         if (m.whole) expect(m.cropped, `${at}: it is cropped`).toBeLessThanOrEqual(0.5);
         expect(m.background === 'rgba(0, 0, 0, 0)', `${at}: its square has a ground`).toBe(!m.whole && name !== 'whole-marks-ground');
       }
@@ -369,6 +380,7 @@ describe('Rondo’s marks, one of them wide', () => {
     const project = starterProject('rondo', 'branding-agency' as StarterId);
     const kettle = Object.values(project.state.collections.projects.entries).find((e) => e.title === 'Kettle & Fold')!;
     Object.assign(kettle, { title: NAME });
+    Object.assign(kettle.values, { credits: [{ type: 'p', spans: [{ text: 'Photography: Ada Quist' }] }, { type: 'p', spans: [{ text: 'Signwriting: Port Street Signs' }] }] });
     Object.assign(kettle.values, { wholeMark: true, mark: { assetId: sampleAssetId('rondo', 'fs-kettle-cover'), alt: 'Wide' }, made: { assetId: null, alt: '' } });
     return { project, kettle };
   }
@@ -395,8 +407,14 @@ describe('Rondo’s marks, one of them wide', () => {
     expect(found).toHaveLength(9);
     for (const { name, where, reading } of found) {
       expect(reading.words, where).toMatchObject({ cut: [], overflow: 0 });
-      expect(reading.words.titles, where).toBeGreaterThan(0);
+      expect(reading.words.titles, where).toContain(NAME);
       expect(reading.marks, where).toHaveLength(name === 'study' ? 3 : 1);
+      // The case study's stair still climbs, with the credits over its low steps.
+      for (const [i, m] of reading.marks.entries()) {
+        if (!i) continue;
+        expect(Math.abs(m.box.bottom - reading.marks[0].box.bottom), `${where}: a step is off the line`).toBeLessThanOrEqual(1);
+        expect(m.box.right - m.box.left, `${where}: a step is no larger than the last`).toBeGreaterThan(reading.marks[i - 1].box.right - reading.marks[i - 1].box.left);
+      }
       for (const m of reading.marks) {
         expect(m.whole, where).toBe(true);
         expect(m.cropped, `${where}: the mark is cropped`).toBeLessThanOrEqual(0.5);
@@ -413,10 +431,21 @@ describe('Rondo’s marks, one of them wide', () => {
     entries.find((e) => e.title === 'Lowtide Cycles')!.title = 'Donaudampfschifffahrtsgesellschaft';
     project.cases = project.cases.filter((c) => c.name === 'home');
     for (const { width, where, reading } of await readings(project, readCuts('.posts--layout-prints .posts__title'))) {
-      expect(reading.titles, where).toBe(3);
+      expect(reading.titles, where).toHaveLength(3);
       expect(reading.overflow, where).toBe(0);
       // A word of thirty-four letters fits no half of a phone at a size anyone can read.
       expect(reading.cut, where).toEqual(width < 640 ? ['Donaudampfschifffahrtsgesellschaft'] : []);
+    }
+    // The kits' own names fit as they are, so none is set smaller.
+    for (const kit of ['branding-agency', 'freelance-designer']) {
+      const own = starterProject('rondo', kit as StarterId);
+      own.cases = own.cases.filter((c) => c.name === 'home');
+      const read = await readings(own, readCuts('.posts--layout-prints .posts__title'), VIEWPORTS.filter(([width]) => width >= 768));
+      expect(read).toHaveLength(2);
+      for (const { where, reading } of read) {
+        expect(reading.titles.length, `${kit}: ${where}`).toBeGreaterThan(0);
+        expect(reading, `${kit}: ${where}`).toMatchObject({ smaller: 0, cut: [], overflow: 0 });
+      }
     }
   });
 });

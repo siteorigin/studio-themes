@@ -95,9 +95,10 @@
 	const sizes = (first) => (first || layout === 'prints' ? SIZES.lead : beside ? SIZES.side : layout === 'standard' ? SIZES.column : SIZES[across]);
 	/**
 	 * The letters of a title's longest word, which its size in a narrow column is fitted to (a print's margin, a phone's half beside
-	 * a picture), so a long name is set smaller and never cut in two. Chinese, Japanese and Korean break between letters, so they have none to fit.
+	 * a picture), so a long name is set smaller and never cut in two. A word of up to ten letters fits as it is, and Chinese,
+	 * Japanese and Korean break between letters, so neither is counted.
 	 */
-	const longest = (title) => Math.max(1, ...(String(title).match(/[^\s\-–—/\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]+/g) ?? []).map((word) => word.length));
+	const longest = (title) => Math.max(1, ...(String(title).match(/[^\s\-–—/\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303f\uff00-\uffef]+/gu) ?? []).map((word) => [...word].length).filter((letters) => letters > 10));
 	/** The tile's index, in the label face: 01, 02 … */
 	const ordinal = (index) => String(index + 1).padStart(2, '0');
 </script>
@@ -866,7 +867,7 @@
 		}
 		.posts__item:where(.posts--layout-prints *) {
 			/* The width its words have. */
-			--posts-room: calc(100cqi * 5 / 12);
+			--posts-room: calc((100cqi * 5 - var(--so-grid-gutter) * 7) / 12);
 			grid-column: 1 / span 5;
 			align-self: end;
 		}
@@ -882,7 +883,7 @@
 			--posts-room: calc((100cqi - var(--so-space-xl)) * (25 - var(--posts-picture-adjust)) / 100);
 		}
 		.posts__item:where(.posts--layout-prints *):where(:nth-child(3n + 3)) {
-			--posts-room: calc(100cqi / 2 - var(--so-grid-gutter));
+			--posts-room: calc((100cqi - var(--so-grid-gutter)) / 2);
 			grid-column: 7 / -1;
 			margin-block-start: var(--so-space-2xl);
 		}
