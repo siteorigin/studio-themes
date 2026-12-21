@@ -161,7 +161,7 @@
 				}
 			],
 			"group": "Media",
-			"description": "A panorama runs above or below the words. The other layouts sit beside them on wide screens. Choose Original proportions for a picture that must stay whole."
+			"description": "A panorama runs above or below the words, so it also suits a hero inside a column. The other layouts sit beside them on wide screens. Choose Inset portrait for a tall picture, or Original proportions for one that must stay whole."
 		}
 	},
 	"copyFields": [

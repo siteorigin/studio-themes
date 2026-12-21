@@ -5,7 +5,9 @@
  * whose hero holds a block is served as plain HTML only while that block needs no scripts, and the hero's outline reads
  * its own words and then the block's (tests/section-outlines.test.ts holds every fixture to it). The fixtures are also
  * opened in Chromium, where the block must sit inside the copy column, after the buttons in reading and focus order,
- * and below them on the screen, at a phone's, a tablet's and a desktop's width.
+ * and below them on the screen, at a phone's, a tablet's and a desktop's width. Last, one owner's whole task on Business
+ * Home (#286): facts in, a portrait for the photograph, the picture on the other side, the picture out, the fixture's
+ * theme and back, with the block, the reading order and every other section checked at each step.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -17,6 +19,7 @@ import type { ThemePack } from '@catalogue/pack';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
 import { applyOperations } from '@pipeline/apply';
+import { provisionalSamples } from '@pipeline/site-kits';
 import { validateState } from '@pipeline/validate';
 import { staticHtmlVerdict } from '@generator/static-pages';
 import { documentMarkdown } from '@generator/llms';
@@ -399,5 +402,164 @@ describe('the Supporting block in the browser', () => {
       expect(m.inBlock, where).toHaveLength(1);
       expect(m.focusable.slice(-1), where).toEqual(m.inBlock);
     }
+  });
+});
+
+describe('an owner’s facts on Business Home while its hero changes', () => {
+  const previous = listThemes();
+  const packs = [FOUNDATION_PACK, FOUNDATION_ALT_PACK].map((theme) => packOf(theme, process.cwd()).pack);
+  let browser: Browser | undefined;
+  beforeAll(async () => {
+    registerPacks(packs);
+    const { chromium } = await import('playwright');
+    try {
+      browser = await chromium.launch();
+    } catch (err) {
+      if (!String(err).includes("Executable doesn't exist") || process.env.SUPPORTING_BLOCK_REQUIRE_BROWSER) throw err;
+    }
+  });
+  afterAll(async () => {
+    await browser?.close();
+    registerPacks(previous);
+  });
+
+  const componentOf = (s: ProjectState, n: InstanceNode) => s.components[n.definitionId]?.componentId;
+  const LINKED = { id: 'fact-3', label: 'Book by phone', value: '+1 555 0134', link: { type: 'tel', target: '+15550134' } };
+
+  /** Home after each of the owner's edits, each saved and reopened (a round trip through JSON) before the next. */
+  function task() {
+    let state = createStarterState('business', 'Millbrook Interiors', true, 'foundation');
+    provisionalSamples(state, packs[0], packs[0].media!.map((m) => m.id));
+    const owner = { kind: 'page' as const, id: state.site.homePageId };
+    const nodes = () => state.pages[owner.id].nodes as Record<string, InstanceNode>;
+    const heroId = Object.keys(nodes()).find((id) => componentOf(state, nodes()[id]) === 'hero.split')!;
+    const portrait = Object.values(state.assets.assets).find((a) => (a.height ?? 0) > (a.width ?? 0))!;
+    const kit = structuredClone(state);
+    const steps: { name: string; state: ProjectState }[] = [];
+    const edit = (name: string, ...operations: Record<string, unknown>[]) => {
+      state = JSON.parse(JSON.stringify(applyOperations(state, operations as never).state)) as ProjectState;
+      steps.push({ name, state });
+    };
+    const set = (prop: string, value: unknown) => ({ type: 'instance.setProp', owner, nodeId: heroId, prop, value });
+    const props = { ...FACTS, items: [...FACTS.items, LINKED] };
+    edit('facts', { type: 'node.insert', owner, parentId: heroId, slot: SLOT, componentId: 'block.facts', props });
+    const factsId = nodes()[heroId].slots![SLOT][0];
+    edit('portrait', set('image', { assetId: portrait.id, alt: 'A living room' }), set('pictureFormat', 'portrait'));
+    edit('other-side', { type: 'instance.setVariant', owner, nodeId: heroId, axis: 'layout', variant: 'default' });
+    edit('no-picture', set('image', { assetId: null, alt: '' }));
+    edit('fixture', { type: 'theme.apply', themeId: 'foundation-alt' });
+    edit('back', { type: 'theme.apply', themeId: 'foundation' });
+    return { kit, owner, heroId, factsId, steps };
+  }
+
+  it('keeps the block, its values and every other section through the whole task, and through the fixture’s theme and back', () => {
+    const { kit, owner, heroId, factsId, steps } = task();
+    const home = (s: ProjectState) => s.pages[owner.id].nodes as Record<string, InstanceNode>;
+    const facts = home(steps[0].state)[factsId];
+    for (const { name, state } of steps) {
+      expect(validateState(state).filter((d) => d.severity === 'error'), name).toEqual([]);
+      const now = home(state);
+      expect(now[heroId].slots, name).toEqual({ [SLOT]: [factsId] });
+      expect(componentOf(state, now[factsId]), name).toBe('block.facts');
+      expect(now[factsId].props, name).toEqual(facts.props);
+      // The kit's words, action and own styles stay on the hero.
+      expect(now[heroId].overrides, name).toEqual(home(kit)[heroId].overrides);
+      for (const prop of ['heading', 'lead', 'primaryLabel', 'primaryLink']) expect(now[heroId].props[prop], `${name} ${prop}`).toEqual(home(kit)[heroId].props[prop]);
+      // Nothing else on the page is touched, but for whose definition it draws from while the fixture's theme is on.
+      const rest = (s: ProjectState) =>
+        Object.fromEntries(Object.entries(home(s)).filter(([id]) => id !== heroId && id !== factsId).map(([id, n]) => [id, name === 'fixture' ? { ...n, definitionId: componentOf(s, n) } : n]));
+      expect(rest(state), name).toEqual(rest(kit));
+      // The hero's words, its action, then the facts in their order.
+      const markdown = documentMarkdown(state, { kind: 'page', pageId: owner.id }, '/');
+      const at = [String(now[heroId].props.heading), `[${String(now[heroId].props.primaryLabel)}]`, FACTS.heading, 'Fee', '$350, fixed', 'Time in your home', 'Book by phone', '+1 555 0134'].map((w) => markdown.indexOf(w));
+      expect(at.every((i) => i >= 0), name).toBe(true);
+      expect(at, name).toEqual([...at].sort((a, b) => a - b));
+    }
+    const [before, , after] = steps.slice(-3).map((s) => home(s.state));
+    expect(after[heroId]).toEqual(before[heroId]);
+    expect(after[factsId]).toEqual(before[factsId]);
+  });
+
+  it('keeps the block under the action, in the words’ column, with no gap left for a picture taken out', async () => {
+    if (!browser) return;
+    const { owner, steps } = task();
+    // Every step but the fixture's as a page of one project, so they are built once.
+    const shown = steps.filter((s) => s.name !== 'fixture');
+    const project = structuredClone(shown.at(-1)!.state);
+    const cases = shown.map(({ name, state }) => {
+      const pageId = `pg_${name.replace('-', '')}`;
+      project.pages[pageId] = { ...structuredClone(state.pages[owner.id]), id: pageId, route: `/${name}/` };
+      project.site.pageOrder.push(pageId);
+      return { name, pageId };
+    });
+    const rendered = await renderCases({ state: project, cases });
+    try {
+      await Promise.all(
+        [390, 768, 1280].map(async (width) => {
+          const page = await browser!.newPage({ viewport: { width, height: 900 } });
+          const heights: Record<string, number> = {};
+          for (const [i, { name }] of cases.entries()) {
+            const where = `${name} at ${width}`;
+            // Pictures and fonts are not needed to place the block.
+            await page.route('**/*', (route) =>
+              route.request().url().endsWith('/page.html') ? route.fulfill({ contentType: 'text/html; charset=utf-8', body: rendered.html(i) }) : route.abort()
+            );
+            await page.goto('http://home-hero.local/page.html', { waitUntil: 'load' });
+            const m = await page.evaluate(() => {
+              const box = (selector: string) => document.querySelector('section.hero')!.querySelector(selector)?.getBoundingClientRect().toJSON() as { top: number; bottom: number; left: number; right: number } | undefined;
+              const block = document.querySelector('.hero__supplement')!;
+              return {
+                section: document.querySelector('section.hero')!.getBoundingClientRect().height,
+                content: box('.hero__content')!,
+                lead: box('.hero__lead')!,
+                actions: box('.hero__actions')!,
+                block: box('.hero__supplement')!,
+                figure: box('.hero__figure'),
+                room: parseFloat(getComputedStyle(block).marginBlockStart) + parseFloat(getComputedStyle(block.parentElement!).rowGap),
+                afterActions: block.previousElementSibling?.classList.contains('hero__actions'),
+                wider: document.documentElement.scrollWidth - window.innerWidth
+              };
+            });
+            await page.unroute('**/*');
+            heights[name] = m.section;
+            expect(m.afterActions, where).toBe(true);
+            expect(m.wider, where).toBeLessThanOrEqual(0);
+            expect(m.block.left, where).toBeGreaterThanOrEqual(m.content.left - 1);
+            expect(m.block.right, where).toBeLessThanOrEqual(m.content.right + 1);
+            // Its own room above it and no more, under whichever of the words and the action ends lower.
+            expect(m.room, where).toBeGreaterThan(0);
+            expect(Math.abs(m.block.top - Math.max(m.lead.bottom, m.actions.bottom) - m.room), where).toBeLessThan(2);
+            if (name === 'no-picture' || name === 'back') {
+              expect(m.figure, where).toBeUndefined();
+              continue;
+            }
+            // Beside the words from a desktop's width, on the side the owner chose; over or under them below it.
+            const { figure, content } = m;
+            if (name === 'other-side') expect(width >= 1024 ? figure!.left - content.right : figure!.top - content.bottom, where).toBeGreaterThanOrEqual(-1);
+            else if (name === 'portrait' && width >= 1024) expect(figure!.right, where).toBeLessThanOrEqual(content.left + 1);
+            else expect(figure!.bottom, where).toBeLessThanOrEqual(content.top + 1);
+          }
+          expect(heights['no-picture'], `at ${width}`).toBeLessThan(heights['other-side']);
+          expect(heights.back, `at ${width}`).toBe(heights['no-picture']);
+          await page.close();
+        })
+      );
+    } finally {
+      rendered.dispose();
+    }
+  });
+
+  it('styles a linked fact as the others', async () => {
+    const { owner, factsId, steps } = task();
+    const { state } = applyOperations(steps[0].state, [
+      { type: 'node.setStyle', owner, nodeId: factsId, partId: 'value', scope: 'base', property: 'color', value: { token: 'color.brand' } }
+    ] as never);
+    const rendered = await renderCases({ state, cases: [{ name: 'home', pageId: owner.id }] });
+    const styled = rendered.html(0).replace(/<style[\s\S]*?<\/style>/g, '');
+    rendered.dispose();
+    const classesOf = (words: string) => new RegExp(`<(?:a|span)[^>]*class="([^"]*facts__value[^"]*)"[^>]*>(?:<!--[^>]*-->)*${words}`).exec(styled)?.[1].split(' ') ?? [];
+    const own = classesOf('Two hours').filter((c) => !c.startsWith('facts__') && !c.startsWith('svelte-'));
+    expect(own.length).toBeGreaterThan(0);
+    expect(classesOf('\\+1 555 0134')).toEqual(expect.arrayContaining(own));
   });
 });

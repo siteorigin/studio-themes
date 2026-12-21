@@ -497,7 +497,10 @@
 										"$prop": "secondLabel"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "stages"
+							}
 						},
 						{
 							"kind": "element",

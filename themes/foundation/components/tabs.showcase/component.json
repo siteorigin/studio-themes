@@ -427,11 +427,87 @@
 													"children": [
 														{
 															"kind": "text",
-															"id": "md-label",
+															"id": "md-label-1",
 															"tag": "span",
 															"text": {
 																"$item": "label"
+															},
+															"when": {
+																"$item": "heading"
 															}
+														},
+														{
+															"kind": "element",
+															"id": "md-label-not-1",
+															"tag": "span",
+															"unless": {
+																"$item": "heading"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-label-2",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	},
+																	"when": {
+																		"$item": "copy"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-label-not-2",
+																	"tag": "span",
+																	"unless": {
+																		"$item": "copy"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-label-3",
+																			"tag": "span",
+																			"text": {
+																				"$item": "label"
+																			},
+																			"when": {
+																				"$item": "image"
+																			}
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-label-not-3",
+																			"tag": "span",
+																			"unless": {
+																				"$item": "image"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-label-link",
+																					"tag": "span",
+																					"when": {
+																						"$item": "actionLink"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-label-4",
+																							"tag": "span",
+																							"text": {
+																								"$item": "label"
+																							},
+																							"when": {
+																								"$item": "actionLabel"
+																							}
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
 														}
 													]
 												}

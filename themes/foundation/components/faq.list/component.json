@@ -344,7 +344,10 @@
 																"$item": "question"
 															}
 														}
-													]
+													],
+													"when": {
+														"$item": "answer"
+													}
 												},
 												{
 													"kind": "rich",
@@ -353,7 +356,10 @@
 														"$item": "answer"
 													}
 												}
-											]
+											],
+											"when": {
+												"$item": "question"
+											}
 										}
 									]
 								}

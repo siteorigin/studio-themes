@@ -1535,5 +1535,37 @@
         }
       ]
     }
+  },
+  "supporting-portrait-long-facts": {
+    "props": {
+      "eyebrow": "",
+      "heading": "See the house before we draw it",
+      "lead": "The first visit is a walk through every room, with a plan to keep at the end of it.",
+      "primaryLabel": "Book a visit",
+      "primaryLink": { "type": "url", "target": "https://example.com/visit" },
+      "secondaryLabel": "",
+      "image": { "assetId": "@media:staircase", "alt": "A curved plaster staircase with pale oak treads beside an arched window" },
+      "pictureFormat": "portrait"
+    },
+    "variants": { "layout": "media-start", "tone": "inverse" },
+    "slots": {
+      "supplement": [
+        {
+          "component": "block.facts",
+          "props": {
+            "heading": "A first visit at a glance",
+            "headingLevel": "h2",
+            "items": [
+              { "id": "fact-1", "label": "Fee", "value": "$350, fixed", "link": { "type": "none", "target": "" } },
+              { "id": "fact-2", "label": "Time in your home", "value": "Two hours, on a weekday or a Saturday morning", "link": { "type": "none", "target": "" } },
+              { "id": "fact-3", "label": "What you keep", "value": "A measured plan of each room and a page of priorities, within a week", "link": { "type": "none", "target": "" } },
+              { "id": "fact-4", "label": "Where", "value": "14 Mill Lane\nMillbrook", "link": { "type": "none", "target": "" } },
+              { "id": "fact-5", "label": "What to bring", "value": "Photographs, a rough budget and the names of everyone who uses the room", "link": { "type": "none", "target": "" } },
+              { "id": "fact-6", "label": "Book by phone", "value": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } }
+            ]
+          }
+        }
+      ]
+    }
   }
 }

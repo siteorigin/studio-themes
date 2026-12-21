@@ -403,7 +403,10 @@
 																"$item": "caption"
 															}
 														}
-													]
+													],
+													"when": {
+														"$item": "image"
+													}
 												}
 											]
 										}
