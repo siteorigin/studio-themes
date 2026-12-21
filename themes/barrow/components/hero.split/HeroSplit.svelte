@@ -446,6 +446,15 @@
 			margin-inline-start: 0;
 			padding-block: var(--so-space-lg);
 			padding-inline: var(--hero-edge) var(--so-space-lg);
+			background: linear-gradient(var(--hero-ground), var(--hero-ground));
+			background-color: inherit;
+		}
+		/* The section's colour over its tone's: one the owner makes see-through is still solid here. */
+		.hero__products:where(.hero--layout-stage *):where(:has(> :global(.facts), > :global([data-so-node]) > :global(.facts)))::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: -1;
 			background-color: inherit;
 		}
 	}

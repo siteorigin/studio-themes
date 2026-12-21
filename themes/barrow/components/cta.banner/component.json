@@ -622,6 +622,7 @@
 		"media"
 	],
 	"rebuildReview": {
-		"implementation": "4b11bde1b0bd2936978df42e5ba49fbad2180cfde76cacb00e3a4cc30a6ee178"
+		"implementation": "4b11bde1b0bd2936978df42e5ba49fbad2180cfde76cacb00e3a4cc30a6ee178",
+		"refused": "puts its picture on the side its layout calls for, which a design of your own can lose when it takes this section’s place."
 	}
 }

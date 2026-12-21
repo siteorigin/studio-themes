@@ -34,7 +34,7 @@ afterAll(async () => {
   await browser?.close();
 });
 
-/** In the page: the ground the note stands on and the section's, how the two meet, and each of the note's words outside it. */
+/** In the page: where the note stands in the band and beside the copy, its words, and how many of them lie outside it. */
 function note() {
   const section = document.querySelector<HTMLElement>('section.hero')!;
   const holder = section.querySelector<HTMLElement>('.hero__products')!;
@@ -46,8 +46,6 @@ function note() {
     stage: section.classList.contains('hero--layout-stage'),
     fade: figure && figure.querySelector('img') ? getComputedStyle(figure, '::after').opacity : null,
     words: words.map((el) => el.textContent!.trim()),
-    ground: getComputedStyle(holder).backgroundColor,
-    section: getComputedStyle(section).backgroundColor,
     clear: ground.top >= Math.max(...copy),
     foot: Math.round(band.bottom - ground.bottom),
     past: Math.max(0, Math.round(ground.right - band.right), Math.round(band.left - ground.left)),
@@ -58,6 +56,19 @@ function note() {
       return r.left < ground.left || r.right > ground.right || r.top < ground.top || r.bottom > ground.bottom;
     }).length
   };
+}
+/** The colour drawn in the note's far corner, clear of its words and rules: over the garment, were there no ground. */
+async function ground(page: Page): Promise<number[]> {
+  const box = (await page.locator('.hero__products').boundingBox())!;
+  const shot = await page.screenshot({ clip: { x: Math.floor(box.x + box.width - 12), y: Math.floor(box.y + box.height - 12), width: 4, height: 4 } });
+  return page.evaluate(async (png) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${png}`;
+    await image.decode();
+    const draw = document.createElement('canvas').getContext('2d')!;
+    draw.drawImage(image, 0, 0);
+    return [...draw.getImageData(1, 1, 1, 1).data].slice(0, 3);
+  }, shot.toString('base64'));
 }
 const NOTE = ['Caring for twill', 'Wash', 'Cool, with similar colours', 'Dry', 'Flat, or tumble on low', 'Iron', 'While damp, for a crisp finish'];
 
@@ -81,10 +92,14 @@ describe('a care note on Barrow’s Stage opening', () => {
     if (!browser) return ctx.skip();
     await drawn('stage-note-no-fade', [768, 1023, 1280], async (page, width) => {
       const found = await page.evaluate(note);
-      expect(found, `${width}px`).toEqual({ stage: true, fade: '0', words: NOTE, ground: found.section, section: expect.stringMatching(/^rgb\(/), clear: true, foot: 0, past: 0, outside: 0 });
-      // The section in a colour of the owner's: the note stands on that one.
-      await page.evaluate(() => { document.querySelector<HTMLElement>('section.hero')!.style.background = 'rgb(0, 0, 0)'; });
-      expect((await page.evaluate(note)).ground, `${width}px`).toBe('rgb(0, 0, 0)');
+      expect(found, `${width}px`).toEqual({ stage: true, fade: '0', words: NOTE, clear: true, foot: 0, past: 0, outside: 0 });
+      expect(await ground(page), `${width}px`).toEqual([255, 255, 255]);
+      // The section in a colour of the owner's: the note stands on that one, and on the tone's own through a clear one.
+      const recolour = (color: string) => page.evaluate((c) => { document.querySelector<HTMLElement>('section.hero')!.style.background = c; }, color);
+      await recolour('rgb(16, 32, 48)');
+      expect(await ground(page), `${width}px, in the owner's colour`).toEqual([16, 32, 48]);
+      await recolour('transparent');
+      expect(await ground(page), `${width}px, with none`).toEqual([255, 255, 255]);
     });
   });
 

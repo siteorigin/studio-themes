@@ -94,6 +94,9 @@ describe("Barrow's product facts", () => {
   it('show a row with no value as missing, or, with missing values hidden, not at all', async () => {
     const items = [{ id: 'wash', label: 'Wash', value: '' }];
     expect(await draw('block.facts', { heading: '', items })).toMatch(/<dt[\s\S]*Wash[\s\S]*—/);
+    const mixed = await draw('block.facts', { heading: '', items: [...items, { id: 'dry', label: 'Dry', value: 'Flat' }], hideMissing: true });
+    expect(mixed).toContain('Dry');
+    expect(mixed).not.toContain('Wash');
     expect((await draw('block.facts', { heading: '', items, hideMissing: true })).replace(/<!--[^>]*-->/g, '').trim()).toBe('');
   });
 

@@ -85,7 +85,7 @@ describe('Barrow’s live products and Make it my own', () => {
     });
     expect(said).toHaveLength(66);
     expect(said.filter(([, verdict]) => verdict === 'never')).toHaveLength(32);
-    expect(said.filter(([, verdict]) => verdict === 'offered').map(([id]) => id).sort()).toEqual(['content.text', 'cta.banner']);
+    expect(said.filter(([, verdict]) => verdict === 'offered').map(([id]) => id)).toEqual(['content.text']);
   });
 
   it('offers no store component, and no section that could hold one', () => {

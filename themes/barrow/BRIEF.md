@@ -130,11 +130,18 @@ Ask Google research (generic queries only) and the supplied trends package (`.tm
 
 What each section declares (`rebuildReview`), read against the pinned Studio's `docs/themes.md`:
 
-- **Offered:** `content.text`, `cta.banner`. Neither has a slot, so neither can hold a live shelf.
-- **Refused, for what the owner or a visitor would lose:** the other 32 sections, each in its own `component.json`. Every
+- **Offered:** `content.text`. It has no slot, so it can't hold a live shelf.
+- **Refused, for what the owner or a visitor would lose:** the other 33 sections, each in its own `component.json`. Every
   section that can hold live products is among them, `hero.split`, `hero.centered` and `intro.page` first.
 - **Never offered by Studio:** the 32 store, shell, form, block, list and player components. So no copy of a store
   component, with sample prices in it, can be made this way.
 
-`tests/barrow-live-shelf.test.ts` holds this. `hero.centered` could be offered once Studio closes one gap: a design can
-declare a slot and show it only under a condition, and the switch does not notice that the products in it are hidden.
+`tests/barrow-live-shelf.test.ts` holds this. Two of the refusals wait on Studio, whose switch to the new design says
+nothing of what is lost:
+
+- `hero.centered`: a design can declare a slot and show it only under a condition, so the products in it are hidden.
+- `cta.banner`: a picture left on the side its layout gives it (after the words when Start-aligned, as in Relay Sound's
+  Goes with panels) moves to the other side.
+
+`content.text` has a small case of the second: in Notice, the rule above that the layout turns on is off after the
+switch, until the owner turns Rule above on. No kit uses Notice, and the design can draw the line itself.
