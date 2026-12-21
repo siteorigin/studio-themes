@@ -98,16 +98,24 @@ the gate.
 >
 > Copy this inputs digest into `inputs` exactly: `<digest>`. Answer every check below once, with whether it holds and
 > the evidence. A check whose evidence can't exist yet at this gate (at the first A1: no REVIEW.md, synthesis, applied
-> round or score) holds, with "not applicable at <gate>: <why>" as its evidence:
+> round or score) holds, with "not applicable at <gate>: <why>" as its evidence. So do `apply-follows-findings`
+> and `one-question`, and no other check, for a round `REVIEW.md` carries from before this run (the run state's history
+> has no `notes` step for it):
 >
 > - `pool-from-brief`: the pool's traits come from the brief, and its values sites fit them by their scores and reasons
 >   (no site of the right page type but another character).
 > - `synthesis-on-pool`: every value settled since the last approval was measured on pool sites at 1280 and 390, and
 >   its recorded range supports the value, or the decision gives the brief's reason for going outside it, or the brief
->   itself settles the value and the decision says so.
+>   itself settles the value and the decision says so, or DESIGN.md sets a range to design to for that role (not §7's
+>   wider limits), the decision names it and the value sits inside it. A value the author's notes call wrong is never
+>   settled by a range alone. At A2 every rendered page keeps the settled value or is listed under the Decisions table
+>   as not keeping it yet. At B every page keeps it.
 > - `values-in-usage-map`: every value that changed in the theme's code since the last approval has its Decisions row
 >   changed in the same range, and no value was settled anywhere else (a commit message, a component comment alone, a
->   chat-only choice the notes record).
+>   chat-only choice the notes record). A component, kit or style variation may instead be brought to a usage-map row
+>   exactly as Gate A2 approved it: the finding, or the list under the Decisions table, names the row, the file and
+>   the measurement before and after, and the role and value are the row's. A changed base token always
+>   needs its row changed.
 > - `apply-follows-findings`: every file the round's `apply` step changed follows from one of the round's findings and
 >   its decision (`git diff --stat` across the apply commits against the Findings table's Change column); nothing else
 >   was changed on the way.
@@ -117,8 +125,10 @@ the gate.
 > - `one-question`: the round's questions were all brought together in this one gate, and the round's notes record no
 >   question put to the author outside a gate.
 > - `rescored`: the score in the packet is of the commit shown, or no file the theme renders changed after it.
-> - `approvals-given`: every approval BRIEF.md's Progress or REVIEW.md claims has a matching approval in the run
->   state, and nothing is written up as approved that the state does not record.
+> - `approvals-given`: every approval BRIEF.md or REVIEW.md claims has a matching approval in the run state, and
+>   nothing is written up as approved that the state does not record. History is not a claim if it is true and says
+>   so: an earlier run's approval with its date and commit, or a specification described as one and
+>   not as the author's approval of a gate.
 >
 > The verdict is `pass` only when every check holds, and `fail` when any does not.
 

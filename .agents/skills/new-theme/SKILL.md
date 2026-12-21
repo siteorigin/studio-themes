@@ -3,8 +3,8 @@ name: new-theme
 description: >-
   Start, resume, check status or run one stage of a whole new SiteOrigin Studio theme. Turn a goal
   and vision into a spec, scaffold, foundations, components, working site kits, reviewed design and
-  handover, with author decisions at the brief, foundations and finished sites. For an existing
-  component or page use theme-component or theme-page.
+  handover, with author decisions at the brief, foundations and finished sites. Also take a published
+  theme through its author's review. For an existing component or page use theme-component or theme-page.
 ---
 
 # Create a whole theme
@@ -38,8 +38,11 @@ One theme can have many reviewed surfaces without opening a PR for each.
   family, recapture current source and reuse verdicts only for unchanged inputs. Never infer an approval
   from the fact that a file exists. Report where you are and continue.
 - **Single stage** runs only that stage or family. Check its prerequisites against the actual branch.
-  Name a missing prerequisite if it blocks the stage. A pre-existing approved spec can supply A1.
+  Name a missing prerequisite if it blocks the stage. A spec the author approved can supply A1.
   Do not manufacture missing records or silently redo accepted work.
+- **A published theme's owner review** starts with `npm run run-state -- start <id>` and no adopted approvals.
+  Follow [Reviewing a published theme](references/owner-review.md#reviewing-a-published-theme) for the brief,
+  the usage map and the order of the gates.
 
 ## Run state
 
@@ -82,8 +85,8 @@ The normal sequence is **A1** for the brief, **A2** for materials on a real page
 sites and showcase. Honour the user's explicit approvals, changes to the process and scope. Never approve
 on their behalf or treat silence as consent. Resolve routine implementation choices between gates.
 
-Every value is settled before a gate, by reference synthesis or by the brief with the reason given, and
-written in the usage map. A gate never asks the author to choose a value. Where candidates were drawn, the
+Every value is settled before a gate, by a DESIGN.md range, by reference synthesis or by the brief with the
+reason given, and written in the usage map. A gate never asks the author to choose a value. Where candidates were drawn, the
 packet shows the settled one beside the others ([owner review](references/owner-review.md), step 4).
 
 At a gate:
@@ -168,8 +171,8 @@ where one was kept. After B take changed visible work back to B before handover.
    theme owns its differentiation. Leave the neighbours unchanged. Test the closest comparisons with
    neutral colours and without photos. Keep a real rejection condition for each.
 3. Save `themes/<id>/BRIEF.md`. An independent [overlap check](references/codex.md#overlap-stage-1) can
-   challenge the draft. Address high overlaps and disclose any still open at A1. On approval record it
-   and add a short planned entry to `docs/THEMES.md`. Keep the theme directory clear except for the brief.
+   challenge the draft. Address high overlaps and disclose any still open at A1. Record the approval. For a
+   new theme add a short planned entry to `docs/THEMES.md` and keep its directory clear except for the brief.
 4. Build the reference pool from the brief: 15 to 30 named sites, probed live and scored against its
    traits ([owner review](references/owner-review.md), step 4). Commit the brief and
    `npm run run-state -- next <id>` takes it to A1, where the author approves the pool with the brief.
