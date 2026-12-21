@@ -53,7 +53,7 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   when the section's heading is empty, where the themes draw it at that level. Project health then reports a skipped
   level the page does not have (`HEADING_LEVEL_SKIP`), which fails [the kit check](../shared/kit-health.ts). An
   outline can say both cases ([SVELTE](SVELTE.md#the-manifest)). Those of Cruet's `pricing.menu` and
-  `content.schedule`, Rondo's `features.grid` and `features.alternating`, Pavilion's `team.grid` and `routes.growing`,
+  `content.schedule`, Purlin's sections with titled items, Rondo's `features.grid` and `features.alternating`, Pavilion's `team.grid` and `routes.growing`,
   and Waypost's `team.grid` and `blog.posts` do. Any other theme's section needs the same before a kit leaves its
   heading empty. The smallest change upstream is an outline flag for a title that takes the section's own level when
   the heading is empty: not every section does, and Foundation's `features.grid` always goes one lower. No upstream
@@ -66,8 +66,8 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   level to Heading 2, which draws the same, and give the page a title of its own.
 - **Grouped lists in the Markdown copy.** Studio groups a menu's courses and a schedule's days itself only for
   Foundation's sections ([`rendersAsShipped`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/shipped-copy.ts#L325-L327)).
-  Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's Markdown copy and
-  the heading outline Project health reads name the course or day again on every item.
+  Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's and Purlin's
+  Markdown copy and the heading outline Project health reads name the course or day again on every item.
 - **What an outline can't ask.** An outline's node takes one `when` and one `unless`, and each reads whether a property
   or an item's field has a value. They can't read a layout option, another choice, a heading level, a slot, or whether
   any row of a list shows or has a link, though `shownWhen` can read a layout, and a node can't hold two of either. An empty list can be asked about
@@ -91,6 +91,10 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   - Mullion's `hero.split` second picture and `intro.page` keep a caption, its work's name and its link in a layout that
     hides them, and they still reach the copy. `faq.list`'s questions are headings on the page in its Columns and Labels
     layouts, but not in its outline.
+  - Purlin's `content.media` reads its caption where the picture stands in the first layout, and `contact.details` reads
+    its action after the opening words, where the call card puts it under the first method. `content.routes` leaves its
+    calendar's marked days out, so say how often in the choice's own words, as Clear Day does. `pricing.compare` gives
+    its buttons but not its table, which an outline has no node for.
 - **A form's choices from a collection.** A site kit can connect a list to a collection (`listSources`), but not a form
   question's choices: the pinned [theme content reader](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/theme-content.ts#L246)
   drops `choiceSources` ([siteorigin/studio#7041](https://github.com/siteorigin/studio/issues/7041)). Gather Catering's
