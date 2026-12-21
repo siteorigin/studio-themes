@@ -775,14 +775,40 @@
 										},
 										{
 											"kind": "text",
-											"id": "emptyText",
-											"tag": "p",
+											"id": "emptyTitle",
+											"tag": {
+												"$prop": "headingLevel"
+											},
 											"text": {
 												"$prop": "emptyText"
+											},
+											"unless": {
+												"$prop": "heading"
 											},
 											"when": {
 												"$prop": "emptyText"
 											}
+										},
+										{
+											"kind": "element",
+											"id": "md-titled",
+											"tag": "div",
+											"when": {
+												"$prop": "heading"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "emptyText",
+													"tag": "p",
+													"text": {
+														"$prop": "emptyText"
+													},
+													"when": {
+														"$prop": "emptyText"
+													}
+												}
+											]
 										}
 									]
 								}

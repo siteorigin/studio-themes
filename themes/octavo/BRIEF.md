@@ -113,32 +113,33 @@ A publication's Home is a bounded, curated front page, not an index (#288). Chan
 twice. Every story need not stay on Home: the topics bar, each topic's archive and All stories reach the rest.
 
 - Field Notes Home is a lead group of the first seven of Articles, then Streets and Rooms. Each topic section is the
-  newest three of its category that no list above it on the page shows (Leave out entries shown above, Studio's
-  `skipShown`), however many the lead group takes. With the kit's eleven stories, any one story moved to the top leaves
+  first three of its category, in Articles' order, that no list above it on the page shows (Leave out entries shown
+  above, Studio's `skipShown`), however many the lead group takes. With the kit's eleven stories, any one story moved to the top leaves
   every story on Home. After a second promotion a story from Objects, which has no section, can fall to eighth. It then
   leaves Home and stays on Objects and page 2 of All stories.
 - A story leads by being put first in Articles, in Content (Move to first) or through the assistant, or, while Articles
   keeps date order, by having the newest date.
-- A story filed under two topics shows once, in the first of their sections down the page. Renaming a topic keeps its
+- A story filed under two topics shows once, in the first of their sections down the page with room for it. Renaming a topic keeps its
   section: the category is chosen by ID, and Studio's rename carries the section's choice and its archive link along.
   The section's own heading and link words are the owner's to change.
-- What a list above leaves out is what Studio chose for it, so a lead group given a Most stories to show below its
-  count holds back stories no one sees. Set the count instead. A lead group hidden on phones alone still holds its
-  stories back there.
+- A topic section leaves out what Studio chose for the lists above it, whether or not visitors see all of it. A lead
+  group whose Most stories to show is below its count, or with only its Stories part hidden, holds back stories no one
+  sees, and one hidden on phones alone holds them back there. Set the count, or hide the whole section at every size,
+  which holds back none.
 - Mara Linden's Also by leaves out the featured book by its link. Featuring another book means choosing it in both
   `book.feature` and Also by.
-- The Markdown copy lists what each section shows. An entry page's related list can name one more there
-  ([Studio gaps](../../docs/studio-gaps.md)).
+- The Markdown copy lists what each section shows. An entry page's related list can name its next entry there, or be
+  there when the page has nothing left to relate ([Studio gaps](../../docs/studio-gaps.md)).
 
 ## Make it my own
 
 Each section Studio could rebuild as a design of the owner's own has been read, and says in its `component.json`
 (`rebuildReview`) whether one can be it. `npm run check:rebuild -- dist/packs/octavo` lists them with the reasons.
 
-- **A design can**: the centred and screenshot openings, logos, the feature grid and alternating rows, tabs, figures,
-  plans, the table, gallery, carousel, map, embed, call to action, the two layout sections and the issue's contents.
+- **A design can**: the centred and screenshot openings, logos, the feature grid, tabs, figures, plans, the
+  table, gallery, carousel, map, embed, call to action, the two layout sections and the issue's contents.
 - **Only the code can**: what is worked out from the words, the pictures or the list (the split opening, the matrix,
-  form backs, first letters, quote openings, initials, numbering from a chosen start, the billing switch, comparison
+  alternating rows, form backs, first letters, quote openings, initials, numbering from a chosen start, the billing switch, comparison
   and rate card, schedule, FAQ, contact details, book feature and shelf), what reads the page a visitor is on
   (breadcrumbs, topics), and what runs (search, picture comparison, the measured tour, page turning).
 

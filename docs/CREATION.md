@@ -285,7 +285,8 @@ For each family, and once for the IDs that share a decision, check and record in
    stands, and naming component IDs prints the declaration to paste. Studio itself never offers a shell part, form,
    store section, block, live list or player, so those declare nothing. Declare last: any change to the code or the
    contract ends the review, `tests/rebuild-review.test.ts` and `npm run sopack` refuse it, and the section is read
-   again. Studio offers it to people once a signed release carries the review.
+   again. Studio offers it only on a section exactly as a release SiteOrigin signed ships it, so try it once that
+   release is out.
 5. **Another host.** Place the source on an unlike theme's site and repeat the edit there
    ([#281](https://github.com/siteorigin/studio-themes/issues/281)).
 

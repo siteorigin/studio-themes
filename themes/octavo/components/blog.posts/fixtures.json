@@ -811,17 +811,7 @@
 			"thumbnail": "square"
 		}
 	},
-	"after-lead": {
-		"props": {
-			"heading": "The rest of the issue",
-			"count": 3,
-			"skipShown": true
-		},
-		"variants": {
-			"layout": "ledger"
-		}
-	},
-	"last-entry": {
+	"one-entry": {
 		"props": {
 			"heading": "From the back page",
 			"count": 1
@@ -840,7 +830,7 @@
 			"layout": "grid"
 		}
 	},
-	"topic-after-lead": {
+	"topic": {
 		"props": {
 			"heading": "Streets",
 			"eyebrow": "",
@@ -852,8 +842,7 @@
 				"type": "url",
 				"target": "https://example.com/articles/category/streets/"
 			},
-			"category": "streets",
-			"skipShown": true
+			"category": "streets"
 		},
 		"variants": {
 			"layout": "feature",

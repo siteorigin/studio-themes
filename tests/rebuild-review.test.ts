@@ -7,8 +7,12 @@
  *   npm run build:fast -- --only octavo
  *   npm run check:rebuild -- dist/packs/octavo [componentId …]
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import type { ComponentDefinition } from '@shared/types';
+import { PACK_MANIFEST, type PackManifest } from '@catalogue/pack';
 import { rebuildRows } from '@builder-scripts/packs/rebuild-reviews';
 import { rebuildImplementation } from '@engine/rebuild-review';
 import { rebuildExclusion } from '@engine/theme-rebuild';
@@ -16,6 +20,10 @@ import { THEMES } from '@themes/index';
 import { OCTAVO_PACK } from '@themes/octavo';
 import { packOf } from '../shared/release';
 import { rebuildReviewsUnheld } from '../shared/rebuild-review';
+import { loadedRelease } from './helpers/release';
+
+// Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
+vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
 
 const released = (theme: (typeof THEMES)[number]) => packOf(theme, process.cwd()).pack;
 
@@ -32,6 +40,19 @@ describe('Make it my own reviews', () => {
     expect(states.unreviewed).toBeUndefined();
     expect(states.offered).toContain('hero.centered');
     expect(states.refused).toContain('book.excerpt');
+  });
+
+  it('hold as well in the release’s own pack.json, which is what is signed, as in the theme the app loads from it', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'so-rebuild-review-'));
+    try {
+      const loaded = await loadedRelease(OCTAVO_PACK, root);
+      const manifest = JSON.parse(readFileSync(join(root, 'octavo', PACK_MANIFEST), 'utf8')) as PackManifest;
+      expect(rebuildReviewsUnheld(manifest)).toEqual([]);
+      const hashes = (components: readonly ComponentDefinition[]) => Object.fromEntries(components.map((c) => [c.componentId, rebuildImplementation(c)]));
+      expect(hashes(manifest.components)).toEqual(hashes(loaded.components));
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it('stop holding once the section changes, or for one that no design can be', () => {

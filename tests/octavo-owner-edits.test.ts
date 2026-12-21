@@ -26,6 +26,7 @@ import { documentMarkdown } from '@generator/llms';
 import { renderSitePages } from '@builder-scripts/packs/previews';
 import { OCTAVO_PACK } from '@themes/octavo';
 import { PUBLICATION_COLLECTIONS } from '@themes/octavo/kits/publication-data';
+import { renderCases } from '../scripts/capture-project';
 import { asPublished } from '../scripts/outline-check';
 import { loadedRelease } from './helpers/release';
 
@@ -248,15 +249,30 @@ describe('Field Notes Quarterly’s Home after a change of lead', () => {
     expect(rooms).toContain(`href="${collection.settings.route}category/${id}/"`);
   });
 
+  it.each([
+    ['takes fewer stories', 4, (nodeId: string) => ({ type: 'instance.setProp', nodeId, prop: 'count', value: 4 })],
+    ['is hidden at every size', 0, (nodeId: string) => ({ type: 'node.setStyle', nodeId, scope: 'base', property: 'hidden', value: true })],
+    ['is deleted', 0, (nodeId: string) => ({ type: 'node.remove', nodeId })]
+  ])('fills the topic sections with what the lead group leaves when it %s', async (_name, taken, edit) => {
+    const page = start.pages[homeId(start)];
+    const lead = Object.values(page.nodes).find((n) => n.kind === 'instance' && n.props.headingLevel === 'h1' && n.props.count === 7)!;
+    const s = applyOperations(start, [{ owner: { kind: 'page', id: page.id }, ...edit(lead.id) }] as never).state;
+    // A lead group hidden at every size is still in the page, before the sections, and the topics start over as if it were not.
+    const [streets, rooms] = lists(await home(s)).slice(-2);
+    const rest = ordered.slice(taken).map((e) => route(collection, e));
+    expect(entryLinks(streets, routes)).toEqual(rest.filter((r) => topicOf(r) === 'streets').slice(0, 3));
+    expect(entryLinks(rooms, routes)).toEqual(rest.filter((r) => topicOf(r) === 'rooms').slice(0, 3));
+  });
+
   it('keeps a topic’s stories on Home however many newer stories the other topics have', async () => {
-    // Twenty newer Objects stories put every Streets and Rooms story past the first twenty-four or so of Articles.
-    const newer = Array.from({ length: 20 }, (_, i) => ({
+    // Forty newer Objects stories put every Streets and Rooms story past the first forty of Articles.
+    const newer = Array.from({ length: 40 }, (_, i) => ({
       type: 'entry.create' as const,
       collectionId: collection.settings.id,
       entryId: `en_newer${i}`,
       title: `Object ${i}`,
       slug: `object-${i}`,
-      publishedAt: `2026-12-${String(i + 1).padStart(2, '0')}`,
+      publishedAt: new Date(Date.UTC(2026, 11, 1 + i)).toISOString().slice(0, 10),
       draft: false,
       terms: { categories: ['objects'] }
     }));
@@ -285,6 +301,31 @@ describe('Mara Linden’s Home after the books change order', () => {
       expect(s.collections[books.settings.id].settings.entryOrder).toEqual(order);
       const also = lists(await home(s)).find((l) => l.includes('Also by Mara Linden'))!;
       expect(entryLinks(also, routes)).toEqual(order.filter((id) => id !== ledger).map((id) => route(books, books.entries[id])));
+    }
+  });
+});
+
+describe('an article’s related stories', () => {
+  it('are three others, without the next and previous stories the page links to', async () => {
+    const s = site('niche-publication');
+    const collection = articles(s);
+    const ordered = byDate(collection);
+    const routes = new Set(ordered.map((e) => route(collection, e)));
+    // The newest (nothing newer to link to), one in the middle, and the oldest.
+    const at = [0, 5, ordered.length - 1];
+    const rendered = await renderCases({
+      state: s,
+      cases: at.map((i) => ({ name: `story-${i}`, pageId: homeId(s), entry: { collectionId: collection.settings.id, entryId: ordered[i].id } }))
+    });
+    try {
+      at.forEach((i, n) => {
+        const related = lists(rendered.html(n)).at(-1)!;
+        expect(related).toContain('More stories');
+        const others = ordered.filter((_, j) => Math.abs(j - i) > 1).map((e) => route(collection, e));
+        expect(entryLinks(related, routes)).toEqual(others.slice(0, 3));
+      });
+    } finally {
+      rendered.dispose();
     }
   });
 });
@@ -426,6 +467,13 @@ describe('the Markdown copy of a front page', () => {
       Object.values(s.pages[id].nodes).some((n) => n.kind === 'instance' && n.props.heading === heading)
     )!;
     const shown = entryLinks(lists(await render(s, pageId)).find((l) => l.includes(heading))!, routes);
+    // The first `most` of the collection, in its order, without the entry the page features.
+    const now = s.collections[collection.settings.id];
+    const order = now.settings.entryOrder ?? byDate(now).map((e) => e.id);
+    const placed = Object.values(s.pages[pageId].nodes).find((n) => n.kind === 'instance' && n.props.heading === heading)! as { props: Record<string, unknown> };
+    const featured = order.filter((id) => JSON.stringify(placed.props.leaveOut).includes(id));
+    expect(featured).toHaveLength(1);
+    expect(shown).toEqual(order.filter((id) => id !== featured[0]).slice(0, most).map((id) => route(now, now.entries[id])));
     expect(shown).toHaveLength(most);
     const copy = markdown(s, pageId);
     expect(linked(under(copy.md, heading), copy.at, routes)).toEqual(shown);

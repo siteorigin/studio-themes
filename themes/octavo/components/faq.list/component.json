@@ -781,6 +781,6 @@
   },
   "rebuildReview": {
     "implementation": "69e85ce2e9f8441f601c7ab1d8917185416436d109d3c0c425cd8772054550cf",
-    "refused": "sets the first line of an answer large only when it is short, and numbers its questions as they change, which a design of your own can’t work out."
+    "refused": "sets an answer’s opening paragraph large only when it is short, and numbers its questions as they change, which a design of your own can’t work out."
   }
 }
