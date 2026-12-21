@@ -1544,7 +1544,7 @@
       "primaryLabel": "Book a visit",
       "primaryLink": { "type": "url", "target": "https://example.com/visit" },
       "secondaryLabel": "",
-      "image": { "assetId": "@media:staircase", "alt": "A curved plaster staircase with pale oak treads beside an arched window" },
+      "image": { "assetId": "@media:corner-morning", "alt": "A round table and a green chair by a window in early sun, with half a slice of toast left on a plate" },
       "pictureFormat": "portrait"
     },
     "variants": { "layout": "media-start", "tone": "inverse" },

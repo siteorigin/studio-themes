@@ -282,6 +282,7 @@ describe('the Supporting block in the browser', () => {
     'supporting-heading-no-image',
     'supporting-project-panorama',
     'supporting-portrait-inverse',
+    'supporting-portrait-long-facts',
     'supporting-block-alone',
     'photo'
   ];
@@ -295,6 +296,7 @@ describe('the Supporting block in the browser', () => {
     'supporting-heading-no-image': ['hero--grounded'],
     'supporting-project-panorama': ['hero--format-panorama', 'hero--pictured'],
     'supporting-portrait-inverse': ['hero--format-portrait', 'hero--tone-inverse', 'hero--pictured'],
+    'supporting-portrait-long-facts': ['hero--format-portrait', 'hero--layout-media-start', 'hero--tone-inverse', 'hero--pictured'],
     'supporting-block-alone': ['hero--grounded']
   };
   let browser: Browser | undefined;
@@ -425,6 +427,8 @@ describe('an owner’s facts on Business Home while its hero changes', () => {
   });
 
   const componentOf = (s: ProjectState, n: InstanceNode) => s.components[n.definitionId]?.componentId;
+  /** The room the block keeps above it: its own large space and the copy's small one (`space.lg` and `space.sm`). */
+  const ROOM = 24 + 12;
   const LINKED = { id: 'fact-3', label: 'Book by phone', value: '+1 555 0134', link: { type: 'tel', target: '+15550134' } };
 
   /** Home after each of the owner's edits, each saved and reopened (a round trip through JSON) before the next. */
@@ -450,16 +454,24 @@ describe('an owner’s facts on Business Home while its hero changes', () => {
     edit('no-picture', set('image', { assetId: null, alt: '' }));
     edit('fixture', { type: 'theme.apply', themeId: 'foundation-alt' });
     edit('back', { type: 'theme.apply', themeId: 'foundation' });
-    return { kit, owner, heroId, factsId, steps };
+    return { kit, owner, heroId, factsId, portrait, steps };
   }
 
   it('keeps the block, its values and every other section through the whole task, and through the fixture’s theme and back', () => {
-    const { kit, owner, heroId, factsId, steps } = task();
+    const { kit, owner, heroId, factsId, portrait, steps } = task();
     const home = (s: ProjectState) => s.pages[owner.id].nodes as Record<string, InstanceNode>;
     const facts = home(steps[0].state)[factsId];
     for (const { name, state } of steps) {
       expect(validateState(state).filter((d) => d.severity === 'error'), name).toEqual([]);
       const now = home(state);
+      // Both are drawn by the theme the site is on.
+      const theme = name === 'fixture' ? 'foundation-alt' : 'foundation';
+      expect(state.site.themeId, name).toBe(theme);
+      for (const id of [heroId, factsId]) expect(state.components[now[id].definitionId].id, name).toMatch(new RegExp(`^${theme}\\.(hero\\.split|block\\.facts)$`));
+      expect(state.pages[owner.id].rootIds, name).toEqual(kit.pages[owner.id].rootIds);
+      const picture = name === 'facts' ? home(kit)[heroId].props.image : name === 'portrait' || name === 'other-side' ? { assetId: portrait.id, alt: 'A living room' } : { assetId: null, alt: '' };
+      expect(now[heroId].props.image, name).toMatchObject(picture as object);
+      expect(now[heroId].props.pictureFormat, name).toBe(name === 'facts' ? home(kit)[heroId].props.pictureFormat : 'portrait');
       expect(now[heroId].slots, name).toEqual({ [SLOT]: [factsId] });
       expect(componentOf(state, now[factsId]), name).toBe('block.facts');
       expect(now[factsId].props, name).toEqual(facts.props);
@@ -499,6 +511,7 @@ describe('an owner’s facts on Business Home while its hero changes', () => {
         [390, 768, 1280].map(async (width) => {
           const page = await browser!.newPage({ viewport: { width, height: 900 } });
           const heights: Record<string, number> = {};
+          const rooms: Record<string, number> = {};
           for (const [i, { name }] of cases.entries()) {
             const where = `${name} at ${width}`;
             // Pictures and fonts are not needed to place the block.
@@ -516,20 +529,24 @@ describe('an owner’s facts on Business Home while its hero changes', () => {
                 actions: box('.hero__actions')!,
                 block: box('.hero__supplement')!,
                 figure: box('.hero__figure'),
-                room: parseFloat(getComputedStyle(block).marginBlockStart) + parseFloat(getComputedStyle(block.parentElement!).rowGap),
+                words: [...block.querySelectorAll('.facts__heading, .facts__row')].filter((e) => e.getBoundingClientRect().height > 0).map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ')),
+                call: block.querySelector('a[href]')?.getAttribute('href'),
+                alt: document.querySelector('section.hero .hero__figure img')?.getAttribute('alt'),
                 afterActions: block.previousElementSibling?.classList.contains('hero__actions'),
                 wider: document.documentElement.scrollWidth - window.innerWidth
               };
             });
             await page.unroute('**/*');
             heights[name] = m.section;
+            rooms[name] = m.block.top - Math.max(m.lead.bottom, m.actions.bottom);
+            // The whole block shows, its phone number still a link, and the picture is the one chosen.
+            expect(m.words, where).toEqual([FACTS.heading, ...[...FACTS.items, LINKED].map((f) => `${f.label} ${f.value}`)]);
+            expect(m.call, where).toBe('tel:+15550134');
+            if (name === 'portrait' || name === 'other-side') expect(m.alt, where).toBe('A living room');
             expect(m.afterActions, where).toBe(true);
             expect(m.wider, where).toBeLessThanOrEqual(0);
             expect(m.block.left, where).toBeGreaterThanOrEqual(m.content.left - 1);
             expect(m.block.right, where).toBeLessThanOrEqual(m.content.right + 1);
-            // Its own room above it and no more, under whichever of the words and the action ends lower.
-            expect(m.room, where).toBeGreaterThan(0);
-            expect(Math.abs(m.block.top - Math.max(m.lead.bottom, m.actions.bottom) - m.room), where).toBeLessThan(2);
             if (name === 'no-picture' || name === 'back') {
               expect(m.figure, where).toBeUndefined();
               continue;
@@ -540,12 +557,75 @@ describe('an owner’s facts on Business Home while its hero changes', () => {
             else if (name === 'portrait' && width >= 1024) expect(figure!.right, where).toBeLessThanOrEqual(content.left + 1);
             else expect(figure!.bottom, where).toBeLessThanOrEqual(content.top + 1);
           }
+          // The same room above it at every step, under whichever of the words and the action ends lower.
+          for (const [name, room] of Object.entries(rooms)) expect(room, `${name} at ${width}`).toBeCloseTo(ROOM, 0);
           expect(heights['no-picture'], `at ${width}`).toBeLessThan(heights['other-side']);
           expect(heights.back, `at ${width}`).toBe(heights['no-picture']);
           await page.close();
         })
       );
     } finally {
+      rendered.dispose();
+    }
+  });
+
+  it('stacks in a column of a wide page, whichever format and side the owner chose, and splits across the page', async () => {
+    if (!browser) return;
+    let state = createStarterState('business', 'Millbrook Interiors', true, 'foundation');
+    provisionalSamples(state, packs[0], packs[0].media!.map((m) => m.id));
+    const owner = { kind: 'page' as const, id: state.site.homePageId };
+    const image = { assetId: Object.values(state.assets.assets).find((a) => (a.height ?? 0) > (a.width ?? 0))!.id, alt: 'A living room' };
+    const cases: { name: string; pageId: string }[] = [];
+    const place = (name: string, inColumn: boolean, pictureFormat: string, layout: string, picture: unknown = image) => {
+      const base = structuredClone(state);
+      base.pages[owner.id].rootIds = [];
+      base.pages[owner.id].nodes = {};
+      const insert = (from: ProjectState, op: Record<string, unknown>) => applyOperations(from, [{ type: 'node.insert', owner, ...op }] as never);
+      const column = inColumn ? insert(base, { componentId: 'layout.split' }) : undefined;
+      const hero = insert(column?.state ?? base, {
+        ...(column ? { parentId: column.results[0].nodeId, slot: 'primary' } : {}),
+        componentId: 'hero.split',
+        variants: { layout },
+        props: { heading: 'Try the room before we build it', lead: 'We design homes in Millbrook.', primaryLabel: 'Start a project', primaryLink: { type: 'url', target: 'https://example.com/start' }, image: picture, pictureFormat }
+      });
+      const done = insert(hero.state, { parentId: hero.results[0].nodeId, slot: SLOT, componentId: 'block.facts', props: FACTS }).state;
+      const pageId = `pg_case${cases.length}`;
+      state = { ...state, components: { ...state.components, ...done.components }, pages: { ...state.pages, [pageId]: { ...done.pages[owner.id], id: pageId, route: `/${pageId}/` } } };
+      state.site.pageOrder.push(pageId);
+      cases.push({ name, pageId });
+    };
+    for (const format of ['edge', 'inset', 'portrait', 'natural', 'panorama'])
+      for (const layout of ['default', 'wide-start', 'media-start']) place(`${format} ${layout}`, true, format, layout);
+    place('no picture', true, 'edge', 'default', { assetId: null, alt: '' });
+    place('across the page', false, 'edge', 'default');
+    const rendered = await renderCases({ state, cases });
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    try {
+      for (const [i, { name }] of cases.entries()) {
+        await page.route('**/*', (route) => (route.request().url().endsWith('/page.html') ? route.fulfill({ contentType: 'text/html; charset=utf-8', body: rendered.html(i) }) : route.abort()));
+        await page.goto('http://narrow-hero.local/page.html', { waitUntil: 'load' });
+        const m = await page.evaluate(() => {
+          const box = (selector: string) => document.querySelector(`section.hero ${selector}`)?.getBoundingClientRect().toJSON() as { top: number; bottom: number; left: number; right: number; width: number } | undefined;
+          const hero = getComputedStyle(document.querySelector('section.hero')!);
+          return { room: document.querySelector('section.hero')!.clientWidth - 2 * parseFloat(hero.paddingInlineStart), copy: box('.hero__content')!, heading: box('.hero__heading')!, lead: box('.hero__lead')!, actions: box('.hero__actions')!, block: box('.hero__supplement')!, figure: box('.hero__figure') };
+        });
+        await page.unroute('**/*');
+        if (name === 'across the page') {
+          expect(m.figure!.left, name).toBeGreaterThanOrEqual(m.copy.right - 1);
+          continue;
+        }
+        // The words have the column's whole width, one under another from its start.
+        expect(m.copy.width, name).toBeCloseTo(m.room, 0);
+        for (const [above, below] of [[m.heading, m.lead], [m.lead, m.actions], [m.actions, m.block]]) {
+          expect(below.top, name).toBeGreaterThanOrEqual(above.bottom);
+          expect(below.left, name).toBeCloseTo(above.left, 0);
+        }
+        if (name === 'no picture') continue;
+        const first = name.endsWith('media-start') || name === 'panorama wide-start';
+        expect(first ? m.copy.top - m.figure!.bottom : m.figure!.top - m.copy.bottom, name).toBeGreaterThanOrEqual(-1);
+      }
+    } finally {
+      await page.close();
       rendered.dispose();
     }
   });
@@ -572,17 +652,29 @@ describe('an owner’s facts on Business Home while its hero changes', () => {
     expect(at).toEqual([...at].sort((x, y) => x - y));
   });
 
-  it('styles a linked fact as the others', async () => {
+  it('styles a linked fact as the others, and by itself', async () => {
     const { owner, factsId, steps } = task();
-    const { state } = applyOperations(steps[0].state, [
-      { type: 'node.setStyle', owner, nodeId: factsId, partId: 'value', scope: 'base', property: 'color', value: { token: 'color.brand' } }
-    ] as never);
-    const rendered = await renderCases({ state, cases: [{ name: 'home', pageId: owner.id }] });
-    const styled = rendered.html(0).replace(/<style[\s\S]*?<\/style>/g, '');
-    rendered.dispose();
-    const classesOf = (words: string) => new RegExp(`<(?:a|span)[^>]*class="([^"]*facts__value[^"]*)"[^>]*>(?:<!--[^>]*-->)*${words}`).exec(styled)?.[1].split(' ') ?? [];
-    const own = classesOf('Two hours').filter((c) => !c.startsWith('facts__') && !c.startsWith('svelte-'));
+    const colour = (token: string, itemId?: string) => ({ type: 'node.setStyle', owner, nodeId: factsId, partId: 'value', ...(itemId ? { itemId } : {}), scope: 'base', property: 'color', value: { token } });
+    /** The classes the owner's styles put on the value reading `words`, once `edits` are made. */
+    const added = async (edits: unknown[], words: string) => {
+      const { state } = applyOperations(steps[0].state, edits as never);
+      const rendered = await renderCases({ state, cases: [{ name: 'home', pageId: owner.id }] });
+      const html = rendered.html(0).replace(/<style[\s\S]*?<\/style>/g, '');
+      rendered.dispose();
+      const classes = new RegExp(`<(?:a|span)[^>]*class="([^"]*facts__value[^"]*)"[^>]*>(?:<!--[^>]*-->)*${words}`).exec(html)?.[1].split(' ');
+      expect(classes, words).toBeDefined();
+      return classes!.filter((c) => c.startsWith('so-p') || c.startsWith('so-i') || c.startsWith('so-o'));
+    };
+    const PHONE = '\\+1 555 0134';
+    const all = [colour('color.brand')];
+    const own = await added(all, 'Two hours');
     expect(own.length).toBeGreaterThan(0);
-    expect(classesOf('\\+1 555 0134')).toEqual(expect.arrayContaining(own));
+    expect(await added(all, PHONE)).toEqual(own);
+    // A colour of its own reaches the linked row's value, and no other row's.
+    const one = [...all, colour('color.muted', LINKED.id)];
+    expect(await added(one, 'Two hours')).toEqual(own);
+    const linked = await added(one, PHONE);
+    expect(linked).toEqual(expect.arrayContaining(own));
+    expect(linked.length).toBeGreaterThan(own.length);
   });
 });

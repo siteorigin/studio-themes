@@ -273,6 +273,8 @@ describe('a new theme', () => {
       const mine = manifest(componentId);
       const foundation = foundationManifest(componentId);
       expect(contractShape(mine)).toEqual(contractShape(foundation));
+      // Foundation's review is of its own code, and a template's is for whoever redesigns it to write.
+      expect(mine).not.toHaveProperty('rebuildReview');
       expect(Object.entries(foundation.properties).flatMap(([k, p]) => startsApart(mine.properties[k] as Record<string, unknown>, p as Record<string, unknown>, k))).toEqual([]);
     });
 

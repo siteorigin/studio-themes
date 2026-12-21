@@ -18,8 +18,10 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { ComponentDefinition, InstanceNode, OutlineNode, ProjectState } from '@shared/types';
 import type { ThemePack } from '@catalogue/pack';
+import { createStarterState } from '@catalogue/starters';
 import { documentMarkdown } from '@generator/llms';
 import { THEMES } from '../themes/index';
+import { componentProject } from '../scripts/capture-project';
 import { packOf } from '../shared/release';
 import { keptReleases, listThemes, registerPacks } from '@catalogue/index';
 import {
@@ -70,7 +72,7 @@ const HELD: Record<string, string[]> = {
     'content.events', 'content.steps', 'content.roles', 'content.text', 'content.summary', 'stats.row',
     'testimonials.grid', 'team.grid', 'pricing.plans', 'pricing.toggle', 'faq.list', 'content.pages',
     'blog.featured', 'blog.posts', 'media.gallery', 'media.compare', 'media.guide', 'media.carousel',
-    'cta.banner', 'contact.details', 'site.search', 'shop.collection-grid', 'shop.search', 'block.feature',
+    'cta.banner', 'contact.details', 'contact.visit', 'site.search', 'shop.collection-grid', 'shop.search', 'block.feature',
     'block.stat', 'block.testimonial', 'block.callout', 'block.download', 'block.facts', 'block.checklist'
   ],
   // The product demonstrations: a picture, a phone's screens, a terminal and a worked example, with what each says of
@@ -110,6 +112,16 @@ const EMPTY_AT_FIRST = ['stator / media.gallery', 'stator / media.carousel', 'fo
 /** What a case's placement sets: its properties, and the option of each variant axis it chooses. */
 type Settings = Record<string, unknown>;
 const rows = (list: unknown) => (Array.isArray(list) ? (list as Settings[]) : []);
+const linked = (link: unknown) => ((link as { type?: string } | undefined)?.type ?? 'none') !== 'none';
+const pictured = (image: unknown) => Boolean((image as { assetId?: string | null } | undefined)?.assetId);
+/** The tabs Foundation's Tabs section opens: those with something in their panel. */
+const openable = (set: Settings) =>
+  rows(set.tabs).filter((tab) => has(tab.heading) || rows(tab.copy).length > 0 || pictured(tab.image) || (has(tab.actionLabel) && linked(tab.actionLink)));
+/** Whether Foundation's Visit section sets its address with its hours: it has words of its own, a filled location and a schedule. */
+const besideHours = (set: Settings) =>
+  rows((set.slots as Record<string, unknown> | undefined)?.location).length > 0 &&
+  [set.eyebrow, set.heading, set.lead].some(has) &&
+  (rows(set.hours).length > 0 || has(set.notice) || (has(set.actionLabel) && linked(set.actionLink)));
 
 /**
  * Differences that are the design's, not the outline's, each as the line it is found as, and why. `*` for the case is
@@ -133,16 +145,16 @@ const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => 
   ...Object.fromEntries(
     ['heading', 'caption'].map((field) => [
       `foundation / tabs.showcase / * / tabs.${field}: the outline reads it before tabs.label, the page after`,
-      { why: 'the page lists every tab before its panels; the copy reads each label with what it opens', when: (set: Settings) => rows(set.tabs).length > 1 }
+      { why: 'the page lists every tab before its panels; the copy reads each label with what it opens', when: (set: Settings) => openable(set).length > 1 }
     ])
   ),
   'foundation / tabs.showcase / * / tabs.label: the outline puts it in container, list, root, showcase, tab, the page in container, panel, panels, root, showcase': {
     why: 'a tab alone has nothing to switch, so its label stands over its panel, which an outline can’t count',
-    when: (set) => rows(set.tabs).filter((tab) => has(tab.heading) || has(tab.copy)).length < 2
+    when: (set) => openable(set).length < 2
   },
   'foundation / tabs.showcase / * / tabs.label: the page shows it, the outline does not': {
     why: 'a tab left without a label is named by its heading or its number, and the copy reads what it opens instead',
-    when: (set) => rows(set.tabs).some((tab) => !has(tab.label))
+    when: (set) => openable(set).some((tab) => !has(tab.label))
   },
   ...Object.fromEntries(
     ['monthlyLabel', 'annualLabel'].flatMap((label) =>
@@ -157,12 +169,26 @@ const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => 
   ),
   ...Object.fromEntries(
     [
-      ['heading', 'heading, root'], ['lead', 'lead, root'], ['eyebrow', 'root'], ['emptyMessage', 'notice, root']
+      ['heading', 'heading, root'], ['lead', 'lead, root'], ['eyebrow', 'root']
     ].map(([field, parts]) => [
       `foundation / blog.posts / * / ${field}: the outline puts it in container, ${parts}, spread, the page in container, ${parts}`,
       { why: 'a page opening’s featured posts alone share a part with its words, and the site of these cases has no posts', when: () => true }
     ])
   ),
+  ...Object.fromEntries(
+    [
+      ['address', 'address, container, place, root', 'address, container, root, schedule'],
+      ['directionsLabel', 'container, directions, place, root', 'container, directions, root, schedule'],
+      ['access', 'access, container, place, root', 'access, container, root, schedule']
+    ].map(([field, outline, page]) => [
+      `foundation / contact.visit / * / ${field}: the outline puts it in ${outline}, the page in ${page}`,
+      { why: 'beside a picture or map the address stands over the hours, and an outline can’t ask whether a slot is filled', when: besideHours }
+    ])
+  ),
+  'foundation / block.download / * / files.format: the outline reads not a heading, a list item, the page not a heading, a list item, a link': {
+    why: 'the whole row is the link, and the copy gives it to the file’s name, which says more than its format',
+    when: (set) => rows(set.files).some((file) => linked(file.file))
+  },
   'foundation / media.gallery / * / images.caption: the outline reads not a heading, a list item, the page not a heading, a list item, a link': {
     why: 'a picture that opens larger links to its own file, which is no page to read',
     when: (set) => Array.isArray(set.images) && set.images.some((i: Settings) => i.action === 'image')
@@ -266,13 +292,47 @@ const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => 
   }
 };
 
-/** Differences only a cleared field makes: words an outline writes itself where the page has its own, and why. */
+/** Differences only a cleared field makes, each as the line it is found as, and why. */
 const CLEARED: Record<string, string> = {
-  'foundation / tabs.showcase / tabs.heading cleared / tabs.copy: the outline reads it before tabs.label': 'the page lists every tab before its panels; the copy reads each label with what it opens',
-  'foundation / pricing.toggle / monthlyLabel cleared / @md-monthly-name-fallback:': 'the switch names the period once; the copy names it with each price',
-  'foundation / pricing.toggle / annualLabel cleared / @md-annual-name-fallback:': 'the switch names the period once; the copy names it with each price',
-  'foundation / block.facts / items.value cleared / @md-none: the outline puts it in list,': 'only the grid has columns, so only there is the list a part'
+  'foundation / tabs.showcase / tabs.heading cleared / tabs.copy: the outline reads it before tabs.label, the page after':
+    'the page lists every tab before its panels; the copy reads each label with what it opens',
+  // All three show only while the words are the switch's own: another word would be one the page never shows.
+  ...Object.fromEntries(
+    ['monthly', 'annual'].flatMap((period) =>
+      [
+        'the outline reads not a heading, a list item, the page not a heading',
+        'the outline puts it in container, grid, plan, root, the page in container, option, root, switch',
+        'the outline shows it, the page does not'
+      ].map((line) => [
+        `foundation / pricing.toggle / ${period}Label cleared / @md-${period}-name-fallback: ${line}`,
+        'the switch names the period once; the copy names it with each price'
+      ])
+    )
+  ),
+  'foundation / block.facts / items.value cleared / @md-none: the outline puts it in list, root, row, the page in root, row':
+    'only the grid has columns, so only there is the list a part'
 };
+
+/** What Foundation's lists of posts show unlike their outlines once a site has posts, and why. Each needs `when`. */
+const GROUPS = ['spread', 'leadStory', 'indexSide', 'list'];
+const withoutGroups = (parts: string) => parts.split(', ').filter((part) => !GROUPS.includes(part)).join();
+const opening = (set: Settings) => set.layout === 'featured' && set.headingLevel === 'h1';
+const WITH_POSTS: { why: string; is: (problem: string) => boolean; when: (set: Settings) => boolean }[] = [
+  {
+    why: 'a page opening on its newest post groups its words, that post and the rest in parts no other layout has',
+    is: (problem) => {
+      const [, outline, page] = /: the outline puts it in (.*), the page in (.*)$/.exec(problem) ?? [];
+      return outline !== undefined && withoutGroups(outline) === withoutGroups(page);
+    },
+    when: () => true
+  },
+  { why: 'the newest post opens that page by itself, outside the list', is: (problem) => /^items\.\w+: the outline reads (.*), a list item(.*), the page \1\2$/.test(problem), when: opening },
+  {
+    why: 'Featured first lists the posts after the newest by their titles, which an outline can’t ask of a layout',
+    is: (problem) => problem === 'items.excerpt: the outline shows it, the page does not',
+    when: (set) => set.layout === 'featured'
+  }
+];
 
 const previous = { packs: listThemes(), kept: keptReleases() };
 const packs = new Map<string, ThemePack>();
@@ -287,8 +347,8 @@ const has = (value: unknown) => typeof value === 'string' && value.trim() !== ''
 /** What the placement of the case `name` of `component` sets. */
 function settingsOf(project: OutlineProject, component: string, name: string): Settings {
   const page = project.state.pages[project.cases.find((c) => c.component === component && c.name === name)!.pageId];
-  const node = page.nodes[page.rootIds[0]] as { props: Settings; variants?: Settings };
-  return { ...node.props, ...node.variants };
+  const node = page.nodes[page.rootIds[0]] as { props: Settings; variants?: Settings; slots?: Settings };
+  return { ...node.props, ...node.variants, slots: node.slots };
 }
 
 /** The line `f` is accepted as: its own, or its section's for every case set as its case in `project` is. */
@@ -401,7 +461,21 @@ describe('section outlines read as their sections render', () => {
       add('at Heading 4 with no heading', () => ({ headingLevel: 'h4', heading: '' }));
     }
     expect(project.cases.length).toBeGreaterThan(theme === 'cruet' ? 6 : 3);
-    expect((await check(theme, project)).filter((line) => !Object.keys(CLEARED).some((kept) => line.includes(kept)))).toEqual([]);
+    const left = await check(theme, project);
+    expect(left.filter((line) => !Object.hasOwn(CLEARED, line))).toEqual([]);
+    for (const key of Object.keys(CLEARED).filter((k) => k.startsWith(`${theme} / ${id} / `))) expect(left, key).toContain(key);
+  });
+
+  // The cases above stand on a site with no posts. The journal's own are what an owner's list shows.
+  it.each(['blog.featured', 'blog.posts'])('foundation %s reads a site’s posts as it shows them, their titles at the level drawn', async (id) => {
+    const state = createStarterState('journal', 'Millbrook Interiors', false, 'foundation');
+    const { cases } = componentProject(root, packs.get('foundation')!, 'foundation', id, { state });
+    const project: OutlineProject = { state, cases: cases.map((c) => ({ ...c, component: id })) };
+    const first = outlineReads(state, project.cases.find((c) => c.name === 'default')!.pageId)!;
+    expect(first.length).toBeGreaterThan(3);
+    const found = await outlineFindings('foundation', project);
+    const kept = (f: OutlineFinding) => WITH_POSTS.some(({ is, when }) => is(f.problem) && when(settingsOf(project, id, f.case)));
+    expect(found.filter((f) => !kept(f)).map(findingLine)).toEqual([]);
   });
 
   it('says when the outline reads the same words more often than the page shows them', () => {

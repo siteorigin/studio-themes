@@ -294,6 +294,6 @@
 	},
 	"rebuildReview": {
 		"implementation": "9cadf8a5fef45d3cca05bda0f62278e1a3c76a49cc7377ad118ae75ac20cc677",
-		"refused": "searches the site as visitors type, which a design of your own can’t reproduce."
+		"refused": "searches the site and brings a visitor’s search back when they return to it, which a design of your own can’t reproduce."
 	}
 }

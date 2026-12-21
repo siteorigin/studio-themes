@@ -111,6 +111,7 @@
 		--hero-room: var(--so-space-hero, clamp(2rem, 1rem + 3.9vw, 4.25rem));
 		/* From the content's edge out to the window's, which the picture runs to. */
 		--hero-bleed: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2));
+		container: opening / inline-size;
 		padding-block: var(--hero-room) 0;
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
@@ -544,6 +545,59 @@
 		/* A block follows the supporting words, on their columns, in a row of its own below the title. */
 		:where(.hero--grounded) .hero__supplement {
 			grid-area: 4 / var(--hero-line) / 5 / -1;
+		}
+	}
+
+	/* A column on a wide page is as narrow as a tablet or a phone: the copy and the picture stack there too, in the
+	   order their layout gives them, whatever the format, and a hero with no picture keeps one column of words. */
+	@media (min-width: 1024px) {
+		@container opening (width < 52rem) {
+			.hero__inner {
+				--hero-bleed: var(--so-container-gutter);
+				grid-template-columns: minmax(0, 1fr);
+			}
+			:where(.hero--format-inset, .hero--format-portrait, .hero--format-natural) .hero__inner {
+				row-gap: var(--so-space-xl);
+			}
+			.hero__content,
+			.hero__content:where(.hero--grounded *) {
+				display: flex;
+				align-items: start;
+				grid-column: 1 / -1;
+				padding-inline: 0;
+			}
+			.hero__figure:where(:not(:only-child)) {
+				grid-column: 1 / -1;
+				grid-row: 2;
+				width: calc(100% + 2 * var(--hero-bleed));
+				min-height: 0;
+				margin-inline: calc(-1 * var(--hero-bleed));
+			}
+			:where(.hero:not(.hero--format-inset, .hero--format-portrait, .hero--format-natural, .hero--format-panorama)) .hero__figure:where(:not(:only-child)) {
+				aspect-ratio: 4 / 3;
+			}
+			:where(.hero--format-inset, .hero--format-portrait, .hero--format-natural) .hero__figure {
+				width: 100%;
+				margin-inline: 0;
+			}
+			:where(.hero--format-panorama) .hero__figure {
+				aspect-ratio: 16 / 9;
+			}
+			:where(.hero--layout-media-start) .hero__figure:where(:not(:only-child)) {
+				grid-row: 1;
+			}
+			:where(.hero--layout-media-start) .hero__content:where(:not(:only-child)) {
+				grid-row: 2;
+			}
+			.hero__heading,
+			.hero__lead {
+				align-self: auto;
+				padding-inline-end: 0;
+			}
+			.hero__actions {
+				justify-self: auto;
+				margin-block-start: var(--so-space-lg);
+			}
 		}
 	}
 
