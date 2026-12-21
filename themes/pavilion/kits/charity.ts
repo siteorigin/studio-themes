@@ -79,8 +79,8 @@ const PROGRAMMES: KitCollection = {
     fields: {
       purpose: { type: 'string', label: 'Purpose', default: '', description: 'One sentence: what the programme is for.' },
       audience: { type: 'string', label: 'Who it is for', default: '', description: 'Shown on the programmes page, and first among the visit details on its own page.' },
-      location: { type: 'string', label: 'Location', default: '' },
-      short: { type: 'string', label: 'Short name', default: '', maxLength: 24, description: 'Two or three words, such as Grow food, for the opening of the front page and the link on Visit. Leave empty to keep the programme out of the opening.' },
+      location: { type: 'string', label: 'Location', default: '', description: 'The room and the building. Shown on the programmes page, on its own page and over its directions on Visit.' },
+      short: { type: 'string', label: 'Short name', default: '', maxLength: 24, description: 'Two or three words, such as Grow food, for the opening of the front page. Leave empty to keep the programme out of it.' },
       day: {
         type: 'enum',
         label: 'Day',
@@ -99,7 +99,7 @@ const PROGRAMMES: KitCollection = {
         ]
       },
       time: { type: 'string', label: 'Time', default: 'Ask for times', description: 'When it starts and ends, such as 10:00 to 13:00. Shown wherever the day is. The session times on Visit leave out a programme with none.' },
-      directions: { type: 'string', label: 'Finding it', default: '', multiline: true, description: 'Where to go on arrival, shown under the programme’s name on Visit. Leave empty to keep it out of the directions.' },
+      directions: { type: 'string', label: 'Finding it', default: '', multiline: true, description: 'Where to go on arrival, shown under the location on Visit. Leave empty to keep it out of the directions.' },
       icon: {
         type: 'enum',
         label: 'Icon',
@@ -175,7 +175,7 @@ const PROGRAMMES: KitCollection = {
       values: {
         purpose: 'Grow vegetables with your neighbours and take home a share of the harvest.',
         audience: 'Neighbours of every age and experience',
-        location: 'The community garden behind Millbrook Community Hall',
+        location: 'The garden behind Millbrook Community Hall',
         short: 'Grow food',
         day: 'saturday',
         time: '10:00 to 13:00',
@@ -221,11 +221,11 @@ const PROGRAMMES: KitCollection = {
       values: {
         purpose: 'A regular meal where anyone in the neighbourhood can sit down with others.',
         audience: 'Anyone who would like a meal and company',
-        location: 'Millbrook Community Hall, 12 Cedar Lane',
+        location: 'The main hall, Millbrook Community Hall',
         short: 'Share meals',
         day: 'wednesday',
         time: '12:00 to 14:00',
-        directions: 'Come into the main hall from Cedar Lane and look for the long table. If you’re early to help cook, ask for the kitchen.',
+        directions: 'Come in from Cedar Lane and look for the long table. If you’re early to help cook, ask for the kitchen.',
         icon: 'utensils',
         participation: 'register',
         participationLabel: 'Tell us you are coming',
@@ -262,11 +262,11 @@ const PROGRAMMES: KitCollection = {
       values: {
         purpose: 'Keeping household things in use, and passing on the skills to mend them.',
         audience: 'Anyone with something to mend, and anyone who likes fixing things',
-        location: 'The workshop room, Millbrook Community Hall, 12 Cedar Lane',
+        location: 'The workshop room, Millbrook Community Hall',
         short: 'Fix things',
         day: 'thursday',
         time: '18:00 to 20:30',
-        directions: 'Bring your item into the hall and ask for the workshop room. A volunteer will take a look with you.',
+        directions: 'Bring your item in and ask for the repair team. A volunteer will take a look with you.',
         icon: 'wrench',
         participation: 'drop-in',
         participationLabel: 'Offer to help as a fixer',
@@ -646,7 +646,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
             heading: 'How we work',
             lead: '',
             items: [
-              { question: 'Do I need to sign up before I come?', answer: 'For the shared table, please call or email so we can cook enough. For the repair workshop and garden days, just come along.' },
+              { question: 'Do I need to sign up before I come?', answer: 'For the shared table, please call or email so we can cook enough. Each programme’s page says how to take part.' },
               { question: 'Can children come?', answer: 'Children can join garden days with an adult who stays with them. Ask us about bringing children to the meal or the workshop.' },
               { question: 'How is the work paid for?', answer: 'Volunteers give their time. Donations cover the hire of the hall, tools for the garden and workshop, and ingredients for the meal.' },
               { question: 'Can a school or group help?', answer: 'Yes. Write to us with what your group could offer and a coordinator will reply.' }
@@ -798,18 +798,18 @@ export const CHARITY_KIT: SiteKit = siteKit(
           venue: 'Millbrook Community Hall',
           address: '12 Cedar Lane',
           items: [
-            { icon: 'utensils', title: 'Shared table', detail: 'Come into the main hall from Cedar Lane and look for the long table. If you’re early to help cook, ask for the kitchen.', linkLabel: 'Share meals', link: entryLink(PROGRAMME.meal) },
-            { icon: 'wrench', title: 'Repair workshop', detail: 'Bring your item into the hall and ask for the workshop room. A volunteer will take a look with you.', linkLabel: 'Fix things', link: entryLink(PROGRAMME.repair) },
-            { icon: 'sprout', title: 'Community garden days', detail: 'Go round the back of the hall to the vegetable beds. The garden host will show you where we keep the tools.', linkLabel: 'Grow food', link: entryLink(PROGRAMME.garden) }
+            { icon: 'utensils', title: 'The main hall, Millbrook Community Hall', detail: 'Come in from Cedar Lane and look for the long table. If you’re early to help cook, ask for the kitchen.', linkLabel: 'Shared table', link: entryLink(PROGRAMME.meal) },
+            { icon: 'wrench', title: 'The workshop room, Millbrook Community Hall', detail: 'Bring your item in and ask for the repair team. A volunteer will take a look with you.', linkLabel: 'Repair workshop', link: entryLink(PROGRAMME.repair) },
+            { icon: 'sprout', title: 'The garden behind Millbrook Community Hall', detail: 'Go round the back of the hall to the vegetable beds. The garden host will show you where we keep the tools.', linkLabel: 'Community garden days', link: entryLink(PROGRAMME.garden) }
           ]
         }, { variant: { size: 'page' } }), {
-          items: { query: { collectionId: 'programmes', where: [{ field: 'field.directions', op: 'exists' }], sort: [{ field: 'title', direction: 'desc' }] }, fields: { icon: 'field.icon', title: 'title', detail: 'field.directions', linkLabel: 'field.short', link: 'entryLink' } }
+          items: { query: { collectionId: 'programmes', where: [{ field: 'field.directions', op: 'exists' }], sort: [{ field: 'title', direction: 'desc' }] }, fields: { icon: 'field.icon', title: 'field.location', detail: 'field.directions', linkLabel: 'title', link: 'entryLink' } }
         }),
         connectLists(b, b.place('contact.hours', {
-          eyebrow: 'Weekly programme',
+          eyebrow: 'Programmes',
           heading: 'When to come',
-          lead: 'Let us know if you’re coming to the shared table so we can set you a place. For the workshop and the garden, just come along.',
-          signTitle: 'Every week',
+          lead: 'Each programme’s page says how to take part. If you’re coming to the shared table, let us know so we can set you a place.',
+          signTitle: 'Days and times',
           items: [
             { day: 'Wednesdays', weekday: 'wednesday', hours: '12:00 to 14:00', note: 'Shared table' },
             { day: 'Thursdays', weekday: 'thursday', hours: '18:00 to 20:30', note: 'Repair workshop' },

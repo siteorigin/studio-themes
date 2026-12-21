@@ -478,7 +478,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             terms: { categories: ['english'], levels: ['primary'] },
             excerpt: 'Reading together, talking about books and writing a little each week.',
             featuredImage: sampleRef('tutor-coach-shelf'),
-            body: 'Learners at a similar level read and write together. Books are chosen with the group, and writing is short, frequent and kind: the aim is to enjoy it enough to do it at home.',
+            body: 'Learners at a similar level read and write together. Books are chosen together, and writing is short, frequent and kind: the aim is to enjoy it enough to do it at home.',
             values: {
               format: 'small-group',
               objectives: ['- Read aloud and silently with growing ease', '- Talk about what we read, and why', '- Write short pieces, then improve them together', '- Choose books to enjoy between sessions'],
@@ -507,7 +507,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             values: {
               format: 'online',
               objectives: ['- Plan a week of study that fits real life', '- Try different ways to take and review notes', '- Break large tasks into steps that can be started', '- Review what is working, and drop what is not'],
-              sessionStructure: ['One learner at a time.', '1. Review the week since last time.', '2. Try one method together on the learner’s own work.', '3. Agree what to test before the next session.'],
+              sessionStructure: ['Each session starts from the learner’s own week.', '1. Review the week since last time.', '2. Try one method together on the learner’s own work.', '3. Agree what to test before the next session.'],
               question: 'Tonight: revise',
               attempt: 'everything',
               answer: 'one topic',

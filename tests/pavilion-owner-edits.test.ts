@@ -293,12 +293,14 @@ describe('one edit in each of Pavilion’s kits, saved and opened again', () => 
     }
     for (const words of ['Tuesdays', now.time]) expect(saying(md, words)).toEqual(routes);
     // Visit marks the new day as the one that is on today.
-    expect(String(generateProject(after).get('src/routes/visit/+page.svelte'))).toMatch(new RegExp(`\\{"id":"${entryOf(after, 'Programmes', 'Repair workshop').id}",[^{}]*"weekday":"tuesday"`));
-    // An icon is drawn by its name: the one this programme chose, not the stand-in for an unknown one.
-    expect(String(generateProject(after).get('src/routes/visit/+page.svelte'))).toMatch(/"icon":"wrench"/);
-    // Its directions there are its own too, so none sends a visitor to the old place, and no other page says the hall is it.
+    const visit = String(generateProject(after).get('src/routes/visit/+page.svelte')).split('{"id":"').filter((row) => row.startsWith(`${entryOf(after, 'Programmes', 'Repair workshop').id}",`));
+    const hours = visit.find((row) => row.includes('"weekday"'))!;
+    for (const words of ['"weekday":"tuesday"', '"note":"Repair workshop"', JSON.stringify(now.time)]) expect(hours).toContain(words);
+    // Its directions there are its own too, under its new place and with its own icon, so none sends a visitor to the old one.
+    const way = visit.find((row) => row.includes('"detail"'))!;
+    for (const words of ['"icon":"wrench"', JSON.stringify(now.location), JSON.stringify(now.directions), '"Repair workshop"']) expect(way).toContain(words);
     expect(md.get('/visit/')).toContain('Ring the bell at the side door.');
-    expect(md.get('/visit/')).not.toContain('Bring your item into the hall');
+    expect(md.get('/visit/')).not.toMatch(/Bring your item|workshop room/);
     for (const route of ['/mission/', '/donate/', '/get-involved/']) expect(md.get(route), route).not.toMatch(/Thursday|18:00|in one hall/);
     // Home's week keeps its own words, as the owner's own copy does: the one place left to change.
     expect(saying(md, 'Thursdays')).toEqual(['/']);
@@ -318,6 +320,7 @@ describe('one edit in each of Pavilion’s kits, saved and opened again', () => 
     const opening = copies(bare).get('/')!.split('This week at the hall')[0];
     expect(opening).toContain('Grow food');
     expect(opening).not.toMatch(/Fix things|By arrangement/);
+    expect(copies(bare).get('/visit/')).toContain(`[Repair workshop](.${own})`);
     expect(copies(bare).get('/visit/')).toMatch(/By arrangement[\s\S]*Ask for times[\s\S]*Repair workshop/);
   });
 
