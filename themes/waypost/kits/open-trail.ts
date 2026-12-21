@@ -402,7 +402,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           route: '/tours/',
           kind: 'structured',
           pages: { detail: true, archive: false },
-          fields: listingFields({
+          fields: listingFields(['Length', 'Pace', 'Start', 'Suits'], {
             routeMap: { type: 'image', label: 'Map of the route', description: 'Its stops are numbered in the order of the itinerary.', default: { assetId: null, alt: '' } },
             itinerary: {
               type: 'list',

@@ -9,8 +9,9 @@
 	 * link to the rest (`actionLabel`).
 	 *
 	 * Without a picture the entry draws Waypost's contour artwork; a fact with no value leaves its column empty rather
-	 * than moving the next fact into its place, and a fact whose label is empty is not shown. Up to four facts: four
-	 * stand two by two on a phone.
+	 * than moving the next fact into its place. Each fact stands under the section's label for it, or else under the
+	 * entry's own, which a collection gives beside its facts; with neither it is not shown. Up to four facts: four stand
+	 * two by two on a phone.
 	 *
 	 * The status is a solid tag in the corner. On a labelled picture, plan or row it stands
 	 * above the title instead, so it never covers the drawing or breaks inside a narrow frame. A picture's label
@@ -41,9 +42,9 @@
 		fitPhotos = false,
 		actionLabel = '',
 		actionLink = null,
-		factLabel1 = 'Sleeps',
-		factLabel2 = 'Bed',
-		factLabel3 = 'Size',
+		factLabel1 = '',
+		factLabel2 = '',
+		factLabel3 = '',
 		factLabel4 = '',
 		leadWith = 'picture',
 		firstEntry = 'same',
@@ -75,16 +76,23 @@
 	 */
 	const itemHeading = $derived(`h${Math.min(Math.max(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 2), 6)}`);
 
-	/** The fact columns, in order: every entry shows its facts under these labels, each in its own column. */
+	/**
+	 * The fact columns, in order: each a fact, the entry's own label for it and the section's. A column is kept for every
+	 * entry once the section or any entry names it, so each fact reads down the same column.
+	 */
 	const slots = $derived(
 		[
-			['fact1', factLabel1],
-			['fact2', factLabel2],
-			['fact3', factLabel3],
-			['fact4', factLabel4]
-		].filter(([, label]) => has(label))
+			['fact1', 'factLabel1', factLabel1],
+			['fact2', 'factLabel2', factLabel2],
+			['fact3', 'factLabel3', factLabel3],
+			['fact4', 'factLabel4', factLabel4]
+		].filter(([, own, label]) => has(label) || entries.some((item) => has(item[own])))
 	);
-	const factsOf = (item) => slots.map(([field, label], i) => ({ field, label, value: item[field], column: i + 1 })).filter((f) => has(f.value));
+	/** One entry's facts, each under the section's label or else the entry's own: never one another entry gives. */
+	const factsOf = (item) =>
+		slots
+			.map(([field, own, label], i) => ({ field, label: has(label) ? label : item[own], value: item[field], column: i + 1 }))
+			.filter((fact) => has(fact.label) && has(fact.value));
 
 	/**
 	 * What the status says about the entry: open (a solid square), pending (half filled), closed (an outline, and the

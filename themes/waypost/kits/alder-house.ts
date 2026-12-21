@@ -351,7 +351,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
           route: '/rooms/',
           kind: 'structured',
           pages: { detail: true, archive: false },
-          fields: listingFields(contactFields('+44 1632 960120', 'stay@alderhouse.example'))
+          fields: listingFields(['Sleeps', 'Bed', 'Size'], contactFields('+44 1632 960120', 'stay@alderhouse.example'))
         },
         entryLayout: 'stay',
         entries: ROOMS

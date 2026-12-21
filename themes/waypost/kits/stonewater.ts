@@ -389,7 +389,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           route: '/homes/',
           kind: 'structured',
           pages: { detail: true, archive: false },
-          fields: listingFields({
+          fields: listingFields(['Bedrooms', 'Size', 'Outside'], {
             plan: { type: 'image', label: 'Plan on the card', default: { assetId: null, alt: '' }, description: 'The plan the homes list shows for this home, whole, in place of its picture.' },
             plans: planList('Floorplans'),
             planDetails: {

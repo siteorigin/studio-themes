@@ -5,7 +5,9 @@
  * A listing's cards read these fields, so a kit's own words live in the entries, and every card, entry page and
  * collection layout below reads the same names:
  *   kicker, fact1..fact4, price, priceNote, status  one line each, shown on the card; the facts are values only, in
- *                                                   the same order in every entry, under labels the card list sets
+ *                                                   the same order in every entry
+ *   factLabel1..factLabel4                          what the collection calls each fact (Length, Bedrooms), for a card
+ *                                                   list that sets no labels of its own
  *   statusKind                                      what the status means: open, pending, closed or a stage
  *   facts                                           the entry page's fact band (label and value rows)
  *   particulars                                     the entry page's practical sheet: rows (a label and an optional
@@ -54,14 +56,34 @@ export const planList = (label: string) => {
   };
 };
 
-/** The fields every listing collection has, then the kit's own. */
-export function listingFields(extra: Fields = {}): NonNullable<Fields> {
+/**
+ * A listing collection's card facts, each called what the collection means by it (`names`, in order), then the label a
+ * card shows over each. Every entry reads its labels from the fields' defaults, so a card list newly connected to the
+ * collection says Length over a tour's hours, and the owner changes the word for every entry in one place.
+ */
+function cardFacts(names: FactNames): NonNullable<Fields> {
+  const slots = [1, 2, 3, 4] as const;
+  return Object.fromEntries([
+    ...slots.map((n) => [`fact${n}`, text(names[n - 1] ?? `Card fact ${n}`, { description: 'The value alone: cards show it under its label.' })]),
+    ...slots.map((n) => [
+      `factLabel${n}`,
+      text(`Label for ${names[n - 1] ?? `card fact ${n}`}`, {
+        default: names[n - 1] ?? '',
+        group: 'Card labels',
+        description: 'The word a card shows over this fact. Its default, in the collection’s settings, is every entry’s.'
+      })
+    ])
+  ]) as NonNullable<Fields>;
+}
+
+/** What a collection's card facts are called, in the order its entries give them. */
+type FactNames = readonly [string, string, string] | readonly [string, string, string, string];
+
+/** The fields every listing collection has, its card facts called by `names`, then the kit's own. */
+export function listingFields(names: FactNames, extra: Fields = {}): NonNullable<Fields> {
   return {
     kicker: text('Kind', { description: 'A short label over the title on cards, such as the type of room or the area.' }),
-    fact1: text('Card fact 1'),
-    fact2: text('Card fact 2'),
-    fact3: text('Card fact 3'),
-    fact4: text('Card fact 4'),
+    ...cardFacts(names),
     price: text('Price line', { description: 'As the owner states it, for example "From £150 a night". Leave empty to show none.' }),
     priceNote: text('Price note', { description: 'What the price is, such as "Illustrative rate"; shown with the price.' }),
     status: text('Status', { description: 'For example Available or Under offer. Leave empty when the entry has none.' }),
@@ -126,6 +148,10 @@ export const CARD_FIELDS = {
   fact2: 'field.fact2',
   fact3: 'field.fact3',
   fact4: 'field.fact4',
+  factLabel1: 'field.factLabel1',
+  factLabel2: 'field.factLabel2',
+  factLabel3: 'field.factLabel3',
+  factLabel4: 'field.factLabel4',
   price: 'field.price',
   priceNote: 'field.priceNote',
   status: 'field.status',
@@ -178,7 +204,7 @@ export interface ListingEntry {
   image: string;
   kicker?: string;
   facts?: Array<[string, string]>;
-  /** The card's facts, values only, in the order of the card list's labels (three or four). */
+  /** The card's facts, values only, in the order the collection names them (three or four). */
   card?: [string, string, string] | [string, string, string, string];
   price?: string;
   priceNote?: string;

@@ -42,6 +42,10 @@
 		"items.fact2",
 		"items.fact3",
 		"items.fact4",
+		"items.factLabel1",
+		"items.factLabel2",
+		"items.factLabel3",
+		"items.factLabel4",
 		"items.price",
 		"items.priceNote",
 		"items.line"
@@ -214,6 +218,45 @@
 												},
 												{
 													"kind": "element",
+													"id": "md-fact-own1",
+													"tag": "div",
+													"when": {
+														"$item": "factLabel1"
+													},
+													"unless": {
+														"$prop": "factLabel1"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-fact-own-pair1",
+															"tag": "div",
+															"when": {
+																"$item": "fact1"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-fact-own-label1",
+																	"tag": "dt",
+																	"text": {
+																		"$item": "factLabel1"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-fact-own-value1",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "fact1"
+																	}
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
 													"id": "md-fact-2",
 													"tag": "div",
 													"when": {
@@ -239,6 +282,45 @@
 																{
 																	"kind": "text",
 																	"id": "md-fact2",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "fact2"
+																	}
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "md-fact-own2",
+													"tag": "div",
+													"when": {
+														"$item": "factLabel2"
+													},
+													"unless": {
+														"$prop": "factLabel2"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-fact-own-pair2",
+															"tag": "div",
+															"when": {
+																"$item": "fact2"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-fact-own-label2",
+																	"tag": "dt",
+																	"text": {
+																		"$item": "factLabel2"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-fact-own-value2",
 																	"tag": "dd",
 																	"text": {
 																		"$item": "fact2"
@@ -286,6 +368,45 @@
 												},
 												{
 													"kind": "element",
+													"id": "md-fact-own3",
+													"tag": "div",
+													"when": {
+														"$item": "factLabel3"
+													},
+													"unless": {
+														"$prop": "factLabel3"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-fact-own-pair3",
+															"tag": "div",
+															"when": {
+																"$item": "fact3"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-fact-own-label3",
+																	"tag": "dt",
+																	"text": {
+																		"$item": "factLabel3"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-fact-own-value3",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "fact3"
+																	}
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
 													"id": "md-fact-4",
 													"tag": "div",
 													"when": {
@@ -311,6 +432,45 @@
 																{
 																	"kind": "text",
 																	"id": "md-fact4",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "fact4"
+																	}
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "md-fact-own4",
+													"tag": "div",
+													"when": {
+														"$item": "factLabel4"
+													},
+													"unless": {
+														"$prop": "factLabel4"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-fact-own-pair4",
+															"tag": "div",
+															"when": {
+																"$item": "fact4"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-fact-own-label4",
+																	"tag": "dt",
+																	"text": {
+																		"$item": "factLabel4"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-fact-own-value4",
 																	"tag": "dd",
 																	"text": {
 																		"$item": "fact4"
@@ -523,26 +683,26 @@
 		"factLabel1": {
 			"type": "string",
 			"label": "Fact 1 label",
-			"default": "Sleeps",
-			"description": "The label over every card's first fact, such as Sleeps, Length or Bedrooms. A fact is shown only under a label."
+			"default": "",
+			"description": "The label over every card’s first fact, such as Sleeps, Length or Bedrooms, in place of the entries’ own. Empty uses the label each entry gives. A fact with no label is not shown."
 		},
 		"factLabel2": {
 			"type": "string",
 			"label": "Fact 2 label",
-			"default": "Bed",
-			"description": "The label over every card's second fact. An empty label leaves the column out."
+			"default": "",
+			"description": "The label over every card’s second fact, such as Bed, Pace or Bathrooms, in place of the entries’ own. Empty uses the label each entry gives."
 		},
 		"factLabel3": {
 			"type": "string",
 			"label": "Fact 3 label",
-			"default": "Size",
-			"description": "The label over every card's third fact. An empty label leaves the column out."
+			"default": "",
+			"description": "The label over every card’s third fact, such as Size or Start, in place of the entries’ own. Empty uses the label each entry gives."
 		},
 		"factLabel4": {
 			"type": "string",
 			"label": "Fact 4 label",
 			"default": "",
-			"description": "Optional. The label over a fourth fact, such as Tenure or Start. Four facts stand two by two in a card."
+			"description": "The label over every card’s fourth fact, such as Tenure or Suits, in place of the entries’ own. Empty uses the label each entry gives. Four facts stand two by two in a card."
 		},
 		"leadWith": {
 			"type": "enum",
@@ -662,7 +822,7 @@
 					"type": "string",
 					"label": "Fact 1",
 					"default": "",
-					"description": "A short fact such as “Sleeps 2” or “3 bedrooms”. Empty facts are left out."
+					"description": "The value alone, such as “2 adults” or “6 hours”. It shows under a label: the section’s Fact 1 label, or this entry’s own."
 				},
 				"fact2": {
 					"type": "string",
@@ -678,6 +838,34 @@
 					"type": "string",
 					"label": "Fact 4",
 					"default": ""
+				},
+				"factLabel1": {
+					"type": "string",
+					"label": "Fact 1 label",
+					"default": "",
+					"group": "Fact labels",
+					"description": "The label over this entry’s first fact, such as Sleeps, Length or Bedrooms. Used while the section’s own Fact 1 label is empty."
+				},
+				"factLabel2": {
+					"type": "string",
+					"label": "Fact 2 label",
+					"default": "",
+					"group": "Fact labels",
+					"description": "The label over this entry’s second fact, such as Bed, Pace or Bathrooms. Used while the section’s own Fact 2 label is empty."
+				},
+				"factLabel3": {
+					"type": "string",
+					"label": "Fact 3 label",
+					"default": "",
+					"group": "Fact labels",
+					"description": "The label over this entry’s third fact, such as Size or Start. Used while the section’s own Fact 3 label is empty."
+				},
+				"factLabel4": {
+					"type": "string",
+					"label": "Fact 4 label",
+					"default": "",
+					"group": "Fact labels",
+					"description": "The label over this entry’s fourth fact, such as Tenure or Suits. Used while the section’s own Fact 4 label is empty."
 				},
 				"price": {
 					"type": "string",
@@ -760,7 +948,11 @@
 						"alt": ""
 					},
 					"statusKind": "auto",
-					"fact4": ""
+					"fact4": "",
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size",
+					"factLabel4": ""
 				},
 				{
 					"id": "item-2",
@@ -786,7 +978,11 @@
 						"alt": ""
 					},
 					"statusKind": "auto",
-					"fact4": ""
+					"fact4": "",
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size",
+					"factLabel4": ""
 				},
 				{
 					"id": "item-3",
@@ -812,7 +1008,11 @@
 						"alt": ""
 					},
 					"statusKind": "auto",
-					"fact4": ""
+					"fact4": "",
+					"factLabel1": "Sleeps",
+					"factLabel2": "Bed",
+					"factLabel3": "Size",
+					"factLabel4": ""
 				}
 			],
 			"max": 24,

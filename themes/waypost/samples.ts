@@ -11,8 +11,17 @@ export const HOUSE = sampleImage('alder-hero');
 export const GARDEN = sampleImage('alder-garden');
 export const VALLEY = sampleImage('alder-exp-river');
 
-const room = (id: string, title: string, kicker: string, summary: string, facts: [string, string, string], price: string, image: string) => ({
-  id, image: sampleImage(image), plan: { assetId: null, alt: '' }, title, kicker, summary, fact1: facts[0], fact2: facts[1], fact3: facts[2], fact4: '', price, priceNote: 'Illustrative rate', status: '', statusKind: 'auto', link: NONE
+/**
+ * A card's facts under labels of its own, so a section connected to a collection afterwards keeps none of these over that
+ * collection's facts, as it would a label written on the section.
+ */
+const facts = (labels: Triple, values: Triple) => ({
+  fact1: values[0], fact2: values[1], fact3: values[2], fact4: '', factLabel1: labels[0], factLabel2: labels[1], factLabel3: labels[2], factLabel4: ''
+});
+type Triple = readonly [string, string, string];
+
+const room = (id: string, title: string, kicker: string, summary: string, values: Triple, price: string, image: string) => ({
+  id, image: sampleImage(image), plan: { assetId: null, alt: '' }, title, kicker, summary, ...facts(['Sleeps', 'Bed', 'Size'], values), price, priceNote: 'Illustrative rate', status: '', statusKind: 'auto', link: NONE
 });
 
 export const ROOMS = [
@@ -21,8 +30,8 @@ export const ROOMS = [
   room('r3', 'Garden Room', 'Double room', 'Doors to a small terrace and the walled garden, on the ground floor.', ['2 adults', 'Twin or super-king', '24 m²'], 'From £145 a night', 'alder-garden-room-1')
 ];
 
-const tour = (id: string, title: string, kicker: string, summary: string, facts: [string, string, string], price: string, image: string) => ({
-  ...room(id, title, kicker, summary, facts, price, image), priceNote: 'Illustrative price, per person'
+const tour = (id: string, title: string, kicker: string, summary: string, values: Triple, price: string, image: string) => ({
+  ...room(id, title, kicker, summary, values, price, image), ...facts(['Length', 'Effort', 'Group'], values), priceNote: 'Illustrative price, per person'
 });
 
 export const TOURS = [
@@ -30,7 +39,6 @@ export const TOURS = [
   tour('t2', 'Estuary Paddle', 'Sea kayaking', 'Sheltered water between the reed beds, for first-time paddlers.', ['3 hours', 'Easy', '8 or fewer'], '£60', 'ot-paddle-1'),
   tour('t3', 'Ridge Day', 'Hill walk', 'A full day on the tops, past a ruined tower and back by the valley.', ['7 hours', 'Strenuous', '8 or fewer'], '£55', 'ot-ridge-1')
 ];
-export const TOUR_LABELS = { factLabel1: 'Length', factLabel2: 'Effort', factLabel3: 'Group' };
 
 /** One day on the coast, hour by hour: the first tour above. */
 export const TOUR_DAY = [
