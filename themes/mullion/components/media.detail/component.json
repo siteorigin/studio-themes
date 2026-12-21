@@ -296,6 +296,36 @@
 		"details.title",
 		"details.note"
 	],
+	"shownWhen": {
+		"linkLabel": [
+			{
+				"has": [
+					"image"
+				],
+				"parts": [
+					[
+						"root",
+						"container",
+						"pair",
+						"plate",
+						"link"
+					]
+				]
+			},
+			{
+				"lacks": [
+					"image"
+				],
+				"parts": [
+					[
+						"root",
+						"container",
+						"link"
+					]
+				]
+			}
+		]
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -771,7 +801,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "b00c38b99bdfd941a9c7dd9863bbc84b13db09639b0beaf7058052853a7e4396",
+		"implementation": "c1bd7b5b469d8a48e9cb678396065689744100905122f1cdebb02fe8510185ea",
 		"refused": "enlarges the parts of a photograph you choose and marks them on the original, which a design of your own can’t reproduce."
 	}
 }

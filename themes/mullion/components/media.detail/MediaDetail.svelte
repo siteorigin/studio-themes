@@ -46,7 +46,7 @@
 	const filled = (item) => has(item.title) || has(item.note) || has(item.image);
 	const notes = $derived((details ?? []).filter(filled));
 	const picture = $derived(has(image));
-	const empty = $derived(!picture && !intro && !notes.length);
+	const empty = $derived(!picture && !intro && !notes.length && !(has(linkLabel) && has(link)));
 	const switchable = $derived(notes.length > 1 && variant_layout !== 'open' && (picture || notes.some((item) => has(item.image))));
 
 	let chosen = $state(null);

@@ -153,6 +153,22 @@
 			}
 		}
 	},
+	"only-a-link": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"heading": "",
+			"lead": "",
+			"details": [],
+			"linkLabel": "See the Corner Bakery",
+			"link": {
+				"type": "url",
+				"target": "https://example.org/corner-bakery"
+			}
+		}
+	},
 	"drawing": {
 		"props": {
 			"image": {

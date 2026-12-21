@@ -51,6 +51,13 @@ const frames = (page: string) =>
     first: attr(img, 'loading') !== 'lazy'
   }));
 
+/** Whether a page's detail section is hidden, and the projects it links to. */
+const study = (page: string) => {
+  const section = /<section\s[^>]*\bstudy\b[\s\S]*?<\/section>/.exec(page)![0];
+  const links = [...section.matchAll(/<a\s[^>]*>/g)].map(([a]) => attr(a, 'href'));
+  return { hidden: /^<section\s[^>]*\shidden\b/.test(section), projects: links.filter((href) => href?.startsWith('/projects/')) };
+};
+
 describe("Mullion's contact sheet", () => {
   let start: ProjectState;
   let pageId: string;
@@ -161,7 +168,16 @@ describe('the works Mullion’s pictures name', () => {
     const s = kit('mullion-interiors', false);
     const page = await html(s, pageAt(s, '/materials/'));
     expect(page).not.toMatch(/class="[^"]*\bstudy__plate\b/);
-    const section = /<section\s[^>]*\bstudy\b[\s\S]*?<\/section>/.exec(page)![0];
-    expect([...section.matchAll(/<a\s[^>]*>/g)].map(([a]) => attr(a, 'href')).filter((href) => href?.startsWith('/projects/'))).toEqual(['/projects/the-oak-kitchen/']);
+    expect(study(page)).toEqual({ hidden: false, projects: ['/projects/the-oak-kitchen/'] });
+  });
+
+  it('shows that link when an owner clears everything else, and hides the section once the link goes nowhere', async () => {
+    const s = kit('mullion-interiors', false);
+    const pageId = pageAt(s, '/materials/');
+    const [nodeId] = placed(s, pageId, 'linkLabel');
+    const set = (prop: string, value: unknown): EditOperation => ({ type: 'instance.setProp', owner: { kind: 'page', id: pageId }, nodeId, prop, value });
+    const alone = edit(s, set('heading', ''), set('lead', ''), set('details', []));
+    expect(study(await html(alone, pageId))).toEqual({ hidden: false, projects: ['/projects/the-oak-kitchen/'] });
+    expect(study(await html(edit(alone, set('link', { type: 'none', target: '' } satisfies LinkValue)), pageId))).toEqual({ hidden: true, projects: [] });
   });
 });

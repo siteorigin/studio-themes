@@ -27,7 +27,7 @@
 		}
 	},
 	"media.detail": {
-		"source": "f8f6626aea10c3f28b38680b87676acfee7f0ae5373b05414d75b92c521737a4",
+		"source": "d1c819ecc0a9eacf653eae1e64bad7c94de764d610b7e04f333e3deaad818925",
 		"reviewed": {
 			"heading": "The heading’s text, which also names the row of detail buttons to a screen reader.",
 			"caption": "Only ever the caption’s text. It stands inside the picture’s link, whose destination is the picture’s own file.",
