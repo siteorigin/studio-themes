@@ -91,7 +91,10 @@ describe('a library of 100 themes', () => {
       const { covers: opening, previews, ...kept } = listed.offers;
       expect(kept).toEqual(rest);
       expect(previews).toEqual({ url: `${BASE}${files[i].key}`, size: files[i].bytes.length, sha256: files[i].sha256 });
-      expect(opening.length).toBeLessThanOrEqual(3 * release.offers.siteKits.length);
+      // Each kit's Home on both screens, and the first page that tells it from the theme's other kits.
+      expect(opening.map((c) => [c.kit, c.page, c.viewport, c.variation])).toEqual(
+        release.offers.siteKits.flatMap((k) => [[k.id, 'page-0', 'desktop', undefined], [k.id, 'page-0', 'phone', undefined], [k.id, `${k.id}-page-3`, 'desktop', undefined]])
+      );
       const list = readCataloguePreviews(files[i].bytes, theme.id, listed);
       if (!list.ok) throw new Error(list.reason);
       expect(canonicalJson({ covers: list.previews.covers, renders: list.previews.renders }) === canonicalJson({ covers, renders }), theme.id).toBe(true);
@@ -162,6 +165,10 @@ describe('a run that releases one theme of two', () => {
   const borealis = testRelease('borealis', SMALL);
   const first = publish(null, [aurora, borealis]);
   const newer = testRelease('aurora', SMALL, '1.1.0', '2026-12-20T06:00:00Z');
+  // One page looks the same in both: the capture, at each width, is the same files, which no index has ever listed.
+  const unmoved = newer.release.offers.renders!.length - 1;
+  const same = aurora.release.offers.renders![unmoved];
+  newer.release.offers.renders![unmoved] = same;
   const second = publish(first.read, [newer], LATER);
 
   it('leaves the other listed as it was, its previews file named and not uploaded again', () => {
@@ -196,15 +203,18 @@ describe('a run that releases one theme of two', () => {
       key: k,
       lastModified: '2026-11-01T00:00:00Z'
     }));
-    const gone = [...releaseKeys(aurora).slice(1), first.files[0].key].sort();
+    // Its previews file and every picture at every width (two kits' four pages in two styles, at three widths on a desktop
+    // and two on a phone, as a cover and as a capture), but for the capture the newer release has too.
+    const shared = [same, ...same.sizes!].map((f) => objectKeyOf(f.url, BASE));
+    const gone = [...releaseKeys(aurora).slice(1).filter((k) => !shared.includes(k)), first.files[0].key].sort();
+    expect(gone).toHaveLength(2 * 4 * 2 * (3 + 2) * 2 - shared.length + 1);
     const plan = (now: Date, previews = files) => sweepPlan(second.read.index, BASE, bucket, now, previews);
     expect(plan(new Date(LATER.getTime() + SWEEP_GRACE_MS - 1000))).toEqual({ remove: [], waiting: gone });
     const due = new Date(LATER.getTime() + SWEEP_GRACE_MS);
     expect(plan(due)).toEqual({ remove: gone, waiting: [] });
     expect(gone.every((k) => SWEEPABLE_KEY.test(k))).toBe(true);
-    // A picture both releases have stays while either's file lists it.
-    const shared = second.read.index.themes.map((t) => ({ ...t, releases: t.releases.filter((r) => r.status === 'listed') }));
-    expect(namedKeys({ ...second.read.index, themes: shared }, BASE, files)).toEqual(new Set([...[newer, borealis].flatMap(releaseKeys), second.files[0].key, first.files[1].key]));
+    // What is left is all the index and the files it names list, and the replaced release's archive.
+    expect(namedKeys(second.read.index, BASE, files)).toEqual(new Set([...[newer, borealis].flatMap(releaseKeys), releaseKeys(aurora)[0], second.files[0].key, first.files[1].key]));
 
     // What a file lists can't be known without it, so a sweep that lacks one, or has another in its place, plans nothing.
     expect(() => plan(due, bytesOf(second.files[0]))).toThrow(/names the previews file of borealis 1\.0\.0 .* was not given/);
@@ -252,6 +262,7 @@ describe('releases listed before previews files', () => {
 
   it('make the same file each time, so a run that stopped part-way finds its own', () => {
     const [a, b] = [publish(old(), [], LATER), publish(old(), [], new Date('2026-12-22T06:00:00Z'))];
+    expect(a.files.map((f) => f.theme)).toEqual(['aurora', 'borealis']);
     expect(a.files.map((f) => f.key)).toEqual(b.files.map((f) => f.key));
     // And one that has its file is left alone from then on.
     expect(publish(a.read, [], new Date('2026-12-23T06:00:00Z')).files).toEqual([]);
@@ -263,7 +274,7 @@ describe('scripts/catalogue-sweep.sh', () => {
    * The script, run against a folder standing in for the bucket: `aws` answers from it (every object long since written),
    * and `npm run catalogue:sweep` runs the sweep trusting the catalogue test key, which the script itself never does.
    */
-  const sweep = (bucket: string, ...args: string[]) => {
+  const sweep = (bucket: string, now: Date, ...args: string[]) => {
     const bin = temp('so-cat-bin-');
     const write = (name: string, text: string) => {
       writeFileSync(join(bin, name), text);
@@ -290,7 +301,7 @@ if (command === 'list-objects-v2') {
 }
 `
     );
-    write('npm', `#!/usr/bin/env bash\nshift 4\nexec ${JSON.stringify(resolve('node_modules/.bin/tsx'))} --tsconfig tsconfig.json scripts/catalogue-sweep.ts "$@" --test-key --now 2027-02-01T00:00:00Z\n`);
+    write('npm', `#!/usr/bin/env bash\nshift 4\nexec ${JSON.stringify(resolve('node_modules/.bin/tsx'))} --tsconfig tsconfig.json scripts/catalogue-sweep.ts "$@" --test-key --now ${now.toISOString()}\n`);
     const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, R2_BUCKET: 'b', R2_ACCOUNT_ID: 'a', R2_ACCESS_KEY_ID: 'k', R2_SECRET_ACCESS_KEY: 's', CATALOGUE_BASE_URL: BASE };
     return new Promise<{ code: number; out: string }>((done) =>
       execFile('bash', ['scripts/catalogue-sweep.sh', ...args], { env }, (e, stdout, stderr) => done({ code: e ? Number(e.code) : 0, out: stdout + stderr }))
@@ -313,22 +324,24 @@ if (command === 'list-objects-v2') {
     put(INDEX_KEY, second.file);
     const all = held(bucket);
 
+    // The day a replaced release's files go, and a second before.
+    const due = new Date(LATER.getTime() + SWEEP_GRACE_MS);
+    const early = new Date(due.getTime() - 1000);
     const kept = previewsKey(first.files[1].sha256);
     rmSync(join(bucket, kept));
-    const refused = await sweep(bucket);
+    const refused = await sweep(bucket, due);
     expect(refused.code, refused.out).toBe(1);
     expect(refused.out).toContain(`The index names ${kept}, which could not be read: nothing was deleted.`);
     put(kept, 'not the file');
-    const damaged = await sweep(bucket);
+    const damaged = await sweep(bucket, due);
     expect(damaged.code, damaged.out).not.toBe(0);
     expect(damaged.out).toMatch(/can't be read as it/);
     expect(held(bucket)).toEqual(all);
 
     put(kept, first.files[1].bytes);
-    const dry = await sweep(bucket, '--dry-run');
-    expect(dry.code, dry.out).toBe(0);
+    for (const spared of await Promise.all([sweep(bucket, due, '--dry-run'), sweep(bucket, early)])) expect(spared.code, spared.out).toBe(0);
     expect(held(bucket)).toEqual(all);
-    const swept = await sweep(bucket);
+    const swept = await sweep(bucket, due);
     expect(swept.code, swept.out).toBe(0);
     expect(existsSync(join(bucket, first.files[0].key))).toBe(false);
     const gone = new Set([...releaseKeys(old).slice(1), first.files[0].key]);

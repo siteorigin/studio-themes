@@ -35,28 +35,30 @@ async function policy() {
   return `default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-${scriptHash}'; connect-src 'self'; base-uri 'none'; form-action 'none'`;
 }
 
-/** Every picture of `release`, from its previews file on this site. Throws when that can't be had or is another release's. */
-async function picturesOf(theme: string, release: CatalogueRelease, site: string): Promise<CataloguePreviews> {
-  const { url } = release.offers.previews!;
+/** Every picture of `release`, from its previews file on this site. Throws when what is served is not the file the index names. */
+async function picturesOf(release: CatalogueRelease, site: string): Promise<CataloguePreviews> {
+  const { url, sha256 } = release.offers.previews!;
   const res = await fetch(new URL(new URL(url).pathname, site), { headers: { accept: 'application/json' } });
   if (!res.ok) throw new Error(`${url} answered ${res.status}.`);
-  const list = (await res.json()) as CataloguePreviews;
-  if (list.theme !== theme || list.digest !== release.digest || !Array.isArray(list.covers)) throw new Error(`${url} is not the previews of ${theme}.`);
-  return list;
+  const bytes = await res.arrayBuffer();
+  const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
+  if (digest !== sha256) throw new Error(`${url} is not the file the index names.`);
+  return JSON.parse(new TextDecoder().decode(bytes)) as CataloguePreviews;
 }
 
-/** A theme's kits as the gallery previews them, from the previews file asked for; 404 once the theme no longer offers it. */
-async function kits(id: string, previews: string, index: CatalogueIndex | null, request: Request): Promise<Response> {
+/** A theme's kits as the gallery previews them, from the previews file `path` asks for; 404 once the theme no longer offers it. */
+async function kits(path: string, index: CatalogueIndex | null, request: Request): Promise<Response> {
+  const [, id, previews] = KITS_PATH.exec(path) ?? [];
   const head = request.method === 'HEAD';
   const say = (status: number, body: string) =>
     new Response(head ? null : `${body}\n`, { status, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
   if (!index) return say(503, 'The catalogue index could not be read just now.');
-  const offered = catalogue(index).find(({ theme, release }) => theme.id === id && release.offers.previews?.sha256 === previews);
+  const offered = catalogue(index).find(({ theme, release }) => id && theme.id === id && release.offers.previews?.sha256 === previews);
   if (!offered) return say(404, 'The catalogue no longer offers this release of the theme.');
   const { theme, release } = offered;
   let list: ReturnType<typeof kitPreviews>;
   try {
-    list = kitPreviews(theme.name, release.offers, await picturesOf(id, release, request.url));
+    list = kitPreviews(theme.name, release.offers, await picturesOf(release, request.url));
   } catch {
     return say(503, 'The previews of this theme could not be read just now.');
   }
@@ -76,8 +78,7 @@ export default {
     }
     const head = request.method === 'HEAD';
     const path = new URL(request.url).pathname;
-    const asked = KITS_PATH.exec(path);
-    if (asked) return kits(asked[1], asked[2], index, request);
+    if (path.startsWith('/kits/')) return kits(path, index, request);
     if (path === READABLE_PATH) {
       if (!index) return new Response(head ? null : 'The catalogue index could not be read just now.\n', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
       return new Response(head ? null : `${JSON.stringify(index, null, 2)}\n`, {

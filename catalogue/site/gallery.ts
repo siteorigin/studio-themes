@@ -154,8 +154,8 @@ let kits;
 let current;
 
 // A theme's kits come with their covers alone. The rest (each home page whole, and in every style) is asked for when one
-// of its previews is opened. The preview waits for it. When it can't be had, the preview shows the covers it has and says
-// so, and asks again the next time it is opened.
+// of its previews is opened. The preview waits for it. When it can't be had, the preview shows the covers it has with why
+// (showPicture), and asks again the next time it is opened.
 function loadMore(entry) {
   if (!entry.more || entry.loading) return;
   entry.problem = '';
@@ -185,7 +185,7 @@ const extents = {
   cover: 'This preview shows only the first screen.'
 };
 const missing = 'The full page and other styles could not be loaded. Close this preview and open it again to retry.';
-const replaced = 'This theme has changed since you opened this page. Reload the page to see its full preview.';
+const replaced = 'This theme has changed since you opened this page. Reload the page to see it as it is now.';
 function setNotice(text) {
   notice.textContent = text || '';
   notice.hidden = !text;
@@ -209,16 +209,16 @@ function showPicture() {
   img.alt = shot.alt || chosen.name + ' home page in ' + look.name + ' on ' + (phone ? 'mobile' : 'desktop');
   img.onload = () => {
     if (img !== picture || !dialog.open) return;
-    status.textContent = '';
+    status.textContent = current.problem || '';
     img.hidden = false;
     img.classList.toggle('cut', shot.extent === 'cut');
-    setNotice(current.problem || extents[shot.extent]);
+    setNotice(extents[shot.extent]);
   };
   img.onerror = () => {
     if (img !== picture || !dialog.open) return;
     img.hidden = true;
     setNotice('');
-    status.textContent = 'This preview is unavailable.';
+    status.textContent = ('This preview is unavailable. ' + (current.problem || '')).trim();
   };
   picture.replaceWith(img);
   picture = img;

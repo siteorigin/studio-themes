@@ -343,7 +343,7 @@ export function catalogueOffers({ covers, renders, ...rest }: ReleaseOffers, url
 
 /**
  * Why the catalogue could not publish a release that offers `offers`, or null when it could: the offers, with a stand-in
- * URL for each file, as long as its published one, and stand-ins for what the index adds (when it was published, the app
+ * URL for each file, never shorter than its published one, and stand-ins for what the index adds (when it was published, the app
  * versions it runs in), put as publishing puts them: every picture in the release's previews file, within what Studio
  * reads of one (splitCataloguePreviews), and the rest through Studio's own reading of an index (parseCatalogueIndex). So a
  * record Studio would refuse is never written. Both are checked again with their real URLs when they are published.
@@ -351,7 +351,7 @@ export function catalogueOffers({ covers, renders, ...rest }: ReleaseOffers, url
 export function offersProblem(release: { id: string; name: string; version: string; format: number; schemaVersion: number; manifestDigest: string; offers: ReleaseOffers }): string | null {
   // Every file at an address of its own, made of its SHA-256 as the catalogue's are.
   const shas = new Map([...release.offers.covers, ...(release.offers.renders ?? [])].flatMap((p) => [p, ...p.sizes]).map((f) => [f.file, f.sha256]));
-  const at = (sha: string) => `https://catalogue.invalid/pictures/${sha}.webp`;
+  const at = (sha: string) => `https://themes.siteorigin.com/renders/${sha}.webp`;
   const whole: CatalogueRelease = {
     version: release.version,
     archive: { url: at(release.manifestDigest), size: 1, sha256: release.manifestDigest },

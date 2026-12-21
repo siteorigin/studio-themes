@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { type Browser, chromium } from 'playwright';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { CatalogueIndex, CatalogueRelease, CatalogueTheme } from '@catalogue/catalogue-index';
+import type { CatalogueIndex, CataloguePreviews, CatalogueRelease, CatalogueTheme } from '@catalogue/catalogue-index';
 import { PUBLISHED_THEMES } from '@themes/index';
 import { readEditorial } from '../shared/catalogue';
 import editorial from '../catalogue/editorial.json';
@@ -822,9 +822,15 @@ describe('a theme whose pictures are in a previews file', () => {
     expect(await status(`/kits/aurora/${'0'.repeat(64)}.json`)).toBe(404);
     expect(await status(`/kits/corona/${files[0].sha256}.json`)).toBe(404);
     expect(await status(paths[1].replace('borealis', 'aurora'))).toBe(404);
-    // Something else at the file's address.
-    vi.stubGlobal('fetch', async (url: URL) => (new URL(url).pathname === '/index.json' ? new Response(file) : new Response(Buffer.from(files[1].bytes))));
-    expect(await status(paths[0])).toBe(503);
+    expect(await status('/kits/borealis.json')).toBe(404);
+    // Something else at the file's address: another theme's, or its own with one kit's phone picture in place of another's.
+    const own = JSON.parse(Buffer.from(files[0].bytes).toString()) as CataloguePreviews;
+    const phone = (kit: string) => own.renders!.findIndex((r) => r.kit === kit && r.page === 'page-0' && r.viewport === 'phone' && !r.variation);
+    own.renders![phone('kit-1')] = { ...own.renders![phone('kit-0')], kit: 'kit-1' };
+    for (const other of [Buffer.from(files[1].bytes), Buffer.from(JSON.stringify(own))]) {
+      vi.stubGlobal('fetch', async (url: URL) => (new URL(url).pathname === '/index.json' ? new Response(file) : new Response(other)));
+      expect(await status(paths[0])).toBe(503);
+    }
     vi.stubGlobal('fetch', async () => new Response('', { status: 500 }));
     expect(await status(paths[0])).toBe(503);
   });
@@ -848,25 +854,28 @@ describe('a theme whose pictures are in a previews file', () => {
         if (pathname === '/') return route.fulfill({ body, headers: Object.fromEntries(home.headers) });
         if (!pathname.startsWith('/kits/')) return route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="64"/>' });
         asked.push(pathname);
-        await hold;
+        if (pathname === paths[0]) await hold;
         const res = await ask(pathname);
         return route.fulfill({ status: res.status, headers: Object.fromEntries(res.headers), body: await res.text() });
       });
       await page.goto(origin + '/');
       const open = (name: string) => page.getByRole('link', { name: `Preview ${name}` }).click();
+      const picture = page.locator('#picture');
+      const status = page.locator('[role=status]');
       const close = async () => {
         await page.keyboard.press('Escape');
+        await expect.poll(() => page.getByRole('dialog').isHidden()).toBe(true);
         await expect.poll(() => page.locator('#ends').textContent()).toBe('');
       };
-      const picture = page.locator('#picture');
-      const status = page.getByRole('status');
       const styles = () => page.locator('#style option').allTextContents();
       const url = (theme: string, folder: 'covers' | 'renders', kit: string, viewport: string, variation?: string) =>
         testRelease(theme, shape).release.offers[folder]!.find((p) => p.kit === kit && p.page === 'page-0' && p.viewport === viewport && p.variation === variation)!.url;
-      const shows = async (src: string, notice: string) => {
+      // A picture, and what the status region tells everyone, a screen reader's listener included, once it is shown.
+      const shows = async (src: string, said = '') => {
         await expect.poll(() => picture.getAttribute('src')).toBe(src);
         await expect.poll(() => picture.isVisible()).toBe(true);
-        expect(await page.locator('#ends').textContent()).toBe(notice);
+        expect(await status.textContent()).toBe(said);
+        expect(await page.locator('#ends').textContent()).toBe(src.includes('/covers/') ? 'This preview shows only the first screen.' : '');
       };
       expect(asked).toEqual([]);
 
@@ -881,16 +890,16 @@ describe('a theme whose pictures are in a previews file', () => {
       go();
       hold = undefined;
       // Then the kit chosen meanwhile, whole, and in every style on both screens.
-      await shows(url('aurora', 'renders', 'kit-1', 'desktop'), '');
+      await shows(url('aurora', 'renders', 'kit-1', 'desktop'));
       expect(await page.locator('#kit').inputValue()).toBe('Kit 1');
       expect(await styles()).toEqual(['Default', 'Style 0', 'Style 1']);
       await page.locator('#style').selectOption({ label: 'Style 1' });
       await page.getByRole('dialog').getByLabel('Mobile').check();
-      await shows(url('aurora', 'renders', 'kit-1', 'phone', 'style-1'), '');
+      await shows(url('aurora', 'renders', 'kit-1', 'phone', 'style-1'));
       await close();
       // Asked for once.
       await open('Theme aurora');
-      await shows(url('aurora', 'renders', 'kit-0', 'desktop'), '');
+      await shows(url('aurora', 'renders', 'kit-0', 'desktop'));
       await close();
       expect(asked).toEqual([paths[0]]);
 
@@ -903,13 +912,38 @@ describe('a theme whose pictures are in a previews file', () => {
       const next = separatePreviews(nextIndex(data, [testRelease('borealis', { ...shape, styles: 4 }, '1.1.0')], [], NOW).index, origin);
       current = signIndex(next.index, catalogueTestKey(), null, NOW);
       await open('Theme borealis');
-      await shows(url('borealis', 'covers', 'kit-0', 'desktop'), 'This theme has changed since you opened this page. Reload the page to see its full preview.');
+      await shows(url('borealis', 'covers', 'kit-0', 'desktop'), 'This theme has changed since you opened this page. Reload the page to see it as it is now.');
       await close();
       current = file;
       await open('Theme borealis');
-      await shows(url('borealis', 'renders', 'kit-0', 'desktop'), '');
+      await shows(url('borealis', 'renders', 'kit-0', 'desktop'));
       await close();
       expect(asked).toEqual([paths[0], paths[1], paths[1], paths[1]]);
+
+      // One closed while its previews are on their way, and opened again: asked for once. And what comes for it once
+      // another theme is open changes nothing there.
+      asked.length = 0;
+      hold = new Promise<void>((r) => (go = r));
+      await page.goto(origin + '/');
+      for (let i = 0; i < 2; i++) {
+        await open('Theme aurora');
+        await expect.poll(() => status.textContent()).toBe('Loading preview…');
+        await close();
+      }
+      await open('Theme borealis');
+      await shows(url('borealis', 'renders', 'kit-0', 'desktop'));
+      await page.locator('#style').selectOption({ label: 'Style 1' });
+      await shows(url('borealis', 'renders', 'kit-0', 'desktop', 'style-1'));
+      const answered = page.waitForResponse((r) => r.url() === origin + paths[0]);
+      go();
+      await (await answered).finished();
+      await page.evaluate(() => new Promise((r) => setTimeout(r, 50)));
+      expect(await page.locator('#style').inputValue()).toBe('Style 1');
+      await shows(url('borealis', 'renders', 'kit-0', 'desktop', 'style-1'));
+      await close();
+      await open('Theme aurora');
+      await shows(url('aurora', 'renders', 'kit-0', 'desktop'));
+      expect(asked).toEqual([paths[0], paths[1]]);
       expect(errors).toEqual([]);
     } finally {
       await browser.close();

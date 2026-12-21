@@ -734,11 +734,14 @@ describe('the index', () => {
     expect(current_.map((c) => c.release.version)).toEqual(PUBLISHED_THEMES.map(() => theme.version));
     expect(lists.map((u) => u.sha256).sort()).toEqual(current_.map((c) => c.release.offers.previews!.sha256).sort());
     const previews = new Map(lists.map((u) => [u.sha256, readFileSync(u.file)]));
-    const foundation = current_.find((c) => c.theme === 'foundation')!.release;
-    const read = readCataloguePreviews(previews.get(foundation.offers.previews!.sha256)!, 'foundation', foundation);
-    if (!read.ok) throw new Error(read.reason);
-    expect(read.previews.covers).toEqual(s.release.offers.covers);
-    expect(read.previews.renders).toEqual(s.release.offers.renders);
+    // Foundation's lists what the new release brought, and every other theme's all its listing did.
+    for (const { theme: id, release } of current_) {
+      const read = readCataloguePreviews(previews.get(release.offers.previews!.sha256)!, id, release);
+      if (!read.ok) throw new Error(read.reason);
+      const { covers, renders } = id === 'foundation' ? s.release.offers : listed.find((l) => l.theme.id === id)!.release.offers;
+      expect(renders!.length, id).toBeGreaterThan(0);
+      expect({ covers: read.previews.covers, renders: read.previews.renders }, id).toEqual({ covers, renders });
+    }
     // Whatever the index or a file it names points at was already published or is in the plan.
     const there = new Set([...namedKeys(before.read.index, BASE), ...plan.map((u) => u.key)]);
     expect([...namedKeys(index, BASE, previews)].filter((k) => !there.has(k))).toEqual([]);
