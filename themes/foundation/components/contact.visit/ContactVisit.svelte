@@ -187,6 +187,10 @@
 	:where(.visit--layout-default, .visit--layout-hours-first) :where(.visit__beside:not(.visit__beside--address)) > .visit__schedule {
 		flex: calc(12 - var(--visit-split)) 1 0;
 	}
+	/* As tall as the address and hours beside it, so the editor finds the two side by side and draws their divider. */
+	:where(.visit__inner:has(> .visit__beside--address)) > .visit__place {
+		align-self: stretch;
+	}
 	:where(.visit--layout-hours-first) .visit__inner {
 		flex-direction: row-reverse;
 	}

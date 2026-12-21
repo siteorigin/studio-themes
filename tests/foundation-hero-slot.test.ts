@@ -31,6 +31,7 @@ import { componentProject, renderCases, type Rendered } from '../scripts/capture
 import { packOf } from '../shared/release';
 import { attest, themeAttestations } from '../shared/static-html';
 import { loadedRelease } from './helpers/release';
+import { splitLine } from '../studio/src/renderer/src/lib/variable-split';
 
 // Releases encode their sample pictures with sharp; the stand-in makes the same files without the native library.
 vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
@@ -404,6 +405,53 @@ describe('the Supporting block in the browser', () => {
       // Every block here holds one link, reached last.
       expect(m.inBlock, where).toHaveLength(1);
       expect(m.focusable.slice(-1), where).toEqual(m.inBlock);
+    }
+  });
+});
+
+describe('the divider an owner drags between a visit’s location and its hours', () => {
+  const previous = listThemes();
+  const pack = packOf(FOUNDATION_PACK, process.cwd()).pack;
+  let browser: Browser | undefined;
+  beforeAll(async () => {
+    registerPacks([pack]);
+    const { chromium } = await import('playwright');
+    try {
+      browser = await chromium.launch();
+    } catch (err) {
+      if (!String(err).includes("Executable doesn't exist") || process.env.SUPPORTING_BLOCK_REQUIRE_BROWSER) throw err;
+    }
+  });
+  afterAll(async () => {
+    await browser?.close();
+    registerPacks(previous);
+  });
+
+  // Beside a picture the address stands over the hours, so long arrival notes push the hours past the picture's end.
+  // The editor draws the divider only where the two parts stand side by side, from where each first shows.
+  it.each(['default', 'hours-first'])('stands however far the arrival notes push the hours down: %s', async (layout) => {
+    if (!browser) return;
+    const project = componentProject(process.cwd(), pack, 'foundation', 'contact.visit', { only: ['entrance'] });
+    const page = project.state.pages[project.cases[0].pageId];
+    const visit = page.nodes[page.rootIds[0]] as InstanceNode;
+    visit.props = { ...visit.props, access: Array.from({ length: 24 }, () => 'Take the path along the right side of the building.').join('\n') };
+    visit.variants = { ...visit.variants, layout };
+    const rendered = await renderCases(project);
+    const tab = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    try {
+      await tab.route('**/*', (route) => (route.request().url().endsWith('/page.html') ? route.fulfill({ contentType: 'text/html; charset=utf-8', body: rendered.html(0) }) : route.abort()));
+      await tab.goto('http://visit.local/page.html', { waitUntil: 'load' });
+      const [place, schedule, picture] = await tab.evaluate(() =>
+        ['.visit__place', '.visit__schedule', '.visit__location'].map((selector) => {
+          const { x, y, width, height } = document.querySelector(selector)!.getBoundingClientRect();
+          return { x, y, width, height };
+        })
+      );
+      expect(schedule.y).toBeGreaterThan(picture.y + picture.height);
+      expect(splitLine(place, schedule)).toMatchObject({ dir: layout === 'default' ? 1 : -1 });
+    } finally {
+      await tab.close();
+      rendered.dispose();
     }
   });
 });
