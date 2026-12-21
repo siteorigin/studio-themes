@@ -18,6 +18,7 @@ import { installPackFile } from '@builder/main/packs/install-file';
 import { loadPackDir } from '@builder/main/packs/loader';
 import { zipEntries } from '@builder/main/zip';
 import { rebuildReviewStops } from '@builder-scripts/packs/rebuild-reviews';
+import { rebuildReviewProblems } from '@engine/rebuild-review';
 import { placementProblems, stopsSigning, type Attestations } from './static-html';
 import { copyReport, copyReviewProblems, type CopyReview } from './copy-check';
 
@@ -159,7 +160,8 @@ export async function checkedManifests(passes: readonly { dir: string; digest: s
     if (stop) throw new Error(`pass ${i + 1}: ${stop}`);
     const unread = copyReviewProblems(copyReport(parsed.id, parsed.components, copy));
     if (unread.length) throw new Error(`pass ${i + 1}: its copy fields are not what its components show as copy:\n    ${unread.join('\n    ')}`);
-    const outgrown = rebuildReviewStops(parsed);
+    // A malformed one says nothing (Studio reads it as no review), so it is asked about by itself.
+    const outgrown = [...parsed.components.flatMap((c) => rebuildReviewProblems(c).map((p) => `${c.componentId}: ${p}`)), ...rebuildReviewStops(parsed)];
     if (outgrown.length) throw new Error(`pass ${i + 1}: its Make it my own reviews don't hold:\n    ${outgrown.join('\n    ')}`);
     out.push(manifest);
   }

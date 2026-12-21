@@ -245,6 +245,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "slides"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -514,6 +517,6 @@
 		"image"
 	],
 	"rebuildReview": {
-		"implementation": "c39d1effb15bb18da2034db6ee26a2c97b1fe9f3bd887bdb9e39d6a2aba25ff7"
+		"implementation": "fdbbc7764e1ea734acfb5c8465dc6d084415790e56afb58f9c1fccdce8960584"
 	}
 }

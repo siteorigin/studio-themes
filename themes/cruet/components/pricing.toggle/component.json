@@ -473,20 +473,110 @@
 													]
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "badge",
 													"tag": "span",
-													"text": {
-														"$item": "badge"
-													}
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-badge-1",
+															"tag": "span",
+															"text": {
+																"$item": "badge"
+															},
+															"when": {
+																"$item": "name"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-badge-not-1",
+															"tag": "span",
+															"unless": {
+																"$item": "name"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-badge-2",
+																	"tag": "span",
+																	"text": {
+																		"$item": "badge"
+																	},
+																	"when": {
+																		"$item": "monthlyPrice"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-badge-3",
+																	"tag": "span",
+																	"text": {
+																		"$item": "badge"
+																	},
+																	"when": {
+																		"$item": "annualPrice"
+																	},
+																	"unless": {
+																		"$item": "monthlyPrice"
+																	}
+																}
+															]
+														}
+													]
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "description",
 													"tag": "p",
-													"text": {
-														"$item": "description"
-													}
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-description-1",
+															"tag": "span",
+															"text": {
+																"$item": "description"
+															},
+															"when": {
+																"$item": "name"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-description-not-1",
+															"tag": "span",
+															"unless": {
+																"$item": "name"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-description-2",
+																	"tag": "span",
+																	"text": {
+																		"$item": "description"
+																	},
+																	"when": {
+																		"$item": "monthlyPrice"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-description-3",
+																	"tag": "span",
+																	"text": {
+																		"$item": "description"
+																	},
+																	"when": {
+																		"$item": "annualPrice"
+																	},
+																	"unless": {
+																		"$item": "monthlyPrice"
+																	}
+																}
+															]
+														}
+													]
 												},
 												{
 													"kind": "element",
@@ -607,25 +697,119 @@
 													]
 												},
 												{
-													"kind": "rich",
+													"kind": "element",
 													"id": "features",
-													"text": {
-														"$item": "features"
-													}
+													"tag": "div",
+													"children": [
+														{
+															"kind": "rich",
+															"id": "md-features-1",
+															"text": {
+																"$item": "features"
+															},
+															"when": {
+																"$item": "name"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-features-not-1",
+															"tag": "div",
+															"unless": {
+																"$item": "name"
+															},
+															"children": [
+																{
+																	"kind": "rich",
+																	"id": "md-features-2",
+																	"text": {
+																		"$item": "features"
+																	},
+																	"when": {
+																		"$item": "monthlyPrice"
+																	}
+																},
+																{
+																	"kind": "rich",
+																	"id": "md-features-3",
+																	"text": {
+																		"$item": "features"
+																	},
+																	"when": {
+																		"$item": "annualPrice"
+																	},
+																	"unless": {
+																		"$item": "monthlyPrice"
+																	}
+																}
+															]
+														}
+													]
 												},
 												{
-													"kind": "link",
+													"kind": "element",
 													"id": "action",
-													"link": {
-														"$item": "actionLink"
-													},
-													"label": {
-														"$item": "actionLabel"
-													},
-													"appearance": "secondary",
+													"tag": "div",
 													"when": {
 														"$item": "actionLabel"
-													}
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-action-1",
+															"link": {
+																"$item": "actionLink"
+															},
+															"label": {
+																"$item": "actionLabel"
+															},
+															"appearance": "secondary",
+															"when": {
+																"$item": "name"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-action-not-1",
+															"tag": "div",
+															"unless": {
+																"$item": "name"
+															},
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-action-2",
+																	"link": {
+																		"$item": "actionLink"
+																	},
+																	"label": {
+																		"$item": "actionLabel"
+																	},
+																	"appearance": "secondary",
+																	"when": {
+																		"$item": "monthlyPrice"
+																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "md-action-3",
+																	"link": {
+																		"$item": "actionLink"
+																	},
+																	"label": {
+																		"$item": "actionLabel"
+																	},
+																	"appearance": "secondary",
+																	"when": {
+																		"$item": "annualPrice"
+																	},
+																	"unless": {
+																		"$item": "monthlyPrice"
+																	}
+																}
+															]
+														}
+													]
 												}
 											]
 										}
@@ -864,7 +1048,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "59fa12a7ee88f30d0e98f304f2e00c0cec3fadc327806f598fa931bfa9ed55c3",
+		"implementation": "56931768ce228908424d2efb2fabc15f422a11fce0f2953469ea4496294f0438",
 		"refused": "offers its price switch only when its packages have both kinds of price, and says when one is missing, which a design of your own can’t work out."
 	}
 }

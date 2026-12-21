@@ -498,6 +498,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "66d6df581fb028c90d182af346667dcb616cabe623bb16e6aca6031d0693b258"
+		"implementation": "66d6df581fb028c90d182af346667dcb616cabe623bb16e6aca6031d0693b258",
+		"refused": "draws a person’s initials from their name where there is no portrait, which a design of your own can’t work out."
 	}
 }

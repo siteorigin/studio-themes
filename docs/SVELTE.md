@@ -78,7 +78,8 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
   (defaults, variant options, fixtures) and reads it as the Markdown copy reads the outline, then names each field
   the two show differently (`theme / component / case / field: problem`): words one shows and the other does not,
   another order of the texts both mark, another kind of text, or other parts around them (`scripts/outline-check.ts`).
-  It reads the server's HTML, so words the stylesheet hides are not seen as hidden. `tests/section-outlines.test.ts`
+  It reads the server's HTML, so words the stylesheet hides are not seen as hidden; a section whose own root is `hidden`
+  shows nothing, and its outline should say so (`when` on its list). `tests/section-outlines.test.ts`
   holds the sections it lists to that on every run.
 - `paint`: how the section paints its own text, for Studio's element contrast check (`studio/docs/themes.md`,
   "How a section paints its text"): the elements from the root to each text it shows and each slot it renders, with

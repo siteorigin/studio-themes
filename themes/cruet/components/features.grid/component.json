@@ -261,6 +261,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "items"
+			},
 			"children": [
 				{
 					"kind": "element",
@@ -701,6 +704,6 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "732824cc973bf678adb71af5032bf3169d4e4b89e3c32043482ef3619a980628"
+		"implementation": "24c6dd6e9a47d4db089af5d35de4251ce7a4c8dace2958e937486f3901e348b3"
 	}
 }

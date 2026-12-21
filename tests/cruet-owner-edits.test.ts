@@ -15,6 +15,7 @@ import type { InstanceNode, ProjectState } from '@shared/types';
 import { examplesFor } from '@agent/examples';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
+import { headingOutline } from '@generator/heading-outlines';
 import { documentMarkdown } from '@generator/llms';
 import { applyOperations } from '@pipeline/apply';
 import { validateState } from '@pipeline/validate';
@@ -68,14 +69,27 @@ const words = (markup: string) => markup.replace(/<[^>]+>/g, ' ').replace(/\u206
 /** The `href` of each link in `markup`, with the words it carries. */
 const links = (markup: string) =>
   [...markup.matchAll(/<a\b[^>]*\shref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => [m[1], words(m[2])] as const);
+/** Each link of a Markdown copy, with its words, its addresses written from the site's root as the page's are. */
+const mdLinks = (md: string) => [...md.matchAll(/\[((?:[^\]\\]|\\.)*)\]\(([^)\s]*)\)/g)].map((m) => [m[2].replace(/^\.\//, '/'), m[1]] as const);
 const headings = (markup: string) => [...markup.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g)].map((m) => `h${m[1]} ${words(m[2])}`);
 
 describe('Gather Catering: the kinds of event', () => {
   const EVENTS = 'event-types';
+  /** What the brief's first question offers. Each choice sends its own words; the first asks for one and sends nothing. */
   const offered = (page: string) => {
     const select = page.match(/<select\b[^>]*name="event-type"[\s\S]*?<\/select>/)?.[0] ?? '';
-    return [...select.matchAll(/<option\b[^>]*>([\s\S]*?)<\/option>/g)].map((m) => words(m[1]));
+    const options = [...select.matchAll(/<option\b[^>]*\svalue="([^"]*)"[^>]*>([\s\S]*?)<\/option>/g)].map((m) => ({ sends: m[1], says: words(m[2]) }));
+    expect(options.map((o) => o.sends)).toEqual(['', ...options.slice(1).map((o) => o.says)]);
+    return options.map((o) => o.says);
   };
+  /** Each kind the comparison shows: its name, where it leads, its summary and each fact under its own label. */
+  const kinds = (markup: string) =>
+    [...markup.matchAll(/<li\b[^>]*compare__row[\s\S]*?<\/li>/g)].map(([row]) => ({
+      title: links(row)[0][1],
+      href: links(row)[0][0],
+      summary: words(row.match(/compare__summary[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? ''),
+      ...Object.fromEntries([...row.matchAll(/<dt\b[^>]*>([\s\S]*?)<\/dt>\s*<dd\b[^>]*>([\s\S]*?)<\/dd>/g)].map((m) => [words(m[1]), words(m[2])]))
+    }));
 
   it('starts with the four kinds in one order on Home and in the brief, each name leading to its page', async () => {
     const s = kit('gather-catering');
@@ -112,11 +126,27 @@ describe('Gather Catering: the kinds of event', () => {
       ['/events/office-lunches/', 'Office lunches and meetings'],
       ['/events/private-dinners/', 'Private dinners at home']
     ]);
-    expect(words(home)).toContain('40 to 120 guests');
-    expect(words(home)).toContain('Six months');
+    expect(kinds(home).slice(0, 2)).toEqual([
+      { title: 'Funerals and wakes', href: '/events/wakes/', summary: 'A quiet table, ready when you arrive.', Guests: '20 to 100 guests', Service: 'Buffet', Notice: 'Three days' },
+      { title: 'Weddings', href: '/events/wedding-days/', summary: 'Long tables and family-style food.', Guests: '40 to 120 guests', Service: 'Family-style, buffet or plated', Notice: 'Six months' }
+    ]);
     const md = markdown(s, s.site.homePageId);
-    expect(md).toContain('- **[Weddings](./events/wedding-days/)**');
+    expect(md.replace(/\s+/g, ' ')).toContain(
+      '- **[Weddings](./events/wedding-days/)** Long tables and family-style food. Guests 40 to 120 guests Service Family-style, buffet or plated Notice Six months - **'
+    );
     expect(md).not.toContain('Receptions and cocktail parties');
+  }, 120_000);
+
+  it('follows on Home the order the kinds are put in, and shows a gap for a number left out', async () => {
+    let s = kit('gather-catering');
+    s = edit(s, [
+      { type: 'entry.reorder', collectionId: EVENTS, entryIds: ['en_privatedinners', 'en_weddings', 'en_officelunches', 'en_receptions'] },
+      { type: 'entry.update', collectionId: EVENTS, entryId: 'en_weddings', values: { guests: '' } }
+    ] as EditOperation[]);
+    const home = section(await html(s, s.site.homePageId), 'Events we cater for');
+    expect(kinds(home).map((k) => k.title)).toEqual(['Private dinners at home', 'Weddings and celebrations', 'Office lunches and meetings', 'Receptions and cocktail parties']);
+    expect(kinds(home)[1]).toMatchObject({ Guests: '—', Notice: 'Ideally three months' });
+    expect(markdown(s, s.site.homePageId).replace(/\s+/g, ' ')).toContain('Guests — Service Family-style');
   }, 120_000);
 
   it('offers the same kinds in the brief once its question is connected to them', async () => {
@@ -131,7 +161,7 @@ describe('Gather Catering: the kinds of event', () => {
         owner: form.owner,
         nodeId: form.nodeId,
         itemId: question.id,
-        source: { query: { collectionId: EVENTS, sort: [{ field: 'publishedAt', direction: 'desc' }] }, labelField: 'title', extras }
+        source: { query: { collectionId: EVENTS, sort: [{ field: 'entryOrder' }] }, labelField: 'title', extras }
       } as EditOperation,
       { type: 'entry.update', collectionId: EVENTS, entryId: 'en_weddings', title: 'Weddings' }
     ]);
@@ -144,7 +174,7 @@ describe('Gather Catering: the kinds of event', () => {
     for (const route of ['/menus/garden-table/', '/menus/working-lunch/', '/menus/standing-reception/']) {
       const page = await html(s, pageAt(s, route));
       expect(links(page), route).toContainEqual(['/events/', 'See each kind of event']);
-      for (const e of Object.values(s.collections[EVENTS].entries)) expect(words(page), route).not.toContain(String(e.values.guests));
+      for (const e of Object.values(s.collections[EVENTS].entries)) for (const said of [e.values.guests, e.values.notice]) expect(words(page), route).not.toContain(String(said));
     }
   }, 120_000);
 
@@ -152,6 +182,7 @@ describe('Gather Catering: the kinds of event', () => {
     let s = kit('gather-catering');
     const home = s.site.homePageId;
     const [list] = placed(s, home, 'services.compare');
+    const connected = kinds(section(await html(s, home), 'Events we cater for'));
     s = edit(s, [
       { type: 'entry.update', collectionId: EVENTS, entryId: 'en_weddings', slug: 'wedding-days' },
       { type: 'instance.setListSource', owner: list.owner, nodeId: list.nodeId, prop: 'items', source: null }
@@ -159,8 +190,8 @@ describe('Gather Catering: the kinds of event', () => {
     const kept = (s.pages[home].nodes[list.nodeId] as InstanceNode).props.items as Row[];
     s = edit(s, [{ type: 'instance.setProp', owner: list.owner, nodeId: list.nodeId, prop: 'items', itemId: kept[3].id, field: 'one', value: '6 to 12 guests' }]);
     const shown = section(await html(s, home), 'Events we cater for');
-    expect(links(shown).map(([href]) => href)).toEqual(['/events/wedding-days/', '/events/office-lunches/', '/events/receptions/', '/events/private-dinners/', '/events/']);
-    expect(words(shown)).toContain('6 to 12 guests');
+    // Every row as it was, but for the one number, and the address its entry has now.
+    expect(kinds(shown)).toEqual([{ ...connected[0], href: '/events/wedding-days/' }, connected[1], connected[2], { ...connected[3], Guests: '6 to 12 guests' }]);
   }, 120_000);
 });
 
@@ -175,8 +206,8 @@ describe('Juniper Table: the featured dish', () => {
     expect(words(await html(s, home))).toContain('Slow-braised short rib $31');
     expect(markdown(s, home)).toContain('Slow-braised short rib $31');
     s = edit(s, [set('dishName', '')]);
-    expect(words(await html(s, home))).not.toContain('$31');
-    expect(markdown(s, home)).not.toContain('$31');
+    expect(await html(s, home)).not.toMatch(/\$31|<[^>]*\shero__dish\b|class="hero__dish\b/);
+    expect(markdown(s, home)).not.toMatch(/\$31|\$22|pappardelle|short rib/i);
   }, 120_000);
 });
 
@@ -192,8 +223,9 @@ describe('Morning Crumb: the cake card and the bag', () => {
       { type: 'instance.setProp', owner: carrot.owner, nodeId: carrot.nodeId, prop: 'items', itemId: sizes[1].id, field: 'value', value: '$52' }
     ]);
     expect(words(section(await html(s, cakes), 'Carrot cake'))).toContain('Five days’ notice Carrot cake Serves 6 $32 Serves 10 $52 Serves 16 $68');
-    const md = markdown(s, cakes);
-    expect(md.replace(/\s+/g, ' ')).toMatch(/Two days’ notice .*Pastry boxes.* Five days’ notice .*Carrot cake.*\$52.* One week’s notice /);
+    expect(markdown(s, cakes).replace(/[\s*#]+/g, ' ')).toMatch(
+      /Two days’ notice Pastry boxes .* Five days’ notice Carrot cake Serves 6 \$32 Serves 10 \$52 Serves 16 \$68 One week’s notice Chocolate cake /
+    );
   }, 120_000);
 
   it('leaves no heading over hours, an address or contact details that are gone', async () => {
@@ -216,46 +248,79 @@ describe('Morning Crumb: the cake card and the bag', () => {
     }
     expect(markdown(s, home)).toContain('9 Cooper Street');
   }, 120_000);
+
+  it('drops the address heading once the address, its note and its directions link are gone', async () => {
+    let s = kit('morning-crumb');
+    const visit = pageAt(s, '/visit/');
+    const [strip] = placed(s, visit, 'visit.strip');
+    const set = (prop: string, value: unknown): EditOperation => ({ type: 'instance.setProp', owner: strip.owner, nodeId: strip.nodeId, prop, value }) as EditOperation;
+    s = edit(s, [{ type: 'instance.setVariant', owner: strip.owner, nodeId: strip.nodeId, axis: 'layout', variant: 'default' }, set('addressHeading', 'Where the ovens are')]);
+    const both = async () => [headings(await html(s, visit)).some((h) => h.endsWith('Where the ovens are')), /^#+ Where the ovens are$/m.test(markdown(s, visit))];
+    expect(await both()).toEqual([true, true]);
+    // The directions alone keep it; a destination left with no words is no link.
+    s = edit(s, [set('address', ''), set('addressNote', '')]);
+    expect(await both()).toEqual([true, true]);
+    s = edit(s, [set('addressLabel', '')]);
+    expect(await both()).toEqual([false, false]);
+  }, 120_000);
 });
 
 describe('Rolling Ember: the week and the specials', () => {
   const STOPS = 'stops';
   const stop = (s: ProjectState, title: string) => Object.values(s.collections[STOPS].entries).find((e) => e.title === title)!.id;
-  /** Each stop a week shows, in order, by the words of its row's name. */
-  const order = (markup: string, names: string[]) => names.filter((n) => markup.includes(n)).sort((a, b) => markup.indexOf(a) - markup.indexOf(b));
+  /** The week a section shows: each day once, with every stop under it, as its time, name, details and place. */
+  const week = (markup: string) =>
+    markup.split(/(?=<div\b[^>]*class="schedule__day\b)/).slice(1).map((day) => [
+      words(day.match(/schedule__day-heading[^>]*>([\s\S]*?)<\/h\d>/)![1]),
+      ...[...day.matchAll(/<li\b[^>]*schedule__item[\s\S]*?<\/li>/g)].map(([row]) => ['time', 'title', 'details', 'place'].map((part) => words(row.match(new RegExp(`schedule__${part}\\b[^>]*>([\\s\\S]*?)</p>`))?.[1] ?? '')).filter(Boolean).join(', '))
+    ]);
+  const names = (markup: string) => [...markup.matchAll(/<li\b[^>]*schedule__item[\s\S]*?<\/li>/g)].map(([row]) => words(row.match(/<p\b[^>]*\bschedule__title\b[^>]*>([\s\S]*?)<\/p>/)![1]));
   const NAMES = ['Dockside lunch', 'Market lunch', 'Pier Market, evening', 'Brewery yard', 'Saturday market', 'Closed'];
 
   it('moves a stop once, and Home and Find us both show it where it is now', async () => {
     let s = kit('rolling-ember');
     expect(errors(s)).toEqual([]);
     const [home, findUs] = [s.site.homePageId, pageAt(s, '/find-us/')];
-    for (const page of [home, findUs]) expect(order(section(await html(s, page), 'Brewery yard'), NAMES)).toEqual(NAMES);
+    for (const page of [home, findUs]) expect(names(section(await html(s, page), 'Brewery yard'))).toEqual(NAMES);
     s = edit(s, [
-      { type: 'entry.update', collectionId: STOPS, entryId: stop(s, 'Brewery yard'), values: { day: 'Saturday', time: '5 pm to 10 pm', place: 'Canal Road' } },
+      { type: 'entry.update', collectionId: STOPS, entryId: stop(s, 'Brewery yard'), values: { day: 'Saturday', time: '5 pm to 10 pm', place: 'Canal Road', details: 'Kitchen closes at 9 pm.' } },
       { type: 'entry.update', collectionId: STOPS, entryId: stop(s, 'Market lunch'), draft: true }
     ]);
     expect(errors(s)).toEqual([]);
     for (const page of [home, findUs]) {
-      const week = section(await html(s, page), 'Brewery yard');
-      expect(words(week)).toContain('Canal Road');
-      expect(words(week)).toContain('5 pm to 10 pm');
-      expect(week).not.toContain('Market lunch');
-      // Two stops on one day, one after another, share its heading.
-      expect(headings(week).filter((h) => h.endsWith(' Saturday'))).toHaveLength(1);
+      // Two stops on one day, one after another, share its heading. What changes a plan is said on both pages.
+      expect(week(section(await html(s, page), 'Brewery yard'))).toEqual([
+        ['Tuesday', '11:30 am to 2 pm, Dockside lunch, Harbour Street, east gate'],
+        ['Thursday', '5 pm to 9 pm, Pier Market, evening, Quay Street car park'],
+        ['Saturday', '5 pm to 10 pm, Brewery yard, Kitchen closes at 9 pm., Canal Road', '11 am to 3 pm, Saturday market, Last orders at 2:30 pm., Old Market, north end'],
+        ['Sun and Mon', 'Closed']
+      ]);
       const md = markdown(s, page);
-      expect(md).toContain('Canal Road');
-      expect(md).not.toContain('Mill Lane');
+      expect(md.replace(/\s+/g, ' ')).toContain('**Saturday** 5 pm to 10 pm Brewery yard Kitchen closes at 9 pm. Canal Road');
+      expect(md).not.toMatch(/Mill Lane|Market lunch/);
     }
-    // Home says only what changes a plan; Find us says the rest.
-    expect(words(section(await html(s, home), 'Brewery yard'))).not.toContain('Behind the taproom');
-    expect(words(section(await html(s, findUs), 'Brewery yard'))).toContain('Behind the taproom');
   }, 120_000);
+
+  it('repeats no stop’s day, time or street outside the week', async () => {
+    const s = kit('rolling-ember');
+    const own = Object.values(s.collections[STOPS].entries).filter((e) => e.title !== 'Closed');
+    const said = own.flatMap((e) => [String(e.values.day), String(e.values.time), String(e.values.place).split(',')[0]]);
+    // The week itself is on Home and Find us, which read the stops. Thursday's shortbread is baked, not parked.
+    for (const page of s.site.pageOrder.filter((id) => !['/', '/find-us/'].includes(s.pages[id].route)))
+      expect(said.filter((text) => markdown(s, page).replace('Baked on Thursdays', '').includes(text)), s.pages[page].route).toEqual([]);
+    for (const [entryId, e] of Object.entries(s.collections.specials.entries)) {
+      const md = documentMarkdown(s, { kind: 'entry', collectionId: 'specials', entryId }, '/');
+      expect(said.filter((text) => md.replaceAll('Saturday market', '').includes(text)), e.title).toEqual([]);
+      expect(own.map((o) => o.title), e.title).toContain(e.values.service);
+      expect(md).toContain('/find-us/');
+    }
+  });
 
   it('keeps the order the week is put in', async () => {
     let s = kit('rolling-ember');
     const ids = NAMES.map((name) => stop(s, name));
     s = edit(s, [{ type: 'entry.reorder', collectionId: STOPS, entryIds: [ids[5], ...ids.slice(0, 5)] } as EditOperation]);
-    for (const page of [s.site.homePageId, pageAt(s, '/find-us/')]) expect(order(section(await html(s, page), 'Brewery yard'), NAMES)).toEqual(['Closed', ...NAMES.slice(0, 5)]);
+    for (const page of [s.site.homePageId, pageAt(s, '/find-us/')]) expect(names(section(await html(s, page), 'Brewery yard'))).toEqual(['Closed', ...NAMES.slice(0, 5)]);
   }, 120_000);
 
   it('says the week is not set, and where to ask, once every stop is off the site', async () => {
@@ -270,8 +335,11 @@ describe('Rolling Ember: the week and the specials', () => {
       const shown = await html(s, page);
       expect(words(shown)).toContain(says);
       expect(links(shown)).toContainEqual(['/contact/', ask]);
-      expect(markdown(s, page)).toContain(says);
-      expect(markdown(s, page)).not.toContain('Brewery yard');
+      expect(names(shown)).toEqual([]);
+      const md = markdown(s, page);
+      expect(md).toContain(says);
+      expect(mdLinks(md)).toContainEqual(['/contact/', ask]);
+      for (const name of NAMES.slice(0, 5)) expect(md).not.toContain(name);
     }
   }, 120_000);
 
@@ -288,12 +356,16 @@ describe('Rolling Ember: the week and the specials', () => {
     };
     s = edit(s, [{ type: 'entry.update', collectionId: 'specials', entryId: tray, title: 'Harbour lunch tray', slug: 'harbour-tray', featuredImage: null, values: { price: '$17' } } as EditOperation]);
     expect(errors(s)).toEqual([]);
+    // The board follows it to its new address.
+    const index = mdLinks(documentMarkdown(s, { kind: 'archive', collectionId: 'specials', page: 1, pages: 1, route: '/specials/' } as never, '/'));
+    expect(index.map(([href]) => href)).toContain('/specials/harbour-tray/');
+    expect(index.map(([href]) => href)).not.toContain('/specials/lunch-tray/');
     const shown = words(await board());
     expect(shown).toContain('Harbour lunch tray');
     expect(shown).toContain('$17');
     expect(shown).toContain('Per tray');
     s = edit(s, [{ type: 'entry.update', collectionId: 'specials', entryId: tray, values: { price: '' } }]);
-    expect(words(await board())).not.toContain('Per tray');
+    expect(await board()).not.toMatch(/Per tray|class="special__(?:price|stub)\b/);
   }, 120_000);
 });
 
@@ -307,6 +379,9 @@ describe('a cleared or hidden part, as the page and its Markdown copy show it', 
     s = edit(s, [{ type: 'instance.setProp', owner: list.owner, nodeId: list.nodeId, prop: 'heading', value: '' }]);
     expect(await kinds()).toEqual(['h2 Weddings and celebrations', 'h2 Office lunches and meetings', 'h2 Receptions and cocktail parties', 'h2 Private dinners at home']);
     expect(markdown(s, home)).not.toContain('Events we cater for');
+    // Project health reads the same levels.
+    const read = headingOutline(s, home).filter((h) => /^(?:Weddings|Office|Receptions|Private)/.test(h.text));
+    expect(read.map((h) => h.level)).toEqual([2, 2, 2, 2]);
   }, 120_000);
 
   it('takes the featured dish out of the Markdown when it is hidden on the page', async () => {
@@ -316,6 +391,20 @@ describe('a cleared or hidden part, as the page and its Markdown copy show it', 
     s = edit(s, [{ type: 'node.setStyle', owner: hero.owner, nodeId: hero.nodeId, partId: 'dish', scope: 'base', property: 'hidden', value: true } as EditOperation]);
     expect(markdown(s, home)).not.toContain('Handmade pappardelle');
     expect(markdown(s, home)).toContain('Hand-rolled pasta and harbour fish');
+    // On the page the dish carries the class the site's stylesheet hides it by.
+    const page = await html(s, home);
+    const mark = `so-o-${hero.nodeId}-dish`;
+    expect(page).toMatch(new RegExp(`<p\\b[^>]*\\b${mark}\\b[^>]*>(?:(?!</p>)[\\s\\S])*Handmade pappardelle`));
+    expect(page).toMatch(new RegExp(`\\.${mark}[^{]*\\{[^}]*display:\\s*none`));
+  }, 120_000);
+
+  it('leads from each contact detail where the page does', async () => {
+    const s = kit('juniper-table');
+    const page = pageAt(s, '/reservations/');
+    const shown = links(section(await html(s, page), 'Prefer to call?'));
+    expect(shown.map(([href]) => href)).toEqual(expect.arrayContaining(['tel:+15550142', 'mailto:hello@example.com', '/visit/']));
+    const read = mdLinks(markdown(s, page));
+    for (const link of shown) expect(read).toContainEqual(link);
   }, 120_000);
 });
 
@@ -331,12 +420,16 @@ describe('the assistant’s worked examples', () => {
     const example = examplesFor(s, componentId).find((e) => e.id === exampleId);
     expect(example, `${exampleId} offered`).toBeDefined();
     const [target] = placed(s, page, componentId);
+    const variants = Object.entries(example!.variants ?? {});
     s = edit(s, [
+      ...variants.map(([axis, variant]) => ({ type: 'instance.setVariant', owner: target.owner, nodeId: target.nodeId, axis, variant })),
       ...(target.node.listSources?.items ? [{ type: 'instance.setListSource', owner: target.owner, nodeId: target.nodeId, prop: 'items', source: null }] : []),
       ...Object.entries(example!.props ?? {}).map(([prop, value]) => ({ type: 'instance.setProp', owner: target.owner, nodeId: target.nodeId, prop, value }))
     ] as EditOperation[]);
     expect(errors(s)).toEqual([]);
-    const shown = words(await html(s, page));
+    const drawn = await html(s, page);
+    for (const [axis, variant] of variants) expect(drawn, `${axis} ${variant}`).toMatch(new RegExp(`<section\\b[^>]*--${axis}-${variant}\\b`));
+    const shown = words(drawn);
     const md = markdown(s, page).replace(/\\/g, '');
     const rows = (example!.props?.items ?? []) as Array<Record<string, string>>;
     for (const text of [example!.props?.heading, example!.props?.dishName, ...rows.flatMap((r) => [r.title, r.name, r.price, r.place])].filter(Boolean) as string[]) {

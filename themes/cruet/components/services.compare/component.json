@@ -212,6 +212,15 @@
 																			"text": {
 																				"$item": "one"
 																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "fact-one-none",
+																			"tag": "dd",
+																			"text": "—",
+																			"unless": {
+																				"$item": "one"
+																			}
 																		}
 																	]
 																},
@@ -238,6 +247,15 @@
 																			"text": {
 																				"$item": "two"
 																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "fact-two-none",
+																			"tag": "dd",
+																			"text": "—",
+																			"unless": {
+																				"$item": "two"
+																			}
 																		}
 																	]
 																},
@@ -262,6 +280,15 @@
 																			"id": "fact-three-value",
 																			"tag": "dd",
 																			"text": {
+																				"$item": "three"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "fact-three-none",
+																			"tag": "dd",
+																			"text": "—",
+																			"unless": {
 																				"$item": "three"
 																			}
 																		}
@@ -770,7 +797,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "898c2adf651c8d81e762b8839dac53cd4d2d35f718cbe3378aa990f34fb8c2c1",
+		"implementation": "7661cdbfb05e65b2a6f00b012db48c52aa39a1bd0b428f74b30697c010aa2421",
 		"refused": "keeps its facts in line as its entries change and drops a label a fact already says, which a design of your own can’t reproduce."
 	}
 }

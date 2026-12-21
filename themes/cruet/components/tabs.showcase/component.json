@@ -349,12 +349,78 @@
 											"tag": "dt",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-label",
+													"kind": "element",
+													"id": "md-label-if",
 													"tag": "span",
-													"text": {
-														"$item": "label"
-													}
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-label-1",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															},
+															"when": {
+																"$item": "heading"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-label-not-1",
+															"tag": "span",
+															"unless": {
+																"$item": "heading"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-label-2",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	},
+																	"when": {
+																		"$item": "copy"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-label-not-2",
+																	"tag": "span",
+																	"unless": {
+																		"$item": "copy"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-label-3",
+																			"tag": "span",
+																			"text": {
+																				"$item": "label"
+																			},
+																			"when": {
+																				"$item": "actionLabel"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-label-4",
+																			"tag": "span",
+																			"text": {
+																				"$item": "label"
+																			},
+																			"when": {
+																				"$item": "image"
+																			},
+																			"unless": {
+																				"$item": "actionLabel"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
 												}
 											]
 										}
@@ -711,6 +777,6 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "ae2a3134ea6391a7e53fd6d3e94f31ecdc21ed82536e614e4a8c7eb7dcc205b9"
+		"implementation": "df6d544b75f14367a69904d27e0945bbea6ab8ac74c2060adbbee8d297d663c3"
 	}
 }

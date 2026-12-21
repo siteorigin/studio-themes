@@ -280,7 +280,7 @@ For each family, and once for the IDs that share a decision, check and record in
    ([#279](https://github.com/siteorigin/studio-themes/issues/279)).
 4. **Rebuild.** Read the section's code and declare in its manifest whether Make it my own can offer it, or what
    a design without a script would lose (`rebuildReview`, [SVELTE](SVELTE.md#the-manifest)). Studio never offers a
-   shell part, form, store section, block, live list or player, whatever they declare. Declare it last: any later
+   shell part, form, store section, block, player or list of the site's pages or posts, whatever they declare. Declare it last: any later
    change to the section's code or contract ends the review. `tests/rebuild-reviews.test.ts` lists the themes with
    every section reviewed.
 5. **Another host.** Place the source on an unlike theme's site and repeat the edit there

@@ -168,17 +168,27 @@
 															},
 															"children": [
 																{
-																	"kind": "text",
-																	"id": "address-heading-3",
-																	"tag": {
-																		"$prop": "labelLevel"
-																	},
-																	"text": {
-																		"$prop": "addressHeading"
-																	},
+																	"kind": "element",
+																	"id": "address-heading-with-addressLink-addressLabel",
+																	"tag": "div",
 																	"when": {
-																		"$prop": "addressHeading"
-																	}
+																		"$prop": "addressLabel"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "address-heading-3",
+																			"tag": {
+																				"$prop": "labelLevel"
+																			},
+																			"text": {
+																				"$prop": "addressHeading"
+																			},
+																			"when": {
+																				"$prop": "addressHeading"
+																			}
+																		}
+																	]
 																}
 															]
 														}
@@ -388,17 +398,27 @@
 															},
 															"children": [
 																{
-																	"kind": "text",
-																	"id": "contact-heading-3",
-																	"tag": {
-																		"$prop": "labelLevel"
-																	},
-																	"text": {
-																		"$prop": "contactHeading"
-																	},
+																	"kind": "element",
+																	"id": "contact-heading-with-primaryLink-primaryLabel",
+																	"tag": "div",
 																	"when": {
-																		"$prop": "contactHeading"
-																	}
+																		"$prop": "primaryLabel"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "contact-heading-3",
+																			"tag": {
+																				"$prop": "labelLevel"
+																			},
+																			"text": {
+																				"$prop": "contactHeading"
+																			},
+																			"when": {
+																				"$prop": "contactHeading"
+																			}
+																		}
+																	]
 																}
 															]
 														}
@@ -1095,6 +1115,6 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "6a8a6259a4be0e6998613a77813571db2cd2a4bc1c1dd19e4848c44232307a99"
+		"implementation": "64cbb332f7d411e828c50d9b0dc8fc39094d4e90ebe988069e08788fce67467d"
 	}
 }

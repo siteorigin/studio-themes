@@ -408,20 +408,68 @@
 													]
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "badge",
 													"tag": "span",
-													"text": {
-														"$item": "badge"
-													}
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-badge-1",
+															"tag": "span",
+															"text": {
+																"$item": "badge"
+															},
+															"when": {
+																"$item": "name"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-badge-2",
+															"tag": "span",
+															"text": {
+																"$item": "badge"
+															},
+															"when": {
+																"$item": "price"
+															},
+															"unless": {
+																"$item": "name"
+															}
+														}
+													]
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "description",
 													"tag": "p",
-													"text": {
-														"$item": "description"
-													}
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-description-1",
+															"tag": "span",
+															"text": {
+																"$item": "description"
+															},
+															"when": {
+																"$item": "name"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-description-2",
+															"tag": "span",
+															"text": {
+																"$item": "description"
+															},
+															"when": {
+																"$item": "price"
+															},
+															"unless": {
+																"$item": "name"
+															}
+														}
+													]
 												},
 												{
 													"kind": "element",
@@ -459,35 +507,109 @@
 															}
 														},
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "priceNote",
 															"tag": "span",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-priceNote-1",
+																	"tag": "span",
+																	"text": {
+																		"$item": "priceNote"
+																	},
+																	"when": {
+																		"$item": "name"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-priceNote-2",
+																	"tag": "span",
+																	"text": {
+																		"$item": "priceNote"
+																	},
+																	"when": {
+																		"$item": "price"
+																	},
+																	"unless": {
+																		"$item": "name"
+																	}
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "features",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "rich",
+															"id": "md-features-1",
 															"text": {
-																"$item": "priceNote"
+																"$item": "features"
+															},
+															"when": {
+																"$item": "name"
+															}
+														},
+														{
+															"kind": "rich",
+															"id": "md-features-2",
+															"text": {
+																"$item": "features"
+															},
+															"when": {
+																"$item": "price"
+															},
+															"unless": {
+																"$item": "name"
 															}
 														}
 													]
 												},
 												{
-													"kind": "rich",
-													"id": "features",
-													"text": {
-														"$item": "features"
-													}
-												},
-												{
-													"kind": "link",
+													"kind": "element",
 													"id": "action",
-													"link": {
-														"$item": "actionLink"
-													},
-													"label": {
-														"$item": "actionLabel"
-													},
-													"appearance": "secondary",
+													"tag": "div",
 													"when": {
 														"$item": "actionLabel"
-													}
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-action-1",
+															"link": {
+																"$item": "actionLink"
+															},
+															"label": {
+																"$item": "actionLabel"
+															},
+															"appearance": "secondary",
+															"when": {
+																"$item": "name"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "md-action-2",
+															"link": {
+																"$item": "actionLink"
+															},
+															"label": {
+																"$item": "actionLabel"
+															},
+															"appearance": "secondary",
+															"when": {
+																"$item": "price"
+															},
+															"unless": {
+																"$item": "name"
+															}
+														}
+													]
 												}
 											]
 										}
@@ -705,6 +827,6 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "50f9baacb60356e4abf4bb7d49fb4681f3e20b7917f150b23c34193448c92846"
+		"implementation": "539022a1bf7e573b4f3da9d792dea9547c9f16d7acf4c1153b8955d1a47d9cce"
 	}
 }

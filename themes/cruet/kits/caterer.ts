@@ -86,8 +86,8 @@ export const EVENT_TYPES = [
 /** The entry's fixed ID, for links that hold when an owner changes its address. */
 const eventId = (slug: string) => `en_${slug.replace(/[^a-z0-9]/g, '')}`;
 
-/** Every type of event, in the order above: the newest entry first, as the collection's own index lists them. */
-const EVENT_ORDER = { collectionId: 'event-types', sort: [{ field: 'publishedAt', direction: 'desc' as const }] };
+/** Every type of event, in the order its owner keeps the collection in, as its own index lists them: the newest first until it is changed. */
+const EVENT_ORDER = { collectionId: 'event-types', sort: [{ field: 'entryOrder' }] };
 
 /** The first sample menu, set in full on the home page and on the menus page. */
 const GARDEN_TABLE = [
@@ -211,7 +211,7 @@ export const CATERER_KIT: SiteKit = siteKit(
           heading: 'Catering for weddings and working lunches',
           dishName: '',
           dishPrice: '',
-          lead: 'From 8 guests to 300, cooked in our Harbour Quarter kitchen and served where you are.',
+          lead: 'From one dinner table to a full hall, cooked in our Harbour Quarter kitchen and served where you are.',
           primaryLabel: 'Request a quote',
           primaryLink: pageLink('quote'),
           secondaryLabel: '',

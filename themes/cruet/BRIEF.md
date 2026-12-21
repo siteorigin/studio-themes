@@ -290,5 +290,5 @@ one-way overlap contract still win where they conflict.
   Ember on the truck itself; event types stand on a dresser; an idea for each location page; the bakery's order as a tag.
 - Owner edits, 2026-12-21 (#289, after the menu's own in #324): Gather Catering's comparison reads the event types and
   links to each, and its sample menus send a reader to them for numbers and notice; Rolling Ember's week is one
-  collection; the Markdown copies carry the featured dish, the counter cards' labels and the comparison's gaps, and leave
-  out what an owner clears or hides. Every section is reviewed for Make it my own: 27 offered, 11 kept in code.
+  collection, and its specials name their stop; the Markdown copies carry the featured dish, the counter cards' labels and the comparison's gaps, and leave
+  out what an owner clears or hides. Every section is reviewed for Make it my own: 25 offered, 13 kept in code.
