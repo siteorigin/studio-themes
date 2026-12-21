@@ -269,6 +269,7 @@ const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => 
     'talks.when: the page shows it, the outline does not',
     'talks.room: the page shows it, the outline does not'
   ]),
+  'pavilion / hero.credential / way-back-only / label: the outline shows it, the page does not': 'a badge with no speaker, picture or session is not drawn, which an outline can’t tell from one with any of them',
   'pavilion / hero.passes / partial / passes.month: the outline shows it, the page does not': 'a pass with neither a day nor a date is not drawn, and an outline can test one of them alone',
   'pavilion / hero.passes / partial / passes.time: the outline shows it, the page does not': 'a pass with neither a day nor a date is not drawn, and an outline can test one of them alone',
   ...whenSet('pavilion / content.media', 'the picture and its caption follow the words in this layout, and an outline cannot read the layout', (set) => set.layout === 'media-end', [
