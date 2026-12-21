@@ -111,5 +111,12 @@ describe('Rolling Ember', () => {
     const renamed = await render(s, '/specials/');
     expect(renamed).toMatch(/<p\b[^>]*>Quayside lunch<\/p>/);
     expect(renamed).not.toContain('Dockside lunch');
+
+    // Taken off the site, it is named nowhere, and the dish still leads to its own page.
+    Object.values(s.collections.stops.entries).find((e) => e.title === 'Quayside lunch')!.draft = true;
+    const off = await render(s, '/specials/');
+    expect(off).not.toContain('Quayside lunch');
+    const unplaced = off.match(/<a\b[^>]*\bhref="\/specials\/lunch-tray\/"[^>]*>([\s\S]*?)<\/a>/)![1];
+    expect(unplaced.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()).toMatch(/^Hot chicken tray .*\$15 Per tray$/);
   });
 });

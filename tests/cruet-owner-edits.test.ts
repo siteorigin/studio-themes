@@ -15,6 +15,7 @@ import type { InstanceNode, ProjectState } from '@shared/types';
 import { examplesFor } from '@agent/examples';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
+import { publishedState } from '@engine/published-state';
 import { headingOutline } from '@generator/heading-outlines';
 import { documentMarkdown } from '@generator/llms';
 import { applyOperations } from '@pipeline/apply';
@@ -342,6 +343,34 @@ describe('Rolling Ember: the week and the specials', () => {
     } finally {
       rendered.dispose();
     }
+  }, 120_000);
+
+  it('sends a special’s reader to the week when its stop is cancelled or off the site', async () => {
+    const start = kit('rolling-ember');
+    const tray = Object.values(start.collections.specials.entries).find((e) => e.slug === 'lunch-tray')!.id;
+    const lunch = stop(start, 'Dockside lunch');
+    const special = async (s: ProjectState) => {
+      // As the exported site has it, without what is off the site.
+      const rendered = await renderCases({ state: publishedState(s), cases: [{ name: 'special', pageId: s.site.homePageId, entry: { collectionId: 'specials', entryId: tray } }] }, { shell: true });
+      try {
+        return rendered.html(0).replace(/<!--[\s\S]*?-->/g, '').replace(/^[\s\S]*<body\b/, '<body');
+      } finally {
+        rendered.dispose();
+      }
+    };
+    // Cancelled for a week, the stop keeps its name on the special, and the week says it is off.
+    const cancelled = edit(start, [{ type: 'entry.update', collectionId: STOPS, entryId: lunch, values: { ...start.collections[STOPS].entries[lunch].values, details: 'Cancelled this week.' } }]);
+    expect(words(await special(cancelled))).toContain('Dockside lunch');
+    expect(words(section(await html(cancelled, pageAt(cancelled, '/find-us/')), 'Dockside lunch'))).toContain('Cancelled this week.');
+    // Taken off the site, it is not named, and the page still leads to the week from its header and its own words.
+    const off = edit(start, [{ type: 'entry.update', collectionId: STOPS, entryId: lunch, draft: true }]);
+    const page = await special(off);
+    expect(words(page)).toContain('Hot chicken tray');
+    expect(words(page)).not.toContain('Dockside lunch');
+    expect(links(page)).toContainEqual(['/find-us/', 'Find us']);
+    expect(links(page)).toContainEqual(['/find-us/', 'The week’s stops']);
+    // Back on the site, it is named again.
+    expect(words(await special(edit(off, [{ type: 'entry.update', collectionId: STOPS, entryId: lunch, draft: false }])))).toContain('Dockside lunch');
   }, 120_000);
 
   it('keeps the order the week is put in', async () => {
