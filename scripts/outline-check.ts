@@ -60,6 +60,8 @@ export interface Read {
   rich?: boolean;
   /** On the page: the item of a list the words are in, where the markup styles a part per item. */
   item?: string;
+  /** In the outline: words of a component placed in this slot of the section, read where the outline places the slot. */
+  slot?: string;
 }
 
 /** The field a key names, without its item: `items.title#f1` is `items.title`. */
@@ -84,6 +86,8 @@ type Walked = { n: GraphNode; def?: ComponentDefinition };
  * What the Markdown copy reads of the section placed first on `pageId`: each text its outline shows, in order, as
  * Studio's Markdown walks it (generator/markdown.ts): the markup a page ships, a part its placement hides at every size
  * left out, a button's words only while it leads somewhere, a card's words as its link's while the click follows it.
+ * The words of a component placed in one of its slots are keyed under the slot (`supplement/items.label#f1`), apart from
+ * a field of the section's with the same name, and are inside the section's own parts around the slot.
  * Undefined when the section is read without an outline.
  */
 export function outlineReads(state: ProjectState, pageId: string): Read[] | undefined {
@@ -94,6 +98,11 @@ export function outlineReads(state: ProjectState, pageId: string): Read[] | unde
   const read = (n: GraphNode, def: ComponentDefinition | undefined, scope: Scope, binding: unknown, own: Partial<Read>) => {
     if (!def || def.tree?.nodes[n.id] !== n) return;
     const inside = stack.filter((f) => f.def === def).map((f) => f.n);
+    // The section is the first design walked; past one of its slots, the words are the placed component's.
+    const section = stack.find((f) => f.def)?.def;
+    const slotAt = stack.findIndex((f) => f.def === section && f.n.kind === 'slot');
+    const slot = slotAt < 0 ? undefined : (stack[slotAt].n as GraphNode & { kind: 'slot' }).slot;
+    const around = slot === undefined ? [] : stack.slice(0, slotAt).filter((f) => f.def === section).map((f) => f.n);
     const repeat = inside.findLast((a) => a.kind === 'repeat') as { list?: { $prop?: unknown } } | undefined;
     const item = scope.item && typeof scope.item.id === 'string' ? `#${scope.item.id}` : '';
     const b = binding as Binding | string | null;
@@ -111,8 +120,9 @@ export function outlineReads(state: ProjectState, pageId: string): Read[] | unde
               : undefined;
     const words = plain(typeof b === 'string' ? b : evaluate(b, scope));
     if (!path || !words.trim()) return;
-    const partOf = new Map(Object.entries(def.parts).map(([name, p]) => [p.nodeId, name]));
-    const tags = inside.map((a) => (a.kind === 'element' || a.kind === 'text' ? a.tag : undefined));
+    // The page names the section's parts alone, so a placed component's words are read inside those around the slot.
+    const partOf = new Map(Object.entries((slot === undefined ? def : section!).parts).map(([name, p]) => [p.nodeId, name]));
+    const tags = [...around, ...inside].map((a) => (a.kind === 'element' || a.kind === 'text' ? a.tag : undefined));
     // A card: the whole element leads somewhere while the click follows its link (engine/card-links.ts).
     const card = (a: GraphNode) => {
       if (a.kind !== 'element' || !isCardLink(a)) return false;
@@ -121,13 +131,14 @@ export function outlineReads(state: ProjectState, pageId: string): Read[] | unde
     };
     const chosen = inside.map((a) => shownWhenChosen(a)).findLast(Boolean);
     reads.push({
-      key: path,
+      key: slot === undefined ? path : `${slot}/${path}`,
       words,
       heading: 0,
       list: tags.includes('li'),
       quote: tags.includes('blockquote'),
       link: inside.some(card),
-      parts: [...new Set(inside.flatMap((a) => (partOf.has(a.id) ? [partOf.get(a.id)!] : [])))].sort(),
+      parts: [...new Set((slot === undefined ? inside : around).flatMap((a) => (partOf.has(a.id) ? [partOf.get(a.id)!] : [])))].sort(),
+      ...(slot === undefined ? {} : { slot }),
       ...(chosen ? { panel: `${chosen}${item}` } : {}),
       ...own
     });
@@ -310,7 +321,8 @@ function found(runs: Run[], words: string, item: string | undefined, used: Set<R
 /**
  * Where the Markdown copy's reading of a case differs from its page's, each as `<field>: <problem>`: words one shows
  * and the other does not, other words for the same field, words in another order, and words read as another kind of
- * text or inside other parts. A field the page marks nowhere, and the outline's own words, are found by what they say.
+ * text or inside other parts. A field the page marks nowhere, the outline's own words, and the words of a component
+ * placed in a slot are found by what they say, the last held to their place among the section's own words too.
  */
 export function differences(outline: Read[], page: PageText): string[] {
   const out: string[] = [];
@@ -325,6 +337,8 @@ export function differences(outline: Read[], page: PageText): string[] {
       out.push(`${fieldOf(key)}: the outline puts it in ${a.parts.join(', ') || 'no part'}, the page in ${b.parts.join(', ') || 'no part'}`);
   };
   const missing: string[] = [];
+  /** Where the page shows each text of a slot: the first of its runs. */
+  const placed = new Map<string, number>();
   // Words read in panels alone, which the page need not show, are looked for after the rest, so they never take words
   // another text needs.
   const panelOnly = (key: string) => outline.every((r) => r.key !== key || r.panel);
@@ -343,6 +357,7 @@ export function differences(outline: Read[], page: PageText): string[] {
     else {
       // Each run is read as the outline reads the whole, save that a link on part of rich text is the author's.
       const link = unmarked.every((r) => r.link);
+      if (a.slot !== undefined) placed.set(key, page.runs.indexOf(unmarked[0]));
       for (const r of unmarked) compare(key, a, a.rich ? { ...r, link } : r);
     }
   }
@@ -356,6 +371,14 @@ export function differences(outline: Read[], page: PageText): string[] {
   const onPage = [...theirs.keys()].filter((k) => mine.has(k));
   const at = both.findIndex((k, i) => onPage[i] !== k);
   if (at >= 0) out.push(`${fieldOf(both[at])}: the outline reads it before ${fieldOf(onPage[at])}, the page after`);
+  // A slot's words, before and after the same words of the section's own as on the page.
+  const keys = [...mine.keys()];
+  const own = both.map((k) => ({ k, read: keys.indexOf(k), run: page.runs.findIndex((r) => r.key === k) })).filter((o) => o.run >= 0);
+  for (const [key, run] of placed) {
+    const read = keys.indexOf(key);
+    const passed = own.find((o) => o.read < read !== o.run < run);
+    if (passed) out.push(`${fieldOf(key)}: the outline reads it ${passed.read < read ? 'after' : 'before'} ${fieldOf(passed.k)}, the page ${passed.run < run ? 'after' : 'before'}`);
+  }
   return [...new Set(out)];
 }
 

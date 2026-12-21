@@ -7,7 +7,7 @@
  *
  * Between them the sections listed cover a heading level a property chooses, repeated lists with item headings,
  * conditional actions, a heading only the Markdown reads, words the outline holds itself, a panel a visitor reveals,
- * and a part the placement hides, in five themes' markup. A section is listed once all its cases agree, or differ only
+ * a block placed in a slot, and a part the placement hides, in five themes' markup. A section is listed once all its cases agree, or differ only
  * as ACCEPTED says, in the case it names, with the reason.
  *
  * To reproduce a failure, or to see how any other section reads:
@@ -48,8 +48,8 @@ const HELD: Record<string, string[]> = {
   mullion: ['pricing.plans'],
   // Facts in rows, and the words the outline holds itself for a fact with no value.
   purlin: ['block.facts'],
-  // A guide whose panels a visitor chooses, the first shown as the page opens.
-  foundation: ['media.guide']
+  // A guide whose panels a visitor chooses, the first shown as the page opens; a block in a slot, after two buttons.
+  foundation: ['media.guide', 'hero.split']
 };
 
 /** Differences that are the design's, not the outline's, each as the line it is found as, and why. */
@@ -73,9 +73,9 @@ async function check(theme: string, project: OutlineProject): Promise<string[]> 
   return (await outlineFindings(theme, project)).filter((f) => !accepted(f)).map(findingLine);
 }
 
-/** Broadsheet with its Split hero changed by `change`, registered as published in its place for `run`. */
-async function withHero(change: (def: ComponentDefinition) => void, run: (pack: ThemePack) => Promise<void>) {
-  const original = packs.get('broadsheet')!;
+/** `theme`, Broadsheet by default, with its Split hero changed by `change`, registered as published in its place for `run`. */
+async function withHero(change: (def: ComponentDefinition) => void, run: (pack: ThemePack) => Promise<void>, theme = 'broadsheet') {
+  const original = packs.get(theme)!;
   const pack: ThemePack = {
     ...original,
     components: original.components.map((c) => {
@@ -142,7 +142,8 @@ describe('section outlines read as their sections render', () => {
 
   it('reads the words the Markdown copy writes, in its order', () => {
     let read = 0;
-    const squeeze = (s: string) => s.replace(/\\(?=[^\s])/g, '').replace(/\s+/g, '');
+    // Without the Markdown's escapes and hard line breaks (a backslash at a line's end).
+    const squeeze = (s: string) => s.replace(/\\(?=\S|\n)/g, '').replace(/\s+/g, '');
     // The Markdown's own marks at the start of a line (headings, list and checklist items, quotes, nested) and its bold
     // item titles.
     const unmarked = (md: string) => md.replace(/^(?:[ \t]*(?:#{1,6}|[-*+](?:[ \t]+\[[ xX]\])?|\d+[.)]|>)[ \t]+)+/gm, '').replace(/\*\*/g, '');
@@ -181,6 +182,19 @@ describe('section outlines read as their sections render', () => {
     expect(keys('filled')).toContain('primaryLabel');
     expect(keys('no-link')).not.toContain('primaryLabel');
     expect(keys('no-link')).not.toContain('secondaryLabel');
+  });
+
+  it('reads a block placed in a slot after the section’s own words, inside the parts around the slot', () => {
+    const project = outlineProject(root, packs.get('foundation')!, ['hero.split'], { 'hero.split': ['supporting-facts', 'photo'] });
+    const reads = (name: string) => outlineReads(project.state, project.cases.find((c) => c.name === name)!.pageId)!;
+    const filled = reads('supporting-facts');
+    const placed = filled.filter((r) => r.slot === 'supplement');
+    // The hero's heading and the block's are two texts, not one field read twice.
+    expect(placed.map((r) => r.key)).toContain('supplement/heading');
+    expect(filled.map((r) => r.key)).toContain('heading');
+    expect(filled.slice(-placed.length)).toEqual(placed);
+    for (const r of placed) expect(r.parts, r.key).toEqual(['container', 'content', 'root']);
+    expect(reads('photo').filter((r) => r.slot !== undefined)).toEqual([]);
   });
 
   it('knows each panel a visitor reveals', () => {
@@ -302,6 +316,23 @@ describe('comparing a reading with a page', () => {
     expect(differences([read('body', 'Buy now', { rich: true })], page([], [free('Buy ', { link: true }), free('now')]))).toEqual([]);
   });
 
+  it('holds a slot’s words to their place among the section’s own', () => {
+    const placed = read('aside/heading', 'Hours', { heading: 3, slot: 'aside' });
+    const onPage = { ...read('', 'Hours', { heading: 3 }), key: undefined };
+    const [title, lead] = [read('heading', 'Hello', { heading: 2 }), read('lead', 'One')];
+    expect(differences([title, lead, placed], page([title, lead], [title, lead, onPage]))).toEqual([]);
+    expect(differences([title, placed, lead], page([title, lead], [title, onPage, lead]))).toEqual([]);
+    expect(differences([title, placed, lead], page([title, lead], [title, lead, onPage]))).toEqual([
+      'aside/heading: the outline reads it before lead, the page after'
+    ]);
+    expect(differences([title, lead, placed], page([title, lead], [title, onPage, lead]))).toEqual([
+      'aside/heading: the outline reads it after lead, the page before'
+    ]);
+    // The section's own heading, in the same words, is not the slot's.
+    const same = { ...title, words: 'Hours' };
+    expect(differences([same, placed], page([same]))).toEqual(['aside/heading: the outline shows it, the page does not']);
+  });
+
   it('reads a heading whose words are one link inside it as linked, and no other', () => {
     const linked = (inside: string) => pageReads(`<h3 data-so-text="items.title#a">${inside}</h3>`).marked[0].link;
     expect(linked('<a href="/one/">Operating review</a>')).toBe(true);
@@ -396,6 +427,32 @@ describe('a section changed without its outline', () => {
           'broadsheet / hero.split / editorial-label / heading: the outline puts it in container, figure, heading, root, the page in container, content, heading, root'
         );
       }
+    );
+  });
+
+  it('names a slot the outline places before the words it follows, or outside the part it is in', async () => {
+    const cases = { 'hero.split': ['supporting-facts'] };
+    const found = async (pack: ThemePack) => check('foundation', outlineProject(root, pack, ['hero.split'], cases));
+    /** Takes the slot's node out of the copy column. */
+    const take = (def: ComponentDefinition) => {
+      const { node, siblings } = nodeOf(def, 'supporting-block');
+      siblings.splice(siblings.indexOf(node), 1);
+      return node;
+    };
+    const at = 'foundation / hero.split / supporting-facts / supplement/heading';
+    await withHero(
+      (def) => {
+        const node = take(def);
+        const { node: actions, siblings } = nodeOf(def, 'actions');
+        siblings.splice(siblings.indexOf(actions), 0, node);
+      },
+      async (pack) => expect(await found(pack)).toContain(`${at}: the outline reads it before primaryLabel, the page after`),
+      'foundation'
+    );
+    await withHero(
+      (def) => (nodeOf(def, 'container').node as { children: OutlineNode[] }).children.push(take(def)),
+      async (pack) => expect(await found(pack)).toContain(`${at}: the outline puts it in container, root, the page in container, content, root`),
+      'foundation'
     );
   });
 
