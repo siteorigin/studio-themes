@@ -453,5 +453,9 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "1626e7e96b4282dacaea39308960dd58f245872f6d61e35a8b35973d96573369",
+		"refused": "searches the site as visitors type, which a design of your own can’t reproduce."
 	}
 }

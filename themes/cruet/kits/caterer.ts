@@ -184,7 +184,7 @@ const samplePages = SAMPLES.map(({ key, title, dishes, introduction, image, layo
     b.place('cta.banner', {
       // The numbers are each event type's own, on its page and the index: said again here, they would go stale. The link
       // is to the index, which stays when a kind of event is taken off the site.
-      eyebrow: 'Planning one like this?', heading: 'How many of you, and how soon?', lead: 'Each kind of event has its usual numbers and the notice we need.',
+      eyebrow: 'Planning one like this?', heading: 'How many guests?', lead: 'Each kind of event has its usual numbers and the notice we need.',
       note: 'Smaller group or short notice? Ask and we’ll check the diary.',
       primaryLabel: 'Request a quote', primaryLink: pageLink('quote'),
       secondaryLabel: 'See each kind of event', secondaryLink: collectionLink('event-types')

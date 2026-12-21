@@ -91,6 +91,22 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
 - `clippedPictures`: the picture parts (`SoImage` with the part's hook) the markup draws inside an element whose
   stylesheet clips overflow (`hidden` or `clip`) at every size, so the Inspector offers Zoom image on them. The same
   test holds each one to its frame.
+- `rebuildReview`: that someone read the section's code and a managed design can reproduce it, so Studio offers it in
+  Make it my own (`studio/docs/themes.md`, "Make it my own"). A managed design has elements, text, pictures, links,
+  lists, options, styles for each size and state, tabs, steps, a switch and a disclosure, and no script. Where a visitor
+  would miss something else (what a script does, or what is worked out from a list's rows, such as groups or totals),
+  add `refused`: one line, read after the section's name, saying what. `implementation` is the hash of the code and the
+  contract that were read. Print it once the section is finished:
+
+  ```sh
+  npm run build:fast -- --only <theme>
+  npx tsx --tsconfig tsconfig.json studio/scripts/check-rebuild.ts dist/packs/<theme> <componentId>
+  ```
+
+  Any later change to the section's Svelte, properties, parts, slots, options, outline or other declarations ends the
+  review: read the section again, then declare the new hash. `tests/rebuild-reviews.test.ts` and `npm run sopack`
+  refuse a review of code the section no longer has, and the test holds the themes it lists to a review of every
+  section.
 - `parts`: the elements a site owner can style one by one, each with a label and the style controls it allows. Every
   part's `nodeId` is its own ID. `root` is the component's outer element.
 - `slots`: where other components or elements can be placed, and what they accept.

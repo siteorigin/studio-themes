@@ -954,5 +954,9 @@
 				"items"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "82920f9ecd75cc247dc04aae6b1bf643ff59be23d24e75f6eb321d26d0a52ac4",
+		"refused": "groups its entries under a heading for each day as it shows them, which a design of your own can’t reproduce."
 	}
 }

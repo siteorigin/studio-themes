@@ -609,5 +609,9 @@
 	},
 	"clippedPictures": [
 		"portrait"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "84bb1ac75ff5977986dab6e9e9369774ce189dfa15f7adda91eef9090099e59b",
+		"refused": "widens the notes beside a featured one so no row is left short, whatever their order, which a design of your own can’t reproduce."
+	}
 }

@@ -1144,5 +1144,8 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "489910c77dce33ecd51c0d1803257c18f0c077d81814d2e2d273dbb9d527cc3d"
 	}
 }

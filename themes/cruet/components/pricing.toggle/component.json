@@ -862,5 +862,9 @@
 				"plans.annualPrice"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "59fa12a7ee88f30d0e98f304f2e00c0cec3fadc327806f598fa931bfa9ed55c3",
+		"refused": "offers its price switch only when its packages have both kinds of price, and says when one is missing, which a design of your own can’t work out."
 	}
 }

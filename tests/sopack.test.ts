@@ -178,6 +178,11 @@ describe('a signed release', () => {
     await expect(checkedManifests(declared, attestations, copy)).rejects.toThrow(
       /^pass 2: its copy fields are not what its components show as copy:\n {4}foundation \/ faq\.list \/ startOpen: .* A copy field never does this/
     );
+    // …and a section whose review for Make it my own is of other code than it ships.
+    const outgrown = pass((m) => ((m.components.find((c) => c.componentId === 'hero.centered') as { rebuildReview?: unknown }).rebuildReview = { implementation: '0'.repeat(64) }));
+    await expect(checkedManifests(outgrown, attestations, copy)).rejects.toThrow(
+      /^pass 2: its Make it my own reviews don't hold:\n {4}foundation's hero\.centered changed since its rebuildReview: read it again, then declare [0-9a-f]{64}\./
+    );
     // So does a second pass that differs from the first, however its digest was recorded.
     await expect(checkedManifests([...passes, { dir, digest: '0'.repeat(64) }], attestations, copy)).rejects.toThrow(/pass 2's release changed after it was built/);
     // Signed with what was checked, whatever is on disk by then, it installs and passes Studio's check.

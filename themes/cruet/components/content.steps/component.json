@@ -527,5 +527,8 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "bfafa966f8aab93c5e92ffd684dce94acb3f1706504e19b50ad6cce370b7197b"
 	}
 }

@@ -703,5 +703,8 @@
 				"plans.price"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "50f9baacb60356e4abf4bb7d49fb4681f3e20b7917f150b23c34193448c92846"
 	}
 }

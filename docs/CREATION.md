@@ -278,11 +278,11 @@ For each family, and once for the IDs that share a decision, check and record in
    example in `ai-examples.ts` needs, and record whether Studio's `examplesFor` returns it for that
    component. Studio drops one that does not validate
    ([#279](https://github.com/siteorigin/studio-themes/issues/279)).
-4. **Rebuild.** Record the reason the pinned Studio's `rebuildRefusal` (`studio/src/shared/theme-rebuild.ts`)
-   gives for Make it my own: offered, excluded for a reason the theme accepts (a shell part, form, store,
-   block, live list, player, or behaviour only its code has), or refused as unreviewed. Until
-   [siteorigin/studio#6330](https://github.com/siteorigin/studio/issues/6330) gives other themes a review path,
-   the last is a Studio limitation, not the theme's.
+4. **Rebuild.** Read the section's code and declare in its manifest whether Make it my own can offer it, or what
+   a design without a script would lose (`rebuildReview`, [SVELTE](SVELTE.md#the-manifest)). Studio never offers a
+   shell part, form, store section, block, live list or player, whatever they declare. Declare it last: any later
+   change to the section's code or contract ends the review. `tests/rebuild-reviews.test.ts` lists the themes with
+   every section reviewed.
 5. **Another host.** Place the source on an unlike theme's site and repeat the edit there
    ([#281](https://github.com/siteorigin/studio-themes/issues/281)).
 

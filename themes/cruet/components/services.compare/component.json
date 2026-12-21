@@ -768,5 +768,9 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "898c2adf651c8d81e762b8839dac53cd4d2d35f718cbe3378aa990f34fb8c2c1",
+		"refused": "keeps its facts in line as its entries change and drops a label a fact already says, which a design of your own can’t reproduce."
 	}
 }

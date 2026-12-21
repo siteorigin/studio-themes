@@ -585,5 +585,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "fc3270982768b0e38b5c03ebc4e25c482155b9c96ad8c4a1f949bd3850c3cba2",
+		"refused": "has a switch that marks its questions and answers for search engines, which a design of your own can’t have."
 	}
 }

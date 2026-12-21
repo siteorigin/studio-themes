@@ -879,5 +879,8 @@
 				"showPrices"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "1877179bcc7be2befc1405b986384ed00b50a573b8ef1ffaf7d1ab5907afc9f9"
 	}
 }

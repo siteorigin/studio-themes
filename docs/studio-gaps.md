@@ -68,6 +68,19 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   Foundation's sections ([`rendersAsShipped`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/shipped-copy.ts#L325-L327)).
   Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's Markdown copy and
   the heading outline Project health reads name the course or day again on every item.
+- **What an outline can't ask.** An outline's `when` and `unless` read a property or an item's field, never a layout
+  option, a slot, or whether any row of a list shows. So the Markdown copy of Cruet's sections keeps one reading order
+  where a layout moves the actions into a strip or the hours before the address (`hero.split`, `visit.strip`,
+  `intro.page`), prints `layout.counter`'s label for a card left empty, and reads the heading over a list whose rows are
+  all blank. An empty list can be asked about (`when: {"$prop": "items"}`), and Cruet's are.
+- **A form's choices from a collection.** A site kit can connect a list to a collection (`listSources`), but not a form
+  question's choices: the pinned [theme content reader](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/theme-content.ts#L246)
+  drops `choiceSources` ([siteorigin/studio#7041](https://github.com/siteorigin/studio/issues/7041)). Gather Catering's
+  quote form lists its kinds of event by hand, and an owner connects the question in Studio.
+- **Structured data for a theme's FAQ and contact details.** The pinned Studio writes it from Foundation's sections
+  alone ([siteorigin/studio#7042](https://github.com/siteorigin/studio/issues/7042)). In any other theme, an FAQ's
+  "Include in FAQ structured data" changes nothing yet. When Studio reads the other themes, look again at whether Make
+  it my own should be offered on their `contact.details`.
 - **A query container whose parent changes layout.** The
   [container check](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/pipeline/validate.ts#L3486)
   reads a parent's rules across every screen size together. A grid aligned to its end on a desktop that becomes a
