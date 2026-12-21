@@ -1,0 +1,12 @@
+{
+	"contact.form": {
+		"source": "550f407be7a83d88a768325a1e1c7374b893ded3044cdd4ea387e01079958068",
+		"reviewed": {
+			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it, by its own label or by the words of its button.",
+			"routes.label": "Rows with nothing to show are left out and the rest repeat in order. The label stands in for a missing value where the form cannot send. The link has its own field, so the words are only shown.",
+			"routes.value": "Rows with nothing to show are left out and the rest repeat in order. An email address may break before its @ sign. The link has its own field, so the words are only shown.",
+			"next.title": "Steps with nothing to show are left out and the rest repeat in order. The words themselves are only shown. The next day a date field works out has the same name in the code and is no part of the list.",
+			"next.text": "Steps with nothing to show are left out and the rest repeat in order. The words themselves are only shown. The next day a date field works out has the same name in the code and is no part of the list."
+		}
+	}
+}

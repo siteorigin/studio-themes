@@ -8,7 +8,8 @@
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
 	 * service's HTTPS endpoint (or one of the site's own /api/ endpoints), to Web3Forms or to Netlify Forms, and cannot
 	 * send until it is connected, while two fields share a name, or while a question has nothing to choose. Without
-	 * JavaScript it is an ordinary post the browser checks; with it, the form checks each field, says what is wrong under
+	 * JavaScript it is an ordinary post the browser checks, which takes spaces alone as an answer (the form service has
+	 * to refuse those); with it, the form checks each field, says what is wrong under
 	 * it and moves to the first, then sends in the background and says how it went. A honeypot catches most bots, and a
 	 * Turnstile site key adds Cloudflare's check for a service that verifies it. Once sent it can take the visitor to a
 	 * page of the site or a web address, and it tells the site's analytics (siteorigin:form-submitted, by form name) and
@@ -216,6 +217,13 @@
 		// A group of checkboxes is answered by any one of them. The browser would require every box, so none is marked
 		// required and the form checks the group, in the page's own words.
 		if (fields?.[i]?.type === 'checkboxes') return fields[i].required && control && !control.closest('fieldset').querySelector(':checked') ? text().formChooseSome : '';
+		// The browser takes spaces and line breaks for an answer. A required question does not, and says what the browser
+		// says of an empty one: a copy of the control, emptied, has those words.
+		if (control?.willValidate && control.required && ['text', 'tel', 'textarea'].includes(control.type) && control.value && !control.value.trim()) {
+			const blank = control.cloneNode();
+			blank.value = '';
+			return blank.validationMessage;
+		}
 		return control && !control.validity.valid ? control.validationMessage : '';
 	}
 	// The ids of what describes a field's control: its hint, then what is wrong with it.

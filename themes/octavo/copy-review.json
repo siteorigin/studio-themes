@@ -1,0 +1,10 @@
+{
+	"contact.form": {
+		"source": "2f2821b58a6557f58197b758fec1da2611f6f8dcafb4bfeb2867625217e9d727",
+		"reviewed": {
+			"eyebrow": "Only ever the eyebrow’s text. Whether there is an introduction decides if it takes a rail.",
+			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it. Its length sets how a letter is laid out.",
+			"lead": "Only ever the lead’s text. Whether there is an introduction decides if it takes a rail."
+		}
+	}
+}

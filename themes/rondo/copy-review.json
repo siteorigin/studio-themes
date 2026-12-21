@@ -1,0 +1,13 @@
+{
+	"contact.form": {
+		"source": "cac3b3bc9b49769ce1becdd82b926f754dc5450b8f9f8ac41579f81d2a21371e",
+		"reviewed": {
+			"eyebrow": "Only ever the eyebrow’s text. The opening is one snippet, drawn either in the rail or across the page, never both.",
+			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it. It also sets the level of the heading over the direct route.",
+			"lead": "Only ever the lead’s text. The opening is one snippet, drawn either in the rail or across the page, never both.",
+			"details.label": "Rows with nothing to show are left out and the rest repeat in order. The first row with a value and a link is offered again when sending fails, its label with it. The link has its own field, so the words are only shown.",
+			"details.value": "Rows with nothing to show are left out and the rest repeat in order. The first value with a link can be offered again where the form cannot send, and is when sending fails. The link has its own field, so the words are only shown.",
+			"actionNote": "Only ever the note beside the button. While the form cannot send, it moves under the other ways to write, if any are listed."
+		}
+	}
+}

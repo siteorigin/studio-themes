@@ -1,0 +1,16 @@
+{
+	"block.signup": {
+		"source": "7154bbdae301b984f52b787dec9908b3bfcc90b353b35b9ff9b6cf81d16b6805",
+		"reviewed": {
+			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it.",
+			"privacyNotice": "Only ever the notice’s text, under the questions. No part of the form’s sending reads it."
+		}
+	},
+	"contact.form": {
+		"source": "db6c4b9957f27dcbf98ccbdc40f315cf81e2cc4c23fc6078fcc7149cb6675920",
+		"reviewed": {
+			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides if the form is named by it.",
+			"privacyNotice": "Only ever the notice’s text, under the questions. No part of the form’s sending reads it."
+		}
+	}
+}
