@@ -69,7 +69,7 @@ export const PRESCHOOL_AGE_GROUP_LAYOUT = collectionLayout(
     );
     // What this group in particular wants to show: the parts of a morning, or a thing done step by step.
     const morning = b.el('morning', 'div', { name: 'Morning', when: { $entry: 'field.moments' } as never }, [
-      b.place('content.schedule', { eyebrow: { $entry: 'field.roomName' }, heading: { $entry: 'field.storyHeading' }, lead: '', items: { $entry: 'field.moments' }, actionLabel: 'See the whole day', actionLink: pageLink('typical-day') }, { variant: { tone: 'inverse' } })
+      b.place('content.schedule', { eyebrow: '', heading: { $entry: 'field.storyHeading' }, lead: '', items: { $entry: 'field.moments' }, actionLabel: 'See the whole day', actionLink: pageLink('typical-day') }, { variant: { tone: 'inverse' } })
     ]);
     // What is on the child's peg at each point, or a project pinned up as it grows where the room opens to the page's edge.
     const stepsIn = (id: string, variant: Record<string, string>): string =>

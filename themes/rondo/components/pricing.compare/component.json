@@ -970,5 +970,9 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "de4a05b4efecb24e5d2b2196c9102c934c6ed7b8b805f537280452e38df7a57a",
+		"refused": "lets visitors hide the rows that are the same in every plan, which a design of your own can’t work out."
+	}
 }

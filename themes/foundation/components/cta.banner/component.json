@@ -536,5 +536,8 @@
 				"secondaryLabel": "See this week’s flavours"
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "41c3bc9989edfcf398f60b01b4f11633abb5fc3a242b5fc8ad481a5cd2fcb49b"
+	}
 }

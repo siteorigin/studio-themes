@@ -234,13 +234,39 @@
 													"tag": "li",
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "stepTitle",
-															"tag": "h3",
-															"text": {
+															"tag": "div",
+															"when": {
 																"$item": "title"
 															},
-															"itemHeading": true
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-stepTitle",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-stepTitle-untitled",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",
@@ -260,7 +286,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "steps"
+			}
 		}
 	},
 	"parts": {
@@ -480,5 +509,9 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "57950372cc31eb3548ece3f80bc46a3168d3d8c4c7d4987711f05ecb7da22ba9",
+		"refused": "sizes its steel props by how many steps still have no picture, and opens only the steps with more to show, which a design of your own can’t work out."
+	}
 }

@@ -388,13 +388,39 @@
 															}
 														},
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "title",
-															"tag": "h3",
-															"text": {
+															"tag": "div",
+															"when": {
 																"$item": "title"
 															},
-															"itemHeading": true
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-title",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-title-untitled",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",
@@ -524,7 +550,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "routes"
+			}
 		}
 	},
 	"parts": {
@@ -757,5 +786,9 @@
 				]
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "674323bde3335ad9949c218f4736c78b5c499e5910cd4f54a3e5aef137f93e40",
+		"refused": "marks the dates typed for each choice on a calendar of the month, which a design of your own can’t work out."
 	}
 }

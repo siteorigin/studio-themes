@@ -364,28 +364,58 @@
 							}
 						},
 						{
-							"kind": "text",
+							"kind": "element",
 							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "addition",
-							"tag": "span",
-							"text": {
-								"$prop": "addition"
-							},
-							"when": {
-								"$prop": "addition"
-							}
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "addition",
+									"tag": "div",
+									"when": {
+										"$prop": "addition"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-addition",
+											"tag": "p",
+											"text": {
+												"$prop": "addition"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-addition-alone",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "addition"
+											},
+											"unless": {
+												"$prop": "heading"
+											}
+										}
+									]
+								}
+							]
 						},
 						{
 							"kind": "element",
@@ -764,5 +794,9 @@
 				"lead": "A small group, a shared book and a few pages to take home."
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "cbf85fe5a938da85bd4bb1bb3f8a4e5675018912c8a92eff70c23974330f07c3",
+		"refused": "sets the fractions in a written exercise and fits the correction around them, which a design of your own can’t reproduce as the words change."
+	}
 }

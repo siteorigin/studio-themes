@@ -795,5 +795,9 @@
 			"of": 12,
 			"sizing": "tracks"
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "0e63fa75a1a1c8bf258de92a112934535403f8d6277038c359fd839232c50d43",
+		"refused": "measures the table to keep a focused link fully clear of the pinned row heading, which a design of your own can’t reproduce."
+	}
 }

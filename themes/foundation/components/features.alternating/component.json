@@ -403,7 +403,10 @@
 																"$item": "caption"
 															}
 														}
-													]
+													],
+													"when": {
+														"$item": "image"
+													}
 												}
 											]
 										}
@@ -684,5 +687,8 @@
 	],
 	"clippedPictures": [
 		"rowImage"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "0ee9ae5edbdc09b80b2def8b0582e44dda7f4028243bf32b7b03aaf582e59e60"
+	}
 }

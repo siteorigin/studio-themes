@@ -429,7 +429,21 @@
 															"label": {
 																"$item": "value"
 															},
-															"appearance": "plain"
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-fact-value",
+															"tag": "span",
+															"text": {
+																"$item": "value"
+															},
+															"unless": {
+																"$item": "link"
+															}
 														}
 													]
 												}
@@ -862,5 +876,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "c57831b9cd002712b885d4e8d95881ffff713a7a03bb0f38fc48e5176a835fbb",
+		"refused": "moves long details beneath their labels and sizes them as the facts change, which a design of your own can’t work out."
 	}
 }

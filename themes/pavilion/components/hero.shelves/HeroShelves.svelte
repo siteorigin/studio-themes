@@ -30,7 +30,7 @@
 	const words = $derived(has(eyebrow) || has(heading) || has(lead) || action);
 	const rows = $derived((Array.isArray(shelves) ? shelves : []).filter((shelf) => has(shelf?.title) || has(shelf?.description)));
 	const shown = $derived(words || rows.length > 0 || !!so_editing);
-	const shelfHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 1) + 1, 6)}` : 'h2');
+	const shelfHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 1) + 1, 6)}` : headingLevel);
 </script>
 
 {#snippet things(kind)}

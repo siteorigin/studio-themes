@@ -528,7 +528,7 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "md-actions",
+					"id": "action",
 					"tag": "div",
 					"children": [
 						{
@@ -947,5 +947,9 @@
 				"features.feature"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "4dc141a698d456969b83f1d3652cc68d778b9839283c4e0a74aced771e6ff161",
+		"refused": "measures the table so its arrows move by one plan and focused links stay fully visible, which a design of your own can’t reproduce."
 	}
 }

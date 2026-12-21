@@ -242,7 +242,6 @@
 		"actionLabel"
 	],
 	"outline": {
-		"buttonsOnly": true,
 		"root": {
 			"kind": "element",
 			"id": "root",
@@ -255,9 +254,175 @@
 					"children": [
 						{
 							"kind": "element",
-							"id": "md-body",
+							"id": "intro",
 							"tag": "div",
 							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "days",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-list",
+									"tag": "ol",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-entry",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "element",
+															"id": "day",
+															"tag": "div",
+															"when": {
+																"$item": "day"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-day",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "day"
+																	},
+																	"itemHeading": true,
+																	"when": {
+																		"$prop": "heading"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-day-untitled",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "day"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "item",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "time",
+																	"tag": "p",
+																	"text": {
+																		"$item": "time"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "title",
+																	"tag": "p",
+																	"when": {
+																		"$item": "title"
+																	},
+																	"children": [
+																		{
+																			"kind": "link",
+																			"id": "md-title-link",
+																			"link": {
+																				"$item": "link"
+																			},
+																			"label": {
+																				"$item": "title"
+																			},
+																			"appearance": "plain",
+																			"when": {
+																				"$item": "link"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-title",
+																			"tag": "span",
+																			"text": {
+																				"$item": "title"
+																			},
+																			"unless": {
+																				"$item": "link"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "text",
+																	"id": "speaker",
+																	"tag": "p",
+																	"text": {
+																		"$item": "speaker"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "details",
+																	"tag": "p",
+																	"text": {
+																		"$item": "details"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "place",
+																	"tag": "p",
+																	"text": {
+																		"$item": "place"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
 								{
 									"kind": "link",
 									"id": "action",
@@ -559,5 +724,9 @@
 				]
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "84c7f05e5415619bc3324d79e909ef9081e23d12d9e85bcfdad1077f924e365e",
+		"refused": "gathers its sessions under a heading for each day as they change, which a design of your own can’t do."
 	}
 }

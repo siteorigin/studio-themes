@@ -341,16 +341,25 @@ function found(runs: Run[], words: string, item: string | undefined, used: Set<R
  * placed in a slot are found by what they say, the last held to their place among the section's own words too.
  */
 export function differences(outline: Read[], page: PageText): string[] {
-  const out: string[] = [];
+  return [...compared(outline, page).keys()];
+}
+
+/** The same differences, each with the texts it was found on (a list's by their item): `items.time#f1`. */
+export function compared(outline: Read[], page: PageText): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  const say = (key: string, problem: string) => {
+    const line = `${fieldOf(key)}: ${problem}`;
+    out.set(line, [...(out.get(line) ?? []), key]);
+  };
   const used = new Set<Run>();
   const mine = firsts(outline);
   const theirs = firsts(page.marked);
   const compare = (key: string, a: Read, b: Omit<Read, 'key'>) => {
-    if (kindOf(a) !== kindOf(b)) out.push(`${fieldOf(key)}: the outline reads ${kindOf(a)}, the page ${kindOf(b)}`);
+    if (kindOf(a) !== kindOf(b)) say(key, `the outline reads ${kindOf(a)}, the page ${kindOf(b)}`);
     // The parts around the words, as the outline names them and as the markup styles them: a placement that hides one
     // hides them on the page, and the Markdown copy leaves them out only for a part the outline names.
     if (a.parts.join() !== b.parts.join())
-      out.push(`${fieldOf(key)}: the outline puts it in ${a.parts.join(', ') || 'no part'}, the page in ${b.parts.join(', ') || 'no part'}`);
+      say(key, `the outline puts it in ${a.parts.join(', ') || 'no part'}, the page in ${b.parts.join(', ') || 'no part'}`);
   };
   const missing: string[] = [];
   /** Where the page shows each text found by what it says: the first of its runs. */
@@ -362,7 +371,7 @@ export function differences(outline: Read[], page: PageText): string[] {
   for (const [key, a] of order) {
     const b = theirs.get(key);
     if (b) {
-      if (squeeze(a.words) !== squeeze(b.words)) out.push(`${fieldOf(key)}: the outline reads other words than the page`);
+      if (squeeze(a.words) !== squeeze(b.words)) say(key, `the outline reads other words than the page`);
       compare(key, a, b);
       continue;
     }
@@ -380,18 +389,18 @@ export function differences(outline: Read[], page: PageText): string[] {
   // Words in a panel a visitor reveals the page may keep out until it is chosen, as the outline declares; the same words
   // read outside the panels too are held there.
   for (const key of missing)
-    if (outline.some((r) => r.key === key && !r.panel)) out.push(`${fieldOf(key)}: the outline shows it, the page does not`);
-  for (const [key, b] of theirs) if (!mine.has(key) && !b.decorative) out.push(`${fieldOf(key)}: the page shows it, the outline does not`);
+    if (outline.some((r) => r.key === key && !r.panel)) say(key, `the outline shows it, the page does not`);
+  for (const [key, b] of theirs) if (!mine.has(key) && !b.decorative) say(key, `the page shows it, the outline does not`);
   // Words the outline holds under several conditions, of which it should read one: read more often than the page shows them.
   const times = (reads: Read[], key: string) => reads.filter((r) => r.key === key && !r.panel).length;
   for (const key of mine.keys())
     if (theirs.has(key) && times(outline, key) > times(page.marked, key))
-      out.push(`${fieldOf(key)}: the outline reads it ${times(outline, key)} times, the page shows it ${times(page.marked, key)}`);
+      say(key, `the outline reads it ${times(outline, key)} times, the page shows it ${times(page.marked, key)}`);
   // The texts both mark, in the outline's order and in the page's (each where it first shows): the first that differ.
   const both = [...mine.keys()].filter((k) => theirs.has(k));
   const onPage = [...theirs.keys()].filter((k) => mine.has(k));
   const moved = both.findIndex((k, i) => onPage[i] !== k);
-  if (moved >= 0) out.push(`${fieldOf(both[moved])}: the outline reads it before ${fieldOf(onPage[moved])}, the page after`);
+  if (moved >= 0) say(both[moved], `the outline reads it before ${fieldOf(onPage[moved])}, the page after`);
   // A slot's words, which the page marks nowhere: each before and after the same texts as on the page, by where it
   // shows them (the copy a reader is given, for a field it marks).
   for (const k of both) {
@@ -401,9 +410,9 @@ export function differences(outline: Read[], page: PageText): string[] {
   const placed = [...mine].flatMap(([key, a], read) => (at.has(key) ? [{ key, read, run: at.get(key)!, slot: a.slot !== undefined }] : []));
   for (const a of placed.filter((p) => p.slot)) {
     const passed = placed.find((b) => b.read !== a.read && b.read < a.read !== b.run < a.run);
-    if (passed) out.push(`${fieldOf(a.key)}: the outline reads it ${passed.read < a.read ? 'after' : 'before'} ${fieldOf(passed.key)}, the page ${passed.run < a.run ? 'after' : 'before'}`);
+    if (passed) say(a.key, `the outline reads it ${passed.read < a.read ? 'after' : 'before'} ${fieldOf(passed.key)}, the page ${passed.run < a.run ? 'after' : 'before'}`);
   }
-  return [...new Set(out)];
+  return out;
 }
 
 /**
@@ -547,12 +556,13 @@ function shown(page: PageText, def: ComponentDefinition, node: GraphNode & { kin
   return { marked: page.marked.filter(visible), runs: page.runs.filter(visible), fields: page.fields };
 }
 
-/** One difference in one case: theme, section, case and `<field>: <problem>`. */
+/** One difference in one case: theme, section, case and `<field>: <problem>`, with the texts it was found on (`compared`). */
 export interface OutlineFinding {
   theme: string;
   component: string;
   case: string;
   problem: string;
+  keys: string[];
 }
 export const findingLine = (f: OutlineFinding) => `${f.theme} / ${f.component} / ${f.case} / ${f.problem}`;
 
@@ -565,9 +575,9 @@ export async function outlineFindings(themeId: string, project: OutlineProject):
       const node = page.nodes[page.rootIds[0]] as GraphNode & { kind: 'instance' };
       const at = { theme: themeId, component: c.component, case: c.name };
       const outline = outlineReads(project.state, c.pageId);
-      if (!outline) return [{ ...at, problem: 'its outline is not read: the release is not registered as SiteOrigin’s, or the section differs from it' }];
+      if (!outline) return [{ ...at, problem: 'its outline is not read: the release is not registered as SiteOrigin’s, or the section differs from it', keys: [] }];
       const def = project.state.components[node.definitionId];
-      return differences(outline, shown(pageReads(rendered.html(i)), def, node)).map((problem) => ({ ...at, problem }));
+      return [...compared(outline, shown(pageReads(rendered.html(i)), def, node))].map(([problem, keys]) => ({ ...at, problem, keys }));
     });
   } finally {
     rendered.dispose();

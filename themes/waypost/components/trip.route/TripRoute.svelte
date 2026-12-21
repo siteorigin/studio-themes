@@ -71,6 +71,8 @@
 	const offer = $derived(has(status) || has(price) || action);
 	const summary = $derived(factList.length || offer);
 	const stops = $derived((itinerary ?? []).filter((step) => has(step.title)));
+	// Once one stop has the map's number, a stop without one is a plain mark: its place could be another stop's number.
+	const mapped = $derived(stops.some((step) => has(step.mapNumber)));
 	// Always keep a supplied map. The numbered layout can also stand on its own without a map.
 	const numbered = $derived(has(map) || (variant_layout === 'numbered' && stops.length > 0));
 	const brief = $derived(showBrief && (has(length) || has(pace) || (has(map) && has(price))));
@@ -215,7 +217,7 @@
 									{#each itinerary as step (step.id)}
 										{#if stops.includes(step)}
 											<li class="route__call">
-												<span class={['route__number', so_o?.number, so_oi?.[step.id]?.number]}>{stops.indexOf(step) + 1}</span>
+												<span data-so-text={has(step.mapNumber) ? so_text?.('itinerary.mapNumber', step.id) : undefined} class={['route__number', so_o?.number, so_oi?.[step.id]?.number]}>{has(step.mapNumber) ? step.mapNumber : mapped ? '' : stops.indexOf(step) + 1}</span>
 												<div class={['route__words', so_o?.words, so_oi?.[step.id]?.words]}>
 													{#if has(step.time)}
 														<p data-so-text={so_text?.('itinerary.time', step.id)} class={['route__time', so_o?.time, so_oi?.[step.id]?.time]}>

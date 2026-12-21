@@ -20,6 +20,7 @@
 		headingLevel = 'h1',
 		lead = 'Apartments and a townhouse on the quay.',
 		homes = [],
+		homeLinkLabel = '',
 		sameScale = true,
 		openFullSize = true,
 		firstHome = 1,
@@ -117,7 +118,8 @@
 						{#each homes as home (home.id)}
 							{#if drawn.includes(home)}
 								{@const i = drawn.indexOf(home)}
-								{@const linked = has(home.linkLabel) && (has(home.link) || so_editing)}
+								{@const ownWords = has(home.linkLabel)}
+								{@const linked = (ownWords || has(homeLinkLabel)) && (has(home.link) || so_editing)}
 								<div
 									class={['plans__home', drawn.length > 1 && open !== home.id && 'so-state-off']}
 									id={panelId(home)}
@@ -147,7 +149,11 @@
 										<div class={['plans__about', so_o?.about]}>
 											{#if has(home.text)}<p data-so-text={so_text?.('homes.text', home.id)} class={['plans__words', so_o?.words]}>{home.text}</p>{/if}
 											{#if linked}
-												<SoLink data-so-text={so_text?.('homes.linkLabel', home.id)} link={home.link} appearance="text" class={['plans__link', so_o?.link]}>{home.linkLabel}</SoLink>
+												<!-- Words every home shares are heard with the home's name, so one link is told from the next. -->
+												<SoLink link={home.link} appearance="text" class={['plans__link', so_o?.link]}>
+													<span data-so-text={ownWords ? so_text?.('homes.linkLabel', home.id) : so_text?.('homeLinkLabel')}>{ownWords ? home.linkLabel : homeLinkLabel}</span>
+													{#if !ownWords}<span class="so-visually-hidden"> ({name(home, i)})</span>{/if}
+												</SoLink>
 											{/if}
 										</div>
 									{/if}

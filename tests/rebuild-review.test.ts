@@ -36,6 +36,19 @@ vi.mock('sharp', () => import('./helpers/sharp-stand-in'));
  * verdict. The other themes join as each is read (#285); until then Studio offers none of their sections.
  */
 const VERDICTS: Record<string, { offered: string[]; refused: string[] }> = {
+  foundation: {
+    offered: [
+      'hero.centered', 'hero.split', 'hero.screenshot', 'features.grid', 'features.bento', 'content.media',
+      'features.alternating', 'tabs.showcase', 'content.steps', 'content.roles', 'content.text',
+      'content.summary', 'stats.row', 'testimonials.grid', 'team.grid', 'pricing.plans', 'pricing.toggle',
+      'data.table', 'media.carousel', 'media.map', 'media.embed', 'cta.banner', 'layout.section', 'layout.split'
+    ],
+    refused: [
+      'intro.page', 'logos.strip', 'content.steps-media', 'content.schedule', 'content.events', 'pricing.compare',
+      'pricing.menu', 'faq.list', 'media.gallery', 'media.compare', 'media.guide', 'contact.details',
+      'contact.visit', 'site.search'
+    ]
+  },
   octavo: {
     offered: [
       'hero.centered', 'hero.screenshot', 'features.grid', 'tabs.showcase', 'stats.row', 'pricing.plans',
@@ -101,6 +114,67 @@ const VERDICTS: Record<string, { offered: string[]; refused: string[] }> = {
       'testimonials.grid', 'pricing.plans', 'pricing.toggle', 'pricing.compare', 'pricing.menu', 'pricing.editions',
       'faq.list', 'media.gallery', 'media.proofs', 'media.detail', 'media.mount', 'site.search', 'media.wall',
       'media.finishes', 'media.work', 'media.sequel'
+    ]
+  },
+  purlin: {
+    offered: [
+      'hero.centered', 'hero.screenshot', 'features.grid', 'features.bento', 'content.media',
+      'features.alternating', 'content.steps', 'content.text', 'content.scope', 'stats.row', 'testimonials.grid',
+      'pricing.plans', 'media.gallery', 'media.carousel', 'media.map', 'media.embed', 'cta.banner',
+      'contact.callout', 'layout.section', 'layout.split', 'layout.job-sheet'
+    ],
+    refused: [
+      'hero.split', 'intro.page', 'logos.strip', 'content.routes', 'tabs.showcase', 'content.steps-media',
+      'content.schedule', 'content.checklist', 'team.grid', 'pricing.toggle', 'pricing.compare', 'pricing.menu',
+      'pricing.estimate', 'data.table', 'faq.list', 'media.jobs', 'media.annotated', 'media.before-after',
+      'contact.details', 'contact.areas', 'site.search'
+    ]
+  },
+  rondo: {
+    offered: [
+      'content.media', 'tabs.showcase', 'content.text', 'data.table', 'portfolio.brief', 'media.map', 'media.embed',
+      'cta.banner'
+    ],
+    refused: [
+      'hero.centered', 'hero.split', 'hero.screenshot', 'hero.marks', 'hero.cutout', 'hero.fold', 'hero.turn',
+      'intro.page', 'logos.strip', 'features.grid', 'features.bento', 'features.alternating', 'content.steps-media',
+      'content.schedule', 'content.checklist', 'content.steps', 'stats.row', 'testimonials.grid', 'team.grid',
+      'team.focus', 'pricing.plans', 'pricing.tiers', 'pricing.toggle', 'pricing.compare', 'pricing.menu', 'faq.list',
+      'portfolio.index', 'portfolio.palette', 'media.gallery', 'media.sequence', 'media.frames', 'media.variants',
+      'media.compare', 'media.carousel', 'contact.details', 'site.search', 'layout.section', 'layout.split'
+    ]
+  },
+  // Its drawings take their colours from the theme, which a design's pictures and one-colour icons can't: those are refused.
+  pavilion: {
+    offered: [
+      'hero.centered', 'hero.screenshot', 'features.grid', 'content.media',
+      'features.alternating', 'tabs.showcase', 'content.text', 'stats.row',
+      'media.gallery', 'media.carousel', 'media.map', 'media.embed', 'contact.details', 'info.panel'
+    ],
+    refused: [
+      'hero.split', 'hero.bands', 'hero.activities', 'hero.footprints', 'hero.shelves', 'hero.clock',
+      'hero.mobile', 'hero.handover', 'hero.marked', 'hero.notice', 'hero.slide', 'hero.credential', 'hero.stage', 'hero.passes',
+      'hero.circle', 'intro.page', 'logos.strip', 'features.bento', 'content.steps-media', 'content.schedule',
+      'content.steps', 'content.checklist', 'content.story', 'content.wall', 'content.worked', 'testimonials.grid', 'team.grid',
+      'pricing.plans', 'pricing.toggle', 'pricing.compare', 'pricing.menu', 'data.table', 'faq.list', 'cta.banner',
+      'contact.arrival', 'contact.hours', 'site.search', 'layout.section', 'layout.split', 'routes.audience', 'routes.doors', 'routes.growing'
+    ]
+  },
+  waypost: {
+    offered: [
+      'facts.band', 'hero.centered', 'hero.split', 'hero.screenshot', 'logos.strip', 'stay.welcome',
+      'features.bento', 'content.media', 'place.access', 'content.text', 'stats.row', 'testimonials.grid', 'pricing.plans',
+      'media.carousel', 'media.map', 'media.embed', 'cta.banner', 'contact.details', 'layout.section',
+      'layout.split'
+    ],
+    refused: [
+      'hero.panorama', 'hero.plans', 'hero.town', 'hero.ground', 'hero.inset', 'intro.page', 'notice.status',
+      'features.grid', 'listing.cards', 'listing.compare', 'listing.room', 'listing.house', 'listing.unit',
+      'stay.cutaway', 'stay.beds', 'stay.shelf', 'features.alternating', 'tabs.showcase', 'content.steps-media',
+      'content.schedule', 'content.steps', 'trip.itinerary', 'trip.route', 'trip.departures', 'trip.checklist',
+      'area.guide', 'place.arrival', 'team.grid', 'pricing.toggle', 'pricing.compare', 'pricing.menu',
+      'pricing.seasons', 'data.table', 'faq.list', 'media.gallery', 'floorplan.sheet', 'booking.panel',
+      'site.search'
     ]
   },
   solway: {

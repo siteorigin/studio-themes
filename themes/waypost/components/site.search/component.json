@@ -172,33 +172,54 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
+					"kind": "element",
+					"id": "wrap",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "container",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "intro",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
 				}
 			]
 		}
@@ -374,5 +395,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "05a2c3cad308527c143451be3aff32098c9231f8b80b7ae1681fe7964da6cb9b",
+		"refused": "searches the site, lists the pages it finds and highlights matching words, which a design of your own can’t reproduce."
 	}
 }

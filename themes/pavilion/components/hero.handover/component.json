@@ -235,28 +235,58 @@
 							}
 						},
 						{
-							"kind": "text",
+							"kind": "element",
 							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "headingEnd",
-							"tag": "span",
-							"text": {
-								"$prop": "headingEnd"
-							},
-							"when": {
-								"$prop": "headingEnd"
-							}
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "headingEnd",
+									"tag": "div",
+									"when": {
+										"$prop": "headingEnd"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-headingEnd",
+											"tag": "p",
+											"text": {
+												"$prop": "headingEnd"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-headingEnd-alone",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "headingEnd"
+											},
+											"unless": {
+												"$prop": "heading"
+											}
+										}
+									]
+								}
+							]
 						},
 						{
 							"kind": "element",
@@ -575,5 +605,9 @@
 	],
 	"clippedPictures": [
 		"media"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "f42e7c0ab3825a90641d98f5096f38f8c0bda89d21355997a47c53d4a76efbca",
+		"refused": "joins the two parts of its title in one heading, which a design of your own can’t hold."
+	}
 }

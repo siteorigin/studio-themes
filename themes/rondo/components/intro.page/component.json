@@ -604,5 +604,9 @@
 	"clippedPictures": [
 		"media",
 		"phoneMedia"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "d994ca8433efb121ec2e73eb8a29edefbe7b0853e08ef33c1eb2bc28013c615a",
+		"refused": "shows breadcrumbs that follow each page’s place in the site and fits its title to its length, which a design of your own can’t reproduce."
+	}
 }

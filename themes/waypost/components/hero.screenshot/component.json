@@ -235,66 +235,80 @@
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
-								},
-								{
 									"kind": "element",
-									"id": "actions",
+									"id": "title",
 									"tag": "div",
 									"children": [
 										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$prop": "primaryLink"
-											},
-											"label": {
-												"$prop": "primaryLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "primaryLabel"
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
 											}
 										},
 										{
-											"kind": "link",
-											"id": "secondaryAction",
-											"link": {
-												"$prop": "secondaryLink"
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
 											},
-											"label": {
-												"$prop": "secondaryLabel"
+											"text": {
+												"$prop": "heading"
 											},
-											"appearance": "secondary",
 											"when": {
-												"$prop": "secondaryLabel"
+												"$prop": "heading"
 											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "copy",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "actions",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "link",
+													"id": "action",
+													"label": {
+														"$prop": "primaryLabel"
+													},
+													"link": {
+														"$prop": "primaryLink"
+													},
+													"appearance": "primary",
+													"when": {
+														"$prop": "primaryLabel"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "secondaryAction",
+													"label": {
+														"$prop": "secondaryLabel"
+													},
+													"link": {
+														"$prop": "secondaryLink"
+													},
+													"appearance": "secondary",
+													"when": {
+														"$prop": "secondaryLabel"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -306,12 +320,43 @@
 							"tag": "figure",
 							"children": [
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "caption",
 									"tag": "figcaption",
-									"text": {
-										"$prop": "caption"
-									}
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-caption",
+											"tag": "span",
+											"text": {
+												"$prop": "caption"
+											},
+											"when": {
+												"$prop": "image"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-contour-caption",
+											"tag": "span",
+											"when": {
+												"$prop": "showContours"
+											},
+											"unless": {
+												"$prop": "image"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-contour-caption-text",
+													"tag": "span",
+													"text": {
+														"$prop": "caption"
+													}
+												}
+											]
+										}
+									]
 								}
 							]
 						}
@@ -644,5 +689,8 @@
 	},
 	"clippedPictures": [
 		"media"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "f5cb1bce89273418095d9509ba9969f752e1a179523463e52820202e110b1697"
+	}
 }

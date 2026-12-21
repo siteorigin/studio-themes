@@ -6,7 +6,7 @@
  * (docs/studio-gaps.md, "What an outline can't ask").
  */
 type Settings = Record<string, unknown>;
-export type Accepted = Record<string, string | { why: string; when: (set: Settings) => boolean }>;
+type Accepted = Record<string, string | { why: string; when: (set: Settings) => boolean }>;
 
 const SHOWS = 'the outline shows it, the page does not';
 const MISSES = 'the page shows it, the outline does not';

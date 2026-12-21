@@ -262,117 +262,124 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "introColumn",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "intro",
+							"id": "introColumn",
 							"tag": "div",
 							"children": [
-								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
-								},
-								{
-									"kind": "link",
-									"id": "action",
-									"appearance": "primary",
-									"label": {
-										"$prop": "actionLabel"
-									},
-									"link": {
-										"$prop": "actionLink"
-									},
-									"when": {
-										"$prop": "actionLabel"
-									}
-								}
-							]
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "board",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "element",
-							"id": "sheet",
-							"tag": "div",
-							"children": [
-								{
-									"kind": "text",
-									"id": "hint",
-									"tag": "p",
-									"text": {
-										"$prop": "hint"
-									},
-									"when": {
-										"$prop": "interactive"
-									}
-								},
 								{
 									"kind": "element",
-									"id": "list",
-									"tag": "ul",
+									"id": "intro",
+									"tag": "div",
 									"children": [
 										{
-											"kind": "repeat",
-											"id": "md-items",
-											"list": "items",
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "action",
+											"appearance": "primary",
+											"label": {
+												"$prop": "actionLabel"
+											},
+											"link": {
+												"$prop": "actionLink"
+											},
+											"when": {
+												"$prop": "actionLabel"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "board",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "sheet",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "hint",
+											"tag": "p",
+											"text": {
+												"$prop": "hint"
+											},
+											"when": {
+												"$prop": "interactive"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "list",
+											"tag": "ul",
 											"children": [
 												{
-													"kind": "element",
-													"id": "row",
-													"tag": "li",
+													"kind": "repeat",
+													"id": "md-items",
+													"list": "items",
 													"children": [
 														{
 															"kind": "element",
-															"id": "copy",
-															"tag": "div",
+															"id": "row",
+															"tag": "li",
 															"children": [
 																{
-																	"kind": "text",
-																	"id": "title",
-																	"tag": "p",
-																	"text": {
-																		"$item": "title"
-																	}
-																},
-																{
-																	"kind": "text",
-																	"id": "detail",
-																	"tag": "p",
-																	"text": {
-																		"$item": "detail"
-																	}
+																	"kind": "element",
+																	"id": "copy",
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "title",
+																			"tag": "p",
+																			"text": {
+																				"$item": "title"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "detail",
+																			"tag": "p",
+																			"text": {
+																				"$item": "detail"
+																			}
+																		}
+																	]
 																}
 															]
 														}
@@ -382,12 +389,12 @@
 										}
 									]
 								}
-							]
+							],
+							"when": {
+								"$prop": "items"
+							}
 						}
-					],
-					"when": {
-						"$prop": "items"
-					}
+					]
 				}
 			]
 		}
@@ -978,5 +985,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "5c38df58c3a35b05253c8b07e57a35f493de16d98c6856db4682c729553afb8d",
+		"refused": "lets visitors tick off what they have packed, which a design of your own can’t do."
+	}
 }

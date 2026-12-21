@@ -143,44 +143,79 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "caption",
-					"tag": "figcaption",
-					"text": {
-						"$prop": "caption"
-					},
-					"when": {
-						"$prop": "image"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "content",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "titleLayout",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "railTitle",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "eyebrow",
+													"tag": "p",
+													"text": {
+														"$prop": "eyebrow"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "heading",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$prop": "heading"
+													},
+													"when": {
+														"$prop": "heading"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "railLead",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "lead",
+													"tag": "p",
+													"text": {
+														"$prop": "lead"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "caption",
+							"tag": "figcaption",
+							"text": {
+								"$prop": "caption"
+							},
+							"when": {
+								"$prop": "image"
+							}
+						}
+					]
 				}
 			]
 		}
@@ -422,5 +457,9 @@
 				"image"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "3e814fb0911f81279cb5520cdc675f5d7bb9d47b126045e6295f935d4b910b1f",
+		"refused": "shows breadcrumbs that follow the page’s place in the site, which a design of your own can’t reproduce."
 	}
 }

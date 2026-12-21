@@ -62,33 +62,54 @@
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
+							"kind": "element",
+							"id": "introLayout",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "headingColumn",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "leadColumn",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
+								}
+							]
 						}
 					]
 				},
@@ -111,69 +132,128 @@
 									},
 									"children": [
 										{
-											"kind": "text",
-											"id": "status",
-											"tag": "p",
-											"text": {
-												"$item": "status"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "kicker",
-											"tag": "p",
-											"text": {
-												"$item": "kicker"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-title",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"unless": {
-												"$item": "link"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "link",
-											"id": "md-title-link",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "title"
-											},
-											"appearance": "plain",
-											"when": {
-												"$item": "link"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "line",
-											"tag": "p",
-											"text": {
-												"$item": "line"
-											},
-											"when": {
-												"$item": "line"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "summary",
-											"tag": "p",
-											"text": {
-												"$item": "summary"
-											},
-											"when": {
-												"$prop": "showSummary"
-											}
+											"kind": "element",
+											"id": "body",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "status",
+													"tag": "p",
+													"text": {
+														"$item": "status"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "kicker",
+													"tag": "p",
+													"text": {
+														"$item": "kicker"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "title",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-titled",
+															"tag": "div",
+															"when": {
+																"$prop": "heading"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-title",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$item": "link"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "link",
+																	"id": "md-title-link",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "title"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$item": "link"
+																	},
+																	"itemHeading": true
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-untitled",
+															"tag": "div",
+															"unless": {
+																"$prop": "heading"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-title-alone",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$item": "link"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-title-alone-link",
+																	"tag": "div",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"when": {
+																		"$item": "link"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-title-alone-linked",
+																			"tag": {
+																				"$prop": "headingLevel"
+																			},
+																			"text": {
+																				"$item": "title"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "text",
+													"id": "summary",
+													"tag": "p",
+													"text": {
+														"$item": "summary"
+													},
+													"when": {
+														"$prop": "showSummary"
+													}
+												}
+											]
 										},
 										{
 											"kind": "element",
@@ -484,30 +564,37 @@
 										},
 										{
 											"kind": "element",
-											"id": "md-cost",
+											"id": "foot",
 											"tag": "div",
-											"when": {
-												"$item": "price"
-											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "price",
-													"tag": "p",
-													"text": {
-														"$item": "price"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "priceNote",
-													"tag": "p",
-													"text": {
-														"$item": "priceNote"
-													},
+													"kind": "element",
+													"id": "md-cost",
+													"tag": "div",
 													"when": {
-														"$item": "priceNote"
-													}
+														"$item": "price"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "price",
+															"tag": "p",
+															"text": {
+																"$item": "price"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "priceNote",
+															"tag": "p",
+															"text": {
+																"$item": "priceNote"
+															},
+															"when": {
+																"$item": "priceNote"
+															}
+														}
+													]
 												}
 											]
 										}
@@ -1540,5 +1627,9 @@
 	},
 	"clippedPictures": [
 		"view"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "28f29e1e24b5403119db18a1701d3ba816f45992510826a1709d8c9145570e0b",
+		"refused": "tells whether a listing is open, pending or closed from the words of its status, and quietens closed ones, which a design of your own can’t work out."
+	}
 }

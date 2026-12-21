@@ -204,113 +204,137 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "dl",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "body",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "figure",
-									"tag": "div",
-									"when": {
-										"$item": "value"
-									},
+									"id": "grid",
+									"tag": "dl",
 									"children": [
 										{
-											"kind": "element",
-											"id": "label",
-											"tag": "dt",
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-label",
-													"tag": "span",
-													"text": {
-														"$item": "label"
-													}
-												}
-											]
-										},
-										{
-											"kind": "element",
-											"id": "md-value-row",
-											"tag": "dd",
-											"children": [
-												{
-													"kind": "text",
-													"id": "value",
-													"tag": "span",
-													"text": {
+													"kind": "element",
+													"id": "figure",
+													"tag": "div",
+													"when": {
 														"$item": "value"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "unit",
-													"tag": "span",
-													"text": {
-														"$item": "unit"
-													}
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "label",
+															"tag": "dt",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-label",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-value-row",
+															"tag": "dd",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "value",
+																	"tag": "span",
+																	"text": {
+																		"$item": "value"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "unit",
+																	"tag": "span",
+																	"text": {
+																		"$item": "unit"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "text",
+															"id": "context",
+															"tag": "dd",
+															"text": {
+																"$item": "context"
+															}
+														}
+													]
 												}
 											]
-										},
-										{
-											"kind": "text",
-											"id": "context",
-											"tag": "dd",
-											"text": {
-												"$item": "context"
-											}
 										}
 									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									}
 								}
 							]
 						}
 					]
-				},
-				{
-					"kind": "text",
-					"id": "note",
-					"tag": "p",
-					"text": {
-						"$prop": "note"
-					}
 				}
-			]
+			],
+			"when": {
+				"$prop": "items"
+			}
 		}
 	},
 	"parts": {
@@ -531,5 +555,8 @@
 				"layout": "split"
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "5210dd1c8e9d593337bc0e64c425190652894e92779c0e60359a7f68a8db686e"
+	}
 }

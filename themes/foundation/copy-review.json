@@ -4,5 +4,11 @@
 		"reviewed": {
 			"heading": "The words are the heading’s text. Their length only chooses a smaller size, so a sentence holds to a few lines beside the picture."
 		}
+	},
+	"contact.form": {
+		"source": "0e2cca7726145a0271716fe1ae06916d0a83e4434d8aac68872c13d786f5b1dd",
+		"reviewed": {
+			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides which name the form takes."
+		}
 	}
 }

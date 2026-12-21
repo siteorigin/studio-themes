@@ -271,125 +271,139 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "content",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "rich",
-							"id": "body",
-							"text": {
-								"$prop": "body"
-							}
-						},
-						{
 							"kind": "element",
-							"id": "points",
-							"tag": "ul",
+							"id": "frame",
+							"tag": "figure",
+							"when": {
+								"$prop": "image"
+							},
 							"children": [
 								{
-									"kind": "repeat",
-									"id": "md-points",
-									"list": "points",
-									"children": [
-										{
-											"kind": "element",
-											"id": "md-point",
-											"tag": "li",
-											"children": [
-												{
-													"kind": "text",
-													"id": "md-point-text",
-													"tag": "span",
-													"text": {
-														"$item": "text"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "detail",
-													"tag": "span",
-													"text": {
-														"$item": "detail"
-													},
-													"when": {
-														"$item": "detail"
-													}
-												}
-											]
-										}
-									]
+									"kind": "text",
+									"id": "caption",
+									"tag": "figcaption",
+									"text": {
+										"$prop": "caption"
+									},
+									"when": {
+										"$prop": "caption"
+									}
 								}
 							]
 						},
 						{
-							"kind": "link",
-							"id": "action",
-							"link": {
-								"$prop": "actionLink"
-							},
-							"label": {
-								"$prop": "actionLabel"
-							},
-							"appearance": "primary",
-							"when": {
-								"$prop": "actionLabel"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "link",
-							"link": {
-								"$prop": "link"
-							},
-							"label": {
-								"$prop": "linkLabel"
-							},
-							"appearance": "text",
-							"when": {
-								"$prop": "linkLabel"
-							}
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "frame",
-					"tag": "figure",
-					"when": {
-						"$prop": "image"
-					},
-					"children": [
-						{
-							"kind": "text",
-							"id": "caption",
-							"tag": "figcaption",
-							"text": {
-								"$prop": "caption"
-							},
-							"when": {
-								"$prop": "caption"
-							}
+							"kind": "element",
+							"id": "content",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "rich",
+									"id": "body",
+									"text": {
+										"$prop": "body"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "points",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-points",
+											"list": "points",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-point",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "pointText",
+															"tag": "span",
+															"text": {
+																"$item": "text"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "detail",
+															"tag": "span",
+															"text": {
+																"$item": "detail"
+															},
+															"when": {
+																"$item": "detail"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "actionLink"
+											},
+											"label": {
+												"$prop": "actionLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "actionLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "link",
+											"link": {
+												"$prop": "link"
+											},
+											"label": {
+												"$prop": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "linkLabel"
+											}
+										}
+									]
+								}
+							]
 						}
 					]
 				}
@@ -745,5 +759,8 @@
 	},
 	"clippedPictures": [
 		"media"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "55cd60b6a1aa50c6a83d428fd2352b59ce30cd7cc23ad1668ea82dbc4fbf2bf3"
+	}
 }

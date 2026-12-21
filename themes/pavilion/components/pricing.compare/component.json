@@ -1060,5 +1060,9 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "37720ae750f545479103fec43ef1739ef47593b26666b495d1d3c812e7a31dc4",
+		"refused": "builds its comparison from the plans you fill in and each feature’s answers, which a design of your own can’t reproduce."
+	}
 }

@@ -58,35 +58,68 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "md-figure",
+					"id": "figure",
 					"tag": "dl",
-					"when": {
-						"$prop": "label"
-					},
 					"children": [
 						{
 							"kind": "element",
-							"id": "label",
-							"tag": "dt",
+							"id": "md-figure",
+							"tag": "dl",
+							"when": {
+								"$prop": "label"
+							},
 							"children": [
 								{
-									"kind": "text",
-									"id": "md-label",
-									"tag": "span",
-									"text": {
-										"$prop": "label"
-									}
+									"kind": "element",
+									"id": "label",
+									"tag": "dt",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-label",
+											"tag": "span",
+											"text": {
+												"$prop": "label"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "md-value-row",
+									"tag": "dd",
+									"children": [
+										{
+											"kind": "text",
+											"id": "value",
+											"tag": "span",
+											"text": {
+												"$prop": "value"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "unit",
+											"tag": "span",
+											"text": {
+												"$prop": "unit"
+											}
+										}
+									]
 								}
 							]
 						},
 						{
 							"kind": "element",
-							"id": "md-value-row",
-							"tag": "dd",
+							"id": "md-reading",
+							"tag": "p",
+							"unless": {
+								"$prop": "label"
+							},
 							"children": [
 								{
 									"kind": "text",
-									"id": "value",
+									"id": "md-value",
 									"tag": "span",
 									"text": {
 										"$prop": "value"
@@ -94,39 +127,13 @@
 								},
 								{
 									"kind": "text",
-									"id": "unit",
+									"id": "md-unit",
 									"tag": "span",
 									"text": {
 										"$prop": "unit"
 									}
 								}
 							]
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "md-reading",
-					"tag": "p",
-					"unless": {
-						"$prop": "label"
-					},
-					"children": [
-						{
-							"kind": "text",
-							"id": "md-value",
-							"tag": "span",
-							"text": {
-								"$prop": "value"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "md-unit",
-							"tag": "span",
-							"text": {
-								"$prop": "unit"
-							}
 						}
 					]
 				},

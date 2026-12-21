@@ -653,5 +653,9 @@
 				"events.actionLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "00fc5f2e9566f6fe2dc085dc791dad61c0dea2486ccb65844a44c23925b61a23",
+		"refused": "makes its filters from the events’ groups and remembers the one a visitor chose, which a design of your own can’t reproduce."
 	}
 }

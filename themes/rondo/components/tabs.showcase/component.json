@@ -352,7 +352,7 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-tab",
+											"id": "tab",
 											"tag": "dt",
 											"children": [
 												{
@@ -379,27 +379,57 @@
 											"shownWhenChosen": true,
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-heading",
-													"tag": "h3",
-													"text": {
-														"$item": "heading"
-													},
+													"kind": "element",
+													"id": "panelTitle",
+													"tag": "div",
 													"when": {
 														"$item": "heading"
 													},
-													"itemHeading": true
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-panelTitle",
+															"tag": "h3",
+															"text": {
+																"$item": "heading"
+															},
+															"itemHeading": true,
+															"when": {
+																"$prop": "heading"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-panelTitle-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$item": "heading"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
-													"kind": "rich",
-													"id": "md-copy",
-													"text": {
-														"$item": "copy"
-													}
+													"kind": "element",
+													"id": "panelCopy",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "rich",
+															"id": "md-copy",
+															"text": {
+																"$item": "copy"
+															}
+														}
+													]
 												},
 												{
 													"kind": "link",
-													"id": "md-action",
+													"id": "action",
 													"link": {
 														"$item": "actionLink"
 													},
@@ -658,5 +688,8 @@
 	},
 	"clippedPictures": [
 		"image"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "8eb33d2d1b9791fbab91dcff4fa759f4f29148602729c5995040dd767cb9ec90"
+	}
 }

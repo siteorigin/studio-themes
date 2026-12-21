@@ -602,5 +602,9 @@
 		"eyebrow",
 		"heading",
 		"lead"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "df5497faedb334f8bc7dfe4b44ef38c08c2a5c7462effd11cd6e610270eb9974",
+		"refused": "keeps a link the keyboard reaches in view when the table is wider than the screen, which a design of your own can’t do."
+	}
 }

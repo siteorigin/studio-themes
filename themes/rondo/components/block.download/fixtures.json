@@ -292,7 +292,7 @@
           "title": "",
           "format": "TXT",
           "size": "1.6 MB",
-          "description": "",
+          "description": "A draft with no title yet.",
           "file": { "type": "url", "target": "https://example.com/edition/3" }
         }
       ]

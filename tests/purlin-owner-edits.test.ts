@@ -1,9 +1,11 @@
 /**
- * The owner's edits on Purlin's Harbour Plumbing Home (#298), made through Studio's own edit pipeline: a service renamed,
+ * The owner's edits on Purlin's kits (#298), made through Studio's own edit pipeline. On Harbour Plumbing's Home: a service renamed,
  * moved and removed under the pipe, a call-out exception written beside the service it affects, one area taken off the
  * coverage strip and the call to action pointed at a new number. The exported page and its Markdown copy (each page's
  * `.md` and `llms-full.txt`) must say the same: every service the page shows, in its order, linked where the page links
- * it and named where the page names it.
+ * it and named where the page names it. Then one edit an owner of each other kit would make, saved and opened again: a job with
+ * no page of its own yet, a town dropped, photographs taken down, services in another order, new days, a service taken
+ * off the site, a price set and cleared.
  *
  * In Chromium: the pipe on a phone ends at its last turn whatever that row holds, and a tap on the pipe's fittings reaches
  * the row's link; and Purlin's routes, placed in a narrow column on Barrow, read each row top to bottom.
@@ -15,6 +17,7 @@ import { join } from 'node:path';
 import type { Browser, Page } from 'playwright';
 import type { EditOperation } from '@shared/ops';
 import type { InstanceNode, ProjectState } from '@shared/types';
+import { entryRoute } from '@shared/collections';
 import type { ThemePack } from '@catalogue/pack';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
@@ -22,6 +25,7 @@ import { applyOperations } from '@pipeline/apply';
 import { validateState } from '@pipeline/validate';
 import { publishedState } from '@engine/published-state';
 import { documentMarkdown } from '@generator/llms';
+import { examplesFor } from '@agent/examples';
 import { THEMES } from '@themes/index';
 import { componentProject, renderCases } from '../scripts/capture-project';
 import { loadedRelease } from './helpers/release';
@@ -160,6 +164,316 @@ describe('Harbour Plumbing Home after the owner’s edits', () => {
     const md = documentMarkdown(publishedState(state), { kind: 'page', pageId }, '/llms-full.txt');
     expect(md).toContain(`\n- ${EXCEPTION}\n- [Leaking taps and burst pipes]`);
   });
+});
+
+const NOWHERE = { type: 'none', target: '' } as const;
+type Placed = { owner: { kind: 'page'; id: string }; node: InstanceNode };
+type Item = Record<string, unknown> & { id: string };
+
+/** A site made from `kitId`, as New project makes it without the sample pictures unless `pictures`. */
+const kit = (kitId: string, pictures = false) => createStarterState(kitId, 'Sample Site', pictures, 'purlin');
+/** `s` after `ops`, each accepted, saved and opened again. */
+function edit(s: ProjectState, ops: EditOperation[]): ProjectState {
+  const r = applyOperations(s, ops);
+  expect(r.results).toHaveLength(ops.length);
+  expect(validateState(r.state).filter((d) => d.severity === 'error').map((d) => `${d.code}: ${d.message}`)).toEqual([]);
+  return JSON.parse(JSON.stringify(r.state)) as ProjectState;
+}
+const pageAt = (s: ProjectState, route: string) => Object.values(s.pages).find((p) => p.route === route)!.id;
+/** The section `componentId` on the page at `route`: the one whose heading is `heading`, or the only one. */
+function section(s: ProjectState, route: string, componentId: string, heading?: string): Placed {
+  const id = pageAt(s, route);
+  const found = Object.values(s.pages[id].nodes).filter(
+    (n): n is InstanceNode => n.kind === 'instance' && s.components[n.definitionId]?.componentId === componentId && (heading === undefined || n.props.heading === heading)
+  );
+  expect(found, `${componentId} on ${route}`).toHaveLength(1);
+  return { owner: { kind: 'page', id }, node: found[0] };
+}
+const item = (at: Placed, prop: string, field: string, value: string) => (at.node.props[prop] as Item[]).find((x) => x[field] === value)!.id;
+const set = (at: Placed, prop: string, value: unknown, itemId?: string, field?: string) =>
+  ({ type: 'instance.setProp', owner: at.owner, nodeId: at.node.id, prop, value, ...(itemId ? { itemId, field } : {}) }) as EditOperation;
+const move = (at: Placed, prop: string, itemId: string, index: number) => ({ type: 'instance.listMove', owner: at.owner, nodeId: at.node.id, prop, itemId, index }) as EditOperation;
+const remove = (at: Placed, prop: string, itemId: string) => ({ type: 'instance.listRemove', owner: at.owner, nodeId: at.node.id, prop, itemId }) as EditOperation;
+
+const words = (markup: string) => markup.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+/** The page at `route` as the site ships it: its HTML, and its Markdown copy. */
+async function shown(s: ProjectState, route: string): Promise<{ html: string; md: string }> {
+  const state = publishedState(s);
+  const pageId = pageAt(s, route);
+  const rendered = await renderCases({ state, cases: [{ name: 'page', pageId }] });
+  try {
+    const html = rendered.html(0);
+    return { html: html.slice(html.indexOf('<main')).replace(/<!--[\s\S]*?-->/g, ''), md: documentMarkdown(state, { kind: 'page', pageId }, '/llms-full.txt') };
+  } finally {
+    rendered.dispose();
+  }
+}
+/** The rows of the first list with the class `list` in a page: their words, and where each one's first link leads. */
+function rows(html: string, list: string) {
+  const from = html.search(new RegExp(`<ul\\b[^>]*class="${list}\\b`));
+  expect(from, list).toBeGreaterThan(-1);
+  return [...html.slice(from, html.indexOf('</ul>', from)).matchAll(/<li\b[\s\S]*?<\/li>/g)].map(([li]) => ({ says: words(li), href: /<a\b[^>]*\shref="([^"]*)"/.exec(li)?.[1] }));
+}
+
+/** The items of a page's Markdown lists: each one's words, and the site address its first link leads to. */
+function items(md: string, route: string) {
+  return [...md.matchAll(/^- .*(?:\n {2}\S.*)*/gm)].map(([block]) => {
+    const link = /\[([^\]]+)\]\(([^)]+)\)/.exec(block);
+    return {
+      says: block.slice(2).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\\(?=\n|[!-/])/g, '').replace(/\s+/g, ' ').trim(),
+      href: link ? (/^[a-z]+:/.test(link[2]) ? link[2] : new URL(link[2], `https://site.example${route}`).pathname) : undefined
+    };
+  });
+}
+/** Every row the page lists, in order, with the same words and address in its Markdown copy. */
+function sameRows(page: { html: string; md: string }, list: string, route: string) {
+  const shownRows = rows(page.html, list);
+  const from = items(page.md, route);
+  const at = from.findIndex((r) => r.says === shownRows[0].says);
+  expect(from.slice(at, at + shownRows.length)).toEqual(shownRows);
+  return shownRows;
+}
+
+describe('an owner’s edit on each kit, on the page and in its Markdown copy', () => {
+  it('Harbour Plumbing: gives each day of its hours the section’s level once the heading over them is cleared', async () => {
+    let s = kit('harbour-plumbing');
+    const at = Object.values(s.pages).flatMap((p) => Object.values(p.nodes).map((n) => ({ owner: { kind: 'page' as const, id: p.id }, route: p.route, node: n as InstanceNode })))
+      .find((x) => x.node.kind === 'instance' && s.components[x.node.definitionId]?.componentId === 'content.schedule')!;
+    const days = (html: string) => [...html.matchAll(/<(h[1-6])\b[^>]*class="[^"]*schedule__day-heading|<(h[1-6])\b[^>]*schedule__day\b/g)].map((m) => m[1] ?? m[2]);
+    const before = days((await shown(s, at.route)).html);
+    expect(before.length).toBeGreaterThan(1);
+    expect(new Set(before)).toEqual(new Set(['h3']));
+    s = edit(s, [set(at, 'heading', '')]);
+    const after = await shown(s, at.route);
+    expect(new Set(days(after.html))).toEqual(new Set(['h2']));
+    // Its hours are in the page's Markdown copy, each with its day.
+    const [first] = at.node.props.items as Item[];
+    expect(after.md).toContain(`**${first.day}**`);
+    expect(after.md).toContain(String(first.time));
+  }, 120_000);
+
+  it('Circuit & Co: names a kind of work that has no page yet, and moves the visit’s number', async () => {
+    let s = kit('circuit-electrical');
+    const signs = section(s, '/commercial/', 'intro.page');
+    const visit = section(s, '/lighting/', 'block.facts');
+    const sheet = section(s, '/lighting/', 'layout.job-sheet');
+    s = edit(s, [
+      set(signs, 'choices', NOWHERE, item(signs, 'choices', 'label', 'Office and shop wiring'), 'link'),
+      set(visit, 'items', '(555) 010-0199', item(visit, 'items', 'label', 'Call'), 'value'),
+      set(visit, 'items', NEW_TEL, item(visit, 'items', 'label', 'Call'), 'link'),
+      set(sheet, 'reference', 'Lighting and dimming plan')
+    ]);
+    const work = await shown(s, '/commercial/');
+    expect(sameRows(work, 'intro__choices', '/commercial/')).toEqual([
+      { says: 'Office and shop wiring Sockets, data points and cable tray', href: undefined },
+      { says: expect.stringMatching(/^Lighting upgrades/), href: '/lighting/' },
+      { says: expect.stringMatching(/^Distribution boards/), href: '/contact/' }
+    ]);
+    expect(work.md).toContain('- Office and shop wiring\n  Sockets, data points and cable tray\n- [Lighting upgrades](');
+    // The job sheet's own words, and the blocks placed on it, in the order the page has them.
+    const lighting = await shown(s, '/lighting/');
+    const order = ['Walk the space with us', 'Lighting and dimming plan', 'Where you need light', 'Arrange a visit', '[(555) 010-0199](tel:+15550100199)', 'We agree the fittings with you'];
+    expect(order.map((w) => lighting.md.indexOf(w)).every((at, i, all) => at > (all[i - 1] ?? -1)), lighting.md).toBe(true);
+    expect(lighting.html).toContain('href="tel:+15550100199"');
+    expect(words(lighting.html)).toContain('Lighting and dimming plan');
+    // The number is this visit's own: the old one is on neither copy of the page's sections.
+    for (const copy of [lighting.html, lighting.md]) expect(copy).not.toContain('010-0188');
+  }, 120_000);
+
+  it('Northwind: drops a town, and prices a service visit', async () => {
+    let s = kit('northwind-hvac');
+    const towns = section(s, '/service-areas/', 'intro.page');
+    const visits = section(s, '/repairs-and-maintenance/', 'pricing.menu');
+    s = edit(s, [remove(towns, 'choices', item(towns, 'choices', 'label', 'Hartley')), set(visits, 'items', '$140', item(visits, 'items', 'name', 'Heating service'), 'price')]);
+    const areas = await shown(s, '/service-areas/');
+    const kept = (towns.node.props.choices as Item[]).filter((x) => x.label !== 'Hartley');
+    expect(kept).toHaveLength(3);
+    expect(sameRows(areas, 'intro__choices', '/service-areas/')).toEqual(kept.map((x) => ({ says: `${x.label} ${x.note}`, href: undefined })));
+    const repairs = await shown(s, '/repairs-and-maintenance/');
+    expect(words(repairs.html)).toContain('Heating service $140');
+    expect(repairs.md).toContain('- **Yearly visits**\n  Heating service\n  $140\n');
+  }, 120_000);
+
+  it('Oakline: takes the photographs of a comparison down and keeps the story and its link', async () => {
+    let s = kit('oakline-build', true);
+    const loft = section(s, '/on-site/', 'media.before-after');
+    const blank = { assetId: null, alt: '' };
+    s = edit(s, [set(loft, 'before', blank), set(loft, 'after', blank)]);
+    const told = await shown(s, '/on-site/');
+    const [before, after] = [String(loft.node.props.beforeNote), String(loft.node.props.afterNote)];
+    for (const copy of [words(told.html), told.md]) {
+      expect(copy).toContain('The work reaches downstairs');
+      expect(copy.indexOf(before)).toBeGreaterThan(copy.indexOf('The work reaches downstairs'));
+      expect(copy.indexOf(after)).toBeGreaterThan(copy.indexOf(before));
+    }
+    const target = (loft.node.props.actionLink as { target: string }).target;
+    const projects = Object.values(s.collections).find((c) => c.entries[target])!;
+    const to = entryRoute(projects, projects.entries[target])!;
+    expect(told.html).toMatch(new RegExp(`<a\\b[^>]*href="${to}"[^>]*>(?:(?!</a>)[\\s\\S])*See the loft project`));
+    expect(told.md).toContain(`[See the loft project](..${to})`);
+    // With one of the two descriptions gone as well there is nothing to compare: both leave the section out.
+    s = edit(s, [set(loft, 'afterNote', '')]);
+    const gone = await shown(s, '/on-site/');
+    for (const copy of [words(gone.html), gone.md]) expect(copy).not.toContain('The work reaches downstairs');
+  }, 120_000);
+
+  it('Fieldline: puts the services in another order, each with its own page', async () => {
+    let s = kit('fieldline-gardens', true);
+    const seasons = section(s, '/', 'hero.split');
+    const start = await shown(s, '/');
+    // The photograph runs in strips over the four services, each row with its own.
+    expect(start.html).toMatch(/hero--layout-columns/);
+    expect(start.html).toMatch(/<img\b/);
+    const before = sameRows(start, 'hero__services', '/');
+    const pageOf = (link: { type: string; target: string }) => {
+      const c = Object.values(s.collections).find((x) => x.entries[link.target]);
+      return c ? entryRoute(c, c.entries[link.target]) : s.pages[link.target].route;
+    };
+    expect(before.map((r) => r.href)).toEqual((seasons.node.props.services as Array<Item & { link: { type: string; target: string } }>).map((x) => pageOf(x.link)));
+    expect(new Set(before.map((r) => r.href)).size).toBe(4);
+    s = edit(s, [move(seasons, 'services', item(seasons, 'services', 'label', 'Planting'), 0), set(seasons, 'services', 'Lawn care', item(seasons, 'services', 'label', 'Lawns'), 'label')]);
+    const home = await shown(s, '/');
+    const now = sameRows(home, 'hero__services', '/');
+    expect(now.map((r) => r.href)).toEqual([before[2], before[0], before[1], before[3]].map((r) => r.href));
+    expect(now.map((r) => r.says)).toEqual([before[2].says, before[0].says, before[1].says.replace('Lawns', 'Lawn care'), before[3].says]);
+  }, 120_000);
+
+  it('Clear Day: cleans every other week, and names a workplace', async () => {
+    let s = kit('clear-day-cleaning');
+    const months = section(s, '/service-options/', 'content.routes');
+    const regular = item(months, 'routes', 'title', 'Regular clean');
+    const places = section(s, '/commercial-cleaning/', 'intro.page');
+    s = edit(s, [
+      set(months, 'routes', '2, 16, 30', regular, 'days'),
+      set(months, 'routes', 'Every two weeks or monthly.', regular, 'summary'),
+      set(places, 'choices', 'Halls and stairwells', item(places, 'choices', 'label', 'Shared areas'), 'label')
+    ]);
+    const options = await shown(s, '/service-options/');
+    const calendar = options.html.slice(options.html.indexOf('Regular clean</'), options.html.indexOf('Deep clean</'));
+    expect([...calendar.matchAll(/routes__day--on[^>]*>(\d+)</g)].map((m) => Number(m[1]))).toEqual([2, 16, 30]);
+    expect(words(calendar)).toContain('2, 16, 30');
+    expect(options.md).toContain('Every two weeks or monthly.');
+    for (const copy of [words(options.html), options.md]) expect(copy).not.toContain('Weekly, every two weeks');
+    const asks = (months.node.props.routes as Array<{ id: string; link: { target: string } }>).find((r) => r.id === regular)!;
+    const { route } = s.pages[asks.link.target];
+    expect(calendar).toMatch(new RegExp(`<a\\b[^>]*href="${route}"[^>]*>(?:(?!</a>)[\\s\\S])*Ask for regular visits`));
+    expect(options.md).toContain(`[Ask for regular visits](..${route})`);
+    const work = await shown(s, '/commercial-cleaning/');
+    expect(sameRows(work, 'intro__choices', '/commercial-cleaning/').map((r) => r.says)).toEqual(['Offices Desks, floors and kitchens', 'Shops and studios Before or after you open', 'Halls and stairwells Stairs, halls and entrances']);
+    expect(work.md).toContain('- Halls and stairwells\n  Stairs, halls and entrances');
+  }, 120_000);
+
+  it('Westside: drops a service, takes another off the site, and changes one line of its hours', async () => {
+    let s = kit('westside-workshop', true);
+    const under = section(s, '/', 'hero.split');
+    const hours = section(s, '/location-and-hours/', 'intro.page');
+    const brakes = (under.node.props.services as Array<Item & { link: { target: string } }>).find((x) => x.label === 'Brakes')!;
+    const services = Object.entries(s.collections).find(([, c]) => c.entries[brakes.link.target])![0];
+    // Studio stops an export that would link to the page taken off the site, naming the service, until its link is cleared.
+    const off = applyOperations(s, [{ type: 'entry.update', collectionId: services, entryId: brakes.link.target, draft: true } as EditOperation]).state;
+    expect(validateState(off).filter((d) => d.severity === 'error').map((d) => `${d.code}: ${d.message}`)).toEqual([expect.stringMatching(/^LINK_TO_DRAFT: .*“Brakes”/)]);
+    s = edit(off, [
+      set(under, 'services', NOWHERE, brakes.id, 'link'),
+      remove(under, 'services', item(under, 'services', 'label', 'Tyres')),
+      set(hours, 'choices', 'Closed', item(hours, 'choices', 'label', 'Saturday'), 'note')
+    ]);
+    const home = await shown(s, '/');
+    expect(home.html).toMatch(/hero--layout-under/);
+    const jobs = sameRows(home, 'hero__services', '/');
+    expect(jobs).toHaveLength(5);
+    // Its page is off the site, so its name stays and leads nowhere; every other name still leads to its own page.
+    expect(jobs[0]).toEqual({ says: 'Brakes Pads, discs and fluid', href: undefined });
+    const own = (label: string) => {
+      const row = (under.node.props.services as Array<Item & { link: { target: string } }>).find((x) => x.label === label)!;
+      return entryRoute(s.collections[services], s.collections[services].entries[row.link.target]);
+    };
+    expect(jobs.slice(1).map((j) => j.href)).toEqual(['Servicing', 'Warning lights', 'Suspension', 'Electrics'].map(own));
+    expect(home.md).toContain('- Brakes\n  Pads, discs and fluid\n- [Servicing](');
+    expect(home.md).not.toContain('Tyres');
+    const location = await shown(s, '/location-and-hours/');
+    expect(sameRows(location, 'intro__choices', '/location-and-hours/').map((r) => r.says)).toEqual(['Monday to Friday 7:30 to 17:30', 'Saturday Closed', 'Sunday and public holidays Closed']);
+  }, 120_000);
+
+  it('Paw & Comb: sets a price, then clears it and leaves only its note', async () => {
+    let s = kit('paw-and-comb');
+    const plans = section(s, '/prices-and-packages/', 'pricing.plans');
+    const groom = item(plans, 'plans', 'name', 'Full groom');
+    s = edit(s, [set(plans, 'plans', 'From', groom, 'pricePrefix'), set(plans, 'plans', '$60', groom, 'price'), set(plans, 'plans', 'a visit', groom, 'period'), set(plans, 'plans', 'Matted coats take longer.', groom, 'priceNote')]);
+    const priced = await shown(s, '/prices-and-packages/');
+    for (const copy of [words(priced.html), priced.md.replace(/\s+/g, ' ')]) expect(copy).toContain('From $60 a visit Matted coats take longer.');
+    s = edit(s, [set(plans, 'plans', '', groom, 'price')]);
+    const cleared = await shown(s, '/prices-and-packages/');
+    for (const copy of [words(cleared.html), cleared.md.replace(/\s+/g, ' ')]) {
+      expect(copy).toContain('Matted coats take longer.');
+      expect(copy).not.toContain('$60');
+      expect(copy).not.toContain('a visit Matted');
+      expect(copy).not.toMatch(/From Matted|From a visit/);
+      expect(copy).not.toMatch(/\bFrom\W+Matted/);
+    }
+  }, 120_000);
+
+  it('fills a section from the assistant’s garage example, with the exception beside the choice it affects', async () => {
+    // The worked example Studio gives the assistant for this garage, added under its opening section as a chat edit adds it.
+    let s = kit('westside-workshop');
+    const owner = { kind: 'page' as const, id: pageAt(s, '/') };
+    const example = examplesFor(s, 'content.routes').find((e) => e.id === 'content-routes-garage')!;
+    expect(example, 'offered').toBeDefined();
+    const nodeId = 'n_garageroutes';
+    s = edit(s, [
+      { type: 'node.insert', newNodeId: nodeId, owner, parentId: null, index: 1, componentId: example.componentId } as EditOperation,
+      ...Object.entries(example.variants ?? {}).map(([axis, variant]) => ({ type: 'instance.setVariant', owner, nodeId, axis, variant }) as EditOperation),
+      ...Object.entries(example.props ?? {}).map(([prop, value]) => ({ type: 'instance.setProp', owner, nodeId, prop, value }) as EditOperation)
+    ]);
+    const { html, md } = await shown(s, '/');
+    const NOTE = 'If the car can’t be driven, say so when you call: collection is arranged and quoted separately.';
+    for (const whole of [words(html), md]) {
+      expect(whole).toContain('Something wrong, or due a service?');
+      const copy = whole.slice(whole.indexOf('Something wrong, or due a service?'));
+      const order = ['A fault or a warning light', 'A warning light has come on', 'Call the workshop', NOTE, 'A service or a check', 'Request a booking'].map((w) => copy.indexOf(w));
+      expect(order.every((x, i) => x > (order[i - 1] ?? -1)), order.join()).toBe(true);
+    }
+    expect(html).toMatch(/<a\b[^>]*\shref="tel:\+15550100136"[^>]*>(?:(?!<\/a>)[\s\S])*Call the workshop/);
+    expect(html).toMatch(/<a\b[^>]*\shref="\/request-a-booking\/"[^>]*>(?:(?!<\/a>)[\s\S])*Request a booking/);
+    expect(md).toContain('[Call the workshop](tel:+15550100136)');
+    expect(md.slice(md.indexOf('Something wrong, or due a service?'))).toContain('[Request a booking](../request-a-booking/)');
+  }, 120_000);
+
+  it.each([
+    ['harbour-plumbing', '0142'],
+    ['circuit-electrical', '0188'],
+    ['northwind-hvac', '0171'],
+    ['oakline-build', '0124'],
+    ['fieldline-gardens', '0163'],
+    ['clear-day-cleaning', '0157'],
+    ['westside-workshop', '0136'],
+    ['paw-and-comb', '0178']
+  ])('%s calls the number it shows, in the header and the footer of every page and wherever a section does', async (kitId, last) => {
+    const state = publishedState(kit(kitId));
+    const home = state.site.homePageId;
+    const entries = Object.entries(state.collections).flatMap(([collectionId, c]) => Object.keys(c.entries).filter((entryId) => entryRoute(c, c.entries[entryId])).map((entryId) => ({ collectionId, entryId })));
+    const cases = [...Object.values(state.pages).map((p) => ({ name: p.route, pageId: p.id })), ...entries.map((entry) => ({ name: entry.entryId, pageId: home, entry }))];
+    const rendered = await renderCases({ state, cases }, { shell: true });
+    try {
+      for (const [i, { name }] of cases.entries()) {
+        const html = rendered.html(i).replace(/<!--[\s\S]*?-->/g, '');
+        const calls = (part: string) => [...part.matchAll(/<a\b[^>]*\shref="tel:([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)];
+        const [header, footer] = ['header', 'footer'].map((tag) => new RegExp(`<${tag}\\b[\\s\\S]*</${tag}>`).exec(html)?.[0] ?? '');
+        expect(calls(header).length, `${name}: header`).toBeGreaterThan(0);
+        expect(calls(footer).length, `${name}: footer`).toBeGreaterThan(0);
+        for (const [, target, inside] of calls(html)) {
+          expect(target, name).toBe(`+1555010${last}`);
+          const digits = words(inside).replace(/\D/g, '');
+          if (digits) expect(digits, name).toBe(`555010${last}`);
+        }
+        // A number shown is a number that can be called: with the links that call taken out, none is left, in words or
+        // in a link to somewhere else.
+        const rest = calls(html).reduce((page, [link]) => page.replace(link, ' '), html).replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '');
+        expect(words(rest).match(/\(555\) 010-\d{4}/g), name).toBeNull();
+      }
+    } finally {
+      rendered.dispose();
+    }
+  }, 120_000);
 });
 
 /** Opens a fixture's page at `width`, with motion stopped. */

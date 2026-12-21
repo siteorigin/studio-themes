@@ -216,112 +216,357 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "items"
+			},
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
-					"kind": "repeat",
-					"id": "md-items",
-					"list": "items",
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "md-plan",
+							"id": "intro",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "md-label",
-									"tag": "span",
-									"text": {
-										"$item": "label"
-									}
-								},
+									"kind": "element",
+									"id": "introLayout",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "titleColumn",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "eyebrow",
+													"tag": "p",
+													"text": {
+														"$prop": "eyebrow"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "heading",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$prop": "heading"
+													},
+													"when": {
+														"$prop": "heading"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "leadColumn",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "lead",
+													"tag": "p",
+													"text": {
+														"$prop": "lead"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
 								{
-									"kind": "text",
-									"id": "caption",
-									"tag": "p",
-									"text": {
-										"$item": "caption"
-									}
-								},
-								{
-									"kind": "link",
-									"id": "download",
-									"link": {
-										"$item": "downloadLink"
-									},
-									"label": {
-										"$item": "downloadLabel"
-									},
-									"appearance": "text",
-									"when": {
-										"$item": "downloadLabel"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "md-download",
-									"tag": "span",
-									"text": {
-										"$prop": "downloadLabel"
-									},
-									"when": {
-										"$prop": "downloadLabel"
-									},
-									"unless": {
-										"$item": "downloadLabel"
-									}
+									"kind": "element",
+									"id": "panel",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "figure",
+											"tag": "figure",
+											"children": [
+												{
+													"kind": "element",
+													"id": "name",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-name",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															},
+															"when": {
+																"$item": "image"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-file-name",
+															"tag": "div",
+															"when": {
+																"$item": "downloadLink"
+															},
+															"unless": {
+																"$item": "image"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-own-name",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	},
+																	"when": {
+																		"$item": "downloadLabel"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-shared-name",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "downloadLabel"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-shared-name-text",
+																			"tag": "span",
+																			"text": {
+																				"$item": "label"
+																			},
+																			"when": {
+																				"$prop": "downloadLabel"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "area",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-area",
+															"tag": "span",
+															"text": {
+																"$item": "area"
+															},
+															"when": {
+																"$item": "image"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-file-area",
+															"tag": "div",
+															"when": {
+																"$item": "downloadLink"
+															},
+															"unless": {
+																"$item": "image"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-own-area",
+																	"tag": "span",
+																	"text": {
+																		"$item": "area"
+																	},
+																	"when": {
+																		"$item": "downloadLabel"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-shared-area",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "downloadLabel"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-shared-area-text",
+																			"tag": "span",
+																			"text": {
+																				"$item": "area"
+																			},
+																			"when": {
+																				"$prop": "downloadLabel"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "caption",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-caption",
+															"tag": "p",
+															"text": {
+																"$item": "caption"
+															},
+															"when": {
+																"$item": "image"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-file-caption",
+															"tag": "div",
+															"when": {
+																"$item": "downloadLink"
+															},
+															"unless": {
+																"$item": "image"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-own-caption",
+																	"tag": "p",
+																	"text": {
+																		"$item": "caption"
+																	},
+																	"when": {
+																		"$item": "downloadLabel"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-shared-caption",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "downloadLabel"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-shared-caption-text",
+																			"tag": "p",
+																			"text": {
+																				"$item": "caption"
+																			},
+																			"when": {
+																				"$prop": "downloadLabel"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "download",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-own-file",
+															"tag": "div",
+															"when": {
+																"$item": "downloadLink"
+															},
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-own-download",
+																	"label": {
+																		"$item": "downloadLabel"
+																	},
+																	"link": {
+																		"$item": "downloadLink"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "downloadLabel"
+																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "md-shared-download",
+																	"label": {
+																		"$prop": "downloadLabel"
+																	},
+																	"link": {
+																		"$item": "downloadLink"
+																	},
+																	"appearance": "text",
+																	"unless": {
+																		"$item": "downloadLabel"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-picture-file",
+															"tag": "div",
+															"when": {
+																"$item": "image"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-download",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "downloadLabel"
+																	},
+																	"unless": {
+																		"$item": "downloadLink"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
 								}
 							]
 						},
 						{
 							"kind": "text",
-							"id": "area",
-							"tag": "span",
+							"id": "note",
+							"tag": "p",
 							"text": {
-								"$item": "area"
-							},
-							"when": {
-								"$item": "area"
+								"$prop": "note"
 							}
 						}
 					]
-				},
-				{
-					"kind": "text",
-					"id": "note",
-					"tag": "p",
-					"text": {
-						"$prop": "note"
-					}
 				}
 			]
 		}
@@ -636,5 +881,9 @@
 				"items.downloadLink"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "1c9f9cbb34e48adfcaba0d6027a636a1ebf041c380a68802cd2816ba55387df0",
+		"refused": "names each downloaded drawing after its home and plan, so no two share a file name, which a design of your own can’t work out."
 	}
 }

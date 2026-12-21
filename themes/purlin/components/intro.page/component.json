@@ -223,18 +223,81 @@
 											"tag": "li",
 											"children": [
 												{
-													"kind": "link",
+													"kind": "element",
 													"id": "choiceName",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "label"
-													},
-													"appearance": "plain",
-													"when": {
-														"$item": "label"
-													}
+													"tag": "span",
+													"children": [
+														{
+															"kind": "element",
+															"id": "choiceNamed",
+															"tag": "span",
+															"when": {
+																"$item": "label"
+															},
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "choiceNameLink",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "label"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$item": "link"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "choiceNameText",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	},
+																	"unless": {
+																		"$item": "link"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "choiceNoteNamed",
+															"tag": "span",
+															"unless": {
+																"$item": "label"
+															},
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "choiceNoteLink",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "note"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$item": "link"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "choiceNoteText",
+																	"tag": "span",
+																	"text": {
+																		"$item": "note"
+																	},
+																	"unless": {
+																		"$item": "link"
+																	}
+																}
+															]
+														}
+													]
 												},
 												{
 													"kind": "text",
@@ -242,6 +305,9 @@
 													"tag": "span",
 													"text": {
 														"$item": "note"
+													},
+													"when": {
+														"$item": "label"
 													}
 												}
 											]
@@ -806,5 +872,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "0e363ae05b3ed92831d00c90d43d72de7b1f434dd6f937a6e6c3405c0e152f17",
+		"refused": "writes a trail of links from where its page sits in the site and keeps it right when pages move, which a design of your own can’t do."
 	}
 }

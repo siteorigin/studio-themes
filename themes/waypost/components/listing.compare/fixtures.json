@@ -352,6 +352,10 @@
 			"eyebrow": "",
 			"heading": "",
 			"lead": "",
+			"note": "",
+			"factLabel1": "Bedrooms",
+			"factLabel2": "Floor area",
+			"factLabel3": "Outside",
 			"items": [
 				{
 					"id": "item-1",
@@ -378,8 +382,7 @@
 						"alt": ""
 					}
 				}
-			],
-			"note": ""
+			]
 		}
 	},
 	"empty": {
@@ -2433,6 +2436,10 @@
 		"props": {
 			"heading": "Availability by room",
 			"lead": "",
+			"pictures": "none",
+			"factLabel1": "Bedrooms",
+			"factLabel2": "Floor area",
+			"factLabel3": "Outside",
 			"items": [
 				{
 					"id": "auto",
@@ -2464,8 +2471,7 @@
 					"status": "Available",
 					"statusKind": "stage"
 				}
-			],
-			"pictures": "none"
+			]
 		}
 	},
 	"no-title": {
@@ -3375,6 +3381,134 @@
 					"var:titleShare": 3
 				}
 			}
+		}
+	},
+	"own-labels": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Four homes beside the water",
+			"lead": "",
+			"imageLabel": "Illustrative rendering",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:sr-unit-a",
+						"alt": ""
+					},
+					"title": "Quay One",
+					"kicker": "One bedroom",
+					"summary": "Illustrative rendering. Layouts and finishes may change before completion.",
+					"fact1": "1",
+					"fact2": "54 m²",
+					"fact3": "Balcony",
+					"price": "From £325,000",
+					"priceNote": "Illustrative, subject to contract",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/u/0"
+					},
+					"statusKind": "open",
+					"plan": {
+						"assetId": "@media:sr-plan-a",
+						"alt": ""
+					},
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Size",
+					"factLabel3": "Outside"
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"title": "Quay Two",
+					"kicker": "Two bedrooms",
+					"summary": "Illustrative rendering. Layouts and finishes may change before completion.",
+					"fact1": "2",
+					"fact2": "78 m²",
+					"fact3": "Balcony",
+					"price": "From £435,000",
+					"priceNote": "Illustrative, subject to contract",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/u/1"
+					},
+					"statusKind": "open",
+					"plan": {
+						"assetId": "@media:sr-plan-b",
+						"alt": ""
+					},
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Floor area",
+					"factLabel3": "Garden"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:sr-unit-c",
+						"alt": ""
+					},
+					"title": "Terrace Three",
+					"kicker": "Three-bedroom townhouse",
+					"summary": "Illustrative rendering. Layouts and finishes may change before completion.",
+					"fact1": "3",
+					"fact2": "124 m²",
+					"fact3": "Garden terrace",
+					"price": "From £690,000",
+					"priceNote": "Illustrative, subject to contract",
+					"status": "Under offer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/u/2"
+					},
+					"statusKind": "pending",
+					"plan": {
+						"assetId": "@media:sr-plan-c",
+						"alt": ""
+					},
+					"factLabel1": "Sleeps",
+					"factLabel2": "Size",
+					"factLabel3": ""
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:sr-unit-d",
+						"alt": ""
+					},
+					"title": "Roof Four",
+					"kicker": "Penthouse",
+					"summary": "Illustrative rendering. Layouts and finishes may change before completion.",
+					"fact1": "3",
+					"fact2": "146 m²",
+					"fact3": "Roof terrace",
+					"price": "On application",
+					"priceNote": "Illustrative, subject to contract",
+					"status": "Reserved",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/u/3"
+					},
+					"statusKind": "pending",
+					"plan": {
+						"assetId": null,
+						"alt": ""
+					},
+					"factLabel1": "Bedrooms",
+					"factLabel2": "Size",
+					"factLabel3": "Outside"
+				}
+			],
+			"factLabel1": "",
+			"factLabel2": "",
+			"factLabel3": "",
+			"planLabel": "Illustrative plan",
+			"note": "These plans are illustrative and may change.",
+			"factLabel4": ""
 		}
 	}
 }

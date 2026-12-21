@@ -2,6 +2,7 @@
 	/**
 	 * Compare a few listings from the register. The same fields that fill the picture
 	 * cards fill these columns. A fact keeps its line even when a neighbour has no value.
+	 * Each listing brings the labels for its own facts; one written on the section stands over them all.
 	 * Put plans at the foot, so a missing drawing never pushes the facts out of step.
 	 */
 	import { onMount } from 'svelte';
@@ -19,9 +20,9 @@
 		headingLevel = 'h2',
 		lead = 'See how the bedrooms, floor area and outside space differ from one home to the next.',
 		items,
-		factLabel1 = 'Bedrooms',
-		factLabel2 = 'Floor area',
-		factLabel3 = 'Outside',
+		factLabel1 = '',
+		factLabel2 = '',
+		factLabel3 = '',
 		factLabel4 = '',
 		chooseLabel = 'Choose homes to compare',
 		enableShortlist = true,
@@ -68,12 +69,20 @@
 		});
 	}
 
-	// Only include a line when it has both a heading and at least one value.
-	const facts = $derived(
-		[factLabel1, factLabel2, factLabel3, factLabel4]
-			.map((label, i) => ({ label, key: `fact${i + 1}`, field: `factLabel${i + 1}` }))
-			.filter(({ key, label }) => has(label) && visible.some((item) => has(item[key])))
+	// A line is kept for every listing once any of them shows a fact there, so each fact reads across the sheet.
+	const lines = $derived(
+		[
+			['fact1', 'factLabel1', factLabel1],
+			['fact2', 'factLabel2', factLabel2],
+			['fact3', 'factLabel3', factLabel3],
+			['fact4', 'factLabel4', factLabel4]
+		].filter(([key, field, label]) => visible.some((item) => has(item[key]) && (has(label) || has(item[field]))))
 	);
+	// One listing's facts, each under the section's label or else its own, never one a neighbour gives.
+	const factsOf = (item) =>
+		lines
+			.map(([key, field, label], i) => ({ key, field, own: !has(label), label: has(label) ? label : item[field], line: i + 1 }))
+			.filter((fact) => has(fact.label) && has(item[fact.key]));
 	const picture = (item) => pictures === 'plans' ? item.plan : pictures === 'photos' ? item.image : null;
 	const illustrated = $derived(visible.length > 1 && visible.some((item) => has(picture(item))));
 	const caption = $derived(pictures === 'plans' ? planLabel : imageLabel);
@@ -135,12 +144,13 @@
 			{#if listings.length}
 				<ul role="list"
 					class={['register__list', `register__list--${columns}`, illustrated && 'register__list--illustrated', so_o?.list]}
-					style:--register-rows={facts.length}
+					style:--register-rows={lines.length}
 				>
 					{#each items ?? [] as item (item.id)}
 						{#if has(item.title)}
 							{@const shown = visible.includes(item)}
 							{@const image = picture(item)}
+							{@const facts = factsOf(item)}
 							<li class={['register__entry', !shown && 'so-choice-off', so_o?.entry, so_oi?.[item.id]?.entry]}>
 								<div class={['register__about', so_o?.about, so_oi?.[item.id]?.about]}>
 									{#if has(item.kicker)}<p class={['register__kicker', so_o?.kicker, so_oi?.[item.id]?.kicker]} data-so-text={so_text?.('items.kicker', item.id)}>{item.kicker}</p>{/if}
@@ -158,15 +168,13 @@
 										<p class={['register__summary', so_o?.summary, so_oi?.[item.id]?.summary]} data-so-text={so_text?.('items.summary', item.id)}>{item.summary}</p>
 									{/if}
 								</div>
-								{#if facts.some(({ key }) => has(item[key]))}
+								{#if facts.length}
 									<dl class={['register__facts', so_o?.facts, so_oi?.[item.id]?.facts]}>
-										{#each facts as fact, i (fact.key)}
-											{#if has(item[fact.key])}
-												<div class={['register__fact', so_o?.fact]} style:--register-line={i + 1}>
-													<dt class={['register__label', so_o?.label]} data-so-text={so_text?.(fact.field)}>{fact.label}</dt>
-													<dd class={['register__value', so_o?.value]}><bdi data-so-text={so_text?.(`items.${fact.key}`, item.id)}>{item[fact.key]}</bdi></dd>
-												</div>
-											{/if}
+										{#each facts as fact (fact.key)}
+											<div class={['register__fact', so_o?.fact]} style:--register-line={fact.line}>
+												<dt class={['register__label', so_o?.label]} data-so-text={fact.own ? so_text?.(`items.${fact.field}`, item.id) : so_text?.(fact.field)}>{fact.label}</dt>
+												<dd class={['register__value', so_o?.value]}><bdi data-so-text={so_text?.(`items.${fact.key}`, item.id)}>{item[fact.key]}</bdi></dd>
+											</div>
 										{/each}
 									</dl>
 								{/if}

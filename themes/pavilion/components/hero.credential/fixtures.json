@@ -978,5 +978,19 @@
 			],
 			"speakerSlug": "elena"
 		}
+	},
+	"way-back-only": {
+		"props": {
+			"backLabel": "All speakers",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/speakers"
+			},
+			"heading": "",
+			"role": "",
+			"organisation": "",
+			"talks": [],
+			"label": "Speaker"
+		}
 	}
 }

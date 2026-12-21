@@ -240,148 +240,104 @@
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									},
-									"when": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									},
-									"when": {
-										"$prop": "lead"
-									}
-								},
-								{
 									"kind": "element",
-									"id": "actions",
+									"id": "copyLayout",
 									"tag": "div",
 									"children": [
 										{
-											"kind": "link",
-											"id": "primary",
-											"link": {
-												"$prop": "primaryLink"
-											},
-											"label": {
-												"$prop": "primaryLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "primaryLabel"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "secondary",
-											"link": {
-												"$prop": "secondaryLink"
-											},
-											"label": {
-												"$prop": "secondaryLabel"
-											},
-											"appearance": "secondary",
-											"when": {
-												"$prop": "secondaryLabel"
-											}
-										}
-									]
-								},
-								{
-									"kind": "text",
-									"id": "note",
-									"tag": "p",
-									"text": {
-										"$prop": "note"
-									},
-									"when": {
-										"$prop": "note"
-									}
-								},
-								{
-									"kind": "element",
-									"id": "contact",
-									"tag": "ul",
-									"children": [
-										{
 											"kind": "element",
-											"id": "md-phone",
-											"tag": "li",
+											"id": "titleColumn",
+											"tag": "div",
 											"children": [
 												{
 													"kind": "text",
-													"id": "phoneLabel",
-													"tag": "span",
+													"id": "eyebrow",
+													"tag": "p",
 													"text": {
-														"$prop": "phoneLabel"
+														"$prop": "eyebrow"
 													},
 													"when": {
-														"$prop": "phoneLabel"
+														"$prop": "eyebrow"
 													}
 												},
 												{
 													"kind": "text",
-													"id": "phone",
-													"tag": "span",
+													"id": "heading",
+													"tag": {
+														"$prop": "headingLevel"
+													},
 													"text": {
-														"$prop": "phone"
+														"$prop": "heading"
+													},
+													"when": {
+														"$prop": "heading"
 													}
 												}
-											],
-											"when": {
-												"$prop": "phone"
-											}
+											]
 										},
 										{
 											"kind": "element",
-											"id": "md-email",
-											"tag": "li",
+											"id": "requestColumn",
+											"tag": "div",
 											"children": [
 												{
 													"kind": "text",
-													"id": "emailLabel",
-													"tag": "span",
+													"id": "lead",
+													"tag": "p",
 													"text": {
-														"$prop": "emailLabel"
+														"$prop": "lead"
 													},
 													"when": {
-														"$prop": "emailLabel"
+														"$prop": "lead"
 													}
 												},
 												{
+													"kind": "element",
+													"id": "actions",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "link",
+															"id": "primary",
+															"link": {
+																"$prop": "primaryLink"
+															},
+															"label": {
+																"$prop": "primaryLabel"
+															},
+															"appearance": "primary",
+															"when": {
+																"$prop": "primaryLabel"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "secondary",
+															"link": {
+																"$prop": "secondaryLink"
+															},
+															"label": {
+																"$prop": "secondaryLabel"
+															},
+															"appearance": "secondary",
+															"when": {
+																"$prop": "secondaryLabel"
+															}
+														}
+													]
+												},
+												{
 													"kind": "text",
-													"id": "email",
-													"tag": "span",
+													"id": "note",
+													"tag": "p",
 													"text": {
-														"$prop": "email"
+														"$prop": "note"
+													},
+													"when": {
+														"$prop": "note"
 													}
 												}
-											],
-											"when": {
-												"$prop": "email"
-											}
+											]
 										}
 									]
 								}
@@ -389,23 +345,29 @@
 						},
 						{
 							"kind": "element",
-							"id": "aside",
-							"tag": "div",
+							"id": "details",
+							"tag": "dl",
 							"children": [
 								{
-									"kind": "element",
-									"id": "details",
-									"tag": "dl",
+									"kind": "repeat",
+									"id": "md-details",
+									"list": "details",
 									"children": [
 										{
-											"kind": "repeat",
-											"id": "md-details",
-											"list": "details",
+											"kind": "element",
+											"id": "detail",
+											"tag": "div",
+											"when": {
+												"$item": "label"
+											},
 											"children": [
 												{
 													"kind": "element",
-													"id": "detail",
+													"id": "md-detail-pair",
 													"tag": "div",
+													"when": {
+														"$item": "value"
+													},
 													"children": [
 														{
 															"kind": "text",
@@ -416,33 +378,105 @@
 															}
 														},
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "value",
 															"tag": "dd",
-															"text": {
-																"$item": "value"
-															},
-															"unless": {
-																"$item": "link"
-															}
-														},
-														{
-															"kind": "link",
-															"id": "factLink",
-															"label": {
-																"$item": "value"
-															},
-															"link": {
-																"$item": "link"
-															},
-															"appearance": "plain",
-															"when": {
-																"$item": "link"
-															}
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-value",
+																	"tag": "span",
+																	"text": {
+																		"$item": "value"
+																	},
+																	"unless": {
+																		"$item": "link"
+																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "md-value-link",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "value"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$item": "link"
+																	}
+																}
+															]
 														}
 													]
 												}
 											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "contact",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-phone",
+									"tag": "li",
+									"when": {
+										"$prop": "phone"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-phone-label",
+											"tag": "span",
+											"text": {
+												"$prop": "phoneLabel"
+											},
+											"when": {
+												"$prop": "phoneLabel"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-phone-number",
+											"tag": "span",
+											"text": {
+												"$prop": "phone"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "md-email",
+									"tag": "li",
+									"when": {
+										"$prop": "email"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-email-label",
+											"tag": "span",
+											"text": {
+												"$prop": "emailLabel"
+											},
+											"when": {
+												"$prop": "emailLabel"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-email-address",
+											"tag": "span",
+											"text": {
+												"$prop": "email"
+											}
 										}
 									]
 								}
@@ -771,5 +805,9 @@
 				"email"
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "7c1198a0d29883931ba10bbd0db0500eaf15c0df8f197265ab9d3fe394998773",
+		"refused": "carries what the visitor is asking about into the enquiry form, which a design of your own can’t reproduce."
 	}
 }

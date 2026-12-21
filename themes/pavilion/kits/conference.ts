@@ -125,9 +125,9 @@ function connectSpeakers(b: ContentBuilder, id: string): string {
 }
 
 /**
- * Both days at a glance: the sessions in time order, read from the sessions collection. The day and the time are both
- * the session's start, which the schedule splits into the day's heading and the time of day, so a session moved to
- * another day or hour moves here too. Each has its length, track, speakers and room, its title the link to its page.
+ * Both days at a glance: the sessions in time order, read from the sessions collection. Each one's
+ * start is its day, which the schedule splits into the day's heading and the time of day, so a session moved to another
+ * day or hour moves here too. Each has its length, track, speakers and room, its title the link to its page.
  */
 function connectSessions(b: ContentBuilder, id: string): string {
   return connectLists(b, id, {
@@ -135,7 +135,6 @@ function connectSessions(b: ContentBuilder, id: string): string {
       query: { collectionId: 'sessions', sort: [{ field: 'field.start', direction: 'asc' }], limit: 24 },
       fields: {
         day: 'field.start',
-        time: 'field.start',
         length: 'field.duration',
         label: 'categories',
         title: 'title',

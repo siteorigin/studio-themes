@@ -545,7 +545,11 @@
 										"field": "actionLabel"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "planOne",
+								"field": "name"
+							}
 						},
 						{
 							"kind": "element",
@@ -569,7 +573,11 @@
 										"field": "actionLabel"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "planTwo",
+								"field": "name"
+							}
 						},
 						{
 							"kind": "element",
@@ -801,5 +809,9 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "14c57941ab104b2fa67938e430e51b8d1b3630da2871828e014d91ffe2cd6d0b",
+		"refused": "draws its table from the packages that have a name, with a column for each and its answer in every row, which a design of your own can’t build."
+	}
 }

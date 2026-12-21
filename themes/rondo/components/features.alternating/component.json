@@ -355,7 +355,7 @@
 														},
 														{
 															"kind": "link",
-															"id": "md-link",
+															"id": "rowAction",
 															"link": {
 																"$item": "link"
 															},
@@ -643,5 +643,9 @@
 	},
 	"clippedPictures": [
 		"rowImage"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "c6683be764e6723d69ce008dee0ec1de388bd6b55f72f5e0759319ffe16b7900",
+		"refused": "changes sides from one row to the next and can give every third picture a tall frame, which a design of your own can’t work out."
+	}
 }

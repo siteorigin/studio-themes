@@ -2573,5 +2573,76 @@
 				"target": ""
 			}
 		}
+	},
+	"dates-in-day-alone": {
+		"variants": {
+			"layout": "days"
+		},
+		"props": {
+			"heading": "Both days at a glance",
+			"lead": "All times are Central European Time.",
+			"items": [
+				{
+					"id": "1",
+					"day": "March 18, 2027 at 9:30 AM",
+					"time": "",
+					"length": "45 minutes",
+					"label": "Community practice",
+					"title": "Opening keynote: building places people share",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s1"
+					},
+					"people": "Imani Adeyemi",
+					"place": "Main hall",
+					"details": ""
+				},
+				{
+					"id": "2",
+					"day": "March 18, 2027 at 11:15 AM",
+					"time": "",
+					"length": "60 minutes",
+					"label": "Community practice",
+					"title": "Running a neighbourhood forum people come back to",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s2"
+					},
+					"people": "Tomas Brandt",
+					"place": "Lecture room",
+					"details": ""
+				},
+				{
+					"id": "3",
+					"day": "March 18, 2027 at 2:00 PM",
+					"time": "",
+					"length": "60 minutes",
+					"label": "Shared spaces",
+					"title": "Designing a public room that works for everyone",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s3"
+					},
+					"people": "Priya Raman",
+					"place": "Main hall",
+					"details": ""
+				},
+				{
+					"id": "4",
+					"day": "March 19, 2027 at 9:45 AM",
+					"time": "",
+					"length": "60 minutes",
+					"label": "Shared spaces",
+					"title": "Keeping a community venue accessible and affordable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s4"
+					},
+					"people": "Elena Voss",
+					"place": "Lecture room",
+					"details": ""
+				}
+			]
+		}
 	}
 }

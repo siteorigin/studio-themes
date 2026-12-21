@@ -248,63 +248,70 @@
 			"tag": "section",
 			"children": [
 				{
+					"kind": "link",
+					"id": "back",
+					"link": {
+						"$prop": "backLink"
+					},
+					"label": {
+						"$prop": "backLabel"
+					},
+					"appearance": "plain",
+					"when": {
+						"$prop": "backLabel"
+					}
+				},
+				{
 					"kind": "element",
 					"id": "container",
 					"tag": "div",
 					"children": [
-						{
-							"kind": "link",
-							"id": "back",
-							"link": {
-								"$prop": "backLink"
-							},
-							"label": {
-								"$prop": "backLabel"
-							},
-							"appearance": "plain",
-							"when": {
-								"$prop": "backLabel"
-							}
-						},
 						{
 							"kind": "element",
 							"id": "card",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "role",
-									"tag": "p",
-									"text": {
-										"$prop": "role"
-									},
-									"when": {
-										"$prop": "role"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "organisation",
-									"tag": "p",
-									"text": {
-										"$prop": "organisation"
-									},
-									"when": {
-										"$prop": "organisation"
-									}
+									"kind": "element",
+									"id": "person",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "role",
+											"tag": "p",
+											"text": {
+												"$prop": "role"
+											},
+											"when": {
+												"$prop": "role"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "organisation",
+											"tag": "p",
+											"text": {
+												"$prop": "organisation"
+											},
+											"when": {
+												"$prop": "organisation"
+											}
+										}
+									]
 								},
 								{
 									"kind": "element",
@@ -315,19 +322,43 @@
 									},
 									"children": [
 										{
-											"kind": "text",
+											"kind": "element",
 											"id": "talksLabel",
-											"tag": "h2",
-											"text": {
-												"$prop": "talksLabel"
-											},
+											"tag": "div",
 											"when": {
 												"$prop": "talksLabel"
-											}
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-talksLabel",
+													"tag": "h2",
+													"text": {
+														"$prop": "talksLabel"
+													},
+													"when": {
+														"$prop": "heading"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "md-talksLabel-untitled",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$prop": "talksLabel"
+													},
+													"unless": {
+														"$prop": "heading"
+													}
+												}
+											]
 										},
 										{
 											"kind": "element",
-											"id": "md-list",
+											"id": "talkList",
 											"tag": "ul",
 											"children": [
 												{
@@ -341,40 +372,65 @@
 															"tag": "li",
 															"children": [
 																{
-																	"kind": "link",
+																	"kind": "element",
 																	"id": "talkTitle",
-																	"link": {
-																		"$item": "link"
-																	},
-																	"label": {
-																		"$item": "title"
-																	},
-																	"appearance": "plain",
-																	"when": {
-																		"$item": "title"
-																	}
+																	"tag": "p",
+																	"children": [
+																		{
+																			"kind": "link",
+																			"id": "md-talk-link",
+																			"link": {
+																				"$item": "link"
+																			},
+																			"label": {
+																				"$item": "title"
+																			},
+																			"appearance": "plain",
+																			"when": {
+																				"$item": "link"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-talk-title",
+																			"tag": "span",
+																			"text": {
+																				"$item": "title"
+																			},
+																			"unless": {
+																				"$item": "link"
+																			}
+																		}
+																	]
 																},
 																{
-																	"kind": "text",
+																	"kind": "element",
 																	"id": "talkWhen",
-																	"tag": "p",
-																	"text": {
-																		"$item": "when"
-																	},
-																	"when": {
-																		"$item": "when"
-																	}
-																},
-																{
-																	"kind": "text",
-																	"id": "md-room",
-																	"tag": "p",
-																	"text": {
-																		"$item": "room"
-																	},
-																	"when": {
-																		"$item": "room"
-																	}
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-when",
+																			"tag": "p",
+																			"text": {
+																				"$item": "when"
+																			},
+																			"when": {
+																				"$item": "when"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-room",
+																			"tag": "p",
+																			"text": {
+																				"$item": "room"
+																			},
+																			"when": {
+																				"$item": "room"
+																			}
+																		}
+																	]
 																}
 															],
 															"when": {
@@ -611,5 +667,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "5ec2799ab818afc44831750e0b93926927d81ce741eedc846701587852ec70a2",
+		"refused": "finds the sessions that name its speaker, which a design of your own can’t work out."
+	}
 }

@@ -352,21 +352,172 @@
 											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "name",
-													"tag": "h3",
-													"text": {
+													"tag": "div",
+													"when": {
 														"$item": "name"
 													},
-													"itemHeading": true
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-name",
+															"tag": "h3",
+															"text": {
+																"$item": "name"
+															},
+															"when": {
+																"$prop": "heading"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "md-name-untitled",
+															"tag": {
+																"$prop": "headingLevel"
+															},
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$prop": "heading"
+															}
+														}
+													]
 												},
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "badge",
-													"tag": "span",
-													"text": {
-														"$item": "badge"
-													}
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-badge-1",
+															"tag": "span",
+															"text": {
+																"$item": "badge"
+															},
+															"when": {
+																"$item": "name"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-badge-2-only",
+															"tag": "div",
+															"unless": {
+																"$item": "name"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-badge-2",
+																	"tag": "span",
+																	"text": {
+																		"$item": "badge"
+																	},
+																	"when": {
+																		"$item": "price"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-badge-3-only",
+																	"tag": "div",
+																	"unless": {
+																		"$item": "price"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-badge-3",
+																			"tag": "span",
+																			"text": {
+																				"$item": "badge"
+																			},
+																			"when": {
+																				"$item": "priceNote"
+																			}
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-badge-4-only",
+																			"tag": "div",
+																			"unless": {
+																				"$item": "priceNote"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-badge-4",
+																					"tag": "span",
+																					"text": {
+																						"$item": "badge"
+																					},
+																					"when": {
+																						"$item": "description"
+																					}
+																				},
+																				{
+																					"kind": "element",
+																					"id": "md-badge-5-only",
+																					"tag": "div",
+																					"unless": {
+																						"$item": "description"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-badge-5",
+																							"tag": "span",
+																							"text": {
+																								"$item": "badge"
+																							},
+																							"when": {
+																								"$item": "features"
+																							}
+																						},
+																						{
+																							"kind": "element",
+																							"id": "md-badge-6-only",
+																							"tag": "div",
+																							"unless": {
+																								"$item": "features"
+																							},
+																							"children": [
+																								{
+																									"kind": "element",
+																									"id": "md-badge-6-action",
+																									"tag": "div",
+																									"when": {
+																										"$item": "actionLabel"
+																									},
+																									"children": [
+																										{
+																											"kind": "text",
+																											"id": "md-badge-6",
+																											"tag": "span",
+																											"text": {
+																												"$item": "badge"
+																											},
+																											"when": {
+																												"$item": "actionLink"
+																											}
+																										}
+																									]
+																								}
+																							]
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
 												},
 												{
 													"kind": "text",
@@ -387,6 +538,9 @@
 															"tag": "span",
 															"text": {
 																"$item": "pricePrefix"
+															},
+															"when": {
+																"$item": "price"
 															}
 														},
 														{
@@ -403,6 +557,9 @@
 															"tag": "span",
 															"text": {
 																"$item": "period"
+															},
+															"when": {
+																"$item": "price"
 															}
 														},
 														{
@@ -455,7 +612,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "plans"
+			}
 		}
 	},
 	"parts": {
@@ -650,5 +810,8 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "53df076ad7e25f564c2b8c52c1a67483f189ffef06b54d76e1a4ee2a088818aa"
 	}
 }

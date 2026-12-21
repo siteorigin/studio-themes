@@ -54,3 +54,29 @@ The job being done, or the thing it is done to: hands, tools, parts, materials, 
 ## Content rules
 
 No invented testimonials, ratings, awards, licences, certifications, insurance, years in business, customer counts, response times, urgent-service claims or prices presented as real. Fictional business names, places and (555-style) phone numbers only. Forms say plainly when they are not connected; a request is never called a booking.
+
+## What an owner can change
+
+Read across all 72 components and the eight kits (#298). An owner can rename, reorder, unlink or remove a service, an area, a photograph or a price, and the page and its Markdown copy (`.md` pages and `llms-full.txt`) say the same afterwards. `tests/purlin-owner-edits.test.ts` makes one such edit on every kit.
+
+- **A name stays when its link goes.** The rows of `hero.split` and `intro.page`, a feature's title, an area, a contact method and the number in `contact.callout` all show as plain words until they have somewhere to go.
+- **A page taken off the site stops the export** while a service still links to it. Studio names the service. Clear its link or remove the row.
+- **An exception goes beside the choice it affects**, in the detail under a service (`hero.split`, `intro.page`), an area's note (`contact.areas`) or a choice's note (`content.routes`), which sits under that choice's action.
+- **A comparison needs both sides.** `media.before-after` works with two photographs, one (the other side's label and description are left out), or none and two descriptions. With no photograph and one description it shows nothing.
+
+Worth telling an owner at handover:
+
+- Fieldline's four season strips and Westside's marks under the car belong to the row's position. Reorder the services and the picture under each one changes with it: choose the photograph to suit.
+- With more than six services an opening whose rows are drawn into the picture becomes a plain list under it: Pipe to each service, Fuse board, Car on the lift, Car from below, the columns, Cables behind the plaster and Survey marks. The other openings keep their layout.
+- On a phone some drawings leave out the detail under a name: `hero.split` in Services in pictures, Services beside the copy and Car on the lift, and on the first three rows of Car from below (Westside), and `intro.page` in Choices beside with four or more choices. Put a charge or a condition for one of those in the lead or on the service's own page.
+- A town, the hours and the phone number are written in several sections. Changing them in Site details leaves the kit's own words where a section names them: search the site for the old ones.
+
+## Make it my own
+
+What each section declares (`rebuildReview`), read against the pinned Studio's `docs/themes.md`. `tests/rebuild-review.test.ts` lists them.
+
+- **Offered, 21:** the centered and screenshot openings, `features.grid`, `features.bento`, `features.alternating`, `content.media`, `content.text`, `content.steps`, `content.scope`, `stats.row`, `testimonials.grid`, `pricing.plans`, the gallery, carousel, map and embed, `cta.banner`, `contact.callout` and the three layouts.
+- **Kept in code, 21**, each with its reason in `component.json`. A rebuilt `hero.split` or `intro.page` would lose the fallback from the drawing to a list, or the breadcrumb trail. The others work something out from the list (calendar days, day headings, a table's columns, initials, which tab has something to open) or give a visitor something to operate (the area lookup, the estimate, the tick list, the comparison slider).
+- **Never offered by Studio, 30:** the header and footer, forms, shop sections, blocks, players and lists of pages or posts.
+
+Studio reads a declaration only from a signed release, so the offers start with Purlin's next version. A change here to a reviewed section's Svelte or contract ends its review; what an owner writes in a placement does not.

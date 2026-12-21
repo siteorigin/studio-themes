@@ -157,86 +157,145 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "words",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
+							"kind": "element",
+							"id": "words",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "primaryLink"
+											},
+											"label": {
+												"$prop": "primaryLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "primaryLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "secondaryAction",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "secondaryLabel"
+											}
+										}
+									]
+								}
+							]
 						},
 						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
-						}
-					]
-				},
-				{
-					"kind": "text",
-					"id": "caption",
-					"tag": "p",
-					"text": {
-						"$prop": "caption"
-					},
-					"when": {
-						"$prop": "caption"
-					}
-				},
-				{
-					"kind": "element",
-					"id": "home",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "text",
-							"id": "drawingName",
-							"tag": "p",
-							"text": {
-								"$prop": "drawingName"
-							},
-							"when": {
-								"$prop": "drawingName"
-							}
+							"kind": "element",
+							"id": "view",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "p",
+									"text": {
+										"$prop": "caption"
+									},
+									"when": {
+										"$prop": "image"
+									}
+								}
+							]
 						},
 						{
-							"kind": "text",
-							"id": "drawingText",
-							"tag": "p",
-							"text": {
-								"$prop": "drawingText"
-							},
+							"kind": "element",
+							"id": "home",
+							"tag": "div",
 							"when": {
-								"$prop": "drawingText"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "drawingLink",
-							"link": {
-								"$prop": "drawingLink"
+								"$prop": "drawing"
 							},
-							"label": {
-								"$prop": "drawingLinkLabel"
-							},
-							"appearance": "text",
-							"when": {
-								"$prop": "drawingLinkLabel"
-							}
+							"children": [
+								{
+									"kind": "element",
+									"id": "label",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "drawingName",
+											"tag": "p",
+											"text": {
+												"$prop": "drawingName"
+											},
+											"when": {
+												"$prop": "drawingName"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "drawingText",
+											"tag": "p",
+											"text": {
+												"$prop": "drawingText"
+											},
+											"when": {
+												"$prop": "drawingText"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "drawingLink",
+											"link": {
+												"$prop": "drawingLink"
+											},
+											"label": {
+												"$prop": "drawingLinkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "drawingLinkLabel"
+											}
+										}
+									]
+								}
+							]
 						}
 					]
 				}
@@ -483,5 +542,9 @@
 	},
 	"clippedPictures": [
 		"picture"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "dcfa32672af3c9f1e0093546ed375cb2ffc0857950cc9c33cbd0d73dad37507c",
+		"refused": "moves long picture captions onto a separate line above the building, which a design of your own can’t decide from their length."
+	}
 }

@@ -5,7 +5,7 @@
  * field, so a project with no outcome or no gallery, or a service with no picture, is still a complete page. They are
  * laid on the site's twelve columns and step: each block starts further in, or further out, than the one before it.
  *
- * A project's custom fields (declared by the kit): clientLabel, sector, year, brief, approach, mark, made, outcome, detail, detailCaption, process, processCaption, gallery.
+ * A project's custom fields (declared by the kit): clientLabel, sector, year, credits, brief, approach, mark, wholeMark, made, outcome, detail, detailCaption, process, processCaption, gallery.
  * A service's: scope, deliverables, bestFor, timescale, sampleHeading, sampleText, sampleImage, sampleCredit.
  *
  * A service has an example when it has the example's headline or its picture, on its own page and on the index alike; the
@@ -14,7 +14,7 @@
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import type { StyleProps } from '@shared/types';
+import type { ResponsiveStyles, StyleProps } from '@shared/types';
 import { ROW_LINK, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowTitle } from './parts';
 
 /** The page's twelve columns, which collapse to one on a phone. */
@@ -37,6 +37,21 @@ function band(b: ContentBuilder, id: string, name: string, children: string[], o
   return b.el(id, (opts.tag ?? 'div') as 'div', { name, ...(opts.when ? { when: opts.when } : {}), ...(opts.unless ? { unless: opts.unless } : {}), collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), ...opts.outer } } }, [inner]);
 }
 
+/** The ground a mark stands on where its project asks for the whole of it. */
+const WHOLE = { objectFit: 'contain', background: tok('color.surface-alt'), paddingInline: '8%' } as const;
+/**
+ * A client's mark, in one square: cropped to fill it, or whole on a quiet ground where the project says so
+ * (`field.wholeMark`). One of the two is drawn.
+ */
+const eitherMark = (b: ContentBuilder, id: string, name: string, from: '$entry' | '$item', styles: ResponsiveStyles): string[] => {
+  const ref = (field: string) => ({ [from]: field }) as { $entry: string };
+  const whole = ref('field.wholeMark');
+  return [
+    b.image(id, ref('field.mark'), { name, unless: whole, styles: { ...styles, base: { ...styles.base, objectFit: 'cover' } } }),
+    b.image(`${id}-whole`, ref('field.mark'), { name: `${name} (whole)`, when: whole, styles: { ...styles, base: { ...styles.base, ...WHOLE } } })
+  ];
+};
+
 export const CASE_LAYOUT = collectionLayout(
   {
     id: 'branding-agency-case',
@@ -52,7 +67,7 @@ export const CASE_LAYOUT = collectionLayout(
     // The largest is the mark on the thing it was made for, where there is a picture of it.
     const LEAD = { layout: 'stack', gap: tok('space.sm'), paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter'), minWidth: '0' };
     const step = (id: string, name: string) =>
-      b.image(`mark-${id}`, { $entry: 'field.mark' }, { name, styles: { base: { gridArea: id, alignSelf: 'end', width: 'fill', aspectRatio: '1 / 1', objectFit: 'cover' }, phone: { gridArea: id } } });
+      eitherMark(b, `mark-${id}`, name, '$entry', { base: { gridArea: id, alignSelf: 'end', width: 'fill', aspectRatio: '1 / 1' }, phone: { gridArea: id } });
     const square = { width: 'fill', aspectRatio: '1 / 1', objectFit: 'cover' };
     const marks = b.el(
       'marks',
@@ -71,11 +86,11 @@ export const CASE_LAYOUT = collectionLayout(
           b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.h1'), fontSize: 'clamp(2.6rem, 0.6rem + 4.2vw, 5.25rem)', overflowWrap: 'break-word' } } }),
           b.text('marks-approach', 'p', { $entry: 'field.approach' }, { name: 'The idea', when: { $entry: 'field.approach' }, styles: { base: { textStyle: tok('text.h3'), maxWidth: '22em' } } })
         ]),
-        step('small', 'The mark, small'),
-        step('middle', 'The mark, larger'),
+        ...step('small', 'The mark, small'),
+        ...step('middle', 'The mark, larger'),
         b.el('mark-large', 'div', { name: 'The mark, largest', styles: { base: { gridArea: 'large', alignSelf: 'end' }, phone: { gridArea: 'large' } } }, [
           b.el('mark-made', 'div', { name: 'On its surface', when: { $entry: 'field.made' } }, [b.image('mark-made-image', { $entry: 'field.made' }, { name: 'The mark on its surface', styles: square })]),
-          b.el('mark-flat', 'div', { name: 'As drawn', unless: { $entry: 'field.made' } }, [b.image('mark-flat-image', { $entry: 'field.mark' }, { name: 'The mark, largest', styles: square })])
+          b.el('mark-flat', 'div', { name: 'As drawn', unless: { $entry: 'field.made' } }, eitherMark(b, 'mark-flat-image', 'The mark, largest', '$entry', { base: { width: 'fill', aspectRatio: '1 / 1' } }))
         ])
       ]
     );
@@ -102,6 +117,10 @@ export const CASE_LAYOUT = collectionLayout(
             b.text('client-label', 'p', { $entry: 'field.clientLabel' }, { name: 'Client', when: { $entry: 'field.clientLabel' } }),
             b.text('client-sector', 'p', { $entry: 'field.sector' }, { name: 'Sector', when: { $entry: 'field.sector' } }),
             b.text('client-year', 'p', { $entry: 'field.year' }, { name: 'Year', when: { $entry: 'field.year' } })
+          ]),
+          // Who else made it, a line each, under the client: the column grows and the stair above keeps its shape.
+          b.el('credits', 'div', { name: 'Credits', when: { $entry: 'field.credits' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') } } }, [
+            b.rich('credits-list', { $entry: 'field.credits' }, { name: 'Credits', styles: { textStyle: tok('text.small') } })
           ])
         ]),
         b.el('cover', 'div', { name: 'Cover', when: { $entry: 'featuredImage' }, styles: { base: { minWidth: '0', customCss: 'flex: 8 1 0' }, tablet: { customCss: 'flex: none' }, phone: { customCss: 'flex: none' } } }, [
@@ -255,14 +274,15 @@ export const WORK_INDEX_LAYOUT = collectionLayout(
     kind: 'editorial'
   },
   (b) => {
-    const half = (id: string, name: string, ref: string, share: number) =>
-      b.el(id, 'div', { name, when: { $item: ref }, styles: { base: { minWidth: '0', customCss: `flex: ${share} 1 0` } } }, [b.image(`${id}-image`, { $item: ref }, { name, styles: { width: 'fill', height: '100%', objectFit: 'cover' } })]);
+    const half = (id: string, name: string, ref: string, share: number, pictures: string[]) =>
+      b.el(id, 'div', { name, when: { $item: ref }, styles: { base: { minWidth: '0', customCss: `flex: ${share} 1 0` } } }, pictures);
     const strip = b.el('row-band', 'div', { name: 'Mark and cover', styles: { base: { layout: 'row', align: 'stretch', width: 'fill', aspectRatio: '5 / 2' } } }, [
-      half('row-mark', 'Mark', 'field.mark', 2),
-      half('row-picture', 'Cover', 'featuredImage', 3)
+      half('row-mark', 'Mark', 'field.mark', 2, eitherMark(b, 'row-mark-image', 'Mark', '$item', { base: { width: 'fill', height: '100%' } })),
+      half('row-picture', 'Cover', 'featuredImage', 3, [b.image('row-picture-image', { $item: 'featuredImage' }, { name: 'Cover', styles: { width: 'fill', height: '100%', objectFit: 'cover' } })])
     ]);
-    const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'grid', gridTemplate: '1fr 1fr', columnGap: tok('space.xl'), rowGap: tok('space.xs'), width: 'fill', paddingBlock: 'var(--so-space-lg) var(--so-space-2xl)', paddingInline: 'max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2)' }, phone: { gridTemplate: '1fr', paddingBlock: 'var(--so-space-md) var(--so-space-xl)' } } }, [
-      rowTitle(b, 'row-title', 'h2', 'text.h1'),
+    const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'grid', gridTemplate: 'minmax(auto, 1fr) minmax(0, 1fr)', columnGap: tok('space.xl'), rowGap: tok('space.xs'), width: 'fill', paddingBlock: 'var(--so-space-lg) var(--so-space-2xl)', paddingInline: 'max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2)' }, phone: { gridTemplate: '1fr', paddingBlock: 'var(--so-space-md) var(--so-space-xl)' } } }, [
+      // The title's column widens to its longest word, up to three fifths of the page, so a long name is never cut in two.
+      b.text('row-title', 'h2', { $item: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.h1'), minWidth: 'auto', maxWidth: 'min(60vw, var(--so-container-content) * 0.6)', overflowWrap: 'break-word' }, phone: { minWidth: '0', maxWidth: 'none' } } }),
       b.el('row-about', 'div', { name: 'About the project', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
         b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.lead') } }),
         b.text('row-disciplines', 'p', { $item: 'categories' }, { name: 'Disciplines', when: { $item: 'categories' }, styles: { color: tok('color.muted') } })

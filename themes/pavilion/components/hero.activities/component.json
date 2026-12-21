@@ -689,5 +689,9 @@
 				}
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "d9d1ae48af4afdccc9e54e36dcfb67bc615d3fcec782f69cfeaa640a90521dd2",
+		"refused": "draws each activity in the theme’s own colours, which a design of your own can’t hold."
+	}
 }

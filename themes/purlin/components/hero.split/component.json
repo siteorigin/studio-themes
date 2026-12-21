@@ -998,5 +998,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "e90f7375015b99fc5b73bf2b9fbffc071fdc59f866e5cb0f5bdc696318080c1a",
+		"refused": "turns the layouts drawn into its picture into a plain list past six services, so none falls off the drawing, which a design of your own can’t do."
 	}
 }

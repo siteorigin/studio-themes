@@ -510,11 +510,11 @@ describe('a new Listing cards section', () => {
   const set = (s: ProjectState, prop: string, value: unknown, item?: { itemId: string; field: string }): EditOperation => ({ type: 'instance.setProp', owner: homeOf(s), nodeId: NODE, prop, value, ...item });
   const update = (c: Collection, title: string, values: Record<string, unknown>): EditOperation => ({ type: 'entry.update', collectionId: c.settings.id, entryId: Object.values(c.entries).find((e) => e.title === title)!.id, values });
 
-  /** The kit's site with the section inserted on Home, its heading and introduction the owner's own. */
-  function placed(kit: Kit): ProjectState {
+  /** The kit's site with the section (Listing cards unless told) inserted on Home, its heading and introduction the owner's own. */
+  function placed(kit: Kit, componentId = 'listing.cards'): ProjectState {
     const { state } = starterProject('waypost', kit);
     return edit(state, [
-      { type: 'node.insert', newNodeId: NODE, owner: homeOf(state), parentId: null, componentId: 'listing.cards' },
+      { type: 'node.insert', newNodeId: NODE, owner: homeOf(state), parentId: null, componentId },
       set(state, 'heading', 'Added by the owner'),
       set(state, 'lead', 'One more list of what we have.')
     ]);
@@ -658,5 +658,57 @@ describe('a new Listing cards section', () => {
       expect(recordFacts(state, collection, entry), kit).toEqual([...kind, ...[0, 1].map((i) => ({ label: names[i], value: values[i] }))]);
       expect(recordFacts(state, collection, { ...entry, values: {} }), kit).toEqual([]);
     }
+  });
+
+  /** Each compared listing's facts by its title, and the line of the sheet each stands on. */
+  const comparedFacts = (html: string): Record<string, Pair[]> =>
+    Object.fromEntries(
+      pieces(html, 'register__entry').map((e) => {
+        const [labels, values] = [texts(e, 'register__label'), texts(e, 'register__value')];
+        expect(values).toHaveLength(labels.length);
+        return [compared(e).title, labels.map((label, i): Pair => [label, values[i]])];
+      })
+    );
+  /** A compared listing's title, and the page it opens. */
+  const compared = (e: string) => {
+    const [, link, title] = /register__title[^>]*>(?:\s|<!--[^>]*-->)*(<a\b[^>]*>)?(?:\s|<!--[^>]*-->)*<span\b[^>]*>([^<]*)</.exec(e)!;
+    return { title: decode(title), opens: /\shref="([^"]*)"/.exec(link ?? '')?.[1] };
+  };
+  const placedItems = (state: ProjectState, componentId: string) =>
+    Object.values(state.pages).flatMap((p) => Object.values(p.nodes) as unknown as { definitionId?: string; props: { items: { title: string; link: unknown }[] } }[]).find((n) => n.definitionId?.endsWith(componentId))!.props.items;
+  const lines = (html: string) => pieces(html, 'register__entry').map((e) => [...e.matchAll(/--register-line:\s*(\d)/g)].map((m) => m[1]).join(''));
+
+  it.each(Object.keys(KITS) as Kit[])('that compares the listings of %s names every entry’s facts as the collection does', async (kit) => {
+    const { name, facts: names, title, values } = KITS[kit];
+    const s = placed(kit, 'listing.compare');
+    const collection = collectionOf(s, name);
+    const shown = comparedFacts(await section(connected(s, collection)));
+    expect(shown[title]).toEqual(names.map((label, i) => [label, values[i]]));
+    expect(shown).toEqual(Object.fromEntries(Object.values(collection.entries).map((e) => [e.title, names.map((label, i) => [label, e.values![`fact${i + 1}`]])])));
+  });
+
+  it('that compares listings takes the owner’s label over the collection’s, and shows no fact nobody has named', async () => {
+    const start = placed('stonewater', 'listing.compare');
+    const s = connected(start, collectionOf(start, 'Homes'));
+    const written = comparedFacts(await section(edit(s, [set(s, 'factLabel2', 'Floor area')])));
+    const was = comparedFacts(await section(s));
+    expect(was['Quay Two'].map(([label]) => label)).not.toContain('Floor area');
+    expect(written).toEqual(Object.fromEntries(Object.entries(was).map(([title, facts]) => [title, facts.map(([label, value], i) => [i === 1 ? 'Floor area' : label, value])])));
+    expect(written['Quay Two']).toEqual([['Bedrooms', '2'], ['Floor area', '76 m²'], ['Outside', 'Balcony']]);
+    const cleared = await section(edit(s, [update(collectionOf(s, 'Homes'), 'Quay Two', { factLabel2: '' })]));
+    expect(comparedFacts(cleared)).toEqual({ ...was, 'Quay Two': [['Bedrooms', '2'], ['Outside', 'Balcony']] });
+    // Its other facts stay on the lines the other homes show them on.
+    expect(lines(cleared).sort()).toEqual(['123', '123', '123', '13']);
+  });
+
+  it('that compares listings of two kinds reads each under its own labels', async () => {
+    const { state, cases } = componentProject(root, waypost, 'waypost', 'listing.compare', { only: ['own-labels'] });
+    const html = body((await drawn(state, cases))[0]);
+    const given = placedItems(state, 'listing.compare');
+    expect(pieces(html, 'register__entry').map(compared)).toEqual(given.map((item) => ({ title: item.title, opens: (item.link as { target: string }).target })));
+    const shown = Object.values(comparedFacts(html));
+    expect(shown.map((facts) => facts.map(([label]) => label))).toEqual([['Bedrooms', 'Size', 'Outside'], ['Bedrooms', 'Floor area', 'Garden'], ['Sleeps', 'Size'], ['Bedrooms', 'Size', 'Outside']]);
+    const read = outlineReads(state, cases[0].pageId)!.filter(({ key }) => /(?:^|\.)fact/.test(key)).map(({ words }) => words);
+    expect(read).toEqual(shown.flat(2));
   });
 });
