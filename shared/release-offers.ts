@@ -8,7 +8,8 @@
  * It is Studio's catalogue index entry for the release's contents (CatalogueOffers, @catalogue/catalogue-index),
  * field for field, except that a cover or render, and each of its smaller sizes, names its file (its path beside the
  * release, and in the record's folder, where it is copied) where the index has the URL it is published at, and lists
- * its smaller sizes even when there are none. Kits, pages, variations, covers and
+ * its smaller sizes even when there are none. The record lists every picture; publishing puts that whole list in the
+ * release's previews file and only its opening covers in the index (separatePreviews, shared/catalogue.ts). Kits, pages, variations, covers and
  * renders keep Studio's order.
  */
 import { createHash } from 'node:crypto';
@@ -22,13 +23,14 @@ import {
   type CatalogueIndex,
   type CatalogueOffers,
   type CataloguePictureSize,
+  type CatalogueRelease,
   type CatalogueRender
 } from '@catalogue/catalogue-index';
 import { captureFile, coverFile, coverPixels, smallerSizes } from '@catalogue/content';
 import type { PackManifest, ThemePack } from '@catalogue/pack';
 import { CAPTURES_INDEX, COVERS_INDEX } from '@builder-scripts/packs/previews';
 import { kitMedia } from '@engine/theme-content';
-import { parseCatalogueIndex } from '@builder/main/packs/catalogue-index';
+import { parseCatalogueIndex, splitCataloguePreviews } from '@builder/main/packs/catalogue-index';
 import { webpPixels } from '@builder/main/packs/verify';
 import { variationSwatches } from '@catalogue/site-look';
 import { canonicalJson } from '@shared/editorial/bytes';
@@ -340,13 +342,31 @@ export function catalogueOffers({ covers, renders, ...rest }: ReleaseOffers, url
 }
 
 /**
- * Why the catalogue index could not list a release that offers `offers`, or null when it could: the offers, with a
- * stand-in URL for each file and stand-ins for what the index adds (when it was published, the app versions it runs in),
- * put through Studio's own reading of an index (parseCatalogueIndex), so a record it would refuse is never
- * written. The index generated from the records is checked again with its real URLs when it is signed.
+ * Why the catalogue could not publish a release that offers `offers`, or null when it could: the offers, with a stand-in
+ * URL for each file, as long as its published one, and stand-ins for what the index adds (when it was published, the app
+ * versions it runs in), put as publishing puts them: every picture in the release's previews file, within what Studio
+ * reads of one (splitCataloguePreviews), and the rest through Studio's own reading of an index (parseCatalogueIndex). So a
+ * record Studio would refuse is never written. Both are checked again with their real URLs when they are published.
  */
 export function offersProblem(release: { id: string; name: string; version: string; format: number; schemaVersion: number; manifestDigest: string; offers: ReleaseOffers }): string | null {
-  const url = (file: string) => `https://catalogue.invalid/${release.id}/${release.version}/${file}`;
+  // Every file at an address of its own, made of its SHA-256 as the catalogue's are.
+  const shas = new Map([...release.offers.covers, ...(release.offers.renders ?? [])].flatMap((p) => [p, ...p.sizes]).map((f) => [f.file, f.sha256]));
+  const at = (sha: string) => `https://catalogue.invalid/pictures/${sha}.webp`;
+  const whole: CatalogueRelease = {
+    version: release.version,
+    archive: { url: at(release.manifestDigest), size: 1, sha256: release.manifestDigest },
+    digest: release.manifestDigest,
+    publishedAt: '2026-01-01T00:00:00Z',
+    status: 'listed',
+    compatibility: { format: release.format, schemaVersion: release.schemaVersion, app: { min: '0.0.0' } },
+    offers: catalogueOffers(release.offers, (file) => at(shas.get(file)!))
+  };
+  let listed: CatalogueRelease;
+  try {
+    listed = splitCataloguePreviews(release.id, whole, at).release;
+  } catch (e) {
+    return (e as Error).message;
+  }
   const index: CatalogueIndex = {
     format: CATALOGUE_INDEX_FORMAT,
     sequence: 1,
@@ -361,17 +381,7 @@ export function offersProblem(release: { id: string; name: string; version: stri
         author: 'SiteOrigin',
         license: 'MIT-0',
         tags: [],
-        releases: [
-          {
-            version: release.version,
-            archive: { url: url('release.sopack'), size: 1, sha256: release.manifestDigest },
-            digest: release.manifestDigest,
-            publishedAt: '2026-01-01T00:00:00Z',
-            status: 'listed',
-            compatibility: { format: release.format, schemaVersion: release.schemaVersion, app: { min: '0.0.0' } },
-            offers: catalogueOffers(release.offers, url)
-          }
-        ]
+        releases: [listed]
       }
     ]
   };

@@ -1,21 +1,23 @@
 /**
- * Only / and /themes.json go to this Worker (wrangler.toml). The bucket serves the signed index, releases, covers and
- * renders directly. The app verifies the signature and downloads independently of this page.
+ * Only /, /themes.json and /kits/ go to this Worker (wrangler.toml). The bucket serves the signed index, releases,
+ * covers, renders and previews files directly. The app verifies the signature and downloads independently of this page.
  *
  * Deploy by hand with `npx wrangler deploy` from this folder.
  */
-import type { CatalogueIndex } from '../../studio/src/catalogue/catalogue-index';
+import type { CatalogueIndex, CataloguePreviews, CatalogueRelease } from '../../studio/src/catalogue/catalogue-index';
 import { galleryScript } from './gallery';
-import { renderPage } from './page';
+import { catalogue, kitPreviews, renderPage } from './page';
 
 const PAGE_CACHE = 'public, max-age=60';
 const READABLE_PATH = '/themes.json';
+/** A theme's kits with every preview of them (page.ts kitsPath). */
+const KITS_PATH = /^\/kits\/([a-z0-9][a-z0-9-]*)\.json$/;
 
 /** The signed index's payload, as the catalogue publishes it (`{ keyId, signature, payload }`, payload in base64). */
 export function readIndex(signed: unknown): CatalogueIndex {
   const payload = (signed as { payload?: unknown } | null)?.payload;
   if (typeof payload !== 'string') throw new Error('The index has no payload.');
-  // The index includes pictures for every page, style and viewport. Decode straight into one byte buffer.
+  // Decode straight into one byte buffer: an index can be megabytes.
   const raw = atob(payload);
   const bytes = new Uint8Array(raw.length);
   for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
@@ -30,7 +32,41 @@ async function policy() {
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(galleryScript));
     scriptHash = btoa(String.fromCharCode(...new Uint8Array(digest)));
   }
-  return `default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-${scriptHash}'; base-uri 'none'; form-action 'none'`;
+  return `default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-${scriptHash}'; connect-src 'self'; base-uri 'none'; form-action 'none'`;
+}
+
+/**
+ * Every picture of `release`: its previews file's, read from this site, or the index's own when it has none. Throws when
+ * the file can't be had or is another release's.
+ */
+async function picturesOf(theme: string, release: CatalogueRelease, site: string): Promise<Pick<CataloguePreviews, 'covers' | 'renders'>> {
+  const file = release.offers.previews;
+  if (!file) return release.offers;
+  const res = await fetch(new URL(new URL(file.url).pathname, site), { headers: { accept: 'application/json' } });
+  if (!res.ok) throw new Error(`${file.url} answered ${res.status}.`);
+  const list = (await res.json()) as CataloguePreviews;
+  if (list.theme !== theme || list.digest !== release.digest || !Array.isArray(list.covers)) throw new Error(`${file.url} is not the previews of ${theme}.`);
+  return list;
+}
+
+/** `/kits/<theme>.json`: the theme's kits as the gallery previews them, or why there are none to give. */
+async function kits(id: string, index: CatalogueIndex | null, request: Request): Promise<Response> {
+  const head = request.method === 'HEAD';
+  const say = (status: number, body: string) =>
+    new Response(head ? null : `${body}\n`, { status, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
+  if (!index) return say(503, 'The catalogue index could not be read just now.');
+  const offered = catalogue(index).find(({ theme }) => theme.id === id);
+  if (!offered) return say(404, 'The catalogue offers no such theme.');
+  const { theme, release } = offered;
+  let list: ReturnType<typeof kitPreviews>;
+  try {
+    list = kitPreviews(theme.name, release.offers, await picturesOf(id, release, request.url));
+  } catch {
+    return say(503, 'The previews of this theme could not be read just now.');
+  }
+  return new Response(head ? null : JSON.stringify(list), {
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': PAGE_CACHE, 'x-content-type-options': 'nosniff' }
+  });
 }
 
 export default {
@@ -43,7 +79,10 @@ export default {
       index = null;
     }
     const head = request.method === 'HEAD';
-    if (new URL(request.url).pathname === READABLE_PATH) {
+    const path = new URL(request.url).pathname;
+    const id = KITS_PATH.exec(path)?.[1];
+    if (id) return kits(id, index, request);
+    if (path === READABLE_PATH) {
       if (!index) return new Response(head ? null : 'The catalogue index could not be read just now.\n', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
       return new Response(head ? null : `${JSON.stringify(index, null, 2)}\n`, {
         headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': PAGE_CACHE, 'access-control-allow-origin': '*', 'x-content-type-options': 'nosniff' }

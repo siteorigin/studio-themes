@@ -1,5 +1,9 @@
-/** The catalogue as a gallery. Only the home pages of the kits go into the HTML, and only covers load on arrival. */
-import type { CatalogueIndex, CatalogueOffers, CataloguePicture, CatalogueRelease, CatalogueTheme } from '../../studio/src/catalogue/catalogue-index';
+/**
+ * The catalogue as a gallery. Only the home pages of the kits go into the HTML, and only covers load on arrival. A
+ * release whose pictures are in a previews file has just its opening covers here: its home pages whole and in its other
+ * styles come from the Worker when one of its previews is opened (kitsPath).
+ */
+import type { CatalogueIndex, CatalogueOffers, CataloguePicture, CataloguePictures, CatalogueRelease, CatalogueTheme } from '../../studio/src/catalogue/catalogue-index';
 import type { SiteType } from '../../studio/src/catalogue/content';
 import { comparePackVersions } from '../../studio/src/catalogue/pack';
 import { addoMarkup } from '../../studio/src/shared/app-icon';
@@ -103,9 +107,16 @@ const cardSizes = (pair: boolean, phone: boolean) => {
  */
 export const PREVIEW_SIZES = { desktop: '(max-width: 899px) 94vw, min(calc(90.24vw - 300.8px), 1353.6px)', phone: 'min(390px, 94vw)' } as const;
 
-/** Use the kit's own style first. A picture in a different style always names that variation. */
-function previews(theme: string, offers: CatalogueOffers) {
-  const { covers, renders = [], siteKits, defaultKit, styleVariations = [] } = offers;
+/** Where the Worker serves a theme's kits with every preview of them (kitPreviews), read from its previews file. */
+export const kitsPath = (theme: string) => `/kits/${theme}.json`;
+
+/**
+ * The kits of a release that `offers` them, as the gallery's script previews them, from `pictures`: those the index
+ * lists, or every one its previews file does. Use the kit's own style first. A picture in a different style always names
+ * that variation.
+ */
+export function kitPreviews(theme: string, offers: CatalogueOffers, { covers, renders = [] }: CataloguePictures = offers) {
+  const { siteKits, defaultKit, styleVariations = [] } = offers;
   const kits = siteKits.toSorted((a, b) => Number(b.id === defaultKit) - Number(a.id === defaultKit));
   const home = new Map(kits.map((k) => [k.id, k.home]));
   const pictures = new Map<string, { picture: CataloguePicture; render: boolean }>();
@@ -136,7 +147,7 @@ function previews(theme: string, offers: CatalogueOffers) {
     });
     const types = k.siteTypes ?? [];
     return {
-      name: k.name, types, styles,
+      id: k.id, name: k.name, types, styles,
       keywords: [k.name, ...(k.tags ?? []), ...types, ...types.map((t) => siteTypes[t])].join(' '),
       desktop: shot(grid.find((c) => c.kit === k.id && c.viewport === 'desktop')),
       phone: shot(grid.find((c) => c.kit === k.id && c.viewport === 'phone'))
@@ -147,7 +158,7 @@ function previews(theme: string, offers: CatalogueOffers) {
 function themeCard(theme: CatalogueTheme, release: CatalogueRelease, position: number, pair: boolean): string {
   const { offers, version, archive } = release;
   const { siteKits, covers, styleVariations = [] } = offers;
-  const kits = previews(theme.name, offers);
+  const kits = kitPreviews(theme.name, offers);
   const first = kits.find((k) => k.desktop);
   const cover = covers.find((c) => c.url === first?.desktop?.src) ?? covers.find((c) => !c.variation && c.viewport === 'desktop');
   const search = [theme.name, theme.description, ...theme.tags, ...styleVariations.map((v) => v.name), ...(offers.fonts ?? [])].join(' ');
@@ -161,7 +172,7 @@ function themeCard(theme: CatalogueTheme, release: CatalogueRelease, position: n
       ${position < 3 ? '' : 'loading="lazy"'}>
     <span>Preview theme ${arrow}</span>
   </a>` : `<div class="cover">${name}</div>`;
-  return `<li class="theme" data-search="${escape(search)}" data-kits="${escape(JSON.stringify(kits))}">
+  return `<li class="theme" data-search="${escape(search)}" data-kits="${escape(JSON.stringify(kits))}"${offers.previews ? ` data-more="${escape(kitsPath(theme.id))}"` : ''}>
   ${preview}
   <div class="caption">
     <div>
@@ -186,7 +197,8 @@ function themeCard(theme: CatalogueTheme, release: CatalogueRelease, position: n
 </li>`;
 }
 
-function catalogue(index: CatalogueIndex) {
+/** Every theme the index offers, each with its newest listed release that is not withdrawn, the highest rated first. */
+export function catalogue(index: CatalogueIndex) {
   const revoked = new Set(index.revoked.map((r) => r.digest));
   return index.themes.flatMap((theme) => {
     const [release] = theme.releases.filter((r) => r.status === 'listed' && !revoked.has(r.digest))

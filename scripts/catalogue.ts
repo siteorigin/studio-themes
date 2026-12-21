@@ -13,8 +13,11 @@
  * Options: `--out <dir>` (default .tmp/catalogue), `--base-url <url>` (CATALOGUE_BASE_URL, or
  * https://themes.siteorigin.com/), `--key-id <id>` (siteorigin-catalogue-2026 unless given), `--key-file <file>`,
  * `--require-production`, and `--now <ISO time>` for tests. It writes `<out>/index.json`, the signed file to publish,
- * and `<out>/uploads.json`, the objects to upload in order (archives and covers, then the index), each with its key,
- * local file, SHA-256, content type and cache headers.
+ * `<out>/previews/`, the previews file of each listed release that had none (every cover and full-length capture it has,
+ * which the index then leaves out but for the covers a gallery opens with), and `<out>/uploads.json`, the objects to
+ * upload in order (archives, pictures and previews files, then the index), each with its key, local file, SHA-256,
+ * content type and cache headers. It says how many bytes the signed index will be, and how many Studio's limit leaves,
+ * before it signs.
  *
  * The catalogue key is SiteOrigin's Ed25519 key, given as PEM in SOPACK_CATALOGUE_KEY or in the file `--key-file`
  * names; it must be the key the pinned Studio trusts under `--key-id`. Without one, the index is signed with this

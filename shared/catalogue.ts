@@ -13,8 +13,11 @@
  *   compatibility, and offers nothing, so none of its pictures reach any app's first download. A withdrawn release is
  *   never kept archived: once a newer release has replaced it, it leaves the index in the next run that adds a release,
  *   of any theme; its revocation stays.
- * - A daily sweep (`sweepPlan`) deletes from the bucket every archive, cover and capture the index has stopped naming,
- *   14 days after the release that stopped it: a replaced release's pictures (someone still looking at it has two
+ * - Every picture of a listed release is in a previews file of its own (`separatePreviews`, #232), which the index names
+ *   by address, size and SHA-256 and Studio fetches when someone opens the design. The index itself lists only the
+ *   covers a gallery opens with, so it grows with the kits and not with their pages, styles and screens.
+ * - A daily sweep (`sweepPlan`) deletes from the bucket every archive, cover, capture and previews file that neither the
+ *   index nor a previews file it names lists any more, 14 days after the release that stopped it: a replaced release's pictures (someone still looking at it has two
  *   weeks before they go) and a withdrawn release's archive. An archived release's archive is named, so it stays.
  * - Recovery: a replaced release that is not withdrawn stays archived for at least 730 days after the release that
  *   replaced it (the supported recovery period), for any Studio it runs in. Nothing ages it out yet: an archived
@@ -39,6 +42,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   CATALOGUE_INDEX_FORMAT,
+  pictureFiles,
   type CatalogueFeatured,
   type CatalogueIndex,
   type CatalogueRelease,
@@ -47,14 +51,18 @@ import {
   type RevokedRelease
 } from '@catalogue/catalogue-index';
 import {
+  CATALOGUE_INDEX_LIMITS,
   TRUSTED_CATALOGUE_KEYS,
+  readCataloguePreviews,
   signCatalogueIndex,
+  splitCataloguePreviews,
   verifyCatalogueIndex,
   type CatalogueIndexSeen
 } from '@builder/main/packs/catalogue-index';
 import { PACK_ID_RE, PACK_MANIFEST, comparePackVersions, type PackManifest } from '@catalogue/pack';
 import { PACK_SIGNATURE, TRUSTED_PACK_KEYS, checkPackSignature } from '@builder/main/packs/signing';
 import { extractEntries, readZipEntries } from '@builder/main/unzip';
+import { canonicalJson } from '@shared/editorial/bytes';
 import { CAPTURES_INDEX } from '@builder-scripts/packs/previews';
 import { cataloguePicture, releaseCovers, releaseOffers, releaseRenders, type ReleasePictureSize } from './release-offers';
 import { TEST_KEY_ID, installed, testKey } from './sopack';
@@ -68,7 +76,7 @@ export const INDEX_LIFETIME_DAYS = 30;
 /** Who publishes every theme in the catalogue. */
 export const CATALOGUE_AUTHOR = 'SiteOrigin';
 
-/** Cache-Control for an object that never changes once written: releases and covers, on content-addressed paths. */
+/** Cache-Control for an object that never changes once written: archives, pictures and previews files, on content-addressed paths. */
 export const IMMUTABLE_CACHE = 'public, max-age=31536000, immutable';
 /** Cache-Control for the index, which is replaced: an app sees a new one within about a minute. */
 export const INDEX_CACHE = 'public, max-age=60';
@@ -166,6 +174,8 @@ export const archiveKey = (id: string, version: string, sha: string) => `release
 export const coverKey = (sha: string) => `covers/${sha}.webp`;
 /** The object key of a render, a kit page's full-length capture: content-addressed. */
 export const renderKey = (sha: string) => `renders/${sha}.webp`;
+/** The object key of a release's previews file, the list of every picture it has: content-addressed. */
+export const previewsKey = (sha: string) => `previews/${sha}.json`;
 const urlOf = (base: string, key: string) => new URL(key, base.endsWith('/') ? base : `${base}/`).toString();
 
 /** Read one file out of a release archive: `<id>/<name>`. */
@@ -462,8 +472,9 @@ export function nextIndex(
       // and covers are the ones first published.
       const counts = listed.offers.counts === undefined ? s.release.offers.counts : undefined;
       // A release already published keeps the one width it was published with: its captures are added at their full
-      // size alone, as its covers are listed, and it gains the smaller widths with its next version.
-      const renders = listed.offers.renders === undefined ? s.release.offers.renders?.map(({ sizes: _sizes, ...r }) => r) : undefined;
+      // size alone, as its covers are listed, and it gains the smaller widths with its next version. One whose pictures
+      // are in a previews file has its captures there, and the index never lists them beside it.
+      const renders = listed.offers.renders === undefined && !listed.offers.previews ? s.release.offers.renders?.map(({ sizes: _sizes, ...r }) => r) : undefined;
       if (counts === undefined && renders === undefined) {
         unchanged.push(`${s.theme.id}@${s.release.version}`);
         continue;
@@ -583,12 +594,68 @@ export function nextIndex(
   };
 }
 
-/** An object key the sweep may delete: a release archive, a cover or a render, never the index or anything else. */
-export const SWEEPABLE_KEY = /^(releases\/[a-z0-9][a-z0-9-]*\/[0-9A-Za-z.+-]+\/[0-9a-f]{64}\.sopack|(covers|renders)\/[0-9a-f]{64}\.webp)$/;
+/** A release's previews file to publish: every picture it has, as the index would list them (Studio's CataloguePreviews). */
+export interface PreviewsFile {
+  theme: string;
+  version: string;
+  key: string;
+  sha256: string;
+  bytes: Uint8Array;
+  /** How many covers and full-length captures it lists, each at every width it is published in. */
+  pictures: number;
+}
 
 /**
- * How long a file the index stops naming stays after the release that stopped it (a replaced release's covers and
- * captures, a withdrawn release's archive), and how old any object must be before the sweep deletes it. A running
+ * `index` with the pictures of every listed release moved into a previews file of its own (#232), and those files, to be
+ * published before it: the index then lists the covers a gallery opens with, and names the file by address, size and
+ * SHA-256 (Studio's splitCataloguePreviews, which checks each file as the app will read it). A release that has one
+ * already is left as published, file and all. One listed before previews files were published moves too, from what the
+ * index says of it: every picture it names stays named, by its file, so the sweep has nothing more to delete. The same
+ * pictures always make the same file, so a run that stopped part-way finds its own again. A renewal, which may write the
+ * index alone, never calls this.
+ */
+export function separatePreviews(index: CatalogueIndex, baseUrl: string): { index: CatalogueIndex; files: PreviewsFile[] } {
+  const files: PreviewsFile[] = [];
+  const separate = (theme: string, release: CatalogueRelease): CatalogueRelease => {
+    if (release.status !== 'listed' || release.offers.previews) return release;
+    const split = splitCataloguePreviews(theme, release, (sha) => urlOf(baseUrl, previewsKey(sha)));
+    const sha = split.release.offers.previews!.sha256;
+    const pictures = release.offers.covers.length + (release.offers.renders?.length ?? 0);
+    files.push({ theme, version: release.version, key: previewsKey(sha), sha256: sha, bytes: split.file, pictures });
+    return split.release;
+  };
+  const themes = index.themes.map((t) => ({ ...t, releases: t.releases.map((r) => separate(t.id, r)) }));
+  return { index: { ...index, themes }, files };
+}
+
+/** How big an index is once signed, against the most an app reads. */
+export interface IndexSize {
+  /** The signed file's size in bytes. */
+  bytes: number;
+  /** The largest signed file Studio reads (CATALOGUE_INDEX_LIMITS). */
+  limit: number;
+  /** What is left of it; below zero for an index Studio would refuse. */
+  left: number;
+}
+
+/**
+ * The size `index` will have signed under `keyId`, worked out without signing it, so a plan says how much room is left
+ * even when there is none (signing then refuses): the payload in base64, in the file signCatalogueIndex writes around it.
+ */
+export function signedSize(index: CatalogueIndex, keyId: string): IndexSize {
+  const payload = Math.ceil(Buffer.byteLength(canonicalJson(index)) / 3) * 4;
+  // An Ed25519 signature is 64 bytes: 88 characters of base64.
+  const around = Buffer.byteLength(JSON.stringify({ keyId, signature: '-'.repeat(88), payload: '' }, null, '\t') + '\n');
+  const bytes = payload + around;
+  return { bytes, limit: CATALOGUE_INDEX_LIMITS.bytes, left: CATALOGUE_INDEX_LIMITS.bytes - bytes };
+}
+
+/** An object key the sweep may delete: a release archive, a cover, a render or a previews file, never the index or anything else. */
+export const SWEEPABLE_KEY = /^(releases\/[a-z0-9][a-z0-9-]*\/[0-9A-Za-z.+-]+\/[0-9a-f]{64}\.sopack|(covers|renders)\/[0-9a-f]{64}\.webp|previews\/[0-9a-f]{64}\.json)$/;
+
+/**
+ * How long a file the index stops naming stays after the release that stopped it (a replaced release's previews file and
+ * the pictures it lists, a withdrawn release's archive), and how old any object must be before the sweep deletes it. A running
  * Studio installs from the index it last accepted for up to four hours (CATALOGUE_CHECK_INTERVAL_MS), and someone may
  * have the old release's covers open for longer: two weeks covers both.
  */
@@ -618,8 +685,16 @@ export function objectKeyOf(url: string, baseUrl: string): string {
   return decodeURIComponent(u.pathname.slice(base.pathname.length));
 }
 
-/** The bucket key of every file an index points at: archives, covers, renders. */
-export function namedKeys(index: CatalogueIndex, baseUrl: string): Set<string> {
+/** The previews files an index names, as they are in the bucket: their bytes, by SHA-256. */
+export type PreviewsBytes = ReadonlyMap<string, Uint8Array>;
+
+/**
+ * The bucket key of every file an index points at: its archives, its opening covers and its previews files, and every
+ * cover and render those files list, which are as much in use as if the index listed them. Each file it names must be in
+ * `previews` and be the one it names, of that release (Studio's readCataloguePreviews): with one missing or damaged this
+ * throws, since what it lists can't be known, and the sweep would take its pictures for files nothing names.
+ */
+export function namedKeys(index: CatalogueIndex, baseUrl: string, previews: PreviewsBytes = new Map()): Set<string> {
   const keys = new Set<string>();
   const walk = (v: unknown): void => {
     if (Array.isArray(v)) v.forEach(walk);
@@ -630,6 +705,17 @@ export function namedKeys(index: CatalogueIndex, baseUrl: string): Set<string> {
       }
   };
   walk(index.themes);
+  for (const theme of index.themes)
+    for (const release of theme.releases) {
+      const file = release.offers.previews;
+      if (!file) continue;
+      const of = `the previews file of ${theme.id} ${release.version} (${previewsKey(file.sha256)})`;
+      const bytes = previews.get(file.sha256);
+      if (!bytes) throw new Error(`The index names ${of}, which was not given: what it lists can't be told from what nothing names.`);
+      const read = readCataloguePreviews(bytes, theme.id, release);
+      if (!read.ok) throw new Error(`The index names ${of}, and the one given can't be read as it: ${read.reason}`);
+      for (const { url } of pictureFiles(read.previews)) keys.add(objectKeyOf(url, baseUrl));
+    }
   return keys;
 }
 
@@ -646,16 +732,17 @@ export interface SweepPlan {
 }
 
 /**
- * The archives and covers in the bucket that the published index does not name: deleted now when the index last
- * changed what it names (lastNamingChange) and the object was written at least SWEEP_GRACE_MS ago, and otherwise left
- * for a later sweep. It is worked out afresh from the bucket and the index each time, so a sweep that stopped part-way
- * loses nothing.
+ * The archives, pictures and previews files in the bucket that neither the published index nor a previews file it names
+ * (`previews`, their bytes) lists: deleted now when the index last changed what it names (lastNamingChange) and the
+ * object was written at least SWEEP_GRACE_MS ago, and otherwise left for a later sweep. It is worked out afresh from the
+ * bucket, the index and its previews files each time, so a sweep that stopped part-way loses nothing. Throws, planning
+ * nothing, when a previews file the index names is missing from `previews` or can't be read (namedKeys).
  */
-export function sweepPlan(index: CatalogueIndex, baseUrl: string, objects: BucketObject[], now: Date, grace = SWEEP_GRACE_MS): SweepPlan {
-  const named = namedKeys(index, baseUrl);
+export function sweepPlan(index: CatalogueIndex, baseUrl: string, objects: BucketObject[], now: Date, previews: PreviewsBytes = new Map()): SweepPlan {
+  const named = namedKeys(index, baseUrl, previews);
   const changed = lastNamingChange(index);
   const plan: SweepPlan = { remove: [], waiting: [] };
-  const old = (at: Date) => now.getTime() - at.getTime() >= grace;
+  const old = (at: Date) => now.getTime() - at.getTime() >= SWEEP_GRACE_MS;
   for (const o of objects) {
     if (!SWEEPABLE_KEY.test(o.key) || named.has(o.key)) continue;
     const at = new Date(o.lastModified);
@@ -679,7 +766,7 @@ export function signIndex(index: CatalogueIndex, key: CatalogueKey, seen: Catalo
   return file;
 }
 
-/** One object to upload, in order: every archive and cover first, the index last. */
+/** One object to upload, in order: every archive, picture and previews file first, the index last. */
 export interface Upload {
   key: string;
   file: string;
@@ -690,7 +777,7 @@ export interface Upload {
   immutable: boolean;
 }
 
-/** The uploads that publish `added` (new releases, and what enriched listings gain) and then the index in `indexFile`. */
+/** The uploads that publish `added` (new releases, what enriched listings gain, and previews files) and then the index in `indexFile`. */
 export function uploadPlan(added: { files: StagedRelease['files'] }[], indexFile: string): Upload[] {
   const seen = new Set<string>();
   const objects: Upload[] = [];
@@ -704,12 +791,22 @@ export function uploadPlan(added: { files: StagedRelease['files'] }[], indexFile
   return objects;
 }
 
-/** Write the signed index and its upload plan into `out`. */
-export function writeOutput(out: string, signed: string, added: { files: StagedRelease['files'] }[]): { indexFile: string; planFile: string; plan: Upload[] } {
-  mkdirSync(out, { recursive: true });
+/** Write the signed index, the previews files it names for the first time (separatePreviews) and the upload plan into `out`. */
+export function writeOutput(
+  out: string,
+  signed: string,
+  added: { files: StagedRelease['files'] }[],
+  previews: PreviewsFile[] = []
+): { indexFile: string; planFile: string; plan: Upload[] } {
+  mkdirSync(join(out, 'previews'), { recursive: true });
   const indexFile = join(out, INDEX_KEY);
   writeFileSync(indexFile, signed);
-  const plan = uploadPlan(added, indexFile);
+  const lists = previews.map(({ key, sha256: sha, bytes }) => {
+    const file = join(out, key);
+    writeFileSync(file, bytes);
+    return { key, file, sha256: sha, contentType: 'application/json' };
+  });
+  const plan = uploadPlan([...added, { files: lists }], indexFile);
   const planFile = join(out, 'uploads.json');
   writeFileSync(planFile, JSON.stringify(plan, null, 2) + '\n');
   return { indexFile, planFile, plan };

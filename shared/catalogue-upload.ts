@@ -4,7 +4,7 @@
  *
  * The rules are the catalogue's, as scripts/catalogue-upload.sh kept them one object at a time:
  *
- * - Every archive, cover and full-length capture (`immutable`) is checked against the SHA-256 the plan gives it, then
+ * - Every archive, cover, full-length capture and previews file (`immutable`) is checked against the SHA-256 the plan gives it, then
  *   written only where nothing is (If-None-Match: *). If something is there already, its bytes are read back and must
  *   be the same (a run that stopped part-way and ran again), or publishing stops: a published path never changes.
  * - Each one is then fetched from the URL the index will give it, and must come back as those bytes: an authenticated
@@ -83,7 +83,7 @@ export function planProblems(plan: Upload[], etag: string): string[] {
     if (!u.file || !u.contentType || !u.cacheControl) problems.push(`${at} lacks its file, content type or cache control.`);
     if (i === plan.length - 1) return;
     if (!u.immutable) problems.push(`${at} is not immutable, and only the index may be written over.`);
-    if (!SWEEPABLE_KEY.test(u.key) || !u.key.includes(u.sha256)) problems.push(`${at} is not a content-addressed archive, cover or capture path.`);
+    if (!SWEEPABLE_KEY.test(u.key) || !u.key.includes(u.sha256)) problems.push(`${at} is not a content-addressed archive, picture or previews file path.`);
   });
   return problems;
 }
