@@ -14,6 +14,7 @@
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
+import type { StyleProps } from '@shared/types';
 import { ROW_LINK, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowTitle } from './parts';
 
 /** The page's twelve columns, which collapse to one on a phone. */
@@ -303,7 +304,7 @@ function serviceSheet(b: ContentBuilder): string {
   const LINE = { textStyle: tok('text.h1'), fontSize: 'min(var(--so-text-h1-size), 12.4cqi)', overflowWrap: 'break-word' };
   const FIELD = { ...FILL, ...INSET, containerType: 'inline-size', background: tok('color.field'), color: tok('color.on-field') };
 
-  const excerpt = (id: string, styles: Record<string, unknown>) => b.text(id, 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { base: styles } });
+  const excerpt = (id: string, styles: StyleProps) => b.text(id, 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { base: styles } });
   const words = (id: string) =>
     b.el(id, 'div', { name: 'Service', styles: { base: { layout: 'stack', gap: tok('space.sm'), ...INSET }, phone: INSET_PHONE } }, [rowTitle(b, `${id}-title`, 'h2', 'text.h3'), excerpt(`${id}-excerpt`, { color: tok('color.muted') })]);
   // It takes the height its row leaves it; alone in a row, where nothing sets one, it is a band half as high as it is wide.
