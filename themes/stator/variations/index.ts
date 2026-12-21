@@ -21,6 +21,11 @@ const MONO = "'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mon
 const NO_SHADOW = '0 0 0 0 transparent';
 const display = { token: 'font.display' };
 
+/** What a look paints in its brand, and the words on it: these follow the site's Brand, so a new one repaints them too. */
+const brand = { token: 'color.brand' };
+const brandStrong = { token: 'color.brand-strong' };
+const onBrand = { token: 'color.on-brand' };
+
 /** A look's three heading sizes and its figures, in its own weight and tracking. */
 const headings = (weight: number, tracking: string, sizes: { display: string; h1: string; h2: string; stat: string }, lineHeight = '1.08') => ({
   'text.display': { family: display, size: sizes.display, lineHeight, weight, tracking },
@@ -49,8 +54,8 @@ const VARIATIONS: StyleVariation[] = [
       'color.focus': '#173aa4',
       'color.stage': '#dfe8f7',
       'color.on-stage': '#0c1a33',
-      'color.stage-action': '#173aa4',
-      'color.on-stage-action': '#ffffff',
+      'color.stage-action': brand,
+      'color.on-stage-action': onBrand,
       'color.stage-line': '#c3d1ea',
       'color.stage-soft': '#eef3fb',
       'color.stage-soft-line': '#dbe4f3',
@@ -97,8 +102,8 @@ const VARIATIONS: StyleVariation[] = [
       'color.error-on-inverse': '#ff9a91',
       'color.stage': '#14295a',
       'color.on-stage': '#f1f6ff',
-      'color.stage-action': '#94bdff',
-      'color.on-stage-action': '#091327',
+      'color.stage-action': brand,
+      'color.on-stage-action': onBrand,
       'color.stage-line': '#20397a',
       'color.stage-soft': '#132348',
       'color.stage-soft-line': '#1b2f5e',
@@ -185,8 +190,8 @@ const VARIATIONS: StyleVariation[] = [
       'color.focus': '#141414',
       'color.stage': '#ffd836',
       'color.on-stage': '#141414',
-      'color.stage-action': '#141414',
-      'color.on-stage-action': '#ffffff',
+      'color.stage-action': brand,
+      'color.on-stage-action': onBrand,
       'color.stage-line': '#ffd836',
       'color.stage-soft': '#fff0ab',
       'color.stage-soft-line': '#fbe48a',
@@ -273,10 +278,10 @@ const VARIATIONS: StyleVariation[] = [
       'color.error': '#ff9a8f',
       'color.error-on-inverse': '#ff8f83',
       'color.wait-on-inverse': '#ffd479',
-      'color.stage': '#5ff0b4',
-      'color.on-stage': '#08130f',
-      'color.stage-action': '#08130f',
-      'color.on-stage-action': '#b0f8dc',
+      'color.stage': brand,
+      'color.on-stage': onBrand,
+      'color.stage-action': onBrand,
+      'color.on-stage-action': brandStrong,
       'color.stage-line': '#4fdca2',
       'color.stage-soft': '#161b1f',
       'color.stage-soft-line': '#20272c',

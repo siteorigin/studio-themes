@@ -55,7 +55,9 @@ export const STATOR_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'stage-action-edge-hover', use: 'Button fill on hover on the product stage', fg: 'color.stage-action', bg: 'color.stage', opacity: 0.88, state: 'hover', group: 'stage-action-edge', fixable: false, min: 3 },
   { id: 'focus-stage-line', use: 'Keyboard focus outline across a stage ring', fg: 'color.stage-action', bg: 'color.stage-line', state: 'rest', group: 'focus', fixable: false, min: 3 },
   { id: 'stage-text-line', use: 'Text across a stage ring', fg: 'color.on-stage', bg: 'color.stage-line', state: 'rest', group: 'stage', fixable: false },
-  { id: 'stage-text-soft-line', use: 'Supporting text across a stage ring', fg: 'color.stage-line', bg: { mix: ['color.on-stage', 84, 'color.stage'] }, state: 'rest', group: 'stage', fixable: false },
+  // A ring is a hairline crossing behind the words, never their ground (stage-text-soft holds that at 4.5), so it needs
+  // 3:1. Every look ships at 4.5 or more; asking owners for it would leave most reds with no palette they can use.
+  { id: 'stage-text-soft-line', use: 'Supporting text across a stage ring', fg: 'color.stage-line', bg: { mix: ['color.on-stage', 84, 'color.stage'] }, state: 'rest', group: 'stage', fixable: false, min: 3 },
   // The product stage, marked words, and pending states in a command's output.
   { id: 'stage-soft-caption', use: 'Screen captions on the soft product stage', fg: 'color.text', bg: 'color.stage-soft', state: 'rest', group: 'text', fixable: false },
   { id: 'stage-text', use: 'Text on the product stage', fg: 'color.on-stage', bg: 'color.stage', state: 'rest', group: 'stage' },

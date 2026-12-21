@@ -15,14 +15,20 @@ import { WAYPOST_TOKENS } from '../tokens';
 const display = { token: 'font.display' };
 const body = { token: 'font.body' };
 
+/** What a look paints in its brand, and the words on it: these follow the site's Brand, so a new one repaints them too. */
+const brand = { token: 'color.brand' };
+const brandStrong = { token: 'color.brand-strong' };
+const onBrand = { token: 'color.on-brand' };
+type Color = string | { token: string };
+
 /** The three colours a surface needs: its ground, its text and its button's fill and label. */
-const header = (ground: string, text: string, action: string, actionText: string) => ({
+const header = (ground: Color, text: Color, action: Color, actionText: Color) => ({
   'color.header': ground,
   'color.header-text': text,
   'color.header-action': action,
   'color.header-action-text': actionText
 });
-const panel = (ground: string, text: string, muted: string, accent: string, action: string, actionText: string) => ({
+const panel = (ground: Color, text: Color, muted: Color, accent: Color, action: Color, actionText: Color) => ({
   'color.panel': ground,
   'color.panel-text': text,
   'color.panel-muted': muted,
@@ -30,8 +36,8 @@ const panel = (ground: string, text: string, muted: string, accent: string, acti
   'color.panel-action': action,
   'color.panel-action-text': actionText
 });
-const intro = (ground: string, text: string) => ({ 'color.intro': ground, 'color.intro-text': text });
-const key = (ground: string, text: string) => ({ 'color.key': ground, 'color.key-text': text });
+const intro = (ground: Color, text: Color) => ({ 'color.intro': ground, 'color.intro-text': text });
+const key = (ground: Color, text: Color) => ({ 'color.key': ground, 'color.key-text': text });
 
 const VARIATIONS: StyleVariation[] = [
   styleVariation({
@@ -51,10 +57,10 @@ const VARIATIONS: StyleVariation[] = [
       'color.on-inverse': '#e9f7f3',
       'color.border': '#c3d2ce',
       'color.sand': '#d0e3dc',
-      ...header('#f6f7f3', '#12333b', '#0b3f4b', '#ffffff'),
-      ...panel('#105767', '#f0fbf8', '#cbe5df', '#f0d29b', '#e0faf4', '#0b3f4b'),
-      ...intro('#105767', '#f0fbf8'),
-      ...key('#e0faf4', '#0b3f4b')
+      ...header('#f6f7f3', '#12333b', brandStrong, onBrand),
+      ...panel(brand, '#f0fbf8', '#cbe5df', '#f0d29b', '#e0faf4', brandStrong),
+      ...intro(brand, '#f0fbf8'),
+      ...key('#e0faf4', brandStrong)
     }
   }),
   styleVariation({
@@ -74,10 +80,10 @@ const VARIATIONS: StyleVariation[] = [
       'color.on-inverse': '#f5f0df',
       'color.border': '#d9d1b6',
       'color.sand': '#ebe1bf',
-      ...header('#ebe1bf', '#232b18', '#384820', '#fbf7e6'),
-      ...panel('#ebe1bf', '#232b18', '#54573d', '#5b4a1e', '#384820', '#fbf7e6'),
+      ...header('#ebe1bf', '#232b18', brand, '#fbf7e6'),
+      ...panel('#ebe1bf', '#232b18', '#54573d', '#5b4a1e', brand, '#fbf7e6'),
       ...intro('#ebe1bf', '#232b18'),
-      ...key('#384820', '#f5f0df'),
+      ...key(brand, '#f5f0df'),
       'radius.button': '4px',
       'space.panorama-inset': '24px',
       'space.panel-lift': '72px',
@@ -101,8 +107,8 @@ const VARIATIONS: StyleVariation[] = [
       'color.on-inverse': '#f4f7e8',
       'color.border': '#cdd7c9',
       'color.sand': '#e2e9b9',
-      ...header('#ffffff', '#14302a', '#17493d', '#ffffff'),
-      ...panel('#ffffff', '#14302a', '#4f615a', '#2a6450', '#17493d', '#ffffff'),
+      ...header('#ffffff', '#14302a', brand, onBrand),
+      ...panel('#ffffff', '#14302a', '#4f615a', '#2a6450', brand, onBrand),
       ...intro('#cfd982', '#14302a'),
       ...key('#cfd982', '#14302a'),
       'text.eyebrow': { family: body, size: '0.9375rem', lineHeight: '1.4', weight: 600, tracking: '0em', transform: 'none' }
@@ -125,10 +131,10 @@ const VARIATIONS: StyleVariation[] = [
       'color.on-inverse': '#f1f3f8',
       'color.border': '#d0d5de',
       'color.sand': '#e2e6ed',
-      ...header('#1c3564', '#ffffff', '#ffffff', '#1c3564'),
-      ...panel('#f0f1f4', '#14213c', '#4d5566', '#1c3564', '#1c3564', '#ffffff'),
-      ...intro('#1c3564', '#ffffff'),
-      ...key('#1c3564', '#ffffff'),
+      ...header(brand, onBrand, onBrand, brand),
+      ...panel('#f0f1f4', '#14213c', '#4d5566', brand, brand, onBrand),
+      ...intro(brand, onBrand),
+      ...key(brand, onBrand),
       'text.display': { family: display, size: 'clamp(2.5rem, 1.35rem + 3.6vw, 4.5rem)', lineHeight: '1.04', weight: 500, tracking: '-0.03em' },
       'text.h1': { family: display, size: 'clamp(2.125rem, 1.5rem + 2.1vw, 3.25rem)', lineHeight: '1.08', weight: 500, tracking: '-0.026em' },
       'text.h2': { family: display, size: 'clamp(1.875rem, 1.45rem + 1.4vw, 2.5rem)', lineHeight: '1.14', weight: 500, tracking: '-0.022em' },
@@ -168,10 +174,10 @@ const VARIATIONS: StyleVariation[] = [
       'color.sky-text': '#1e2c35',
       'color.sky-action': '#263640',
       'color.sky-action-text': '#f1ede3',
-      ...header('#1e2c35', '#f1ede3', '#e8dabd', '#1e2c35'),
-      ...panel('#1e2c35', '#f1ede3', '#b9c4c6', '#dcc193', '#e8dabd', '#1e2c35'),
+      ...header('#1e2c35', '#f1ede3', brand, onBrand),
+      ...panel('#1e2c35', '#f1ede3', '#b9c4c6', '#dcc193', brand, onBrand),
       ...intro('#1e2c35', '#f1ede3'),
-      ...key('#e8dabd', '#1e2c35'),
+      ...key(brand, onBrand),
       'text.display': { family: display, size: 'clamp(2.5rem, 1.15rem + 4.7vw, 5.25rem)', lineHeight: '1.05', weight: 500, tracking: '-0.012em' },
       'text.eyebrow': { family: body, size: '0.75rem', lineHeight: '1.4', weight: 500, tracking: '0.16em', transform: 'uppercase' },
       'radius.sm': '0px',

@@ -28,17 +28,18 @@ export const WAYPOST_TOKENS: TokenDef[] = [
   { id: 'color.error', label: 'Errors', group: 'color', value: '#a32a1f' },
   { id: 'color.error-on-inverse', label: 'Errors on dark sections', group: 'color', value: '#ff9e94' },
   // Waypost's own colours: the bar, the title panel that meets the panorama, and the key column beside it. Each is a
-  // ground with what is drawn on it, so a style can make one saturated or dark and everything on it still reads.
+  // ground with what is drawn on it, so a style can make one saturated or dark and everything on it still reads. The
+  // buttons, the labels and the key column follow Brand until a style or a site gives them a colour of their own.
   { id: 'color.header', label: 'Header', group: 'color', value: '#f7f5ef', description: 'The bar at the top of every page.' },
   { id: 'color.header-text', label: 'Text on the header', group: 'color', value: '#22302f' },
-  { id: 'color.header-action', label: 'Header button', group: 'color', value: '#2c4a47' },
-  { id: 'color.header-action-text', label: 'Header button text', group: 'color', value: '#ffffff' },
+  { id: 'color.header-action', label: 'Header button', group: 'color', value: { token: 'color.brand' } },
+  { id: 'color.header-action-text', label: 'Header button text', group: 'color', value: { token: 'color.on-brand' } },
   { id: 'color.panel', label: 'Title panel', group: 'color', value: '#d9d4c7', description: 'The solid surface that carries the title and the facts beside a panorama.' },
   { id: 'color.panel-text', label: 'Text on the title panel', group: 'color', value: '#22302f' },
   { id: 'color.panel-muted', label: 'Quiet text on the title panel', group: 'color', value: '#465150' },
-  { id: 'color.panel-accent', label: 'Labels on the title panel', group: 'color', value: '#2c4a47' },
-  { id: 'color.panel-action', label: 'Title panel button', group: 'color', value: '#2c4a47' },
-  { id: 'color.panel-action-text', label: 'Title panel button text', group: 'color', value: '#ffffff' },
+  { id: 'color.panel-accent', label: 'Labels on the title panel', group: 'color', value: { token: 'color.brand' } },
+  { id: 'color.panel-action', label: 'Title panel button', group: 'color', value: { token: 'color.brand' } },
+  { id: 'color.panel-action-text', label: 'Title panel button text', group: 'color', value: { token: 'color.on-brand' } },
   // A white-sky illustration takes its ground from the page. Dark sites keep the drawing on light paper.
   { id: 'color.sky', label: 'Illustration paper', group: 'color', value: { token: 'color.surface-alt' }, description: 'A light ground for a town drawn against white. The white of the picture takes this colour.' },
   { id: 'color.sky-light', label: 'Light illustration paper', group: 'color', value: { token: 'color.background' } },
@@ -47,7 +48,7 @@ export const WAYPOST_TOKENS: TokenDef[] = [
   { id: 'color.sky-action-text', label: 'Text on the price plates', group: 'color', value: { token: 'color.on-brand' } },
   { id: 'color.intro', label: 'Page introduction', group: 'color', value: '#d9d4c7', description: 'The band that opens an inner page with its title.' },
   { id: 'color.intro-text', label: 'Text on the page introduction', group: 'color', value: '#22302f' },
-  { id: 'color.key', label: 'Key column', group: 'color', value: '#2c4a47', description: 'The column of routes beside a panorama, such as the days on offer.' },
+  { id: 'color.key', label: 'Key column', group: 'color', value: { token: 'color.brand' }, description: 'The column of routes beside a panorama, such as the days on offer.' },
   { id: 'color.key-text', label: 'Text on the key column', group: 'color', value: '#f4f1e8' },
   // The secondary (outlined) button: its text follows the text around it, and its edge is a softer shade of that text,
   // until a site gives them colours of their own. On dark and brand grounds it always follows the text there.
