@@ -593,5 +593,9 @@
 				"lead": "Illustrations for books, magazines and walls, drawn and painted by hand."
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "1cf230be3d791ed740a50e3fc6b14d9bd6df9547b7b3ce1403822adb0cd8a3e8",
+		"refused": "shows breadcrumbs that follow where each page sits in the site, which a design of your own can’t reproduce."
+	}
 }

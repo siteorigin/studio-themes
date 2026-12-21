@@ -257,5 +257,8 @@
 			"label": "Visitor information",
 			"description": "Access, arrival times or a short note on the entrance."
 		}
+	},
+	"rebuildReview": {
+		"implementation": "fb79ea55a056c722c0a19d91b64bc6bbaecdaa6cbbd5353d3dd53f3d4cec481d"
 	}
 }

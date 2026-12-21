@@ -350,5 +350,9 @@
 				}
 			]
 		}
+	},
+	"rebuildReview": {
+		"implementation": "a21ff2c75f23835c420d01da61c5eb3aad6cbc6b9d64defa73eebf3068583499",
+		"refused": "sets two photographs at one height by their shapes, with neither cropped, which a design of your own can’t reproduce."
 	}
 }

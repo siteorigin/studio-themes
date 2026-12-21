@@ -399,28 +399,41 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "item",
-											"tag": "details",
+											"id": "md-item",
+											"tag": "div",
+											"when": {
+												"$item": "question"
+											},
 											"children": [
 												{
 													"kind": "element",
-													"id": "summary",
-													"tag": "summary",
+													"id": "item",
+													"tag": "details",
 													"children": [
 														{
-															"kind": "text",
-															"id": "question",
-															"tag": "span",
+															"kind": "element",
+															"id": "summary",
+															"tag": "summary",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "question",
+																	"tag": "span",
+																	"text": {
+																		"$item": "question"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "rich",
+															"id": "answer",
 															"text": {
-																"$item": "question"
+																"$item": "answer"
 															}
 														}
-													]
-												},
-												{
-													"kind": "rich",
-													"id": "answer",
-													"text": {
+													],
+													"when": {
 														"$item": "answer"
 													}
 												}
@@ -743,5 +756,9 @@
 	],
 	"clippedPictures": [
 		"image"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "dc96690bf079bde3113dfb61fd2f6af570ff153d2f2f4507d287c33d9fe36f29",
+		"refused": "tells search engines its questions and answers, which a design of your own can’t."
+	}
 }

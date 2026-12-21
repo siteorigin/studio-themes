@@ -354,7 +354,10 @@
 												"$prop": "caption"
 											}
 										}
-									]
+									],
+									"when": {
+										"$prop": "image"
+									}
 								},
 								{
 									"kind": "element",
@@ -704,5 +707,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "86771cbc1c5e7fbfa43228262a6a6e3ad0c39f86e87c8cd05890d4aa55908443",
+		"refused": "enlarges the parts of a photograph you choose and marks them on the original, which a design of your own can’t reproduce."
 	}
 }

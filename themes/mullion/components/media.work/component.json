@@ -304,5 +304,9 @@
 		"heading",
 		"series",
 		"price"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "3ddea1585a1014c3acc1b430af1b7f6d7c47b00d5bf02aeb19bdf28585e8ac1c",
+		"refused": "sizes each work by its measurements, so several hang at one scale, which a design of your own can’t reproduce."
+	}
 }

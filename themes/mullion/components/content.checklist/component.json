@@ -539,5 +539,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "7c884d8b2d426a044ec0bfe340080f9a276bd46b46b37717278a4fde3dc194e5",
+		"refused": "lets visitors tick off tasks, counts them and prints the list, which a design of your own can’t do."
 	}
 }

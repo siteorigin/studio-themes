@@ -506,5 +506,8 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "bf8d4661d111bc18323e1dcab2b051758a3fe763c37125fbbe21be644f390664"
 	}
 }

@@ -581,5 +581,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "2fdfa204416d5e7573677c12dcd9f5731a69f8214495fe6a61749b1c52a4461d",
+		"refused": "works out rows of two and three quotations around the large ones, which a design of your own can’t reproduce."
 	}
 }

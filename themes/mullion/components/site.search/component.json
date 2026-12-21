@@ -377,5 +377,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "484e3a100189c194de01a56653f54e89a3d64bb658d17c96f4ee0cbc24f679f3",
+		"refused": "searches the site and shows the pages it finds, which a design of your own can’t reproduce."
 	}
 }

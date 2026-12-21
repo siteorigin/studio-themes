@@ -15,7 +15,6 @@
 		lead = '',
 		images = [],
 		imageEntrance = 'none',
-		pick = 0,
 		sheetCaptions = 'below',
 		variant_tone = 'default',
 		variant_layout = 'staggered',
@@ -86,11 +85,12 @@
 	const sheet = $derived(variant_layout === 'contact');
 	const inViewer = (item) => sheet && sheetCaptions === 'viewer' && item.action === 'image';
 	const labelled = $derived(sheet && shown.some((item) => has(item.caption) && !inViewer(item)));
-	// The one picture of a contact sheet set three frames wide and three high, counted from 1; with 0 they are all alike.
-	const picked = $derived(sheet ? Math.round(Number(pick) || 0) - 1 : -1);
+	// A frame of a contact sheet set three frames wide and three high. The choice is the picture's own, so it stays with
+	// its picture when the sheet is reordered.
+	const picked = (item) => sheet && item?.large === true;
 	// A contact sheet's chosen frame is its large picture. Give that one
 	// a head start when this gallery opens a page, the first otherwise.
-	const opening = $derived(so_eager && (shown[picked] ?? shown[0]));
+	const opening = $derived(so_eager && (shown.find(picked) ?? shown[0]));
 	// A story's uprights take turns at the two sides.
 	const uprights = $derived(shown.slice(1).filter((item) => tall(item.image)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
@@ -101,9 +101,9 @@
 		if (shown.length === 1) return variant_fit === 'contain' || sequence ? '100vw' : cropped(image, 3 / 2, '100vw');
 		if (story) return index ? (tall(image) ? '(min-width: 1320px) 728px, (min-width: 768px) 57vw, 100vw' : '(min-width: 1320px) 1256px, 100vw') : cropped(image, 2, '100vw');
 		// A sheet's frames are a fifth of the window, a quarter on a phone; an owner may set them larger.
-		// The picked one is three frames wide.
+		// A picked one is three frames wide.
 		if (sheet) {
-			const width = index === picked ? '(min-width: 768px) 65vw, 100vw' : labelled ? '(min-width: 768px) 34vw, 55vw' : '(min-width: 768px) 25vw, 34vw';
+			const width = picked(shown[index]) ? '(min-width: 768px) 65vw, 100vw' : labelled ? '(min-width: 768px) 34vw, 55vw' : '(min-width: 768px) 25vw, 34vw';
 			return variant_fit === 'contain' ? width : cropped(image, 3 / 2, width);
 		}
 		if (variant_layout === 'grid' && shown.length === 2) return '(min-width: 768px) 50vw, 100vw';
@@ -161,7 +161,7 @@
 						{@const row = sequence ? rows.get(item.id) : undefined}
 						<!-- In a sequence each picture is a plate or one of a pair; a pair's share of the row and shown ratio ride along. -->
 						<li
-							class={['gallery__item', tall(item.image) && 'gallery__item--tall', picked >= 0 && shown.indexOf(item) === picked && 'gallery__item--picked', row && (row.pair ? 'gallery__item--pair' : 'gallery__item--plate'), row?.opens && 'gallery__item--opens', story && uprights.indexOf(item) % 2 === 1 && 'gallery__item--far', so_o?.tile, so_oi?.[item.id]?.tile]}
+							class={['gallery__item', tall(item.image) && 'gallery__item--tall', picked(item) && 'gallery__item--picked', row && (row.pair ? 'gallery__item--pair' : 'gallery__item--plate'), row?.opens && 'gallery__item--opens', story && uprights.indexOf(item) % 2 === 1 && 'gallery__item--far', so_o?.tile, so_oi?.[item.id]?.tile]}
 							style:--gallery-own={ratio(item.image)}
 							style:--gallery-share={row?.pair ? row.share : undefined}
 						>

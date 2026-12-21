@@ -278,11 +278,21 @@ For each family, and once for the IDs that share a decision, check and record in
    example in `ai-examples.ts` needs, and record whether Studio's `examplesFor` returns it for that
    component. Studio drops one that does not validate
    ([#279](https://github.com/siteorigin/studio-themes/issues/279)).
-4. **Rebuild.** Record the reason the pinned Studio's `rebuildRefusal` (`studio/src/shared/theme-rebuild.ts`)
-   gives for Make it my own: offered, excluded for a reason the theme accepts (a shell part, form, store,
-   block, live list, player, or behaviour only its code has), or refused as unreviewed. Until
-   [siteorigin/studio#6330](https://github.com/siteorigin/studio/issues/6330) gives other themes a review path,
-   the last is a Studio limitation, not the theme's.
+4. **Rebuild.** Decide whether Make it my own can rebuild the section, once its code and manifest are final. Studio
+   already refuses a shell part, form, store section, block, live list and player, so those declare nothing. Read any
+   other section's code, every option included, against the pinned `studio/docs/themes.md` ("Make it my own"). Refuse
+   it where visitors would miss what its code works out: an arrangement set by the pictures' shapes or by grouping a
+   list, a measured scale, a visitor's own choices, a search, or data for search engines. A detail that varies with
+   the list, such as a column count or a rule, is no reason to refuse. Then print its declaration and paste it into
+   `component.json`, with `refused` where it applies:
+
+   ```sh
+   npm run build:fast -- --only <theme>
+   npx tsx --tsconfig tsconfig.json studio/scripts/check-rebuild.ts dist/packs/<theme> <componentId>
+   ```
+
+   A later change to the section's code or contract ends its review: read it again and print the line again in the
+   same change. `tests/rebuild-reviews.test.ts` names each one left behind.
 5. **Another host.** Place the source on an unlike theme's site and repeat the edit there
    ([#281](https://github.com/siteorigin/studio-themes/issues/281)).
 

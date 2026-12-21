@@ -427,6 +427,9 @@
 					},
 					"when": {
 						"$prop": "emptyNote"
+					},
+					"unless": {
+						"$prop": "items"
 					}
 				},
 				{

@@ -746,5 +746,9 @@
 	],
 	"clippedPictures": [
 		"image"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "d93023d4fd2dab60a3452059dd7e0f82d723f9ad33180612af36c97c4be4dd20",
+		"refused": "changes how it lays out its services by which of them have photographs, which a design of your own can’t reproduce."
+	}
 }

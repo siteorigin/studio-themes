@@ -529,5 +529,8 @@
 	},
 	"clippedPictures": [
 		"rowImage"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "bc20367d875c83b264a2be0460e2deefc855bbbed2b460876ffcf5f176427689"
+	}
 }

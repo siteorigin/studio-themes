@@ -116,9 +116,8 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           heading: 'Twenty pictures, two hours',
           headingLevel: 'h1',
           lead: 'A portrait session makes a set of twenty photographs. Mira also works by the day for businesses and by commission for longer projects.',
-          // The one that gets printed, third in the first row: seven frames across leave exactly its room.
-          pick: 3,
-          images: SHEET_ORDER.map((i) => [SHEET[i], i] as const).map(([alt, i]) => ({ id: `s-${i + 1}`, image: sampleImage(`ph-sheet-${String(i + 1).padStart(2, '0')}`, alt), caption: '', action: 'image' }))
+          // The one that gets printed is set large, third in the first row: seven frames across leave exactly its room.
+          images: SHEET_ORDER.map((i) => [SHEET[i], i] as const).map(([alt, i]) => ({ id: `s-${i + 1}`, image: sampleImage(`ph-sheet-${String(i + 1).padStart(2, '0')}`, alt), caption: '', action: 'image', large: i === SHEET_ORDER[2] }))
         }, { variant: { layout: 'contact' }, overrides: { root: { base: { paddingBlockEnd: tok('space.xl') } }, grid: { base: { 'var:sheetColumns': 7 } } } }),
         // What comes through your door for each: one hall, three times.
         b.place('pricing.plans', {
@@ -299,7 +298,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: '',
           lead: '',
-          images: [{ id: 'g-1', image: sampleImage('ph-days', 'Twelve narrow strips of one estuary set side by side, the horizon and one post level through all of them: fog, low tide, high water, rain, snow, stillness, storm, dusk, sun, mist, summer and a full moon'), caption: 'One post in the estuary, on twelve days. From Low Water, 2025 to now.', action: 'none' }]
+          images: [{ id: 'g-1', image: sampleImage('ph-days', 'Twelve narrow strips of one estuary set side by side, the horizon and one post level through all of them: fog, low tide, high water, rain, snow, stillness, storm, dusk, sun, mist, summer and a full moon'), caption: 'One post in the estuary, on twelve days. From Low Water, 2025 to now.', action: 'link', link: entryLink(LOW_WATER) }]
         }, { variant: { layout: 'sequence' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } }),
         b.place('content.steps', {
           eyebrow: '',

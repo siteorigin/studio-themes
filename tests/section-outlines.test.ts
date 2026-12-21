@@ -44,8 +44,9 @@ const HELD: Record<string, string[]> = {
   broadsheet: ['hero.split'],
   // Steps as list items, each with a title the Markdown copy reads as a heading and the page does not.
   cruet: ['content.steps-media'],
-  // Plans repeated as list items, each titled one level below the section's heading, with its own button.
-  mullion: ['pricing.plans'],
+  // Plans repeated as list items, each titled one level below the section's heading, with its own button; and pictures
+  // whose captions name a work, as a link where the work has a page.
+  mullion: ['pricing.plans', 'hero.split', 'intro.page'],
   // Facts in rows, and the words the outline holds itself for a fact with no value.
   purlin: ['block.facts'],
   // A guide whose panels a visitor chooses, the first shown as the page opens.
@@ -55,7 +56,11 @@ const HELD: Record<string, string[]> = {
 /** Differences that are the design's, not the outline's, each as the line it is found as, and why. */
 const ACCEPTED: Record<string, string> = {
   'broadsheet / hero.split / wide-no-image / caption: the page shows it, the outline does not':
-    'the stylesheet hides the figure, its caption with it, while it holds no picture, as the outline does'
+    'the stylesheet hides the figure, its caption with it, while it holds no picture, as the outline does',
+  'mullion / hero.split / pair-after-switch / detailCaption: the outline shows it, the page does not':
+    'the second picture is kept while a layout without one is chosen, and an outline cannot read the layout',
+  'mullion / intro.page / title-after-switch / caption: the outline shows it, the page does not':
+    'the picture is kept while a layout without one is chosen, and an outline cannot read the layout'
 };
 
 const previous = { packs: listThemes(), kept: keptReleases() };

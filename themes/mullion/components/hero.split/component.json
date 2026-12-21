@@ -1011,5 +1011,9 @@
 				"caption": "Estuary at first light, 2024."
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "3f8580c901d858cb69419d235828c4e9335daac9e1b049a4a8206637d9839343",
+		"refused": "lays itself out by the shape of its photograph, upright or panoramic, which a design of your own can’t reproduce."
+	}
 }

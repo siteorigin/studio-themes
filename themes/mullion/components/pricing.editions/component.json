@@ -784,5 +784,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "b5919420f21b038ae82900264177b9ad761e2b103c5ab119aac91929eff79557",
+		"refused": "draws its print sizes at one scale, worked out from their measurements, which a design of your own can’t reproduce."
 	}
 }

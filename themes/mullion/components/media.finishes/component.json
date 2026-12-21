@@ -413,5 +413,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "fb5d5d3980aff793a841d11eb0ae6ee26437dd2ace7f4697c1e345ca460bf051",
+		"refused": "gives each material its share of the board, worked out from the numbers you set, which a design of your own can’t reproduce."
 	}
 }

@@ -11,6 +11,8 @@ import { FINISHES, finishes, NO_LINK, type NavLink, shellFor, choices, paragraph
 /** The two rooms the opening pictures show, each of which its own caption leads to. */
 const BLUE_LANDING = 'en_mullionbluelanding';
 const READING_ROOM = 'en_mullionreadingroom';
+/** The room the Materials page's samples are for. */
+const OAK_KITCHEN = 'en_mullionoakkitchen';
 
 const DESCRIPTION = '{siteName} is an independent interior design studio making calm, practical rooms. The projects shown are concept interiors.';
 
@@ -245,7 +247,8 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Bring a sample',
           body: [
-            { type: 'p', spans: [{ text: 'It could be a floorboard from the old kitchen, a tile or the cloth on a favourite chair. We’ll bring a few things to try beside it at ' }, { text: 'the first visit', link: pageLink('questions') }, { text: '.' }] }
+            { type: 'p', spans: [{ text: 'It could be a floorboard from the old kitchen, a tile or the cloth on a favourite chair. We’ll bring a few things to try beside it at ' }, { text: 'the first visit', link: pageLink('questions') }, { text: '.' }] },
+            { type: 'p', spans: [{ text: 'See the oak, limestone and brass together in ' }, { text: 'the Oak Kitchen', link: entryLink(OAK_KITCHEN) }, { text: '.' }] }
           ]
         })
       ]),
@@ -411,7 +414,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             },
             body: 'The garden is narrow and the room is small, so we gave them one floor. The paint goes through the doors and stops at the wall. With the doors shut, the green still goes on outside.'
           },
-          {
+          entry(OAK_KITCHEN, {
             title: 'The Oak Kitchen',
             terms: { categories: ['kitchens'] },
             publishedAt: '2026-08-12',
@@ -431,7 +434,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               ])
             },
             body: 'We ran oak across the floor, up the walls and over the ceiling. The grain continues across the cupboard doors. A line of limestone catches the light under the long window.'
-          },
+          }),
           entry(READING_ROOM, {
             title: 'Reading Room',
             terms: { categories: ['living'] },

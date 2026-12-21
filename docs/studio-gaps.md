@@ -64,6 +64,11 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   Heading 1, Project health reads posts at Heading 1 that the page draws at Heading 2. It then reports page titles that
   are not there, or, with one post and no other title, misses that the page has none. No kit sets that. Set Heading
   level to Heading 2, which draws the same, and give the page a title of its own.
+- **An outline that depends on a layout.** An outline's `when` and `unless` read a property or an item, never the
+  chosen variant, though `shownWhen` can. So a caption kept in a layout that hides it still reaches the Markdown copy
+  (Mullion's `hero.split` second caption and `intro.page` caption, held as accepted differences in
+  [the outline tests](../tests/section-outlines.test.ts)), and Mullion's `faq.list` questions are headings on the page
+  in its Columns and Labels layouts but not in its outline. The page itself is right. No upstream issue is filed yet.
 - **Grouped lists in the Markdown copy.** Studio groups a menu's courses and a schedule's days itself only for
   Foundation's sections ([`rendersAsShipped`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/shipped-copy.ts#L325-L327)).
   Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's Markdown copy and
