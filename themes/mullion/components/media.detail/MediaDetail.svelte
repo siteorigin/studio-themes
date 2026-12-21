@@ -18,6 +18,8 @@
 		image,
 		caption = '',
 		openImage = true,
+		linkLabel = '',
+		link = null,
 		details,
 		guide = true,
 		selector = 'numbers',
@@ -115,6 +117,8 @@
 								{/if}
 							</figure>
 						</SoAction>
+						<!-- Beside the picture's own link, never inside it: the picture opens at full size, this leads to the project. -->
+						{#if has(linkLabel)}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['study__link', so_o?.link]}>{linkLabel}</SoLink>{/if}
 					</div>
 				{/if}
 				{#if notes.length}
@@ -328,6 +332,10 @@
 	.study__caption {
 		max-width: 50em;
 		margin-block-start: var(--so-space-sm);
+	}
+
+	:where(.study__plate) > :global(.study__link) {
+		margin-block-start: var(--so-space-xs);
 	}
 
 	/* The index stays above the selected detail, so a longer explanation

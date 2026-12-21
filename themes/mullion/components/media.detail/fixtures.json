@@ -47,6 +47,59 @@
 			]
 		}
 	},
+	"linked-work": {
+		"props": {
+			"image": {
+				"assetId": "@media:ar-corner-1",
+				"alt": "A timber shopfront lit up at dusk."
+			},
+			"heading": "At the corner",
+			"caption": "Corner bakery, street elevation",
+			"details": [
+				{
+					"id": "detail-1",
+					"title": "Windows",
+					"note": "The height of the sill determines how much of the room the street can see.",
+					"x": 72,
+					"y": 62,
+					"zoom": 2,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"title": "Materials",
+					"note": "The timber runs past the window and frames the door.",
+					"x": 52,
+					"y": 70,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "detail-3",
+					"title": "Light",
+					"note": "A lamp over the counter picks out the edge of each loaf.",
+					"x": 42,
+					"y": 54,
+					"zoom": 3,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"linkLabel": "See the Corner Bakery",
+			"link": {
+				"type": "url",
+				"target": "https://example.org/corner-bakery"
+			}
+		}
+	},
 	"drawing": {
 		"props": {
 			"image": {

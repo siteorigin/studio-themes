@@ -759,6 +759,6 @@
 	],
 	"rebuildReview": {
 		"implementation": "dc96690bf079bde3113dfb61fd2f6af570ff153d2f2f4507d287c33d9fe36f29",
-		"refused": "tells search engines its questions and answers, which a design of your own can’t."
+		"refused": "can open its first answer as the page opens and keep only one open at a time, which a design of your own can’t reproduce."
 	}
 }

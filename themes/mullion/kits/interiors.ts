@@ -11,7 +11,7 @@ import { FINISHES, finishes, NO_LINK, type NavLink, shellFor, choices, paragraph
 /** The two rooms the opening pictures show, each of which its own caption leads to. */
 const BLUE_LANDING = 'en_mullionbluelanding';
 const READING_ROOM = 'en_mullionreadingroom';
-/** The room the Materials page's samples are for. */
+/** The room the Materials page looks at closely. */
 const OAK_KITCHEN = 'en_mullionoakkitchen';
 
 const DESCRIPTION = '{siteName} is an independent interior design studio making calm, practical rooms. The projects shown are concept interiors.';
@@ -236,6 +236,8 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           lead: 'Most of the room is oak. Every time you come in you reach for a piece of brass.',
           image: sampleImage('in-kitchen-1'),
           caption: 'The Oak Kitchen in morning light',
+          linkLabel: 'See the Oak Kitchen',
+          link: entryLink(OAK_KITCHEN),
           selector: 'titles',
           details: [
             { id: 'table', title: 'Table', x: 13, y: 75, zoom: 2.6, note: 'The morning sun lands here. We tried the oil on an offcut in that patch of light before settling on it for the whole room.' },
@@ -247,8 +249,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Bring a sample',
           body: [
-            { type: 'p', spans: [{ text: 'It could be a floorboard from the old kitchen, a tile or the cloth on a favourite chair. We’ll bring a few things to try beside it at ' }, { text: 'the first visit', link: pageLink('questions') }, { text: '.' }] },
-            { type: 'p', spans: [{ text: 'See the oak, limestone and brass together in ' }, { text: 'the Oak Kitchen', link: entryLink(OAK_KITCHEN) }, { text: '.' }] }
+            { type: 'p', spans: [{ text: 'It could be a floorboard from the old kitchen, a tile or the cloth on a favourite chair. We’ll bring a few things to try beside it at ' }, { text: 'the first visit', link: pageLink('questions') }, { text: '.' }] }
           ]
         })
       ]),

@@ -57,8 +57,12 @@ const HELD: Record<string, string[]> = {
 const ACCEPTED: Record<string, string> = {
   'broadsheet / hero.split / wide-no-image / caption: the page shows it, the outline does not':
     'the stylesheet hides the figure, its caption with it, while it holds no picture, as the outline does',
+  'mullion / hero.split / pair-after-switch / detailTitle: the outline shows it, the page does not':
+    'the second picture is kept while a layout without one is chosen, and an outline cannot read the layout',
   'mullion / hero.split / pair-after-switch / detailCaption: the outline shows it, the page does not':
     'the second picture is kept while a layout without one is chosen, and an outline cannot read the layout',
+  'mullion / intro.page / title-after-switch / captionTitle: the outline shows it, the page does not':
+    'the picture is kept while a layout without one is chosen, and an outline cannot read the layout',
   'mullion / intro.page / title-after-switch / caption: the outline shows it, the page does not':
     'the picture is kept while a layout without one is chosen, and an outline cannot read the layout'
 };
@@ -143,6 +147,20 @@ describe('section outlines read as their sections render', () => {
     expect(found.filter((f) => !Object.hasOwn(ACCEPTED, f))).toEqual([]);
     // An accepted difference that no longer shows is taken out.
     for (const key of Object.keys(ACCEPTED).filter((k) => k.startsWith(`${theme} / ${id} / `))) expect(found, key).toContain(key);
+  });
+
+  // Sections whose other cases differ in ways the outline cannot say, held for what each of these cases hides.
+  it.each([
+    ['content.pages', 'whole-prints', 'items.description', 'its descriptions are turned off'],
+    ['media.detail', 'missing-image', 'caption', 'there is no picture for it'],
+    ['faq.list', 'unfinished-answers', 'items.question', 'an answer or a question is not written yet'],
+    ['blog.posts', 'no-matches', 'lead', 'the empty note stands in its place'],
+    ['hero.screenshot', 'named-caption', 'captionTitle', 'the work has no page, and its name still shows']
+  ])('mullion %s %s leaves %s as the page has it: %s', async (id, name, field) => {
+    const project = outlineProject(root, packs.get('mullion')!, [id]);
+    expect(project.cases.map((c) => c.name)).toContain(name);
+    const lines = (await outlineFindings('mullion', project)).map(findingLine);
+    expect(lines.filter((l) => l.startsWith(`mullion / ${id} / ${name} / ${field}: the `) && !l.includes('puts it in'))).toEqual([]);
   });
 
   it('reads the words the Markdown copy writes, in its order', () => {

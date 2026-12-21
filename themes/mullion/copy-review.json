@@ -26,8 +26,17 @@
 			"image": "The picture itself. Its width and height only decide the shape of its frame."
 		}
 	},
+	"media.detail": {
+		"source": "e13fa34ceff16837756103e8b932b2b242a8e6ae148eeb3e821c2041b237ac2f",
+		"reviewed": {
+			"heading": "The heading’s text, which also names the row of detail buttons to a screen reader.",
+			"caption": "Only ever the caption’s text. It stands inside the picture’s link, whose destination is the picture’s own file.",
+			"details.title": "The words of the detail’s title and of its button. Whether there are any decides if the detail is shown, and its IDs are made from the item’s own.",
+			"details.note": "Only ever the detail’s text. Whether there is any decides if the detail is shown, and its IDs are made from the item’s own."
+		}
+	},
 	"media.gallery": {
-		"source": "f9acfa2fecaa42f06df442811ce6ddb683eacc824a3552297690ec44db179ee7",
+		"source": "cddf1ca77259a9ff0bba554d233ecc5e43956b88dbb4bc78d1aafdeaae322608",
 		"reviewed": {
 			"eyebrow": "Only ever the eyebrow’s text. Whether there is one also decides where the lead starts beside it."
 		}

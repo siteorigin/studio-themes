@@ -101,9 +101,9 @@
 		if (shown.length === 1) return variant_fit === 'contain' || sequence ? '100vw' : cropped(image, 3 / 2, '100vw');
 		if (story) return index ? (tall(image) ? '(min-width: 1320px) 728px, (min-width: 768px) 57vw, 100vw' : '(min-width: 1320px) 1256px, 100vw') : cropped(image, 2, '100vw');
 		// A sheet's frames are a fifth of the window, a quarter on a phone; an owner may set them larger.
-		// A picked one is three frames wide.
+		// A picked one is three frames wide, which is all of a sheet of three or fewer.
 		if (sheet) {
-			const width = picked(shown[index]) ? '(min-width: 768px) 65vw, 100vw' : labelled ? '(min-width: 768px) 34vw, 55vw' : '(min-width: 768px) 25vw, 34vw';
+			const width = picked(shown[index]) ? (shown.length > 3 ? '(min-width: 768px) 65vw, 100vw' : '100vw') : labelled ? '(min-width: 768px) 34vw, 55vw' : '(min-width: 768px) 25vw, 34vw';
 			return variant_fit === 'contain' ? width : cropped(image, 3 / 2, width);
 		}
 		if (variant_layout === 'grid' && shown.length === 2) return '(min-width: 768px) 50vw, 100vw';

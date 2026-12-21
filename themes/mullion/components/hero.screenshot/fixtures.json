@@ -319,6 +319,23 @@
 			}
 		}
 	},
+	"named-caption": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ar-terrace-1",
+				"alt": "A house stepping down a hillside in terraces of concrete and timber"
+			},
+			"caption": "",
+			"captionTitle": "Offcuts from the north wall of the old printing works at Newcastle upon Tyne",
+			"captionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
 	"whole-drawing": {
 		"variants": {
 			"fit": "contain",

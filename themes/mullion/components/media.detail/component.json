@@ -99,6 +99,21 @@
 			"label": "Open the original at full size",
 			"description": "The whole picture opens in the image viewer without its guide. The details stay on the page."
 		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Link under the picture",
+			"maxLength": 90,
+			"default": "",
+			"description": "Lead to the project the picture belongs to. The picture itself opens at full size."
+		},
+		"link": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		},
 		"details": {
 			"type": "list",
 			"label": "Details",
@@ -277,6 +292,7 @@
 		"heading",
 		"lead",
 		"caption",
+		"linkLabel",
 		"details.title",
 		"details.note"
 	],
@@ -352,6 +368,20 @@
 											},
 											"when": {
 												"$prop": "caption"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "link",
+											"link": {
+												"$prop": "link"
+											},
+											"label": {
+												"$prop": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "linkLabel"
 											}
 										}
 									],
@@ -535,6 +565,14 @@
 				"maxWidth"
 			]
 		},
+		"link": {
+			"nodeId": "link",
+			"label": "Link under the picture",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"rail": {
 			"nodeId": "rail",
 			"label": "Detail column",
@@ -709,7 +747,7 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "86771cbc1c5e7fbfa43228262a6a6e3ad0c39f86e87c8cd05890d4aa55908443",
+		"implementation": "1e276f946f79c9b99f52a97a8014ea686823bdc7e72af5aa634484a681bf5e28",
 		"refused": "enlarges the parts of a photograph you choose and marks them on the original, which a design of your own can’t reproduce."
 	}
 }

@@ -279,7 +279,12 @@
 			"caption": "Court House, the new garden room seen from the lawn.",
 			"eyebrow": "Renovations",
 			"heading": "Court House",
-			"lead": "A glazed room brings daylight back into the centre of a narrow terrace."
+			"lead": "A glazed room brings daylight back into the centre of a narrow terrace.",
+			"captionTitle": "Garden Room",
+			"captionLink": {
+				"type": "url",
+				"target": "https://example.org/garden-room"
+			}
 		}
 	},
 	"plate-only": {

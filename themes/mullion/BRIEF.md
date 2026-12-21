@@ -97,7 +97,7 @@ artist's keeps a place in masking tape beside a framed print.
 - `blog`: `blog.posts` is the work index. Sequence hangs pictures by their shape as above; Masonry stands a row of works
   at one height, uncropped, captions on one line; Text is a ruled index. `blog.featured` is one large entry.
 - `media`: `media.gallery` runs a project's pictures as plates and pairs, staggered, or in a grid, cropped or whole; as
-  a story, each caption before its picture; or as a contact sheet from edge to edge, with a frame set large or none.
+  a story, each caption before its picture; or as a contact sheet from edge to edge, with any frame set large.
   `media.carousel` is a strip of one height.
 - `content` and `features`: `content.media` sets a picture beside its words, which stand on its foot in a narrow rail and
   follow the heading in a wide one. Lists are ruled rows, never boxes.

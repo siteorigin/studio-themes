@@ -1726,5 +1726,27 @@
 			},
 			"caption": "A picture once hung here."
 		}
+	},
+	"unfinished-answers": {
+		"props": {
+			"heading": "Before the first visit",
+			"items": [
+				{
+					"id": "ready",
+					"question": "Do we need drawings?",
+					"answer": "No. Bring a few photographs of the room."
+				},
+				{
+					"id": "waiting",
+					"question": "How long will it take?",
+					"answer": ""
+				},
+				{
+					"id": "unasked",
+					"question": "",
+					"answer": "An answer whose question is not written yet."
+				}
+			]
+		}
 	}
 }

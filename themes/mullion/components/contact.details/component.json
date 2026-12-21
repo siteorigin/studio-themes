@@ -616,7 +616,6 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "380e7612b0303090196af4d6e6ab7f98d960c9f2db6d48077e34c9a6e36faa6b",
-		"refused": "tells search engines the business’s contact details, which a design of your own can’t."
+		"implementation": "380e7612b0303090196af4d6e6ab7f98d960c9f2db6d48077e34c9a6e36faa6b"
 	}
 }

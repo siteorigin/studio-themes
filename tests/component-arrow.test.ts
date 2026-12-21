@@ -41,6 +41,7 @@ const FIXTURES: Record<string, Record<string, string[]>> = {
     'hero.split': ['linked-caption', 'pair-linked-works'],
     'intro.page': ['picture-linked-work'],
     'media.carousel': ['links'],
+    'media.detail': ['linked-work'],
     'media.work': ['row']
   },
   pavilion: {
