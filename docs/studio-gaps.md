@@ -55,13 +55,15 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   outline can say both cases ([SVELTE](SVELTE.md#the-manifest)). Those of Cruet's `pricing.menu` and
   `content.schedule`, Rondo's `features.grid` and `features.alternating`, Pavilion's `team.grid` and `routes.growing`,
   and Waypost's `team.grid` and `blog.posts` do. Any other theme's section needs the same before a kit leaves its
-  heading empty. The smallest change upstream is for `itemHeadingFor` to know whether the section has a heading. No
-  upstream issue is filed yet. [The untitled section tests](../tests/untitled-sections.test.ts) hold what the pages
+  heading empty. The smallest change upstream is an outline flag for a title that takes the section's own level when
+  the heading is empty: not every section does, and Foundation's `features.grid` always goes one lower. No upstream
+  issue is filed yet. [The untitled section tests](../tests/untitled-sections.test.ts) hold what the pages
   themselves serve.
 - **A heading level the markup limits.** An outline names a level or the property that holds it, never a calculation.
   Waypost's `blog.posts` draws its posts no higher than Heading 2, so with its heading empty and Heading level set to
-  Heading 1, Project health reports posts at Heading 1 that the page draws at Heading 2. No kit sets that. Choosing
-  Heading 2, as the message advises, clears it and draws the same.
+  Heading 1, Project health reads posts at Heading 1 that the page draws at Heading 2. It then reports page titles that
+  are not there, or, with one post and no other title, misses that the page has none. No kit sets that. Set Heading
+  level to Heading 2, which draws the same, and give the page a title of its own.
 - **Grouped lists in the Markdown copy.** Studio groups a menu's courses and a schedule's days itself only for
   Foundation's sections ([`rendersAsShipped`](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/shipped-copy.ts#L325-L327)).
   Another theme's are read from their outline, which can't group a list by one of its fields. Cruet's Markdown copy and
@@ -99,8 +101,8 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
 - **Source and site responsibilities.** The component ships its own Svelte. Its host supplies core
   classes, fonts and tokens. The editor supplies part styles. A theme-wide CSS selector that reaches
   into one component breaks this division. See [portability](SVELTE.md#portability-the-theme-contract).
-  A component reads any `--so-*` variable outside the core with a fallback, even one its own theme defines
-  ([release requirements](../shared/builder-requirements.ts)).
+  A component reads any `--so-*` variable outside the core with a fallback, even one its own theme defines, unless it
+  sets the variable itself or Studio's runtime supplies it ([release requirements](../shared/builder-requirements.ts)).
 
 ## Resolved limitations and what to use now
 
