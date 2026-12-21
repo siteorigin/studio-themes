@@ -36,7 +36,9 @@
 	const booking = $derived(has(actionLabel) && (has(actionLink) || so_editing));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// With an entrance picture or map, keep the address with the hours across from it.
-	const besideHours = $derived(slot_location && hasIntro && (has(hours) || has(notice) || booking));
+	const besideHours = $derived(
+		slot_location && hasIntro && (has(address) || directions || has(access)) && (has(hours) || has(notice) || booking)
+	);
 </script>
 
 <section
@@ -74,44 +76,49 @@
 			</div>
 		{/if}
 		{#if has(hours) || has(notice) || booking}
-			<div class={['visit__schedule', so_o?.schedule]}>
+			<div class={['visit__beside', besideHours && 'visit__beside--address']}>
 				{#if besideHours}
-					{#if has(address) || directions}
-						<div class="visit__where">
-							{#if has(address)}<p class={['visit__address', so_o?.address]} data-so-text={so_text?.('address')}>{address}</p>{/if}
-							{#if directions}
-								<SoLink link={directionsLink} appearance="text" class={['visit__directions', so_o?.directions]} data-so-text={so_text?.('directionsLabel')}>{directionsLabel}</SoLink>
-							{/if}
-						</div>
-					{/if}
-					{#if has(access)}<p class={['visit__access', so_o?.access]} data-so-text={so_text?.('access')}>{access}</p>{/if}
-				{/if}
-				{#if has(hours)}
-					<div class="visit__hours">
-						{#if has(hoursHeading)}
-							{#if has(heading)}
-								<svelte:element this={itemHeading} class={['visit__title', so_o?.hoursHeading]} data-so-text={so_text?.('hoursHeading')}>{hoursHeading}</svelte:element>
-							{:else}
-								<svelte:element this={headingLevel} class={['visit__title', so_o?.hoursHeading]} data-so-text={so_text?.('hoursHeading')}>{hoursHeading}</svelte:element>
-							{/if}
-						{/if}
-						<ul class="visit__ledger">
-							{#each hours as item (item.id)}
-								{#if has(item.day) || has(item.time) || has(item.note)}
-									<li class={['visit__row', so_o?.row, so_oi?.[item.id]?.row]}>
-										{#if has(item.day)}<p class={['visit__day', so_o?.day, so_oi?.[item.id]?.day]} data-so-text={so_text?.('hours.day', item.id)}>{item.day}</p>{/if}
-										{#if has(item.time)}<p class={['visit__time', so_o?.time, so_oi?.[item.id]?.time]} data-so-text={so_text?.('hours.time', item.id)}>{item.time}</p>{/if}
-										{#if has(item.note)}<p class={['visit__note', so_o?.note, so_oi?.[item.id]?.note]} data-so-text={so_text?.('hours.note', item.id)}>{item.note}</p>{/if}
-									</li>
+					<!-- Still the Location part: hidden or spaced, the address goes with its picture, never with the hours. -->
+					<div class={['visit__arrival', so_o?.place]}>
+						{#if has(address) || directions}
+							<div class="visit__where">
+								{#if has(address)}<p class={['visit__address', so_o?.address]} data-so-text={so_text?.('address')}>{address}</p>{/if}
+								{#if directions}
+									<SoLink link={directionsLink} appearance="text" class={['visit__directions', so_o?.directions]} data-so-text={so_text?.('directionsLabel')}>{directionsLabel}</SoLink>
 								{/if}
-							{/each}
-						</ul>
+							</div>
+						{/if}
+						{#if has(access)}<p class={['visit__access', so_o?.access]} data-so-text={so_text?.('access')}>{access}</p>{/if}
 					</div>
 				{/if}
-				{#if has(notice)}<p class={['visit__notice', so_o?.notice]} data-so-text={so_text?.('notice')}>{notice}</p>{/if}
-				{#if booking}
-					<SoLink link={actionLink} appearance="primary" class={['visit__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
-				{/if}
+				<div class={['visit__schedule', so_o?.schedule]}>
+					{#if has(hours)}
+						<div class="visit__hours">
+							{#if has(hoursHeading)}
+								{#if has(heading)}
+									<svelte:element this={itemHeading} class={['visit__title', so_o?.hoursHeading]} data-so-text={so_text?.('hoursHeading')}>{hoursHeading}</svelte:element>
+								{:else}
+									<svelte:element this={headingLevel} class={['visit__title', so_o?.hoursHeading]} data-so-text={so_text?.('hoursHeading')}>{hoursHeading}</svelte:element>
+								{/if}
+							{/if}
+							<ul class="visit__ledger">
+								{#each hours as item (item.id)}
+									{#if has(item.day) || has(item.time) || has(item.note)}
+										<li class={['visit__row', so_o?.row, so_oi?.[item.id]?.row]}>
+											{#if has(item.day)}<p class={['visit__day', so_o?.day, so_oi?.[item.id]?.day]} data-so-text={so_text?.('hours.day', item.id)}>{item.day}</p>{/if}
+											{#if has(item.time)}<p class={['visit__time', so_o?.time, so_oi?.[item.id]?.time]} data-so-text={so_text?.('hours.time', item.id)}>{item.time}</p>{/if}
+											{#if has(item.note)}<p class={['visit__note', so_o?.note, so_oi?.[item.id]?.note]} data-so-text={so_text?.('hours.note', item.id)}>{item.note}</p>{/if}
+										</li>
+									{/if}
+								{/each}
+							</ul>
+						</div>
+					{/if}
+					{#if has(notice)}<p class={['visit__notice', so_o?.notice]} data-so-text={so_text?.('notice')}>{notice}</p>{/if}
+					{#if booking}
+						<SoLink link={actionLink} appearance="primary" class={['visit__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
+					{/if}
+				</div>
 			</div>
 		{/if}
 	</div>
@@ -135,7 +142,7 @@
 	}
 
 	.visit:where(:not(.visit--editing):not(:has(.visit__place, .visit__row, .visit__notice, :global(.visit__action)))),
-	.visit__schedule:where(:not(:has(.visit__where, .visit__access, .visit__row, .visit__notice, :global(.visit__action)))),
+	.visit__schedule:where(:not(:has(.visit__row, .visit__notice, :global(.visit__action)))),
 	.visit__hours:where(:not(:has(.visit__row))) {
 		display: none;
 	}
@@ -153,7 +160,13 @@
 		flex-direction: column;
 		max-width: var(--so-container-reading);
 	}
+	/* Without the address in it, the hours stand in the row by themselves. */
+	.visit__beside {
+		display: contents;
+	}
 	.visit__place,
+	.visit__beside:where(.visit__beside--address),
+	.visit__arrival,
 	.visit__schedule {
 		display: flex;
 		flex-direction: column;
@@ -170,7 +183,8 @@
 	:where(.visit--layout-default, .visit--layout-hours-first) .visit__place {
 		flex: var(--visit-split) 1 0;
 	}
-	:where(.visit--layout-default, .visit--layout-hours-first) .visit__schedule {
+	:where(.visit--layout-default, .visit--layout-hours-first) .visit__beside,
+	:where(.visit--layout-default, .visit--layout-hours-first) :where(.visit__beside:not(.visit__beside--address)) > .visit__schedule {
 		flex: calc(12 - var(--visit-split)) 1 0;
 	}
 	:where(.visit--layout-hours-first) .visit__inner {

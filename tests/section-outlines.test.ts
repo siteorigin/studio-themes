@@ -117,11 +117,6 @@ const pictured = (image: unknown) => Boolean((image as { assetId?: string | null
 /** The tabs Foundation's Tabs section opens: those with something in their panel. */
 const openable = (set: Settings) =>
   rows(set.tabs).filter((tab) => has(tab.heading) || rows(tab.copy).length > 0 || pictured(tab.image) || (has(tab.actionLabel) && linked(tab.actionLink)));
-/** Whether Foundation's Visit section sets its address with its hours: it has words of its own, a filled location and a schedule. */
-const besideHours = (set: Settings) =>
-  rows((set.slots as Record<string, unknown> | undefined)?.location).length > 0 &&
-  [set.eyebrow, set.heading, set.lead].some(has) &&
-  (rows(set.hours).length > 0 || has(set.notice) || (has(set.actionLabel) && linked(set.actionLink)));
 
 /**
  * Differences that are the design's, not the outline's, each as the line it is found as, and why. `*` for the case is
@@ -173,16 +168,6 @@ const ACCEPTED: Record<string, string | { why: string; when: (set: Settings) => 
     ].map(([field, parts]) => [
       `foundation / blog.posts / * / ${field}: the outline puts it in container, ${parts}, spread, the page in container, ${parts}`,
       { why: 'a page opening’s featured posts alone share a part with its words, and the site of these cases has no posts', when: () => true }
-    ])
-  ),
-  ...Object.fromEntries(
-    [
-      ['address', 'address, container, place, root', 'address, container, root, schedule'],
-      ['directionsLabel', 'container, directions, place, root', 'container, directions, root, schedule'],
-      ['access', 'access, container, place, root', 'access, container, root, schedule']
-    ].map(([field, outline, page]) => [
-      `foundation / contact.visit / * / ${field}: the outline puts it in ${outline}, the page in ${page}`,
-      { why: 'beside a picture or map the address stands over the hours, and an outline can’t ask whether a slot is filled', when: besideHours }
     ])
   ),
   'foundation / block.download / * / files.format: the outline reads not a heading, a list item, the page not a heading, a list item, a link': {
@@ -540,6 +525,21 @@ describe('section outlines read as their sections render', () => {
     const pageId = hidingPart(project, 'editorial-label', 'content');
     expect(outlineReads(project.state, pageId)!.map((r) => r.key)).toEqual(['caption']);
     expect(await check('broadsheet', project)).toEqual([]);
+  });
+
+  // Foundation's Visit section moves its address over the hours once a picture or map fills its location. It is still
+  // the Location part there, so hiding either part takes the same words off the page and out of the Markdown copy.
+  it.each([
+    { name: 'default', part: 'place', kept: ['hoursHeading'], gone: ['heading', 'address', 'access'] },
+    { name: 'default', part: 'schedule', kept: ['heading', 'address', 'access'], gone: ['hoursHeading'] },
+    { name: 'entrance', part: 'place', kept: ['hoursHeading'], gone: ['heading', 'address', 'access'] },
+    { name: 'entrance', part: 'schedule', kept: ['heading', 'address', 'access'], gone: ['hoursHeading'] }
+  ])('hides the address of a visit with its location, never with its hours: $name without its $part', async ({ name, part, kept, gone }) => {
+    const project = outlineProject(root, packs.get('foundation')!, ['contact.visit'], { 'contact.visit': [name] });
+    const read = outlineReads(project.state, hidingPart(project, name, part))!.map((r) => r.key);
+    expect(read).toEqual(expect.arrayContaining(kept));
+    expect(read.filter((key) => gone.includes(key))).toEqual([]);
+    expect(await check('foundation', project)).toEqual([]);
   });
 
   it('reads a button only while it leads somewhere', () => {
