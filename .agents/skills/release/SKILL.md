@@ -63,12 +63,13 @@ run's releases as they were signed, never rebuilt. It refuses a run whose `verif
 `sopack-verification` that job did not upload, and publishes the `sopack-release` artifact the verification names, by
 ID, only if its bytes are the digest that was verified, each release one for one with a verified row (`verified.mjs`).
 It builds the next catalogue index from the one published now and
-those releases (`npm run catalogue`, scripts/catalogue.ts), signs it with the catalogue key, uploads each new archive,
-cover and full-length capture to its content-addressed path, 32 at a time, each checked at its public URL as it goes, then
-the index (`npm run catalogue:upload`, scripts/catalogue-upload.ts): a wave of new themes publishes in minutes. The index lists each theme's
+those releases (`npm run catalogue`, scripts/catalogue.ts), lists each release's pictures in a previews file of its own
+that the index names, prints the index's projected signed size and the room left, signs it with the catalogue key,
+uploads each new archive, cover, full-length capture and previews file to its content-addressed path, 32 at a time, each
+checked at its public URL as it goes, then the index (`npm run catalogue:upload`, scripts/catalogue-upload.ts): a wave of new themes publishes in minutes. The index lists each theme's
 current release alone, so a new one replaces the one before, which stays in the index archived for the projects made
 with it (its archive is kept; it offers nothing), and the workflow's daily sweep (scripts/catalogue-sweep.sh) deletes
-the replaced release's covers and captures 14 days after. A version is published once and versions only rise: a release the index already lists at the same digest is left as it is, and one
+the replaced release's previews file, covers and captures 14 days after. A version is published once and versions only rise: a release the index already lists at the same digest is left as it is, and one
 at another digest, or older than the one listed, stops the publish. Its
 weekly renewal re-signs the index alone, so it never lapses while nothing ships.
 
@@ -297,7 +298,7 @@ lists is only noted); without it, differences are notes.
 
 It reads the live index as an app does (verified with the catalogue keys the pinned Studio trusts, and usable now)
 and checks that it lists every release of the run at its digest, with an archive at its URL that is the bytes the run
-signed. A `FAIL` right after publishing can be the edge cache: it asks past it, so run it once more after a minute,
+signed. It reads each release's pictures from the previews file the index names, and fails a release that has none. A `FAIL` right after publishing can be the edge cache: it asks past it, so run it once more after a minute,
 then report it.
 
 ## 8. Check it in SiteOrigin Studio

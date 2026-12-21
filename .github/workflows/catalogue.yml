@@ -9,9 +9,9 @@ name: Catalogue
 # `sopack-verification`, while it ran; the releases published are the `sopack-release` artifact it names, by ID, and
 # only if its bytes are the digest it verified, each release one for one with a verified row
 # (.agents/skills/release/scripts/verified.mjs). `npm run catalogue` (scripts/catalogue.ts) builds the next index from the one published now and those
-# releases, checks each from its own archive, and signs it with the catalogue key; scripts/catalogue-upload.ts writes
-# each new archive and cover to its content-addressed path where nothing is, then the index, only over the index it was
-# built from. It runs in `theme-release`, the environment that holds the catalogue key for publishing, which allows
+# releases, checks each from its own archive, lists each release's pictures in a previews file of its own that the index
+# names, and signs it with the catalogue key; scripts/catalogue-upload.ts writes each new archive, picture and previews
+# file to its content-addressed path where nothing is, then the index, only over the index it was built from. It runs in `theme-release`, the environment that holds the catalogue key for publishing, which allows
 # `develop` alone.
 #
 # The index lists each theme's current release alone: a new release replaces the one before it, which stays in the
@@ -23,8 +23,9 @@ name: Catalogue
 # path. It runs in `theme-catalogue-renewal`, which holds the catalogue key and never the release
 # key, and writes `index.json` alone.
 #
-# Sweep (daily, or a dispatch with `sweep` ticked): scripts/catalogue-sweep.sh deletes the archives and covers the
-# published index no longer names (a replaced release's pictures, a withdrawn release's archive), 14 days after the
+# Sweep (daily, or a dispatch with `sweep` ticked): scripts/catalogue-sweep.sh deletes the archives, previews files and
+# pictures that neither the published index nor a previews file it names lists any longer (a replaced release's previews
+# file and pictures, a withdrawn release's archive), 14 days after the
 # release that stopped naming them, so no app or person still looking at the old release finds its files gone. It runs in `theme-release` for the
 # bucket's credentials, and needs no key.
 #
@@ -37,7 +38,7 @@ on:
         type: string
         default: ''
       sweep:
-        description: Delete the archives and covers the index no longer names, 14 days after it stopped naming them (with no release run).
+        description: Delete the archives, previews files and pictures the index no longer names, 14 days after it stopped naming them (with no release run).
         type: boolean
         default: false
   schedule:
@@ -194,7 +195,7 @@ jobs:
           if [ "$ETAG" = --first ]; then from=(--first); else from=(--current .tmp/publish/current.json); fi
           npm run catalogue -- --releases .tmp/publish/releases "${from[@]}" --out .tmp/publish/out \
             --require-production --key-id "$SOPACK_CATALOGUE_KEY_ID" --base-url "$CATALOGUE_BASE_URL"
-      # Every new archive, cover and capture, many at once (scripts/catalogue-upload.ts): each written only where nothing
+      # Every new archive, cover, capture and previews file, many at once (scripts/catalogue-upload.ts): each written only where nothing
       # is, then fetched back from the URL the index gives it; only when every one is served as uploaded, the index, last
       # and only over the index this run read.
       - name: Upload the releases, check each is served, then the index

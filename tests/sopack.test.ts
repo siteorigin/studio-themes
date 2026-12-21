@@ -565,6 +565,16 @@ describe('the release record', () => {
     // What the app refuses of a width is refused before a record is written.
     const swapped = { ...all, covers: all.covers.map((c, i) => (i === 0 ? { ...c, sizes: [c.sizes[1], c.sizes[0]] } : c)) };
     expect(offersProblem(record(manifest, swapped))).toMatch(/narrowest first/);
+    // And so is a release whose pictures make a longer previews file than the app reads (#232), 8 MB: here 5 MB of covers,
+    // which it reads, and as much again of captures.
+    const wordy = all.covers.map((c) => ({ ...c, alt: '画'.repeat(400) }));
+    const many = Math.ceil((5 * 1024 * 1024) / Buffer.byteLength(JSON.stringify(wordy)));
+    const kits = Array.from({ length: many }, (_, n) => all.siteKits.map((k) => ({ ...k, id: `${k.id}-${n}` })));
+    const long = kits.flatMap((_, n) => wordy.map((c) => ({ ...c, kit: `${c.kit}-${n}` })));
+    const heavy = { ...all, defaultKit: undefined, siteKits: kits.flat(), covers: long };
+    const tooMany = /previews of foundation .* are too many: the app reads a list of at most 8 MB/;
+    expect(offersProblem(record(manifest, { ...heavy, renders: undefined })) ?? '').not.toMatch(tooMany);
+    expect(offersProblem(record(manifest, { ...heavy, renders: long }))).toMatch(tooMany);
   });
 
   it('names the default kit only when it is one of the kits, a kit variation, and sample pictures only for a kit that shows some', async () => {
