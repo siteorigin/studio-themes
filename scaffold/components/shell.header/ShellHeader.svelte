@@ -12,7 +12,9 @@
 	 * Each submenu opens from the button beside its link, as the disclosure navigation pattern does, and lies open (its
 	 * button hidden) until the script starts. The current page's link is marked, Cmd+K or Ctrl+K follows the search
 	 * link, and a header that stays at the top publishes how far down it reaches (--so-header-offset), so links to a
-	 * section land below it; Stick to top is the so-header--sticky class, which the theme positions. The so-header
+	 * section land below it; Stick to top is the so-header--sticky class, which the theme positions. Search over the page (Search
+	 * layout) is a native dialog, one so-header__finder class a layout, which the theme positions from what placeFinder
+	 * measures (--so-find-*); left alone it opens in the middle of the window. The so-header
 	 * classes are hooks: Studio's header script, the Light/Dark switch and Cart button it puts before the menu
 	 * button in .so-header__inner, and the theme's print and scroll rules read them.
 	 */
@@ -23,7 +25,8 @@
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
-	import { fillParts, visitorHome, visitorSearch, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
+	import { searchSite, searchWords } from '../runtime/site-search.js';
+	import { fill, fillParts, visitorHome, visitorLanguage, visitorSearch, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
 		siteName = 'Site name',
@@ -35,6 +38,9 @@
 		ctaLink = null,
 		ctaStyle = 'primary',
 		showSearch = false,
+		searchLayout = 'page',
+		searchSide = 'right',
+		searchTop = 'below',
 		notice = '',
 		noticeLabel = '',
 		noticeLink = null,
@@ -341,6 +347,225 @@
 		live = true;
 		return () => stopReveal?.();
 	});
+
+	/**
+	 * Search over the page the visitor is on (Search layout), in place of a visit to the search page: the site's own
+	 * search in a dialog, its first matches under the box in the search page's order. Closing it leaves the visitor on
+	 * the line they were reading. The search link stays a link to the search page: that is where it leads without
+	 * scripts, in a new tab, and on the search page itself.
+	 */
+	const FINDER_SHOWN = 5;
+	const language = visitorLanguage();
+	const searchOver = $derived(!!searchRoute && !onSearchPage && ['quick', 'side', 'top'].includes(searchLayout));
+	let finder = $state();
+	let finderInput = $state();
+	let finderQuery = $state('');
+	/** idle (nothing to look for yet), searching, done or failed. */
+	let finderStatus = $state('idle');
+	/** What the last search found: its words, how many pages matched, and the first of them. */
+	let finderFound = $state(null);
+	const finderReady = $derived(searchWords(finderQuery).length > 0);
+	const finderAll = $derived(searchRoute ? `${resolve(searchRoute)}?${new URLSearchParams({ q: finderQuery.trim() })}` : undefined);
+	// What the panel says, by the name of its wording.
+	const finderSays = $derived.by(() => {
+		if (finderStatus === 'searching') return 'searchSearching';
+		if (finderStatus === 'failed') return 'searchFailed';
+		if (!finderFound) return 'searchEmpty';
+		if (finderFound.total === 0) return 'searchNone';
+		if (finderFound.total === 1) return 'searchOne';
+		return finderFound.total > finderFound.results.length ? 'searchLimited' : 'searchMany';
+	});
+	// Studio words "View all results" in no other language yet: there the link says which pages it leads to.
+	const finderEnglish = $derived(/^en\b/i.test(language()) || !!textLang('searchResults'));
+	/** What closing the open search puts back; null while it is closed. */
+	let finderClosing = null;
+	let finderTimer;
+	// The search on its way. A later one, or closing, takes its place, so its answer is dropped.
+	let finderAsking = null;
+
+	function dropFinderSearch() {
+		clearTimeout(finderTimer);
+		finderAsking?.abort();
+		finderAsking = null;
+	}
+
+	/** Searches for the words in the box, a moment after the last key. What was found before stays until then. */
+	function searchFinder(wait = 160) {
+		dropFinderSearch();
+		const words = finderQuery.trim();
+		if (!finderReady) {
+			finderFound = null;
+			finderStatus = 'idle';
+			return;
+		}
+		const asking = (finderAsking = new AbortController());
+		finderTimer = setTimeout(async () => {
+			finderStatus = 'searching';
+			try {
+				// Asked just as the search page asks, so the first matches here are the first ones there.
+				const answer = await searchSite(words, { signal: asking.signal, language: language() });
+				if (asking !== finderAsking) return;
+				finderFound = { words, total: answer.total, results: answer.results.slice(0, FINDER_SHOWN) };
+				finderStatus = 'done';
+			} catch {
+				if (asking !== finderAsking) return;
+				finderFound = null;
+				finderStatus = 'failed';
+			}
+		}, wait);
+	}
+
+	/**
+	 * Measures where the open search sits, for its styles to read: from the header as it stands now (wrapped, folded,
+	 * stuck to the top or scrolled away), within the part of the window an on-screen keyboard leaves in view.
+	 */
+	function placeFinder() {
+		if (!finder || !header) return;
+		const win = header.ownerDocument.defaultView;
+		const wide = header.ownerDocument.documentElement.clientWidth;
+		// A page the visitor has zoomed into keeps the whole window's measure.
+		const view = win.visualViewport?.scale === 1 ? win.visualViewport : { offsetTop: 0, height: win.innerHeight };
+		const from = Math.max(view.offsetTop, 0);
+		const rtl = getComputedStyle(finder).direction === 'rtl';
+		const at = { top: from, start: 0, end: 0, edge: 0, row: 0 };
+		if (searchLayout === 'quick') at.top += Math.max(16, (view.height - 640) / 2);
+		if (searchLayout === 'top') {
+			const box = header.getBoundingClientRect();
+			at.top = box.bottom;
+			at.edge = Math.max(box.bottom, 0);
+			if (searchTop === 'cover') {
+				const row = header.querySelector('.so-header__inner').getBoundingClientRect();
+				// The logo and the name themselves: their link can reach past them.
+				const shownBrand = header.ownerDocument.createRange();
+				shownBrand.selectNodeContents(header.querySelector('.so-header__brand'));
+				const brand = shownBrand.getBoundingClientRect();
+				const menuBox = nav && shown(nav) ? nav.getBoundingClientRect() : row;
+				if (menuBox.top >= brand.bottom && menuBox.bottom <= box.bottom + 1) {
+					// The navigation has a row of its own: the brand above it stays in view.
+					at.top = menuBox.top;
+					at.row = menuBox.height;
+				} else {
+					at.top = row.top;
+					at.row = row.height;
+					// Beside the brand where a comfortable box fits there; over it on a narrow screen.
+					const start = (rtl ? wide - brand.left : brand.right) + 8;
+					const end = Math.max(rtl ? row.left : wide - row.right, 0);
+					if (brand.bottom > from && wide - start - end >= 448) Object.assign(at, { start, end });
+				}
+			}
+			// A header scrolled away, or one that leaves no room under it, gives way to the top of the window.
+			if (at.top < from || view.height - (at.top - from) < 240) at.top = from;
+		}
+		at.height = view.height - (at.top - from);
+		at.shift = (searchSide === 'left') === rtl ? 24 : -24;
+		for (const [name, value] of Object.entries(at)) finder.style.setProperty(`--so-find-${name}`, `${value}px`);
+	}
+
+	const inThisTab = (event) => !(event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
+
+	/** The search link: opens search over the page where it is set to, else leads to the search page as any link does. */
+	function openFinder(event) {
+		if (!searchOver || !finder || event.defaultPrevented || !inThisTab(event)) return chose();
+		event.preventDefault();
+		if (finder.open) return;
+		const link = event.currentTarget;
+		const win = link.ownerDocument.defaultView;
+		const root = link.ownerDocument.documentElement;
+		// A menu the link is in stays open behind the search, for the focus to come back to.
+		if (!nav?.contains(link)) chose();
+		const { scrollX: left, scrollY: top } = win;
+		const width = root.clientWidth;
+		// The page holds still behind the search, its scrollbar's room kept so that nothing moves.
+		const { overflow, scrollbarGutter } = root.style;
+		if (win.innerWidth > width) root.style.scrollbarGutter = 'stable';
+		root.style.overflow = 'hidden';
+		const watch = new ResizeObserver(placeFinder);
+		for (const el of [header, ...header.querySelectorAll('.so-header__inner, .so-header__brand')]) watch.observe(el);
+		const watching = new AbortController();
+		const heard = { passive: true, signal: watching.signal };
+		win.addEventListener('scroll', placeFinder, heard);
+		win.addEventListener('resize', placeFinder, heard);
+		win.visualViewport?.addEventListener('scroll', placeFinder, heard);
+		win.visualViewport?.addEventListener('resize', placeFinder, heard);
+		finderClosing = (leaving) => {
+			watch.disconnect();
+			watching.abort();
+			root.style.overflow = overflow;
+			root.style.scrollbarGutter = scrollbarGutter;
+			if (leaving) return;
+			// Turning a phone lays the page out afresh, and the browser keeps its place then.
+			if (root.clientWidth === width && (win.scrollX !== left || win.scrollY !== top)) win.scrollTo({ left, top, behavior: 'instant' });
+			[link, searchLink, toggle].find((el) => el?.isConnected && shown(el))?.focus({ preventScroll: true });
+		};
+		placeFinder();
+		finder.showModal();
+		// Within the press itself, which is when a phone brings its keyboard up.
+		finderInput?.focus({ preventScroll: true });
+		finderInput?.select();
+		// The index starts loading now, so the first letters find something. One that can't load is told by the search.
+		if (finderFound?.words !== finderQuery.trim()) searchFinder(0);
+		searchSite('', { language: language() }).catch(() => {});
+	}
+
+	/** Closes the search, back to where it was opened; `leaving` for another page, which has its own place to start. */
+	function shutFinder(leaving = false) {
+		const closing = finderClosing;
+		finderClosing = null;
+		dropFinderSearch();
+		if (finder?.open) finder.close();
+		closing?.(leaving);
+	}
+
+	/** A match, or every match, opens in this tab: the menus and the search close behind the visitor. */
+	function leaveFinder(event) {
+		if (!inThisTab(event)) return;
+		chose();
+		shutFinder(true);
+	}
+
+	// Enter opens the search page with the words. With none to look for, the panel already says to type some.
+	function submitFinder(event) {
+		if (finderReady) leaveFinder(event);
+		else event.preventDefault();
+	}
+
+	// Escape closes the search, whatever is in the box (an input method's own Escape aside). Up and Down Arrow, Home and
+	// End move between the box and the matches.
+	function onFinderKeydown(event) {
+		if (event.isComposing || !inThisTab(event)) return;
+		if (event.key === 'Escape') {
+			event.preventDefault();
+			shutFinder();
+			return;
+		}
+		if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+		const stops = [finderInput, ...finder.querySelectorAll('a[href]')];
+		const at = stops.indexOf(event.target);
+		if (at === -1 || (at === 0 && event.key !== 'ArrowDown')) return;
+		event.preventDefault();
+		const last = stops.length - 1;
+		stops[event.key === 'Home' ? Math.min(1, last) : event.key === 'End' ? last : Math.min(Math.max(at + (event.key === 'ArrowDown' ? 1 : -1), 0), last)].focus();
+	}
+
+	// A press that starts and ends outside the panel closes it; dragging out of the box while selecting does not.
+	let finderPressedOutside = false;
+	function outsideFinder(event) {
+		if (event.target !== finder) return false;
+		const box = finder.getBoundingClientRect();
+		return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+	}
+
+	// Another page, another layout, or a header going away closes the search and starts it afresh.
+	const finderPath = $derived(page.url.pathname);
+	$effect(() => {
+		void [finderPath, searchOver, searchLayout, searchTop];
+		return () => {
+			shutFinder(true);
+			finderQuery = '';
+			finderFound = null;
+			finderStatus = 'idle';
+		};
+	});
 </script>
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
@@ -366,7 +591,7 @@
 			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>{/if}
 		</a>
 		{#if searchRoute}
-			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
+			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} aria-haspopup={live && searchOver ? 'dialog' : undefined} onclick={openFinder} bind:this={searchLink}>
 				<span lang={textLang('searchLink')}>{text().searchLink}</span>
 			</a>
 		{/if}
@@ -425,6 +650,77 @@
 			</nav>
 		{/if}
 	</div>
+	{#if searchOver}
+		<!-- Search over the page, closed until the search link opens it (openFinder). It sits outside the header's row, so
+		     nothing that measures the row sees it. -->
+		<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events -->
+		<dialog
+			class={['so-overlay', 'so-header__finder', `so-header__finder--${searchLayout}`, searchLayout === 'side' && (searchSide === 'left' ? 'so-header__finder--left' : 'so-header__finder--right'), searchLayout === 'top' && searchTop === 'cover' && 'so-header__finder--cover']}
+			aria-label={text().searchLandmark}
+			bind:this={finder}
+			onkeydown={onFinderKeydown}
+			onpointerdown={(event) => (finderPressedOutside = outsideFinder(event))}
+			onclick={(event) => {
+				if (finderPressedOutside && outsideFinder(event)) shutFinder();
+			}}
+			onclose={() => {
+				if (!finder?.open) shutFinder();
+			}}
+		>
+			<form class="so-header__finder-form" role="search" action={resolve(searchRoute)} onsubmit={submitFinder}>
+				<label class="so-visually-hidden" for={uid + '-find'} lang={textLang('searchLabel')}>{text().searchLabel}</label>
+				<div class="so-header__finder-field">
+					<svg class="so-header__finder-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5 5" /></svg>
+					<input
+						bind:this={finderInput}
+						bind:value={finderQuery}
+						id={uid + '-find'}
+						class="so-header__finder-input"
+						type="search"
+						name="q"
+						autocomplete="off"
+						enterkeyhint="search"
+						spellcheck="false"
+						aria-describedby={uid + '-find-status'}
+						oninput={() => searchFinder()}
+					/>
+				</div>
+				<button class="so-header__finder-close" type="button" onclick={() => shutFinder()}>
+					<svg class="so-header__finder-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+					<span class="so-visually-hidden" lang={textLang('imageClose')}>{text().imageClose}</span>
+				</button>
+			</form>
+			<div class="so-header__finder-body">
+				<p class="so-header__finder-status" id={uid + '-find-status'} role="status" lang={textLang(finderSays)}>{#each fillParts(text()[finderSays], { count: finderFound?.total ?? 0, query: finderFound?.words ?? '', shown: finderFound?.results.length ?? 0 }) as part}{#if part.name === 'query'}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}{#if finderSays === 'searchNone'}{' '}{text().searchAdvice}{/if}</p>
+				{#if finderFound?.results.length}
+					<ol class="so-header__finder-results" aria-label={fill(text().searchResults, { query: finderFound.words })}>
+						{#each finderFound.results as result (result.route)}
+							<li class="so-header__finder-result">
+								<!-- A result found by a search service can open its page at the words found, which takes a fresh load. -->
+								<a class="so-header__finder-link" href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined} onclick={leaveFinder}
+									><span lang={result.lang} dir={result.dir}>{#each result.title as part}{#if part.mark}<mark class="so-header__finder-mark">{part.text}</mark>{:else}{part.text}{/if}{/each}</span></a
+								>
+								{#if result.excerpt.length}
+									<p class="so-header__finder-excerpt" lang={result.lang} dir={result.dir}>{#each result.excerpt as part}{#if part.mark}<mark class="so-header__finder-mark">{part.text}</mark>{:else}{part.text}{/if}{/each}</p>
+								{/if}
+								<!-- The page's address tells apart two pages with one title. -->
+								<p class="so-header__finder-address"><bdi dir="ltr">{result.route}</bdi></p>
+							</li>
+						{/each}
+					</ol>
+				{/if}
+			</div>
+			<!-- The way to the search page, with the words, while there are any: also when the matches are slow or can't load. -->
+			{#if finderReady && finderSays !== 'searchNone'}
+				<p class="so-header__finder-all">
+					{#if finderStatus === 'failed'}<a class="so-link" href={finderAll} onclick={leaveFinder} lang={textLang('searchLink')}>{text().searchLink}</a>
+					{:else if finderEnglish}<a class="so-link" href={finderAll} onclick={leaveFinder} lang={textLang('searchResults')}>View all results</a>
+					{:else}<a class="so-link" href={finderAll} onclick={leaveFinder}>{#each fillParts(text().searchResults, { query: finderQuery.trim() }) as part}{#if part.name}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}</a>
+					{/if}
+				</p>
+			{/if}
+		</dialog>
+	{/if}
 </header>
 
 <!-- A link with nowhere to go yet shows its words alone, and a submenu under it still opens from its button. -->

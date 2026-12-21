@@ -30,5 +30,17 @@
 			"fees.description": "Shown as typed. The list is read as a whole only to leave out a row with no name and no price, and to find the longest visit.",
 			"fees.tag": "Shown as typed. The list is read as a whole only to leave out a row with no name and no price, and to find the longest visit."
 		}
+	},
+	"shell.header": {
+		"source": "09c8536d7243533571d69e530daefd7a9fea9db5d24ea0fb7e1ecc2280185809",
+		"reviewed": {
+			"siteName": "Shown as typed in the brand, or the home link’s name where a logo with no words of its own stands alone. It is also read for whether there is a name, and for its length, which sets a long one smaller on a phone and estimates whether the row fits.",
+			"links.label": "Shown as the link’s words, and in the name of the button that opens the links under it. It is also read to leave out a link with none, and for its length, to estimate whether the row fits. The current page and section come from where the links lead, never from what they say.",
+			"ctaLabel": "Shown as typed, or its first word in a phone’s bar. It is also read for its length, and beside the bar’s words so the link’s name always holds what the bar shows. Where the action leads is another field.",
+			"ctaShortLabel": "Shown in a phone’s bar in place of the action’s label, or its first word where the bar is short of room. Nothing else reads it.",
+			"notice": "Shown as typed, and whether there is any shows the bar. The other “notice” in the script is the bar’s own element, measured for the sticky header.",
+			"noticeLabel": "Only ever the notice link’s words. Pressing the link closes the menu, whatever they say, and where it leads is another field.",
+			"phoneLabel": "Shown as typed, in its own direction. It is also read for whether there is one and for its length, to estimate whether the row fits. The number the link calls is another field."
+		}
 	}
 }
