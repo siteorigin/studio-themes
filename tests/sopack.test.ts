@@ -185,6 +185,7 @@ describe('a signed release', () => {
     const says = (n: number) => new RegExp(`^pass ${n}: its Make it my own reviews don't hold:\\n {4}foundation's hero\\.centered changed since its rebuildReview: read it again, then declare [0-9a-f]{64}\\.`);
     await expect(checkedManifests(outgrown, attestations, copy)).rejects.toThrow(says(2));
     await expect(checkedManifests([...outgrown].reverse(), attestations, copy)).rejects.toThrow(says(1));
+    await expect(checkedManifests(outgrown.slice(1), attestations, copy)).rejects.toThrow(says(1));
     await expect(checkedManifests(reviewing('read'), attestations, copy)).rejects.toThrow(/^pass 2: its Make it my own reviews don't hold:\n {4}hero\.centered: rebuildReview\.implementation must be the SHA-256/);
     // So does a second pass that differs from the first, however its digest was recorded.
     await expect(checkedManifests([...passes, { dir, digest: '0'.repeat(64) }], attestations, copy)).rejects.toThrow(/pass 2's release changed after it was built/);

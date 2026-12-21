@@ -86,7 +86,7 @@ describe('Make it my own', () => {
     // A refusal ends as an offer does, and a section Studio never offers can't be declared one it does.
     expect(rebuildReviewStops(changed(cruet, 'pricing.menu', (c) => ({ ...c, source: `${c.source}\n` })))).toEqual([expect.stringMatching(/^cruet's pricing\.menu changed since its rebuildReview/)]);
     const form = changed(cruet, 'contact.form', (c) => ({ ...c, rebuildReview: { implementation: rebuildImplementation(c) } }));
-    expect(inState(form, 'offered')).not.toContain('contact.form');
+    expect(rebuildReviewStops(form)).toEqual([expect.stringMatching(/^cruet's contact\.form declares a rebuildReview that can't apply: /)]);
     // A name or a description is no part of what was read.
     expect(rebuildReviewStops(changed(cruet, 'hero.centered', (c) => ({ ...c, name: 'Title page' })))).toEqual([]);
     // One taken away leaves the section unreviewed, which the check above names.

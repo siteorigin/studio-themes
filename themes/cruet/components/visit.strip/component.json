@@ -419,6 +419,92 @@
 																			}
 																		}
 																	]
+																},
+																{
+																	"kind": "element",
+																	"id": "contact-heading-no-primaryLabel",
+																	"tag": "div",
+																	"unless": {
+																		"$prop": "primaryLabel"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "contact-heading-no-primaryLabel-secondaryLink",
+																			"tag": "div",
+																			"when": {
+																				"$prop": "secondaryLink"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "contact-heading-no-primaryLabel-secondaryLabel",
+																					"tag": "div",
+																					"when": {
+																						"$prop": "secondaryLabel"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "contact-heading-4",
+																							"tag": {
+																								"$prop": "labelLevel"
+																							},
+																							"text": {
+																								"$prop": "contactHeading"
+																							},
+																							"when": {
+																								"$prop": "contactHeading"
+																							}
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "contact-heading-no-primaryLink",
+															"tag": "div",
+															"unless": {
+																"$prop": "primaryLink"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "contact-heading-no-primaryLink-secondaryLink",
+																	"tag": "div",
+																	"when": {
+																		"$prop": "secondaryLink"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "contact-heading-no-primaryLink-secondaryLabel",
+																			"tag": "div",
+																			"when": {
+																				"$prop": "secondaryLabel"
+																			},
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "contact-heading-5",
+																					"tag": {
+																						"$prop": "labelLevel"
+																					},
+																					"text": {
+																						"$prop": "contactHeading"
+																					},
+																					"when": {
+																						"$prop": "contactHeading"
+																					}
+																				}
+																			]
+																		}
+																	]
 																}
 															]
 														}
@@ -1115,6 +1201,6 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "64cbb332f7d411e828c50d9b0dc8fc39094d4e90ebe988069e08788fce67467d"
+		"implementation": "a359fbbc5e074c3deb2782e2956de0defaa819a8c3709c064b513c72acb5c751"
 	}
 }

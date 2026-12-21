@@ -167,7 +167,7 @@ describe('section outlines read as their sections render', () => {
       project.state.site.pageOrder.push(pageId);
       project.cases.push({ ...first, name, pageId });
     };
-    const EMPTY: Record<string, unknown> = { string: '', text: '', richText: '', link: { type: 'none', target: '' }, list: [] };
+    const EMPTY: Record<string, unknown> = { string: '', text: '', richtext: [], link: { type: 'none', target: '' }, list: [] };
     for (const [key, schema] of Object.entries(def.properties)) {
       if (Object.hasOwn(EMPTY, schema.type)) add(`${key} cleared`, () => ({ [key]: structuredClone(EMPTY[schema.type]) }));
       if (schema.type !== 'list') continue;
@@ -179,6 +179,13 @@ describe('section outlines read as their sections render', () => {
     add('at Heading 4 with no heading', () => ({ headingLevel: 'h4', heading: '' }));
     expect(project.cases.length).toBeGreaterThan(6);
     expect((await outlineFindings('cruet', project)).map(findingLine)).toEqual([]);
+  });
+
+  it('says when the outline reads the same words more often than the page shows them', () => {
+    const page = pageReads('<section><p data-so-text="plans.badge#a">Most asked for</p></section>');
+    const [once] = page.marked;
+    expect(differences([once], page)).toEqual([]);
+    expect(differences([once, once], page)).toEqual(['plans.badge: the outline reads it 2 times, the page shows it 1']);
   });
 
   it('reads nothing in a section that hides itself, and all of one that hides only a panel', () => {

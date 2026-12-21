@@ -15,7 +15,7 @@ const PHONE = { phone: '+1 555 0188', phoneLink: { type: 'tel', target: '+155501
  * The five stops of a usual week: days, not dates, so the schedule never shows a day that has passed. Each is an entry
  * of the Stops collection, and the week on Home and on Find us are both that collection, so a stop that moves or is
  * cancelled is changed once. Its details are only what changes a plan, such as Saturday's earlier last orders. Nothing
- * else on the site repeats a stop's day, time or street: a special names its stop.
+ * else on the site repeats a stop's day, time or street: a special points at its stop, and shows the name it has now.
  */
 export const TRUCK_STOPS = [
   { day: 'Tuesday', time: '11:30 am to 2 pm', title: 'Dockside lunch', details: '', place: 'Harbour Street, east gate' },
@@ -26,6 +26,9 @@ export const TRUCK_STOPS = [
   // The days off, written out, so nobody wonders whether Sunday's stop is missing.
   { day: 'Sun and Mon', time: '', title: 'Closed', details: '', place: '' }
 ];
+
+/** A stop's fixed ID, which a special points at. */
+const stopId = (title: string) => `en_${title.toLowerCase().replace(/[^a-z0-9]/g, '')}`;
 
 /** Every stop, in the order its owner keeps the collection in. The rows each section was given wait for a disconnected list. */
 const WEEK = { collectionId: 'stops', sort: [{ field: 'entryOrder' }] };
@@ -261,6 +264,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
         },
         inMenu: false,
         entries: TRUCK_STOPS.map(({ title, ...values }, n) => ({
+          entryId: stopId(title),
           title,
           publishedAt: `2026-08-${15 - n}`,
           draft: false,
@@ -276,7 +280,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           kind: 'structured',
           hasBody: true,
           pages: { detail: true, archive: true },
-          fields: SPECIAL_FIELDS
+          fields: { ...SPECIAL_FIELDS, service: { type: 'reference', label: 'Stop', collection: 'stops', default: '', description: 'The stop it is served at. The board shows the name the stop has now.' } }
         },
         entryLayout: 'special',
         archiveLayout: 'specials',
@@ -288,7 +292,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
             draft: false,
             featuredImage: sampleRef('street-dish'),
             excerpt: 'A charred chicken flatbread with crisp rosemary potatoes, pickle and a wedge of lime.',
-            values: { service: 'Dockside lunch', price: '$15', unit: 'Per tray' },
+            values: { service: stopId('Dockside lunch'), price: '$15', unit: 'Per tray' },
             body: [
               'The potatoes take a second turn on the flat-top while we wrap the chicken in warm bread. [The week’s stops](/find-us/) says where we park, and when.',
               'Ask for the tray with halloumi instead of chicken for the same price. For the full list of sides and drinks, see [the menu](/menu/).'
@@ -301,7 +305,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
             draft: false,
             featuredImage: sampleRef('truck-market'),
             excerpt: 'Pick two flatbreads from the board and split a tray of charred corn, slaw and pickles.',
-            values: { service: 'Brewery yard', price: '$29', unit: 'For two' },
+            values: { service: stopId('Brewery yard'), price: '$29', unit: 'For two' },
             body: [
               'Choose any two wraps. We serve the sides in the middle with a stack of napkins.',
               'The yard has tables outside. Check [the week’s stops](/find-us/) for the day and the time, and again in rough weather.'
@@ -314,7 +318,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
             draft: false,
             featuredImage: sampleRef('truck-grill'),
             excerpt: 'A warm flatbread folded round charred peppers, potatoes, a fried egg and green sauce.',
-            values: { service: 'Saturday market', price: '$10', unit: 'Per wrap' },
+            values: { service: stopId('Saturday market'), price: '$10', unit: 'Per wrap' },
             body: [
               'Breakfast runs for the first hour. We cook the eggs as you order and keep the chilli oil on the side.',
               'The [regular menu](/menu/) runs alongside breakfast and carries on through lunch. [The week’s stops](/find-us/) has the opening time and last orders.'

@@ -268,11 +268,11 @@ describe('Morning Crumb: the cake card and the bag', () => {
 describe('Rolling Ember: the week and the specials', () => {
   const STOPS = 'stops';
   const stop = (s: ProjectState, title: string) => Object.values(s.collections[STOPS].entries).find((e) => e.title === title)!.id;
-  /** The week a section shows: each day once, with every stop under it, as its time, name, details and place. */
+  /** The week a section shows: each day once, with every stop under it, its texts in the order the page has them. */
   const week = (markup: string) =>
     markup.split(/(?=<div\b[^>]*class="schedule__day\b)/).slice(1).map((day) => [
       words(day.match(/schedule__day-heading[^>]*>([\s\S]*?)<\/h\d>/)![1]),
-      ...[...day.matchAll(/<li\b[^>]*schedule__item[\s\S]*?<\/li>/g)].map(([row]) => ['time', 'title', 'details', 'place'].map((part) => words(row.match(new RegExp(`schedule__${part}\\b[^>]*>([\\s\\S]*?)</p>`))?.[1] ?? '')).filter(Boolean).join(', '))
+      ...[...day.matchAll(/<li\b[^>]*schedule__item[\s\S]*?<\/li>/g)].map(([row]) => [...row.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map((m) => words(m[1])).join(', '))
     ]);
   const names = (markup: string) => [...markup.matchAll(/<li\b[^>]*schedule__item[\s\S]*?<\/li>/g)].map(([row]) => words(row.match(/<p\b[^>]*\bschedule__title\b[^>]*>([\s\S]*?)<\/p>/)![1]));
   const NAMES = ['Dockside lunch', 'Market lunch', 'Pier Market, evening', 'Brewery yard', 'Saturday market', 'Closed'];
@@ -311,10 +311,33 @@ describe('Rolling Ember: the week and the specials', () => {
     for (const [entryId, e] of Object.entries(s.collections.specials.entries)) {
       const md = documentMarkdown(s, { kind: 'entry', collectionId: 'specials', entryId }, '/');
       expect(said.filter((text) => md.replaceAll('Saturday market', '').includes(text)), e.title).toEqual([]);
-      expect(own.map((o) => o.title), e.title).toContain(e.values.service);
+      expect(own.map((o) => o.id), e.title).toContain(e.values.service);
       expect(md).toContain('/find-us/');
     }
-  });
+    // The header and footer are on every page and in no Markdown copy.
+    const contact = words((await html(s, pageAt(s, '/contact/'))).replace(/^[\s\S]*<body\b/, '<body'));
+    expect(said.filter((text) => contact.includes(text))).toEqual([]);
+  }, 120_000);
+
+  it('names each special’s stop as the week does now, on the board and on its own page', async () => {
+    let s = kit('rolling-ember');
+    const supper = Object.values(s.collections.specials.entries).find((e) => e.slug === 'brewery-supper')!.id;
+    const read = () => [
+      documentMarkdown(s, { kind: 'archive', collectionId: 'specials', page: 1, pages: 1, route: '/specials/' } as never, '/'),
+      documentMarkdown(s, { kind: 'entry', collectionId: 'specials', entryId: supper }, '/')
+    ];
+    expect(read()[1]).toContain('Brewery yard');
+    s = edit(s, [{ type: 'entry.update', collectionId: STOPS, entryId: stop(s, 'Brewery yard'), title: 'Canal evening' }]);
+    expect(errors(s)).toEqual([]);
+    expect(read()[1]).toContain('Canal evening');
+    for (const md of read()) expect(md).not.toContain('Brewery yard');
+    const rendered = await renderCases({ state: s, cases: [{ name: 'special', pageId: s.site.homePageId, entry: { collectionId: 'specials', entryId: supper } }] });
+    try {
+      expect(rendered.html(0)).toMatch(/special__service[^>]*>(?:<!--[^>]*-->)*Canal evening/);
+    } finally {
+      rendered.dispose();
+    }
+  }, 120_000);
 
   it('keeps the order the week is put in', async () => {
     let s = kit('rolling-ember');

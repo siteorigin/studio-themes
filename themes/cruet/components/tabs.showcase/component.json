@@ -399,22 +399,39 @@
 																				"$item": "label"
 																			},
 																			"when": {
-																				"$item": "actionLabel"
+																				"$item": "image"
 																			}
 																		},
 																		{
-																			"kind": "text",
-																			"id": "md-label-4",
+																			"kind": "element",
+																			"id": "md-label-not-3",
 																			"tag": "span",
-																			"text": {
-																				"$item": "label"
-																			},
-																			"when": {
+																			"unless": {
 																				"$item": "image"
 																			},
-																			"unless": {
-																				"$item": "actionLabel"
-																			}
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-label-link",
+																					"tag": "span",
+																					"when": {
+																						"$item": "actionLink"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "md-label-4",
+																							"tag": "span",
+																							"text": {
+																								"$item": "label"
+																							},
+																							"when": {
+																								"$item": "actionLabel"
+																							}
+																						}
+																					]
+																				}
+																			]
 																		}
 																	]
 																}
@@ -777,6 +794,6 @@
 		}
 	},
 	"rebuildReview": {
-		"implementation": "df6d544b75f14367a69904d27e0945bbea6ab8ac74c2060adbbee8d297d663c3"
+		"implementation": "5c7d7dbdc0d9192e99a5a22d13c38f52c49639da1b8b3add6f5d66dded96631c"
 	}
 }

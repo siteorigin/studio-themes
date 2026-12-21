@@ -72,7 +72,8 @@ are closed.** Keep this page current when a Studio pin or the publishing pipelin
   option, a slot, or whether any row of a list shows. So the Markdown copy of Cruet's sections keeps one reading order
   where a layout moves the actions into a strip or the hours before the address (`hero.split`, `visit.strip`,
   `intro.page`), prints `layout.counter`'s label for a card left empty, and reads the heading over a list whose rows are
-  all blank. An empty list can be asked about (`when: {"$prop": "items"}`), and Cruet's are.
+  all blank. Nor can it ask which heading level is chosen: `media.carousel` and `media.map` keep only a Heading 1 once
+  they are empty, and the copy keeps any. An empty list can be asked about (`when: {"$prop": "items"}`), and Cruet's are.
 - **A form's choices from a collection.** A site kit can connect a list to a collection (`listSources`), but not a form
   question's choices: the pinned [theme content reader](https://github.com/siteorigin/studio/blob/135299bf2ab71601ab7fa6ff32865e2b47c8ea2a/src/engine/theme-content.ts#L246)
   drops `choiceSources` ([siteorigin/studio#7041](https://github.com/siteorigin/studio/issues/7041)). Gather Catering's

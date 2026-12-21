@@ -354,6 +354,11 @@ export function differences(outline: Read[], page: PageText): string[] {
   for (const key of missing)
     if (outline.some((r) => r.key === key && !r.panel)) out.push(`${fieldOf(key)}: the outline shows it, the page does not`);
   for (const [key, b] of theirs) if (!mine.has(key) && !b.decorative) out.push(`${fieldOf(key)}: the page shows it, the outline does not`);
+  // Words the outline holds under several conditions, of which it should read one: read more often than the page shows them.
+  const times = (reads: Read[], key: string) => reads.filter((r) => r.key === key && !r.panel).length;
+  for (const key of mine.keys())
+    if (theirs.has(key) && times(outline, key) > times(page.marked, key))
+      out.push(`${fieldOf(key)}: the outline reads it ${times(outline, key)} times, the page shows it ${times(page.marked, key)}`);
   // The texts both mark, in the outline's order and in the page's (each where it first shows): the first that differ.
   const both = [...mine.keys()].filter((k) => theirs.has(k));
   const onPage = [...theirs.keys()].filter((k) => mine.has(k));

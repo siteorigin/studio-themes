@@ -93,6 +93,8 @@ describe('Rolling Ember', () => {
     for (const r of rows.values()) expect(r.slice(r.indexOf('>') + 1)).not.toMatch(/<(a|button|input|select|textarea)\b/);
     const tray = rows.get('/specials/lunch-tray/')!;
     expect(tray).toContain('aria-label="Hot chicken tray"');
+    // Its stop, by the name the week has for it.
+    expect(tray).toMatch(/<p\b[^>]*>Dockside lunch<\/p>/);
     expect(tray).toMatch(/<p\b[^>]*>\s*<span\b[^>]*>\$15<\/span>\s*<span\b[^>]*>Per tray<\/span>\s*<\/p>/);
     const supper = rows.get('/specials/brewery-supper/')!;
     expect(supper).toMatch(/<p\b[^>]*>\s*<span\b[^>]*>\$29<\/span>\s*<\/p>/);
