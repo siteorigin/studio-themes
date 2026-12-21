@@ -627,5 +627,9 @@
 				]
 			}
 		]
+	},
+	"rebuildReview": {
+		"implementation": "d433bad57853c1bd246db9d0dc26289662643fc3e276701b6133dd3bf3a88646",
+		"refused": "measures its own width to set each picture beside its steps or under one, and keeps the open step in view, which a design of your own can’t do."
 	}
 }

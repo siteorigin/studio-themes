@@ -112,23 +112,38 @@ scheme.
 A publication's Home is a bounded, curated front page, not an index (#288). Changing what leads never shows a story
 twice. Every story need not stay on Home: the topics bar, each topic's archive and All stories reach the rest.
 
-- Field Notes Home is a lead group of the first seven of Articles, then Streets and Rooms of the stories it leaves out.
-  Each topic section reads up to 24 of Articles in the same order, skips the seven and shows up to three filed first
-  under its topic. With the kit's eleven stories, any one story moved to the top leaves every story on Home. After a
-  second promotion a story from Objects, which has no section, can fall to eighth. It then leaves Home and stays on
-  Objects and page 2 of All stories.
-- A story leads by being put first in Articles through the assistant, or, while Articles keeps date order, by having
-  the newest date. Content has no control for the collection's own order.
-- These settings must agree: the lead group's count (`FRONT`) is each topic section's skip, so change them together.
-  A story goes to the section of its first category. A topic section names its category by label (Then only this
-  topic), so a rename that changes more than letter case empties the section until the new name is given there. In
-  Edit the section says why, while any story is left after the skip. Each topic section reads at most 24 stories,
-  `blog.posts`'s maximum.
+- Field Notes Home is a lead group of the first seven of Articles, then Streets and Rooms. Each topic section is the
+  first three of its category, in Articles' order, that no list above it on the page shows (Leave out entries shown
+  above, Studio's `skipShown`), however many the lead group takes. With the kit's eleven stories, any one story moved to the top leaves
+  every story on Home. After a second promotion a story from Objects, which has no section, can fall to eighth. It then
+  leaves Home and stays on Objects and page 2 of All stories.
+- A story leads by being put first in Articles, in Content (Move to first) or through the assistant, or, while Articles
+  keeps date order, by having the newest date.
+- A story filed under two topics shows once, in the first of their sections down the page with room for it. Renaming a
+  topic keeps its section: the category is chosen by ID, and Studio's rename carries the section's choice and its
+  archive link along. The section's own heading and link words are the owner's to change.
+- A topic section leaves out what Studio chose for the lists above it, whether or not visitors see all of it. A lead
+  group with a Maximum to show (other than 0, no maximum) below its Entries to show, or with only its Story group
+  hidden, holds back stories no one sees, and one hidden on phones alone holds them back there. Set Entries to show, or
+  hide the whole section at every size, which holds back none.
 - Mara Linden's Also by leaves out the featured book by its link. Featuring another book means choosing it in both
   `book.feature` and Also by.
-- The site's Markdown copy can't follow `blog.posts`'s own selection. It leaves out the stories of a topic section, and
-  of a list that skips some, keeping its heading and links ([Studio gaps](../../docs/studio-gaps.md)). The Home:
-  publication layout's More to read keeps only its kicker and heading there.
+- The Markdown copy lists what each section shows. An entry page's related list can name its next entry there, or be
+  there when the page has nothing left to relate ([Studio gaps](../../docs/studio-gaps.md)).
+
+## Make it my own
+
+Each section Studio could rebuild as a design of the owner's own has been read, and says in its `component.json`
+(`rebuildReview`) whether one can be it. `npm run check:rebuild -- dist/packs/octavo` lists them with the reasons.
+
+- **A design can**: the centred and screenshot openings, the feature grid, tabs, figures, plans, the table, gallery,
+  carousel, map, embed, call to action, the two layout sections and the issue's contents.
+- **Only the code can**: what is worked out from the words, the pictures or the list (the split opening, logos, the
+  matrix, alternating rows, form backs, first letters, quote openings, initials, numbering from a chosen start, the
+  billing switch, comparison and rate card, schedule, FAQ, contact details, book feature and shelf), what reads the page a visitor is on
+  (breadcrumbs, topics), and what runs (search, picture comparison, the measured tour, page turning).
+
+A change to one of these sections ends its review: read it again, then declare the new hash.
 
 ## How it differs
 

@@ -168,6 +168,7 @@ node scripts/shoot-showcase.mjs <dir>  # every page of the built showcase at 360
 npm run foundations -- --theme <id>    # a theme's foundations sheet: tokens, contrast, type, core actions on each ground
 npm run outlines -- --theme <id> --component <componentId>   # each case read as its outline says (docs/SVELTE.md)
 npm run copy-check -- --theme <id> [--component <componentId>]   # its declared copy read against its Svelte (docs/SVELTE.md)
+npm run check:rebuild -- dist/packs/<id> [componentId …]   # what Make it my own can rebuild, and the review to declare (docs/CREATION.md)
 npm run new-theme -- <id> "<Name>"     # a new theme, in progress, registered in themes/index.ts
 npm run new-component -- <theme> <componentId>   # a component stub in a theme
 npm run run-state -- show <id>         # a new-theme run's step and gate; also start, next, score, audit, packet (SKILL.md "Run state")
@@ -346,15 +347,28 @@ leaves that theme as the index had it and applies the rest. A publish also stops
 release offers, and a renewal applies it too (leaving such a design out), so a change to it reaches the catalogue at
 the next renewal or a dispatch of the workflow with no run, with no theme release. `npm run catalogue:upload`
 (scripts/catalogue-upload.ts, shared/catalogue-upload.ts) then writes each new archive
-(`releases/<id>/<version>/<sha256>.sopack`), cover (`covers/<sha256>.webp`) and render (`renders/<sha256>.webp`), each
-width of a picture at its own address, only where nothing is, immutable and cached for a year, 32 at a time, each fetched back from its public URL as it is
+(`releases/<id>/<version>/<sha256>.sopack`), cover (`covers/<sha256>.webp`), render (`renders/<sha256>.webp`), each
+width of a picture at its own address, and previews file (`previews/<sha256>.json`, below), only where nothing is, immutable and cached for a year, 32 at a time, each fetched back from its public URL as it is
 written, and the index last, only once every one is served as uploaded and only over the index it was built from
-(If-Match), cached for a minute. The renewal, which writes the index alone, uses scripts/catalogue-upload.sh. A daily
-sweep (scripts/catalogue-sweep.sh, `npm run catalogue:sweep`) deletes the archives, covers and renders (any width) the
-index no longer names, 14 days after the release that stopped naming them (counted from the index's newest `publishedAt`, which the
-weekly renewal never moves): a replaced release's pictures and a withdrawn release's archive, so the bucket holds each
+(If-Match), cached for a minute. A previews file the index names that the run does not upload (an unchanged theme's) is
+read from its public URL first, and one that is missing or not the file named stops the run before it writes anything. The renewal, which writes the index alone, uses scripts/catalogue-upload.sh. A daily
+sweep (scripts/catalogue-sweep.sh, `npm run catalogue:sweep`) deletes the archives, previews files, covers and renders
+(any width) that neither the index nor a previews file it names lists any longer, 14 days after the release that stopped naming them (counted from the index's newest `publishedAt`, which the
+weekly renewal never moves): a replaced release's previews file and pictures and a withdrawn release's archive, so the bucket holds each
 theme's current release, the archives of the releases it keeps archived, and nothing else. A weekly scheduled run, in the `theme-catalogue-renewal`
 environment (the catalogue key, never the release key), re-signs the index alone with a fresh 30-day expiry.
+
+**The index lists only each kit's opening covers** (#232), so it stays small as the library grows: every app downloads
+it whole, and Studio reads at most 16 MiB of it. Every picture of a release (each kit, page, style, screen and width, its
+words, and the full-length captures) is listed in that release's previews file, which the index names by URL, size and
+SHA-256 (`offers.previews`) and Studio downloads when someone opens the theme. `release.json` still lists them all. A
+publish makes the files (`separatePreviews`, shared/catalogue.ts, with Studio's `splitCataloguePreviews`) after the next
+index is worked out and before it is signed, for every listed release that has none, so the releases listed before this
+rule move at the next publish with every picture they had. A release keeps its file from then on. A renewal writes the
+index alone, so it leaves each listing as it was. Before signing, the run prints the index's projected signed size and
+the room left. Studio reads a previews file of at most 8 MB, which `offersProblem` (shared/release-offers.ts) holds each
+release to as it is built. The sweep reads every previews file the index names, and deletes nothing while one can't be
+read. A Studio from before siteorigin/studio#6692 refuses an index that names one.
 
 **A replaced release stays recoverable** (#280). A project's theme lock pins the exact release it was made with (its
 manifest digest), and its pages are generated from that release's base CSS, fonts and defaults. So the release a new
@@ -362,7 +376,7 @@ one replaces stays in the index as `archived` (`archivedRelease`, shared/catalog
 project, and downloads it only for a project that pins it (Studio's `releaseForPin`), on a computer that never had it
 or beside a newer release installed there. It keeps its archive, manifest digest, publish date and compatibility as
 first published and offers nothing, so none of its kits or pictures reach any app's first download (#232); the sweep
-deletes its covers and captures and keeps its archive. Published again, it is left as it is. A Studio it doesn't run in
+deletes its previews file, covers and captures and keeps its archive. Published again, it is left as it is. A Studio it doesn't run in
 is offered the current release instead. A withdrawn release is never kept archived: Studio refuses it once its
 revocation is published (a publish carries it, a renewal never adds one), and once a newer release has replaced it,
 the next run that adds a release, of any theme, takes it out of the index; the sweep deletes its archive 14 days after
@@ -371,8 +385,10 @@ archived release out yet. **Storage:** each archived release keeps its archive i
 today) and about 700 bytes of the signed index. Studio holds a theme to 500 releases and the signed index to 16 MiB,
 and a publish stops rather than sign more. Releases replaced before this rule are not restored.
 
-The Cloudflare Worker in `catalogue/site/` serves the gallery at `/` and the decoded signed payload at `/themes.json`.
-The bucket serves everything else. The gallery shows each theme’s newest listed, unrevoked release, each picture through
+The Cloudflare Worker in `catalogue/site/` serves the gallery at `/`, the decoded signed payload at `/themes.json`, and
+at `/kits/<theme>/<sha256>.json` the kits of the release whose previews file has that SHA-256, which the gallery asks for
+when someone opens a theme's preview (the page itself holds the opening covers). It is deployed by hand
+(`npx wrangler deploy` in `catalogue/site/`). The bucket serves everything else. The gallery shows each theme’s newest listed, unrevoked release, each picture through
 `srcset` and `sizes`, so a card loads a small width and the preview a large one. An index that lists widths is refused
 by a Studio from before siteorigin/studio#5652, and a release already published keeps the one width it was listed
 with (re-indexing adds its captures at full size alone); it gains the others with its next version.

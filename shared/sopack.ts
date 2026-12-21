@@ -17,10 +17,9 @@ import { PACK_SIGNATURE, TRUSTED_PACK_KEYS, checkPackSignature, signPackManifest
 import { installPackFile } from '@builder/main/packs/install-file';
 import { loadPackDir } from '@builder/main/packs/loader';
 import { zipEntries } from '@builder/main/zip';
-import { rebuildReviewStops } from '@builder-scripts/packs/rebuild-reviews';
-import { rebuildReviewProblems } from '@engine/rebuild-review';
 import { placementProblems, stopsSigning, type Attestations } from './static-html';
 import { copyReport, copyReviewProblems, type CopyReview } from './copy-check';
+import { rebuildReviewsUnheld } from './rebuild-review';
 
 /** The key ID SiteOrigin's release key signs under, which Studio trusts (signing.ts TRUSTED_PACK_KEYS). */
 export const RELEASE_KEY_ID = 'siteorigin-release-2026';
@@ -144,11 +143,10 @@ export async function installed(file: string, key: Pick<SigningKey, 'keyId' | 'p
 /**
  * Each built pass's `pack.json` (`dir` is a release folder; `digest` is its manifest's SHA-256 as it was built), read
  * once and checked before any is signed: a release changed since it was built, one whose static-HTML attestations
- * are not the reviewed baseline (stopsSigning), or one whose components declare as copy what their Svelte does not
- * show only as copy, unless `copy` (the theme's themes/<id>/copy-review.json) records it as read in that source
- * (copyReviewProblems), or one with a section that says it was reviewed for Make it my own in code it no longer has
- * (rebuildReviewStops, which Studio's own packager holds a release to), is never signed at all. Returns the bytes to
- * sign, in order.
+ * are not the reviewed baseline (stopsSigning), one whose Make it my own reviews are of other code
+ * (rebuildReviewsUnheld), or one whose components declare as copy what their Svelte does not show only as copy, unless
+ * `copy` (the theme's themes/<id>/copy-review.json) records it as read in that source (copyReviewProblems), is never
+ * signed at all. Returns the bytes to sign, in order.
  */
 export async function checkedManifests(passes: readonly { dir: string; digest: string }[], attestations: Attestations, copy: CopyReview): Promise<Buffer[]> {
   const out: Buffer[] = [];
@@ -158,11 +156,10 @@ export async function checkedManifests(passes: readonly { dir: string; digest: s
     const parsed = JSON.parse(manifest.toString('utf8')) as PackManifest;
     const stop = await stopsSigning(parsed, attestations);
     if (stop) throw new Error(`pass ${i + 1}: ${stop}`);
+    const unheld = rebuildReviewsUnheld(parsed);
+    if (unheld.length) throw new Error(`pass ${i + 1}: its Make it my own reviews do not hold:\n    ${unheld.join('\n    ')}`);
     const unread = copyReviewProblems(copyReport(parsed.id, parsed.components, copy));
     if (unread.length) throw new Error(`pass ${i + 1}: its copy fields are not what its components show as copy:\n    ${unread.join('\n    ')}`);
-    // A malformed one says nothing (Studio reads it as no review), so it is asked about by itself.
-    const outgrown = [...parsed.components.flatMap((c) => rebuildReviewProblems(c).map((p) => `${c.componentId}: ${p}`)), ...rebuildReviewStops(parsed)];
-    if (outgrown.length) throw new Error(`pass ${i + 1}: its Make it my own reviews don't hold:\n    ${outgrown.join('\n    ')}`);
     out.push(manifest);
   }
   return out;

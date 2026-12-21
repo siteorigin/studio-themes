@@ -67,7 +67,7 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
           actionLink: entryLink(FRIDAYS.keys)
         }, { anchor: 'sample', variant: { layout: 'opening', ink: 'third' }, overrides: { container: { base: { 'var:pictureShare': 9 } }, promiseImage: { base: { aspectRatio: '4 / 3' } } } }),
         // The latest editions except for the one chosen above, each with its illustration.
-        b.place('blog.posts', { collection: EDITIONS, leaveOut: entryLink(FRIDAYS.keys), limit: 3, heading: 'More Fridays', eyebrow: '', columns: '3', count: 4, hideWhenEmpty: true, showExcerpt: true, showAuthor: false, showCategories: false, actionLabel: 'Every edition', actionLink: collectionLink('editions') }, { variant: { layout: 'grid', tone: 'muted', thumbnail: 'square' }, overrides: { cardImage: { base: { aspectRatio: '4 / 3' } } } }),
+        b.place('blog.posts', { collection: EDITIONS, leaveOut: entryLink(FRIDAYS.keys), heading: 'More Fridays', eyebrow: '', columns: '3', count: 3, hideWhenEmpty: true, showExcerpt: true, showAuthor: false, showCategories: false, actionLabel: 'Every edition', actionLink: collectionLink('editions') }, { variant: { layout: 'grid', tone: 'muted', thumbnail: 'square' }, overrides: { cardImage: { base: { aspectRatio: '4 / 3' } } } }),
         // Iris's own advice, from the edition on renewals (newsletter-data.ts), and then the same question asked of her.
         b.place('hero.split', {
           eyebrow: '',
