@@ -22,7 +22,7 @@
  * plainly. The enquiry form is not connected (empty endpoint) and asks for no child's record or medical detail.
  * Age ranges and times are examples. Replace the opening hours on Admissions and the times in Typical day.
  */
-import type { SiteKit } from '@catalogue/content';
+import type { KitCollection, SiteKit } from '@catalogue/content';
 import type { CollectionQuery } from '@shared/collection-query';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
 import { connectLists } from '../connections';
@@ -39,6 +39,8 @@ function connect(b: ContentBuilder, nodeId: string, prop: string, query: Collect
   return connectLists(b, nodeId, { [prop]: { query, fields, ...(empty ? { empty } : {}) } });
 }
 
+type KitEntry = KitCollection['entries'][number];
+
 const PHONE = { type: 'tel', target: '+15550148' } as const;
 const EMAIL = { type: 'email', target: 'hello@littleoaks.example' } as const;
 const NO_LINK = { type: 'none', target: '' } as const;
@@ -48,12 +50,18 @@ const NO_LINK = { type: 'none', target: '' } as const;
  */
 const SUPPLIED = '';
 
+/** The age groups' own IDs, so Home's rows lead to each group's page if they are ever disconnected from the collection. */
+const GROUP = { acorns: 'en_preschoolacorns', saplings: 'en_preschoolsaplings', oaks: 'en_preschooloaks' };
+const entryLink = (id: string) => ({ type: 'entry', target: id });
+/** A kit entry with a fixed ID: the batch that makes the site uses `entryId`, which the kit type leaves out. */
+const entry = (entryId: string, e: KitEntry): KitEntry => ({ ...e, entryId }) as KitEntry;
+
 /** The age groups' connection to a routes section: label, name, sentence and link all come from the entries. */
 const ROUTE_FIELDS = { audience: 'field.ageRange', title: 'title', description: 'excerpt', linkLabel: 'field.routeLabel', link: 'entryLink' };
 const ROUTE_FALLBACK = [
-  { audience: 'About 6 to 18 months', title: 'Acorns', description: 'A calm, home-like room for our youngest children.', linkLabel: 'See the Acorns group', link: collectionLink('age-groups') },
-  { audience: 'About 18 months to 3 years', title: 'Saplings', description: 'A lively room for toddlers, with messy play and the garden.', linkLabel: 'See the Saplings group', link: collectionLink('age-groups') },
-  { audience: 'About 3 to 5 years', title: 'Oaks', description: 'The pre-school room, getting ready for school through play.', linkLabel: 'See the Oaks group', link: collectionLink('age-groups') }
+  { audience: 'About 6 to 18 months', title: 'Acorns', description: 'A calm, home-like room for our youngest children.', linkLabel: 'See the Acorns group', link: entryLink(GROUP.acorns) },
+  { audience: 'About 18 months to 3 years', title: 'Saplings', description: 'A lively room for toddlers, with messy play and the garden.', linkLabel: 'See the Saplings group', link: entryLink(GROUP.saplings) },
+  { audience: 'About 3 to 5 years', title: 'Oaks', description: 'The pre-school room, getting ready for school through play.', linkLabel: 'See the Oaks group', link: entryLink(GROUP.oaks) }
 ];
 const TEAM_FIELDS = { name: 'title', role: 'field.role', bio: 'field.credentials', portrait: 'featuredImage' };
 const DAY_FIELDS = { day: 'field.dayPart', time: 'field.timeLabel', title: 'title', details: 'excerpt', place: 'field.place' };
@@ -61,8 +69,8 @@ const DAY_FIELDS = { day: 'field.dayPart', time: 'field.timeLabel', title: 'titl
 const BOOK_FIELDS = { time: 'field.timeLabel', title: 'title', details: 'excerpt', place: 'field.place', image: 'featuredImage' };
 const FAQ_FIELDS = { question: 'title', answer: 'field.answer' };
 
-const practical = (range: string, room: string, settling: string) => [
-  { label: 'Age range', value: range },
+/** A group's practical rows. Its age range is its own field, shown at the top of its page and never typed again here. */
+const practical = (room: string, settling: string) => [
   { label: 'Room', value: room },
   { label: 'Group size and staffing', value: SUPPLIED },
   { label: 'Hours and fees', value: SUPPLIED },
@@ -482,7 +490,6 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           archiveSort: { field: 'field.order', direction: 'asc' },
           fields: {
             ageRange: { type: 'string', label: 'Age range', default: '', maxLength: 100, description: 'The setting’s own ranges, such as "About 6 to 18 months".' },
-            roomName: { type: 'string', label: 'Room', default: '', maxLength: 100 },
             routeLabel: { type: 'string', label: 'Link text', default: '', description: 'The words of the link to this group, such as "See the Acorns group".' },
             order: { type: 'number', label: 'Order', default: 0, description: 'The order the groups are listed in, smallest first.' },
             highlights: {
@@ -559,7 +566,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
         archiveLayout: 'preschool-age-groups',
         inMenu: true,
         entries: [
-          {
+          entry(GROUP.acorns, {
             title: 'Acorns',
             slug: 'acorns',
             // The youngest group is the newest entry, so its page's neighbours run youngest to oldest (Studio lists
@@ -574,7 +581,6 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             ].join('\n\n'),
             values: {
               ageRange: 'About 6 to 18 months',
-              roomName: 'The Acorn room',
               routeLabel: 'See the Acorns group',
               order: 1,
               opening: 'start',
@@ -586,10 +592,10 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
                 { title: 'A whole day', description: 'You hear how it went from their key adult at the door.', drawing: 'bag' }
               ],
               highlights: [{ text: 'Time on the floor to move and explore' }, { text: 'Songs, rhymes and picture books every day' }, { text: 'Sleep and feeding routines agreed with you' }],
-              practical: practical('About 6 to 18 months', 'The Acorn room', 'Short visits first, built up at your child’s pace.')
+              practical: practical('The Acorn room', 'Short visits first, built up at your child’s pace.')
             }
-          },
-          {
+          }),
+          entry(GROUP.saplings, {
             title: 'Saplings',
             slug: 'saplings',
             publishedAt: demoDate(-39),
@@ -602,7 +608,6 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             ].join('\n\n'),
             values: {
               ageRange: 'About 18 months to 3 years',
-              roomName: 'The Sapling room',
               routeLabel: 'See the Saplings group',
               order: 2,
               opening: 'wide',
@@ -614,10 +619,10 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
                 { time: '11:45', title: 'Lunch together', description: 'Low tables, small jugs and plenty of wiping up.', drawing: 'bib' }
               ],
               highlights: [{ text: 'Water, sand and mud play in the garden' }, { text: 'Painting and making at a low table' }, { text: 'Short stories and songs through the day' }],
-              practical: practical('About 18 months to 3 years', 'The Sapling room', 'Short visits first, then half days, then full days if you want them.')
+              practical: practical('The Sapling room', 'Short visits first, then half days, then full days if you want them.')
             }
-          },
-          {
+          }),
+          entry(GROUP.oaks, {
             title: 'Oaks',
             slug: 'oaks',
             publishedAt: demoDate(-40),
@@ -630,7 +635,6 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             ].join('\n\n'),
             values: {
               ageRange: 'About 3 to 5 years',
-              roomName: 'The Oak room',
               routeLabel: 'See the Oaks group',
               order: 3,
               opening: 'edge',
@@ -642,9 +646,9 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
                 { title: 'It goes on the wall', description: 'Children show their families round at home time and explain it themselves.', drawing: 'painting' }
               ],
               highlights: [{ text: 'Longer projects that run over several days' }, { text: 'Early mark-making, drawing and writing names' }, { text: 'Small jobs and choices through the day' }],
-              practical: practical('About 3 to 5 years', 'The Oak room', 'Visits first, and a talk with the school if your child is moving on soon.')
+              practical: practical('The Oak room', 'Visits first, and a talk with the school if your child is moving on soon.')
             }
-          }
+          })
         ]
       },
       {

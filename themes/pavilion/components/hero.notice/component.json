@@ -550,5 +550,9 @@
 	],
 	"clippedPictures": [
 		"media"
-	]
+	],
+	"rebuildReview": {
+		"implementation": "12abfa81394cd8f02fbec4b860eb4e6fb9da12068c78a7f307782089d13ab82d",
+		"refused": "takes the date and times apart to draw a calendar page, which a design of your own can’t reproduce."
+	}
 }

@@ -48,7 +48,9 @@
 	const sessions = $derived(talks?.some(onBadge));
 	const talkHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 1) + 1, 6)}` : headingLevel);
 	const identity = $derived(has(heading) || has(role) || has(organisation));
-	const shown = $derived(identity || !!portrait?.src || sessions > 0 || !!so_editing);
+	const hasBack = $derived(has(backLabel) && has(backLink));
+	const badge = $derived(identity || !!portrait?.src || !!sessions || !!so_editing);
+	const shown = $derived(badge || hasBack);
 </script>
 
 {#if shown}
@@ -57,10 +59,10 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<!-- The rail the lanyard hangs from, with the way back on it. -->
-	{#if has(backLabel) && has(backLink)}
+	{#if hasBack}
 		<div class="credential__rail"><SoLink data-so-text={so_text?.('backLabel')} link={backLink} appearance="plain" class={['credential__back', so_o?.back]}>{backLabel}</SoLink></div>
 	{/if}
-	<div class={['credential__inner', !showLanyard && 'credential__inner--compact', so_o?.container]}>
+	{#if badge}<div class={['credential__inner', !showLanyard && 'credential__inner--compact', so_o?.container]}>
 		<!-- The lanyard: two straps that meet at the clip over the card's slot. -->
 		{#if showLanyard}
 			<div class={['credential__lanyard', so_o?.lanyard]}><svg class="credential__straps" viewBox="0 0 320 150" aria-hidden="true">
@@ -107,7 +109,7 @@
 			{/if}
 			{#if has(label)}<p data-so-text={so_text?.('label')} class={['credential__foot', so_o?.label]}>{label}</p>{/if}
 		</div>
-	</div>
+	</div>{/if}
 </section>
 {/if}
 

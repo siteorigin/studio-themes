@@ -42,7 +42,7 @@
 	const pictured = $derived(has(image));
 	const routes = $derived(items?.some((item) => has(item.detail)));
 	const action = $derived(has(actionLabel) && has(actionLink));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 	const sizes = $derived(variant_layout === 'beside' && routes ? '(min-width: 768px) 60vw, 100vw' : '100vw');
 </script>
 

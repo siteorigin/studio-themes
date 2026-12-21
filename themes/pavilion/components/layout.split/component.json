@@ -243,5 +243,9 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"rebuildReview": {
+		"implementation": "096bb711d1648839db6a06abc0ee0b329c8f3bd905225865fa68f2c9e75c3574",
+		"refused": "has five sets of options for its background, divider, side, spacing and the column that stays in view, more than a design of your own can have."
+	}
 }

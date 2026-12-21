@@ -307,15 +307,39 @@
 													"tag": "div",
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "title",
-															"tag": "h2",
-															"text": {
-																"$item": "title"
-															},
+															"tag": "div",
 															"when": {
 																"$item": "title"
-															}
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-title",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-title-untitled",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",
@@ -558,5 +582,9 @@
 				}
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "80e22ba54f4319031dd89d3ffe56e32ee8fa0811f16a663087732e1eeb0d616c",
+		"refused": "hangs its items on a drawn mobile, each on a paper shape given by its place, which a design of your own can’t reproduce."
+	}
 }

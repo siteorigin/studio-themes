@@ -162,7 +162,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
               heading: 'From first readers to returning adults',
               lead: '',
               items: [
-                { audience: 'Primary school', title: 'Reading and writing', description: 'A small group that reads aloud, talks about books and writes a little each week.', image: sampleImage('tutor-coach-shelf'), linkLabel: '', link: level('primary') },
+                { audience: 'Primary school', title: 'Reading and writing', description: 'Reading aloud, talking about books and writing a little each week.', image: sampleImage('tutor-coach-shelf'), linkLabel: '', link: level('primary') },
                 { audience: 'Secondary school', title: 'Maths and study skills', description: 'Back to the last idea that was secure, then on from there, one step at a time.', image: sampleImage('tutor-coach-maths'), linkLabel: '', link: level('secondary') },
                 { audience: 'Sixth form and college', title: 'Study routines', description: 'Planning a week, taking notes and revising in a way that sticks.', image: sampleImage('tutor-coach-tablet'), linkLabel: '', link: level('post-16') },
                 { audience: 'Adults', title: 'Maths and English again', description: 'For a course, for work or for your own satisfaction, at the pace you choose.', image: sampleImage('tutor-coach-lesson'), linkLabel: '', link: level('adult') }
@@ -478,7 +478,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             terms: { categories: ['english'], levels: ['primary'] },
             excerpt: 'Reading together, talking about books and writing a little each week.',
             featuredImage: sampleRef('tutor-coach-shelf'),
-            body: 'A small group of learners at a similar level, reading and writing together around a table. Books are chosen with the group, and writing is short, frequent and kind: the aim is to enjoy it enough to do it at home.',
+            body: 'Learners at a similar level read and write together. Books are chosen together, and writing is short, frequent and kind: the aim is to enjoy it enough to do it at home.',
             values: {
               format: 'small-group',
               objectives: ['- Read aloud and silently with growing ease', '- Talk about what we read, and why', '- Write short pieces, then improve them together', '- Choose books to enjoy between sessions'],
@@ -503,11 +503,11 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             terms: { categories: ['study-skills'], levels: ['secondary', 'post-16'] },
             excerpt: 'Planning a week, taking notes and revising in a way that sticks.',
             featuredImage: sampleRef('tutor-coach-tablet'),
-            body: 'Online sessions for learners who want to feel more in control of their work. We look at how the week is actually spent, then try planning, note-taking and revision methods until the learner finds a few that work for them. This programme builds habits; it does not promise any grade or result.',
+            body: 'For learners who want to feel more in control of their work. We look at how the week is actually spent, then try planning, note-taking and revision methods until the learner finds a few that work for them. This programme builds habits; it does not promise any grade or result.',
             values: {
               format: 'online',
               objectives: ['- Plan a week of study that fits real life', '- Try different ways to take and review notes', '- Break large tasks into steps that can be started', '- Review what is working, and drop what is not'],
-              sessionStructure: ['Online by video call, one learner at a time.', '1. Review the week since last time.', '2. Try one method together on the learner’s own work.', '3. Agree what to test before the next session.'],
+              sessionStructure: ['Each session starts from the learner’s own week.', '1. Review the week since last time.', '2. Try one method together on the learner’s own work.', '3. Agree what to test before the next session.'],
               question: 'Tonight: revise',
               attempt: 'everything',
               answer: 'one topic',

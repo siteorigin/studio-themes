@@ -163,29 +163,36 @@
 							}
 						},
 						{
-							"kind": "text",
-							"id": "citation",
-							"tag": "span",
-							"text": {
-								"$prop": "sourceLabel"
-							},
-							"unless": {
-								"$prop": "sourceLink"
-							}
-						},
-						{
-							"kind": "link",
+							"kind": "element",
 							"id": "source",
-							"link": {
-								"$prop": "sourceLink"
-							},
-							"label": {
-								"$prop": "sourceLabel"
-							},
-							"appearance": "text",
-							"when": {
-								"$prop": "sourceLink"
-							}
+							"tag": "p",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-source",
+									"tag": "span",
+									"text": {
+										"$prop": "sourceLabel"
+									},
+									"unless": {
+										"$prop": "sourceLink"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "md-source-link",
+									"link": {
+										"$prop": "sourceLink"
+									},
+									"label": {
+										"$prop": "sourceLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "sourceLink"
+									}
+								}
+							]
 						},
 						{
 							"kind": "text",

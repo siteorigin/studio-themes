@@ -1021,5 +1021,76 @@
 			"divider": "marked",
 			"side": "end"
 		}
+	},
+	"week-beside-a-note": {
+		"slots": {
+			"primary": [
+				{
+					"component": "routes.audience",
+					"variants": {
+						"layout": "week"
+					},
+					"props": {
+						"eyebrow": "Programmes",
+						"heading": "This week at the hall",
+						"lead": "Three programmes, every week. Pick the one that sounds like you.",
+						"items": [
+							{
+								"id": "item-1",
+								"audience": "For anyone who needs a hot lunch, with or without a booking",
+								"title": "Shared table",
+								"day": "Wednesdays",
+								"schedule": "12:00 to 14:00",
+								"joining": "Email or call to say you are coming",
+								"description": "Use the step-free entrance on Cedar Lane; the main steps have no ramp. A midweek meal at one long table in the hall, and telling us first means there is enough to go round.",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/visit"
+								}
+							},
+							{
+								"id": "item-2",
+								"audience": "For people with something to mend",
+								"title": "Repair workshop",
+								"day": "Thursdays",
+								"schedule": "18:00 to 20:30",
+								"joining": "Drop in with your item",
+								"description": "Mend a broken household item in the workshop room, beside a volunteer who can show you how.",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/repair-workshop"
+								}
+							},
+							{
+								"id": "item-3",
+								"audience": "For people who like being outside",
+								"title": "Community garden days",
+								"day": "Saturdays",
+								"schedule": "10:00 to 13:00",
+								"joining": "Drop in, no booking",
+								"description": "Plant, weed and compost in the shared garden behind the hall. Tools are provided."
+							}
+						]
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Before you come",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Use the step-free entrance on Cedar Lane. A volunteer will meet you at the door."
+				}
+			]
+		}
 	}
 }

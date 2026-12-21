@@ -274,15 +274,39 @@
 													"tag": "div",
 													"children": [
 														{
-															"kind": "text",
+															"kind": "element",
 															"id": "title",
-															"tag": "h2",
-															"text": {
-																"$item": "title"
-															},
+															"tag": "div",
 															"when": {
 																"$item": "title"
-															}
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-title",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"when": {
+																		"$prop": "heading"
+																	},
+																	"itemHeading": true
+																},
+																{
+																	"kind": "text",
+																	"id": "md-title-untitled",
+																	"tag": {
+																		"$prop": "headingLevel"
+																	},
+																	"text": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$prop": "heading"
+																	}
+																}
+															]
 														},
 														{
 															"kind": "text",
@@ -493,5 +517,9 @@
 				}
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "35f829da89bb56b214a5b8b57a2543df54de11f9f758839b480f50df12207b4e",
+		"refused": "stocks each shelf with a drawing in the theme’s own colours, which a design of your own can’t hold."
+	}
 }

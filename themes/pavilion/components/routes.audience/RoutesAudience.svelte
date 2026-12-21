@@ -57,7 +57,7 @@
 	const labelled = $derived(routes.some((item) => has(item.audience)));
 	/** Use two rows of three for a full set of six. */
 	const threes = $derived(!pairs && routes.length === 6);
-	/** Five routes as three over two from 900px, seven as four over three from 1200px, so no route has a row alone. */
+	/** Five routes as three over two when there is room, seven as four over three, so no route has a row alone. */
 	const balanced = $derived(pairs ? 'routes__list--paired' : routes.length === 5 ? 'routes__list--five' : routes.length === 7 ? 'routes__list--seven' : false);
 	/** The Week layout reads the day and time first, on the rail; the others read them under the title. */
 	const week = $derived(variant_layout === 'week');
@@ -169,6 +169,10 @@
 <style>
 	/* The band: its own ground, from the core tokens. */
 	.routes {
+		/* The layouts follow the section's own width, inside its gutters, so a narrow column on a wide screen reads as a
+		   phone does. The full width keeps it from collapsing where its neighbours sit in a row. */
+		container-type: inline-size;
+		width: 100%;
 		align-content: center;
 		overflow-wrap: anywhere;
 		/* The panel's lines and cells: opaque on every tone, since the lines are the gaps between the cells. */
@@ -262,36 +266,36 @@
 		display: flex;
 		background: var(--routes-cell);
 	}
-	/* Beside each other, unless the Rows layout stacks them: two or four routes make two columns from 768px, three wait
-	   for 900px to sit in a row, and four take a row of their own from 1200px. */
-	@media (min-width: 768px) {
+	/* Beside each other, unless the Rows layout stacks them: two or four routes make two columns from 700px, three wait
+	   for 820px to sit in a row, and four take a row of their own from 1096px (screens of about 768, 900 and 1200px). */
+	@container (min-width: 700px) {
 		:where(.routes--layout-panel) .routes__list--count-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		:where(.routes--layout-panel) .routes__list--count-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
-	@media (min-width: 900px) {
+	@container (min-width: 820px) {
 		:where(.routes--layout-panel) .routes__list--count-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	}
-	@media (min-width: 1200px) {
+	@container (min-width: 1096px) {
 		:where(.routes--layout-panel) .routes__list--count-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 		:where(.routes--layout-panel) .routes__list--threes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	}
 	/* More than four routes: a last row that would leave a cell in the rule's colour is closed by its last route. */
-	@media (min-width: 768px) and (max-width: 1199.98px) {
+	@container (min-width: 700px) and (max-width: 1095.98px) {
 		:where(.routes--layout-panel .routes__list--count-4) .routes__item:where(:last-child:nth-child(odd)) { grid-column: 1 / -1; }
 	}
-	@media (min-width: 1200px) {
+	@container (min-width: 1096px) {
 		:where(.routes--layout-panel .routes__list--count-4:not(.routes__list--threes)) .routes__item:where(:last-child:nth-child(4n + 1)) { grid-column: 1 / -1; }
 		:where(.routes--layout-panel .routes__list--count-4:not(.routes__list--threes)) .routes__item:where(:last-child:nth-child(4n + 2), :nth-last-child(2):nth-child(4n + 1)) { grid-column: span 2; }
 		:where(.routes--layout-panel .routes__list--count-4:not(.routes__list--threes)) .routes__item:where(:last-child:nth-child(4n + 3)) { grid-column: span 2; }
 	}
-	/* Five routes: three over two, on six tracks, from 900px. */
-	@media (min-width: 900px) {
+	/* Five routes: three over two, on six tracks, from 820px. */
+	@container (min-width: 820px) {
 		:where(.routes--layout-panel) .routes__list--five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 		:where(.routes--layout-panel .routes__list--five) .routes__item { grid-column: span 2; }
 		:where(.routes--layout-panel .routes__list--five) .routes__item:where(:nth-child(n + 4)) { grid-column: span 3; }
 	}
-	/* Seven routes: four over three, on twelve tracks, from 1200px. */
-	@media (min-width: 1200px) {
+	/* Seven routes: four over three, on twelve tracks, from 1096px. */
+	@container (min-width: 1096px) {
 		:where(.routes--layout-panel) .routes__list--seven { grid-template-columns: repeat(12, minmax(0, 1fr)); }
 		:where(.routes--layout-panel .routes__list--seven) .routes__item { grid-column: span 3; }
 		:where(.routes--layout-panel .routes__list--seven) .routes__item:where(:nth-child(n + 5)) { grid-column: span 4; }
@@ -401,7 +405,7 @@
 
 	/* Below the wide layouts a labelled action keeps its arrow on its last word, as the theme's text buttons do: laid
 	   out inline, a label that wraps carries the arrow with it rather than leaving it at the far end of the card. */
-	@media (max-width: 899.98px) {
+	@container (max-width: 819.98px) {
 		:where(.routes__item--labelled) .routes__go {
 			display: block;
 		}
@@ -432,9 +436,9 @@
 	/*
 	 * On wide screens the routes read as columns, each its own text from the top (who it is for, title, times, sentence),
 	 * so a sentence follows its own title however long a neighbour's runs. The action and arrow rest at the foot of each.
-	 * Two or four routes are columns from 768px, three from 900px.
+	 * Two or four routes are columns from 700px, three from 820px.
 	 */
-	@media (min-width: 768px) {
+	@container (min-width: 700px) {
 		:where(.routes--layout-panel :is(.routes__list--count-2, .routes__list--count-4) .routes__item) :global(.routes__route) {
 			display: flex;
 			flex-direction: column;
@@ -444,7 +448,7 @@
 		.routes__text:where(.routes--layout-panel :is(.routes__list--count-2, .routes__list--count-4) *) {
 			flex: 1 0 auto;
 		}
-		/* As in the columns from 900px: the action at the column's start, its arrow at the trailing edge. */
+		/* As in the columns from 820px: the action at the column's start, its arrow at the trailing edge. */
 		:where(.routes--layout-panel :is(.routes__list--count-2, .routes__list--count-4)) .routes__go {
 			display: flex;
 			margin-block-start: var(--so-space-xl);
@@ -453,7 +457,7 @@
 			margin-inline-start: auto;
 		}
 	}
-	@media (min-width: 900px) {
+	@container (min-width: 820px) {
 		:where(.routes--layout-panel .routes__item) :global(.routes__route) {
 			display: flex;
 			flex-direction: column;
@@ -468,8 +472,8 @@
 		}
 	}
 
-	/* From 1200px the columns have room for the full inline padding again. */
-	@media (min-width: 1200px) {
+	/* From 1096px the columns have room for the full inline padding again. */
+	@container (min-width: 1096px) {
 		:where(.routes--layout-panel .routes__item) :global(.routes__route) {
 			padding-inline: var(--so-space-xl);
 		}
@@ -478,10 +482,10 @@
 	/*
 	 * A tablet: three routes in the panel, and the Rows layout, read as rows the width of the panel rather than stacked
 	 * cards. Who it is for, the title and the sentence fill the row, the action and arrow at its end on the title's
-	 * baseline (as the Rows layout reads from 900px), a long label wrapping there with the arrow kept beside it. From
-	 * 900px three routes sit side by side and rows take their label column.
+	 * baseline (as the Rows layout reads from 820px), a long label wrapping there with the arrow kept beside it. From
+	 * 820px three routes sit side by side and rows take their label column.
 	 */
-	@media (min-width: 768px) and (max-width: 899.98px) {
+	@container (min-width: 700px) and (max-width: 819.98px) {
 		:where(.routes--layout-rows .routes__item, .routes--layout-panel .routes__list--count-3 .routes__item) :global(.routes__route) {
 			grid-template-columns: minmax(0, 1fr) auto;
 			align-items: baseline;
@@ -528,7 +532,7 @@
 	 * row. The label, the title and the action share the title's first baseline, so each row reads along one line. The
 	 * action's column is as wide as its words up to 14rem, where a long label wraps rather than squeezing the copy.
 	 */
-	@media (min-width: 900px) {
+	@container (min-width: 820px) {
 		:where(.routes--layout-rows .routes__item) :global(.routes__route) {
 			grid-template-columns: 10rem minmax(0, 1fr) fit-content(16rem);
 			align-items: baseline;
@@ -595,7 +599,7 @@
 		font-weight: inherit;
 	}
 	/* On a narrow phone the day always sits over its time, so every row starts the same way, short pair or long. */
-	@media (max-width: 479.98px) {
+	@container (max-width: 429.98px) {
 		:where(.routes--layout-week) .routes__schedule {
 			flex-direction: column;
 			align-items: start;
@@ -641,7 +645,7 @@
 	 * the eye runs down the days; who it is for and how to join share the line under the title, then the sentence. The
 	 * arrow ends the row.
 	 */
-	@media (min-width: 900px) {
+	@container (min-width: 820px) {
 		:where(.routes--layout-week .routes__item) :global(.routes__route) {
 			padding: var(--so-space-lg) var(--so-space-xl);
 		}
@@ -749,12 +753,12 @@
 	:where(.routes--layout-week .routes__item) :global(.routes__route) {
 		padding-inline: var(--so-space-board, var(--so-space-lg));
 	}
-	@media (min-width: 900px) {
+	@container (min-width: 820px) {
 		:where(.routes--layout-week .routes__item) :global(.routes__route) {
 			align-content: center;
 		}
 	}
-	@media (min-width: 1024px) {
+	@container (min-width: 930px) {
 		:where(.routes--layout-week) .routes__inner:where(:has(> .routes__intro-column + .routes__list)):where(:not(:has(.routes__item:nth-child(5)))) {
 			display: grid;
 			grid-template-columns: calc(100% * var(--routes-intro-share) / 12) minmax(0, 1fr);
@@ -787,7 +791,7 @@
 			background-color: transparent;
 		}
 	}
-	@media (min-width: 1024px) {
+	@container (min-width: 930px) {
 		:where(.routes--layout-rows) .routes__inner:where(:has(> .routes__intro-column + .routes__list)) {
 			display: grid;
 			/* The thousandth keeps a share that comes out whole from rounding down a step. */
@@ -806,7 +810,7 @@
 	:where(.routes--layout-week) .routes__joining {
 		font-weight: inherit;
 	}
-	@media (max-width: 899.98px) {
+	@container (max-width: 819.98px) {
 		:where(.routes--layout-week) .routes__title {
 			margin-block-start: var(--so-space-xs);
 		}
@@ -961,7 +965,7 @@
 			background-color: color-mix(in srgb, var(--routes-cell-ink) 8%, var(--routes-cell));
 		}
 	}
-	@media (min-width: 768px) {
+	@container (min-width: 700px) {
 		.routes__list:where(.routes--layout-pictures *) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
@@ -988,7 +992,7 @@
 			padding: var(--so-space-md) var(--so-space-lg) var(--so-space-lg);
 		}
 	}
-	@media (min-width: 1200px) {
+	@container (min-width: 1096px) {
 		.routes__list:where(.routes--layout-pictures .routes__list--count-4:not(.routes__list--threes)) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
@@ -1109,13 +1113,13 @@
 			transition: none;
 		}
 	}
-	@media (max-width: 767.98px) {
+	@container (max-width: 699.98px) {
 		.routes__sentence:where(.routes--layout-things *) {
 			font-size: var(--so-text-small-size);
 			line-height: var(--so-text-small-line-height);
 		}
 	}
-	@media (min-width: 900px) {
+	@container (min-width: 820px) {
 		.routes__list:where(.routes--layout-things :not(.routes__list--count-1, .routes__list--count-2)) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 			column-gap: var(--so-space-xl);
@@ -1126,7 +1130,7 @@
 	}
 
 	/* Leave no empty rail on a week without dates, or empty label column on a list without audiences. */
-	@media (min-width: 900px) {
+	@container (min-width: 820px) {
 		.routes__text:where(.routes--layout-week .routes__list--untimed *) {
 			grid-template-columns: 0 0 fit-content(45%) minmax(0, 1fr);
 			column-gap: 0;
@@ -1154,24 +1158,24 @@
 	.routes__item:where(.routes--layout-things .routes__list--paired > :last-child:nth-child(odd)) {
 		grid-column: 1 / -1;
 	}
-	@media (min-width: 768px) {
+	@container (min-width: 700px) {
 		.routes__item:where(.routes__list--paired > :last-child:nth-child(odd)) {
 			grid-column: 1 / -1;
 		}
 	}
 
 	/* A last odd picture still meets the board's edge. */
-	@media (min-width: 768px) {
+	@container (min-width: 700px) {
 		.routes__list:where(.routes--layout-pictures .routes__list--count-1) {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
-	@media (min-width: 768px) and (max-width: 1199.98px) {
+	@container (min-width: 700px) and (max-width: 1095.98px) {
 		.routes__item:where(.routes--layout-pictures .routes__list--count-4 > :last-child:nth-child(odd)) {
 			grid-column: 1 / -1;
 		}
 	}
-	@media (min-width: 1200px) {
+	@container (min-width: 1096px) {
 		.routes__list:where(.routes--layout-pictures .routes__list--five) {
 			grid-template-columns: repeat(6, minmax(0, 1fr));
 		}

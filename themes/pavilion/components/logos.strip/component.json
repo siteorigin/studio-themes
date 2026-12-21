@@ -211,38 +211,55 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": "p",
-					"text": {
-						"$prop": "heading"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "row",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-logos",
-							"list": "logos",
+							"kind": "text",
+							"id": "heading",
+							"tag": "p",
+							"text": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "row",
+							"tag": "ul",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-logo",
-									"tag": "li",
+									"kind": "repeat",
+									"id": "md-logos",
+									"list": "logos",
 									"children": [
 										{
-											"kind": "text",
-											"id": "wordmark",
-											"tag": "span",
-											"text": {
-												"$item": "name"
-											},
-											"unless": {
-												"$item": "logo"
-											}
+											"kind": "element",
+											"id": "md-logo",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-mark",
+													"tag": "div",
+													"link": {
+														"$item": "link"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "wordmark",
+															"tag": "span",
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$item": "logo"
+															}
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -250,7 +267,10 @@
 						}
 					]
 				}
-			]
+			],
+			"when": {
+				"$prop": "logos"
+			}
 		}
 	},
 	"parts": {
@@ -364,5 +384,9 @@
 				}
 			}
 		}
+	},
+	"rebuildReview": {
+		"implementation": "b93879fc99cbdbae73f4d4afcb10032e1da5d4b16f42a30dbd47c61e1454a7a4",
+		"refused": "moves its label above the logos once the words are too long to stand beside them, which a design of your own can’t work out."
 	}
 }

@@ -1179,5 +1179,30 @@
 				"target": ""
 			}
 		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Tables",
+					"name": "Trestle table",
+					"price": "$6 a day",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-2",
+					"category": "Seats",
+					"name": "Folding chair",
+					"price": "$1 a day",
+					"description": "",
+					"tags": ""
+				}
+			]
+		}
 	}
 }

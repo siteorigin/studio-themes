@@ -227,93 +227,131 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "introColumn",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "list",
-					"tag": "dl",
-					"children": [
-						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "introColumn",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "row",
+									"id": "intro",
 									"tag": "div",
 									"children": [
 										{
 											"kind": "text",
-											"id": "rowLabel",
-											"tag": "dt",
+											"id": "eyebrow",
+											"tag": "p",
 											"text": {
-												"$item": "label"
+												"$prop": "eyebrow"
 											}
 										},
 										{
 											"kind": "text",
-											"id": "rowValue",
-											"tag": "dd",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
 											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "dl",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "row",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "rowLabel",
+													"tag": "dt",
+													"text": {
+														"$item": "label"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "rowValue",
+													"tag": "dd",
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-value-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "value"
+															},
+															"appearance": "link",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-value",
+															"tag": "span",
+															"text": {
+																"$item": "value"
+															},
+															"unless": {
+																"$item": "link"
+															}
+														}
+													]
+												}
+											],
+											"when": {
 												"$item": "value"
 											}
 										}
-									],
-									"when": {
-										"$item": "value"
-									}
+									]
 								}
 							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "primary",
-					"when": {
-						"$prop": "actionLabel"
-					}
 				}
 			]
 		}
@@ -560,5 +598,8 @@
 				"actionLabel": "Get directions"
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "62c26a9bf4b3f0e4980c6e7134c0aab02b82231a8023b42f58139402631850c6"
+	}
 }

@@ -398,143 +398,150 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "introColumn",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "intro",
+							"id": "introColumn",
 							"tag": "div",
 							"children": [
-								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
-								},
-								{
-									"kind": "link",
-									"id": "action",
-									"appearance": "primary",
-									"label": {
-										"$prop": "actionLabel"
-									},
-									"link": {
-										"$prop": "actionLink"
-									},
-									"when": {
-										"$prop": "actionLabel"
-									}
-								}
-							]
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "board",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "element",
-							"id": "sign",
-							"tag": "div",
-							"children": [
-								{
-									"kind": "text",
-									"id": "signTitle",
-									"tag": "p",
-									"text": {
-										"$prop": "signTitle"
-									},
-									"when": {
-										"$prop": "items"
-									}
-								},
 								{
 									"kind": "element",
-									"id": "list",
-									"tag": "dl",
+									"id": "intro",
+									"tag": "div",
 									"children": [
 										{
-											"kind": "repeat",
-											"id": "md-items",
-											"list": "items",
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "action",
+											"appearance": "primary",
+											"label": {
+												"$prop": "actionLabel"
+											},
+											"link": {
+												"$prop": "actionLink"
+											},
+											"when": {
+												"$prop": "actionLabel"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "board",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "sign",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "signTitle",
+											"tag": "p",
+											"text": {
+												"$prop": "signTitle"
+											},
+											"when": {
+												"$prop": "items"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "list",
+											"tag": "dl",
 											"children": [
 												{
-													"kind": "element",
-													"id": "md-complete",
-													"tag": "div",
-													"when": {
-														"$item": "day"
-													},
+													"kind": "repeat",
+													"id": "md-items",
+													"list": "items",
 													"children": [
 														{
 															"kind": "element",
-															"id": "row",
+															"id": "md-complete",
 															"tag": "div",
 															"when": {
-																"$item": "hours"
+																"$item": "day"
 															},
 															"children": [
 																{
 																	"kind": "element",
-																	"id": "day",
-																	"tag": "dt",
+																	"id": "row",
+																	"tag": "div",
+																	"when": {
+																		"$item": "hours"
+																	},
 																	"children": [
 																		{
-																			"kind": "text",
-																			"id": "label",
-																			"tag": "span",
-																			"text": {
-																				"$item": "day"
-																			}
-																		}
-																	]
-																},
-																{
-																	"kind": "element",
-																	"id": "entry",
-																	"tag": "dd",
-																	"children": [
-																		{
-																			"kind": "text",
-																			"id": "value",
-																			"tag": "p",
-																			"text": {
-																				"$item": "hours"
-																			}
+																			"kind": "element",
+																			"id": "day",
+																			"tag": "dt",
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "label",
+																					"tag": "span",
+																					"text": {
+																						"$item": "day"
+																					}
+																				}
+																			]
 																		},
 																		{
-																			"kind": "text",
-																			"id": "note",
-																			"tag": "p",
-																			"text": {
-																				"$item": "note"
-																			}
+																			"kind": "element",
+																			"id": "entry",
+																			"tag": "dd",
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "value",
+																					"tag": "p",
+																					"text": {
+																						"$item": "hours"
+																					}
+																				},
+																				{
+																					"kind": "text",
+																					"id": "note",
+																					"tag": "p",
+																					"text": {
+																						"$item": "note"
+																					}
+																				}
+																			]
 																		}
 																	]
 																}
@@ -543,16 +550,16 @@
 													]
 												}
 											]
+										},
+										{
+											"kind": "text",
+											"id": "notice",
+											"tag": "p",
+											"text": {
+												"$prop": "notice"
+											}
 										}
 									]
-								},
-								{
-									"kind": "text",
-									"id": "notice",
-									"tag": "p",
-									"text": {
-										"$prop": "notice"
-									}
 								}
 							]
 						}
@@ -1206,5 +1213,9 @@
 				]
 			}
 		}
-	]
+	],
+	"rebuildReview": {
+		"implementation": "292fa8d4d262f1c05181471186c837bc9b46c441875acdf8930d348a8e66fd4b",
+		"refused": "marks today’s hours by your venue’s own clock, which a design of your own can’t reproduce."
+	}
 }
