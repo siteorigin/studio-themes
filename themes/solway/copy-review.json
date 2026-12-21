@@ -6,5 +6,19 @@
 			"note": "Only ever the paragraph over the questions. No part of the form’s sending reads it.",
 			"offlineMessage": "Only ever the notice’s text while the form is not connected or has no questions to show. Left blank, the site’s own words stand in. The notice’s ID is fixed."
 		}
+	},
+	"pricing.visits": {
+		"source": "c9378124184525d2fb063b95d6c522d0d778dfe1ff839ddad4436abee4deb64d",
+		"reviewed": {
+			"firstTitle": "Shown as typed. Gathered with the rest of its visit, only so the two visits can share one row of markup and one left without a length is left out.",
+			"firstMinutes": "Shown as typed, in the owner’s own digits. It is also read as a number, to draw the visits to scale and to leave out one with no length. Nothing is named, linked or sent by it.",
+			"firstPrice": "Shown as typed. Gathered with the rest of its visit, only so the two visits can share one row of markup and one left without a length is left out.",
+			"firstNote": "Shown as typed. Gathered with the rest of its visit, only so the two visits can share one row of markup and one left without a length is left out.",
+			"nextTitle": "Shown as typed. Gathered with the rest of its visit, only so the two visits can share one row of markup and one left without a length is left out.",
+			"nextMinutes": "Shown as typed, in the owner’s own digits. It is also read as a number, to draw the visits to scale and to leave out one with no length. Nothing is named, linked or sent by it.",
+			"nextPrice": "Shown as typed. Gathered with the rest of its visit, only so the two visits can share one row of markup and one left without a length is left out.",
+			"nextNote": "Shown as typed. Gathered with the rest of its visit, only so the two visits can share one row of markup and one left without a length is left out.",
+			"unit": "The word after a length typed as a bare number. Its own letters are escaped before a length is matched against it, so “45 min.” is read as minutes, and a long one is set smaller."
+		}
 	}
 }

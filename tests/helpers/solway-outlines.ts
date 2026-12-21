@@ -65,6 +65,8 @@ for (const [section, name, ...texts] of [
   ['block.facts', 'no-values', 'heading'],
   ['contact.booking', 'missing', 'items.title'],
   ['contact.locations', 'cleared', 'heading', 'items.arrival', 'items.hours', 'items.access', 'items.directionsLabel', 'items.contactLabel'],
+  ['content.checklist', 'empty', 'heading', 'lead'],
+  ['content.checklist', 'cleared', 'heading', 'lead'],
   ['content.pages', 'no-targets', 'heading'],
   ['content.steps', 'cleared', 'heading', 'lead', 'actionLabel'],
   ['content.visit', 'timing-only', 'heading', 'lead'],

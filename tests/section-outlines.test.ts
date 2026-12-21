@@ -71,12 +71,12 @@ const HELD: Record<string, string[]> = {
     'hero.centered', 'hero.split', 'hero.looks', 'hero.hand', 'hero.hands', 'hero.between', 'hero.quiet',
     'hero.sentence', 'hero.movement', 'hero.watching', 'hero.harder', 'hero.screenshot', 'intro.page', 'logos.strip',
     'features.grid', 'features.places', 'features.locks', 'features.bento', 'content.media', 'features.alternating',
-    'tabs.showcase', 'content.steps-media', 'content.steps', 'content.visit', 'content.signal', 'content.pause',
-    'content.growing', 'content.rest', 'content.progress', 'content.text', 'stats.row', 'testimonials.grid',
-    'team.grid', 'pricing.plans', 'pricing.toggle', 'pricing.pass', 'pricing.visits', 'pricing.walk', 'faq.list',
-    'content.pages', 'blog.featured', 'blog.posts', 'media.gallery', 'media.carousel', 'cta.banner',
-    'contact.details', 'contact.locations', 'contact.booking', 'site.search', 'block.feature', 'block.stat',
-    'block.testimonial', 'block.callout', 'block.download', 'block.facts'
+    'tabs.showcase', 'content.steps-media', 'content.steps', 'content.letter', 'content.checklist', 'content.visit',
+    'content.signal', 'content.pause', 'content.growing', 'content.rest', 'content.progress', 'content.text',
+    'stats.row', 'testimonials.grid', 'team.grid', 'pricing.plans', 'pricing.toggle', 'pricing.pass',
+    'pricing.visits', 'pricing.walk', 'faq.list', 'content.pages', 'blog.featured', 'blog.posts', 'media.gallery',
+    'media.carousel', 'cta.banner', 'contact.details', 'contact.locations', 'contact.booking', 'site.search',
+    'block.feature', 'block.stat', 'block.testimonial', 'block.callout', 'block.download', 'block.facts'
   ],
   // The product demonstrations: a picture, a phone's screens, a terminal and a worked example, with what each says of
   // itself. Then the sections whose every case agrees, and two whose layouts move a part.
