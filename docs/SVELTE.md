@@ -239,8 +239,9 @@ repeats, conditions on a property, an item's field or its own state, slots, a ta
 starts on, `details` a visitor opens, and a button that copies words written into the design, not a bound field. Shared header
 and footer, forms, blocks, players and lists of entries are excluded already and take no declaration.
 
-A fallback that only fills in what an owner left out (a phone picture described by the main one) is no reason to refuse, nor is setting a time range
-left to right in right-to-left prose, which Studio's rich text does.
+A fallback that only fills in what an owner left out (a phone picture described by the main one) is no reason to
+refuse. Nor is keeping a time range in order in right-to-left text, which a design does only in rich text: Studio
+offers Foundation's `features.grid` and six more that do it.
 
 Declare it last. Any later change to the Svelte, its spacing included, or to what the manifest declares makes the review
 stale, and the app then stops offering the section. The name, description, tags, icon and examples can change freely. `tests/ship-readiness.test.ts` and `npm run sopack` fail on a stale one and print the

@@ -343,7 +343,7 @@ describe('section outlines read as their sections render', () => {
     };
     expect(reads({})).toEqual([]);
     expect(reads({ input: 'A brief' })).toEqual(['exampleLabel', 'provenance']);
-    for (const set of [{ transcript: 'A line' }, { output: filled.output }, { check: 'Check it' }, { checkQuote: 'A claim' }]) expect(reads(set), Object.keys(set)[0]).toEqual(['exampleLabel', 'provenance', 'moreLabel']);
+    for (const set of [{ transcript: 'A line' }, { output: filled.output }, { check: 'Check it' }, { checkQuote: 'A claim' }, { check: 'Check it', checkQuote: 'A claim', transcript: 'A line' }]) expect(reads(set), Object.keys(set)[0]).toEqual(['exampleLabel', 'provenance', 'moreLabel']);
   });
 
   it('knows each panel a visitor reveals', () => {
