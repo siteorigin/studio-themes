@@ -23,6 +23,14 @@
       "hours.time": "The time is displayed as plain text. The bdi element isolates its reading direction from the surrounding day and note."
     }
   },
+  "content.service-guide": {
+    "source": "95b069476800023ca6f85ec62f32d7a39bc30c837a43f0cef1b85fb1a692b47d",
+    "reviewed": {
+      "items.title": "The name is the link text and the suggested enquiry. Editing it changes the URL-encoded form value. Only the form link sets the destination and the service links decide which choices appear.",
+      "returnLabel": "The label names the return link and its navigation landmark. The destination comes from the return page.",
+      "unit": "The price unit is descriptive text. Its initial is lowercased after the price so the same words can stand alone on a rate card."
+    }
+  },
   "features.grid": {
     "source": "c92ce1def6a5042de13b345f4eca2da8dc54ee1e5d737dff6bb829833ade35b4",
     "reviewed": {

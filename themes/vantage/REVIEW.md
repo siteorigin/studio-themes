@@ -544,3 +544,14 @@ the entry title, or update it when a pair or its direction changes. Published pa
 a matching service stay available below the groups. Andrew approved a matching
 button and instructions under each service in place of the closing banner. If a service is
 unpublished, its enquiry button stays available below the directory.
+
+**R61. Common Tongue gives Interpreting a service guide.** Andrew approved the format directly
+under the title, the two language pairs as links in a sentence, practical advice for the room and
+the video call, and the hourly rate. The two format headings and price share the smaller heading
+style. All languages and services has its own navigation row. Only the words underline on hover.
+
+This extends R58 beyond the directory. The guide reads published pairs linked to this service.
+Each link starts a request with that pair filled in. With no pairs, the general request still works.
+Keep the service’s Guide introduction separate from the short directory excerpt. Edit its Rate and
+Rate unit once for both the guide and Rates, preserving the single source in R26. A blank Rate
+removes its listing on Rates. Check the direction sentence whenever a pair changes.

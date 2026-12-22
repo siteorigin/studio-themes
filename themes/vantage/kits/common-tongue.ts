@@ -1,7 +1,7 @@
 /** A words-only firm. The opening illustrates direction without advertising a particular language pair. */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
-import { choices, direct, faqs, field, footer, header, intro, muted, pageLink, visitorPages } from './shared';
+import { choices, direct, faqs, field, footer, header, intro, muted, pageLink, para, visitorPages } from './shared';
 import { connectList, offerCollection, SERVICE_FIELDS, SERVICE_ROW } from './offers';
 
 const EMAIL = 'hello@commontongue.example';
@@ -19,15 +19,32 @@ const OFFERS = [
   {
     id: 'en_interpreting', bodyTitle: 'Planning a meeting', slug: 'interpreting', title: 'Interpreting', route: 'Meetings', note: 'In person or by video',
     excerpt: 'Each speaker pauses after a few sentences so the interpreter can repeat them in the other language.',
-    turn: 'Can we be there?',
+    rate: '$85', unit: 'Per hour', rateLabel: REQUEST,
+    rateSummary: 'We quote for the time reserved. For an in-person meeting, we list any travel costs separately.',
+    guide: {
+      guideLead: 'We join you for appointments and group meetings. Speak a few sentences, then pause while we interpret.',
+      prompt: 'To request an interpreter, choose', direction: 'We interpret in both directions.',
+      rateHeading: 'Meeting rates',
+      rateDetails: [
+        para('We charge for the time you reserve. If we travel to your meeting, we list travel costs separately in your quote.'),
+        { type: 'p', spans: [
+          { text: 'Send us your meeting details', link: pageLink('contact') },
+          { text: ' for a quote. Include the date, start and finish times, and the venue or video platform.' }
+        ] }
+      ]
+    },
     body: [
-      'Send both languages, the date, start and finish times and the venue or video platform. We check who can be there for the whole meeting and reply with availability and a quote.',
-      'For a conversation, pause after each point so the interpreter can give it in the other language. Allow time for both voices when you plan the agenda.'
+      { type: 'h3', spans: [{ text: 'In person' }] },
+      para('Seat the interpreter where they can hear everyone. Speak directly to the person you’re meeting and allow time for both the question and the answer to be interpreted.'),
+      { type: 'h3', spans: [{ text: 'By video' }] },
+      para('The interpreter joins your video call. If several people share a room, test the microphone from the farthest seat before you start.')
     ]
   },
   {
     id: 'en_translation', bodyTitle: 'Before we start', slug: 'translation', title: 'Translation', route: 'Documents', note: 'Letters, reports and instructions',
     excerpt: 'We send you an editable translation so you can check the wording in your own layout.',
+    rate: '$0.18', unit: 'Per original word',
+    rateSummary: 'We count the words in your original. We agree any extra work on diagrams or page layout before we begin.',
     scope: 'Written documents', turn: 'From draft to proof.',
     body: [
       'Tell us the original language, the language you need, the word count and your deadline. A description is enough for the first email.',
@@ -72,17 +89,30 @@ const SERVICES = offerCollection({
   entries: OFFERS.map((o) => ({
     entryId: o.id, slug: o.slug, title: o.title, draft: false, excerpt: o.excerpt, body: o.body,
     values: {
-      ...directoryFields(o),
-      bodyTitle: o.bodyTitle, comparison: o.comparison ?? '', option: o.option ?? '', route: o.route ?? '', note: o.note, price: o.turn, carry: !o.written && !o.route,
+      ...directoryFields(o), ...o.guide,
+      rate: o.rate ?? '', unit: o.unit ?? '', rateSummary: o.rateSummary ?? '', rateLabel: o.rateLabel ?? '',
+      rateLink: o.rateLabel ? pageLink('contact') : NONE,
+      bodyTitle: o.bodyTitle, comparison: o.comparison ?? '', option: o.option ?? '', route: o.route ?? '', note: o.note, price: o.turn ?? '', carry: !o.written && !o.route,
       ...(o.both ? { otherLabel: WRITTEN, otherLink: pageLink('rates') } : {}),
       next: pageLink(o.written ? 'rates' : 'contact'), nextLabel: o.written ? WRITTEN : REQUEST
     }
   }))
 });
 
-// Keep the service layout’s bold line, with a prompt appropriate to a pair. Prices belong to Rates.
+SERVICES.entryLayout = 'language-service';
+const words = (label: string, description: string) => ({ type: 'string', label, description, default: '' });
 SERVICES.settings.fields = {
   ...SERVICE_FIELDS,
+  guideLead: words('Guide introduction', 'Use a full service guide with related options and rates. Leave blank for a short entry.'),
+  prompt: words('Before the choices', 'Introduce the language links that open the request form.'),
+  direction: words('After the choices', 'Describe the directions available for the listed pairs.'),
+  rate: words('Rate', 'The price on Rates and on the service guide. Leave blank to omit this entry from Rates.'),
+  unit: words('Rate unit', 'How the work is measured, such as Per hour.'),
+  rateHeading: words('Rate heading', 'Introduce the price on the service guide.'),
+  rateDetails: { type: 'richtext', label: 'Quote details', default: [], description: 'Describe charges and link to the enquiry on the service guide.' },
+  rateSummary: words('Rates summary', 'Explain how this rate works on the Rates page.'),
+  rateLabel: words('Rates link label', 'Optional action beside the rate on Rates.'),
+  rateLink: { type: 'link', label: 'Rates link', default: NONE },
   route: { type: 'string', label: 'Service heading', default: '', description: 'Leave blank for a language pair. A heading such as Meetings sets a service apart from the pairs.' },
   shortName: { type: 'string', label: 'Directory name', default: '', description: 'Optional short form of the pair, such as English ↔ French. Update this when renaming a pair or leave it blank to use the title.' },
   service: { type: 'link', label: 'Service page', default: NONE, description: 'Choose the service this pair belongs to, such as Interpreting.' },
@@ -92,7 +122,7 @@ SERVICES.settings.fields = {
   next: { ...SERVICE_FIELDS.next, description: 'For interpreting choose Request an interpreter and pass the pair. For written work choose Rates and turn off title transfer. For both, add Rates as the second route.' },
   carry: { ...SERVICE_FIELDS.carry, description: 'Pass a spoken pair to the languages field. Turn off for a general service or written work.' },
   note: { ...SERVICE_FIELDS.note, description: 'Direction or format. In Cards and lists → Excerpt, say which work is available. Leave Service heading blank for a pair.' },
-  price: { ...SERVICE_FIELDS.price, label: 'Service line', description: 'A short line under the name on the entry page. Keep rates on Rates.' }
+  price: { ...SERVICE_FIELDS.price, label: 'Service line', description: 'A short line under the name on a short entry. A guide shows its Short note here.' }
 } as typeof SERVICES.settings.fields;
 
 const rows = OFFERS.map((o) => ({
@@ -147,13 +177,16 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'rates', title: 'Rates', route: '/rates/', description: 'How we price meetings and documents, and what to send for a quote.' }, (b) => [
         intro(b, { heading: 'Rates.', turn: 'By time or by word.', lead: 'For a written quote, email the two languages, the word count and the deadline. Leave any private documents out of your first message.', actionLabel: 'Email for a translation quote', actionLink: { type: 'email', target: EMAIL } }),
-        b.place('features.grid', {
+        connectList(b, b.place('features.grid', {
           eyebrow: '', heading: '', lead: '', visual: 'none', showRates: true,
-          items: [
-            { id: 'meeting', icon: 'clock', image: NO_IMAGE, title: 'Meetings', note: 'Per hour', fact: '$85', description: 'We quote for the time reserved. For an in-person meeting, we list any travel costs separately.', linkLabel: REQUEST, link: pageLink('contact') },
-            { id: 'document', icon: 'book', image: NO_IMAGE, title: 'Documents', note: 'Per original word', fact: '$0.18', description: 'We count the words in your original. We agree any extra work on diagrams or page layout before we begin.', linkLabel: '', link: NONE }
-          ]
-        }),
+          items: OFFERS.filter((o) => o.rate).map((o) => ({
+            id: o.id, title: o.route, note: o.unit, fact: o.rate, description: o.rateSummary,
+            linkLabel: o.rateLabel ?? '', link: o.rateLabel ? pageLink('contact') : NONE
+          }))
+        }), 'languages', {
+          title: 'field.route', note: 'field.unit', fact: 'field.rate', description: 'field.rateSummary',
+          linkLabel: 'field.rateLabel', link: 'field.rateLink'
+        }, { where: [{ field: 'field.rate', op: 'exists' }], empty: 'Email us for a quote.' }),
         b.place('faq.list', { eyebrow: '', heading: 'Before you ask', lead: '', items: faqs(
           ['My document is a scan. How do I count the words?', 'Send the number of pages and tell us how much of each page is text. We’ll confirm the count when we see the document.'],
           ['What if the meeting runs over?', 'We’ll check whether the interpreter can stay and agree the extra cost with you before going on.']

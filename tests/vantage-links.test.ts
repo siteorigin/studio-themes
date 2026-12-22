@@ -171,3 +171,35 @@ it('groups Common Tongue pairs under their services and makes the whole row a li
     rendered.dispose();
   }
 });
+
+it('sets the Common Tongue meeting price like both format headings and keeps navigation separate', { timeout: 120_000 }, async (ctx) => {
+  if (!browser) return ctx.skip();
+  const project = starterProject('vantage', 'common-tongue');
+  project.cases = [{ name: 'interpreting', pageId: project.cases[0].pageId, entry: { collectionId: 'languages', entryId: 'en_interpreting' } }];
+  const rendered = await renderCases(project);
+  const page = await browser.newPage();
+  try {
+    await page.setContent(rendered.html(0));
+    const guide = page.locator('.guide');
+    expect(await guide.locator('.guide__choice').allTextContents()).toEqual(['English and French', 'English and Spanish']);
+    expect(await guide.locator('.guide__choice').evaluateAll((links) => links.map((link) => link.getAttribute('href'))))
+      .toEqual(['/request/?enquiry=English%20and%20French', '/request/?enquiry=English%20and%20Spanish']);
+    expect(await guide.locator('.guide__row nav').count()).toBe(0);
+    const back = guide.locator('nav a');
+    expect(await back.getAttribute('href')).toBe('/languages/');
+    for (const width of [1280, 768, 360]) {
+      await page.setViewportSize({ width, height: 1050 });
+      const labels = guide.locator('h3, .guide__price');
+      expect(await labels.allTextContents()).toEqual(['In person', 'By video', '$85 per hour']);
+      const fonts = await labels.evaluateAll((els) => els.map((el) => getComputedStyle(el).font));
+      expect(new Set(fonts).size).toBe(1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+    await back.hover();
+    expect(await back.evaluate((a) => getComputedStyle(a).textDecorationLine)).toBe('none');
+    expect(await back.locator('span').evaluate((s) => getComputedStyle(s).textDecorationThickness)).toBe('2px');
+  } finally {
+    await page.close();
+    rendered.dispose();
+  }
+});

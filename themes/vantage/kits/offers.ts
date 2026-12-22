@@ -110,10 +110,10 @@ export function offerCollection(o: {
  * published (BRIEF: empty states): one line naming the kit's own page or channel to ask through, since each kit's is
  * different.
  */
-export function connectList(b: ContentBuilder, id: string, collectionId: string, fields: ListConnection['fields'], o: { prop?: string; limit?: number; sortBy?: string; empty: string }): string {
+export function connectList(b: ContentBuilder, id: string, collectionId: string, fields: ListConnection['fields'], o: { prop?: string; where?: ListConnection['query']['where']; limit?: number; sortBy?: string; empty: string }): string {
   const node = b.nodes[id];
   if (node?.kind !== 'instance') throw new Error(`Expected a placed section at ${id}`);
-  const query = { collectionId, sort: [{ field: o.sortBy ?? 'entryOrder', direction: 'asc' as const }], ...(o.limit ? { limit: o.limit } : {}) };
+  const query = { collectionId, ...(o.where ? { where: o.where } : {}), sort: [{ field: o.sortBy ?? 'entryOrder', direction: 'asc' as const }], ...(o.limit ? { limit: o.limit } : {}) };
   node.listSources = { ...node.listSources, [o.prop ?? 'items']: { query, fields, empty: o.empty } };
   return id;
 }

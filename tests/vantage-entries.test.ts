@@ -163,3 +163,49 @@ it('retains both Common Tongue enquiry buttons when the directory is empty', asy
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+it('keeps Common Tongue interpreting choices and hourly rates in sync with published entries', async () => {
+  const initial = createStarterState('common-tongue', 'Common Tongue', false, 'vantage');
+  const collectionId = 'languages';
+  const { state } = applyOperations(initial, [
+    { type: 'entry.update', collectionId, entryId: 'en_interpreting', slug: 'meetings', values: { rate: '$98' } },
+    { type: 'entry.update', collectionId, entryId: 'en_french', draft: true },
+    { type: 'entry.update', collectionId, entryId: 'en_spanish', title: 'English & Spanish' }
+  ]);
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), [
+    'src/routes/languages/meetings/+page.svelte', 'src/routes/rates/+page.svelte'
+  ]);
+  try {
+    const [guide, rates] = module.pages.map((page) => module.render(page, { props: {} }).body.replace(/<!--.*?-->/g, ''));
+    for (const html of [guide, rates]) {
+      expect(html).toContain('$98');
+      expect(html).not.toContain('$85');
+    }
+    expect(guide).toContain('href="/request/?enquiry=English%20%26%20Spanish"');
+    expect(guide.match(/\?enquiry=/g)).toHaveLength(1);
+    expect(guide).not.toContain('French');
+    expect(guide).not.toContain('Italian');
+    expect(guide).toContain('All languages and services');
+    expect(guide).not.toContain('Next:');
+    expect(rates).toContain('$0.18');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('keeps the Common Tongue meeting request usable when no spoken pairs are published', async () => {
+  const initial = createStarterState('common-tongue', 'Common Tongue', false, 'vantage');
+  const { state } = applyOperations(initial, ['en_french', 'en_spanish'].map((entryId) => ({
+    type: 'entry.update' as const, collectionId: 'languages', entryId, draft: true
+  })));
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), ['src/routes/languages/interpreting/+page.svelte']);
+  try {
+    const html = module.render(module.pages[0], { props: {} }).body;
+    expect(html).not.toContain('To request an interpreter, choose');
+    expect(html).not.toContain('?enquiry=');
+    expect(html.match(/href="\/request\/"/g)).toHaveLength(2);
+    expect(html).toContain('href="/languages/"');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

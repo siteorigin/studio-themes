@@ -1,0 +1,124 @@
+{
+	"meeting": {
+		"props": {
+			"optionsHeading": "Languages",
+			"prompt": "To request an interpreter, choose",
+			"items": [
+				{
+					"id": "fr",
+					"title": "English and French"
+				},
+				{
+					"id": "es",
+					"title": "English and Spanish"
+				}
+			],
+			"enquiryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"note": "We interpret in both directions.",
+			"heading": "Planning a meeting",
+			"body": [
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "In person"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Seat the interpreter where they can hear everyone."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "By video"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Test the microphone before the call."
+						}
+					]
+				}
+			],
+			"rateHeading": "Meeting rates",
+			"rate": "$85",
+			"unit": "per hour",
+			"terms": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We quote for the time you reserve."
+						}
+					]
+				}
+			],
+			"returnLabel": "All services",
+			"returnLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			}
+		}
+	},
+	"single": {
+		"props": {
+			"heading": "",
+			"body": [],
+			"optionsHeading": "Repairs",
+			"prompt": "Ask about",
+			"items": [
+				{
+					"id": "repair",
+					"title": "Reemplazo de los rodamientos de la rueda delantera"
+				}
+			],
+			"enquiryLink": {
+				"type": "url",
+				"target": "https://example.com/ask"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "340px"
+				}
+			}
+		}
+	},
+	"terms-only": {
+		"props": {
+			"heading": "",
+			"body": [],
+			"rateHeading": "Couriers",
+			"terms": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We quote for delivery separately."
+						}
+					]
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"body": []
+		}
+	}
+}

@@ -69,23 +69,55 @@ export const SERVICE_LAYOUT = collectionLayout(
     target: 'entry',
     kind: 'structured'
   },
+  serviceEntry
+);
+
+function serviceEntry(b: ContentBuilder) {
+  const intro = b.place('intro.page', { otherLabel: { $entry: 'field.otherLabel' }, otherLink: { $entry: 'field.otherLink' }, eyebrow: { $entry: 'field.note' }, heading: { $entry: 'title' }, terms: { $entry: 'field.price' }, pictureFit: { $entry: 'field.pictureFit' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, detailFact: { $entry: 'field.fact' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
+  // A short offer needs only its description. A hire item can compare two setups side by side with their labels.
+  const detail = (id: string, label: 'field.comparison' | 'field.bodyTitle', value: 'field.option' | 'body') =>
+    b.el(id, 'div', { name: 'Practical detail', when: { $entry: value }, styles: {
+      base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', gap: tok('space.lg'), maxWidth: tok('container.content'), width: 'fill', marginInline: 'auto', align: 'start', paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default') },
+      phone: { layout: 'stack', gap: tok('space.md') }
+    } }, [
+      b.text(id + '-title', 'h2', { $entry: label }, { name: 'Subject', when: { $entry: label }, styles: { textStyle: tok('text.trade'), customCss: 'margin: 0' } }),
+      value === 'body'
+        ? b.rich('body', { $entry: 'body' }, { name: 'Description', styles: { base: { maxWidth: tok('container.reading'), customCss: 'grid-column: -2 / -1' } } })
+        : b.text('option', 'p', { $entry: value }, { name: 'Explanation', styles: { base: { maxWidth: tok('container.reading'), customCss: 'grid-column: -2 / -1; margin: 0' } } })
+    ]);
+  const content = b.el('details', 'div', { name: 'Service details', collapseEmpty: true, styles: {
+    base: { layout: 'stack', gap: tok('space.xl'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }
+  } }, [detail('comparison', 'field.comparison', 'field.option'), detail('description', 'field.bodyTitle', 'body')]);
+  return [b.el('offer', 'article', { name: 'Service' }, [intro, content, neighbours(b, true)])];
+}
+
+// A full service explains how to get a quote. Individual options retain their own short detail pages.
+const LANGUAGE_LAYOUT = collectionLayout(
+  {
+    id: 'language-service', name: 'Service and options', target: 'entry', kind: 'structured',
+    description: 'A guide to a service and its rate, with linked options to start an enquiry. Each option can have a shorter page.',
+    tags: ['service', 'language', 'options', 'enquiry']
+  },
   (b) => {
-    const intro = b.place('intro.page', { otherLabel: { $entry: 'field.otherLabel' }, otherLink: { $entry: 'field.otherLink' }, eyebrow: { $entry: 'field.note' }, heading: { $entry: 'title' }, terms: { $entry: 'field.price' }, pictureFit: { $entry: 'field.pictureFit' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, detailFact: { $entry: 'field.fact' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
-    // A short offer needs only its description. A hire item can compare two setups side by side with their labels.
-    const detail = (id: string, label: 'field.comparison' | 'field.bodyTitle', value: 'field.option' | 'body') =>
-      b.el(id, 'div', { name: 'Practical detail', when: { $entry: value }, styles: {
-        base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', gap: tok('space.lg'), maxWidth: tok('container.content'), width: 'fill', marginInline: 'auto', align: 'start', paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default') },
-        phone: { layout: 'stack', gap: tok('space.md') }
-      } }, [
-        b.text(id + '-title', 'h2', { $entry: label }, { name: 'Subject', when: { $entry: label }, styles: { textStyle: tok('text.trade'), customCss: 'margin: 0' } }),
-        value === 'body'
-          ? b.rich('body', { $entry: 'body' }, { name: 'Description', styles: { base: { maxWidth: tok('container.reading'), customCss: 'grid-column: -2 / -1' } } })
-          : b.text('option', 'p', { $entry: value }, { name: 'Explanation', styles: { base: { maxWidth: tok('container.reading'), customCss: 'grid-column: -2 / -1; margin: 0' } } })
-      ]);
-    const content = b.el('details', 'div', { name: 'Service details', collapseEmpty: true, styles: {
-      base: { layout: 'stack', gap: tok('space.xl'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }
-    } }, [detail('comparison', 'field.comparison', 'field.option'), detail('description', 'field.bodyTitle', 'body')]);
-    return [b.el('offer', 'article', { name: 'Service' }, [intro, content, neighbours(b, true)])];
+    const [short] = serviceEntry(b);
+    const guide = { $entry: 'field.guideLead' } as const;
+    b.nodes[short].unless = guide;
+    const intro = b.place('intro.page', {
+      eyebrow: '', heading: { $entry: 'title' }, headingLevel: 'h1', lead: guide, terms: { $entry: 'field.note' },
+      showBreadcrumbs: true, showRule: false, ...nextStep
+    }, { variant: { tone: 'muted', layout: 'split' } });
+    const details = b.place('content.service-guide', {
+      optionsHeading: 'Languages', prompt: { $entry: 'field.prompt' }, note: { $entry: 'field.direction' },
+      relatedSlug: { $entry: 'slug' }, enquiryLink: { $entry: 'field.next' },
+      heading: { $entry: 'field.bodyTitle' }, body: { $entry: 'body' },
+      rateHeading: { $entry: 'field.rateHeading' }, rate: { $entry: 'field.rate' }, unit: { $entry: 'field.unit' },
+      terms: { $entry: 'field.rateDetails' }, returnLabel: 'All languages and services', returnLink: pageLink('languages')
+    });
+    Object.assign(b.nodes[details], { listSources: { items: {
+      query: { collectionId: '$current', excludeCurrent: true, sort: [{ field: 'entryOrder', direction: 'asc' }] },
+      fields: { title: 'title', service: 'field.service', secondService: 'field.secondService' }
+    } } });
+    return [short, b.el('guide', 'article', { name: 'Service guide', when: guide }, [intro, details])];
   }
 );
 
@@ -285,4 +317,4 @@ export const DIRECTORY_LAYOUT = collectionLayout(
   }
 );
 
-export const VANTAGE_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, SERVICE_LAYOUT, WORK_LAYOUT, COURSE_LAYOUT, TUTOR_LAYOUT, DIRECTORY_LAYOUT];
+export const VANTAGE_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, SERVICE_LAYOUT, LANGUAGE_LAYOUT, WORK_LAYOUT, COURSE_LAYOUT, TUTOR_LAYOUT, DIRECTORY_LAYOUT];
