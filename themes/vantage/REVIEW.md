@@ -534,3 +534,13 @@ the card layout. Visit and a blank repair request remain available at zero.
 
 These changes await the author’s review. The independent App 05 marks apply to the preceding
 revision. R50’s shared cases remain open.
+
+**R60. Common Tongue groups language pairs by service.** Andrew chose two service columns
+for Languages and services. This revises the order in R53 and R58. On phones the interpreting
+pairs follow their heading before Translation begins. The headings open the service pages.
+Both French links lead to one entry, with a separate summary for each service. To add a pair,
+choose its service pages and fill in the summaries. Leave Directory name empty to follow
+the entry title, or update it when a pair or its direction changes. Published pairs without
+a matching service stay available below the groups. Andrew approved a matching
+button and instructions under each service in place of the closing banner. If a service is
+unpublished, its enquiry button stays available below the directory.

@@ -11,6 +11,7 @@
 		lead = 'Every job is quoted before anything is printed, and checked by hand before it leaves.',
 		items = [],
 		routeView = 'all',
+		serviceActions = [],
 		referenceLabel = '',
 		showRates = false,
 		moreLabel = '',
@@ -38,13 +39,18 @@
 	const matches = (item) => !profile || item.related?.some((block) =>
 		block.spans?.some(({ link }) => link?.href?.split(/[?#]/, 1)[0].replace(/\/$/, '').endsWith('/' + profile))
 	);
-	// A list of starting choices can stand alone on Home. In the directory their short links
-	// precede the detailed rows in reading and keyboard order, even after a new item is added.
+	// Group by the page the owner chose. Unassigned entries and entries whose last
+	// service was withdrawn remain reachable in a separate list.
 	const start = (item) => has(item.kicker);
-	// When the last starting choice is withdrawn, let the remaining services speak for themselves.
+	const groups = $derived(routeView === 'index' ? items.filter((item) => matches(item) && start(item)) : []);
+	const entries = $derived(routeView === 'index' ? items.filter((item) => matches(item) && !start(item)) : []);
+	const belongs = (item, group) => group.link?.href && (item.service?.href === group.link.href || item.secondService?.href === group.link.href);
 	const startsOnly = $derived(routeView === 'starts' && items?.some((item) => matches(item) && start(item)));
-	const inList = (item) => matches(item) && (routeView === 'index' ? !start(item) : !startsOnly || start(item));
-	const hasRows = $derived(items?.some(matches));
+	const inList = (item) => matches(item) && (!startsOnly || start(item));
+	// Keep independent enquiry routes available even when the linked service page is unpublished.
+	const actions = $derived(routeView === 'index' ? serviceActions.filter((action) => has(action.label) && (has(action.link) || so_editing)) : []);
+	const forService = (action, group) => group.link?.href && action.service?.href === group.link.href;
+	const hasRows = $derived(items?.some(matches) || actions.length > 0);
 
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
@@ -61,7 +67,7 @@
 		? item.related?.flatMap((block) => block.spans ?? []).filter((span) => span.link?.href && has(span.text)) ?? [] : [];
 	const described = (item) => references(item).length > 0 || has(item.description) || (has(item.linkLabel) && (has(item.link) || so_editing));
 	const programme = (item) => directory && (has(item.duration) || has(item.fee) || has(referenceLabel) || !!profile);
-	const promoted = (item) => directory && routeView !== 'index' && !programme(item) && !has(item.fact) && !described(item) && has(item.note);
+	const promoted = (item) => directory && !programme(item) && !has(item.fact) && !described(item) && has(item.note);
 	// Title-only shortcuts share a line. Adding any detail brings back the full cards.
 	const shortcuts = $derived(variant_layout === 'three-columns' && visual === 'none' && !hasIntro &&
 		items?.every((item) => has(item.title) && !has(item.kicker) && !has(item.note) && !has(item.fact) && !has(item.fee) && !has(item.duration) && !described(item)));
@@ -72,6 +78,41 @@
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
+
+{#snippet serviceButtons(group)}
+	{#each actions.filter((action) => group ? forService(action, group) : !groups.some((choice) => forService(action, choice))) as action (action.id)}
+		<div class="features__request">
+			{#if has(action.instructions)}<p data-so-text={so_text?.('serviceActions.instructions', action.id)}>{action.instructions}</p>{/if}
+			<SoLink data-so-text={so_text?.('serviceActions.label', action.id)} link={action.link} appearance="primary" class="features__request-button">
+				{action.label}<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12H21M13 4L21 12 13 20"/></svg>
+			</SoLink>
+		</div>
+	{/each}
+{/snippet}
+
+{#snippet groupRows(group)}
+	{@const members = entries.filter((item) => group ? belongs(item, group) : !groups.some((choice) => belongs(item, choice)))}
+	{#if members.length}
+		<ul class="features__members">
+			{#each members as item (item.id)}
+				{@const field = group && group.link?.href !== item.service?.href ? 'secondScope' : 'scope'}
+				{@const detail = group && has(item[field]) ? field : 'description'}
+				<li class={['features__pair', so_o?.card, so_oi?.[item.id]?.card]}>
+					{#snippet words()}
+						<strong class={['features__pair-name', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]} data-so-text={so_text?.(has(item.linkLabel) ? 'items.linkLabel' : 'items.title', item.id)}>{item.linkLabel || item.title}</strong>
+						{#if has(item.note)}<span class:so-visually-hidden={has(item.linkLabel)}>{item.note}</span>{/if}
+						{#if has(item[detail])}<span class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]} data-so-text={so_text?.('items.' + detail, item.id)}>{item[detail]}</span>{/if}
+					{/snippet}
+					{#if has(item.link) && !so_editing}
+						<SoLink link={item.link} appearance="plain" class="features__pair-link">{@render words()}</SoLink>
+					{:else}
+						<div>{@render words()}</div>
+					{/if}
+				</li>
+			{/each}
+		</ul>
+	{/if}
+{/snippet}
 
 <section
 	class={['features', 'so-section', shortcuts && 'features--shortcuts', labelled && 'features--labelled', showRates && 'features--rates', directory && 'features--directory', routeView === 'index' && 'features--index', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--shape-${imageShape}`, `features--visual-${visual}`, so_o?.root, className]}
@@ -98,24 +139,30 @@
 				</div>
 			</div>
 		{/if}
-		{#if hasRows}
-			<ul class={['features__grid', so_o?.grid]}>
-				{#if routeView === 'index'}
-					{#each items as item (item.id)}
-						{#if matches(item) && start(item)}
-							<li class={['features__card', 'features__card--start', so_o?.card, so_oi?.[item.id]?.card]}>
-								<div class="features__name">
-									<p data-so-text={so_text?.('items.kicker', item.id)} class="features__kicker">{item.kicker}</p>
-									{#if has(item.link) && !so_editing}
-										<SoLink link={item.link} appearance="plain" class="features__choice">{item.linkLabel || item.title || item.kicker}</SoLink>
-									{:else}
-										<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>
-									{/if}
-								</div>
-							</li>
+		{#if hasRows && routeView === 'index'}
+			<div class={['features__groups', so_o?.grid]}>
+				{#each groups as group (group.id)}
+					<div class={['features__group', so_o?.card, so_oi?.[group.id]?.card]}>
+						<p class="features__kicker so-visually-hidden">{group.kicker}</p>
+						<svelte:element this={itemHeading} class={['features__service', so_o?.cardTitle, so_oi?.[group.id]?.cardTitle]}>
+							{#if has(group.link) && !so_editing}
+								<SoLink link={group.link} appearance="plain" class="features__choice">{group.linkLabel || group.title || group.kicker}</SoLink>
+							{:else}
+								<span data-so-text={so_text?.('items.title', group.id)}>{group.title || group.kicker}</span>
+							{/if}
+						</svelte:element>
+						{#if has(group.scope) || has(group.note)}
+							<p class={['features__summary', so_o?.cardText, so_oi?.[group.id]?.cardText]} data-so-text={so_text?.(has(group.scope) ? 'items.scope' : 'items.note', group.id)}>{group.scope || group.note}</p>
 						{/if}
-					{/each}
-				{/if}
+						{@render groupRows(group)}
+						{@render serviceButtons(group)}
+					</div>
+				{/each}
+				{@render groupRows(null)}
+				{@render serviceButtons(null)}
+			</div>
+		{:else if hasRows}
+			<ul class={['features__grid', so_o?.grid]}>
 				{#each items as item, i (item.id)}
 					{#if inList(item) && (so_editing || has(item.title) || has(item.note) || has(item.fact) || has(item.description) || has(item.fee) || has(item.duration) || references(item).length || (pictures && has(item.image)) || (has(item.linkLabel) && has(item.link)))}
 						<li class={['features__card', programme(item) ? 'features__card--session' : item.title?.length > 32 && 'features__card--long', has(item.kicker) && 'features__card--start', so_o?.card, so_oi?.[item.id]?.card]}>
@@ -402,41 +449,57 @@
 		gap: 0 var(--so-space-sm);
 		margin-block-start: var(--so-space-xs);
 	}
-	:where(.features--index) .features__note { font-size: clamp(1.2em, 1.55cqw, 1.26em); font-weight: var(--so-text-eyebrow-weight); color: inherit; }
-	:where(.features--index) .features__grid {
+	/* Service pages head the columns. A shared entry can describe different work in each. */
+	.features:where(.features--index) { padding-block-end: var(--so-space-2xl); }
+	:where(.features--index) .features__groups {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		column-gap: var(--so-grid-gutter);
+		gap: var(--so-space-2xl) 6%;
 	}
-	:where(.features--index) .features__card { grid-column: 1 / -1; }
-	:where(.features--index) .features__card:where(.features__card--start) {
-		grid-column: auto;
-		display: block;
-		border: 0;
-		padding: 0 0 var(--so-space-lg);
-	}
-	:where(.features--index .features__card--start) .features__name { padding: 0; }
-	:where(.features--index) .features__kicker { margin: 0; }
-	:global(.features__choice) {
-		--so-plain-link-line: none;
-		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+	.features__group { display: flex; flex-direction: column; }
+	.features__request {
 		display: flex;
-		align-items: center;
-		min-height: 44px;
-		color: inherit;
-		font: 740 clamp(1.17em, 3.4cqw, 3.53em)/1 var(--so-font-display);
+		flex-direction: column;
+		margin-block-start: auto;
+		gap: var(--so-space-md);
+		padding-block-start: var(--so-space-lg);
+	}
+	.features__request p { margin: 0; max-width: 40ch; line-height: 1.5; text-wrap: balance; }
+	:global(.features__request-button) { min-height: 52px; width: min(100%, 17rem); justify-content: space-between; gap: 1em; }
+	.features__group:only-of-type, :where(.features__groups) > .features__members { grid-column: 1 / -1; }
+	.features__service {
+		margin: 0;
+		font: var(--so-text-h2-weight) clamp(1.75rem, 3.7cqw, 3.25rem)/1.15 var(--so-font-display);
 		letter-spacing: var(--so-text-display-tracking);
-		text-decoration: none;
+	}
+	:global(.features__choice), :global(.features__pair-link) { --so-plain-link-line: none; color: inherit; text-decoration: none; }
+	:global(.features__choice)::after { content: '↗' / ''; margin-inline-start: .22em; font: 460 .76em var(--so-font-body); }
+	.features__summary { margin: var(--so-space-xs) 0 0; }
+	.features__members { margin: 0; padding: 0; list-style: none; }
+	:where(.features__group) .features__members { margin-block-start: var(--so-space-xl); }
+	.features__pair { border-block-start: 1px solid var(--features-rule); }
+	.features__pair > div, :global(.features__pair-link) {
+		display: grid;
+		gap: var(--so-space-2xs);
+		padding-block: var(--so-space-md);
+	}
+	.features__pair-name {
+		font: var(--so-text-h3-weight) clamp(1.25rem, 2.2cqw, 1.875rem)/1.24 var(--so-font-display);
+		letter-spacing: var(--so-text-h3-tracking);
+		word-spacing: .08em;
+	}
+	@container (max-width: 43rem) {
+		:where(.features--index) .features__groups { grid-template-columns: minmax(0, 1fr); }
+		.features__request { padding-block-start: var(--so-space-sm); }
+		:where(.features__group) .features__members { margin-block-start: var(--so-space-md); }
 	}
 	@media (hover: hover) {
 		:global(.features__title-link:where(a:hover)), :global(.features__choice:where(a:hover)) { color: var(--so-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
-	}
-	:global(.features__choice)::after { content: '↗' / ''; margin-inline-start: 0.25em; font: 450 0.77em var(--so-font-body); }
-	@media (max-width: 767.98px) {
-		:where(.features--index) .features__grid { column-gap: var(--so-space-sm); }
-	}
-	@media (max-width: 21rem) {
-		:where(.features--index) .features__grid { grid-template-columns: minmax(0, 1fr); }
+		:global(.features__pair-link:hover) .features__pair-name {
+			text-decoration: underline;
+			text-decoration-thickness: 2px;
+			text-underline-offset: .2em;
+		}
 	}
 
 	/* Compact opening navigation. Long names wrap as units, then within their own line. */

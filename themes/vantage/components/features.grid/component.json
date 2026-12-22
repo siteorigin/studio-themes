@@ -153,7 +153,37 @@
 					"type": "string",
 					"default": "",
 					"label": "Route label",
-					"description": "Set apart a starting choice above its name, such as Meetings or Documents."
+					"description": "Mark a starting choice such as Meetings or Documents. In the grouped directory this choice heads a column."
+				},
+				"service": {
+					"type": "link",
+					"label": "Service page",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "In the grouped directory, choose the page of a starting choice to list this item under it."
+				},
+				"scope": {
+					"type": "string",
+					"label": "Service summary",
+					"default": "",
+					"description": "A short description of this item under that service."
+				},
+				"secondService": {
+					"type": "link",
+					"label": "Second service page",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "In the grouped directory, choose the page of a starting choice to list this item under it."
+				},
+				"secondScope": {
+					"type": "string",
+					"label": "Second service summary",
+					"default": "",
+					"description": "A short description of this item under that service."
 				}
 			},
 			"default": [
@@ -356,7 +386,7 @@
 				},
 				{
 					"value": "index",
-					"label": "Short choices, then the other entries"
+					"label": "Group entries under their services"
 				}
 			]
 		},
@@ -380,6 +410,44 @@
 				"type": "none",
 				"target": ""
 			}
+		},
+		"serviceActions": {
+			"type": "list",
+			"label": "Service buttons",
+			"itemLabel": "Button",
+			"description": "In a grouped directory, choose the service page to put this button below its entries. Buttons without a matching service follow the directory.",
+			"fields": {
+				"service": {
+					"type": "link",
+					"label": "Service page",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"instructions": {
+					"type": "string",
+					"label": "Instructions",
+					"default": "",
+					"multiline": true,
+					"maxLength": 320
+				},
+				"label": {
+					"type": "string",
+					"label": "Button label",
+					"default": "",
+					"maxLength": 96
+				},
+				"link": {
+					"type": "link",
+					"label": "Button destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": []
 		}
 	},
 	"copyFields": [
@@ -394,7 +462,11 @@
 		"lead",
 		"moreLabel",
 		"items.duration",
-		"items.fee"
+		"items.fee",
+		"items.scope",
+		"items.secondScope",
+		"serviceActions.instructions",
+		"serviceActions.label"
 	],
 	"outline": {
 		"root": {

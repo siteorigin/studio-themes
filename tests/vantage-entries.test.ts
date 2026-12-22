@@ -2,6 +2,7 @@ import { rmSync } from 'node:fs';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
+import { applyOperations } from '@pipeline/apply';
 import { generateProject } from '@generator/index';
 import { bundlePages } from '@builder-scripts/packs/previews';
 import { VANTAGE_PACK } from '@themes/vantage';
@@ -117,6 +118,47 @@ it('explains the two Common Tongue services on Home and keeps the route labels i
     expect(directory).toMatch(/features__kicker[^>]*>Meetings</);
     expect(directory).toMatch(/features__kicker[^>]*>Documents</);
     expect(directory).toContain('Both directions');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('keeps published language pairs reachable when a service is withdrawn and follows the remaining service after a rename', async () => {
+  const initial = createStarterState('common-tongue', 'Common Tongue', false, 'vantage');
+  const collectionId = 'languages';
+  const { state } = applyOperations(initial, [
+    { type: 'entry.update', collectionId, entryId: 'en_interpreting', draft: true },
+    { type: 'entry.update', collectionId, entryId: 'en_translation', title: 'Document translation', slug: 'documents' }
+  ]);
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), ['src/routes/languages/+page.svelte']);
+  try {
+    const html = module.render(module.pages[0], { props: {} }).body.replace(/<!--.*?-->/g, '');
+    const links = [...html.matchAll(/href="(\/languages\/[^"]+)"/g)].map((m) => m[1]);
+    expect(links).toEqual(['/languages/documents/', '/languages/english-and-french/', '/languages/italian-to-english/', '/languages/english-and-spanish/']);
+    expect(html.match(/href="\/request\/"/g)).toHaveLength(1);
+    expect(html.match(/href="\/rates\/"/g)).toHaveLength(1);
+    expect(html).toContain('Document translation');
+    expect(html).toContain('Documents, including meeting minutes');
+    expect(html).toContain('Interpreting for conversations');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('retains both Common Tongue enquiry buttons when the directory is empty', async () => {
+  const initial = createStarterState('common-tongue', 'Common Tongue', false, 'vantage');
+  const collectionId = 'languages';
+  const { state } = applyOperations(initial, Object.keys(initial.collections[collectionId].entries).map((entryId) => ({
+    type: 'entry.update' as const, collectionId, entryId, draft: true
+  })));
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), ['src/routes/languages/+page.svelte']);
+  try {
+    const html = module.render(module.pages[0], { props: {} }).body.replace(/<!--.*?-->/g, '');
+    expect(html).toContain('No services are listed');
+    expect(html).not.toContain('href="/languages/');
+    expect(html.match(/features__request-button/g)).toHaveLength(2);
+    expect(html).toContain('href="/request/"');
+    expect(html).toContain('href="/rates/"');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

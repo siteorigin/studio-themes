@@ -120,3 +120,54 @@ it('keeps the current mobile menu link aligned and the open toggle clear', { tim
     rendered.dispose();
   }
 });
+
+it('groups Common Tongue pairs under their services and makes the whole row a link', { timeout: 120_000 }, async (ctx) => {
+  if (!browser) return ctx.skip();
+  const project = starterProject('vantage', 'common-tongue');
+  project.cases = project.cases.filter((c) => c.name === 'languages');
+  expect(project.cases).toHaveLength(1);
+  const rendered = await renderCases(project);
+  const page = await browser.newPage();
+  try {
+    await page.setContent(rendered.html(0));
+    const groups = page.locator('.features__group');
+    const rows = groups.locator('.features__pair');
+    expect(await groups.count()).toBe(2);
+    expect(await rows.count()).toBe(4);
+    const destinations = (index: number) => groups.nth(index).locator('a').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    expect(await destinations(0)).toEqual(['/languages/interpreting/', '/languages/english-and-french/', '/languages/english-and-spanish/', '/request/']);
+    expect(await destinations(1)).toEqual(['/languages/translation/', '/languages/english-and-french/', '/languages/italian-to-english/', '/rates/']);
+    expect(await rows.locator('.features__text').allTextContents()).toEqual([
+      'Meetings', 'Appointments and group discussions', 'Documents, including meeting minutes', 'Captions, letters and reports'
+    ]);
+    const heading = groups.first().locator('h2 a');
+    const resting = await heading.evaluate((link) => getComputedStyle(link).color);
+    await heading.hover();
+    expect(await heading.evaluate((link) => getComputedStyle(link).color)).not.toBe(resting);
+    expect(await heading.evaluate((link) => getComputedStyle(link).textDecorationLine)).toBe('none');
+    for (const width of [1280, 768, 360]) {
+      await page.setViewportSize({ width, height: 1200 });
+      const [first, second] = await groups.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
+      const buttons = await groups.locator('.features__request a').evaluateAll((links) => links.map((link) => link.getBoundingClientRect()));
+      expect(buttons).toHaveLength(2);
+      expect(buttons[0].width).toBe(buttons[1].width);
+      expect(buttons[0].height).toBe(buttons[1].height);
+      if (width !== 360) expect(buttons[0].top).toBe(buttons[1].top);
+      if (width === 360) expect(second).toBeGreaterThan(first);
+      else expect(second).toBe(first);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      for (const row of await rows.all()) {
+        await row.scrollIntoViewIfNeeded();
+        const descriptionLinksToTitle = await row.evaluate((el) => {
+          const box = el.querySelector('.features__text')!.getBoundingClientRect();
+          const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+          return hit?.closest('a') === el.querySelector('a');
+        });
+        expect(descriptionLinksToTitle, String(width)).toBe(true);
+      }
+    }
+  } finally {
+    await page.close();
+    rendered.dispose();
+  }
+});

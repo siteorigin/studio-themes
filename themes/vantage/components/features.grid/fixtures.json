@@ -494,6 +494,11 @@
 					"title": "English and British Sign Language",
 					"note": "Both directions",
 					"description": "Interpreting for meetings.",
+					"scope": "Meetings",
+					"service": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					},
 					"linkLabel": "",
 					"link": {
 						"type": "url",
@@ -522,6 +527,34 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/document"
+					}
+				}
+			],
+			"serviceActions": [
+				{
+					"id": "request",
+					"service": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					},
+					"instructions": "Include the date and both languages.",
+					"label": "Request an interpreter",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/request"
+					}
+				},
+				{
+					"id": "quote",
+					"service": {
+						"type": "url",
+						"target": "https://example.com/document"
+					},
+					"instructions": "Include the word count and deadline.",
+					"label": "Get a translation quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rates"
 					}
 				}
 			]

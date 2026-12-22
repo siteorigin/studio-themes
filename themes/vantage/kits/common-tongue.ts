@@ -11,6 +11,9 @@ const WRITTEN = 'Get a translation quote';
 const REQUEST = 'Request an interpreter';
 const EMPTY = `No services are listed at the moment. For a meeting, choose “${REQUEST}”. For a document, choose “${WRITTEN}”.`;
 
+const interpreting = { type: 'entry', target: 'en_interpreting' } as const;
+const translation = { type: 'entry', target: 'en_translation' } as const;
+
 // A pair says which work it covers. No second list in the copy, rate policy or form.
 const OFFERS = [
   {
@@ -25,7 +28,7 @@ const OFFERS = [
   {
     id: 'en_translation', bodyTitle: 'Before we start', slug: 'translation', title: 'Translation', route: 'Documents', note: 'Letters, reports and instructions',
     excerpt: 'We send you an editable translation so you can check the wording in your own layout.',
-    turn: 'From draft to proof.',
+    scope: 'Written documents', turn: 'From draft to proof.',
     body: [
       'Tell us the original language, the language you need, the word count and your deadline. A description is enough for the first email.',
       'We agree how to handle names and specialist terms before we start. You receive an editable text so you can check the wording in your layout.'
@@ -35,30 +38,41 @@ const OFFERS = [
   {
     id: 'en_french', comparison: 'In the room', option: 'Give us the agenda and the time allowed for discussion. Leave a pause for the interpreter after each point.', bodyTitle: 'In the minutes', slug: 'english-and-french', title: 'English and French', note: 'Both directions', both: true,
     excerpt: 'Interpreting for meetings and translation of documents, including minutes.',
+    shortName: 'English ↔ French', service: interpreting, scope: 'Meetings',
+    secondService: translation, secondScope: 'Documents, including meeting minutes',
     turn: 'Meeting and minutes.',
     body: ['Which language will you write the minutes in? Give us the approximate word count for a separate translation quote.']
   },
   {
     id: 'en_spanish', bodyTitle: 'Around the table', slug: 'english-and-spanish', title: 'English and Spanish', note: 'Both directions',
     excerpt: 'Interpreting for conversations, from a one-to-one appointment to a group discussion.',
+    shortName: 'English ↔ Spanish', service: interpreting, scope: 'Appointments and group discussions',
     turn: 'Live interpreting.',
     body: ['How many people will speak, and which varieties of Spanish do they use? For a video call, tell us where each person will join from and give one time zone for the meeting.']
   },
   {
     id: 'en_italian', comparison: 'Captions', option: 'Send the character limit for each line, including spaces. Tell us where each caption will appear.', bodyTitle: 'Reports', slug: 'italian-to-english', title: 'Italian to English', note: 'Into English only',
     excerpt: 'Translation of captions, letters and reports.',
+    shortName: 'Italian → English', service: translation, scope: 'Captions, letters and reports',
     turn: 'Written English.',
     body: ['Count the Italian words in the main text. List any tables, figure labels and footnotes you want in English so we can include them in the quote.'],
     written: true
   }
 ];
 
+// Match the chosen service page, so reordering or renaming a service keeps its pairs together.
+const directoryFields = (o: typeof OFFERS[number]) => ({
+  shortName: o.shortName ?? '', service: o.service ?? NONE, scope: o.scope ?? '',
+  secondService: o.secondService ?? NONE, secondScope: o.secondScope ?? ''
+});
+
 const SERVICES = offerCollection({
   key: 'languages', name: 'Languages and services', singularName: 'Service', route: '/languages/', kind: 'service',
-  description: 'Add a language pair as a service. Give the direction in Short note and the work available in Excerpt.',
+  description: 'For each language pair choose the services it belongs to. Give the direction in Short note and describe the work in Excerpt.',
   entries: OFFERS.map((o) => ({
     entryId: o.id, slug: o.slug, title: o.title, draft: false, excerpt: o.excerpt, body: o.body,
     values: {
+      ...directoryFields(o),
       bodyTitle: o.bodyTitle, comparison: o.comparison ?? '', option: o.option ?? '', route: o.route ?? '', note: o.note, price: o.turn, carry: !o.written && !o.route,
       ...(o.both ? { otherLabel: WRITTEN, otherLink: pageLink('rates') } : {}),
       next: pageLink(o.written ? 'rates' : 'contact'), nextLabel: o.written ? WRITTEN : REQUEST
@@ -70,9 +84,14 @@ const SERVICES = offerCollection({
 SERVICES.settings.fields = {
   ...SERVICE_FIELDS,
   route: { type: 'string', label: 'Service heading', default: '', description: 'Leave blank for a language pair. A heading such as Meetings sets a service apart from the pairs.' },
+  shortName: { type: 'string', label: 'Directory name', default: '', description: 'Optional short form of the pair, such as English ↔ French. Update this when renaming a pair or leave it blank to use the title.' },
+  service: { type: 'link', label: 'Service page', default: NONE, description: 'Choose the service this pair belongs to, such as Interpreting.' },
+  scope: { type: 'string', label: 'Directory summary', default: '', description: 'What this service covers for this pair, such as appointments. On a service page this replaces the short note in the directory.' },
+  secondService: { type: 'link', label: 'Second service page', default: NONE, description: 'Choose another service if this pair belongs under both headings.' },
+  secondScope: { type: 'string', label: 'Second service summary', default: '', description: 'What the second service covers for this pair, such as meeting minutes.' },
   next: { ...SERVICE_FIELDS.next, description: 'For interpreting choose Request an interpreter and pass the pair. For written work choose Rates and turn off title transfer. For both, add Rates as the second route.' },
   carry: { ...SERVICE_FIELDS.carry, description: 'Pass a spoken pair to the languages field. Turn off for a general service or written work.' },
-  note: { ...SERVICE_FIELDS.note, description: 'Direction or format. In Cards and lists → Excerpt, say which work is available. Leave Service heading blank to list a pair after the two services.' },
+  note: { ...SERVICE_FIELDS.note, description: 'Direction or format. In Cards and lists → Excerpt, say which work is available. Leave Service heading blank for a pair.' },
   price: { ...SERVICE_FIELDS.price, label: 'Service line', description: 'A short line under the name on the entry page. Keep rates on Rates.' }
 } as typeof SERVICES.settings.fields;
 
@@ -80,6 +99,11 @@ const rows = OFFERS.map((o) => ({
   id: o.slug, kicker: o.route ?? '', title: o.title, note: o.note, description: o.excerpt, image: NO_IMAGE, icon: 'languages',
   fact: '', linkLabel: '', link: { type: 'entry', target: o.id }
 }));
+
+const directoryRows = rows.map((row, index) => {
+  const { shortName, ...fields } = directoryFields(OFFERS[index]);
+  return { ...row, ...fields, linkLabel: shortName };
+});
 
 export const COMMON_TONGUE_KIT: SiteKit = siteKit(
   {
@@ -109,9 +133,17 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'languages', title: 'Languages and services', route: '/languages/', description: 'Which languages we work between, in which direction and for what kind of work.' }, (b) => [
-        intro(b, { heading: 'Languages and services.', turn: 'Which way?', showRule: false }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: rows, routeView: 'index', visual: 'none' }), 'languages', { ...SERVICE_ROW, kicker: 'field.route' }, { empty: EMPTY }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Which languages?', turn: 'Tell us what you need.', lead: '', primaryLabel: REQUEST, primaryLink: pageLink('contact'), secondaryLabel: WRITTEN, secondaryLink: pageLink('rates') }, muted)
+        intro(b, { heading: 'Languages and services.', turn: '', showRule: false }),
+        connectList(b, b.place('features.grid', {
+          eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: directoryRows, routeView: 'index', visual: 'none',
+          serviceActions: [
+            { id: 'meeting', service: interpreting, instructions: 'Tell us both languages, the meeting date and the start and finish times.', label: REQUEST, link: pageLink('contact') },
+            { id: 'document', service: translation, instructions: 'See our rates, then email us the languages, word count and deadline.', label: WRITTEN, link: pageLink('rates') }
+          ]
+        }), 'languages', {
+          ...SERVICE_ROW, kicker: 'field.route', linkLabel: 'field.shortName', service: 'field.service', scope: 'field.scope',
+          secondService: 'field.secondService', secondScope: 'field.secondScope'
+        }, { empty: EMPTY })
       ]),
       kitPage({ key: 'rates', title: 'Rates', route: '/rates/', description: 'How we price meetings and documents, and what to send for a quote.' }, (b) => [
         intro(b, { heading: 'Rates.', turn: 'By time or by word.', lead: 'For a written quote, email the two languages, the word count and the deadline. Leave any private documents out of your first message.', actionLabel: 'Email for a translation quote', actionLink: { type: 'email', target: EMAIL } }),
