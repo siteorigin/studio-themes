@@ -304,3 +304,29 @@ it.each([false, true])('withdraws a Common Tongue service from a pair without mo
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+it('keeps each Common Tongue rate with its own action and drops both when the rate is cleared', async () => {
+  const initial = createStarterState('common-tongue', 'Common Tongue', false, 'vantage');
+  const { state } = applyOperations(initial, [
+    { type: 'entry.update', collectionId: 'languages', entryId: 'en_translation', values: { rate: '' } }
+  ]);
+  for (const site of [initial, state]) {
+    const { module, dir } = await bundlePages(new Map(generateProject(site)), ['src/routes/rates/+page.svelte']);
+    try {
+      const html = module.render(module.pages[0], { props: {} }).body.replace(/<!--.*?-->/g, '');
+      const services = html.match(/<section class="guide__service\b[^>]*>.*?<\/section>/gs) ?? [];
+      expect(services).toHaveLength(site === initial ? 2 : 1);
+      expect(services[0]).toContain('$85');
+      expect(services[0]).toContain('href="/request/"');
+      if (site === initial) {
+        expect(services[1]).toContain('$0.18');
+        expect(services[1]).toContain('href="mailto:hello@commontongue.example"');
+      } else {
+        expect(html).not.toContain('$0.18');
+        expect(html).not.toContain('mailto:');
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+});

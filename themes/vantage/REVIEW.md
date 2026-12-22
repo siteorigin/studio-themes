@@ -593,3 +593,9 @@ and Spanish filled in.
 count and caption guidance beside the translation rate and quote button. The
 title already tells readers which way we translate, so Short note is empty.
 The directory uses the same title for screen readers. The button leads to Rates.
+
+**R67. Rates gives both services equal prominence.** Andrew approved the hourly
+rate with the interpreter request and the word rate with the email action.
+Each service supplies its own title, Rates summary, Rate, Rate unit, Rates link
+label and Rates link. Clearing Rate removes that service and its action from
+Rates. Review the introduction and questions if a service is withdrawn.

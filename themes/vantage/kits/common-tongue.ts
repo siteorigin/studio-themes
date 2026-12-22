@@ -19,8 +19,8 @@ const OFFERS = [
   {
     id: 'en_interpreting', bodyTitle: 'Planning a meeting', slug: 'interpreting', title: 'Interpreting', route: 'Meetings', note: 'In person or by video',
     excerpt: 'Each speaker pauses after a few sentences so the interpreter can repeat them in the other language.',
-    rate: '$85', unit: 'Per hour', rateLabel: REQUEST,
-    rateSummary: 'We quote for the time reserved. For an in-person meeting, we list any travel costs separately.',
+    rate: '$85', unit: 'Per hour', rateLabel: REQUEST, rateLink: pageLink('contact'),
+    rateSummary: 'Tell us which languages you need and when your meeting starts and ends. We list any travel costs separately.',
     guide: {
       guideLead: 'We join you for appointments and group meetings. Speak a few sentences, then pause while we interpret.',
       prompt: 'To request an interpreter, choose', direction: 'We interpret in both directions.',
@@ -43,8 +43,8 @@ const OFFERS = [
   {
     id: 'en_translation', bodyTitle: 'Your document', slug: 'translation', title: 'Translation', route: 'Documents', note: 'Letters, reports and instructions',
     excerpt: 'We send you an editable translation so you can check the wording in your own layout.',
-    rate: '$0.18', unit: 'Per original word',
-    rateSummary: 'We count the words in your original. We agree any extra work on diagrams or page layout before we begin.',
+    rate: '$0.18', unit: 'Per original word', rateLabel: 'Email for a quote', rateLink: { type: 'email', target: EMAIL },
+    rateSummary: 'Email us the two languages, the word count and your deadline. Leave private documents out of your first email.',
     scope: 'Written documents',
     guide: {
       guideLead: 'We translate your document and send back an editable file so you can check the wording in your own layout.',
@@ -117,7 +117,7 @@ const SERVICES = offerCollection({
     values: {
       ...directoryFields(o), ...o.guide, choiceIntro: o.choiceIntro ?? '',
       rate: o.rate ?? '', unit: o.unit ?? '', rateSummary: o.rateSummary ?? '', rateLabel: o.rateLabel ?? '',
-      rateLink: o.rateLabel ? pageLink('contact') : NONE,
+      rateLink: o.rateLink ?? NONE,
       bodyTitle: o.bodyTitle ?? '', option: o.option ?? '', route: o.route ?? '', note: o.note, carry: !o.written,
       next: o.guide && !o.route ? NONE : pageLink(o.written ? 'rates' : 'contact'),
       nextLabel: o.guide && !o.route ? '' : o.written ? WRITTEN : REQUEST
@@ -205,20 +205,21 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
         }, { empty: EMPTY })
       ]),
       kitPage({ key: 'rates', title: 'Rates', route: '/rates/', description: 'How we price meetings and documents, and what to send for a quote.' }, (b) => [
-        intro(b, { heading: 'Rates.', turn: 'By time or by word.', lead: 'For a written quote, email the two languages, the word count and the deadline. Leave any private documents out of your first message.', actionLabel: 'Email for a translation quote', actionLink: { type: 'email', target: EMAIL } }),
-        connectList(b, b.place('features.grid', {
-          eyebrow: '', heading: '', lead: '', visual: 'none', showRates: true,
-          items: OFFERS.filter((o) => o.rate).map((o) => ({
-            id: o.id, title: o.route, note: o.unit, fact: o.rate, description: o.rateSummary,
-            linkLabel: o.rateLabel ?? '', link: o.rateLabel ? pageLink('contact') : NONE
+        intro(b, { heading: 'Rates.', turn: '', lead: 'We charge by the hour for interpreting and by the word for translation.' }),
+        connectList(b, b.place('content.service-guide', {
+          heading: '', body: [],
+          services: OFFERS.filter((o) => o.rate).map((o) => ({
+            id: o.id, title: o.title, summary: o.rateSummary, rate: o.rate, unit: o.unit,
+            actionLabel: o.rateLabel, actionLink: o.rateLink
           }))
         }), 'languages', {
-          title: 'field.route', note: 'field.unit', fact: 'field.rate', description: 'field.rateSummary',
-          linkLabel: 'field.rateLabel', link: 'field.rateLink'
-        }, { where: [{ field: 'field.rate', op: 'exists' }], empty: 'Email us for a quote.' }),
-        b.place('faq.list', { eyebrow: '', heading: 'Before you ask', lead: '', items: faqs(
-          ['My document is a scan. How do I count the words?', 'Send the number of pages and tell us how much of each page is text. We’ll confirm the count when we see the document.'],
-          ['What if the meeting runs over?', 'We’ll check whether the interpreter can stay and agree the extra cost with you before going on.']
+          title: 'title', summary: 'field.rateSummary', rate: 'field.rate', unit: 'field.unit',
+          actionLabel: 'field.rateLabel', actionLink: 'field.rateLink'
+        }, { prop: 'services', where: [{ field: 'field.rate', op: 'exists' }], empty: 'Email us for a quote.' }),
+        b.place('faq.list', { eyebrow: '', heading: 'Questions about rates', lead: '', items: faqs(
+          ['What if my meeting runs over?', 'We’ll check whether the interpreter can stay and agree on the extra cost with you before continuing.'],
+          ['How do I count the words in a scanned document?', 'Send the number of pages and tell us how much of each page is text. We’ll confirm the count when we see the document.'],
+          ['Does the word rate cover diagrams and page layout?', 'The rate covers the translation. If your diagrams or page layout need extra work, we’ll agree on the cost with you before we start.']
         ) }, muted)
       ]),
       kitPage({ key: 'contact', title: REQUEST, route: '/request/', inMenu: false, description: 'Ask about an interpreter for your languages, meeting place and date.' }, (b) => [
