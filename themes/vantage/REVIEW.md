@@ -661,3 +661,8 @@ introduction gives the daily hire basis and says how long the engineer
 stays. Speakers and Microphones explain the two setups before Compare
 packages. The mixing desk photo fills the frame, with a gap below the
 button on phones.
+
+**R77. Lighting separates the hall from the stage.** Andrew approved the
+daily hire introduction with one Check a date button. The hall row asks
+for room dimensions and a seating plan. The stage row asks for the width
+and number of performers. Compare packages follows both rows.

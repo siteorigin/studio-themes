@@ -36,11 +36,12 @@ const ITEMS = [
     body: ['Both systems include a mixing desk and two wireless microphones. For a band, tell us which instruments need mics and how much room there is beside the stage.']
   },
   {
-    id: 'en_lighting', slug: 'lighting', title: 'Lighting', note: 'Warm or coloured', fact: '', price: 'Per day', image: 'kestrel-hall', alt: 'A hall lit with festoon lights above long tables',
+    id: 'en_lighting', slug: 'lighting', title: 'Lighting', note: 'Warm or coloured', fact: '', price: '', image: 'kestrel-hall', alt: 'A hall lit with festoon lights above long tables',
     excerpt: 'Festoon lights for a hall, wash lights for a stage, and a person to run them.',
-    comparison: 'In the hall', option: 'Strings of warm bulbs trace the length of the tables. Send the room dimensions and a rough seating plan.',
+    introduction: 'Hire lighting by the day. Our crew sets up the lights and runs them during your event.',
+    comparison: 'In the hall', option: 'We hang strings of warm festoon lights above the tables. Send us the room dimensions and a rough seating plan.',
     bodyTitle: 'On stage',
-    body: ['A colour wash lights the band while the audience stays in the dark. Tell us the stage width and how many people will be performing.']
+    body: ['A wash of colour lights the band while the rest of the room stays dark. Tell us the stage width and how many people will perform.']
   },
   {
     id: 'en_power', slug: 'power', title: 'Power', note: 'Quiet generators', fact: '6 kW', price: 'Per day', image: '', alt: '',

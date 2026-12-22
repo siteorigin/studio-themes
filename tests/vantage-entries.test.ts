@@ -346,40 +346,26 @@ it('keeps each Common Tongue rate with its own action and drops both when the ra
   }
 });
 
-it('keeps the Staging note in Hire and follows the stage dimensions with package comparison', async () => {
+it.each([
+  { item: 'Staging', note: 'Decks from 2 by 1 m', rate: 'per deck per day', details: /Stage size[\s\S]*2 m by 1 m[\s\S]*Stage height[\s\S]*40 or 60 cm/ },
+  { item: 'Sound', note: 'Seated or standing', rate: 'by the day', details: /Speakers[\s\S]*100 guests[\s\S]*200 seated guests[\s\S]*Microphones[\s\S]*two wireless microphones/ },
+  { item: 'Lighting', note: 'Warm or coloured', rate: 'by the day', details: /In the hall[\s\S]*festoon lights[\s\S]*seating plan[\s\S]*On stage[\s\S]*stage width/ }
+])('keeps the $item note in Hire and links to packages after the equipment details', async ({ item, note, rate, details }) => {
   const state = createStarterState('kestrel-hire', 'Kestrel Event Hire', false, 'vantage');
   const { module, dir } = await bundlePages(new Map(generateProject(state)), [
-    'src/routes/hire/+page.svelte', 'src/routes/hire/staging/+page.svelte'
+    'src/routes/hire/+page.svelte', `src/routes/hire/${item.toLowerCase()}/+page.svelte`
   ]);
   try {
-    const [directory, staging] = module.pages.map((page) => module.render(page, { props: {} }).body.replace(/<!--.*?-->/g, ''));
-    expect(directory).toContain('Decks from 2 by 1 m');
-    expect(staging).toMatch(/<\/nav>\s*<h1\b/);
-    expect(staging).not.toContain('intro__eyebrow');
-    expect(staging).toContain('per deck per day');
-    expect(staging).toContain('href="/quote/?enquiry=Staging"');
-    expect(staging).toMatch(/Stage size[\s\S]*2 m by 1 m[\s\S]*Stage height[\s\S]*40 or 60 cm[\s\S]*href="\/packages\/"[^>]*>Compare packages/);
-    expect(staging.match(/href="\/packages\/"/g)).toHaveLength(1);
-    expect(staging).not.toContain('so-entry-nav');
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-it('keeps the Sound note in the directory and links to packages after the microphone details', async () => {
-  const state = createStarterState('kestrel-hire', 'Kestrel Event Hire', false, 'vantage');
-  const { module, dir } = await bundlePages(new Map(generateProject(state)), [
-    'src/routes/hire/+page.svelte', 'src/routes/hire/sound/+page.svelte'
-  ]);
-  try {
-    const [directory, sound] = module.pages.map((page) => module.render(page, { props: {} }).body.replace(/<!--.*?-->/g, ''));
-    expect(directory).toContain('Seated or standing');
-    expect(sound).toMatch(/<\/nav>\s*<h1\b/);
-    expect(sound).toContain('by the day');
-    expect(sound).toContain('href="/quote/?enquiry=Sound"');
-    expect(sound).toMatch(/Speakers[\s\S]*100 guests[\s\S]*200 seated guests[\s\S]*Microphones[\s\S]*two wireless microphones[\s\S]*href="\/packages\/"[^>]*>Compare packages/);
-    expect(sound.match(/href="\/packages\/"/g)).toHaveLength(1);
-    expect(sound).not.toContain('so-entry-nav');
+    const [directory, entry] = module.pages.map((page) => module.render(page, { props: {} }).body.replace(/<!--.*?-->/g, ''));
+    expect(directory).toContain(note);
+    expect(entry).toMatch(/<\/nav>\s*<h1\b/);
+    expect(entry).not.toContain('intro__eyebrow');
+    expect(entry).toContain(rate);
+    expect(entry).toContain(`href="/quote/?enquiry=${item}"`);
+    expect(entry.match(/href="\/packages\/"/g)).toHaveLength(1);
+    expect(entry).toMatch(/href="\/packages\/"[^>]*>Compare packages/);
+    expect(entry.split('href="/packages/"')[0]).toMatch(details);
+    expect(entry).not.toContain('so-entry-nav');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
