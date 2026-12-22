@@ -108,14 +108,14 @@ const LANGUAGE_LAYOUT = collectionLayout(
     }, { variant: { tone: 'muted', layout: 'split' } });
     const details = b.place('content.service-guide', {
       optionsHeading: 'Languages', prompt: { $entry: 'field.prompt' }, note: { $entry: 'field.direction' },
-      relatedSlug: { $entry: 'slug' }, enquiryLink: { $entry: 'field.next' },
+      relatedSlug: { $entry: 'slug' }, linkChoices: { $entry: 'field.linkChoices' }, enquiryLink: { $entry: 'field.next' },
       heading: { $entry: 'field.bodyTitle' }, body: { $entry: 'body' },
       rateHeading: { $entry: 'field.rateHeading' }, rate: { $entry: 'field.rate' }, unit: { $entry: 'field.unit' },
       terms: { $entry: 'field.rateDetails' }, returnLabel: 'All languages and services', returnLink: pageLink('languages')
     });
     Object.assign(b.nodes[details], { listSources: { items: {
       query: { collectionId: '$current', excludeCurrent: true, sort: [{ field: 'entryOrder', direction: 'asc' }] },
-      fields: { title: 'title', service: 'field.service', secondService: 'field.secondService' }
+      fields: { title: 'title', link: 'entryLink', intro: 'field.choiceIntro', service: 'field.service', secondService: 'field.secondService' }
     } } });
     return [short, b.el('guide', 'article', { name: 'Service guide', when: guide }, [intro, details])];
   }

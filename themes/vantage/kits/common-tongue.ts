@@ -41,20 +41,35 @@ const OFFERS = [
     ]
   },
   {
-    id: 'en_translation', bodyTitle: 'Before we start', slug: 'translation', title: 'Translation', route: 'Documents', note: 'Letters, reports and instructions',
+    id: 'en_translation', bodyTitle: 'Your document', slug: 'translation', title: 'Translation', route: 'Documents', note: 'Letters, reports and instructions',
     excerpt: 'We send you an editable translation so you can check the wording in your own layout.',
     rate: '$0.18', unit: 'Per original word',
     rateSummary: 'We count the words in your original. We agree any extra work on diagrams or page layout before we begin.',
-    scope: 'Written documents', turn: 'From draft to proof.',
+    scope: 'Written documents',
+    guide: {
+      guideLead: 'We translate your document and send back an editable file so you can check the wording in your own layout.',
+      linkChoices: true,
+      rateHeading: 'Translation rates',
+      rateDetails: [
+        para('We count the words in your original document. If a diagram needs a new layout, we’ll agree on the extra cost with you before we start.'),
+        { type: 'p', spans: [
+          { text: 'For a quote, ' }, { text: 'email us', link: { type: 'email', target: EMAIL } },
+          { text: ' the two languages, word count and deadline. For a scan, tell us how many pages you have. Leave private documents out of your first email.' }
+        ] }
+      ]
+    },
     body: [
-      'Tell us the original language, the language you need, the word count and your deadline. A description is enough for the first email.',
-      'We agree how to handle names and specialist terms before we start. You receive an editable text so you can check the wording in your layout.'
+      { type: 'h3', spans: [{ text: 'Names and terminology' }] },
+      para('If you already have a translation for a product name or job title, send us an example. We’ll use the same wording throughout your document.'),
+      { type: 'h3', spans: [{ text: 'Tables and captions' }] },
+      para('Tell us which tables and captions to include. If a caption has to fit a fixed space, give us the character limit.')
     ],
     written: true
   },
   {
     id: 'en_french', comparison: 'In the room', option: 'Give us the agenda and the time allowed for discussion. Leave a pause for the interpreter after each point.', bodyTitle: 'In the minutes', slug: 'english-and-french', title: 'English and French', note: 'Both directions', both: true,
     excerpt: 'Interpreting for meetings and translation of documents, including minutes.',
+    choiceIntro: 'We translate both ways between',
     shortName: 'English ↔ French', service: interpreting, scope: 'Meetings',
     secondService: translation, secondScope: 'Documents, including meeting minutes',
     turn: 'Meeting and minutes.',
@@ -70,6 +85,7 @@ const OFFERS = [
   {
     id: 'en_italian', comparison: 'Captions', option: 'Send the character limit for each line, including spaces. Tell us where each caption will appear.', bodyTitle: 'Reports', slug: 'italian-to-english', title: 'Italian to English', note: 'Into English only',
     excerpt: 'Translation of captions, letters and reports.',
+    choiceIntro: 'We also translate from',
     shortName: 'Italian → English', service: translation, scope: 'Captions, letters and reports',
     turn: 'Written English.',
     body: ['Count the Italian words in the main text. List any tables, figure labels and footnotes you want in English so we can include them in the quote.'],
@@ -89,7 +105,7 @@ const SERVICES = offerCollection({
   entries: OFFERS.map((o) => ({
     entryId: o.id, slug: o.slug, title: o.title, draft: false, excerpt: o.excerpt, body: o.body,
     values: {
-      ...directoryFields(o), ...o.guide,
+      ...directoryFields(o), ...o.guide, choiceIntro: o.choiceIntro ?? '',
       rate: o.rate ?? '', unit: o.unit ?? '', rateSummary: o.rateSummary ?? '', rateLabel: o.rateLabel ?? '',
       rateLink: o.rateLabel ? pageLink('contact') : NONE,
       bodyTitle: o.bodyTitle, comparison: o.comparison ?? '', option: o.option ?? '', route: o.route ?? '', note: o.note, price: o.turn ?? '', carry: !o.written && !o.route,
@@ -104,6 +120,8 @@ const words = (label: string, description: string) => ({ type: 'string', label, 
 SERVICES.settings.fields = {
   ...SERVICE_FIELDS,
   guideLead: words('Guide introduction', 'Use a full service guide with related options and rates. Leave blank for a short entry.'),
+  linkChoices: { type: 'boolean', label: 'Open language pair pages', default: false, description: 'Link each choice to its own page. Leave off to fill in the request form.' },
+  choiceIntro: words('Before this pair', 'On a pair, introduce the link from Translation, such as “We translate both ways between”.'),
   prompt: words('Before the choices', 'Introduce the language links that open the request form.'),
   direction: words('After the choices', 'Describe the directions available for the listed pairs.'),
   rate: words('Rate', 'The price on Rates and on the service guide. Leave blank to omit this entry from Rates.'),

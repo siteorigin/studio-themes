@@ -7,7 +7,7 @@
 	let {
 		headingLevel = 'h2',
 		optionsHeading = '', prompt = '', note = '',
-		items = [], relatedSlug = '', enquiryLink = null,
+		items = [], linkChoices = false, relatedSlug = '', enquiryLink = null,
 		heading = '', body = [],
 		rateHeading = '', rate = '', unit = '', terms = [],
 		returnLabel = '', returnLink = null,
@@ -20,13 +20,17 @@
 	// Each option can belong to two services. Match the resolved page even after a rename.
 	const service = $derived(relatedSlug?.trim());
 	const matches = (link) => link?.href?.split(/[?#]/, 1)[0].replace(/\/$/, '').endsWith('/' + service);
-	const choices = $derived(items.filter((item) => has(item.title) && (!service || matches(item.service) || matches(item.secondService))));
-	const showOptions = $derived(choices.length > 0 && (has(enquiryLink) || so_editing));
+	const choices = $derived(items.filter((item) =>
+		has(item.title) && (!service || matches(item.service) || matches(item.secondService)) &&
+		(!linkChoices || has(item.link) || so_editing)
+	));
+	const showOptions = $derived(choices.length > 0 && (linkChoices || has(enquiryLink) || so_editing));
 	const showRate = $derived(has(rate) || has(terms));
 	const showReturn = $derived(has(returnLabel) && (has(returnLink) || so_editing));
 	// Let the visitor's language supply commas and the final conjunction.
 	const list = new Intl.ListFormat(visitorTextLang(), { type: 'disjunction' });
 	const parts = $derived.by(() => {
+		if (linkChoices) return choices.flatMap((item, i) => i ? [{ separator: '. ' }, { item }] : [{ item }]);
 		let index = 0;
 		return list.formatToParts(choices.map((item) => item.title)).map((part) =>
 			part.type === 'element' ? { item: choices[index++] } : { separator: part.value }
@@ -55,7 +59,7 @@
 					{#if has(prompt)}<span data-so-text={so_text?.('prompt')}>{prompt}</span>{' '}{/if}{#each parts as part, i (i)}
 						{#if part.item}
 							{@const item = part.item}
-							<SoLink link={enquiry(item.title)} appearance="link" data-so-text={so_text?.('items.title', item.id)} class={['guide__choice', so_o?.choice, so_oi?.[item.id]?.choice]}><span class="guide__name">{item.title}</span></SoLink>
+							{#if linkChoices && has(item.intro)}<span data-so-text={so_text?.('items.intro', item.id)}>{item.intro}</span>{' '}{/if}<SoLink link={linkChoices ? item.link : enquiry(item.title)} appearance="link" data-so-text={so_text?.('items.title', item.id)} class={['guide__choice', so_o?.choice, so_oi?.[item.id]?.choice]}><span class="guide__name">{item.title}</span></SoLink>
 						{:else}{part.separator}{/if}
 					{/each}.{#if has(note)}{' '}<span data-so-text={so_text?.('note')}>{note}</span>{/if}
 				</p>

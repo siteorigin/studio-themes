@@ -2,7 +2,7 @@
 	"componentId": "content.service-guide",
 	"contractVersion": 1,
 	"name": "Service guide",
-	"description": "Help visitors choose a service option, prepare for an appointment and check the rate. A choice fills in the enquiry form.",
+	"description": "Help visitors compare options, prepare for a service and check the rate. Each choice opens its own page or fills in the enquiry form.",
 	"category": "content",
 	"tags": [
 		"service",
@@ -61,6 +61,12 @@
 			"label": "After the choices",
 			"default": ""
 		},
+		"linkChoices": {
+			"type": "boolean",
+			"label": "Open each choice’s page",
+			"default": false,
+			"description": "Use each choice’s introduction and link. Leave off to send the choice to the enquiry form."
+		},
 		"items": {
 			"type": "list",
 			"label": "Choices",
@@ -82,6 +88,20 @@
 				"secondService": {
 					"type": "link",
 					"label": "Second service page",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"intro": {
+					"type": "string",
+					"label": "Before this choice",
+					"default": "",
+					"description": "Begin the sentence that links to this choice’s page."
+				},
+				"link": {
+					"type": "link",
+					"label": "Choice page",
 					"default": {
 						"type": "none",
 						"target": ""
@@ -276,6 +296,7 @@
 		"optionsHeading",
 		"prompt",
 		"note",
+		"items.intro",
 		"items.title",
 		"heading",
 		"body",
@@ -336,15 +357,60 @@
 											"list": "items",
 											"children": [
 												{
-													"kind": "link",
+													"kind": "element",
+													"id": "choice-intro",
+													"tag": "span",
+													"when": {
+														"$prop": "linkChoices"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "intro",
+															"text": {
+																"$item": "intro"
+															},
+															"tag": "span",
+															"when": {
+																"$item": "intro"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
 													"id": "choice",
-													"label": {
-														"$item": "title"
-													},
-													"link": {
-														"$prop": "enquiryLink"
-													},
-													"appearance": "link"
+													"tag": "span",
+													"children": [
+														{
+															"kind": "link",
+															"id": "page-link",
+															"label": {
+																"$item": "title"
+															},
+															"link": {
+																"$item": "link"
+															},
+															"appearance": "link",
+															"when": {
+																"$prop": "linkChoices"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "form-link",
+															"label": {
+																"$item": "title"
+															},
+															"link": {
+																"$prop": "enquiryLink"
+															},
+															"appearance": "link",
+															"unless": {
+																"$prop": "linkChoices"
+															}
+														}
+													]
 												}
 											]
 										},

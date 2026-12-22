@@ -209,3 +209,50 @@ it('keeps the Common Tongue meeting request usable when no spoken pairs are publ
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+it('links Common Tongue translation pairs to their pages and quotes the published price per original word', async () => {
+  const initial = createStarterState('common-tongue', 'Common Tongue', false, 'vantage');
+  const collectionId = 'languages';
+  const { state } = applyOperations(initial, [
+    { type: 'entry.update', collectionId, entryId: 'en_translation', slug: 'documents', values: { rate: '$0.21' } },
+    { type: 'entry.update', collectionId, entryId: 'en_italian', slug: 'italian' }
+  ]);
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), [
+    'src/routes/languages/documents/+page.svelte', 'src/routes/rates/+page.svelte'
+  ]);
+  try {
+    const [guide, rates] = module.pages.map((page) => module.render(page, { props: {} }).body.replace(/<!--.*?-->/g, ''));
+    expect(guide).toContain('href="/rates/"');
+    expect(guide).toContain('href="mailto:hello@commontongue.example"');
+    expect(guide).not.toContain('?enquiry=');
+    expect(guide).not.toContain('Spanish');
+    expect(guide).toContain('href="/languages/english-and-french/"');
+    expect(guide).toContain('href="/languages/italian/"');
+    const text = guide.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ');
+    expect(text).toContain('We translate both ways between English and French. We also translate from Italian to English.');
+    expect(text).toContain('$0.21 per original word');
+    expect(rates).toContain('$0.21');
+    expect(rates).not.toContain('$0.18');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it.each([false, true])('keeps only published Common Tongue written pairs when Italian is withdrawn and French draft is %s', async (draft) => {
+  const initial = createStarterState('common-tongue', 'Common Tongue', false, 'vantage');
+  const { state } = applyOperations(initial, [
+    { type: 'entry.update', collectionId: 'languages', entryId: 'en_italian', draft: true },
+    { type: 'entry.update', collectionId: 'languages', entryId: 'en_french', draft }
+  ]);
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), ['src/routes/languages/translation/+page.svelte']);
+  try {
+    const html = module.render(module.pages[0], { props: {} }).body;
+    expect(html.includes('guide__choices')).toBe(!draft);
+    expect(html.includes('href="/languages/english-and-french/"')).toBe(!draft);
+    expect(html).not.toContain('Italian');
+    expect(html).toContain('href="/rates/"');
+    expect(html).toContain('href="mailto:hello@commontongue.example"');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

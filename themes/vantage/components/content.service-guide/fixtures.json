@@ -120,5 +120,36 @@
 			"heading": "",
 			"body": []
 		}
+	},
+	"pages": {
+		"props": {
+			"optionsHeading": "Languages",
+			"linkChoices": true,
+			"items": [
+				{
+					"id": "fr",
+					"title": "English and French",
+					"intro": "We translate both ways between",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/french"
+					}
+				},
+				{
+					"id": "it",
+					"title": "Italian to English",
+					"intro": "We also translate from",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/italian"
+					}
+				}
+			],
+			"heading": "",
+			"body": [],
+			"rateHeading": "Translation rates",
+			"rate": "$0.18",
+			"unit": "per original word"
+		}
 	}
 }

@@ -561,3 +561,14 @@ headings and language pairs. The full row changes the pair name’s colour. The 
 stays still. Service links use a diagonal arrow. In Directory name, a spaced ↔ or → draws
 a two-way or one-way arrow. Keep the entry title and Short note in sync with that direction
 for screen readers. A blank Directory name still uses the title.
+
+**R63. Common Tongue explains how to get a translation quote.** Andrew approved the
+language directions, document guidance and rate per word in the original document.
+The quote button opens Rates. The instructions below the price include an email link.
+Translation uses the same Rate and Rate unit as its listing on Rates.
+
+Open language pair pages sends visitors to each published pair’s own page. Leave it
+off for Interpreting, where a choice fills in the meeting request. On a written pair,
+edit Before this pair to introduce the linked title. Read these sentences together
+when changing their order or unpublishing a pair. With none available the Languages
+row disappears and the quote instructions remain.

@@ -24,9 +24,10 @@
     }
   },
   "content.service-guide": {
-    "source": "95b069476800023ca6f85ec62f32d7a39bc30c837a43f0cef1b85fb1a692b47d",
+    "source": "24d4688488f881f94b6fa98a7a425a65ba3507380690de98b065194cc83b6442",
     "reviewed": {
-      "items.title": "The name is the link text and the suggested enquiry. Editing it changes the URL-encoded form value. Only the form link sets the destination and the service links decide which choices appear.",
+      "items.intro": "The introduction is text before a choice’s page link. It has no effect on the destination or which choices appear.",
+      "items.title": "The name labels the choice. For an enquiry it also supplies the URL-encoded form value. The chosen page or form sets the destination and the service links decide membership.",
       "returnLabel": "The label names the return link and its navigation landmark. The destination comes from the return page.",
       "unit": "The price unit is descriptive text. Its initial is lowercased after the price so the same words can stand alone on a rate card."
     }
