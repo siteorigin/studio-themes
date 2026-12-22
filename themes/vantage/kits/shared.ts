@@ -93,10 +93,10 @@ export const privacyPage = (email: string, prompts: { collect: string; use: stri
   ]);
 
 /** The search and privacy pages stay out of the main menu. */
-export const visitorPages = ({ search, purpose, email, browse, privacyStyles }: {
-  search: string; purpose: string; email: string; browse?: Browse; privacyStyles?: ResponsiveStyles;
+export const visitorPages = ({ search, purpose, email, browse, underlineResults, privacyStyles }: {
+  search: string; purpose: string; email: string; browse?: Browse; underlineResults?: boolean; privacyStyles?: ResponsiveStyles;
 }) => [
-  searchPage(search, { browse }),
+  searchPage(search, { browse, underlineResults }),
   kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'How we use the details you send.', inMenu: false }, (b) => [
     intro(b, { lead: 'What happens to the details you send us, in plain words.' }),
     b.place('content.text', {

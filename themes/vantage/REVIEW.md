@@ -692,3 +692,7 @@ Andrew approved the same gap as Check a date on Power, Staging, Packages
 and Privacy. Use 8vw between 4rem and 8rem, and 3rem on phones. Where a
 photo fills the frame on Home, Hire, Lighting and Sound, keep the existing
 6vw gap between 3rem and 6rem. The photo already separates the sections.
+
+**R82. Kestrel search results change colour on hover.**
+Andrew approved the lighter lavender on the large result titles. Keep
+the matching words in the title the same colour as the rest of the link.
