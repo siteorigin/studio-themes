@@ -633,3 +633,11 @@ still sits before Menu. The current page in the footer navigation uses the
 same weight and colour as its neighbours so it reads separately from the
 column heading. Keep the current page marked for screen readers. Foldwell
 keeps the emphasis from D22.
+
+**R73. Kestrel Home leads with Check a date.** Andrew approved the single
+hero action and Search at the right of the desktop header. Hire keeps the
+step mark and side heading. A rule after Power separates Compare packages
+from the individual hire items. The service notes stay close to the names
+on narrow screens while the links keep their 44 px targets. How it works
+uses the muted background and the same section spacing as Hire. The last
+invitation repeats the two working days promised on Check a date.

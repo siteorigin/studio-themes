@@ -62,6 +62,7 @@
 	 */
 	const titleLinked = (item) => has(item.link) && !has(item.linkLabel) && !so_editing;
 	const directory = $derived(variant_layout === 'default' || variant_layout === 'ledger');
+	const showMore = $derived(has(moreLabel) && (has(moreLink) || so_editing));
 	const labelled = $derived(directory && has(heading) && !has(lead) && !has(eyebrow));
 	const references = (item) => has(referenceLabel) && !profile
 		? item.related?.flatMap((block) => block.spans ?? []).filter((span) => span.link?.href && has(span.text)) ?? [] : [];
@@ -130,7 +131,7 @@
 {/snippet}
 
 <section
-	class={['features', 'so-section', shortcuts && 'features--shortcuts', labelled && 'features--labelled', showRates && 'features--rates', directory && 'features--directory', routeView === 'index' && 'features--index', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--shape-${imageShape}`, `features--visual-${visual}`, so_o?.root, className]}
+	class={['features', 'so-section', shortcuts && 'features--shortcuts', labelled && 'features--labelled', labelled && showMore && 'features--with-more', showRates && 'features--rates', directory && 'features--directory', routeView === 'index' && 'features--index', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--shape-${imageShape}`, `features--visual-${visual}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	hidden={!so_editing && !hasRows && (!hasIntro || !!profile || routeView === 'starts')}
 >
@@ -244,7 +245,7 @@
 				{/each}
 			</ul>
 		{/if}
-		{#if has(moreLabel) && (has(moreLink) || so_editing)}
+		{#if showMore}
 			<SoLink link={moreLink} appearance="text" class="features__more" data-so-text={so_text?.('moreLabel')}>{moreLabel}</SoLink>
 		{/if}
 	</div>
@@ -333,7 +334,20 @@
 		border-block-start: 1px solid var(--features-rule);
 	}
 	:where(.features--directory) .features__card:where(:first-child) { border: 0; padding-block-start: 0; }
-	:where(.features--directory) .features__card:where(:last-child) { padding-block-end: 0; }
+	:where(.features--directory:not(.features--with-more)) .features__card:where(:last-child) { padding-block-end: 0; }
+
+	/* The final action applies to the whole directory. Close the last row before it. */
+	:where(.features--with-more) .features__heading { font-size: clamp(1.412em, 2.5cqw, 2.59em); }
+	:where(.features--with-more) .features__intro { margin-block-end: var(--so-space-lg); }
+	:where(.features--with-more) .features__grid { border-block-end: 1px solid var(--features-rule); }
+	:where(.features--with-more) :global(.features__more) { margin-block-start: var(--so-space-md); font-size: var(--so-text-lead-size); }
+	/* Extend the 44px target into the surrounding space without pushing the note down. */
+	:where(.features--with-more) :global(.features__title-link) {
+		padding-block: max(0px, (44px - 1lh) / 2);
+		margin-block: min(0px, (1lh - 44px) / 2);
+		vertical-align: top;
+	}
+
 	:where(.features--directory) .features__name { grid-column: 1 / span var(--features-split); display: flex; align-items: flex-start; flex-direction: column; }
 	:where(.features--directory) .features__body { grid-column: calc(var(--features-split) + 1) / -1; min-width: 0; padding-inline: 9% 3.5rem; }
 	:where(.features--directory) .features__name:where(:only-child), :where(.features--directory .features__name:not(:has(*))) + .features__body { grid-column: 1 / -1; padding-inline: 0 3.5rem; }
@@ -367,6 +381,7 @@
 		/* A lone label has no second column. Eleven fixed gutters would push it into the first date. */
 		:where(.features--labelled) .features__intro-split { display: block; }
 		:where(.features--labelled) .features__heading { padding-block-start: 0.3em; }
+		:where(.features--with-more) .features__heading { padding-block-start: 0.15em; }
 	}
 	@media (max-width: 767.98px) {
 		:where(.features--directory) .features__card { display: flex; flex-direction: column; align-items: stretch; }

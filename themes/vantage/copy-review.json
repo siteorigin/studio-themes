@@ -40,7 +40,7 @@
     }
   },
   "features.grid": {
-    "source": "53d9ac42495698e104d3bf5128177d35e52d5ad317de10bc1abd1a669ad674c3",
+    "source": "af4e0664c8141c8de80123644cd00c715144aa1eafda4bf9ced274ea13efadf2",
     "reviewed": {
       "items.description": "The description is plain text, also used when a group has no specific summary. In a standard row it determines whether to show a body and isolates clock ranges for reading direction.",
       "items.duration": "The duration appears as text alongside the fee. Its presence selects the session layout and rules out a title-only shortcut.",

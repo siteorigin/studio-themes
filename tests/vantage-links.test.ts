@@ -342,3 +342,41 @@ it('puts Common Tongue search after the desktop action and keeps the current foo
     rendered.dispose();
   }
 });
+
+it('separates Kestrel’s package comparison from Power and keeps the hire notes with their links', { timeout: 120_000 }, async (ctx) => {
+  if (!browser) return ctx.skip();
+  const project = starterProject('vantage', 'kestrel-hire');
+  project.cases = project.cases.filter((c) => c.route === '/');
+  const rendered = await renderCases(project, { shell: true });
+  const page = await browser.newPage();
+  try {
+    await page.setContent(rendered.html(0));
+    const compare = page.locator('.features__more');
+    expect(await compare.getAttribute('href')).toBe('/packages/');
+    expect(await page.locator('.features__grid').evaluate((el) => getComputedStyle(el).borderBottomStyle)).toBe('solid');
+    expect(await page.locator('.hero__actions a').count()).toBe(1);
+    for (const width of [1512, 768, 360]) {
+      await page.setViewportSize({ width, height: 900 });
+      const bands = await page.locator('.features, .steps').evaluateAll((sections) => sections.map((el) => {
+        const s = getComputedStyle(el);
+        return [s.paddingTop, s.paddingBottom, s.backgroundColor];
+      }));
+      expect(bands[0][0]).toBe(bands[0][1]);
+      expect(bands[1].slice(0, 2)).toEqual(bands[0].slice(0, 2));
+      expect(bands[1][2]).not.toBe(bands[0][2]);
+      const titles = await page.locator('.features__title-link').evaluateAll((links) => links.map((a) => {
+        const title = a.closest('.features__title')!.getBoundingClientRect();
+        const link = a.getBoundingClientRect();
+        return { target: link.height, extra: title.height - parseFloat(getComputedStyle(a).lineHeight) };
+      }));
+      expect(titles).toHaveLength(4);
+      for (const { target, extra } of titles) {
+        expect(target).toBeGreaterThanOrEqual(44);
+        expect(extra).toBeLessThan(1);
+      }
+    }
+  } finally {
+    await page.close();
+    rendered.dispose();
+  }
+});

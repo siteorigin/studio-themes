@@ -1,4 +1,5 @@
 /** The stage sets the scene. On Hire the mixing desk brings the work closer. */
+import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { bullets, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages, direct } from './shared';
@@ -85,6 +86,9 @@ const PACKAGES = [
             { id: 'k3', name: 'Outdoor stage', pricePrefix: 'from', price: '$2,400', period: 'a day', priceNote: '', description: 'A stage in a field for a fair or a festival.', badge: '', features: bullets('A 6 by 4 m covered stage', 'Sound and lighting', 'Power and a crew of three'), actionLabel: 'Check a date', actionLink: pageLink('quote') }
 ];
 
+// The directory, numbered steps and closing invitation share a vertical inset on Home.
+const HOME_INSET = 'clamp(3rem, 6vw, 6rem)';
+
 export const KESTREL_KIT: SiteKit = siteKit(
   {
     id: 'kestrel-hire',
@@ -98,42 +102,65 @@ export const KESTREL_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Plan an event in a hall or field with a local crew.' }, (b) => [
         b.place('hero.split', {
-          eyebrow: 'Event hire and crew, Harrowfield.',
-          heading: 'Your hall or field.',
-          turn: 'Ready for guests.',
-          lead: 'Event hire around Harrowfield. Our crew delivers, sets up and stays for the event.',
+          eyebrow: 'Event hire in Harrowfield',
+          heading: 'A stage for',
+          turn: 'your hall or field.',
+          lead: 'Our crew builds the stage and runs the sound and lighting throughout your event.',
           primaryLabel: 'Check a date',
           primaryLink: pageLink('quote'),
-          secondaryLabel: 'See the packages',
-          secondaryLink: pageLink('packages'),
+          secondaryLabel: '',
+          secondaryLink: NONE,
           image: sampleImage('kestrel-horizon'), titleSize: 'compact', framing: 'shallow'
+        }, {
+          overrides: {
+            content: { base: { rowGap: 'clamp(1rem, 1.3vw, 1.25rem)' } },
+            actions: { base: { marginBlockStart: 'clamp(0rem, 1.9vw - 1.5rem, 0.5rem)' } },
+            figure: { phone: { marginBlockStart: tok('space.lg') } }
+          }
         }),
-        // The first choice straight under the opening, as Foldwell's: no heading or introduction of its own, so the first row
-        // is in the first screen (app review A1-13). The rows are the page's second level, under the opening's title.
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'Hire', headingLevel: 'h2', lead: '', items: HIRE, visual: 'none', moreLabel: 'Compare packages', moreLink: pageLink('packages') }), 'hire', SERVICE_ROW, { empty: EMPTY }),
+        connectList(b, b.place('features.grid', {
+          eyebrow: '', heading: 'Hire', headingLevel: 'h2', lead: '', items: HIRE, visual: 'none',
+          moreLabel: 'Compare packages', moreLink: pageLink('packages')
+        }, { overrides: { root: { base: { paddingBlock: HOME_INSET } } } }), 'hire', SERVICE_ROW, { empty: EMPTY }),
         b.place('content.steps', {
           eyebrow: '',
-          heading: 'How a hire runs',
+          heading: 'How it works',
           lead: '',
           markerStyle: 'number',
           steps: [
-            { id: 's1', icon: 'calendar', title: 'Tell us the date', description: 'And the place, the number of guests and what is happening.', timing: '', linkLabel: '', link: NONE },
-            { id: 's2', icon: 'map', title: 'We visit', description: 'For anything outdoors, we walk the site with you first.', timing: '', linkLabel: '', link: NONE },
-            { id: 's3', icon: 'truck', title: 'We build', description: 'Arriving early enough to test everything before your guests.', timing: '', linkLabel: '', link: NONE },
-            { id: 's4', icon: 'moon', title: 'We clear', description: 'The same night, or first thing in the morning.', timing: '', linkLabel: '', link: NONE }
+            { id: 's1', icon: 'calendar', title: 'Your quote', description: 'Tell us the date, venue and guest count so we can quote for the right equipment.', timing: '', linkLabel: '', link: NONE },
+            { id: 's2', icon: 'map', title: 'Site visit', description: 'If your event is outdoors, we walk the site with you before we bring the equipment.', timing: '', linkLabel: '', link: NONE },
+            { id: 's3', icon: 'truck', title: 'Soundcheck', description: 'Our crew sets up and tests the equipment before guests arrive.', timing: '', linkLabel: '', link: NONE },
+            { id: 's4', icon: 'moon', title: 'Collection', description: 'We take everything away that night or first thing the next morning.', timing: '', linkLabel: '', link: NONE }
           ],
           actionLabel: '',
           actionLink: NONE
+        }, {
+          ...muted,
+          overrides: {
+            root: { base: { paddingBlock: HOME_INSET } },
+            introSide: { base: { marginBlockEnd: 'clamp(1.5rem, 2.5vw, 2.5rem)' } },
+            stepText: { base: { marginBlockStart: tok('space.xs') } },
+            marker: { phone: { marginBlockEnd: tok('space.sm') } }
+          }
         }),
         b.place('cta.banner', {
           eyebrow: '',
-          heading: 'Got a date and a place?',
-          turn: 'We’ll tell you what it needs.',
-          lead: 'Tell us the date and the place, and we’ll say what it needs and what it costs, with a call if the site needs a look first.',
+          heading: 'Is your date free?',
+          turn: '',
+          lead: 'We’ll confirm availability and send you a quote within two working days.',
           primaryLabel: 'Check a date',
           primaryLink: pageLink('quote'),
           secondaryLabel: '',
           secondaryLink: NONE
+        }, {
+          overrides: {
+            panel: {
+              base: { paddingBlockStart: HOME_INSET, paddingBlockEnd: 'clamp(2.5rem, 4vw, 4rem)' },
+              phone: { rowGap: tok('space.md') }
+            },
+            actions: { base: { marginBlockStart: tok('space.xs') } }
+          }
         })
       ]),
       kitPage({ key: 'hire', title: 'Hire', route: '/hire/', description: 'Plan your venue, audience and setup with our crew.' }, (b) => [
@@ -192,7 +219,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
     collections: [HIRE_ITEMS]
   },
   {
-    header: header('wing', 'Check a date', 'quote'),
+    header: header('wing', 'Check a date', 'quote', { searchLast: true }),
     footer: footer({ mark: 'wing', tagline: 'Compare hire packages', route: 'packages', linksHeading: 'Equipment and hire', contactHeading: 'Call the crew', contact: [PHONE, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
   }
 );
