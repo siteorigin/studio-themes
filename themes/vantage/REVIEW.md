@@ -647,3 +647,10 @@ Andrew approved “Equipment hire with a crew” and a single Check a date
 button in the opening. The FAQ keeps the same space above its questions
 and below the last rule, measured to the highest step of the footer.
 On phones, keep Before you book close to the questions.
+
+**R75. Staging puts the dimensions beside the booking advice.** Andrew
+approved the breadcrumb directly above Staging. The opening explains the
+daily charge per deck. Stage size and Stage height come before Compare
+packages. The Hire introduction field lets the page explain the rate while
+Home and Hire keep the short directory copy. Check a date carries the item
+name into the enquiry.

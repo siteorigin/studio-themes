@@ -91,6 +91,58 @@ function serviceEntry(b: ContentBuilder) {
   return [b.el('offer', 'article', { name: 'Service' }, [intro, content, neighbours(b, true)])];
 }
 
+const HIRE_LAYOUT = collectionLayout(
+  {
+    id: 'hire', name: 'Equipment hire', target: 'entry', kind: 'structured',
+    description: 'An enquiry beside the equipment, followed by practical details and a link to compare packages.',
+    tags: ['equipment', 'hire', 'rental']
+  },
+  (b) => {
+    const [short] = serviceEntry(b);
+    const lead = { $entry: 'field.introduction' } as const;
+    b.nodes[short].unless = lead;
+    const intro = b.place('intro.page', {
+      eyebrow: '', heading: { $entry: 'title' }, headingLevel: 'h1', lead, showBreadcrumbs: true,
+      detail: { $entry: 'featuredImage' }, pictureFit: { $entry: 'field.pictureFit' }, ...nextStep
+    } as never, {
+      variant: { tone: 'muted', layout: 'split' },
+      overrides: { container: { base: {
+        paddingBlockStart: 'clamp(2rem, 4vw, 4rem)',
+        paddingBlockEnd: 'calc(clamp(2rem, 4vw, 4rem) + min(6vw, 6rem))'
+      } } }
+    });
+    const rowSpace = 'clamp(1.5rem, 2.5vw, 3rem)';
+    const detail = (id: string, label: 'field.comparison' | 'field.bodyTitle', value: 'field.option' | 'body') =>
+      b.el(id, 'div', { name: 'Equipment detail', when: { $entry: value }, styles: {
+        base: {
+          layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', gap: tok('space.lg'), align: 'start', paddingBlockEnd: rowSpace,
+          ...(value === 'body' ? { paddingBlockStart: rowSpace, borderBlockStart: tok('border.default') } : {})
+        },
+        phone: { layout: 'stack', gap: tok('space.xs') }
+      } }, [
+        b.text(id + '-label', 'h2', { $entry: label }, { name: 'Subject', when: { $entry: label }, styles: { textStyle: tok('text.trade'), customCss: 'margin: 0' } }),
+        value === 'body'
+          ? b.rich('hire-body', { $entry: 'body' }, { name: 'Description', styles: { maxWidth: tok('container.reading'), customCss: 'grid-column: -2 / -1' } })
+          : b.text('hire-option', 'p', { $entry: value }, { name: 'Explanation', styles: { maxWidth: tok('container.reading'), customCss: 'grid-column: -2 / -1; margin: 0' } })
+      ]);
+    const compare = b.el('compare', 'div', { name: 'Compare packages', when: { $entry: 'field.otherLink' }, collapseEmpty: true,
+      styles: { paddingBlockStart: tok('space.md'), borderBlockStart: tok('border.default') }
+    }, [
+      b.link('compare-link', { $entry: 'field.otherLink' }, { $entry: 'field.otherLabel' }, 'text', {
+        name: 'Comparison link', when: { $entry: 'field.otherLabel' }, styles: { customCss: 'font-size: var(--so-text-lead-size)' }
+      })
+    ]);
+    const details = b.el('hire-details', 'div', { name: 'Equipment details', collapseEmpty: true,
+      styles: { paddingBlock: 'clamp(3rem, 6vw, 6rem)', paddingInline: tok('container.gutter') }
+    }, [
+      b.el('hire-measure', 'div', { name: 'Content width', collapseEmpty: true,
+        styles: { maxWidth: tok('container.content'), marginInline: 'auto' }
+      }, [detail('hire-size', 'field.comparison', 'field.option'), detail('hire-description', 'field.bodyTitle', 'body'), compare])
+    ]);
+    return [short, b.el('hire', 'article', { name: 'Equipment', when: lead }, [intro, details])];
+  }
+);
+
 // A full service explains how to get a quote. Individual options retain their own short detail pages.
 const LANGUAGE_LAYOUT = collectionLayout(
   {
@@ -332,4 +384,4 @@ export const DIRECTORY_LAYOUT = collectionLayout(
   }
 );
 
-export const VANTAGE_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, SERVICE_LAYOUT, LANGUAGE_LAYOUT, WORK_LAYOUT, COURSE_LAYOUT, TUTOR_LAYOUT, DIRECTORY_LAYOUT];
+export const VANTAGE_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, SERVICE_LAYOUT, HIRE_LAYOUT, LANGUAGE_LAYOUT, WORK_LAYOUT, COURSE_LAYOUT, TUTOR_LAYOUT, DIRECTORY_LAYOUT];

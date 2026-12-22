@@ -4,7 +4,7 @@ import type { SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { bullets, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages, direct } from './shared';
-import { connectList, offerCollection, SERVICE_ROW } from './offers';
+import { connectList, offerCollection, SERVICE_FIELDS, SERVICE_ROW } from './offers';
 
 const EMAIL = 'bookings@kestrelhire.example';
 const PHONE = { label: '+1 555 0177', link: { type: 'tel', target: '+15550177' } };
@@ -20,11 +20,12 @@ const EMPTY = 'Nothing is listed for hire just now. Tell us the date on the Chec
  */
 const ITEMS = [
   {
-    id: 'en_staging', slug: 'staging', title: 'Staging', note: 'Decks from 2 by 1 m', fact: '', price: 'Per deck, per day', pictureFit: 'contain', image: 'kestrel-staging', alt: 'Two crew carrying aluminium truss across a field',
+    id: 'en_staging', slug: 'staging', title: 'Staging', note: 'Decks from 2 by 1 m', fact: '', price: '', pictureFit: 'contain', image: 'kestrel-staging', alt: 'Two crew carrying aluminium truss across a field',
     excerpt: 'Level, skirted stage decks with steps and handrails, built on any floor or field.',
-    comparison: 'Footprint', option: 'Send the usable width and depth, allowing room for the steps and handrails.',
+    introduction: 'We build stages indoors and out, even on sloping ground. We charge per deck per day.',
+    comparison: 'Stage size', option: 'Our smallest deck is 2 m by 1 m. Tell us how much space you have, including room for steps and handrails.',
     bodyTitle: 'Stage height',
-    body: ['Decks are set at 40 or 60 cm with a black skirt, and built level on a sloping field as well as a hall floor.']
+    body: ['We set the decks 40 or 60 cm above the ground, level the stage and fit a black skirt around the edge.']
   },
   {
     id: 'en_sound', slug: 'sound', title: 'Sound', note: 'Seated or standing', fact: '', price: 'Per day', image: 'kestrel-faders', alt: 'A finger on a fader of a mixing desk',
@@ -70,10 +71,19 @@ const HIRE_ITEMS = offerCollection({
     draft: false,
     excerpt: t.excerpt,
     ...(t.image ? { featuredImage: sampleRef(t.image) } : {}),
-    values: { bodyTitle: t.bodyTitle, comparison: t.comparison, option: t.option, otherLabel: 'Compare packages', otherLink: pageLink('packages'), pictureFit: t.pictureFit ?? 'auto', note: t.note, fact: t.fact, price: t.price, carry: true, next: pageLink('quote'), nextLabel: 'Check a date' },
+    values: { introduction: t.introduction ?? '', bodyTitle: t.bodyTitle, comparison: t.comparison, option: t.option, otherLabel: 'Compare packages', otherLink: pageLink('packages'), pictureFit: t.pictureFit ?? 'auto', note: t.note, fact: t.fact, price: t.price, carry: true, next: pageLink('quote'), nextLabel: 'Check a date' },
     body: t.body
   }))
 });
+
+HIRE_ITEMS.entryLayout = 'hire';
+HIRE_ITEMS.settings.fields = {
+  ...SERVICE_FIELDS,
+  introduction: {
+    type: 'string', label: 'Hire introduction', default: '',
+    description: 'Introduce the equipment and say how you charge. The short note stays in the directory and the second link follows the details. Leave blank to open with the excerpt and price.'
+  }
+} as typeof HIRE_ITEMS.settings.fields;
 
 /**
  * Where the package prices hold. The packages, their prices and these terms are on the Packages page alone; Home and

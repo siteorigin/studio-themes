@@ -345,3 +345,23 @@ it('keeps each Common Tongue rate with its own action and drops both when the ra
     }
   }
 });
+
+it('keeps the Staging note in Hire and follows the stage dimensions with package comparison', async () => {
+  const state = createStarterState('kestrel-hire', 'Kestrel Event Hire', false, 'vantage');
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), [
+    'src/routes/hire/+page.svelte', 'src/routes/hire/staging/+page.svelte'
+  ]);
+  try {
+    const [directory, staging] = module.pages.map((page) => module.render(page, { props: {} }).body.replace(/<!--.*?-->/g, ''));
+    expect(directory).toContain('Decks from 2 by 1 m');
+    expect(staging).toMatch(/<\/nav>\s*<h1\b/);
+    expect(staging).not.toContain('intro__eyebrow');
+    expect(staging).toContain('per deck per day');
+    expect(staging).toContain('href="/quote/?enquiry=Staging"');
+    expect(staging).toMatch(/Stage size[\s\S]*2 m by 1 m[\s\S]*Stage height[\s\S]*40 or 60 cm[\s\S]*href="\/packages\/"[^>]*>Compare packages/);
+    expect(staging.match(/href="\/packages\/"/g)).toHaveLength(1);
+    expect(staging).not.toContain('so-entry-nav');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
