@@ -349,24 +349,29 @@ it('keeps each Common Tongue rate with its own action and drops both when the ra
 it.each([
   { item: 'Staging', note: 'Decks from 2 by 1 m', rate: 'per deck per day', details: /Stage size[\s\S]*2 m by 1 m[\s\S]*Stage height[\s\S]*40 or 60 cm/ },
   { item: 'Sound', note: 'Seated or standing', rate: 'by the day', details: /Speakers[\s\S]*100 guests[\s\S]*200 seated guests[\s\S]*Microphones[\s\S]*two wireless microphones/ },
-  { item: 'Lighting', note: 'Warm or coloured', rate: 'by the day', details: /In the hall[\s\S]*festoon lights[\s\S]*seating plan[\s\S]*On stage[\s\S]*stage width/ }
+  { item: 'Lighting', note: 'Warm or coloured', rate: 'by the day', details: /In the hall[\s\S]*festoon lights[\s\S]*seating plan[\s\S]*On stage[\s\S]*stage width/ },
+  { item: 'Power', note: 'Quiet generators', rate: '6 kW generator by the day', details: /What’s included[\s\S]*fuel[\s\S]*What needs power[\s\S]*wattage/ }
 ])('keeps the $item note in Hire and links to packages after the equipment details', async ({ item, note, rate, details }) => {
-  const state = createStarterState('kestrel-hire', 'Kestrel Event Hire', false, 'vantage');
-  const { module, dir } = await bundlePages(new Map(generateProject(state)), [
-    'src/routes/hire/+page.svelte', `src/routes/hire/${item.toLowerCase()}/+page.svelte`
-  ]);
-  try {
-    const [directory, entry] = module.pages.map((page) => module.render(page, { props: {} }).body.replace(/<!--.*?-->/g, ''));
-    expect(directory).toContain(note);
-    expect(entry).toMatch(/<\/nav>\s*<h1\b/);
-    expect(entry).not.toContain('intro__eyebrow');
-    expect(entry).toContain(rate);
-    expect(entry).toContain(`href="/quote/?enquiry=${item}"`);
-    expect(entry.match(/href="\/packages\/"/g)).toHaveLength(1);
-    expect(entry).toMatch(/href="\/packages\/"[^>]*>Compare packages/);
-    expect(entry.split('href="/packages/"')[0]).toMatch(details);
-    expect(entry).not.toContain('so-entry-nav');
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
+  for (const withImages of [false, true]) {
+    const state = createStarterState('kestrel-hire', 'Kestrel Event Hire', withImages, 'vantage');
+    const { module, dir } = await bundlePages(new Map(generateProject(state)), [
+      'src/routes/hire/+page.svelte', `src/routes/hire/${item.toLowerCase()}/+page.svelte`
+    ]);
+    try {
+      const [directory, entry] = module.pages.map((page) => module.render(page, { props: {} }).body.replace(/<!--.*?-->/g, ''));
+      expect(directory).toContain(note);
+      expect(entry).toMatch(/<\/nav>\s*<h1\b/);
+      expect(entry).not.toContain('intro__eyebrow');
+      expect(entry).toContain(rate);
+      expect(entry.match(/<h1\b/g)).toHaveLength(1);
+      expect(entry.includes('intro__figure')).toBe(withImages && item !== 'Power');
+      expect(entry).toContain(`href="/quote/?enquiry=${item}"`);
+      expect(entry.match(/href="\/packages\/"/g)).toHaveLength(1);
+      expect(entry).toMatch(/href="\/packages\/"[^>]*>Compare packages/);
+      expect(entry.split('href="/packages/"')[0]).toMatch(details);
+      expect(entry).not.toContain('so-entry-nav');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   }
 });

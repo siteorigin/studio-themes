@@ -44,11 +44,12 @@ const ITEMS = [
     body: ['A wash of colour lights the band while the rest of the room stays dark. Tell us the stage width and how many people will perform.']
   },
   {
-    id: 'en_power', slug: 'power', title: 'Power', note: 'Quiet generators', fact: '6 kW', price: 'Per day', image: '', alt: '',
+    id: 'en_power', slug: 'power', title: 'Power', note: 'Quiet generators', fact: '6 kW', price: '', image: '', alt: '',
     excerpt: 'For a field or a barn with no supply, with every cable run safely and taped down.',
-    comparison: 'Included', option: 'A quiet generator, fuel for the event and cable runs to the equipment.',
+    introduction: 'Hire a quiet 6 kW generator by the day for a field or barn without mains power.',
+    comparison: 'What’s included', option: 'We bring enough fuel for your event, run cables to your equipment and tape them down.',
     bodyTitle: 'What needs power?',
-    body: ['Send the power requirements for the stage, lights and catering so the crew can plan the supply together.']
+    body: ['Send us a list of your stage, lighting and catering equipment with the wattage of each item. We’ll check whether the generator can run it all.']
   }
 ];
 

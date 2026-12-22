@@ -118,9 +118,24 @@ const HIRE_LAYOUT = collectionLayout(
     const crop = b.place('intro.page', opening as never, {
       variant, overrides: { container: { phone: { rowGap: tok('space.lg') } } }
     });
-    const contain = { ref: pictureFit, eq: 'contain' } as const;
-    b.nodes[whole].when = contain;
-    b.nodes[crop].unless = contain;
+    const picture = opening.detail;
+    b.nodes[whole].when = picture;
+    b.nodes[whole].unless = { ref: pictureFit, ne: 'contain' };
+    b.nodes[crop].when = picture;
+    b.nodes[crop].unless = { ref: pictureFit, eq: 'contain' };
+    // With no photo, centre the two columns between the header rule and the top step.
+    const inset = 'clamp(3rem, 6vw, 6rem)';
+    const textOnly = b.place('intro.page', opening as never, {
+      variant,
+      overrides: { container: {
+        base: {
+          minHeight: 'clamp(18rem, 28vw, 27rem)', paddingBlockStart: inset,
+          paddingBlockEnd: `calc(${inset} + min(6vw, 6rem))`
+        },
+        phone: { minHeight: 'auto', paddingBlockStart: '2rem', paddingBlockEnd: 'calc(2rem + min(6vw, 6rem))' }
+      } }
+    });
+    b.nodes[textOnly].unless = picture;
     const rowSpace = 'clamp(1.5rem, 2.5vw, 3rem)';
     const detail = (id: string, label: 'field.comparison' | 'field.bodyTitle', value: 'field.option' | 'body') =>
       b.el(id, 'div', { name: 'Equipment detail', when: { $entry: value }, styles: {
@@ -143,13 +158,13 @@ const HIRE_LAYOUT = collectionLayout(
       })
     ]);
     const details = b.el('hire-details', 'div', { name: 'Equipment details', collapseEmpty: true,
-      styles: { paddingBlock: 'clamp(3rem, 6vw, 6rem)', paddingInline: tok('container.gutter') }
+      styles: { paddingBlock: inset, paddingInline: tok('container.gutter') }
     }, [
       b.el('hire-measure', 'div', { name: 'Content width', collapseEmpty: true,
         styles: { maxWidth: tok('container.content'), marginInline: 'auto' }
       }, [detail('hire-size', 'field.comparison', 'field.option'), detail('hire-description', 'field.bodyTitle', 'body'), compare])
     ]);
-    return [short, b.el('hire', 'article', { name: 'Equipment', when: lead }, [whole, crop, details])];
+    return [short, b.el('hire', 'article', { name: 'Equipment', when: lead }, [whole, crop, textOnly, details])];
   }
 );
 

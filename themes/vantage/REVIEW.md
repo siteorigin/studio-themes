@@ -666,3 +666,10 @@ button on phones.
 daily hire introduction with one Check a date button. The hall row asks
 for room dimensions and a seating plan. The stage row asks for the width
 and number of performers. Compare packages follows both rows.
+
+**R78. Power states the generator capacity and daily hire together.**
+Andrew approved equal space above the opening and below it to the top
+step. Without a photo, the Hire opening has a minimum height of 28vw
+between 18rem and 27rem. On phones the content sets the height and keeps
+2rem clear at each end. Fuel and cables come before the request for an
+equipment list and wattages.
