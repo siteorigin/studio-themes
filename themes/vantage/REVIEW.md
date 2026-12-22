@@ -599,3 +599,9 @@ rate with the interpreter request and the word rate with the email action.
 Each service supplies its own title, Rates summary, Rate, Rate unit, Rates link
 label and Rates link. Clearing Rate removes that service and its action from
 Rates. Review the introduction and questions if a service is withdrawn.
+
+**R68. Request an interpreter shows the chosen pair in the first phone screen.**
+Andrew approved the boxed fields and the colour change on the email link.
+Keep the dialect and time zone hints with their fields. The language pair stays
+editable. The date uses the browser calendar and starts at the visitor’s today.
+Connect the form service and replace the sample email before publishing.

@@ -280,3 +280,32 @@ it.for([
     rendered.dispose();
   }
 });
+
+it('shows the Common Tongue language field on a phone and changes only the enquiry email colour on hover', { timeout: 120_000 }, async (ctx) => {
+  if (!browser) return ctx.skip();
+  const project = starterProject('vantage', 'common-tongue');
+  project.cases = project.cases.filter((c) => c.name === 'request');
+  expect(project.cases).toHaveLength(1);
+  const rendered = await renderCases(project, { shell: true });
+  const page = await browser.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: 'reduce' });
+  try {
+    await page.setContent(rendered.html(0));
+    await page.evaluate(() => document.fonts.ready);
+    const pair = page.locator('main input[name="languages"]');
+    expect(await pair.evaluate((el) => el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(640);
+    expect(await page.locator('main input[name="date"]').getAttribute('type')).toBe('date');
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const email = page.locator('main a[href^="mailto:"]');
+    const resting = await email.evaluate((el) => getComputedStyle(el).color);
+    await email.hover();
+    const hovered = await email.evaluate(async (el) => {
+      await Promise.all(el.getAnimations().map((animation) => animation.finished));
+      return { colour: getComputedStyle(el).color, line: getComputedStyle(el).textDecorationLine };
+    });
+    expect(hovered.colour).not.toBe(resting);
+    expect(hovered.line).toBe('none');
+  } finally {
+    await page.close();
+    rendered.dispose();
+  }
+});

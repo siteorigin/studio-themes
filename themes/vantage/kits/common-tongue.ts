@@ -1,4 +1,5 @@
 /** A words-only firm. The opening illustrates direction without advertising a particular language pair. */
+import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
 import { choices, direct, faqs, field, footer, header, intro, muted, pageLink, para, visitorPages } from './shared';
@@ -223,28 +224,28 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
         ) }, muted)
       ]),
       kitPage({ key: 'contact', title: REQUEST, route: '/request/', inMenu: false, description: 'Ask about an interpreter for your languages, meeting place and date.' }, (b) => [
-        intro(b, { heading: 'Request an interpreter.', turn: '', lead: 'We’ll reply with availability and a quote for the time you need. Your meeting is only reserved once we confirm it in writing.' }),
+        intro(b, { heading: 'Request an interpreter.', turn: '', lead: 'We’ll check availability and send you a quote. Your booking is only final once we confirm it in writing.' }),
         b.place('contact.form', {
-          brief: [
-            { id: 'note-1', label: 'Languages', detail: 'Which languages will people use? Include the region or dialect.' },
-            { id: 'note-2', label: 'Time', detail: 'Start and finish in one time zone.' },
-            { id: 'note-3', label: 'Format', detail: 'Room address or video platform.' }
-          ],
           enquiryField: 'languages',
-          eyebrow: '', heading: 'Your meeting', lead: '', directHeading: 'Email your meeting details', direct: direct(EMAIL),
-          fieldStyle: 'underline', messageRows: 3,
+          eyebrow: '', heading: 'Interpreter enquiries', lead: '', direct: direct(EMAIL),
+          fieldStyle: 'boxed', messageRows: 3,
           fields: [
-            field('Language pair', 'languages', 'text', { groupHeading: 'Languages and time', required: true }),
+            field('Language pair', 'languages', 'text', { groupHeading: 'Languages and time', required: true, hint: 'Add a region or dialect if needed.' }),
             field('Meeting date', 'date', 'date', { required: true, minDate: 'today' }),
-            field('Start and finish', 'times', 'text', { required: true, hint: 'Include your time zone.' }),
-            field('Meeting format', 'format', 'choice', { groupHeading: 'In the room or online', required: true, options: choices('In person', 'By video') }),
-            field('Venue or video platform', 'place', 'text', { required: true }),
+            field('Start and end times', 'times', 'text', { required: true, hint: 'Include your time zone.' }),
+            field('Meeting format', 'format', 'choice', { groupHeading: 'Meeting details', required: true, options: choices('In person', 'By video') }),
+            field('Venue address or video platform', 'place', 'text', { required: true }),
             field('Meeting topic', 'message', 'textarea', { hint: 'Leave out private details.' }),
-            field('Your name', 'name', 'text', { groupHeading: 'Where to send the quote', required: true }),
+            field('Your name', 'name', 'text', { groupHeading: 'Your contact details', required: true }),
             field('Email', 'email', 'email', { required: true })
           ],
           submitLabel: 'Ask about availability', successMessage: '',
-          privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to prepare your quote.' }] }, { type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
+          privacyNotice: [{ type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
+        }, {
+          overrides: {
+            root: { phone: { paddingBlock: tok('space.xl') } },
+            heading: { base: { textStyle: tok('text.h3') } }
+          }
         })
       ]),
       ...visitorPages({ search: 'Search for a language or service by name. For prices, see Rates.', purpose: 'We use your enquiry to match the languages and date with an interpreter or translator and prepare a quote.', email: EMAIL })
