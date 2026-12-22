@@ -555,3 +555,9 @@ Each link starts a request with that pair filled in. With no pairs, the general 
 Keep the service’s Guide introduction separate from the short directory excerpt. Edit its Rate and
 Rate unit once for both the guide and Rates, preserving the single source in R26. A blank Rate
 removes its listing on Rates. Check the direction sentence whenever a pair changes.
+
+**R62. Common Tongue directory links.** Andrew approved a teal hover on both service
+headings and language pairs. The full row changes the pair name’s colour. The description
+stays still. Service links use a diagonal arrow. In Directory name, a spaced ↔ or → draws
+a two-way or one-way arrow. Keep the entry title and Short note in sync with that direction
+for screen readers. A blank Directory name still uses the title.

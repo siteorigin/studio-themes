@@ -506,6 +506,21 @@
 					}
 				},
 				{
+					"id": "written",
+					"title": "Italian to English",
+					"note": "Into English only",
+					"linkLabel": "Italian → English",
+					"scope": "Letters and reports",
+					"service": {
+						"type": "url",
+						"target": "https://example.com/document"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/italian"
+					}
+				},
+				{
 					"id": "meeting",
 					"kicker": "Meetings",
 					"title": "Interpreting",

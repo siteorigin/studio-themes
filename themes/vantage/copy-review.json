@@ -32,14 +32,14 @@
     }
   },
   "features.grid": {
-    "source": "c92ce1def6a5042de13b345f4eca2da8dc54ee1e5d737dff6bb829833ade35b4",
+    "source": "53d9ac42495698e104d3bf5128177d35e52d5ad317de10bc1abd1a669ad674c3",
     "reviewed": {
       "items.description": "The description is plain text, also used when a group has no specific summary. In a standard row it determines whether to show a body and isolates clock ranges for reading direction.",
       "items.duration": "The duration appears as text alongside the fee. Its presence selects the session layout and rules out a title-only shortcut.",
       "items.fee": "The fee is displayed as text in the terms. Its presence selects the session layout and rules out a title-only shortcut.",
       "items.fact": "The fact appears as text beside the name or as a session date. Presence affects the layout of the note and shortcuts.",
       "items.image": "SoImage displays the picture. Passing a row to the list, layout and link helpers does not use its picture to choose the destination.",
-      "items.linkLabel": "The label names the link. In a grouped directory it can supply a short display name. In other lists it moves the link from the title to a separate action. The stored link supplies the destination.",
+      "items.linkLabel": "The label names the link. In a grouped directory it supplies a short display name. A spaced direction arrow is drawn as an icon with the full entry name and note available to screen readers. In other lists it moves the link from the title to a separate action. The stored link supplies the destination.",
       "items.note": "The note describes the entry. A short directory name keeps the note available to screen readers. A service heading uses the note when it has no summary.",
       "items.title": "The title is plain text or the label of the stored link. Its length adjusts the layout. In a list of starting choices, the title takes the place of the route label when present. The route label still determines which entries appear.",
       "items.scope": "The summary is plain text under a service heading or an entry in that group. The service link determines membership.",

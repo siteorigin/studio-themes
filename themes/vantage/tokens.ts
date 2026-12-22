@@ -11,6 +11,7 @@ export const VANTAGE_TOKENS: TokenDef[] = [
   { id: 'color.muted', label: 'Secondary text', group: 'color', value: '#48493f' },
   { id: 'color.brand', label: 'Action', group: 'color', value: '#171912' },
   { id: 'color.brand-strong', label: 'Action on hover', group: 'color', value: '#37382d' },
+  { id: 'color.directory-hover', label: 'Service directory headings on hover', group: 'color', value: { token: 'color.brand-strong' } },
   { id: 'color.on-brand', label: 'Button text', group: 'color', value: '#fffef9' },
   { id: 'color.accent', label: 'Sign', group: 'color', value: '#ffda35' },
   { id: 'color.inverse', label: 'Deep ink', group: 'color', value: '#171912' },

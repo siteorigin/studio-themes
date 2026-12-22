@@ -145,9 +145,26 @@ it('groups Common Tongue pairs under their services and makes the whole row a li
     await heading.hover();
     expect(await heading.evaluate((link) => getComputedStyle(link).color)).not.toBe(resting);
     expect(await heading.evaluate((link) => getComputedStyle(link).textDecorationLine)).toBe('none');
+    const hover = await heading.evaluate((link) => getComputedStyle(link).color);
+    for (const row of await rows.all()) {
+      const name = row.locator('.features__pair-name');
+      const ink = await name.evaluate((el) => getComputedStyle(el).color);
+      await row.locator('.features__text').hover();
+      expect(await name.evaluate((el) => getComputedStyle(el).textDecorationLine)).toBe('none');
+      expect(await name.evaluate((el) => getComputedStyle(el).color)).toBe(hover);
+      expect(hover).not.toBe(ink);
+    }
+    expect(await groups.locator('h2 a svg[aria-hidden="true"]').count()).toBe(2);
+    expect(await rows.locator('.features__pair-name svg').evaluateAll((icons) =>
+      icons.map((icon) => icon.querySelectorAll('path').length))).toEqual([2, 2, 2, 1]);
+    expect(await rows.first().locator('a').ariaSnapshot()).toContain('English and French');
+    expect(await rows.last().locator('a').ariaSnapshot()).toContain('Italian to English');
     for (const width of [1280, 768, 360]) {
       await page.setViewportSize({ width, height: 1200 });
       const [first, second] = await groups.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
+      for (const link of await groups.locator('h2 a').all()) {
+        expect((await link.boundingBox())!.height, String(width)).toBeGreaterThanOrEqual(44);
+      }
       const buttons = await groups.locator('.features__request a').evaluateAll((links) => links.map((link) => link.getBoundingClientRect()));
       expect(buttons).toHaveLength(2);
       expect(buttons[0].width).toBe(buttons[1].width);

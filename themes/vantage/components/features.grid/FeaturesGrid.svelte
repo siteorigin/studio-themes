@@ -90,6 +90,19 @@
 	{/each}
 {/snippet}
 
+{#snippet pairName(label, title, marker)}
+	{@const pair = !so_editing && label?.match(/^(.+) ([↔→]) (.+)$/)}
+	{#if pair}
+		<span class="so-visually-hidden">{title || label}</span>
+		<span data-so-text={marker} aria-hidden="true">{pair[1]}<span class="so-visually-hidden"> {pair[2]} </span><svg class="features__direction" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2.6">
+			<path d="M3 12H29M21 4L29 12 21 20"/>
+			{#if pair[2] === '↔'}<path d="M11 4L3 12 11 20"/>{/if}
+		</svg>{pair[3]}</span>
+	{:else}
+		<span data-so-text={marker}>{label || title}</span>
+	{/if}
+{/snippet}
+
 {#snippet groupRows(group)}
 	{@const members = entries.filter((item) => group ? belongs(item, group) : !groups.some((choice) => belongs(item, choice)))}
 	{#if members.length}
@@ -99,7 +112,9 @@
 				{@const detail = group && has(item[field]) ? field : 'description'}
 				<li class={['features__pair', so_o?.card, so_oi?.[item.id]?.card]}>
 					{#snippet words()}
-						<strong class={['features__pair-name', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]} data-so-text={so_text?.(has(item.linkLabel) ? 'items.linkLabel' : 'items.title', item.id)}>{item.linkLabel || item.title}</strong>
+						<strong class={['features__pair-name', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>
+							{@render pairName(item.linkLabel, item.title, so_text?.(has(item.linkLabel) ? 'items.linkLabel' : 'items.title', item.id))}
+						</strong>
 						{#if has(item.note)}<span class:so-visually-hidden={has(item.linkLabel)}>{item.note}</span>{/if}
 						{#if has(item[detail])}<span class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]} data-so-text={so_text?.('items.' + detail, item.id)}>{item[detail]}</span>{/if}
 					{/snippet}
@@ -146,7 +161,9 @@
 						<p class="features__kicker so-visually-hidden">{group.kicker}</p>
 						<svelte:element this={itemHeading} class={['features__service', so_o?.cardTitle, so_oi?.[group.id]?.cardTitle]}>
 							{#if has(group.link) && !so_editing}
-								<SoLink link={group.link} appearance="plain" class="features__choice">{group.linkLabel || group.title || group.kicker}</SoLink>
+								<SoLink link={group.link} appearance="plain" class="features__choice">
+									{group.linkLabel || group.title || group.kicker}<svg class="features__service-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20 20 4M5 4H20V19"/></svg>
+								</SoLink>
 							{:else}
 								<span data-so-text={so_text?.('items.title', group.id)}>{group.title || group.kicker}</span>
 							{/if}
@@ -466,14 +483,23 @@
 	}
 	.features__request p { margin: 0; max-width: 40ch; line-height: 1.5; text-wrap: balance; }
 	:global(.features__request-button) { min-height: 52px; width: min(100%, 17rem); justify-content: space-between; gap: 1em; }
-	.features__group:only-of-type, :where(.features__groups) > .features__members { grid-column: 1 / -1; }
+	.features__group:where(:only-of-type), :where(.features__groups) > .features__members { grid-column: 1 / -1; }
+	/* Scale both heading ranges with the host’s body type. At 17px they span 28–52px and 20–30px. */
 	.features__service {
 		margin: 0;
-		font: var(--so-text-h2-weight) clamp(1.75rem, 3.7cqw, 3.25rem)/1.15 var(--so-font-display);
+		font: var(--so-text-h2-weight) clamp(28em / 17, 3.7cqw, 52em / 17)/1.15 var(--so-font-display);
 		letter-spacing: var(--so-text-display-tracking);
 	}
 	:global(.features__choice), :global(.features__pair-link) { --so-plain-link-line: none; color: inherit; text-decoration: none; }
-	:global(.features__choice)::after { content: '↗' / ''; margin-inline-start: .22em; font: 460 .76em var(--so-font-body); }
+	/* Extend the tap area equally into the space above and below a single line. */
+	:global(.features__choice) {
+		display: inline-block;
+		max-width: 100%;
+		min-height: 44px; align-content: center;
+		margin-block: min(0px, .575em - 22px);
+	}
+	.features__service-arrow { display: inline-block; width: .66em; height: .66em; margin-inline-start: .23em; vertical-align: .04em; }
+	.features__direction { display: inline-block; width: 1.12em; height: .84em; vertical-align: -.065em; margin-inline: .31em; }
 	.features__summary { margin: var(--so-space-xs) 0 0; }
 	.features__members { margin: 0; padding: 0; list-style: none; }
 	:where(.features__group) .features__members { margin-block-start: var(--so-space-xl); }
@@ -484,9 +510,8 @@
 		padding-block: var(--so-space-md);
 	}
 	.features__pair-name {
-		font: var(--so-text-h3-weight) clamp(1.25rem, 2.2cqw, 1.875rem)/1.24 var(--so-font-display);
+		font: var(--so-text-h3-weight) clamp(20em / 17, 2.2cqw, 30em / 17)/1.24 var(--so-font-display);
 		letter-spacing: var(--so-text-h3-tracking);
-		word-spacing: .08em;
 	}
 	@container (max-width: 43rem) {
 		:where(.features--index) .features__groups { grid-template-columns: minmax(0, 1fr); }
@@ -494,11 +519,9 @@
 		:where(.features__group) .features__members { margin-block-start: var(--so-space-md); }
 	}
 	@media (hover: hover) {
-		:global(.features__title-link:where(a:hover)), :global(.features__choice:where(a:hover)) { color: var(--so-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
-		:global(.features__pair-link:hover) .features__pair-name {
-			text-decoration: underline;
-			text-decoration-thickness: 2px;
-			text-underline-offset: .2em;
+		:global(.features__title-link:where(a:hover)) { color: var(--so-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
+		:global(.features__choice:where(a:hover)), :where(:global(.features__pair-link:hover)) .features__pair-name {
+			color: var(--so-surface-ink-hover, var(--so-color-directory-hover, var(--so-color-brand-strong)));
 		}
 	}
 

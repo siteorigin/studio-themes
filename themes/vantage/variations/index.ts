@@ -27,7 +27,7 @@ export const VANTAGE_VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'copybook', name: 'Copybook', tags: ['mint', 'green', 'services'],
     description: 'Mint and green-black for a practice that works in words.',
-    tokens: palette('#97e4c7', '#072f29', '#185448', '#fffef9', '#edf5ef', '#36584e', '#bed1c9')
+    tokens: { ...palette('#97e4c7', '#072f29', '#185448', '#fffef9', '#edf5ef', '#36584e', '#bed1c9'), 'color.directory-hover': '#00725c' }
   }),
   styleVariation({
     id: 'after-hours', name: 'After Hours', tags: ['dark', 'night', 'events', 'lilac'],
