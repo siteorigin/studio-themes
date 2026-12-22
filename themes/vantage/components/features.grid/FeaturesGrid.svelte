@@ -131,7 +131,7 @@
 {/snippet}
 
 <section
-	class={['features', 'so-section', shortcuts && 'features--shortcuts', labelled && 'features--labelled', labelled && showMore && 'features--with-more', showRates && 'features--rates', directory && 'features--directory', routeView === 'index' && 'features--index', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--shape-${imageShape}`, `features--visual-${visual}`, so_o?.root, className]}
+	class={['features', 'so-section', shortcuts && 'features--shortcuts', labelled && 'features--labelled', directory && showMore && 'features--with-more', showRates && 'features--rates', directory && 'features--directory', routeView === 'index' && 'features--index', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--shape-${imageShape}`, `features--visual-${visual}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	hidden={!so_editing && !hasRows && (!hasIntro || !!profile || routeView === 'starts')}
 >
@@ -337,8 +337,8 @@
 	:where(.features--directory:not(.features--with-more)) .features__card:where(:last-child) { padding-block-end: 0; }
 
 	/* The final action applies to the whole directory. Close the last row before it. */
-	:where(.features--with-more) .features__heading { font-size: clamp(1.412em, 2.5cqw, 2.59em); }
-	:where(.features--with-more) .features__intro { margin-block-end: var(--so-space-lg); }
+	:where(.features--labelled.features--with-more) .features__heading { font-size: clamp(1.412em, 2.5cqw, 2.59em); }
+	:where(.features--labelled.features--with-more) .features__intro { margin-block-end: var(--so-space-lg); }
 	:where(.features--with-more) .features__grid { border-block-end: 1px solid var(--features-rule); }
 	:where(.features--with-more) :global(.features__more) { margin-block-start: var(--so-space-md); font-size: var(--so-text-lead-size); }
 	/* Extend the 44px target into the surrounding space without pushing the note down. */
@@ -381,7 +381,7 @@
 		/* A lone label has no second column. Eleven fixed gutters would push it into the first date. */
 		:where(.features--labelled) .features__intro-split { display: block; }
 		:where(.features--labelled) .features__heading { padding-block-start: 0.3em; }
-		:where(.features--with-more) .features__heading { padding-block-start: 0.15em; }
+		:where(.features--labelled.features--with-more) .features__heading { padding-block-start: 0.15em; }
 	}
 	@media (max-width: 767.98px) {
 		:where(.features--directory) .features__card { display: flex; flex-direction: column; align-items: stretch; }

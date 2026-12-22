@@ -1,6 +1,7 @@
 /** The stage sets the scene. On Hire the mixing desk brings the work closer. */
 import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
+import type { ContentBuilder } from '@catalogue/content-dsl';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { bullets, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages, direct } from './shared';
 import { connectList, offerCollection, SERVICE_ROW } from './offers';
@@ -86,8 +87,14 @@ const PACKAGES = [
             { id: 'k3', name: 'Outdoor stage', pricePrefix: 'from', price: '$2,400', period: 'a day', priceNote: '', description: 'A stage in a field for a fair or a festival.', badge: '', features: bullets('A 6 by 4 m covered stage', 'Sound and lighting', 'Power and a crew of three'), actionLabel: 'Check a date', actionLink: pageLink('quote') }
 ];
 
-// The directory, numbered steps and closing invitation share a vertical inset on Home.
-const HOME_INSET = 'clamp(3rem, 6vw, 6rem)';
+const SECTION_INSET = 'clamp(3rem, 6vw, 6rem)';
+
+function hireDirectory(b: ContentBuilder, heading: string) {
+  return connectList(b, b.place('features.grid', {
+    eyebrow: '', heading, headingLevel: 'h2', lead: '', items: HIRE, visual: 'none',
+    moreLabel: 'Compare packages', moreLink: pageLink('packages')
+  }, { overrides: { root: { base: { paddingBlock: SECTION_INSET } } } }), 'hire', SERVICE_ROW, { empty: EMPTY });
+}
 
 export const KESTREL_KIT: SiteKit = siteKit(
   {
@@ -118,10 +125,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
             figure: { phone: { marginBlockStart: tok('space.lg') } }
           }
         }),
-        connectList(b, b.place('features.grid', {
-          eyebrow: '', heading: 'Hire', headingLevel: 'h2', lead: '', items: HIRE, visual: 'none',
-          moreLabel: 'Compare packages', moreLink: pageLink('packages')
-        }, { overrides: { root: { base: { paddingBlock: HOME_INSET } } } }), 'hire', SERVICE_ROW, { empty: EMPTY }),
+        hireDirectory(b, 'Hire'),
         b.place('content.steps', {
           eyebrow: '',
           heading: 'How it works',
@@ -138,7 +142,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
         }, {
           ...muted,
           overrides: {
-            root: { base: { paddingBlock: HOME_INSET } },
+            root: { base: { paddingBlock: SECTION_INSET } },
             introSide: { base: { marginBlockEnd: 'clamp(1.5rem, 2.5vw, 2.5rem)' } },
             stepText: { base: { marginBlockStart: tok('space.xs') } },
             marker: { phone: { marginBlockEnd: tok('space.sm') } }
@@ -156,7 +160,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
         }, {
           overrides: {
             panel: {
-              base: { paddingBlockStart: HOME_INSET, paddingBlockEnd: 'clamp(2.5rem, 4vw, 4rem)' },
+              base: { paddingBlockStart: SECTION_INSET, paddingBlockEnd: 'clamp(2.5rem, 4vw, 4rem)' },
               phone: { rowGap: tok('space.md') }
             },
             actions: { base: { marginBlockStart: tok('space.xs') } }
@@ -164,8 +168,20 @@ export const KESTREL_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'hire', title: 'Hire', route: '/hire/', description: 'Plan your venue, audience and setup with our crew.' }, (b) => [
-        intro(b, { eyebrow: 'Hire', detail: sampleImage('kestrel-faders'), heading: 'What we hire,', turn: 'and the crew to run it.', lead: 'How many guests, seated or standing? Give us the room size and we’ll suggest a setup and check the date.', actionLabel: 'Check a date', actionLink: pageLink('quote'), otherLabel: 'Compare packages and delivery', otherLink: pageLink('packages') }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: HIRE, visual: 'none' }), 'hire', SERVICE_ROW, { empty: EMPTY }),
+        b.place('intro.page', {
+          eyebrow: '', detail: sampleImage('kestrel-faders'),
+          heading: 'Equipment hire', turn: 'with a crew',
+          lead: 'Tell us about your venue, how many guests you expect and whether they’ll sit or stand. We’ll suggest a setup and check your date.',
+          actionLabel: 'Check a date', actionLink: pageLink('quote'),
+          otherLabel: '', otherLink: NONE
+        }, {
+          variant: { tone: 'muted', layout: 'split' },
+          overrides: {
+            content: { base: { rowGap: 'clamp(1rem, 1.3vw, 1.25rem)' }, phone: { marginBlockEnd: tok('space.lg') } },
+            description: { base: { rowGap: 'clamp(1.5rem, 1.9vw, 2rem)' } }
+          }
+        }),
+        hireDirectory(b, ''),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before you book',
@@ -178,7 +194,14 @@ export const KESTREL_KIT: SiteKit = siteKit(
             ['Do you need power at the venue?', 'For a hall, a normal socket is enough for sound and lighting. For a field we bring a quiet generator.']
             )
           ]
-        }, muted)
+        }, {
+          ...muted,
+          overrides: {
+            // The top step of the footer extends 6vw into this section.
+            root: { base: { paddingBlockStart: SECTION_INSET, paddingBlockEnd: `calc(${SECTION_INSET} + 6vw)` } },
+            intro: { phone: { marginBlockEnd: tok('space.lg') } }
+          }
+        })
       ]),
       kitPage({ key: 'packages', title: 'Packages', route: '/packages/', description: 'Hire packages by occasion, with what each includes and where its price holds.' }, (b) => [
         intro(b, { heading: 'Packages.', turn: 'Crew included.', lead: 'Choose a starting point. We’ll quote for your date, venue and guest count.' }),

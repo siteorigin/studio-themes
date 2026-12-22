@@ -641,3 +641,9 @@ from the individual hire items. The service notes stay close to the names
 on narrow screens while the links keep their 44 px targets. How it works
 uses the muted background and the same section spacing as Hire. The last
 invitation repeats the two working days promised on Check a date.
+
+**R74. Kestrel Hire puts Compare packages after the equipment list.**
+Andrew approved “Equipment hire with a crew” and a single Check a date
+button in the opening. The FAQ keeps the same space above its questions
+and below the last rule, measured to the highest step of the footer.
+On phones, keep Before you book close to the questions.

@@ -380,3 +380,36 @@ it('separates Kestrel’s package comparison from Power and keeps the hire notes
     rendered.dispose();
   }
 });
+
+it('keeps the last Hire accordion clear of the stepped footer when closed or expanded', { timeout: 120_000 }, async (ctx) => {
+  if (!browser) return ctx.skip();
+  const project = starterProject('vantage', 'kestrel-hire');
+  project.cases = project.cases.filter((c) => c.route === '/hire/');
+  const rendered = await renderCases(project, { shell: true });
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  try {
+    await page.setContent(rendered.html(0));
+    for (const width of [1512, 768, 360]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const open of [false, true]) {
+        const gaps = await page.evaluate((expanded) => {
+          const last = document.querySelector<HTMLDetailsElement>('.faq details:last-child')!;
+          last.open = expanded;
+          const footer = document.querySelector('footer')!;
+          const stepHeight = parseFloat(getComputedStyle(footer, '::before').height);
+          const top = document.querySelector('.faq__inner')!.getBoundingClientRect().top;
+          return {
+            above: top - document.querySelector('.faq')!.getBoundingClientRect().top,
+            below: footer.getBoundingClientRect().top - stepHeight - last.getBoundingClientRect().bottom
+          };
+        }, open);
+        expect(gaps.below, `${width}px, expanded ${open}`).toBeGreaterThanOrEqual(gaps.above - 1);
+      }
+    }
+    expect(await page.locator('.features__more').getAttribute('href')).toBe('/packages/');
+    expect(await page.locator('.intro a').allTextContents()).toHaveLength(1);
+  } finally {
+    await page.close();
+    rendered.dispose();
+  }
+});
