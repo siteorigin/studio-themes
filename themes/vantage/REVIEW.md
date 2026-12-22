@@ -673,3 +673,9 @@ step. Without a photo, the Hire opening has a minimum height of 28vw
 between 18rem and 27rem. On phones the content sets the height and keeps
 2rem clear at each end. Fuel and cables come before the request for an
 equipment list and wattages.
+
+**R79. Hire packages puts the crew in the introduction.** Andrew approved
+the same text-only opening as Power. Give the delivery limit and the
+distance where charges start once above the rows. Keep the daily rates
+with their packages and carry the package name through Check a date.
+Allow for the last row’s padding when spacing it above the footer steps.

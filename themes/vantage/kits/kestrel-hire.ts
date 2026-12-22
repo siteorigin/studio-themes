@@ -4,7 +4,7 @@ import type { SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { bullets, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages, direct } from './shared';
-import { connectList, offerCollection, SERVICE_FIELDS, SERVICE_ROW } from './offers';
+import { connectList, HIRE_INSET, HIRE_TEXT_INTRO, offerCollection, SERVICE_FIELDS, SERVICE_ROW } from './offers';
 
 const EMAIL = 'bookings@kestrelhire.example';
 const PHONE = { label: '+1 555 0177', link: { type: 'tel', target: '+15550177' } };
@@ -91,21 +91,19 @@ HIRE_ITEMS.settings.fields = {
  * Where the package prices hold. The packages, their prices and these terms are on the Packages page alone; Home and
  * the hire pages send people there rather than repeat them (app review A1-02).
  */
-const PRICES_APPLY = 'Delivery from Harrowfield is included up to 30 miles. Ask for a price beyond that, up to 60 miles.';
+const PRICES_APPLY = 'We deliver up to 60 miles from Harrowfield. Delivery costs extra beyond 30 miles.';
 
 const PACKAGES = [
-            { id: 'k1', name: 'Hall party', pricePrefix: 'from', price: '$650', period: 'a day', priceNote: '', description: 'For a birthday or a club night in a hall.', badge: '', features: bullets('Two speakers and a desk', 'Festoon lights', 'Set up and collected'), actionLabel: 'Check a date', actionLink: pageLink('quote') },
+            { id: 'k1', name: 'Hall party', pricePrefix: 'from', price: '$650', period: 'a day', priceNote: '', description: 'For a birthday or a club night in a hall.', badge: '', features: bullets('Two speakers and a mixing desk', 'Festoon lights', 'Setup and collection'), actionLabel: 'Check a date', actionLink: pageLink('quote') },
             { id: 'k2', name: 'Wedding reception', pricePrefix: 'from', price: '$1,200', period: 'a day', priceNote: '', description: 'Speeches, a first dance and a band or DJ.', badge: '', features: bullets('Sound for speeches and a band', 'Warm lighting for the room', 'An engineer all evening'), actionLabel: 'Check a date', actionLink: pageLink('quote') },
-            { id: 'k3', name: 'Outdoor stage', pricePrefix: 'from', price: '$2,400', period: 'a day', priceNote: '', description: 'A stage in a field for a fair or a festival.', badge: '', features: bullets('A 6 by 4 m covered stage', 'Sound and lighting', 'Power and a crew of three'), actionLabel: 'Check a date', actionLink: pageLink('quote') }
+            { id: 'k3', name: 'Outdoor stage', pricePrefix: 'from', price: '$2,400', period: 'a day', priceNote: '', description: 'A stage in a field for a fair or a festival.', badge: '', features: bullets('A covered stage, 6 m by 4 m', 'Sound and lighting', 'Power and a crew of three'), actionLabel: 'Check a date', actionLink: pageLink('quote') }
 ];
-
-const SECTION_INSET = 'clamp(3rem, 6vw, 6rem)';
 
 function hireDirectory(b: ContentBuilder, heading: string) {
   return connectList(b, b.place('features.grid', {
     eyebrow: '', heading, headingLevel: 'h2', lead: '', items: HIRE, visual: 'none',
     moreLabel: 'Compare packages', moreLink: pageLink('packages')
-  }, { overrides: { root: { base: { paddingBlock: SECTION_INSET } } } }), 'hire', SERVICE_ROW, { empty: EMPTY });
+  }, { overrides: { root: { base: { paddingBlock: HIRE_INSET } } } }), 'hire', SERVICE_ROW, { empty: EMPTY });
 }
 
 export const KESTREL_KIT: SiteKit = siteKit(
@@ -154,7 +152,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
         }, {
           ...muted,
           overrides: {
-            root: { base: { paddingBlock: SECTION_INSET } },
+            root: { base: { paddingBlock: HIRE_INSET } },
             introSide: { base: { marginBlockEnd: 'clamp(1.5rem, 2.5vw, 2.5rem)' } },
             stepText: { base: { marginBlockStart: tok('space.xs') } },
             marker: { phone: { marginBlockEnd: tok('space.sm') } }
@@ -172,7 +170,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
         }, {
           overrides: {
             panel: {
-              base: { paddingBlockStart: SECTION_INSET, paddingBlockEnd: 'clamp(2.5rem, 4vw, 4rem)' },
+              base: { paddingBlockStart: HIRE_INSET, paddingBlockEnd: 'clamp(2.5rem, 4vw, 4rem)' },
               phone: { rowGap: tok('space.md') }
             },
             actions: { base: { marginBlockStart: tok('space.xs') } }
@@ -210,14 +208,23 @@ export const KESTREL_KIT: SiteKit = siteKit(
           ...muted,
           overrides: {
             // The top step of the footer extends 6vw into this section.
-            root: { base: { paddingBlockStart: SECTION_INSET, paddingBlockEnd: `calc(${SECTION_INSET} + 6vw)` } },
+            root: { base: { paddingBlockStart: HIRE_INSET, paddingBlockEnd: `calc(${HIRE_INSET} + 6vw)` } },
             intro: { phone: { marginBlockEnd: tok('space.lg') } }
           }
         })
       ]),
       kitPage({ key: 'packages', title: 'Packages', route: '/packages/', description: 'Hire packages by occasion, with what each includes and where its price holds.' }, (b) => [
-        intro(b, { heading: 'Packages.', turn: 'Crew included.', lead: 'Choose a starting point. We’ll quote for your date, venue and guest count.' }),
-        b.place('pricing.plans', { eyebrow: '', heading: '', lead: PRICES_APPLY, priceColumn: true, carryTitle: true, plans: PACKAGES })
+        b.place('intro.page', {
+          eyebrow: '', heading: 'Hire packages', turn: '',
+          lead: 'Every package includes a crew. Tell us your date, venue and guest count for a quote.'
+        }, { variant: { tone: 'muted', layout: 'split' }, overrides: HIRE_TEXT_INTRO }),
+        b.place('pricing.plans', { eyebrow: '', heading: '', lead: PRICES_APPLY, priceColumn: true, carryTitle: true, plans: PACKAGES }, {
+          overrides: {
+            // The last row already includes one extra-large space below its contents.
+            root: { base: { paddingBlockStart: HIRE_INSET, paddingBlockEnd: `calc(${HIRE_INSET} - var(--so-space-xl))` } },
+            lead: { base: { customCss: 'text-wrap: balance' } }
+          }
+        })
       ]),
       kitPage({ key: 'quote', title: 'Check a date', route: '/quote/', inMenu: false, description: 'Ask whether a date is free and what it costs.' }, (b) => [
         intro(b, { heading: 'Check a date.', turn: '', lead: 'Start with the date, venue and guest count. Within two working days we’ll confirm availability and give you a price.' }),

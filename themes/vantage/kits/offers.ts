@@ -13,6 +13,18 @@ import type { KitCollection } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { LinkValue, ListConnection } from '@shared/types';
 
+export const HIRE_INSET = 'clamp(3rem, 6vw, 6rem)';
+// Centre a text-only hire opening between the header rule and the top step.
+export const HIRE_TEXT_INTRO = {
+  container: {
+    base: {
+      minHeight: 'clamp(18rem, 28vw, 27rem)', paddingBlockStart: HIRE_INSET,
+      paddingBlockEnd: `calc(${HIRE_INSET} + min(6vw, 6rem))`
+    },
+    phone: { minHeight: 'auto', paddingBlockStart: '2rem', paddingBlockEnd: 'calc(2rem + min(6vw, 6rem))' }
+  }
+};
+
 const NO_LINK: LinkValue = { type: 'none', target: '' };
 const text = (label: string, description: string) => ({ type: 'string', label, default: '', description });
 const next = {

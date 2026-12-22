@@ -7,7 +7,7 @@
 import type { CollectionLayout } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
-import { connectList, TIMETABLE_ROW } from '../kits/offers';
+import { connectList, HIRE_INSET, HIRE_TEXT_INTRO, TIMETABLE_ROW } from '../kits/offers';
 import { archiveLoop, ARTICLE_WIDTH, neighbours, TAP_TARGET } from './parts';
 
 const column = (b: ContentBuilder, children: string[], width: string | ReturnType<typeof tok> = tok('container.reading')) =>
@@ -123,18 +123,7 @@ const HIRE_LAYOUT = collectionLayout(
     b.nodes[whole].unless = { ref: pictureFit, ne: 'contain' };
     b.nodes[crop].when = picture;
     b.nodes[crop].unless = { ref: pictureFit, eq: 'contain' };
-    // With no photo, centre the two columns between the header rule and the top step.
-    const inset = 'clamp(3rem, 6vw, 6rem)';
-    const textOnly = b.place('intro.page', opening as never, {
-      variant,
-      overrides: { container: {
-        base: {
-          minHeight: 'clamp(18rem, 28vw, 27rem)', paddingBlockStart: inset,
-          paddingBlockEnd: `calc(${inset} + min(6vw, 6rem))`
-        },
-        phone: { minHeight: 'auto', paddingBlockStart: '2rem', paddingBlockEnd: 'calc(2rem + min(6vw, 6rem))' }
-      } }
-    });
+    const textOnly = b.place('intro.page', opening as never, { variant, overrides: HIRE_TEXT_INTRO });
     b.nodes[textOnly].unless = picture;
     const rowSpace = 'clamp(1.5rem, 2.5vw, 3rem)';
     const detail = (id: string, label: 'field.comparison' | 'field.bodyTitle', value: 'field.option' | 'body') =>
@@ -158,7 +147,7 @@ const HIRE_LAYOUT = collectionLayout(
       })
     ]);
     const details = b.el('hire-details', 'div', { name: 'Equipment details', collapseEmpty: true,
-      styles: { paddingBlock: inset, paddingInline: tok('container.gutter') }
+      styles: { paddingBlock: HIRE_INSET, paddingInline: tok('container.gutter') }
     }, [
       b.el('hire-measure', 'div', { name: 'Content width', collapseEmpty: true,
         styles: { maxWidth: tok('container.content'), marginInline: 'auto' }

@@ -375,3 +375,27 @@ it.each([
     }
   }
 });
+
+it('shows delivery limits once and carries each Kestrel package into Check a date', async () => {
+  const state = createStarterState('kestrel-hire', 'Kestrel Event Hire', false, 'vantage');
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), ['src/routes/packages/+page.svelte']);
+  try {
+    const html = module.render(module.pages[0], { props: {} }).body.replace(/<!--.*?-->/g, '');
+    expect(html).toMatch(/<h1\b[^>]*>[^]*?Hire packages[^]*?<\/h1>/);
+    expect(html).toContain('Every package includes a crew.');
+    expect(html.match(/60 miles/g)).toHaveLength(1);
+    expect(html.match(/30 miles/g)).toHaveLength(1);
+    const rows = html.split(/<li class="pricing__plan\b/);
+    expect(rows[0]).toContain('Delivery costs extra beyond 30 miles.');
+    expect(rows).toHaveLength(4);
+    for (const [i, name] of ['Hall party', 'Wedding reception', 'Outdoor stage'].entries()) {
+      const row = rows[i + 1];
+      expect(row).toContain(name);
+      expect(row).toContain(['$650', '$1,200', '$2,400'][i]);
+      expect(row).toContain('a day');
+      expect(row).toContain(`href="/quote/?enquiry=${encodeURIComponent(name)}"`);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
