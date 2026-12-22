@@ -88,12 +88,17 @@ const OFFERS = [
     body: [para('Tell us how many people will speak and which varieties of Spanish they use. For video calls, include the start time and time zone.')]
   },
   {
-    id: 'en_italian', comparison: 'Captions', option: 'Send the character limit for each line, including spaces. Tell us where each caption will appear.', bodyTitle: 'Reports', slug: 'italian-to-english', title: 'Italian to English', note: 'Into English only',
+    id: 'en_italian', slug: 'italian-to-english', title: 'Italian to English', note: '',
     excerpt: 'Translation of captions, letters and reports.',
     choiceIntro: 'We also translate from',
     shortName: 'Italian → English', service: translation, scope: 'Captions, letters and reports',
-    turn: 'Written English.',
-    body: ['Count the Italian words in the main text. List any tables, figure labels and footnotes you want in English so we can include them in the quote.'],
+    guide: {
+      guideLead: 'We translate letters, reports and captions. You’ll get an editable file so you can check how the English fits your layout.'
+    },
+    body: [
+      para('Send us the Italian word count and your deadline. Count the words in tables, figure labels and footnotes if you want those translated too.'),
+      para('For captions, tell us where they’ll appear and how many characters fit on each line, including spaces.')
+    ],
     written: true
   }
 ];
@@ -106,14 +111,14 @@ const directoryFields = (o: typeof OFFERS[number]) => ({
 
 const SERVICES = offerCollection({
   key: 'languages', name: 'Languages and services', singularName: 'Service', route: '/languages/', kind: 'service',
-  description: 'For each language pair choose the services it belongs to. Give the direction in Short note and describe the work in Excerpt.',
+  description: 'For each language pair choose the services it belongs to. Use Short note if the title leaves the direction unclear. Describe the work in Excerpt.',
   entries: OFFERS.map((o) => ({
     entryId: o.id, slug: o.slug, title: o.title, draft: false, excerpt: o.excerpt, body: o.body,
     values: {
       ...directoryFields(o), ...o.guide, choiceIntro: o.choiceIntro ?? '',
       rate: o.rate ?? '', unit: o.unit ?? '', rateSummary: o.rateSummary ?? '', rateLabel: o.rateLabel ?? '',
       rateLink: o.rateLabel ? pageLink('contact') : NONE,
-      bodyTitle: o.bodyTitle ?? '', comparison: o.comparison ?? '', option: o.option ?? '', route: o.route ?? '', note: o.note, price: o.turn ?? '', carry: !o.written,
+      bodyTitle: o.bodyTitle ?? '', option: o.option ?? '', route: o.route ?? '', note: o.note, carry: !o.written,
       next: o.guide && !o.route ? NONE : pageLink(o.written ? 'rates' : 'contact'),
       nextLabel: o.guide && !o.route ? '' : o.written ? WRITTEN : REQUEST
     }

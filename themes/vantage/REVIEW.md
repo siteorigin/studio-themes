@@ -588,3 +588,8 @@ details on the left and the hourly rate with the request button on the right.
 On phones the price and button follow the details. Choose Interpreting as the
 service page and leave the second service blank. The request opens with English
 and Spanish filled in.
+
+**R66. Italian to English names the direction once.** Andrew approved the word
+count and caption guidance beside the translation rate and quote button. The
+title already tells readers which way we translate, so Short note is empty.
+The directory uses the same title for screen readers. The button leads to Rates.
