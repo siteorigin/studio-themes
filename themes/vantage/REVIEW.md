@@ -610,3 +610,9 @@ Connect the form service and replace the sample email before publishing.
 about interpreter requests, documents sent for translation and access to
 client information. Replace all three sections and the sample email address
 before publishing. Foldwell keeps its own print examples in the same layout.
+
+**R70. Common Tongue leaves more room around service details.** Andrew approved
+the wider spacing on Interpreting. The two services and three language pairs
+use the theme’s section padding below the introduction and above the footer.
+The tighter gaps between rows keep each guide together. Rates keeps its own
+spacing around the two offers.

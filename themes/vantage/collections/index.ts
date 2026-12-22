@@ -106,13 +106,14 @@ const LANGUAGE_LAYOUT = collectionLayout(
       eyebrow: '', heading: { $entry: 'title' }, headingLevel: 'h1', lead: guide, terms: { $entry: 'field.note' },
       showBreadcrumbs: true, showRule: false, actionLabel: { $entry: 'field.nextLabel' }, actionLink: { $entry: 'field.next' }
     }, { variant: { tone: 'muted', layout: 'split' } });
+    const guideSpacing = { overrides: { root: { base: { paddingBlock: tok('space.section') } } } };
     const details = b.place('content.service-guide', {
       optionsHeading: 'Languages', prompt: { $entry: 'field.prompt' }, note: { $entry: 'field.direction' },
       relatedSlug: { $entry: 'slug' }, linkChoices: { $entry: 'field.linkChoices' }, enquiryLink: { $entry: 'field.next' },
       heading: { $entry: 'field.bodyTitle' }, body: { $entry: 'body' },
       rateHeading: { $entry: 'field.rateHeading' }, rate: { $entry: 'field.rate' }, unit: { $entry: 'field.unit' },
       terms: { $entry: 'field.rateDetails' }, returnLabel: 'All languages and services', returnLink: pageLink('languages')
-    });
+    }, guideSpacing);
     Object.assign(b.nodes[details], { listSources: { items: {
       query: { collectionId: '$current', excludeCurrent: true, sort: [{ field: 'entryOrder', direction: 'asc' }] },
       fields: { title: 'title', link: 'entryLink', intro: 'field.choiceIntro', service: 'field.service', secondService: 'field.secondService' }
@@ -125,7 +126,7 @@ const LANGUAGE_LAYOUT = collectionLayout(
       servicePage: { $entry: 'field.service' }, serviceDetails: { $entry: 'body' },
       secondPage: { $entry: 'field.secondService' }, secondDetails: { $entry: 'field.option' },
       returnLabel: 'All languages and services', returnLink: pageLink('languages')
-    });
+    }, guideSpacing);
     b.nodes[pair].unless = isService;
     connectList(b, pair, '$current', {
       title: 'title', page: 'entryLink', summary: 'excerpt', rate: 'field.rate', unit: 'field.unit',

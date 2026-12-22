@@ -1,5 +1,6 @@
 import { rmSync } from 'node:fs';
 import { afterAll, beforeAll, expect, it } from 'vitest';
+import { tok } from '@catalogue/dsl';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { createStarterState } from '@catalogue/starters';
 import { applyOperations } from '@pipeline/apply';
@@ -165,6 +166,16 @@ it('retains both Common Tongue enquiry buttons when the directory is empty', asy
     expect(html).toContain('href="/rates/"');
   } finally {
     rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('gives service and language pair entries section padding without changing the spacing between rows', () => {
+  const layout = VANTAGE_PACK.collectionLayouts?.find((item) => item.id === 'language-service');
+  const guides = Object.values(layout?.tree.nodes ?? {}).filter((node) =>
+    'componentId' in node && node.componentId === 'content.service-guide');
+  expect(guides).toHaveLength(2);
+  for (const guide of guides) {
+    expect(guide).toMatchObject({ overrides: { root: { base: { paddingBlock: tok('space.section') } } } });
   }
 });
 
