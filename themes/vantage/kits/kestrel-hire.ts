@@ -28,12 +28,12 @@ const ITEMS = [
     body: ['We set the decks 40 or 60 cm above the ground, level the stage and fit a black skirt around the edge.']
   },
   {
-    id: 'en_sound', slug: 'sound', title: 'Sound', note: 'Seated or standing', fact: '', price: 'Per day', image: 'kestrel-faders', alt: 'A finger on a fader of a mixing desk',
+    id: 'en_sound', slug: 'sound', title: 'Sound', note: 'Seated or standing', fact: '', price: '', image: 'kestrel-faders', alt: 'A finger on a fader of a mixing desk',
     excerpt: 'Two speakers for up to 100 guests, or four and a sub for up to 200 seated. Tell us the guest count and seating plan for a quote.',
-    // The room it suits, said here and nowhere else, so a visitor with 200 guests knows before they ask (app review A1-08).
-    comparison: 'For a band', option: 'Tell us which instruments need microphones and how much room there is beside the stage.',
-    bodyTitle: 'With either rig',
-    body: ['Both setups include a desk, two radio microphones and an engineer who stays until the last song.']
+    introduction: 'Hire a sound system by the day. Our engineer sets it up and stays until the last song.',
+    comparison: 'Speakers', option: 'We bring two speakers for up to 100 guests, or four speakers and a subwoofer for up to 200 seated guests.',
+    bodyTitle: 'Microphones',
+    body: ['Both systems include a mixing desk and two wireless microphones. For a band, tell us which instruments need mics and how much room there is beside the stage.']
   },
   {
     id: 'en_lighting', slug: 'lighting', title: 'Lighting', note: 'Warm or coloured', fact: '', price: 'Per day', image: 'kestrel-hall', alt: 'A hall lit with festoon lights above long tables',

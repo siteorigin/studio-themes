@@ -654,3 +654,10 @@ daily charge per deck. Stage size and Stage height come before Compare
 packages. The Hire introduction field lets the page explain the rate while
 Home and Hire keep the short directory copy. Check a date carries the item
 name into the enquiry.
+
+**R76. Sound gives guest counts for each speaker setup.** Andrew approved
+the same breadcrumb spacing as Staging, Foldwell and Common Tongue. The
+introduction gives the daily hire basis and says how long the engineer
+stays. Speakers and Microphones explain the two setups before Compare
+packages. The mixing desk photo fills the frame, with a gap below the
+button on phones.

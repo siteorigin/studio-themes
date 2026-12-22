@@ -101,16 +101,26 @@ const HIRE_LAYOUT = collectionLayout(
     const [short] = serviceEntry(b);
     const lead = { $entry: 'field.introduction' } as const;
     b.nodes[short].unless = lead;
-    const intro = b.place('intro.page', {
+    const pictureFit = { $entry: 'field.pictureFit' } as const;
+    const opening = {
       eyebrow: '', heading: { $entry: 'title' }, headingLevel: 'h1', lead, showBreadcrumbs: true,
-      detail: { $entry: 'featuredImage' }, pictureFit: { $entry: 'field.pictureFit' }, ...nextStep
-    } as never, {
-      variant: { tone: 'muted', layout: 'split' },
+      detail: { $entry: 'featuredImage' }, pictureFit, ...nextStep
+    } as const;
+    const variant = { tone: 'muted', layout: 'split' };
+    // A full photograph sits above the stepped edge. A cropped photograph fills the frame.
+    const whole = b.place('intro.page', opening as never, {
+      variant,
       overrides: { container: { base: {
         paddingBlockStart: 'clamp(2rem, 4vw, 4rem)',
         paddingBlockEnd: 'calc(clamp(2rem, 4vw, 4rem) + min(6vw, 6rem))'
       } } }
     });
+    const crop = b.place('intro.page', opening as never, {
+      variant, overrides: { container: { phone: { rowGap: tok('space.lg') } } }
+    });
+    const contain = { ref: pictureFit, eq: 'contain' } as const;
+    b.nodes[whole].when = contain;
+    b.nodes[crop].unless = contain;
     const rowSpace = 'clamp(1.5rem, 2.5vw, 3rem)';
     const detail = (id: string, label: 'field.comparison' | 'field.bodyTitle', value: 'field.option' | 'body') =>
       b.el(id, 'div', { name: 'Equipment detail', when: { $entry: value }, styles: {
@@ -139,7 +149,7 @@ const HIRE_LAYOUT = collectionLayout(
         styles: { maxWidth: tok('container.content'), marginInline: 'auto' }
       }, [detail('hire-size', 'field.comparison', 'field.option'), detail('hire-description', 'field.bodyTitle', 'body'), compare])
     ]);
-    return [short, b.el('hire', 'article', { name: 'Equipment', when: lead }, [intro, details])];
+    return [short, b.el('hire', 'article', { name: 'Equipment', when: lead }, [whole, crop, details])];
   }
 );
 

@@ -365,3 +365,22 @@ it('keeps the Staging note in Hire and follows the stage dimensions with package
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+it('keeps the Sound note in the directory and links to packages after the microphone details', async () => {
+  const state = createStarterState('kestrel-hire', 'Kestrel Event Hire', false, 'vantage');
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), [
+    'src/routes/hire/+page.svelte', 'src/routes/hire/sound/+page.svelte'
+  ]);
+  try {
+    const [directory, sound] = module.pages.map((page) => module.render(page, { props: {} }).body.replace(/<!--.*?-->/g, ''));
+    expect(directory).toContain('Seated or standing');
+    expect(sound).toMatch(/<\/nav>\s*<h1\b/);
+    expect(sound).toContain('by the day');
+    expect(sound).toContain('href="/quote/?enquiry=Sound"');
+    expect(sound).toMatch(/Speakers[\s\S]*100 guests[\s\S]*200 seated guests[\s\S]*Microphones[\s\S]*two wireless microphones[\s\S]*href="\/packages\/"[^>]*>Compare packages/);
+    expect(sound.match(/href="\/packages\/"/g)).toHaveLength(1);
+    expect(sound).not.toContain('so-entry-nav');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
