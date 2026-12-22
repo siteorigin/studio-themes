@@ -5,6 +5,7 @@
 import { tok } from '@catalogue/dsl';
 import { kitPage, pageLink, collectionLink, sampleImage } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
+import type { ResponsiveStyles } from '@shared/types';
 
 export { pageLink, collectionLink, sampleImage };
 
@@ -92,7 +93,9 @@ export const privacyPage = (email: string, prompts: { collect: string; use: stri
   ]);
 
 /** The search and privacy pages stay out of the main menu. */
-export const visitorPages = ({ search, purpose, email, browse }: { search: string; purpose: string; email: string; browse?: Browse }) => [
+export const visitorPages = ({ search, purpose, email, browse, privacyStyles }: {
+  search: string; purpose: string; email: string; browse?: Browse; privacyStyles?: ResponsiveStyles;
+}) => [
   searchPage(search, { browse }),
   kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'How we use the details you send.', inMenu: false }, (b) => [
     intro(b, { lead: 'What happens to the details you send us, in plain words.' }),
@@ -105,6 +108,6 @@ export const visitorPages = ({ search, purpose, email, browse }: { search: strin
         { type: 'p', spans: [{ text: 'Email us to ask what we have kept, correct it or have it deleted.' }] },
         { type: 'p', spans: [{ text: email, link: { type: 'email', target: email } }] }
       ]
-    }, { variant: { layout: 'reading' } })
+    }, { variant: { layout: 'reading' }, ...(privacyStyles && { overrides: { root: privacyStyles } }) })
   ])
 ];

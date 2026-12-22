@@ -7,7 +7,7 @@
 import type { CollectionLayout } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
-import { connectList, HIRE_INSET, HIRE_TEXT_INTRO, TIMETABLE_ROW } from '../kits/offers';
+import { connectList, HIRE_AFTER_STEP, HIRE_INSET, HIRE_TEXT_INTRO, TIMETABLE_ROW } from '../kits/offers';
 import { archiveLoop, ARTICLE_WIDTH, neighbours, TAP_TARGET } from './parts';
 
 const column = (b: ContentBuilder, children: string[], width: string | ReturnType<typeof tok> = tok('container.reading')) =>
@@ -108,22 +108,26 @@ const HIRE_LAYOUT = collectionLayout(
     } as const;
     const variant = { tone: 'muted', layout: 'split' };
     // A full photograph sits above the stepped edge. A cropped photograph fills the frame.
+    const stepped = {
+      base: { marginBlockEnd: HIRE_AFTER_STEP.base },
+      phone: { marginBlockEnd: HIRE_AFTER_STEP.phone }
+    };
     const whole = b.place('intro.page', opening as never, {
       variant,
-      overrides: { container: { base: {
+      overrides: { root: stepped, container: { base: {
         paddingBlockStart: 'clamp(2rem, 4vw, 4rem)',
         paddingBlockEnd: 'calc(clamp(2rem, 4vw, 4rem) + min(6vw, 6rem))'
       } } }
     });
     const crop = b.place('intro.page', opening as never, {
-      variant, overrides: { container: { phone: { rowGap: tok('space.lg') } } }
+      variant, overrides: { root: { base: { marginBlockEnd: HIRE_INSET } }, container: { phone: { rowGap: tok('space.lg') } } }
     });
     const picture = opening.detail;
     b.nodes[whole].when = picture;
     b.nodes[whole].unless = { ref: pictureFit, ne: 'contain' };
     b.nodes[crop].when = picture;
     b.nodes[crop].unless = { ref: pictureFit, eq: 'contain' };
-    const textOnly = b.place('intro.page', opening as never, { variant, overrides: HIRE_TEXT_INTRO });
+    const textOnly = b.place('intro.page', opening as never, { variant, overrides: { ...HIRE_TEXT_INTRO, root: stepped } });
     b.nodes[textOnly].unless = picture;
     const rowSpace = 'clamp(1.5rem, 2.5vw, 3rem)';
     const detail = (id: string, label: 'field.comparison' | 'field.bodyTitle', value: 'field.option' | 'body') =>
@@ -147,7 +151,7 @@ const HIRE_LAYOUT = collectionLayout(
       })
     ]);
     const details = b.el('hire-details', 'div', { name: 'Equipment details', collapseEmpty: true,
-      styles: { paddingBlock: HIRE_INSET, paddingInline: tok('container.gutter') }
+      styles: { paddingBlockEnd: HIRE_INSET, paddingInline: tok('container.gutter') }
     }, [
       b.el('hire-measure', 'div', { name: 'Content width', collapseEmpty: true,
         styles: { maxWidth: tok('container.content'), marginInline: 'auto' }

@@ -14,6 +14,8 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { LinkValue, ListConnection } from '@shared/types';
 
 export const HIRE_INSET = 'clamp(3rem, 6vw, 6rem)';
+// Allow more space below the stepped edge than below a photograph that fills the frame.
+export const HIRE_AFTER_STEP = { base: 'clamp(4rem, 8vw, 8rem)', phone: '3rem' };
 // Centre a text-only hire opening between the header rule and the top step.
 export const HIRE_TEXT_INTRO = {
   container: {

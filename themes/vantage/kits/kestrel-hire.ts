@@ -4,8 +4,12 @@ import type { SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { bullets, faqs, field, footer, header, muted, pageLink, sampleImage, visitorPages, direct } from './shared';
-import { connectList, HIRE_INSET, HIRE_TEXT_INTRO, offerCollection, SERVICE_FIELDS, SERVICE_ROW } from './offers';
+import { connectList, HIRE_AFTER_STEP, HIRE_INSET, HIRE_TEXT_INTRO, offerCollection, SERVICE_FIELDS, SERVICE_ROW } from './offers';
 
+const afterStep = {
+  base: { paddingBlockStart: HIRE_AFTER_STEP.base },
+  phone: { paddingBlockStart: HIRE_AFTER_STEP.phone }
+};
 const EMAIL = 'bookings@kestrelhire.example';
 const PHONE = { label: '+1 555 0177', link: { type: 'tel', target: '+15550177' } };
 const NONE = { type: 'none', target: '' };
@@ -221,7 +225,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
         b.place('pricing.plans', { eyebrow: '', heading: '', lead: PRICES_APPLY, priceColumn: true, carryTitle: true, plans: PACKAGES }, {
           overrides: {
             // The last row already includes one extra-large space below its contents.
-            root: { base: { paddingBlockStart: HIRE_INSET, paddingBlockEnd: `calc(${HIRE_INSET} - var(--so-space-xl))` } },
+            root: { ...afterStep, base: { ...afterStep.base, paddingBlockEnd: `calc(${HIRE_INSET} - var(--so-space-xl))` } },
             lead: { base: { customCss: 'text-wrap: balance' } }
           }
         })
@@ -257,14 +261,14 @@ export const KESTREL_KIT: SiteKit = siteKit(
         }, {
           overrides: {
             root: {
-              base: { paddingBlockStart: 'clamp(4rem, 8vw, 8rem)', paddingBlockEnd: HIRE_INSET },
-              phone: { paddingBlockStart: '3rem', paddingBlockEnd: '2rem' }
+              base: { ...afterStep.base, paddingBlockEnd: HIRE_INSET },
+              phone: { ...afterStep.phone, paddingBlockEnd: '2rem' }
             },
             heading: { base: { customCss: 'font-size: var(--so-text-h3-size); letter-spacing: var(--so-text-h3-tracking)' } }
           }
         })
       ]),
-      ...visitorPages({ search: 'Search for equipment or a page by name. For whole events, see Packages.', browse: { label: 'Browse event packages', page: 'packages' }, purpose: 'When you check a date we use the event’s details to see whether we’re free and to price it.', email: EMAIL })
+      ...visitorPages({ search: 'Search for equipment or a page by name. For whole events, see Packages.', browse: { label: 'Browse event packages', page: 'packages' }, purpose: 'When you check a date we use the event’s details to see whether we’re free and to price it.', email: EMAIL, privacyStyles: afterStep })
     ],
     collections: [HIRE_ITEMS]
   },

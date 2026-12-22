@@ -414,6 +414,36 @@ it('keeps the last Hire accordion clear of the stepped footer when closed or exp
   }
 });
 
+it('matches the gap below Kestrel’s stepped openings and keeps the flush photographs closer', { timeout: 120_000 }, async (ctx) => {
+  if (!browser) return ctx.skip();
+  const project = starterProject('vantage', 'kestrel-hire');
+  project.cases = project.cases.filter((c) => ['/packages/', '/privacy/', '/quote/', '/hire/'].includes(c.route!));
+  for (const name of ['power', 'staging', 'lighting', 'sound']) {
+    project.cases.push({ name, pageId: project.cases[0].pageId, entry: { collectionId: 'hire', entryId: 'en_' + name } });
+  }
+  const rendered = await renderCases(project, { shell: true });
+  const page = await browser.newPage();
+  try {
+    expect(project.cases).toHaveLength(8);
+    for (const [i, { name }] of project.cases.entries()) {
+      await page.setContent(rendered.html(i));
+      const flush = ['hire', 'lighting', 'sound'].includes(name);
+      for (const width of [1470, 768, 360]) {
+        await page.setViewportSize({ width, height: 900 });
+        const gap = await page.locator('main .intro').evaluate((intro) => {
+          const content = intro.nextElementSibling!.firstElementChild!;
+          return content.getBoundingClientRect().top - intro.getBoundingClientRect().bottom;
+        });
+        const expected = flush ? Math.max(48, width * 0.06) : width === 360 ? 48 : Math.max(64, width * 0.08);
+        expect(gap, name + ' at ' + width).toBeCloseTo(expected, 1);
+      }
+    }
+  } finally {
+    await page.close();
+    rendered.dispose();
+  }
+});
+
 it('keeps Kestrel’s package in the first phone screen with the setup notice and direct contacts', { timeout: 120_000 }, async (ctx) => {
   if (!browser) return ctx.skip();
   const project = starterProject('vantage', 'kestrel-hire');

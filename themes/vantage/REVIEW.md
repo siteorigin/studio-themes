@@ -686,3 +686,9 @@ guest count. Keep the direct contacts together above the setup message.
 On phones the notes and lamp follow the fields, including in keyboard
 order. One privacy link sits above the button. The form starts 8vw below
 the opening, between 4rem and 8rem, and 3rem below it on phones.
+
+**R81. Match the space below Kestrel’s stepped openings.**
+Andrew approved the same gap as Check a date on Power, Staging, Packages
+and Privacy. Use 8vw between 4rem and 8rem, and 3rem on phones. Where a
+photo fills the frame on Home, Hire, Lighting and Sound, keep the existing
+6vw gap between 3rem and 6rem. The photo already separates the sections.
