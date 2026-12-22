@@ -67,13 +67,16 @@ const OFFERS = [
     written: true
   },
   {
-    id: 'en_french', comparison: 'In the room', option: 'Give us the agenda and the time allowed for discussion. Leave a pause for the interpreter after each point.', bodyTitle: 'In the minutes', slug: 'english-and-french', title: 'English and French', note: 'Both directions', both: true,
+    id: 'en_french', slug: 'english-and-french', title: 'English and French', note: 'Both directions',
     excerpt: 'Interpreting for meetings and translation of documents, including minutes.',
     choiceIntro: 'We translate both ways between',
     shortName: 'English ↔ French', service: interpreting, scope: 'Meetings',
     secondService: translation, secondScope: 'Documents, including meeting minutes',
-    turn: 'Meeting and minutes.',
-    body: ['Which language will you write the minutes in? Give us the approximate word count for a separate translation quote.']
+    guide: {
+      guideLead: 'We can interpret your meeting, translate the minutes afterwards or do both. We quote for each service separately.'
+    },
+    option: 'Tell us whether you need the minutes in English or French. Send us your deadline and the total word count for the minutes and any reports.',
+    body: [para('Tell us when and where you’re meeting and how many people will speak. Allow time for the interpreter to repeat each point in the other language.')]
   },
   {
     id: 'en_spanish', bodyTitle: 'Around the table', slug: 'english-and-spanish', title: 'English and Spanish', note: 'Both directions',
@@ -108,9 +111,9 @@ const SERVICES = offerCollection({
       ...directoryFields(o), ...o.guide, choiceIntro: o.choiceIntro ?? '',
       rate: o.rate ?? '', unit: o.unit ?? '', rateSummary: o.rateSummary ?? '', rateLabel: o.rateLabel ?? '',
       rateLink: o.rateLabel ? pageLink('contact') : NONE,
-      bodyTitle: o.bodyTitle, comparison: o.comparison ?? '', option: o.option ?? '', route: o.route ?? '', note: o.note, price: o.turn ?? '', carry: !o.written && !o.route,
-      ...(o.both ? { otherLabel: WRITTEN, otherLink: pageLink('rates') } : {}),
-      next: pageLink(o.written ? 'rates' : 'contact'), nextLabel: o.written ? WRITTEN : REQUEST
+      bodyTitle: o.bodyTitle ?? '', comparison: o.comparison ?? '', option: o.option ?? '', route: o.route ?? '', note: o.note, price: o.turn ?? '', carry: !o.written,
+      next: o.guide && !o.route ? NONE : pageLink(o.written ? 'rates' : 'contact'),
+      nextLabel: o.guide && !o.route ? '' : o.written ? WRITTEN : REQUEST
     }
   }))
 });
@@ -119,7 +122,8 @@ SERVICES.entryLayout = 'language-service';
 const words = (label: string, description: string) => ({ type: 'string', label, description, default: '' });
 SERVICES.settings.fields = {
   ...SERVICE_FIELDS,
-  guideLead: words('Guide introduction', 'Use a full service guide with related options and rates. Leave blank for a short entry.'),
+  guideLead: words('Guide introduction', 'On a service, introduce the guide. On a pair, introduce the selected services and use the body for the first service. Leave blank for a short entry.'),
+  option: words('Explanation', 'On a pair with a guide, explain the second service here. On a short entry, this is the first detail.'),
   linkChoices: { type: 'boolean', label: 'Open language pair pages', default: false, description: 'Link each choice to its own page. Leave off to fill in the request form.' },
   choiceIntro: words('Before this pair', 'On a pair, introduce the link from Translation, such as “We translate both ways between”.'),
   prompt: words('Before the choices', 'Introduce the language links that open the request form.'),
@@ -137,8 +141,8 @@ SERVICES.settings.fields = {
   scope: { type: 'string', label: 'Directory summary', default: '', description: 'What this service covers for this pair, such as appointments. On a service page this replaces the short note in the directory.' },
   secondService: { type: 'link', label: 'Second service page', default: NONE, description: 'Choose another service if this pair belongs under both headings.' },
   secondScope: { type: 'string', label: 'Second service summary', default: '', description: 'What the second service covers for this pair, such as meeting minutes.' },
-  next: { ...SERVICE_FIELDS.next, description: 'For interpreting choose Request an interpreter and pass the pair. For written work choose Rates and turn off title transfer. For both, add Rates as the second route.' },
-  carry: { ...SERVICE_FIELDS.carry, description: 'Pass a spoken pair to the languages field. Turn off for a general service or written work.' },
+  next: { ...SERVICE_FIELDS.next, description: 'For interpreting choose Request an interpreter. For written work choose Rates. A pair with a guide uses each service’s own action.' },
+  carry: { ...SERVICE_FIELDS.carry, description: 'Pass the pair name to the languages field on a meeting request. Leave off for written work. The service page itself opens a general enquiry.' },
   note: { ...SERVICE_FIELDS.note, description: 'Direction or format. In Cards and lists → Excerpt, say which work is available. Leave Service heading blank for a pair.' },
   price: { ...SERVICE_FIELDS.price, label: 'Service line', description: 'A short line under the name on a short entry. A guide shows its Short note here.' }
 } as typeof SERVICES.settings.fields;

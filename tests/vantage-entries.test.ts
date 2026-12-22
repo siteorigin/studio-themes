@@ -256,3 +256,51 @@ it.each([false, true])('keeps only published Common Tongue written pairs when It
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+it('keeps the two Common Tongue services and rates tied to the selected language pair', async () => {
+  const initial = createStarterState('common-tongue', 'Common Tongue', false, 'vantage');
+  const collectionId = 'languages';
+  const { state } = applyOperations(initial, [
+    { type: 'entry.update', collectionId, entryId: 'en_interpreting', slug: 'meetings', values: { rate: '$96' } },
+    { type: 'entry.update', collectionId, entryId: 'en_translation', title: 'Document translation', values: { rate: '$0.24' } },
+    { type: 'entry.update', collectionId, entryId: 'en_french', title: 'French & English' }
+  ]);
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), ['src/routes/languages/english-and-french/+page.svelte']);
+  try {
+    const html = module.render(module.pages[0], { props: {} }).body.replace(/<!--.*?-->/g, '');
+    const text = html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+    expect(text).toContain('French &amp; English Both directions');
+    expect(text).toContain('$96 per hour Request an interpreter');
+    expect(text).toContain('Document translation Tell us whether');
+    expect(text).toContain('$0.24 per original word Get a translation quote');
+    expect(html).toContain('href="/request/?enquiry=French%20%26%20English"');
+    expect(html).toContain('href="/rates/"');
+    expect(html.match(/\?enquiry=/g)).toHaveLength(1);
+    expect(html).toContain('All languages and services');
+    expect(html).not.toContain('Next:');
+    expect(html).not.toContain('Previous:');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it.each([false, true])('withdraws a Common Tongue service from a pair without moving its details to the other service (both withdrawn %s)', async (both) => {
+  const initial = createStarterState('common-tongue', 'Common Tongue', false, 'vantage');
+  const collectionId = 'languages';
+  const { state } = applyOperations(initial, [
+    { type: 'entry.update', collectionId, entryId: 'en_interpreting', draft: true },
+    { type: 'entry.update', collectionId, entryId: 'en_translation', draft: both }
+  ]);
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), ['src/routes/languages/english-and-french/+page.svelte']);
+  try {
+    const html = module.render(module.pages[0], { props: {} }).body;
+    expect(html).not.toContain('$85');
+    expect(html).not.toContain('/request/');
+    expect(html).not.toContain('how many people will speak');
+    expect(html.includes('Tell us whether you need the minutes')).toBe(!both);
+    expect(html.includes('href="/rates/"')).toBe(!both);
+    expect(html).toContain('href="/languages/"');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

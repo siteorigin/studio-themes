@@ -24,11 +24,18 @@
     }
   },
   "content.service-guide": {
-    "source": "24d4688488f881f94b6fa98a7a425a65ba3507380690de98b065194cc83b6442",
+    "source": "2a876d0aea76aae4d77da1cd8c3b5cf2f56e6b9f9e196bbbba1cd1d125bc45d3",
     "reviewed": {
       "items.intro": "The introduction is text before a choice’s page link. It has no effect on the destination or which choices appear.",
       "items.title": "The name labels the choice. For an enquiry it also supplies the URL-encoded form value. The chosen page or form sets the destination and the service links decide membership.",
       "returnLabel": "The label names the return link and its navigation landmark. The destination comes from the return page.",
+      "secondDetails": "The explanation describes the second service chosen by page. Withdrawing the first service leaves this description on the second.",
+      "serviceDetails": "The body describes the first service chosen by page, wherever that service comes in the list.",
+      "services.actionLabel": "The label names the button. The link and subject settings determine where the button leads.",
+      "services.rate": "The rate is shown as text with its unit. A blank rate hides the unit too.",
+      "services.summary": "The service description appears when the pair has no details for that service.",
+      "services.title": "The service name is a heading. Its presence determines whether the service is shown. The page link matches the selection and the button has its own link.",
+      "services.unit": "The unit follows the price with a lowercase initial. It is independent of the enquiry link.",
       "unit": "The price unit is descriptive text. Its initial is lowercased after the price so the same words can stand alone on a rate card."
     }
   },

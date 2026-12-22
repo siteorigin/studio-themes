@@ -125,6 +125,101 @@
 			},
 			"description": "Link to a form on this site. Each choice passes its name to the enquiry field."
 		},
+		"services": {
+			"type": "list",
+			"label": "Services",
+			"itemLabel": "Service",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Name",
+					"default": ""
+				},
+				"summary": {
+					"type": "string",
+					"label": "Description",
+					"default": ""
+				},
+				"page": {
+					"type": "link",
+					"label": "Service page",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"rate": {
+					"type": "string",
+					"label": "Rate",
+					"default": ""
+				},
+				"unit": {
+					"type": "string",
+					"label": "Rate unit",
+					"default": ""
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Button label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Button link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"carry": {
+					"type": "boolean",
+					"label": "Pass the subject to the enquiry form",
+					"default": false
+				}
+			},
+			"default": []
+		},
+		"subject": {
+			"type": "string",
+			"label": "Enquiry subject",
+			"default": "",
+			"description": "Sent to local forms when the service passes the subject."
+		},
+		"selectedOnly": {
+			"type": "boolean",
+			"label": "Only show selected services",
+			"default": false,
+			"description": "Match services by page. Clear this to show every service in the list."
+		},
+		"servicePage": {
+			"type": "link",
+			"label": "First service page",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"serviceDetails": {
+			"type": "richtext",
+			"label": "First service details",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Replace the description of this service here."
+		},
+		"secondPage": {
+			"type": "link",
+			"label": "Second service page",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"secondDetails": {
+			"type": "string",
+			"label": "Second service details",
+			"default": "",
+			"description": "Replace the description of this service here."
+		},
 		"heading": {
 			"type": "string",
 			"label": "Details heading",
@@ -271,6 +366,46 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"services": {
+			"nodeId": "services",
+			"label": "Service columns",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"service": {
+			"nodeId": "service",
+			"label": "Service",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"serviceTitle": {
+			"nodeId": "serviceTitle",
+			"label": "Service name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Service button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background"
+			]
+		},
+		"servicePrice": {
+			"nodeId": "service-price",
+			"label": "Service price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -304,7 +439,14 @@
 		"rate",
 		"unit",
 		"terms",
-		"returnLabel"
+		"returnLabel",
+		"services.title",
+		"services.summary",
+		"services.rate",
+		"services.unit",
+		"services.actionLabel",
+		"serviceDetails",
+		"secondDetails"
 	],
 	"outline": {
 		"root": {
@@ -430,6 +572,100 @@
 							],
 							"when": {
 								"$prop": "items"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "services",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "service-list",
+									"list": "services",
+									"children": [
+										{
+											"kind": "element",
+											"id": "service",
+											"tag": "section",
+											"children": [
+												{
+													"kind": "text",
+													"id": "serviceTitle",
+													"text": {
+														"$item": "title"
+													},
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"when": {
+														"$item": "title"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "service-summary",
+													"text": {
+														"$item": "summary"
+													},
+													"tag": "p",
+													"when": {
+														"$item": "summary"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "service-price",
+													"tag": "p",
+													"children": [
+														{
+															"kind": "text",
+															"id": "amount",
+															"text": {
+																"$item": "rate"
+															},
+															"tag": "span",
+															"when": {
+																"$item": "rate"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "period",
+															"text": {
+																"$item": "unit"
+															},
+															"tag": "span",
+															"when": {
+																"$item": "unit"
+															}
+														}
+													],
+													"when": {
+														"$item": "rate"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "action",
+													"label": {
+														"$item": "actionLabel"
+													},
+													"link": {
+														"$item": "actionLink"
+													},
+													"appearance": "primary",
+													"when": {
+														"$item": "actionLabel"
+													}
+												}
+											]
+										}
+									]
+								}
+							],
+							"when": {
+								"$prop": "services"
 							}
 						},
 						{

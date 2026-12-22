@@ -104,7 +104,7 @@ const LANGUAGE_LAYOUT = collectionLayout(
     b.nodes[short].unless = guide;
     const intro = b.place('intro.page', {
       eyebrow: '', heading: { $entry: 'title' }, headingLevel: 'h1', lead: guide, terms: { $entry: 'field.note' },
-      showBreadcrumbs: true, showRule: false, ...nextStep
+      showBreadcrumbs: true, showRule: false, actionLabel: { $entry: 'field.nextLabel' }, actionLink: { $entry: 'field.next' }
     }, { variant: { tone: 'muted', layout: 'split' } });
     const details = b.place('content.service-guide', {
       optionsHeading: 'Languages', prompt: { $entry: 'field.prompt' }, note: { $entry: 'field.direction' },
@@ -117,7 +117,21 @@ const LANGUAGE_LAYOUT = collectionLayout(
       query: { collectionId: '$current', excludeCurrent: true, sort: [{ field: 'entryOrder', direction: 'asc' }] },
       fields: { title: 'title', link: 'entryLink', intro: 'field.choiceIntro', service: 'field.service', secondService: 'field.secondService' }
     } } });
-    return [short, b.el('guide', 'article', { name: 'Service guide', when: guide }, [intro, details])];
+    // A guide with a service heading lists its pairs. A pair looks up the services it offers instead.
+    const isService = { $entry: 'field.route' } as const;
+    b.nodes[details].when = isService;
+    const pair = b.place('content.service-guide', {
+      heading: '', body: [], subject: { $entry: 'title' }, selectedOnly: true,
+      servicePage: { $entry: 'field.service' }, serviceDetails: { $entry: 'body' },
+      secondPage: { $entry: 'field.secondService' }, secondDetails: { $entry: 'field.option' },
+      returnLabel: 'All languages and services', returnLink: pageLink('languages')
+    });
+    b.nodes[pair].unless = isService;
+    connectList(b, pair, '$current', {
+      title: 'title', page: 'entryLink', summary: 'excerpt', rate: 'field.rate', unit: 'field.unit',
+      actionLabel: 'field.nextLabel', actionLink: 'field.next', carry: 'field.carry'
+    }, { prop: 'services', where: [{ field: 'field.route', op: 'exists' }], empty: '' });
+    return [short, b.el('guide', 'article', { name: 'Service guide', when: guide }, [intro, details, pair])];
   }
 );
 

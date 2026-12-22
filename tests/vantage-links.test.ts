@@ -220,3 +220,33 @@ it('sets the Common Tongue meeting price like both format headings and keeps nav
     rendered.dispose();
   }
 });
+
+it('pairs Common Tongue rates and equal actions with their services on desktop, tablet and phone', { timeout: 120_000 }, async (ctx) => {
+  if (!browser) return ctx.skip();
+  const project = starterProject('vantage', 'common-tongue');
+  project.cases = [{ name: 'french', pageId: project.cases[0].pageId, entry: { collectionId: 'languages', entryId: 'en_french' } }];
+  const rendered = await renderCases(project);
+  const page = await browser.newPage();
+  try {
+    await page.setContent(rendered.html(0));
+    const services = page.locator('.guide__service');
+    expect(await services.locator('h2').allTextContents()).toEqual(['Interpreting', 'Translation']);
+    expect(await services.locator('.guide__price').allTextContents()).toEqual(['$85 per hour', '$0.18 per original word']);
+    const actions = services.locator('a.so-btn--primary');
+    expect(await actions.evaluateAll((links) => links.map((a) => a.getAttribute('href'))))
+      .toEqual(['/request/?enquiry=English%20and%20French', '/rates/']);
+    expect(await page.locator('.guide__nav a').getAttribute('href')).toBe('/languages/');
+    for (const width of [1280, 768, 360]) {
+      await page.setViewportSize({ width, height: 1200 });
+      const [first, second] = await actions.evaluateAll((els) => els.map((el) => el.getBoundingClientRect()));
+      expect(first.width).toBe(second.width);
+      expect(first.height).toBe(second.height);
+      if (width === 360) expect(second.top).toBeGreaterThan(first.bottom);
+      else expect(second.top).toBe(first.top);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+  } finally {
+    await page.close();
+    rendered.dispose();
+  }
+});

@@ -572,3 +572,13 @@ off for Interpreting, where a choice fills in the meeting request. On a written 
 edit Before this pair to introduce the linked title. Read these sentences together
 when changing their order or unpublishing a pair. With none available the Languages
 row disappears and the quote instructions remain.
+
+**R64. English and French gives both services equal weight.** Andrew approved the two
+columns, each with its own rate and action, and one link back to All languages and
+services. On phones each action follows its price.
+
+On a pair, set Guide introduction and leave Service heading blank. Choose the same
+service pages as in the directory. The body explains the first service and Explanation
+covers the second. Each published service supplies its heading, rate and action.
+On Interpreting, pass the title to the form to carry the pair into the request.
+Translation links to Rates. Review the introduction when withdrawing a service.

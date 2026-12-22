@@ -151,5 +151,70 @@
 			"rate": "$0.18",
 			"unit": "per original word"
 		}
+	},
+	"two-services": {
+		"props": {
+			"heading": "",
+			"body": [],
+			"services": [
+				{
+					"id": "spoken",
+					"title": "Interpreting",
+					"summary": "Tell us where you’re meeting and how many people will speak.",
+					"page": {
+						"type": "url",
+						"target": "https://example.com/interpreting"
+					},
+					"rate": "$85",
+					"unit": "per hour",
+					"actionLabel": "Request an interpreter",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/request"
+					},
+					"carry": true
+				},
+				{
+					"id": "written",
+					"title": "Translation",
+					"summary": "Tell us whether you need the minutes in English or French. Send us your deadline and the word count.",
+					"page": {
+						"type": "url",
+						"target": "https://example.com/translation"
+					},
+					"rate": "$0.18",
+					"unit": "per original word",
+					"actionLabel": "Get a translation quote",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/rates"
+					}
+				}
+			],
+			"subject": "English and French",
+			"returnLabel": "All languages and services",
+			"returnLink": {
+				"type": "url",
+				"target": "https://example.com/languages"
+			}
+		}
+	},
+	"one-service": {
+		"props": {
+			"heading": "",
+			"body": [],
+			"services": [
+				{
+					"id": "print",
+					"title": "Book printing",
+					"summary": "Bring the interior and cover as separate PDFs.",
+					"actionLabel": "Get a quote",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/quote"
+					}
+				}
+			]
+		}
 	}
 }
