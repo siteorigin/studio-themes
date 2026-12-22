@@ -3,7 +3,7 @@ import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { bullets, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages, direct } from './shared';
+import { bullets, faqs, field, footer, header, muted, pageLink, sampleImage, visitorPages, direct } from './shared';
 import { connectList, HIRE_INSET, HIRE_TEXT_INTRO, offerCollection, SERVICE_FIELDS, SERVICE_ROW } from './offers';
 
 const EMAIL = 'bookings@kestrelhire.example';
@@ -227,33 +227,41 @@ export const KESTREL_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'quote', title: 'Check a date', route: '/quote/', inMenu: false, description: 'Ask whether a date is free and what it costs.' }, (b) => [
-        intro(b, { heading: 'Check a date.', turn: '', lead: 'Start with the date, venue and guest count. Within two working days we’ll confirm availability and give you a price.' }),
+        b.place('intro.page', {
+          eyebrow: '', heading: 'Check a date', titleSize: 'compact', turn: '',
+          lead: 'We’ll confirm availability and send you a quote within two working days.'
+        }, { variant: { tone: 'muted', layout: 'split' }, overrides: HIRE_TEXT_INTRO }),
         b.place('contact.form', {
           brief: [
-            { id: 'note-1', label: 'Venue', detail: 'Room size and numbers seated or standing.' },
-            { id: 'note-2', label: 'Crew', detail: 'Who’s on stage and when is soundcheck?' },
-            { id: 'note-3', label: 'Delivery', detail: 'Postcode, steps and narrow entrances.', linkLabel: 'Check delivery limits', link: pageLink('packages') }
+            { id: 'note-1', label: 'Venue', detail: 'How big is the room? Will guests sit or stand?' },
+            { id: 'note-2', label: 'Crew', detail: 'Who’s performing and what equipment will they bring?' },
+            { id: 'note-3', label: 'Delivery', detail: 'How close can we park to unload?', linkLabel: 'Check delivery limits', link: pageLink('packages') }
           ],
-          enquiryField: 'needs',
-          eyebrow: '',
-          heading: 'The event',
-          lead: '',
-          directHeading: 'Call or email the crew',
+          enquiryField: 'needs', compactIntro: true, messageRows: 3,
+          eyebrow: '', heading: 'Call or email the crew', lead: '',
           direct: direct(EMAIL, PHONE),
           detail: sampleImage('kestrel-lamp'),
           fields: [
-            field('Date', 'date', 'date', { groupHeading: 'Date and venue', required: true }),
-            field('Where is it?', 'venue', 'text', { required: true }),
-            field('How many guests?', 'guests', 'number', { required: true }),
-            field('Package or equipment', 'needs', 'text', { groupHeading: 'Equipment and crew', hint: 'Name a package or describe your setup.' }),
-            field('Running order and access', 'message', 'textarea', { hint: 'Seated or standing? Include the room size, access and what’s on stage.' }),
+            field('Package or equipment', 'needs', 'text', { groupHeading: 'Event details' }),
+            field('Event date', 'date', 'date', { required: true, minDate: 'today' }),
+            field('Venue', 'venue', 'text', { required: true, hint: 'Include the postcode.' }),
+            field('Number of guests', 'guests', 'number', { required: true, minNumber: '1' }),
+            field('Running order and access', 'message', 'textarea', { hint: 'Include soundcheck times, steps and narrow entrances.' }),
             field('Your name', 'name', 'text', { groupHeading: 'Your contact details', required: true }),
             field('Email', 'email', 'email', { required: true }),
             field('Phone', 'phone', 'tel')
           ],
           submitLabel: 'Check the date',
           successMessage: '',
-          privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to reply about this event.' }] }, { type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
+          privacyNotice: [{ type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
+        }, {
+          overrides: {
+            root: {
+              base: { paddingBlockStart: 'clamp(4rem, 8vw, 8rem)', paddingBlockEnd: HIRE_INSET },
+              phone: { paddingBlockStart: '3rem', paddingBlockEnd: '2rem' }
+            },
+            heading: { base: { customCss: 'font-size: var(--so-text-h3-size); letter-spacing: var(--so-text-h3-tracking)' } }
+          }
         })
       ]),
       ...visitorPages({ search: 'Search for equipment or a page by name. For whole events, see Packages.', browse: { label: 'Browse event packages', page: 'packages' }, purpose: 'When you check a date we use the event’s details to see whether we’re free and to price it.', email: EMAIL })

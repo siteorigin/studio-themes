@@ -679,3 +679,10 @@ the same text-only opening as Power. Give the delivery limit and the
 distance where charges start once above the rows. Keep the daily rates
 with their packages and carry the package name through Check a date.
 Allow for the last row’s padding when spacing it above the footer steps.
+
+**R80. Check a date opens with the selected package or equipment.**
+Andrew approved putting the editable selection before the date, venue and
+guest count. Keep the direct contacts together above the setup message.
+On phones the notes and lamp follow the fields, including in keyboard
+order. One privacy link sits above the button. The form starts 8vw below
+the opening, between 4rem and 8rem, and 3rem below it on phones.

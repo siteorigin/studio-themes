@@ -322,6 +322,13 @@
 			"default": false,
 			"group": "Display"
 		},
+		"compactIntro": {
+			"type": "boolean",
+			"label": "Keep the introduction short",
+			"description": "Group two contact links closely and put preparation notes after the fields on phones. The notes stay beside the fields on wide screens.",
+			"default": false,
+			"group": "Display"
+		},
 		"pairFields": {
 			"type": "boolean",
 			"label": "Pair short fields when they fit",

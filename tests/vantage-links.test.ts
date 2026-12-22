@@ -413,3 +413,52 @@ it('keeps the last Hire accordion clear of the stepped footer when closed or exp
     rendered.dispose();
   }
 });
+
+it('keeps Kestrel’s package in the first phone screen with the setup notice and direct contacts', { timeout: 120_000 }, async (ctx) => {
+  if (!browser) return ctx.skip();
+  const project = starterProject('vantage', 'kestrel-hire');
+  project.cases = project.cases.filter((c) => c.route === '/quote/');
+  const rendered = await renderCases(project, { shell: true });
+  const page = await browser.newPage({ viewport: { width: 360, height: 640 }, reducedMotion: 'reduce' });
+  try {
+    await page.setContent(rendered.html(0));
+    await page.evaluate(() => document.fonts.ready);
+    const field = page.locator('main input[name="needs"]');
+    expect(await field.inputValue()).toBe('');
+    expect(await field.evaluate((el) => el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(640);
+    expect(await page.locator('main .so-form__privacy').innerText()).toBe('How we use your details');
+    expect(await page.locator('main .so-form__privacy a').getAttribute('href')).toMatch(/privacy\/$/);
+    expect(await page.locator('main form button[type="submit"]').isDisabled()).toBe(true);
+    const email = page.locator('main a[href^="mailto:"]');
+    await email.focus();
+    await page.keyboard.press('Tab');
+    expect(await field.evaluate((el) => document.activeElement === el)).toBe(true);
+    for (const width of [360, 768, 1470]) {
+      await page.setViewportSize({ width, height: 900 });
+      const spacing = await page.evaluate(() => {
+        const rect = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+        const phone = rect('main a[href^="tel:"]');
+        const email = rect('main a[href^="mailto:"]');
+        return {
+          inset: rect('.so-form__heading').top - rect('.intro').bottom,
+          targets: [phone.height, email.height],
+          gap: email.top - phone.bottom,
+          notice: rect('.so-form__status--alternative').bottom,
+          first: rect('main input[name="needs"]').top,
+          notes: rect('.so-form__notes').top,
+          end: rect('main form').bottom
+        };
+      });
+      expect(spacing.targets.every((h) => h >= 44)).toBe(true);
+      expect(spacing.gap).toBe(0);
+      expect(spacing.inset).toBeCloseTo(width === 360 ? 48 : Math.max(64, width * 0.08), 1);
+      if (width === 360) {
+        expect(spacing.notice).toBeLessThan(spacing.first);
+        expect(spacing.notes).toBeGreaterThan(spacing.end);
+      }
+    }
+  } finally {
+    await page.close();
+    rendered.dispose();
+  }
+});

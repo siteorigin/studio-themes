@@ -50,6 +50,7 @@
 		directHeading = '',
 		direct = [],
 		underlineDirect = false,
+		compactIntro = false,
 		brief = [],
 		detail = null,
 		fieldStyle = 'boxed',
@@ -157,6 +158,8 @@
 	// The ways to reach the business without the form, each with words to show and somewhere to go.
 	const notes = $derived((Array.isArray(brief) ? brief : []).filter((item) => has(item?.detail)));
 	const directLinks = $derived((Array.isArray(direct) ? direct : []).filter((item) => has(item?.label)));
+	// Keep the keyboard path from the main contact links to the first question short.
+	const notesAfterFields = $derived(compactIntro && notes.length > 0 && (has(heading) || has(lead) || has(eyebrow) || reminder || (!ready && directLinks.length)));
 	// Prefer a break before @ when an address needs two lines.
 	const breakAt = (label) => {
 		const at = String(label).indexOf('@');
@@ -507,11 +510,30 @@
 	{/if}
 {/snippet}
 
+{#snippet preparation()}
+	{#if notes.length}
+		<dl class="so-form__notes">
+			{#each notes as note (note.id)}
+				<div class={['so-form__note', note.label?.length > 10 && 'so-form__note--long']}>
+					<dt data-so-text={so_text?.('brief.label', note.id)}>{note.label}</dt>
+					<dd>
+						<span data-so-text={so_text?.('brief.detail', note.id)}>{note.detail}</span>
+						{#if has(note.linkLabel) && (has(note.link) || so_editing)}
+							<SoLink link={note.link} appearance="text" data-so-text={so_text?.('brief.linkLabel', note.id)} class="so-form__more">{note.linkLabel}</SoLink>
+						{/if}
+					</dd>
+				</div>
+			{/each}
+		</dl>
+	{/if}
+	{#if ready}{@render channels()}{/if}
+{/snippet}
+
 {#snippet channels()}
 	{#if directLinks.length}
 		<div class={['so-form__direct', !ready && 'so-form__direct--answer', underlineDirect && 'so-form__direct--underline', so_o?.direct]}>
 			{#if has(directHeading)}<p data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</p>{/if}
-			<ul class="so-form__direct-list">
+			<ul class="so-form__direct-list" class:paired={compactIntro && directLinks.length === 2}>
 				{#each directLinks as item (item.id)}
 					<li><SoLink link={item.link} appearance="plain" class="so-form__direct-link" data-so-text={so_text?.('direct.label', item.id)}>{#each breakAt(item.label) as piece, i (i)}{#if i}<wbr />{/if}{piece}{/each}</SoLink></li>
 				{/each}
@@ -560,22 +582,7 @@
 					{@render channels()}
 					<p class="so-form__status so-form__status--alternative" id={uid + '-setup'}>{notice}</p>
 				{/if}
-				{#if notes.length}
-					<dl class="so-form__notes">
-						{#each notes as note (note.id)}
-							<div class={['so-form__note', note.label?.length > 10 && 'so-form__note--long']}>
-								<dt data-so-text={so_text?.('brief.label', note.id)}>{note.label}</dt>
-								<dd>
-									<span data-so-text={so_text?.('brief.detail', note.id)}>{note.detail}</span>
-									{#if has(note.linkLabel) && (has(note.link) || so_editing)}
-										<SoLink link={note.link} appearance="text" data-so-text={so_text?.('brief.linkLabel', note.id)} class="so-form__more">{note.linkLabel}</SoLink>
-									{/if}
-								</dd>
-							</div>
-						{/each}
-					</dl>
-				{/if}
-				{#if ready}{@render channels()}{/if}
+				{#if !notesAfterFields}{@render preparation()}{/if}
 			</div>
 		{/if}
 		<div class={['so-form__body', so_o?.body]}>
@@ -694,10 +701,17 @@
 				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
 			</div>
 		</div>
-		{#if detail?.src}
-			<figure class="so-form__picture">
-				<SoImage image={detail} sizes="(min-width: 768px) 38vw, 100vw" class="so-form__detail" />
-			</figure>
+		{#if notesAfterFields || detail?.src}
+			<div class="so-form__picture">
+				{#if notesAfterFields}
+					<div class="so-form__preparation">{@render preparation()}</div>
+				{/if}
+				{#if detail?.src}
+					<figure class="so-form__figure">
+						<SoImage image={detail} sizes="(min-width: 768px) 38vw, 100vw" class="so-form__detail" />
+					</figure>
+				{/if}
+			</div>
 		{/if}
 	</div>
 </section>
@@ -756,6 +770,10 @@
 	.so-form__direct:where(:not(:has(.so-form__direct-heading))) { margin-block-start: 0; }
 	.so-form__direct-heading { margin: 0; color: var(--form-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	.so-form__direct-list { display: flex; flex-direction: column; gap: var(--so-space-2xs); margin: 0; padding: 0; list-style: none; }
+	/* Bring the two labels together inside their separate 44px targets. */
+	.so-form__direct-list.paired { gap: 0; margin-block-start: calc(-0.5 * var(--so-space-sm)); }
+	.so-form__direct-list.paired > li:first-child :global(.so-form__direct-link) { padding-block-start: var(--so-space-sm); }
+	.so-form__direct-list.paired > li:last-child :global(.so-form__direct-link) { padding-block-end: var(--so-space-sm); }
 	:global(.so-form__direct-link) {
 		display: inline-flex;
 		align-items: center;
@@ -795,6 +813,10 @@
 	}
 	/* Close on the work. With room for two columns, keep the photo under the notes. */
 	.so-form__picture { margin: 0; min-width: 0; }
+	.so-form__preparation { container: brief / inline-size; }
+	.so-form__preparation .so-form__notes { margin-block-start: 0; }
+	.so-form__figure { margin: 0; }
+	.so-form__preparation + .so-form__figure { margin-block-start: var(--so-space-lg); }
 	:global(.so-form__detail) { display: block; width: 100%; height: auto; }
 	@media (min-width: 768px) {
 		:where(.so-form--layout-default, .so-form--layout-form-first) .so-form__inner:where(:has(.so-form__picture)) {
