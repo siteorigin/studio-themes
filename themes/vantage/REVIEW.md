@@ -605,3 +605,8 @@ Andrew approved the boxed fields and the colour change on the email link.
 Keep the dialect and time zone hints with their fields. The language pair stays
 editable. The date uses the browser calendar and starts at the visitor’s today.
 Connect the form service and replace the sample email before publishing.
+
+**R69. Common Tongue Privacy uses editable prompts.** Andrew approved prompts
+about interpreter requests, documents sent for translation and access to
+client information. Replace all three sections and the sample email address
+before publishing. Foldwell keeps its own print examples in the same layout.

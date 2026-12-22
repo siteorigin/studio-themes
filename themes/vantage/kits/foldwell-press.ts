@@ -2,7 +2,7 @@
 import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, searchPage, direct } from './shared';
+import { faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, searchPage, privacyPage, direct } from './shared';
 import { connectList, offerCollection, SERVICE_ROW } from './offers';
 
 const EMAIL = 'hello@foldwell.example';
@@ -240,28 +240,11 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
         })
       ]),
       searchPage('', { label: 'Browse all services', page: 'services', advice: 'Search for “binding”, “posters” or “cards”.' }),
-      kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'A starting point for your privacy notice.', inMenu: false }, (b) => [
-        intro(b, { lead: 'Replace these prompts with your own privacy notice before you publish.' }),
-        ...[
-          { heading: 'What we collect', prompt: 'List the details you ask for on the quote form. Include any personal information in print files, such as names on invitations.' },
-          { heading: 'How we use your details', prompt: 'Explain why you need each detail, who can see it and how long you keep quotes and print files.' },
-          { heading: 'Who to contact', prompt: 'Give customers an email address where they can ask to see, correct or delete their information.', contact: true }
-        ].map(({ heading, prompt, contact }, index, sections) => b.place('content.text', {
-          eyebrow: '',
-          heading,
-          body: [para(prompt), ...(contact ? [{ type: 'p', spans: [{ text: EMAIL, link: { type: 'email', target: EMAIL } }] }] : [])]
-        }, {
-          variant: { layout: 'letter' },
-          overrides: {
-            root: { base: {
-              paddingBlockStart: tok(index === 0 ? 'space.section' : 'space.lg'),
-              paddingBlockEnd: tok(index === sections.length - 1 ? 'space.section' : 'space.lg')
-            } },
-            container: { base: { rowGap: tok('space.sm') } },
-            heading: { base: { textStyle: tok('text.h3') } }
-          }
-        }))
-      ])
+      privacyPage(EMAIL, {
+        collect: 'List the details you ask for on the quote form. Include any personal information in print files, such as names on invitations.',
+        use: 'Explain why you need each detail, who can see it and how long you keep quotes and print files.',
+        contact: 'Give customers an email address where they can ask to see, correct or delete their information.'
+      })
     ],
     collections: [
       SERVICES,

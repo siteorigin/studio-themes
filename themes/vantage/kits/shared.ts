@@ -2,6 +2,7 @@
  * What Vantage's kits share: the shell, an inner page's opening, form questions, and the search and privacy pages every
  * kit has. Everything is sample copy for fictional businesses; nothing claims awards, ratings, customers or counts.
  */
+import { tok } from '@catalogue/dsl';
 import { kitPage, pageLink, collectionLink, sampleImage } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 
@@ -63,6 +64,30 @@ type Browse = { label: string; page: string; advice?: string };
 export const searchPage = (lead: string, browse?: Browse) =>
   kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search this site.', inMenu: false }, (b) => [
     b.place('site.search', { heading: 'Search this site', headingLevel: 'h1', lead, ...(browse ? { browseLabel: browse.label, browseLink: pageLink(browse.page), noResultsMessage: browse.advice ?? '' } : {}) })
+  ]);
+
+export const privacyPage = (email: string, prompts: { collect: string; use: string; contact: string }) =>
+  kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'A starting point for your privacy notice.', inMenu: false }, (b) => [
+    intro(b, { lead: 'Replace these prompts with your own privacy notice before you publish.' }),
+    ...[
+      { heading: 'What we collect', prompt: prompts.collect },
+      { heading: 'How we use your details', prompt: prompts.use },
+      { heading: 'Who to contact', prompt: prompts.contact, contact: true }
+    ].map(({ heading, prompt, contact }, index, sections) => b.place('content.text', {
+      eyebrow: '',
+      heading,
+      body: [para(prompt), ...(contact ? [{ type: 'p', spans: [{ text: email, link: { type: 'email', target: email } }] }] : [])]
+    }, {
+      variant: { layout: 'letter' },
+      overrides: {
+        root: { base: {
+          paddingBlockStart: tok(index === 0 ? 'space.section' : 'space.lg'),
+          paddingBlockEnd: tok(index === sections.length - 1 ? 'space.section' : 'space.lg')
+        } },
+        container: { base: { rowGap: tok('space.sm') } },
+        heading: { base: { textStyle: tok('text.h3') } }
+      }
+    }))
   ]);
 
 /** The search and privacy pages stay out of the main menu. */

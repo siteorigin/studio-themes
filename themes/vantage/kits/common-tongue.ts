@@ -2,7 +2,7 @@
 import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
-import { choices, direct, faqs, field, footer, header, intro, muted, pageLink, para, visitorPages } from './shared';
+import { choices, direct, faqs, field, footer, header, intro, muted, pageLink, para, privacyPage, searchPage } from './shared';
 import { connectList, offerCollection, SERVICE_FIELDS, SERVICE_ROW } from './offers';
 
 const EMAIL = 'hello@commontongue.example';
@@ -248,7 +248,12 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
           }
         })
       ]),
-      ...visitorPages({ search: 'Search for a language or service by name. For prices, see Rates.', purpose: 'We use your enquiry to match the languages and date with an interpreter or translator and prepare a quote.', email: EMAIL })
+      searchPage('Search for a language or service by name. For prices, see Rates.'),
+      privacyPage(EMAIL, {
+        collect: 'List the details you ask for when someone requests an interpreter. Include any personal information in documents sent for translation.',
+        use: 'Explain what you share with interpreters and translators, why they need it and how long you keep meeting details and documents.',
+        contact: 'Give clients an email address where they can ask to see, correct or delete their information.'
+      })
     ],
     collections: [SERVICES]
   },
