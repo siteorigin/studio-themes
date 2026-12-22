@@ -129,6 +129,11 @@
 			],
 			"group": "Action"
 		},
+		"searchLast": {
+			"type": "boolean",
+			"label": "Place search after the action on wide screens",
+			"default": false
+		},
 		"showSearch": {
 			"type": "boolean",
 			"label": "Show search",

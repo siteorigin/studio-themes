@@ -510,5 +510,16 @@
 			"legal": [],
 			"social": []
 		}
+	},
+	"regular-links": {
+		"props": {
+			"siteName": "Common Tongue",
+			"emphasizeCurrent": false,
+			"linksHeading": "Languages and rates",
+			"links": [
+				{ "id": "home", "label": "Home", "link": { "type": "url", "target": "https://example.com/" } },
+				{ "id": "rates", "label": "Rates", "link": { "type": "url", "target": "https://example.com/rates" } }
+			]
+		}
 	}
 }

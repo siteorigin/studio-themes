@@ -14,6 +14,7 @@
 		taglineLink = null,
 		tagline = 'Short runs of books, printed, sewn and bound.',
 		linksHeading = 'Explore',
+		emphasizeCurrent = true,
 		links2Heading = '',
 		links3Heading = '',
 		links4Heading = '',
@@ -106,7 +107,7 @@
 						{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
 						{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
 					{/if}
-					<ul class="footer__list">
+					<ul class={['footer__list', !emphasizeCurrent && 'footer__list--quiet']}>
 						{#each column.items as item (item.id)}
 							<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 						{/each}
@@ -220,6 +221,7 @@
 		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	:global(.footer__link:where([aria-current='page'])) { color: inherit; font-weight: var(--so-text-eyebrow-weight); }
+	:where(.footer__list--quiet) :global(.footer__link:where([aria-current='page'])) { color: var(--footer-quiet); font-weight: var(--so-text-body-weight); }
 	@media (hover: hover) {
 		:global(.footer__route:where(a:hover)), :global(.footer__link:where(a:hover)) { color: var(--so-link-hover); }
 	}

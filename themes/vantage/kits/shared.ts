@@ -34,8 +34,8 @@ export const direct = (email: string, phone?: { label: string; link: { type: str
   { id: 'direct-email', label: email, link: { type: 'email', target: email } }
 ];
 
-export const header = (mark: string, ctaLabel: string, ctaKey: string, anchor?: string) => (b: ContentBuilder) => [
-  b.place('shell.header', { siteName: '{siteName}', mark, showSearch: true, ctaLabel, ctaLink: anchor ? { ...pageLink(ctaKey), anchor } : pageLink(ctaKey), ctaStyle: 'plain' })
+export const header = (mark: string, ctaLabel: string, ctaKey: string, { anchor, searchLast = false }: { anchor?: string; searchLast?: boolean } = {}) => (b: ContentBuilder) => [
+  b.place('shell.header', { siteName: '{siteName}', mark, showSearch: true, searchLast, ctaLabel, ctaLink: anchor ? { ...pageLink(ctaKey), anchor } : pageLink(ctaKey), ctaStyle: 'plain' })
 ];
 
 type Contact = { label: string; link: { type: string; target: string } };
@@ -44,15 +44,16 @@ type FooterOptions = {
   tagline: string;
   route: string;
   linksHeading: string;
+  emphasizeCurrent?: boolean;
   contactHeading: string;
   contact: Contact[];
   legal?: Contact[];
 };
-export const footer = ({ mark, tagline, route, linksHeading, contactHeading, contact, legal = [] }: FooterOptions) => (b: ContentBuilder) => [
+export const footer = ({ mark, tagline, route, linksHeading, emphasizeCurrent = true, contactHeading, contact, legal = [] }: FooterOptions) => (b: ContentBuilder) => [
   b.place('shell.footer', {
     siteName: '{siteName}',
     mark, tagline, taglineLink: pageLink(route),
-    linksHeading, contactHeading,
+    linksHeading, emphasizeCurrent, contactHeading,
     contact,
     legal: [...legal, { label: 'Search', link: pageLink('search') }, { label: 'Privacy', link: pageLink('privacy') }],
     copyright: '© {year} {siteName}'

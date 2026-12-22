@@ -31,6 +31,7 @@
 		ctaLink = null,
 		ctaStyle = 'plain',
 		showSearch = false,
+		searchLast = false,
 		notice = '',
 		noticeLabel = '',
 		noticeLink = null,
@@ -372,7 +373,7 @@
 			{/if}
 		</p>
 	{/if}
-	<div class={['so-header__inner', so_o?.container]}>
+	<div class={['so-header__inner', searchLast && 'so-header__inner--search-last', so_o?.container]}>
 		<!-- Without a visible name or a logo's own words, the link is still named for screen readers. -->
 		<a
 			class={['so-header__brand', `so-header__brand--${logoSize}`]}
@@ -560,6 +561,8 @@
 		text-underline-offset: 0.35em;
 	}
 	:global(.so-header__cta) { --so-plain-link-line: none; order: 2; font-weight: var(--so-text-eyebrow-weight); }
+	.so-header__inner--search-last { reading-flow: flex-visual; }
+	:where(.so-header__inner--search-last) :global(.so-header__cta) { order: 0; }
 	.so-header__search { order: 1; justify-content: center; }
 	:global(.so-header__link--parent), :where(.so-header__item--current) > :global(.so-header__link),
 	.so-header__search:where([aria-current]) {
@@ -637,6 +640,7 @@
 
 	/* A long menu uses the same disclosure and keyboard path at every width. */
 	@container (max-width: 1023.98px) or style(--compact-menu: yes) {
+		.so-header__inner--search-last { reading-flow: normal; }
 		.so-header__inner { gap: 6px; min-height: 68px; }
 		.so-header__brand { font-size: clamp(1.12em, 4.85cqw, 1.55em); }
 		.so-header__strapline { display: none; }

@@ -309,3 +309,36 @@ it('shows the Common Tongue language field on a phone and changes only the enqui
     rendered.dispose();
   }
 });
+
+it('puts Common Tongue search after the desktop action and keeps the current footer link at normal weight', { timeout: 120_000 }, async (ctx) => {
+  if (!browser) return ctx.skip();
+  const project = starterProject('vantage', 'common-tongue');
+  project.cases = project.cases.filter((c) => c.route === '/');
+  expect(project.cases).toHaveLength(1);
+  const rendered = await renderCases(project, { shell: true });
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  try {
+    await page.setContent(rendered.html(0));
+    const action = page.locator('.so-header__cta');
+    const search = page.locator('.so-header__search');
+    const left = (selector: string) => page.locator(selector).evaluate((el) => el.getBoundingClientRect().left);
+    expect(await left('.so-header__search')).toBeGreaterThan(await action.evaluate((el) => el.getBoundingClientRect().right));
+    await action.focus();
+    await page.keyboard.press('Tab');
+    expect(await search.evaluate((el) => el === document.activeElement)).toBe(true);
+    const links = page.locator('footer nav a');
+    const current = links.first();
+    expect(await current.getAttribute('aria-current')).toBe('page');
+    const weights = await links.evaluateAll((els) => els.map((el) => getComputedStyle(el).fontWeight));
+    expect(weights.length).toBeGreaterThan(1);
+    expect(new Set(weights).size).toBe(1);
+    await page.locator('.so-header__menu').evaluate((menu) => menu.removeAttribute('hidden'));
+    for (const width of [768, 360]) {
+      await page.setViewportSize({ width, height: 840 });
+      expect(await left('.so-header__search')).toBeLessThan(await left('.so-header__toggle'));
+    }
+  } finally {
+    await page.close();
+    rendered.dispose();
+  }
+});

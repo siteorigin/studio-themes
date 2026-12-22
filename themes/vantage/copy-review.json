@@ -81,7 +81,7 @@
     }
   },
   "shell.footer": {
-    "source": "8422a670a101a1efcbade3ff0497732d1d71a41438b2b32d93db0169f9df0f04",
+    "source": "1ee74e6db67b9f70a9a7c457bd40eea35149b675218c4e9935eaa6a1f2db2aeb",
     "reviewed": {
       "links.label": "The column setting groups the rows. The label is the visible link text and the destination comes from the separate link field."
     }

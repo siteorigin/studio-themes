@@ -57,6 +57,11 @@
 			"default": { "type": "none", "target": "" },
 			"description": "Link the short line below the name to a useful page. Leave this empty for a plain tagline."
 		},
+		"emphasizeCurrent": {
+			"type": "boolean",
+			"label": "Emphasize the current page in navigation columns",
+			"default": true
+		},
 		"linksHeading": {
 			"type": "string",
 			"label": "Column 1 heading",

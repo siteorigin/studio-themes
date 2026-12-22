@@ -218,7 +218,7 @@ export const MORROW_KIT: SiteKit = siteKit(
     collections: [SERVICES]
   },
   {
-    header: header('motion', 'Arrange a service', 'workshop', 'book'),
+    header: header('motion', 'Arrange a service', 'workshop', { anchor: 'book' }),
     footer: footer({ mark: 'motion', tagline: 'Join a shop ride', route: 'rides', linksHeading: 'Bikes and repairs', contactHeading: 'Visit the shop', contact: [{ label: '27 Ferry Road', link: { type: 'page', target: '@page:contact' } }, { label: EMAIL, link: { type: 'email', target: EMAIL } }, PHONE] })
   }
 );

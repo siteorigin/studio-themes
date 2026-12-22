@@ -581,5 +581,14 @@
 		"props": {
 			"links": []
 		}
+	},
+	"search-after-action": {
+		"props": {
+			"siteName": "Common Tongue",
+			"showSearch": true,
+			"searchLast": true,
+			"ctaLabel": "Request an interpreter",
+			"ctaLink": { "type": "url", "target": "https://example.com/request" }
+		}
 	}
 }

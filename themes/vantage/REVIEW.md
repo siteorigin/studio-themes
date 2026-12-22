@@ -626,3 +626,10 @@ With 25 matches, built-in search shows the first 20 and asks visitors to narrow
 the search. There is no second page. [Studio #7051](https://github.com/siteorigin/studio/issues/7051)
 tracks matches from rows that the page hides. Searching for Spanish finds Home
 and Translation, and 85 finds Italian to English.
+
+**R72. Common Tongue ends the desktop header with Search.** Andrew approved
+the search icon after Request an interpreter. In the compact header Search
+still sits before Menu. The current page in the footer navigation uses the
+same weight and colour as its neighbours so it reads separately from the
+column heading. Keep the current page marked for screen readers. Foldwell
+keeps the emphasis from D22.

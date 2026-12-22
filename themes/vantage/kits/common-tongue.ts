@@ -258,7 +258,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
     collections: [SERVICES]
   },
   {
-    header: header('speech', REQUEST, 'contact'),
-    footer: footer({ mark: 'speech', tagline: 'Get a translation quote', route: 'rates', linksHeading: 'Languages and rates', contactHeading: 'For a meeting', contact: [{ label: REQUEST, link: pageLink('contact') }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
+    header: header('speech', REQUEST, 'contact', { searchLast: true }),
+    footer: footer({ mark: 'speech', emphasizeCurrent: false, tagline: 'Get a translation quote', route: 'rates', linksHeading: 'Languages and rates', contactHeading: 'For a meeting', contact: [{ label: REQUEST, link: pageLink('contact') }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
   }
 );
