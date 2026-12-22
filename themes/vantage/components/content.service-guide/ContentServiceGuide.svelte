@@ -174,6 +174,11 @@
 	@media (hover: hover) {
 		:global(.guide__return:where(:hover)) span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 	}
+	@media (min-width: 768px) {
+		.guide__service:where(:only-child) { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 5%; align-items: start; }
+		:where(.guide__service:only-child) :global(.guide__summary) { grid-column: 1; max-width: 54ch; }
+		:where(.guide__service:only-child) .guide__booking { grid-column: 2; grid-row: 1 / 3; margin: 0; padding: 0; }
+	}
 	@media (max-width: 767.98px) {
 		.guide { --guide-space: var(--so-space-xl); }
 		.guide__services { grid-template-columns: minmax(0, 1fr); }

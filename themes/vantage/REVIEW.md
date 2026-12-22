@@ -582,3 +582,9 @@ service pages as in the directory. The body explains the first service and Expla
 covers the second. Each published service supplies its heading, rate and action.
 On Interpreting, pass the title to the form to carry the pair into the request.
 Translation links to Rates. Review the introduction when withdrawing a service.
+
+**R65. English and Spanish offers interpreting only.** Andrew approved the meeting
+details on the left and the hourly rate with the request button on the right.
+On phones the price and button follow the details. Choose Interpreting as the
+service page and leave the second service blank. The request opens with English
+and Spanish filled in.

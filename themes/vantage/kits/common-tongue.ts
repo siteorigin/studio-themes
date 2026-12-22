@@ -79,11 +79,13 @@ const OFFERS = [
     body: [para('Tell us when and where you’re meeting and how many people will speak. Allow time for the interpreter to repeat each point in the other language.')]
   },
   {
-    id: 'en_spanish', bodyTitle: 'Around the table', slug: 'english-and-spanish', title: 'English and Spanish', note: 'Both directions',
+    id: 'en_spanish', slug: 'english-and-spanish', title: 'English and Spanish', note: 'Both directions',
     excerpt: 'Interpreting for conversations, from a one-to-one appointment to a group discussion.',
     shortName: 'English ↔ Spanish', service: interpreting, scope: 'Appointments and group discussions',
-    turn: 'Live interpreting.',
-    body: ['How many people will speak, and which varieties of Spanish do they use? For a video call, tell us where each person will join from and give one time zone for the meeting.']
+    guide: {
+      guideLead: 'We interpret at appointments and group discussions, in person or by video.'
+    },
+    body: [para('Tell us how many people will speak and which varieties of Spanish they use. For video calls, include the start time and time zone.')]
   },
   {
     id: 'en_italian', comparison: 'Captions', option: 'Send the character limit for each line, including spaces. Tell us where each caption will appear.', bodyTitle: 'Reports', slug: 'italian-to-english', title: 'Italian to English', note: 'Into English only',

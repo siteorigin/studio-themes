@@ -250,3 +250,29 @@ it('pairs Common Tongue rates and equal actions with their services on desktop, 
     rendered.dispose();
   }
 });
+
+it('keeps a single Common Tongue rate with its booking link beside the details or below them on phones', { timeout: 120_000 }, async (ctx) => {
+  if (!browser) return ctx.skip();
+  const project = starterProject('vantage', 'common-tongue');
+  project.cases = [{ name: 'spanish', pageId: project.cases[0].pageId, entry: { collectionId: 'languages', entryId: 'en_spanish' } }];
+  const rendered = await renderCases(project);
+  const page = await browser.newPage();
+  try {
+    await page.setContent(rendered.html(0));
+    const service = page.locator('.guide__service');
+    expect(await service.locator('h2').allTextContents()).toEqual(['Interpreting']);
+    expect(await service.locator('.guide__price').textContent()).toBe('$85 per hour');
+    expect(await service.locator('a').getAttribute('href')).toBe('/request/?enquiry=English%20and%20Spanish');
+    for (const width of [1280, 768, 360]) {
+      await page.setViewportSize({ width, height: 1200 });
+      const [summary, booking] = await service.locator('.guide__summary, .guide__booking')
+        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect()));
+      if (width === 360) expect(booking.top).toBeGreaterThanOrEqual(summary.bottom);
+      else expect(booking.left).toBeGreaterThan(summary.right);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+  } finally {
+    await page.close();
+    rendered.dispose();
+  }
+});
