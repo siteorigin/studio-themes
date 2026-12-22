@@ -1,4 +1,12 @@
 {
+	"language-search": {
+		"props": {
+			"heading": "Search this site",
+			"headingLevel": "h1",
+			"lead": "Search for a language or service by name. For prices, see Rates.",
+			"underlineResults": false
+		}
+	},
 	"morrow-workshop": {
 		"props": {
 			"eyebrow": "Morrow Cycle Co.",

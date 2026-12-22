@@ -616,3 +616,13 @@ the wider spacing on Interpreting. The two services and three language pairs
 use the theme’s section padding below the introduction and above the footer.
 The tighter gaps between rows keep each guide together. Rates keeps its own
 spacing around the two offers.
+
+**R71. Common Tongue search titles turn teal on hover.** Andrew approved the
+directory colour for search results, including the words that match the query.
+Turn off “Underline result titles on hover” for this kit. Foldwell keeps its
+2 px underline from round 13. The clear icon and keyboard outline stay visible.
+
+With 25 matches, built-in search shows the first 20 and asks visitors to narrow
+the search. There is no second page. [Studio #7051](https://github.com/siteorigin/studio/issues/7051)
+tracks matches from rows that the page hides. Searching for Spanish finds Home
+and Translation, and 85 finds Italian to English.

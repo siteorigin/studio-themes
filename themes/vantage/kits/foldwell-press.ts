@@ -239,7 +239,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           }
         })
       ]),
-      searchPage('', { label: 'Browse all services', page: 'services', advice: 'Search for “binding”, “posters” or “cards”.' }),
+      searchPage('', { browse: { label: 'Browse all services', page: 'services', advice: 'Search for “binding”, “posters” or “cards”.' } }),
       privacyPage(EMAIL, {
         collect: 'List the details you ask for on the quote form. Include any personal information in print files, such as names on invitations.',
         use: 'Explain why you need each detail, who can see it and how long you keep quotes and print files.',

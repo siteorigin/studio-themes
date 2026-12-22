@@ -27,6 +27,7 @@
 		placeholder = '',
 		buttonLabel = '',
 		clearLabel = '',
+		underlineResults = true,
 		emptyMessage = '',
 		noResultsMessage = '',
 		browseLabel = '',
@@ -270,7 +271,7 @@
 				{#each found.results as result (result.route)}
 					<li class={['site-search__result', so_o?.result]}>
 						<!-- A result found by a search service can open its page at the words found, which takes a fresh load. -->
-						<a class="site-search__link" href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined}>
+						<a class={['site-search__link', underlineResults && 'site-search__link--underline']} href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined}>
 							<span lang={result.lang} dir={result.dir}>{#each result.title as part}{#if part.mark}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}</span>
 						</a>
 						{#if result.excerpt.length}
@@ -386,7 +387,7 @@
 		color: inherit;
 		cursor: pointer;
 	}
-	@media (hover: hover) { .site-search__clear:hover svg { stroke-width: 2.5; } }
+	@media (hover: hover) { .site-search__clear:where(:hover) svg { stroke-width: 2.5; } }
 	.site-search__clear:where(:focus-visible) { outline-color: currentColor; outline-offset: -4px; }
 	.site-search__button { flex: none; max-width: 45%; min-height: 0; margin: 0; border-radius: 0; white-space: normal; text-align: center; }
 	/* The ring inside the button is drawn in its own text colour, which stands out from its fill. */
@@ -414,7 +415,10 @@
 		text-decoration: none;
 	}
 	@media (hover: hover) {
-		.site-search__link:where(:hover) { text-decoration: underline 2px; text-underline-offset: 0.18em; }
+		.site-search__link--underline:where(:hover) { text-decoration: underline 2px; text-underline-offset: 0.18em; }
+		.site-search__link:where(:hover:not(.site-search__link--underline)) {
+			color: var(--so-surface-ink-hover, var(--so-color-directory-hover, var(--so-color-brand-strong)));
+		}
 	}
 	.site-search__excerpt { margin: var(--so-space-xs) 0 0; color: var(--so-color-muted); text-wrap: pretty; }
 	:where(.site-search--tone-inverse) .site-search__excerpt { color: color-mix(in srgb, currentColor 80%, transparent); }

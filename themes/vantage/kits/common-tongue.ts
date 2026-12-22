@@ -248,7 +248,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
           }
         })
       ]),
-      searchPage('Search for a language or service by name. For prices, see Rates.'),
+      searchPage('Search for a language or service by name. For prices, see Rates.', { underlineResults: false }),
       privacyPage(EMAIL, {
         collect: 'List the details you ask for when someone requests an interpreter. Include any personal information in documents sent for translation.',
         use: 'Explain what you share with interpreters and translators, why they need it and how long you keep meeting details and documents.',

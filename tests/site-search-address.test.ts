@@ -325,6 +325,18 @@ it('keeps Vantage search labelled, with a clear icon and an underline on result 
   expect(errors).toEqual([]);
 });
 
+it('uses the directory colour without an underline when Vantage result underlines are off', async (ctx) => {
+  if (!browser) return ctx.skip();
+  const { page, errors } = await open('vantage', '/search/?q=Spanish', { underlineResults: false });
+  await page.addStyleTag({ content: ':root { --so-color-brand: #072f29; --so-color-directory-hover: #00725c; }' });
+  const link = page.locator('.site-search__link');
+  const style = () => link.evaluate((a) => [getComputedStyle(a).color, getComputedStyle(a).textDecorationLine]);
+  expect(await style()).toEqual(['rgb(7, 47, 41)', 'none']);
+  await link.hover();
+  expect(await style()).toEqual(['rgb(0, 114, 92)', 'none']);
+  expect(errors).toEqual([]);
+});
+
 describe("Stator's search as you type", () => {
   it('names the words it searched once the visitor pauses, never each keystroke', async (ctx) => {
     if (!browser) return ctx.skip();
