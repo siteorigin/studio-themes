@@ -281,7 +281,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
     collections: [HIRE_ITEMS]
   },
   {
-    header: header('wing', 'Check a date', 'quote', { searchLast: true }),
+    header: header('wing', 'Check a date', 'quote', { searchLast: true, fullHeightMenu: true }),
     footer: footer({ mark: 'wing', tagline: 'Compare hire packages', route: 'packages', linksHeading: 'Equipment and hire', contactHeading: 'Call the crew', contact: [PHONE, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
   }
 );

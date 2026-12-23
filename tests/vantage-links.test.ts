@@ -121,6 +121,45 @@ it('keeps the current mobile menu link aligned and the open toggle clear', { tim
   }
 });
 
+it('keeps Kestrel’s inset header rule and marks only the current link in the full-height menu', { timeout: 120_000 }, async (ctx) => {
+  if (!browser) return ctx.skip();
+  const project = starterProject('vantage', 'kestrel-hire');
+  project.cases = project.cases.filter((c) => c.route === '/');
+  const rendered = await renderCases(project, { shell: true });
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  try {
+    await page.setContent(rendered.html(0));
+    await page.locator('.so-header__menu').evaluate((menu) => menu.removeAttribute('hidden'));
+    const toggle = page.locator('.so-header__toggle');
+    const nav = page.locator('.so-header__nav');
+    const current = nav.locator('a[aria-current="page"]');
+    const hire = nav.locator('a[href="/hire/"]');
+    const rule = () => page.locator('.so-header__inner').evaluate((el) => {
+      const { left, right } = el.getBoundingClientRect();
+      return [left, innerWidth - right, getComputedStyle(el).borderBottom];
+    });
+    for (const width of [768, 360]) {
+      await page.setViewportSize({ width, height: 840 });
+      const closed = await rule();
+      expect(closed[0]).toBeGreaterThan(0);
+      expect(closed[2]).toMatch(/^2px solid rgb\(/);
+      await toggle.click();
+      expect(await rule()).toEqual(closed);
+      expect(await nav.evaluate((el) => el.getBoundingClientRect().bottom)).toBe(840);
+      expect(await nav.locator('li').evaluateAll((items) => items.every((el) => getComputedStyle(el).borderBottomWidth === '0px'))).toBe(true);
+      const before = await hire.evaluate((a) => getComputedStyle(a).color);
+      await hire.hover();
+      expect(await hire.evaluate((a) => getComputedStyle(a).color)).not.toBe(before);
+      expect(await hire.evaluate((a) => getComputedStyle(a).textDecorationLine)).toBe('none');
+      expect(await current.evaluate((a) => getComputedStyle(a).textDecorationLine)).toBe('underline');
+      await toggle.click();
+    }
+  } finally {
+    await page.close();
+    rendered.dispose();
+  }
+});
+
 it('groups Common Tongue pairs under their services and makes the whole row a link', { timeout: 120_000 }, async (ctx) => {
   if (!browser) return ctx.skip();
   const project = starterProject('vantage', 'common-tongue');

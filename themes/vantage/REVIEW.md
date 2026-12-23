@@ -701,3 +701,13 @@ the matching words in the title the same colour as the rest of the link.
 prompts covering the enquiry form, what the crew needs to know and how
 customers can contact the business. Replace the prompts and the sample
 email address before publishing. Keep the gap below the stepped opening.
+
+**R84. The privacy introduction names the text to replace.** Foldwell,
+Common Tongue and Kestrel tell the owner to replace the text below with
+their own privacy notice before publishing.
+
+**R85. Kestrel’s mobile menu fills the screen below the header.** Andrew
+approved keeping the inset header rule and the underline for the current
+page. The other links change colour on hover. Leave out the row dividers.
+At tablet widths the menu covers the second Check a date in the hero.
+The other kits keep their existing menus.

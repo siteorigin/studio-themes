@@ -32,6 +32,7 @@
 		ctaStyle = 'plain',
 		showSearch = false,
 		searchLast = false,
+		fullHeightMenu = false,
 		notice = '',
 		noticeLabel = '',
 		noticeLink = null,
@@ -398,7 +399,7 @@
 				<summary class="so-header__toggle" aria-controls="so-site-nav" bind:this={toggle}><span lang={textLang('menu')}>{text().menu}</span></summary>
 			</details>
 			<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
-			<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
+			<nav id="so-site-nav" class={['so-header__nav', fullHeightMenu && 'so-header__nav--full']} aria-labelledby={navNameId} bind:this={nav}>
 				<span id={navNameId} hidden lang={textLang('mainNav')}>{text().mainNav}</span>
 				{#if groups.length}
 					<ul class={['so-header__list', so_o?.navList]}>
@@ -654,7 +655,8 @@
 			display: none;
 			flex-direction: column;
 			gap: var(--so-space-lg);
-			max-height: max(14rem, calc(100dvh - 100%));
+			--menu-height: max(14rem, calc(100dvh - 100%));
+			max-height: var(--menu-height);
 			overflow-y: auto;
 			padding: var(--so-space-xs) var(--so-container-gutter) calc(var(--so-space-xl) + var(--so-header-notice, 0px));
 			border-block-start: 1px solid color-mix(in srgb, var(--so-header-on-band) 18%, transparent);
@@ -663,8 +665,14 @@
 			pointer-events: auto;
 		}
 		:where(.so-header__menu[open]) ~ .so-header__nav { display: flex; }
+		.so-header__nav--full { height: var(--menu-height); overscroll-behavior-y: contain; border-block-start: 0; }
 		.so-header__list { flex-direction: column; flex-wrap: nowrap; align-items: stretch; margin: 0; }
 		.so-header__item { flex-wrap: wrap; border-block-end: 1px solid color-mix(in srgb, var(--so-header-on-band) 14%, transparent); }
+		.so-header__nav--full .so-header__item { border-block-end: 0; }
+		@media (hover: hover) {
+			.so-header__nav--full :global(.so-header__link:hover) { color: var(--so-color-accent); }
+			.so-header__nav--full .so-header__item:not(.so-header__item--current) > :global(.so-header__link:not(.so-header__link--parent):hover) { text-decoration: none; }
+		}
 		:global(.so-header__link) { flex: 1; min-height: 52px; padding-inline: 0; font-size: var(--so-text-body-size); white-space: normal; }
 		:where(.so-header__list > .so-header__item) > :global(.so-header__link) { margin: 0; border-radius: 0; }
 		.so-header__sub-toggle { width: 44px; margin: 4px 0 0; }

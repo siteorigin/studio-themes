@@ -34,8 +34,10 @@ export const direct = (email: string, phone?: { label: string; link: { type: str
   { id: 'direct-email', label: email, link: { type: 'email', target: email } }
 ];
 
-export const header = (mark: string, ctaLabel: string, ctaKey: string, { anchor, searchLast = false }: { anchor?: string; searchLast?: boolean } = {}) => (b: ContentBuilder) => [
-  b.place('shell.header', { siteName: '{siteName}', mark, showSearch: true, searchLast, ctaLabel, ctaLink: anchor ? { ...pageLink(ctaKey), anchor } : pageLink(ctaKey), ctaStyle: 'plain' })
+export const header = (mark: string, ctaLabel: string, ctaKey: string, {
+  anchor, searchLast = false, fullHeightMenu = false
+}: { anchor?: string; searchLast?: boolean; fullHeightMenu?: boolean } = {}) => (b: ContentBuilder) => [
+  b.place('shell.header', { siteName: '{siteName}', mark, showSearch: true, searchLast, fullHeightMenu, ctaLabel, ctaLink: anchor ? { ...pageLink(ctaKey), anchor } : pageLink(ctaKey), ctaStyle: 'plain' })
 ];
 
 type Contact = { label: string; link: { type: string; target: string } };

@@ -129,6 +129,12 @@
 			],
 			"group": "Action"
 		},
+		"fullHeightMenu": {
+			"type": "boolean",
+			"label": "Full-height mobile menu",
+			"default": false,
+			"description": "Fill the screen below the header. Leave out the dividers and underline only the current page."
+		},
 		"searchLast": {
 			"type": "boolean",
 			"label": "Place search after the action on wide screens",
