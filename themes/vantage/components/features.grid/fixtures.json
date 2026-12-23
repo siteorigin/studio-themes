@@ -575,6 +575,75 @@
 			]
 		}
 	},
+	"icon-shortcuts": {
+		"variants": {
+			"layout": "four-columns"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"visual": "icons",
+			"items": [
+				{
+					"id": "0",
+					"title": "Workshop",
+					"icon": "wrench",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"description": "",
+					"note": "",
+					"fact": "",
+					"linkLabel": "",
+					"kicker": ""
+				},
+				{
+					"id": "1",
+					"title": "Bikes",
+					"icon": "bike",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"description": "",
+					"note": "",
+					"fact": "",
+					"linkLabel": "",
+					"kicker": ""
+				},
+				{
+					"id": "2",
+					"title": "Saturday rides",
+					"icon": "route",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"description": "",
+					"note": "",
+					"fact": "",
+					"linkLabel": "",
+					"kicker": ""
+				},
+				{
+					"id": "3",
+					"title": "Opening hours",
+					"icon": "clock",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"description": "",
+					"note": "",
+					"fact": "",
+					"linkLabel": "",
+					"kicker": ""
+				}
+			]
+		}
+	},
 	"shortcuts": {
 		"variants": {
 			"layout": "three-columns"

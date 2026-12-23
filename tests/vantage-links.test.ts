@@ -531,3 +531,37 @@ it('keeps Kestrel’s package in the first phone screen with the setup notice an
     rendered.dispose();
   }
 });
+
+it('spreads Morrow’s four icon links across the shop and pairs them on phones', { timeout: 120_000 }, async (ctx) => {
+  if (!browser) return ctx.skip();
+  const project = starterProject('vantage', 'morrow-cycles');
+  project.cases = project.cases.filter((c) => c.route === '/');
+  const rendered = await renderCases(project, { shell: true });
+  const page = await browser.newPage();
+  try {
+    await page.setContent(rendered.html(0));
+    const links = page.locator('.features__grid a');
+    expect(await links.allTextContents().then((labels) => labels.map((s) => s.trim()))).toEqual([
+      'Workshop', 'Bikes', 'Saturday rides', 'Opening hours'
+    ]);
+    expect(await links.evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual([
+      '/workshop/', '/bikes/', '/rides/', '/visit/'
+    ]);
+    expect(await links.locator('svg[aria-hidden="true"]').count()).toBe(4);
+    for (const width of [1280, 768, 360, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      const box = await page.locator('.features').boundingBox();
+      const grid = await page.locator('.features__grid').boundingBox();
+      const rects = await links.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()));
+      expect(new Set(rects.map((r) => r.top)).size).toBe(width < 740 ? 2 : 1);
+      expect(grid!.y - box!.y).toBeCloseTo((box!.height - grid!.height) / 2, 0);
+      expect(grid!.y - box!.y).toBeGreaterThanOrEqual(width < 740 ? 26 : 36);
+      expect(rects[0].left).toBeCloseTo(grid!.x, 0);
+      expect(rects[3].right).toBeCloseTo(grid!.x + grid!.width, 0);
+      expect(rects.every((r) => r.height >= 44 && r.right <= width)).toBe(true);
+    }
+  } finally {
+    await page.close();
+    rendered.dispose();
+  }
+});

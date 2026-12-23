@@ -558,7 +558,7 @@ ${ALL_PANELS()}
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
-:where(.hero, .intro) + section.so-section:is(.features, .menu, .pricing):not([class*='so-o-']) { padding-block-start: clamp(2.5rem, 4.2vw, 5rem); }
+:where(.hero, .intro) + section.so-section:is(.features, .menu, .pricing):not(.features--icon-shortcuts, [class*='so-o-']) { padding-block-start: clamp(2.5rem, 4.2vw, 5rem); }
 ${BAND_AFTER_SAME_TONE} { padding-block-start: 0; }
 /* A final sign meets the stepped footer without a third colour between them. */
 main > .cta--frame-band.cta--tone-muted:last-child { padding-block-end: 6vw; background: var(--so-color-accent); }

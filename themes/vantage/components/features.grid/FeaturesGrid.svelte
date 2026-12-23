@@ -70,8 +70,10 @@
 	const programme = (item) => directory && (has(item.duration) || has(item.fee) || has(referenceLabel) || !!profile);
 	const promoted = (item) => directory && !programme(item) && !has(item.fact) && !described(item) && has(item.note);
 	// Title-only shortcuts share a line. Adding any detail brings back the full cards.
-	const shortcuts = $derived(variant_layout === 'three-columns' && visual === 'none' && !hasIntro &&
+	const titlesOnly = $derived(!hasIntro &&
 		items?.every((item) => has(item.title) && !has(item.kicker) && !has(item.note) && !has(item.fact) && !has(item.fee) && !has(item.duration) && !described(item)));
+	const shortcuts = $derived(titlesOnly && variant_layout === 'three-columns' && visual === 'none');
+	const iconShortcuts = $derived(titlesOnly && variant_layout === 'four-columns' && visual === 'icons');
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
@@ -131,7 +133,7 @@
 {/snippet}
 
 <section
-	class={['features', 'so-section', shortcuts && 'features--shortcuts', labelled && 'features--labelled', directory && showMore && 'features--with-more', showRates && 'features--rates', directory && 'features--directory', routeView === 'index' && 'features--index', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--shape-${imageShape}`, `features--visual-${visual}`, so_o?.root, className]}
+	class={['features', 'so-section', shortcuts && 'features--shortcuts', iconShortcuts && 'features--icon-shortcuts', labelled && 'features--labelled', directory && showMore && 'features--with-more', showRates && 'features--rates', directory && 'features--directory', routeView === 'index' && 'features--index', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--shape-${imageShape}`, `features--visual-${visual}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	hidden={!so_editing && !hasRows && (!hasIntro || !!profile || routeView === 'starts')}
 >
@@ -187,7 +189,16 @@
 							<div class="features__name">
 								{#if has(item.kicker) && (!startsOnly || !has(item.title))}<p data-so-text={so_text?.('items.kicker', item.id)} class="features__kicker">{item.kicker}</p>{/if}
 								{#if has(item.title)}
-									<svelte:element this={itemHeading} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{#if titleLinked(item)}<SoLink link={item.link} appearance="plain" class="features__title-link" data-so-text={so_text?.('items.title', item.id)}>{item.title}</SoLink>{:else}<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>{/if}</svelte:element>
+									{#snippet shortcutIcon()}
+										{#if iconShortcuts && has(item.icon)}<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />{/if}
+									{/snippet}
+									<svelte:element this={itemHeading} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>
+										{#if titleLinked(item)}
+											<SoLink link={item.link} appearance="plain" class="features__title-link" data-so-text={so_text?.('items.title', item.id)}>{@render shortcutIcon()}{item.title}</SoLink>
+										{:else}
+											{@render shortcutIcon()}<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>
+										{/if}
+									</svelte:element>
 								{/if}
 								{#if programme(item) && has(item.fact)}
 									<p data-so-text={so_text?.('items.fact', item.id)} class="features__date">{item.fact}</p>
@@ -213,7 +224,7 @@
 											class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]}
 										/>
 									</div>
-								{:else if icons && has(item.icon)}
+								{:else if icons && !iconShortcuts && has(item.icon)}
 									<div class="features__mark">
 										<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 									</div>
@@ -565,4 +576,39 @@
 		padding-block: var(--so-space-xs);
 	}
 	:where(.features--shortcuts) :global(.features__title-link)::after { position: static; font-size: 0.85em; min-width: 0; min-height: 0; margin-inline-start: 0.3em; }
+
+	/* Keep each icon inside the link. Longer labels can take another line. */
+	.features:where(.features--icon-shortcuts) { padding-block: clamp(2.25rem, 4.2vw, 4.25rem); }
+	:where(.features--icon-shortcuts) .features__grid {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--so-space-sm);
+	}
+	:where(.features--icon-shortcuts) .features__card { padding: 0; border: 0; }
+	:where(.features--icon-shortcuts) .features__title {
+		font-size: clamp(1.06em, 1.85cqw, 1.88em);
+		line-height: 1.15;
+	}
+	:where(.features--icon-shortcuts) .features__title:where(:not(:has(a))),
+	:where(.features--icon-shortcuts) :global(.features__title-link) {
+		display: flex;
+		align-items: center;
+		gap: clamp(0.6rem, 1.1cqw, 1.2rem);
+		min-height: 48px;
+	}
+	:where(.features--icon-shortcuts) :global(.features__icon) { flex: none; width: 1.32em; height: 1.32em; stroke-width: 1.65; }
+	@media (width < 740px) {
+		.features:where(.features--icon-shortcuts) { padding-block: 1.625rem; }
+	}
+	@container (width < 740px) {
+		:where(.features--icon-shortcuts) .features__grid {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			row-gap: var(--so-space-sm);
+		}
+		:where(.features--icon-shortcuts) .features__title { font-size: clamp(0.88em, 4.3cqw, 1.08em); }
+		:where(.features--icon-shortcuts) .features__title:where(:not(:has(a))),
+		:where(.features--icon-shortcuts) :global(.features__title-link) { gap: var(--so-space-xs); }
+	}
 </style>

@@ -711,3 +711,9 @@ approved keeping the inset header rule and the underline for the current
 page. The other links change colour on hover. Leave out the row dividers.
 At tablet widths the menu covers the second Check a date in the hero.
 The other kits keep their existing menus.
+
+**R86. Morrow gives the four shop links more space.** Andrew chose the
+roomier icon row on Home. This revises the three links in R59. Workshop
+still comes first, followed by Bikes, Saturday rides and Opening hours.
+The last link opens Visit. Keep two links per row on phones. Adding a
+description brings back the full cards.

@@ -1,4 +1,4 @@
-/** Three routes from the shop to bikes, repairs and rides. The workshop shows the wheel adjustment and lists the jobs. */
+/** Four routes to the workshop, bikes, rides and shop hours. The workshop shows the wheel adjustment and lists the jobs. */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
 import { faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct } from './shared';
@@ -11,15 +11,13 @@ const NO_IMAGE = { assetId: null, alt: '' };
 /** What a list of offers says with none published: where to ask instead. */
 const EMPTY = 'No prices are listed just now. Ring or write to the shop from the Visit page and we’ll quote the work.';
 
-/*
- * Three direct choices before the price list. Each title is the link.
- */
 const ROUTES = [
-  ['Workshop', 'workshop'],
-  ['Bikes', 'bikes'],
-  ['Saturday rides', 'rides']
-].map(([title, key], i) => ({
-  id: `route-${i + 1}`, icon: 'bike', title, note: '', image: NO_IMAGE, fact: '', description: '', linkLabel: '', link: pageLink(key)
+  ['Workshop', 'workshop', 'wrench'],
+  ['Bikes', 'bikes', 'bike'],
+  ['Saturday rides', 'rides', 'route'],
+  ['Opening hours', 'contact', 'clock']
+].map(([title, key, icon], i) => ({
+  id: `route-${i + 1}`, icon, title, note: '', image: NO_IMAGE, fact: '', description: '', linkLabel: '', link: pageLink(key)
 }));
 
 /**
@@ -105,7 +103,7 @@ export const MORROW_KIT: SiteKit = siteKit(
           secondaryLink: NONE,
           image: sampleImage('morrow-horizon'), framing: 'right', titleSize: 'compact'
         }),
-        b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: ROUTES, visual: 'none' }, { variant: { layout: 'three-columns' } }),
+        b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: ROUTES, visual: 'icons' }, { variant: { layout: 'four-columns' } }),
         // The workshop's first four jobs, each with its price and time, read from the jobs themselves. The ride calendar is
         // on Rides alone; the third link above leads there (app review A1-01).
         connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Workshop prices', lead: '', items: PREVIEW, priceStyle: 'compact', previewCount: 4, moreLabel: 'All workshop prices', moreLink: pageLink('workshop'), note: 'Prices are for labour. Parts are agreed with you first.' }, muted), 'services', { name, price, tags, actionLink }, { empty: EMPTY }),
