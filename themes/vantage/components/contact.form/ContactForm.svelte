@@ -771,6 +771,9 @@
 	.so-form__direct-heading { margin: 0; color: var(--form-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	.so-form__direct-list { display: flex; flex-direction: column; gap: var(--so-space-2xs); margin: 0; padding: 0; list-style: none; }
 	/* Bring the two labels together inside their separate 44px targets. */
+	.so-form__direct:where(:has(.paired)):where(:has(.so-form__direct-heading)) { margin-block-start: var(--so-space-2xs); gap: 0; }
+	:where(.so-form__direct:has(.paired)) .so-form__direct-heading { line-height: 1.2; }
+	:where(.so-form__direct:has(.paired):has(.so-form__direct-heading)) + .so-form__status--alternative { margin-block-start: calc(-1 * var(--so-space-xs)); }
 	.so-form__direct-list.paired { gap: 0; margin-block-start: calc(-0.5 * var(--so-space-sm)); }
 	.so-form__direct-list.paired > li:first-child :global(.so-form__direct-link) { padding-block-start: var(--so-space-sm); }
 	.so-form__direct-list.paired > li:last-child :global(.so-form__direct-link) { padding-block-end: var(--so-space-sm); }

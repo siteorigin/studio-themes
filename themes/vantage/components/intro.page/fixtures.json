@@ -1,4 +1,16 @@
 {
+	"offer-with-price": {
+		"props": {
+			"heading": "Standard service",
+			"lead": "We adjust the gears and brakes, true both wheels, then clean and lubricate your bike.",
+			"terms": "$45",
+			"priceBasis": "labor only",
+			"detailFact": "Same day Tue–Fri",
+			"actionLabel": "Arrange a service",
+			"actionLink": { "type": "url", "target": "https://example.com/workshop/" }
+		},
+		"variants": { "layout": "offer" }
+	},
 	"foldwell-binding": {
 		"props": {
 			"heading": "Book printing",

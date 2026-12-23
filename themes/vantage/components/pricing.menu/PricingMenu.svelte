@@ -9,6 +9,10 @@
 		headingLevel = 'h2',
 		lead = 'Each price is for the plainest version. Your job is quoted before anything is printed.',
 		items,
+		requestHeading = '',
+		requestLabel = '',
+		requestLink = null,
+		requestDescription = '',
 		previewCount = 0,
 		moreLabel = '',
 		moreLink = null,
@@ -53,14 +57,15 @@
 		}
 		return [plain, ...named].filter((g) => g.items.length);
 	});
+	const request = $derived(has(requestLabel) && (has(requestLink) || so_editing));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** One list of prices with no category sits beside the introduction when there is room, split by Heading width. */
-	const beside = $derived(hasIntro && groups.length === 1 && !has(groups[0].label));
+	const beside = $derived(!request && hasIntro && groups.length === 1 && !has(groups[0].label));
 </script>
 
 <section
-	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, `menu--style-${priceStyle}`, `menu--leader-${leader}`, so_o?.root, className]}
-	hidden={!so_editing && !hasIntro && !groups.length}
+	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, `menu--style-${priceStyle}`, `menu--leader-${leader}`, variant_layout === 'default' && priceStyle === 'display' && 'menu--services', so_o?.root, className]}
+	hidden={!so_editing && !hasIntro && !groups.length && !request}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['menu__inner', so_o?.container]}>
@@ -106,6 +111,21 @@
 						</ul>
 					</div>
 				{/each}
+				{#if request}
+					<div class={['menu__group', has(requestHeading) && 'menu__group--named']}>
+						{#if has(requestHeading)}
+							<svelte:element this={itemHeading} class={['menu__category', so_o?.category]} data-so-text={so_text?.('requestHeading')}>{requestHeading}</svelte:element>
+						{/if}
+						<div class="menu__items">
+							<div class={['menu__item', 'menu__request', so_o?.item]}>
+								<p class={['menu__name', so_o?.name]}>
+									<SoLink link={requestLink} appearance="plain" class="menu__name-link" data-so-text={so_text?.('requestLabel')}>{requestLabel}<svg aria-hidden="true" width="0.8em" height="0.8em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></SoLink>
+								</p>
+								{#if has(requestDescription)}<p class={['menu__description', so_o?.description]} data-so-text={so_text?.('requestDescription')}>{requestDescription}</p>{/if}
+							</div>
+						</div>
+					</div>
+				{/if}
 			</div>
 			{#if shorten}
 				<div class="menu__more">
@@ -266,5 +286,34 @@
 	}
 	@media (width < 768px) {
 		.menu:where(:has(.menu__ledger--preview)) { padding-block: 3rem 2.25rem; }
+	}
+
+	/* Keep the request outside the connected rows, so owners can add or withdraw jobs independently. */
+	:where(.menu__request) :global(.menu__name-link) { display: inline-flex; align-items: baseline; gap: 0.45em; }
+	:where(.menu__request) :is(.menu__description, .menu__name) { grid-column: 1 / -1; }
+	:where(.menu__request) .menu__description { max-width: 52ch; }
+	:where(.menu__request) svg:dir(rtl) { transform: scaleX(-1); }
+	.menu:where(.menu--services) { padding-block: clamp(3rem, 6vw, 6.75rem); scroll-margin-top: var(--so-header-offset, 5.5rem); }
+	:where(.menu--services) :is(.menu__ledger, .menu__items) { max-width: none; }
+	:where(.menu--services) .menu__intro { grid-template-columns: minmax(0, 1fr); gap: var(--so-space-sm); margin-block-end: clamp(1.5rem, 3vw, 3rem); }
+	:where(.menu--services) :is(.menu__intro-title, .menu__lead) { grid-column: 1 / -1; }
+	:where(.menu--services) .menu__lead { max-width: none; text-wrap: pretty; font-size: var(--so-text-body-size); }
+	:where(.menu--services) :is(.menu__description, .menu__badge) { font-size: var(--so-text-body-size); }
+	:where(.menu--services) .menu__description { margin-block-start: var(--so-space-xs); }
+	:where(.menu--services) .menu__item:where(:last-child) { border-block-end: none; }
+	@media (min-width: 768px) {
+		:where(.menu--services) .menu__category { line-height: 1.16; }
+		:where(.menu--services) .menu__group { border-block-start: 1px solid var(--menu-rule); }
+		:where(.menu--services) :is(.menu__item, .menu__category) { padding-block: clamp(1.25rem, 1.8vw, 2rem); }
+	}
+	@media (min-width: 1024px) {
+		:where(.menu--services) .menu__item { grid-template-columns: minmax(0, 1fr) minmax(0, 0.4fr) minmax(5rem, auto); column-gap: clamp(1.5rem, 3vw, 3rem); }
+		:where(.menu--services) .menu__price { grid-column: 3; white-space: normal; overflow-wrap: anywhere; }
+		:where(.menu--services) .menu__badges { grid-column: 2; grid-row: 1; margin: 0; }
+	}
+	@media (width < 768px) {
+		:where(.menu--services) .menu__groups { gap: 1.25rem; }
+		:where(.menu--services) .menu__category { font-size: var(--so-text-body-size); padding-block: 1rem 0.25rem; }
+		:where(.menu--services) :is(.menu__description, .menu__badges) { grid-column: 1 / -1; }
 	}
 </style>

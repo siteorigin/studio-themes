@@ -91,6 +91,44 @@ function serviceEntry(b: ContentBuilder) {
   return [b.el('offer', 'article', { name: 'Service' }, [intro, content, neighbours(b, true)])];
 }
 
+const REPAIR_LAYOUT = collectionLayout(
+  {
+    id: 'repair', name: 'Workshop service', target: 'entry', kind: 'structured',
+    description: 'A description beside the price, turnaround and next step. A link below the details returns to the price list.',
+    tags: ['service', 'workshop', 'repair']
+  },
+  (b) => {
+    const opening = b.place('intro.page', {
+      eyebrow: '', heading: { $entry: 'title' }, headingLevel: 'h1', showBreadcrumbs: true,
+      lead: { $entry: 'field.introduction' }, terms: { $entry: 'field.price' },
+      priceBasis: { $entry: 'field.basis' }, detailFact: { $entry: 'field.fact' }, ...nextStep
+    } as never, { variant: { tone: 'muted', layout: 'offer' } });
+    const details = b.el('details', 'div', { name: 'Practical details', when: { $entry: 'body' }, styles: {
+      base: {
+        layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', gap: tok('space.lg'), align: 'start',
+        paddingBlock: 'clamp(3rem, 6vw, 6.75rem)'
+      },
+      phone: { layout: 'stack', gap: tok('space.md') }
+    } }, [
+      b.text('detail-heading', 'h2', { $entry: 'field.bodyTitle' }, {
+        name: 'Subject', when: { $entry: 'field.bodyTitle' }, styles: { textStyle: tok('text.trade'), customCss: 'margin: 0' }
+      }),
+      b.rich('body', { $entry: 'body' }, { name: 'Description', styles: { maxWidth: tok('container.reading'), customCss: 'grid-column: -2 / -1' } })
+    ]);
+    const compare = b.el('compare', 'div', { name: 'Price list', collapseEmpty: true,
+      styles: { paddingBlockStart: tok('space.md'), borderBlockStart: tok('border.default') }
+    }, [
+      b.link('compare-link', { ...pageLink('workshop'), anchor: 'prices' }, 'Compare services', 'text', { name: 'Compare services' })
+    ]);
+    const content = b.el('content', 'div', { name: 'Service information', styles: {
+      paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.xl')
+    } }, [
+      b.el('measure', 'div', { name: 'Content width', styles: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } }, [details, compare])
+    ]);
+    return [b.el('repair', 'article', { name: 'Workshop service' }, [opening, content])];
+  }
+);
+
 const HIRE_LAYOUT = collectionLayout(
   {
     id: 'hire', name: 'Equipment hire', target: 'entry', kind: 'structured',
@@ -402,4 +440,4 @@ export const DIRECTORY_LAYOUT = collectionLayout(
   }
 );
 
-export const VANTAGE_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, SERVICE_LAYOUT, HIRE_LAYOUT, LANGUAGE_LAYOUT, WORK_LAYOUT, COURSE_LAYOUT, TUTOR_LAYOUT, DIRECTORY_LAYOUT];
+export const VANTAGE_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, SERVICE_LAYOUT, REPAIR_LAYOUT, HIRE_LAYOUT, LANGUAGE_LAYOUT, WORK_LAYOUT, COURSE_LAYOUT, TUTOR_LAYOUT, DIRECTORY_LAYOUT];

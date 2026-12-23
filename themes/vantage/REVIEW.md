@@ -735,3 +735,9 @@ its own cost. A Pacific Northwest road scene replaces the British lane on this p
 **R90. Morrow Home.** The introduction names the shop’s work. Andrew chose the two-column
 comparison with the link to all prices beside the heading. On phones the four prices form one
 list with the link below. The repair invitation uses one action above the stepped footer.
+
+**R91. Workshop and service pages.** Andrew chose the layout with the price, labor basis
+and turnaround together beside the service description. Home, Workshop and each service
+read the same price and turnaround from the service entry. The standard jobs come first
+and custom work ends the list. Five services fill in the drop-off request. Flat tire repair
+links to walk-in hours. Compare services returns to the list in place of post navigation.

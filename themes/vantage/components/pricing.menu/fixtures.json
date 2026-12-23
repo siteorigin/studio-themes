@@ -3,6 +3,11 @@
 		"props": {
 			"eyebrow": "Workshop",
 			"heading": "Service menu",
+			"priceStyle": "display",
+			"requestHeading": "Custom work",
+			"requestLabel": "Email for a quote",
+			"requestLink": { "type": "email", "target": "shop@morrowcycles.example" },
+			"requestDescription": "Include your bike’s make and model and describe the work you need.",
 			"lead": "Labour prices. We quote for parts before fitting anything, and most jobs are ready the same day.",
 			"items": [
 				{

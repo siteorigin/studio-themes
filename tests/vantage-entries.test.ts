@@ -464,3 +464,31 @@ it('previews four workshop prices at Morrow and keeps a direct route to all serv
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+it('keeps Morrow service prices and turnaround in sync and sends walk-ins to shop hours', async () => {
+  const initial = createStarterState('morrow-cycles', 'Morrow Cycle Co.', true, 'vantage');
+  const { state } = applyOperations(initial, [{
+    type: 'entry.update', collectionId: 'services', entryId: 'en_standardservice',
+    values: { price: '$49', fact: 'Next day' }
+  }]);
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), [
+    'src/routes/+page.svelte', 'src/routes/workshop/+page.svelte',
+    'src/routes/workshop/standard-service/+page.svelte', 'src/routes/workshop/puncture/+page.svelte'
+  ]);
+  try {
+    const [home, list, service, flat] = module.pages.map((page) => module.render(page, { props: {} }).body.replace(/<!--.*?-->/g, ''));
+    for (const html of [home, list, service]) {
+      expect(html).toContain('$49');
+      expect(html).toContain('Next day');
+      expect(html).not.toContain('$45');
+    }
+    expect(list).toMatch(/id="prices".*Wheel build.*Custom work.*mailto:shop@morrowcycles.example/s);
+    expect(service).toContain('href="/workshop/?enquiry=Standard%20service#book"');
+    expect(service).toContain('href="/workshop/#prices"');
+    expect(service).not.toMatch(/Previous:|Next:/);
+    expect(flat).toContain('href="/visit/#hours"');
+    expect(flat).not.toContain('?enquiry=');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

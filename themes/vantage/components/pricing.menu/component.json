@@ -232,6 +232,35 @@
 				}
 			]
 		},
+		"requestHeading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "",
+			"group": "Custom work"
+		},
+		"requestLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"group": "Custom work",
+			"description": "Offer a quote after the last group of prices. Leave blank to omit this row."
+		},
+		"requestLink": {
+			"type": "link",
+			"label": "Destination",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Custom work"
+		},
+		"requestDescription": {
+			"type": "string",
+			"label": "Instructions",
+			"default": "",
+			"group": "Custom work",
+			"multiline": true
+		},
 		"previewCount": {
 			"type": "number",
 			"label": "Items in a preview",
@@ -261,6 +290,9 @@
 		"heading",
 		"lead",
 		"note",
+		"requestHeading",
+		"requestLabel",
+		"requestDescription",
 		"items.name",
 		"items.price",
 		"items.description"

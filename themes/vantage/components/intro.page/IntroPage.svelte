@@ -18,6 +18,7 @@
 		heading = 'Page title',
 		turn = '',
 		terms = '',
+		priceBasis = '',
 		subject = '',
 		headingLevel = 'h1',
 		lead = '',
@@ -55,6 +56,7 @@
 	const acting = $derived(has(actionLabel) && (has(actionLink) || so_editing));
 	const hasContent = $derived(steps.length > 0 || has(eyebrow) || titled || has(lead) || acting || alternative || factLine || slot_metadata);
 	const pictured = $derived(!!detail?.src);
+	const offer = $derived(variant_layout === 'offer' && !pictured);
 	const whole = $derived(pictured && (pictureFit === 'contain' || (pictureFit === 'auto' && detail.width && detail.height && (detail.height > detail.width || detail.width > 2 * detail.height))));
 	const long = $derived((heading?.length ?? 0) + (turn?.length ?? 0) > 48);
 	const factLine = $derived(has(terms) || has(detailFact) || has(session) || has(fee));
@@ -81,6 +83,26 @@
 	}
 </script>
 
+{#snippet breadcrumbs()}
+	<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
+	<nav class={['intro__breadcrumb', so_o?.breadcrumb]} aria-labelledby={nameId}>
+		<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
+		<ol class="intro__crumbs">
+			{#each steps as step, i (i)}
+				<li class="intro__crumb">
+					{#if i < steps.length - 1}
+						{#if i > 0}<span aria-hidden="true" class="intro__separator">/</span>{/if}
+						<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a>
+					{:else}
+						<!-- The page's own name follows as its title: said to a screen reader here, not shown twice. -->
+						<span aria-current="page" class="so-visually-hidden">{step.name}</span>
+					{/if}
+				</li>
+			{/each}
+		</ol>
+	</nav>
+{/snippet}
+
 <section
 	class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, `intro--size-${titleSize}`, inverseEdge && 'intro--inverse-edge', pictured && 'intro--pictured', whole && 'intro--whole', slot_metadata && 'intro--metadata', !pictured && !titled && !has(lead) && !has(eyebrow) && !factLine && !slot_metadata && !steps.length && acting && 'intro--action', long && 'intro--long', so_o?.root, className]}
 	id={so_id}
@@ -89,28 +111,11 @@
 >
 	<div class={['intro__container', so_o?.container]}>
 		{#if hasContent}
+			{#if offer && steps.length}{@render breadcrumbs()}{/if}
 			<div class={['intro__content', so_o?.content]}>
-				{#if steps.length || has(eyebrow) || titled || factLine || slot_metadata}
+				{#if steps.length || has(eyebrow) || titled || factLine || slot_metadata || (offer && has(lead))}
 					<div class={['intro__title', so_o?.title]}>
-						{#if steps.length}
-							<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
-							<nav class={['intro__breadcrumb', so_o?.breadcrumb]} aria-labelledby={nameId}>
-								<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
-								<ol class="intro__crumbs">
-									{#each steps as step, i (i)}
-										<li class="intro__crumb">
-											{#if i < steps.length - 1}
-												{#if i > 0}<span aria-hidden="true" class="intro__separator">/</span>{/if}
-												<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a>
-											{:else}
-												<!-- The page's own name follows as its title: said to a screen reader here, not shown twice. -->
-												<span aria-current="page" class="so-visually-hidden">{step.name}</span>
-											{/if}
-										</li>
-									{/each}
-								</ol>
-							</nav>
-						{/if}
+						{#if !offer && steps.length}{@render breadcrumbs()}{/if}
 						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 						{#if titled}
 							<svelte:element this={headingLevel} data-appear={headingEntrance === 'words' ? 'words' : undefined} class={['intro__heading', so_o?.heading]}>
@@ -124,7 +129,10 @@
 								{#if has(fee)}<span data-so-text={so_text?.('fee')} class="intro__fee">{fee}</span>{/if}
 							</p>
 						{/if}
-						{#if has(terms) || has(detailFact)}
+						{#if offer && has(lead)}
+							<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>
+						{/if}
+						{#if !offer && (has(terms) || has(detailFact))}
 							<p class="intro__fact">
 								{#if has(terms)}<strong data-so-text={so_text?.('terms')} class="intro__terms">{terms}</strong>{/if}
 								{#if has(detailFact)}<span data-so-text={so_text?.('detailFact')}>{detailFact}</span>{/if}
@@ -132,9 +140,19 @@
 						{/if}
 					</div>
 				{/if}
-				{#if has(lead) || acting || alternative}
+				{#if (offer ? has(terms) || has(detailFact) : has(lead)) || acting || alternative}
 					<div class={['intro__description', so_o?.description]}>
-						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+						{#if offer}
+							<div>
+								{#if has(terms)}
+									<p class="intro__price">
+										<strong data-so-text={so_text?.('terms')}>{terms}</strong>
+										{#if has(priceBasis)}<span data-so-text={so_text?.('priceBasis')}>{priceBasis}</span>{/if}
+									</p>
+								{/if}
+								{#if has(detailFact)}<p class="intro__timing" data-so-text={so_text?.('detailFact')}>{detailFact}</p>{/if}
+							</div>
+						{:else if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 						{#if acting}
 							<SoLink data-so-text={so_text?.('actionLabel')} link={enquiry(actionLink, has(subject) ? subject : heading)} appearance="primary" class={['intro__action', so_o?.action]}>{actionLabel}<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12H21M13 4L21 12 13 20"/></svg></SoLink>
 						{/if}
@@ -235,7 +253,7 @@
 		text-decoration: none;
 	}
 	.intro__description:where(:has(:global(.intro__action--text[href^="tel:"]))) { gap: var(--so-space-sm); }
-	:where(.intro) :global(.intro__action--text[href^="tel:"]) { font-size: var(--so-text-lead-size); display: inline-flex; align-items: center; }
+	:where(.intro) :global(.intro__action--text:where([href^="tel:"])) { font-size: var(--so-text-lead-size); display: inline-flex; align-items: center; }
 	:global(.intro__action--text)::after { content: none; }
 	.intro__figure { min-width: 0; margin: 0; }
 	:global(.intro__media) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
@@ -248,7 +266,7 @@
 	:where(.intro--long.intro--size-compact) .intro__heading { font-size: min(3.65cqw, 3.765em); font-variation-settings: 'wdth' 87; }
 
 	@container (min-width: 768px) {
-		:where(.intro:not(.intro--pictured).intro--layout-split) .intro__content:where(:has(.intro__description:not(:empty))) {
+		:where(.intro:not(.intro--pictured):is(.intro--layout-split, .intro--layout-offer)) .intro__content:where(:has(.intro__description:not(:empty))) {
 			grid-template-columns: minmax(0, calc(95% * var(--intro-share, 7) / 12)) minmax(0, 1fr);
 		}
 		/* Use the same five columns and gutter as an adjoining enquiry form. */
@@ -336,5 +354,24 @@
 		:where(.intro--inverse-edge.intro--pictured:not(.intro--whole, .intro--long)) .intro__title { max-width: 50%; }
 		:where(.intro--inverse-edge.intro--pictured:not(.intro--whole, .intro--long)) .intro__description { max-width: 44%; }
 		:where(.intro--inverse-edge.intro--pictured) .intro__lead { text-wrap: balance; }
+	}
+
+	/* Keep an offer's price, basis and turnaround beside the action, even with a long title. */
+	:where(.intro--layout-offer:not(.intro--pictured)) .intro__heading { font-size: clamp(1.9em, 5.95cqw, 5.4em); }
+	:where(.intro--layout-offer:not(.intro--pictured)) .intro__lead { margin-block-start: clamp(1rem, 1.5cqw, 1.5rem); max-width: 44ch; text-wrap: pretty; }
+	.intro__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.65rem; margin: 0; font-weight: var(--so-text-button-weight); }
+	.intro__price strong { font: var(--so-text-h2-weight) clamp(2.6em, 4.1cqw, 4.25em)/1 var(--so-font-display); letter-spacing: var(--so-text-h2-tracking); }
+	.intro__timing { margin: var(--so-space-xs) 0 0; text-wrap: balance; }
+	@container (min-width: 768px) {
+		:where(.intro--layout-offer:not(.intro--pictured)) .intro__content { align-items: start; }
+		:where(.intro--layout-offer:not(.intro--pictured)) .intro__container { padding-block-end: calc(min(6cqw, 6rem) + clamp(2.25rem, 3cqw, 3rem)); }
+		:where(.intro--layout-offer:not(.intro--pictured)) .intro__description { padding-block-start: 0.26cqw; }
+	}
+	@container (width < 768px) {
+		:where(.intro--layout-offer:not(.intro--pictured)) .intro__heading { font-size: min(11.3cqw, 4.235em); }
+		:where(.intro--layout-offer:not(.intro--pictured)) .intro__description { gap: 1.25rem; }
+		:where(.intro--layout-offer:not(.intro--pictured)) .intro__content { row-gap: 1.4rem; }
+		.intro__price strong { font-size: 2.12em; }
+		.intro__timing { font-size: var(--so-text-button-size); margin-block-start: 5px; }
 	}
 </style>
