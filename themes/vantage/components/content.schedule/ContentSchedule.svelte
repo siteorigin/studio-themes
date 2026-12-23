@@ -163,12 +163,12 @@
 		.schedule__place { grid-column: 2; }
 	}
 
-	:global(.intro--pictured) + .schedule { padding-block-start: clamp(2.5rem, 4.5vw, 5rem); }
-	:global(.intro--pictured) + .schedule .schedule__intro { margin-block-end: clamp(1.5rem, 2.1vw, 2rem); }
+	:where(:global(.intro--pictured)) + .schedule { padding-block-start: clamp(2.5rem, 4.5vw, 5rem); }
+	:where(:global(.intro--pictured) + .schedule) .schedule__intro { margin-block-end: clamp(1.5rem, 2.1vw, 2rem); }
 	@media (min-width: 768px) {
 		.schedule__place { justify-self: end; text-align: end; }
 	}
 	@media (max-width: 369px) {
-		:where(.schedule__item--single) .schedule__time { font-size: clamp(1.5rem, 7.4vw, 1.75rem); }
+		:where(.schedule__item--single) .schedule__time { font-size: clamp(1.41em, 7.4cqw, 1.65em); }
 	}
 </style>

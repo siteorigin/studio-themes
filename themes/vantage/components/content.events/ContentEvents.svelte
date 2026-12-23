@@ -214,7 +214,7 @@
 
 	:where(.events--layout-default.events--text) .events__time { font-size: var(--so-text-body-size); margin-block-start: var(--so-space-xs); }
 	:where(.events--layout-default.events--text) .events__place { font-size: var(--so-text-body-size); }
-	:where(.events--layout-default.events--text) .events__date { font-size: clamp(1.1rem, 2vw, 2.2rem); }
+	:where(.events--layout-default.events--text) .events__date { font-size: clamp(1.04em, 2cqw, 2.07em); }
 	:where(.events--layout-default.events--text) .events__summary { max-width: 48ch; }
 	@media (width >= 768px) {
 		:where(.events--layout-default.events--text) .events__booking { justify-self: end; text-align: end; align-items: flex-end; }
