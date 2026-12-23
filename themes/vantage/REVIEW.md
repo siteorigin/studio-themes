@@ -696,3 +696,8 @@ photo fills the frame on Home, Hire, Lighting and Sound, keep the existing
 **R82. Kestrel search results change colour on hover.**
 Andrew approved the lighter lavender on the large result titles. Keep
 the matching words in the title the same colour as the rest of the link.
+
+**R83. Kestrel Privacy uses editable prompts.** Andrew approved three
+prompts covering the enquiry form, what the crew needs to know and how
+customers can contact the business. Replace the prompts and the sample
+email address before publishing. Keep the gap below the stepped opening.

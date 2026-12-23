@@ -5,7 +5,6 @@
 import { tok } from '@catalogue/dsl';
 import { kitPage, pageLink, collectionLink, sampleImage } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import type { ResponsiveStyles } from '@shared/types';
 
 export { pageLink, collectionLink, sampleImage };
 
@@ -68,7 +67,9 @@ export const searchPage = (lead: string, { browse, underlineResults = true }: { 
     b.place('site.search', { heading: 'Search this site', headingLevel: 'h1', lead, underlineResults, ...(browse ? { browseLabel: browse.label, browseLink: pageLink(browse.page), noResultsMessage: browse.advice ?? '' } : {}) })
   ]);
 
-export const privacyPage = (email: string, prompts: { collect: string; use: string; contact: string }) =>
+export const privacyPage = (
+  email: string, prompts: { collect: string; use: string; contact: string }, afterIntro?: { base: string; phone: string }
+) =>
   kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'A starting point for your privacy notice.', inMenu: false }, (b) => [
     intro(b, { lead: 'Replace these prompts with your own privacy notice before you publish.' }),
     ...[
@@ -82,10 +83,13 @@ export const privacyPage = (email: string, prompts: { collect: string; use: stri
     }, {
       variant: { layout: 'letter' },
       overrides: {
-        root: { base: {
-          paddingBlockStart: tok(index === 0 ? 'space.section' : 'space.lg'),
-          paddingBlockEnd: tok(index === sections.length - 1 ? 'space.section' : 'space.lg')
-        } },
+        root: {
+          base: {
+            paddingBlockStart: index === 0 ? (afterIntro?.base ?? tok('space.section')) : tok('space.lg'),
+            paddingBlockEnd: tok(index === sections.length - 1 ? 'space.section' : 'space.lg')
+          },
+          ...(index === 0 && afterIntro && { phone: { paddingBlockStart: afterIntro.phone } })
+        },
         container: { base: { rowGap: tok('space.sm') } },
         heading: { base: { textStyle: tok('text.h3') } }
       }
@@ -93,10 +97,8 @@ export const privacyPage = (email: string, prompts: { collect: string; use: stri
   ]);
 
 /** The search and privacy pages stay out of the main menu. */
-export const visitorPages = ({ search, purpose, email, browse, underlineResults, privacyStyles }: {
-  search: string; purpose: string; email: string; browse?: Browse; underlineResults?: boolean; privacyStyles?: ResponsiveStyles;
-}) => [
-  searchPage(search, { browse, underlineResults }),
+export const visitorPages = ({ search, purpose, email }: { search: string; purpose: string; email: string }) => [
+  searchPage(search),
   kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'How we use the details you send.', inMenu: false }, (b) => [
     intro(b, { lead: 'What happens to the details you send us, in plain words.' }),
     b.place('content.text', {
@@ -108,6 +110,6 @@ export const visitorPages = ({ search, purpose, email, browse, underlineResults,
         { type: 'p', spans: [{ text: 'Email us to ask what we have kept, correct it or have it deleted.' }] },
         { type: 'p', spans: [{ text: email, link: { type: 'email', target: email } }] }
       ]
-    }, { variant: { layout: 'reading' }, ...(privacyStyles && { overrides: { root: privacyStyles } }) })
+    }, { variant: { layout: 'reading' } })
   ])
 ];

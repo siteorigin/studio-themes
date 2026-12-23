@@ -3,7 +3,7 @@ import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { bullets, faqs, field, footer, header, muted, pageLink, sampleImage, visitorPages, direct } from './shared';
+import { bullets, faqs, field, footer, header, muted, pageLink, sampleImage, searchPage, privacyPage, direct } from './shared';
 import { connectList, HIRE_AFTER_STEP, HIRE_INSET, HIRE_TEXT_INTRO, offerCollection, SERVICE_FIELDS, SERVICE_ROW } from './offers';
 
 const afterStep = {
@@ -268,14 +268,15 @@ export const KESTREL_KIT: SiteKit = siteKit(
           }
         })
       ]),
-      ...visitorPages({
-        search: 'Search for equipment or a page by name. For whole events, see Packages.',
+      searchPage('Search for equipment or a page by name. For whole events, see Packages.', {
         browse: { label: 'Browse event packages', page: 'packages' },
-        underlineResults: false,
-        purpose: 'When you check a date we use the event’s details to see whether we’re free and to price it.',
-        email: EMAIL,
-        privacyStyles: afterStep
-      })
+        underlineResults: false
+      }),
+      privacyPage(EMAIL, {
+        collect: 'List what you ask for on the enquiry form, including the customer’s name, the venue address and the number of guests.',
+        use: 'Explain how you use the event details to prepare a quote, what you share with the crew and how long you keep booking records.',
+        contact: 'Give customers an email address where they can ask to see, correct or delete their information.'
+      }, HIRE_AFTER_STEP)
     ],
     collections: [HIRE_ITEMS]
   },
