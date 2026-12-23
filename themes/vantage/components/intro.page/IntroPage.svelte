@@ -319,4 +319,22 @@
 			clip-path: polygon(0 0,58% 0,58% 26%,76% 26%,76% 58%,86% 58%,86% 76%,100% 76%,100% 100%,0 100%);
 		}
 	}
+
+	/* A picture against a dark step leaves the lower half of its leading edge in view. */
+	:where(.intro--inverse-edge.intro--pictured:not(.intro--whole)) :global(.intro__media) { object-position: center top; }
+	@container (min-width: 768px) {
+		:where(.intro--inverse-edge.intro--pictured:not(.intro--whole, .intro--long)) .intro__container { min-height: min(34cqw, 34rem); padding-block: min(3.6cqw, 4rem); }
+		:where(.intro--inverse-edge.intro--pictured:not(.intro--whole, .intro--long)) .intro__figure {
+			width: calc(50% + max(0px, 50cqw - 50%));
+			inset-inline-end: min(0px, 50% - 50cqw);
+			clip-path: polygon(25% 0, 100% 0, 100% 100%, 0 100%, 0 43%, 5% 43%, 5% 33%, 14% 33%, 14% 17%, 25% 17%);
+		}
+		:where(.intro--inverse-edge.intro--pictured:not(.intro--whole, .intro--long):dir(rtl)) .intro__figure {
+			clip-path: polygon(75% 0, 0 0, 0 100%, 100% 100%, 100% 43%, 95% 43%, 95% 33%, 86% 33%, 86% 17%, 75% 17%);
+		}
+		:where(.intro--inverse-edge.intro--pictured:not(.intro--whole, .intro--long)) :global(.intro__media) { object-position: left top; }
+		:where(.intro--inverse-edge.intro--pictured:not(.intro--whole, .intro--long)) .intro__title { max-width: 50%; }
+		:where(.intro--inverse-edge.intro--pictured:not(.intro--whole, .intro--long)) .intro__description { max-width: 44%; }
+		:where(.intro--inverse-edge.intro--pictured) .intro__lead { text-wrap: balance; }
+	}
 </style>

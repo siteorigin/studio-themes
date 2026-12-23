@@ -52,7 +52,7 @@
 </script>
 
 <section
-	class={['events', 'so-section', `events--tone-${variant_tone}`, `events--layout-${variant_layout}`, `events--shape-${imageShape}`, so_editing && 'events--editing', so_o?.root, className]}
+	class={['events', 'so-section', `events--tone-${variant_tone}`, `events--layout-${variant_layout}`, `events--shape-${imageShape}`, !showImages && 'events--text', so_editing && 'events--editing', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['events__inner', so_o?.container]}>
@@ -210,5 +210,21 @@
 	@media (max-width: 767.98px) {
 		:where(.events--layout-compact) :is(.events__when, .events__description, .events__booking) { grid-column: 1 / -1; }
 		:where(.events--layout-compact) .events__booking { align-items: flex-start; text-align: start; }
+	}
+
+	:where(.events--layout-default.events--text) .events__time { font-size: var(--so-text-body-size); margin-block-start: var(--so-space-xs); }
+	:where(.events--layout-default.events--text) .events__place { font-size: var(--so-text-body-size); }
+	:where(.events--layout-default.events--text) .events__date { font-size: clamp(1.1rem, 2vw, 2.2rem); }
+	:where(.events--layout-default.events--text) .events__summary { max-width: 48ch; }
+	@media (width >= 768px) {
+		:where(.events--layout-default.events--text) .events__booking { justify-self: end; text-align: end; align-items: flex-end; }
+	}
+	@media (width < 768px) {
+		:where(.events--layout-default.events--text) :is(.events__when, .events__booking) {
+			display: flex; flex-flow: row wrap; align-items: baseline; justify-content: space-between; gap: var(--so-space-xs); width: 100%;
+		}
+		:where(.events--layout-default.events--text) .events__time { margin: 0; }
+		:where(.events--layout-default.events--text) .events__event { row-gap: var(--so-space-sm); }
+		:where(.events--layout-default.events--text) .events__title { font-size: var(--so-text-wordmark-size); }
 	}
 </style>

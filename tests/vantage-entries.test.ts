@@ -435,3 +435,17 @@ it('shows three priced bikes before the fitting photograph and shop link', async
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+it('separates Morrow’s free weekly rides from dated events and their fees', async () => {
+  const site = createStarterState('morrow-cycles', 'Morrow Cycle Co.', true, 'vantage');
+  const { module, dir } = await bundlePages(new Map(generateProject(site)), ['src/routes/rides/+page.svelte']);
+  try {
+    const html = module.render(module.pages[0], { props: {} }).body.replace(/<!--.*?-->/g, '');
+    expect(html).toContain('along a river in the Pacific Northwest');
+    expect(html).toContain('href="/visit/"');
+    expect(html).toMatch(/Free weekly rides.*Saturday.*9 am.*Wednesday.*6:30 pm.*Special rides and workshops/s);
+    expect(html).toMatch(/New Year gravel ride.*replaces the 9 am social ride.*Free.*How to fix a flat.*\$10/s);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

@@ -110,9 +110,9 @@
 				},
 				"place": {
 					"type": "string",
-					"label": "Place",
+					"label": "Place or detail",
 					"default": "",
-					"description": "Where it happens, such as a room or a stage. Leave it empty to show none."
+					"description": "A meeting point, distance or duration. Leave blank to omit it."
 				}
 			},
 			"default": [

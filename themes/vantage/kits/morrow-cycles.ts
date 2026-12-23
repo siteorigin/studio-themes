@@ -25,8 +25,8 @@ const ROUTES = [
  * week that runs as usual is not listed again, so a weekly time is written once (app review A1-01).
  */
 const EVENTS = [
-  { id: 'e3', title: 'New Year gravel ride', date: '2 January 2027', time: '10 am', place: 'From the shop', group: 'Rides', summary: 'In place of that Saturday’s social ride: slower, on the canal path and forest tracks.', image: NO_IMAGE, cost: 'Free', actionLabel: '', actionLink: NONE },
-  { id: 'e2', title: 'Fix a puncture evening', date: '7 January 2027', time: '7 pm', place: 'The workshop', group: 'Workshop', summary: 'Bring your bike and learn to change a tube in an hour.', image: NO_IMAGE, cost: '$10', actionLabel: '', actionLink: NONE }
+  { id: 'e3', title: 'New Year gravel ride', date: 'Sat, Jan 2, 2027', time: '10 am', place: 'From the shop', group: '', summary: 'This replaces the 9 am social ride. We’ll take the canal trail and forest roads at an easier pace.', image: NO_IMAGE, cost: 'Free', actionLabel: '', actionLink: NONE },
+  { id: 'e2', title: 'How to fix a flat', date: 'Thu, Jan 7, 2027', time: '7 pm', place: 'In the shop', group: '', summary: 'Bring your bike to this one-hour class and learn to change an inner tube.', image: NO_IMAGE, cost: '$10', actionLabel: '', actionLink: NONE }
 ];
 
 /**
@@ -165,29 +165,28 @@ export const MORROW_KIT: SiteKit = siteKit(
           privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to arrange the service.' }] }, { type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
         }, { ...muted, anchor: 'book' })
       ]),
-      kitPage({ key: 'rides', title: 'Rides', route: '/rides/', description: 'Saturday rides and workshop evenings from the shop on Ferry Road.' }, (b) => [
+      kitPage({ key: 'rides', title: 'Rides', route: '/rides/', description: 'Saturday and Wednesday rides from Ferry Road, plus bike maintenance workshops.' }, (b) => [
         // Every ride time is in the two lists below and nowhere else: the weekly rides, then the dates of their own.
-        intro(b, { heading: 'Rides and evenings.', turn: '', inverseEdge: true, lead: 'A chatty pace on the lanes. No one is left behind.' }),
+        intro(b, { heading: 'Group rides and workshops', detail: sampleImage('morrow-river-ride'), inverseEdge: true, lead: 'We leave from 27 Ferry Road. No one gets left behind.', actionLabel: 'Find the shop', actionLink: pageLink('contact') }),
         b.place('content.schedule', {
           eyebrow: '',
-          heading: 'Every week',
+          heading: 'Free weekly rides',
           lead: '',
           items: [
-            { id: 'r1', day: 'Saturday', time: '9 am', title: 'Social ride', details: 'About 30 miles, with a café stop.', place: 'From the shop' },
-            { id: 'r2', day: 'Wednesday', time: '6.30 pm', title: 'Evening loop', details: 'An hour round the lanes, lights on.', place: 'From the shop' }
+            { id: 'r1', day: 'Saturday', time: '9 am', title: 'Social ride', details: 'Bring money if you’d like coffee at the café stop.', place: 'About 30 miles' },
+            { id: 'r2', day: 'Wednesday', time: '6:30 pm', title: 'Evening loop', details: 'Bring lights for the ride along the river.', place: '1 hour' }
           ],
           actionLabel: '',
           actionLink: NONE
         }, { variant: { tone: 'inverse' } }),
-        b.place('content.events', { eyebrow: '', heading: 'Coming up', lead: 'Dates of their own, and the weeks a ride changes.', showFilters: false, showImages: false, events: EVENTS }, muted),
+        b.place('content.events', { eyebrow: '', heading: 'Special rides and workshops', lead: '', showFilters: false, showImages: false, events: EVENTS }, muted),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before your first ride',
           lead: '',
           items: faqs(
-            ['Do I need a special bike?', 'No. Any bike that works is fine. We’ll check it over before we set off.'],
-            ['How fast do you go?', 'At the pace of the slowest rider. We wait at the top of every hill.'],
-            ['Is it free?', 'Yes. Bring money for the café.']
+            ['Do I need a special bike?', 'No. Bring any bike in good working order. We’ll check it over before we head out.'],
+            ['How fast do you go?', 'At the pace of the slowest rider. We wait at the top of every hill.']
           )
         })
       ]),

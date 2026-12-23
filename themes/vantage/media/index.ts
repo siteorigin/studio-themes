@@ -31,6 +31,7 @@ export const VANTAGE_MEDIA: PackMediaSource[] = [
   photo('morrow-hub', 'Hub', 'Close up of a polished wheel hub with its spokes laced around it'),
   photo('morrow-truing', 'Truing a wheel on the stand', 'A hand turning a red spoke key on a spoke nipple at the rim of a wheel held in a blue repair stand'),
   photo('morrow-workshop', 'Truing a wheel', 'A mechanic in a canvas apron truing a wheel in a truing stand'),
+  photo('morrow-river-ride', 'River ride', 'Cyclists riding single file along a river in the Pacific Northwest.', 'webp'),
   photo('morrow-ride', 'Saturday ride', 'Five cyclists riding single file along a quiet country lane between hedgerows'),
   // The Saturday School: adult short courses
   photo('saturday-horizon', 'Saturday class', 'Children and adults making pots and painting around a long table in a bright art room'),

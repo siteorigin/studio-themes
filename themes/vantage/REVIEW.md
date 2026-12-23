@@ -727,3 +727,7 @@ asks the owner to describe the workshop form and service records before publishi
 **R88. Compare Morrow’s bikes.** The three side views sit at 90% with the starting price beside
 each description. Andrew chose this size after viewing both scales. The fitting photograph fills
 the height of the final row. The words keep their padding when an owner clears the photograph.
+
+**R89. Morrow’s weekly rides are free.** The shop is the meeting point. The weekly list shows
+distance or duration. The dated list explains the New Year change of time and gives each event
+its own cost. A Pacific Northwest road scene replaces the British lane on this page.
