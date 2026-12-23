@@ -68,18 +68,18 @@ export const searchPage = (lead: string, { browse, underlineResults = true }: { 
   ]);
 
 export const privacyPage = (
-  email: string, prompts: { collect: string; use: string; contact: string }, afterIntro?: { base: string; phone: string }
+  email: string, instructions: { collect: string; use: string; contact: string }, afterIntro?: { base: string; phone: string }
 ) =>
   kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'A starting point for your privacy notice.', inMenu: false }, (b) => [
-    intro(b, { lead: 'Replace these prompts with your own privacy notice before you publish.' }),
+    intro(b, { lead: 'Before you publish, replace the text below with your own privacy notice.' }),
     ...[
-      { heading: 'What we collect', prompt: prompts.collect },
-      { heading: 'How we use your details', prompt: prompts.use },
-      { heading: 'Who to contact', prompt: prompts.contact, contact: true }
-    ].map(({ heading, prompt, contact }, index, sections) => b.place('content.text', {
+      { heading: 'What we collect', instruction: instructions.collect },
+      { heading: 'How we use your details', instruction: instructions.use },
+      { heading: 'Who to contact', instruction: instructions.contact, contact: true }
+    ].map(({ heading, instruction, contact }, index, sections) => b.place('content.text', {
       eyebrow: '',
       heading,
-      body: [para(prompt), ...(contact ? [{ type: 'p', spans: [{ text: email, link: { type: 'email', target: email } }] }] : [])]
+      body: [para(instruction), ...(contact ? [{ type: 'p', spans: [{ text: email, link: { type: 'email', target: email } }] }] : [])]
     }, {
       variant: { layout: 'letter' },
       overrides: {

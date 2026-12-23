@@ -91,12 +91,12 @@ it.each([
   ['foldwell-press', 'Foldwell Press', 'print files', 'hello@foldwell.example'],
   ['common-tongue', 'Common Tongue', 'interpreters and translators', 'hello@commontongue.example'],
   ['kestrel-hire', 'Kestrel Event Hire', 'what you share with the crew', 'bookings@kestrelhire.example']
-] as const)('gives %s owners privacy prompts to replace before publishing', async (starter, name, subject, email) => {
+] as const)('asks %s owners to replace the sample text with their own privacy notice', async (starter, name, subject, email) => {
   const state = createStarterState(starter, name, false, 'vantage');
   const { module, dir } = await bundlePages(new Map(generateProject(state)), ['src/routes/privacy/+page.svelte']);
   try {
     const html = module.render(module.pages[0], { props: {} }).body.replace(/<!--.*?-->/g, '');
-    expect(html).toContain('Replace these prompts with your own privacy notice before you publish.');
+    expect(html).toContain('Before you publish, replace the text below with your own privacy notice.');
     expect([...html.matchAll(/<h2\b[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1]))
       .toEqual(['What we collect', 'How we use your details', 'Who to contact']);
     expect(html).toContain(subject);
