@@ -146,6 +146,7 @@
 	},
 	"morrow-workshop-end": {
 		"props": {
+			"pictureFrame": "bleed",
 			"eyebrow": "Workshop",
 			"heading": "Booked in on Monday, riding by Friday",
 			"body": [

@@ -251,4 +251,6 @@
 		.footer__column:where(:has(.footer__contact)) { grid-column: 1 / -1; }
 		.footer__legal { margin: 0; }
 	}
+
+	:global(main:has(> .media--frame-bleed.media--tone-muted:last-child)) + .footer { margin-block-start: 0; }
 </style>

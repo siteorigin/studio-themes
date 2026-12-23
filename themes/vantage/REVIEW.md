@@ -723,3 +723,7 @@ the inset rule and a single underline for the current page. Search sits last on 
 number on Visit, Workshop and the footer has the same Oregon area code. Visit pairs each day with
 its hours and explains Saturday pickup. Search uses colour on result hover. The privacy example
 asks the owner to describe the workshop form and service records before publishing.
+
+**R88. Compare Morrow’s bikes.** The three side views sit at 90% with the starting price beside
+each description. Andrew chose this size after viewing both scales. The fitting photograph fills
+the height of the final row. The words keep their padding when an owner clears the photograph.

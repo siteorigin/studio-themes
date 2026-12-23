@@ -420,3 +420,18 @@ it('links Morrow’s accessible shop and pickup hours to the same number as the 
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+it('shows three priced bikes before the fitting photograph and shop link', async () => {
+  const site = createStarterState('morrow-cycles', 'Morrow Cycle Co.', true, 'vantage');
+  const { module, dir } = await bundlePages(new Map(generateProject(site)), ['src/routes/bikes/+page.svelte']);
+  try {
+    const html = module.render(module.pages[0], { props: {} }).body.replace(/<!--.*?-->/g, '');
+    expect(html).toContain('features--layout-three-columns');
+    expect(html.match(/<img\b/g)).toHaveLength(4);
+    expect(html).toMatch(/Town bikes.*From \$550.*Touring bikes.*From \$1,100.*Gravel bikes.*From \$1,400/s);
+    expect(html).toContain('media--frame-bleed');
+    expect(html).toContain('href="/visit/"');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

@@ -611,4 +611,29 @@
 		:where(.features--icon-shortcuts) .features__title:where(:not(:has(a))),
 		:where(.features--icon-shortcuts) :global(.features__title-link) { gap: var(--so-space-xs); }
 	}
+
+	/* A three-column price comparison keeps each product whole and the prices close to the names. */
+	:where(.features--layout-three-columns.features--rates) .features__title { font-size: clamp(1.6rem, 3.1vw, 3.25rem); }
+	:where(.features--layout-three-columns.features--rates) .features__fact { font-size: clamp(1.12rem, 1.55vw, 1.5rem); font-weight: var(--so-text-button-weight); }
+	:where(.features--layout-three-columns.features--rates) .features__card { padding: 0; border: 0; gap: var(--so-space-md); }
+	:where(.features--layout-three-columns.features--rates) .features__meta { margin-block-start: var(--so-space-xs); }
+	:where(.features--layout-three-columns.features--rates) .features__text { max-width: 37ch; text-wrap: pretty; }
+	:where(.features--layout-three-columns.features--rates.features--visual-pictures.features--shape-default) .features__frame {
+		width: 100%;
+		margin: 0 0 1.25rem;
+		aspect-ratio: 3 / 2;
+		transform: scale(0.9);
+		transform-origin: 50% 80%;
+	}
+	:where(.features--layout-three-columns.features--rates.features--shape-default) :global(.features__image) { object-fit: contain; }
+	@media (width >= 768px) {
+		:where(.features--layout-three-columns.features--rates) .features__grid { column-gap: clamp(1.5rem, 3.4vw, 4rem); }
+	}
+	@media (width < 768px) {
+		:where(.features--layout-three-columns.features--rates) .features__grid { grid-template-columns: 1fr; row-gap: 2rem; }
+		:where(.features--layout-three-columns.features--rates) .features__card { gap: 0.65rem; }
+		:where(.features--layout-three-columns.features--rates) .features__card + .features__card { padding-block-start: 2rem; border-block-start: 1px solid var(--so-color-border); }
+		:where(.features--layout-three-columns.features--rates) .features__text { max-width: 50ch; }
+		:where(.features--layout-three-columns.features--rates) .features__frame { width: min(100%, 25rem); margin-inline: auto; margin-block-end: var(--so-space-md); }
+	}
 </style>

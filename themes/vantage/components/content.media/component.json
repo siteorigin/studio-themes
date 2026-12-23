@@ -223,6 +223,10 @@
 				{
 					"value": "plain",
 					"label": "Plain"
+				},
+				{
+					"value": "bleed",
+					"label": "Fill the height beside the text"
 				}
 			],
 			"group": "Picture"

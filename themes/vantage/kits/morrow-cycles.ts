@@ -110,26 +110,27 @@ export const MORROW_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'What needs doing?', turn: 'Ask the workshop.', lead: 'Describe the problem and tell us when you need the bike back.', primaryLabel: 'Arrange a service', primaryLink: BOOK, secondaryLabel: 'Visit the shop', secondaryLink: pageLink('contact') })
       ]),
       kitPage({ key: 'bikes', title: 'Bikes', route: '/bikes/', description: 'The bikes we sell, and how we fit them.' }, (b) => [
-        intro(b, { heading: 'Bikes for town,', turn: 'lanes and trails.', lead: 'A small range we ride ourselves. Come in and take one for a spin.' }),
+        intro(b, { heading: 'Bikes for town,', turn: 'roads and trails.', lead: 'We ride the bikes we sell. Come in for a test ride.' }),
         b.place('features.grid', {
           eyebrow: '',
           heading: '',
           lead: '',
           showRates: true,
           items: [
-            { id: 'b1', icon: 'bike', image: NO_IMAGE, title: 'Town bikes', note: '', fact: 'From $550', description: 'Upright, with mudguards, a rack and lights that charge from the wheel.', linkLabel: '', link: NONE },
-            { id: 'b2', icon: 'bike', image: NO_IMAGE, title: 'Touring bikes', note: '', fact: 'From $1,100', description: 'Steel frames with low gears and room for luggage, for a week away.', linkLabel: '', link: NONE },
-            { id: 'b3', icon: 'bike', image: NO_IMAGE, title: 'Gravel bikes', note: '', fact: 'From $1,400', description: 'Wide tyres and drop bars, for lanes, tracks and the canal path.', linkLabel: '', link: NONE }
+            { id: 'b1', icon: 'bike', image: sampleImage('morrow-town'), title: 'Town bikes', note: '', fact: 'From $550', description: 'An upright riding position, fenders, a rear rack and dynamo lights for commuting.', linkLabel: '', link: NONE },
+            { id: 'b2', icon: 'bike', image: sampleImage('morrow-touring'), title: 'Touring bikes', note: '', fact: 'From $1,100', description: 'Low gears for long climbs and a steel frame with room for a week’s luggage.', linkLabel: '', link: NONE },
+            { id: 'b3', icon: 'bike', image: sampleImage('morrow-gravel'), title: 'Gravel bikes', note: '', fact: 'From $1,400', description: 'Wide tires and drop bars for rides that take you from pavement to gravel roads.', linkLabel: '', link: NONE }
           ],
           visual: 'pictures'
-        }),
+        }, { variant: { layout: 'three-columns' } }),
         b.place('content.media', {
           eyebrow: '',
           heading: 'Fitted before you ride away',
-          body: [para('We measure you, set the saddle and the bars, and adjust everything after your first month of riding, free.')],
+          body: [para('We measure you and adjust the saddle and handlebars to fit. After a month of riding, bring your bike back for a free adjustment.')],
           marker: 'none',
           points: [],
           image: sampleImage('morrow-workshop'),
+          pictureFrame: 'bleed',
           caption: '',
           actionLabel: '',
           actionLink: NONE,

@@ -7,7 +7,7 @@ import type { PackMediaSource } from '@catalogue/pack';
 
 /** Public domain (NOTICE.md): the only licence Studio accepts for a first-party theme's sample picture. */
 const LICENSE = 'CC0-1.0';
-const photo = (id: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${id}.jpg`, import.meta.url)), name, alt, license: LICENSE });
+const photo = (id: string, name: string, alt: string, extension: 'jpg' | 'webp' = 'jpg'): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${id}.${extension}`, import.meta.url)), name, alt, license: LICENSE });
 
 export const VANTAGE_MEDIA: PackMediaSource[] = [
   // Foldwell Press: printers and bookbinders
@@ -25,6 +25,9 @@ export const VANTAGE_MEDIA: PackMediaSource[] = [
   photo('kestrel-hall', 'Hall dressed for a reception', 'A village hall with long dressed tables, festoon lights and two speakers on stands at dusk'),
   // Morrow Cycle Co.: bikes, workshop and rides
   photo('morrow-horizon', 'The shop', 'Bicycles hanging in a row along a white brick wall, a bike on a repair stand by a workbench'),
+  photo('morrow-town', 'Town bikes', 'Blue step-through town bike with fenders and a rear rack', 'webp'),
+  photo('morrow-touring', 'Touring bikes', 'Steel touring bike with a rear pannier', 'webp'),
+  photo('morrow-gravel', 'Gravel bikes', 'Green gravel bike with drop bars and wide tires', 'webp'),
   photo('morrow-hub', 'Hub', 'Close up of a polished wheel hub with its spokes laced around it'),
   photo('morrow-truing', 'Truing a wheel on the stand', 'A hand turning a red spoke key on a spoke nipple at the rim of a wheel held in a blue repair stand'),
   photo('morrow-workshop', 'Truing a wheel', 'A mechanic in a canvas apron truing a wheel in a truing stand'),

@@ -264,4 +264,16 @@
 	}
 	.media__frame:where(:only-child), .media__content:where(:only-child) { grid-row: auto; grid-column: 1 / -1; padding-inline: 0; }
 	.media__frame:where(:only-child:not(.media--frame-plain *)) { margin-inline: calc(-1 * var(--media-edge)); }
+
+	/* Only stretch a side-by-side picture. Without a picture the words retain their usual padding. */
+	.media:where(.media--frame-bleed:not(.media--stacked, .media--words)) { padding-block: 0; }
+	:where(.media--frame-bleed:not(.media--stacked, .media--words)) .media__inner { row-gap: 0; }
+	:where(.media--frame-bleed:not(.media--stacked, .media--words)) .media__content { padding-block: var(--so-space-xl) var(--so-space-section); }
+	:where(.media--frame-bleed.media--shape-default:not(.media--stacked)) :global(.media__image) { aspect-ratio: 3 / 2; }
+	@media (width >= 768px) {
+		:where(.media--frame-bleed:not(.media--stacked, .media--words)) .media__content { padding-block: clamp(3rem, 6vw, 8rem) max(8vw, 4rem); }
+		:where(.media--frame-bleed:not(.media--stacked)) .media__frame { align-self: stretch; grid-template-rows: 1fr auto; }
+		:where(.media--frame-bleed:not(.media--stacked)) .media__crop { position: relative; min-height: min(40vw, 52rem); }
+		:where(.media--frame-bleed:not(.media--stacked)) :global(.media__image) { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; }
+	}
 </style>
