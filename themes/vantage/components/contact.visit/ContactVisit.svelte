@@ -38,10 +38,12 @@
 	const booking = $derived(has(actionLabel) && (has(actionLink) || so_editing));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const pictured = $derived(has(image));
+	// When the location is given above, pair each day with its hours across one ruled row.
+	const hoursOnly = $derived(!pictured && !has(address) && !directions && !has(access) && !slot_location && !has(hoursHeading));
 </script>
 
 <section
-	class={['visit', 'so-section', `visit--tone-${variant_tone}`, `visit--layout-${variant_layout}`, `visit--density-${density}`, so_editing && 'visit--editing', so_o?.root, className]}
+	class={['visit', 'so-section', `visit--tone-${variant_tone}`, `visit--layout-${variant_layout}`, `visit--density-${density}`, hoursOnly && 'visit--hours', so_editing && 'visit--editing', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['visit__inner', so_o?.container]}>
@@ -179,4 +181,22 @@
 	.visit__time { margin: 0; font-family: var(--so-font-figures, var(--so-font-body)); font-variant-numeric: tabular-nums lining-nums; overflow-wrap: anywhere; }
 	.visit__note { margin: var(--so-space-2xs) 0 0; color: var(--visit-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	.visit__notice { margin: 0; max-width: 34em; padding-inline-start: var(--so-space-md); border-inline-start: 3px solid var(--so-surface-ink, var(--so-color-brand)); }
+
+	:where(.visit--hours) .visit__inner { row-gap: var(--so-space-md); }
+	:where(.visit--hours) .visit__schedule { gap: var(--so-space-md); }
+	:where(.visit--hours) .visit__row { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-md); }
+	:where(.visit--hours) .visit__row:where(:not(:last-child)) { border-block-end: 1px solid var(--visit-rule); }
+	:where(.visit--hours) .visit__times { border: 0; padding-inline: 0; }
+	:where(.visit--hours) .visit__day-cell { padding-inline-end: 0; }
+	:where(.visit--hours) .visit__row:where(:last-child) > * { padding-block-end: var(--so-space-sm); }
+	:where(.visit--hours) .visit__note { text-wrap: pretty; }
+	@media (width < 1024px) {
+		:where(.visit--hours) .visit__row { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+		:where(.visit--hours) .visit__row:where(:first-child) > * { padding-block-start: var(--so-space-xs); }
+	}
+	@media (width < 500px) {
+		.visit:where(.visit--hours) { padding-block-start: 3rem; }
+		:where(.visit--hours) .visit__times { text-align: end; }
+		:where(.visit--hours) .visit__note { text-wrap: balance; }
+	}
 </style>

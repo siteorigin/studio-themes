@@ -400,3 +400,23 @@ it('shows delivery limits once and carries each Kestrel package into Check a dat
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+it('links Morrow’s accessible shop and pickup hours to the same number as the workshop', async () => {
+  const state = createStarterState('morrow-cycles', 'Morrow Cycle Co.', false, 'vantage');
+  const routes = ['visit', 'workshop', 'privacy'].map((slug) => `src/routes/${slug}/+page.svelte`);
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), routes);
+  try {
+    const [visit, workshop, privacy] = module.pages.map((page) => module.render(page, { props: {} }).body.replace(/<!--.*?-->/g, ''));
+    for (const html of [visit, workshop]) {
+      expect(html).toContain('href="tel:+15035550163"');
+      expect(html).toContain('(503) 555-0163');
+    }
+    expect(visit).toContain('id="hours"');
+    expect(visit).toContain('Call ahead for Saturday pickup.');
+    expect(visit).toContain('href="/workshop/#book"');
+    expect(privacy).toContain('replace the text below with your own privacy notice');
+    expect(privacy).toContain('preferred drop-off date');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

@@ -717,3 +717,9 @@ roomier icon row on Home. This revises the three links in R59. Workshop
 still comes first, followed by Bikes, Saturday rides and Opening hours.
 The last link opens Visit. Keep two links per row on phones. Adding a
 description brings back the full cards.
+
+**R87. Morrow’s shop hours and contact routes.** Andrew passed the full-height mobile menu, with
+the inset rule and a single underline for the current page. Search sits last on desktop. The shop
+number on Visit, Workshop and the footer has the same Oregon area code. Visit pairs each day with
+its hours and explains Saturday pickup. Search uses colour on result hover. The privacy example
+asks the owner to describe the workshop form and service records before publishing.

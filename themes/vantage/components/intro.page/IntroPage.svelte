@@ -234,6 +234,8 @@
 		font-weight: var(--so-text-button-weight);
 		text-decoration: none;
 	}
+	.intro__description:where(:has(:global(.intro__action--text[href^="tel:"]))) { gap: var(--so-space-sm); }
+	:where(.intro) :global(.intro__action--text[href^="tel:"]) { font-size: var(--so-text-lead-size); display: inline-flex; align-items: center; }
 	:global(.intro__action--text)::after { content: none; }
 	.intro__figure { min-width: 0; margin: 0; }
 	:global(.intro__media) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left center; }

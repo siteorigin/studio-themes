@@ -1,11 +1,11 @@
 /** Four routes to the workshop, bikes, rides and shop hours. The workshop shows the wheel adjustment and lists the jobs. */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
-import { faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, visitorPages, direct } from './shared';
+import { faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, privacyPage, searchPage, direct } from './shared';
 import { connectList, MENU_ROW, offerCollection, SERVICE_FIELDS } from './offers';
 
 const EMAIL = 'shop@morrowcycles.example';
-const PHONE = { label: '+1 555 0163', link: { type: 'tel', target: '+15550163' } };
+const PHONE = { label: '(503) 555-0163', link: { type: 'tel', target: '+15035550163' } };
 const NONE = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
 /** What a list of offers says with none published: where to ask instead. */
@@ -191,7 +191,7 @@ export const MORROW_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'contact', title: 'Visit', route: '/visit/', description: 'Where the shop is and when it is open.' }, (b) => [
-        intro(b, { eyebrow: 'Visit the shop', heading: '27 Ferry Road,', turn: 'by the bridge.', lead: 'Bike parking at the door. Step-free access to the shop and workshop.' }),
+        intro(b, { eyebrow: 'Visit the shop', heading: '27 Ferry Road,', turn: 'by the bridge.', lead: 'Bike parking is by the door. The shop and workshop both have step-free access.', otherLabel: `Call ${PHONE.label}`, otherLink: PHONE.link }),
         b.place('contact.visit', {
           eyebrow: '',
           heading: 'Opening hours',
@@ -203,20 +203,25 @@ export const MORROW_KIT: SiteKit = siteKit(
           hoursHeading: '',
           hours: [
             { id: 'h1', day: 'Tuesday to Friday', time: '8 am to 6 pm', note: '' },
-            { id: 'h2', day: 'Saturday', time: '8 am to 4 pm', note: 'Ask the workshop about collection.' },
+            { id: 'h2', day: 'Saturday', time: '8 am to 4 pm', note: 'Call ahead for Saturday pickup.' },
             { id: 'h3', day: 'Sunday and Monday', time: 'Closed', note: '' }
           ],
           notice: '',
           actionLabel: 'Arrange a service',
           actionLink: BOOK
-        })
+        }, { anchor: 'hours' })
       ]),
-      ...visitorPages({ search: 'Search for a page or a repair by name. For individual events, see Rides.', purpose: 'When you ask for a service day we use your details to arrange it and tell you when the bike is ready.', email: EMAIL })
+      searchPage('', { underlineResults: false }),
+      privacyPage(EMAIL, {
+        collect: 'List what you ask for on the workshop form, including the customer’s name, email address, bike details and preferred drop-off date.',
+        use: 'Explain how you use contact details to confirm drop-offs, who can see the repair notes and how long you keep service records.',
+        contact: 'Give customers an email address where they can ask to see, correct or delete their information.'
+      }, { base: 'clamp(4rem, 8vw, 8rem)', phone: '3rem' })
     ],
     collections: [SERVICES]
   },
   {
-    header: header('motion', 'Arrange a service', 'workshop', { anchor: 'book' }),
+    header: header('motion', 'Arrange a service', 'workshop', { anchor: 'book', searchLast: true, fullHeightMenu: true }),
     footer: footer({ mark: 'motion', tagline: 'Join a shop ride', route: 'rides', linksHeading: 'Bikes and repairs', contactHeading: 'Visit the shop', contact: [{ label: '27 Ferry Road', link: { type: 'page', target: '@page:contact' } }, { label: EMAIL, link: { type: 'email', target: EMAIL } }, PHONE] })
   }
 );
