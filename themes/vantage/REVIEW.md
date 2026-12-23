@@ -731,3 +731,7 @@ the height of the final row. The words keep their padding when an owner clears t
 **R89. Morrow’s weekly rides are free.** The shop is the meeting point. The weekly list shows
 distance or duration. The dated list explains the New Year change of time and gives each event
 its own cost. A Pacific Northwest road scene replaces the British lane on this page.
+
+**R90. Morrow Home.** The introduction names the shop’s work. Andrew chose the two-column
+comparison with the link to all prices beside the heading. On phones the four prices form one
+list with the link below. The repair invitation uses one action above the stepped footer.

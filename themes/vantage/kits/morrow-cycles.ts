@@ -93,21 +93,24 @@ export const MORROW_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Bikes, a workshop and Saturday rides on Ferry Road.' }, (b) => [
         b.place('hero.split', {
-          eyebrow: 'Bikes, repairs and rides. 27 Ferry Road.',
-          heading: 'Built to ride.',
-          turn: 'Fixed to last.',
-          lead: 'Bring your bike in for a repair, try a new one or join us for a Saturday ride.',
+          eyebrow: '27 Ferry Road',
+          heading: 'Bike sales',
+          turn: 'and repairs',
+          lead: 'Take a bike for a spin, bring yours in for a service or join our Saturday ride.',
           primaryLabel: 'Arrange a service',
           primaryLink: BOOK,
           secondaryLabel: '',
           secondaryLink: NONE,
           image: sampleImage('morrow-horizon'), framing: 'right', titleSize: 'compact'
-        }),
+        }, { overrides: {
+          content: { base: { rowGap: 'clamp(1rem, 1.3vw, 1.25rem)' } },
+          figure: { phone: { marginBlockStart: '1.5rem' } }
+        } }),
         b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: ROUTES, visual: 'icons' }, { variant: { layout: 'four-columns' } }),
         // The workshop's first four jobs, each with its price and time, read from the jobs themselves. The ride calendar is
         // on Rides alone; the third link above leads there (app review A1-01).
-        connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Workshop prices', lead: '', items: PREVIEW, priceStyle: 'compact', previewCount: 4, moreLabel: 'All workshop prices', moreLink: pageLink('workshop'), note: 'Prices are for labour. Parts are agreed with you first.' }, muted), 'services', { name, price, tags, actionLink }, { empty: EMPTY }),
-        b.place('cta.banner', { eyebrow: '', heading: 'What needs doing?', turn: 'Ask the workshop.', lead: 'Describe the problem and tell us when you need the bike back.', primaryLabel: 'Arrange a service', primaryLink: BOOK, secondaryLabel: 'Visit the shop', secondaryLink: pageLink('contact') })
+        connectList(b, b.place('pricing.menu', { eyebrow: '', heading: 'Workshop prices', lead: 'Prices are for labor only. We’ll quote for parts before we fit them.', items: PREVIEW, priceStyle: 'compact', previewCount: 4, moreLabel: 'All workshop prices', moreLink: pageLink('workshop'), note: '' }, muted), 'services', { name, price, tags, actionLink }, { empty: EMPTY }),
+        b.place('cta.banner', { eyebrow: '', heading: 'Need a repair?', turn: '', lead: 'Describe the problem and tell us when you need the bike back.', primaryLabel: 'Arrange a service', primaryLink: BOOK, secondaryLabel: '', secondaryLink: NONE }, { variant: { tone: 'muted', layout: 'start' } })
       ]),
       kitPage({ key: 'bikes', title: 'Bikes', route: '/bikes/', description: 'The bikes we sell, and how we fit them.' }, (b) => [
         intro(b, { heading: 'Bikes for town,', turn: 'roads and trails.', lead: 'We ride the bikes we sell. Come in for a test ride.' }),

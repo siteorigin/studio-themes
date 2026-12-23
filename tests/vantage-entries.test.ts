@@ -449,3 +449,18 @@ it('separates Morrow’s free weekly rides from dated events and their fees', as
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+it('previews four workshop prices at Morrow and keeps a direct route to all services', async () => {
+  const state = createStarterState('morrow-cycles', 'Morrow Cycle Co.', true, 'vantage');
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), ['src/routes/+page.svelte']);
+  try {
+    const html = module.render(module.pages[0], { props: {} }).body.replace(/<!--.*?-->/g, '');
+    expect(html).toContain('Bike sales');
+    expect(html).toContain('menu__ledger--preview');
+    expect(html.match(/class="menu__price\b/g)).toHaveLength(4);
+    expect(html).toMatch(/href="\/workshop\/"[^>]*>All workshop prices/);
+    expect(html.match(/href="\/workshop\/#book"/g)).toHaveLength(2);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

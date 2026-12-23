@@ -64,7 +64,7 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['menu__inner', so_o?.container]}>
-		<div class={['menu__ledger', beside && 'menu__ledger--beside', so_o?.ledger]}>
+		<div class={['menu__ledger', beside && 'menu__ledger--beside', beside && variant_layout === 'default' && priceStyle === 'compact' && previewCount > 0 && 'menu__ledger--preview', so_o?.ledger]}>
 			{#if hasIntro}
 				<div class={['menu__side', so_o?.introSide]}>
 					<div class={['menu__intro', so_o?.intro]}>
@@ -250,4 +250,21 @@
 	.menu__more { margin-block-start: var(--so-space-md); }
 	.menu__note { margin: var(--so-space-xl) 0 0; max-width: 44em; color: var(--menu-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	:where(.menu--layout-reading) .menu__note { text-align: center; margin-inline: auto; }
+
+	/* A short comparison puts the full list link opposite the heading and the prices below both. */
+	:where(.menu__ledger--preview) .menu__lead { max-width: none; font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); }
+	:where(.menu__ledger--preview) .menu__items { max-width: none; }
+	@media (width >= 768px) {
+		.menu__ledger:where(.menu__ledger--preview) { grid-template-columns: minmax(0, 1fr) auto; gap: clamp(2rem, 3.2vw, 3.5rem) 1.5rem; }
+		:where(.menu__ledger--preview) > .menu__side { grid-area: 1 / 1; }
+		:where(.menu__ledger--preview) > .menu__more { grid-area: 1 / 2; align-self: center; justify-self: end; margin: 0; }
+		:where(.menu__ledger--preview) > .menu__groups { grid-column: 1 / -1; grid-row: 2; }
+		:where(.menu__ledger--preview) > .menu__note { grid-column: 1 / -1; margin: 0; }
+		:where(.menu__ledger--preview) .menu__lead { max-width: 65ch; text-wrap: balance; }
+		:where(.menu__ledger--preview) .menu__items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 6vw, 6rem); }
+		:where(.menu__ledger--preview) .menu__item { padding-block: 1.35rem; border-block-end: 0; border-block-start: 1px solid var(--menu-rule); }
+	}
+	@media (width < 768px) {
+		.menu:where(:has(.menu__ledger--preview)) { padding-block: 3rem 2.25rem; }
+	}
 </style>
