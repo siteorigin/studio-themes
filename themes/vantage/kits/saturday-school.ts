@@ -30,7 +30,7 @@ const PEOPLE: KitCollection = {
 const SESSIONS = [
   {
     id: 'en_wheel', slug: 'wheel-throwing-for-beginners', title: 'Wheel-throwing for beginners',
-    level: 'No experience needed', when: '2027-01-16T10:00', place: 'Pottery room', duration: '3 hours', fee: '$85', tutor: 'en_eveford',
+    showOnHome: true, level: 'No experience needed', when: '2027-01-16T10:00', place: 'Pottery room', duration: '3 hours', fee: '$85', tutor: 'en_eveford',
     picture: 'saturday-bowl',
     excerpt: 'Throw a small bowl on the wheel. Clay, tools, glaze and firing are included.',
     body: 'Start by centring the clay with both hands. Open the centre and draw up the wall of your bowl. Choose a glaze before you leave. We’ll email when your fired bowl is ready to collect.',
@@ -38,7 +38,7 @@ const SESSIONS = [
   },
   {
     id: 'en_landscape', slug: 'watercolour-landscapes', title: 'Watercolour landscapes',
-    level: 'No experience needed', when: '2027-01-23T14:00', place: 'Art room', duration: '2 hours', fee: '$45', tutor: 'en_nora',
+    showOnHome: true, level: 'No experience needed', when: '2027-01-23T14:00', place: 'Art room', duration: '2 hours', fee: '$45', tutor: 'en_nora',
     picture: 'saturday-painting', pictureFit: 'contain',
     excerpt: 'Paint a view across the fields in three washes. Paper, paints and brushes are included.',
     body: 'Choose a view from the photographs on the table or bring one of your own. Paint the same scene twice, changing the light the second time.',
@@ -46,7 +46,7 @@ const SESSIONS = [
   },
   {
     id: 'en_pinch', slug: 'pinch-pots', title: 'Pinch pots with lids',
-    level: 'Bring basic hand-building skills', when: '2027-01-30T10:00', place: 'Pottery room', duration: '3 hours', fee: '$70', tutor: 'en_eveford',
+    showOnHome: false, level: 'Bring basic hand-building skills', when: '2027-01-30T10:00', place: 'Pottery room', duration: '3 hours', fee: '$70', tutor: 'en_eveford',
     picture: 'saturday-pinch',
     excerpt: 'Make a lidded salt pot from two pinched bowls. Clay, tools and firing are included.',
     body: 'Work on the two halves side by side, testing the fit while the rims are still soft. Mark the lid so it sits the same way each time you put it back.',
@@ -54,7 +54,7 @@ const SESSIONS = [
   },
   {
     id: 'en_salads', slug: 'salad-gardening', title: 'Salads on a windowsill',
-    level: 'No experience needed', when: '2027-02-06T10:00', place: 'Garden behind the hall', duration: '2 hours', fee: '$35', tutor: 'en_nora',
+    showOnHome: true, level: 'No experience needed', when: '2027-02-06T10:00', place: 'Garden behind the hall', duration: '2 hours', fee: '$35', tutor: 'en_nora',
     picture: 'saturday-garden',
     excerpt: 'Sow a tray of salad leaves to take home. Seeds, compost, labels and a tray are included.',
     body: 'Compare seedlings in the raised beds before you sow. Try different spacings in each half of the tray and keep a record of what comes up.',
@@ -69,7 +69,7 @@ const COURSES = offerCollection({
     entryId: s.id, title: s.title, slug: s.slug, draft: false, excerpt: s.excerpt, body: [s.body],
     ...(s.picture ? { featuredImage: sampleRef(s.picture) } : {}),
     values: {
-      pictureFit: s.pictureFit ?? 'auto', level: s.level, when: s.when, place: s.place, duration: s.duration, fee: s.fee, tutor: s.tutor, sheet: s.sheet,
+      pictureFit: s.pictureFit ?? 'auto', showOnHome: s.showOnHome, level: s.level, when: s.when, place: s.place, duration: s.duration, fee: s.fee, tutor: s.tutor, sheet: s.sheet,
       carry: true, next: pageLink('contact'), nextLabel: ASK
     }
   }))
@@ -93,12 +93,18 @@ export const SATURDAY_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Choose a practical short course and see what you’ll make.' }, (b) => [
         b.place('hero.split', {
           eyebrow: 'Short courses for adults', heading: 'Learn something', turn: 'on Saturday.',
-          lead: 'Try clay, paint or growing food at St Anne’s Hall.',
+          lead: 'Pottery, watercolour and gardening at St Anne’s Hall.',
           primaryLabel: 'Find a course', primaryLink: pageLink('courses'), secondaryLabel: '', secondaryLink: NONE,
           image: sampleImage('saturday-pinch'), titleSize: 'compact'
         }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'Courses', headingLevel: 'h2', lead: '', items: rows, visual: 'pictures', referenceLabel: 'Tutor' }), 'courses', { ...TIMETABLE_ROW, related: 'field.tutor.links' }, { sortBy: 'field.when', empty: EMPTY }),
-        b.place('cta.banner', { eyebrow: '', heading: 'In the studio', turn: 'and the garden.', lead: 'Meet the people who teach here and see how they run a session.', primaryLabel: 'Meet the tutors', primaryLink: pageLink('tutors'), secondaryLabel: '', secondaryLink: NONE }, muted)
+        connectList(b, b.place('features.grid', {
+          eyebrow: '', heading: 'Courses', headingLevel: 'h2', lead: '', visual: 'pictures',
+          items: rows.filter((_, i) => SESSIONS[i].showOnHome), referenceLabel: 'with', timePrefix: 'from',
+          moreLabel: 'All courses', moreLink: pageLink('courses')
+        }, { variant: { layout: 'schedule' } }), 'courses', { ...TIMETABLE_ROW, related: 'field.tutor.links' }, {
+          where: [{ field: 'field.showOnHome', op: 'eq', value: true }], sortBy: 'field.when', empty: 'See all courses for dates and fees.'
+        }),
+        b.place('cta.banner', { eyebrow: '', heading: 'In the studio', turn: 'and the garden.', lead: 'Our tutors show you each step, then work alongside you as you practise.', primaryLabel: 'Meet the tutors', primaryLink: pageLink('tutors'), secondaryLabel: '', secondaryLink: NONE }, muted)
       ]),
       kitPage({ key: 'courses', title: 'Courses', route: '/courses/', description: 'Dates, what you’ll make, what’s supplied and what to know before you start.' }, (b) => [
         intro(b, { eyebrow: 'Courses', detail: sampleImage('saturday-thumbprint'), heading: 'Courses for adults.', turn: 'What will you make?', lead: 'Tell us what you’d like to make. We can help you choose a level and check which materials and take-home exercises are included.', actionLabel: ASK, actionLink: pageLink('contact') }),
@@ -141,7 +147,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
     collections: [PEOPLE, COURSES]
   },
   {
-    header: header('book', ASK, 'contact'),
-    footer: footer({ mark: 'book', tagline: 'Meet the tutors', route: 'tutors', linksHeading: 'The school', contactHeading: 'St Anne’s Hall', contact: [{ label: ASK, link: pageLink('contact') }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
+    header: header('book', ASK, 'contact', { searchLast: true }),
+    footer: footer({ mark: 'book', tagline: 'Browse courses', route: 'courses', linksHeading: 'The school', contactHeading: 'St Anne’s Hall', contact: [{ label: ASK, link: pageLink('contact') }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
   }
 );

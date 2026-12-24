@@ -492,3 +492,48 @@ it('keeps Morrow service prices and turnaround in sync and sends walk-ins to sho
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+it('features one Saturday School course per sample subject and keeps the full timetable on Courses', async () => {
+  const initial = createStarterState('saturday-school', 'The Saturday School', true, 'vantage');
+  const files = new Map(generateProject(initial));
+  const { module, dir } = await bundlePages(files, ['src/routes/+page.svelte', 'src/routes/courses/+page.svelte']);
+  try {
+    const [home, courses] = module.pages.map((page) => module.render(page, { props: {} }).body.replace(/<!--.*?-->/g, ''));
+    expect(home).toMatch(/Wheel-throwing for beginners.*Watercolour landscapes.*Salads on a windowsill/s);
+    expect(home).not.toContain('Pinch pots with lids');
+    expect(courses).toMatch(/Wheel-throwing for beginners.*Watercolour landscapes.*Pinch pots with lids.*Salads on a windowsill/s);
+    expect(home).toContain('href="/tutors/eve-ford/"');
+    expect(home).toContain('href="/courses/salad-gardening/"');
+    expect(home).toMatch(/href="\/courses\/"[^>]*>All courses/);
+    const text = home.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    expect(text).toContain('Wheel-throwing for beginners with Eve Ford');
+    expect(home).toContain('3 hours</span> from 10 am');
+    expect(text).toContain('January 16, 2027 3 hours from 10 am $85');
+    expect(text).toContain('February 6, 2027 2 hours from 10 am $35');
+    const icons = files.get('src/lib/siteorigin/runtime/icons.js');
+    expect(icons).toContain('"calendar"');
+    expect(icons).toContain('"clock"');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('updates the featured Saturday School dates independently of the wording of prerequisites', async () => {
+  const initial = createStarterState('saturday-school', 'The Saturday School', true, 'vantage');
+  const collectionId = 'courses';
+  const { state } = applyOperations(initial, [
+    { type: 'entry.update', collectionId, entryId: 'en_wheel', values: { showOnHome: false } },
+    { type: 'entry.update', collectionId, entryId: 'en_pinch', values: { showOnHome: true } },
+    { type: 'entry.update', collectionId, entryId: 'en_salads', values: { when: '2027-01-09T15:30', level: 'Bring gloves.' } }
+  ]);
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), ['src/routes/+page.svelte']);
+  try {
+    const html = module.render(module.pages[0], { props: {} }).body.replace(/<!--.*?-->/g, '');
+    const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    expect(text).toMatch(/Salads on a windowsill.*January 9, 2027 2 hours from 3:30 pm.*Bring gloves\..*Watercolour landscapes.*Pinch pots with lids/);
+    expect(text).not.toContain('Wheel-throwing for beginners');
+    expect(text).not.toContain('Bring gloves..');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

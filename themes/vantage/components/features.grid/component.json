@@ -368,7 +368,22 @@
 			"type": "string",
 			"default": "",
 			"label": "Reference label",
-			"description": "Show links to the related entries under each description, for example Tutor. Leave blank to hide."
+			"description": "Introduce related links, for example “with” before the tutor’s name. Leave blank to hide."
+		},
+		"timePrefix": {
+			"type": "string",
+			"default": "",
+			"label": "Before the start time",
+			"description": "In a schedule, join the duration and start time, for example “3 hours from 10 am”. Leave blank to keep the time with the date.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "schedule"
+					}
+				}
+			]
 		},
 		"routeView": {
 			"type": "enum",
@@ -845,6 +860,9 @@
 				"sticky-split": {
 					"label": "Heading pinned beside cards",
 					"fullListingOnly": true
+				},
+				"schedule": {
+					"label": "Course schedule"
 				},
 				"ledger": {
 					"label": "Ruled list"

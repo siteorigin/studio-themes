@@ -747,5 +747,52 @@
 				}
 			]
 		}
+	},
+	"schedule": {
+		"variants": {
+			"layout": "schedule"
+		},
+		"props": {
+			"heading": "Courses",
+			"lead": "",
+			"eyebrow": "",
+			"visual": "pictures",
+			"timePrefix": "from",
+			"referenceLabel": "with",
+			"moreLabel": "All courses",
+			"moreLink": {
+				"type": "url",
+				"target": "https://example.com/courses/"
+			},
+			"items": [
+				{
+					"id": "wheel",
+					"title": "Wheel-throwing for beginners",
+					"description": "Throw a small bowl on the wheel. Clay, tools, glaze and firing are included.",
+					"note": "No experience needed",
+					"fact": "January 16, 2027 at 10:00 AM",
+					"duration": "3 hours",
+					"fee": "$85",
+					"image": {
+						"assetId": "@media:saturday-bowl",
+						"alt": "A glazed bowl"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wheel/"
+					}
+				},
+				{
+					"id": "painting",
+					"title": "Watercolour landscapes",
+					"fact": "February 6, 2027",
+					"duration": "2 hours",
+					"fee": "$45",
+					"linkLabel": "",
+					"description": "Paint a view across the fields in three washes."
+				}
+			]
+		}
 	}
 }

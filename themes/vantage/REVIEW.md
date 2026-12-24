@@ -741,3 +741,9 @@ and turnaround together beside the service description. Home, Workshop and each 
 read the same price and turnaround from the service entry. The standard jobs come first
 and custom work ends the list. Five services fill in the drop-off request. Flat tire repair
 links to walk-in hours. Compare services returns to the list in place of post navigation.
+
+**R92. The Saturday School Home.** Andrew passed the three featured courses, one for each
+subject in the opening. Use Show on Home on the course entry to change the selection.
+The date determines the order. The tutor’s name links to the profile under the course title.
+The calendar and clock group the date and time, and the fee aligns separately. All courses
+includes the second pottery session, which requires some hand-building experience.

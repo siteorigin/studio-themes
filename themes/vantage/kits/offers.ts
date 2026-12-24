@@ -78,6 +78,7 @@ const WORK_FIELDS = {
 
 export const COURSE_FIELDS = {
   pictureFit,
+  showOnHome: { type: 'boolean', label: 'Show on Home', default: false, description: 'Feature this course on Home. The Courses page lists every published course.' },
   level: text('Prerequisites', 'Skills needed, or “No experience needed”. In Cards and lists → Excerpt, describe what you make and the materials included.'),
   when: { type: 'date', time: true, label: 'When', description: 'Check the tutor and room are free for the whole session. Home, Courses and tutor pages list the earliest start first. Check the new order after a move.' },
   place: text('Where', 'The room or meeting point.'),

@@ -13,6 +13,7 @@
 		routeView = 'all',
 		serviceActions = [],
 		referenceLabel = '',
+		timePrefix = '',
 		showRates = false,
 		moreLabel = '',
 		moreLink = null,
@@ -61,6 +62,16 @@
 	 * page) makes its title the link, so the destination is the name a visitor is already reading.
 	 */
 	const titleLinked = (item) => has(item.link) && !has(item.linkLabel) && !so_editing;
+	const schedule = $derived(variant_layout === 'schedule' && routeView !== 'index');
+	// Studio supplies a localised display string. Only split an explicit trailing “at 10:00 AM”.
+	// Preserve other date formats, free text and inline editing without parsing a date or shifting zones.
+	const sessionTime = (item) => {
+		const parts = !so_editing && has(timePrefix) && has(item.duration) &&
+			item.fact?.match(/^(.+?) at (\d{1,2})(:\d{2})\s*([ap]m)$/i);
+		if (!parts) return { date: item.fact, time: '' };
+		const [, date, hour, minutes, period] = parts;
+		return { date, time: hour + (minutes === ':00' ? '' : minutes) + ' ' + period.toLowerCase() };
+	};
 	const directory = $derived(variant_layout === 'default' || variant_layout === 'ledger');
 	const showMore = $derived(has(moreLabel) && (has(moreLink) || so_editing));
 	const labelled = $derived(directory && has(heading) && !has(lead) && !has(eyebrow));
@@ -133,7 +144,7 @@
 {/snippet}
 
 <section
-	class={['features', 'so-section', shortcuts && 'features--shortcuts', iconShortcuts && 'features--icon-shortcuts', labelled && 'features--labelled', directory && showMore && 'features--with-more', showRates && 'features--rates', directory && 'features--directory', routeView === 'index' && 'features--index', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--shape-${imageShape}`, `features--visual-${visual}`, so_o?.root, className]}
+	class={['features', 'so-section', schedule && 'features--schedule', shortcuts && 'features--shortcuts', iconShortcuts && 'features--icon-shortcuts', labelled && 'features--labelled', directory && showMore && 'features--with-more', showRates && 'features--rates', directory && 'features--directory', routeView === 'index' && 'features--index', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--shape-${imageShape}`, `features--visual-${visual}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	hidden={!so_editing && !hasRows && (!hasIntro || !!profile || routeView === 'starts')}
 >
@@ -156,6 +167,9 @@
 					{/if}
 				</div>
 			</div>
+		{/if}
+		{#if schedule && showMore}
+			<SoLink link={moreLink} appearance="text" class="features__all" data-so-text={so_text?.('moreLabel')}>{moreLabel}</SoLink>
 		{/if}
 		{#if hasRows && routeView === 'index'}
 			<div class={['features__groups', so_o?.grid]}>
@@ -186,6 +200,23 @@
 				{#each items as item, i (item.id)}
 					{#if inList(item) && (so_editing || has(item.title) || has(item.note) || has(item.fact) || has(item.description) || has(item.fee) || has(item.duration) || references(item).length || (pictures && has(item.image)) || (has(item.linkLabel) && has(item.link)))}
 						<li class={['features__card', programme(item) ? 'features__card--session' : item.title?.length > 32 && 'features__card--long', has(item.kicker) && 'features__card--start', so_o?.card, so_oi?.[item.id]?.card]}>
+							{#snippet visualForRow()}
+								{#if pictures && has(item.image)}
+									<div class={['features__frame', so_o?.cardFrame, so_oi?.[item.id]?.cardFrame]}>
+										<SoImage
+											image={item.image}
+											eager={so_eager && i === 0}
+											sizes={schedule ? 'auto, (max-width: 700px) 100vw, 21vw' : visual === 'marks' ? 'auto, 10rem' : variant_layout === 'default' || variant_layout === 'ledger' ? '9rem' : 'auto, (min-width: 768px) 50vw, 100vw'}
+											class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]}
+										/>
+									</div>
+								{:else if icons && !iconShortcuts && has(item.icon)}
+									<div class="features__mark">
+										<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+									</div>
+								{/if}
+							{/snippet}
+							{#if schedule}{@render visualForRow()}{/if}
 							<div class="features__name">
 								{#if has(item.kicker) && (!startsOnly || !has(item.title))}<p data-so-text={so_text?.('items.kicker', item.id)} class="features__kicker">{item.kicker}</p>{/if}
 								{#if has(item.title)}
@@ -200,10 +231,18 @@
 										{/if}
 									</svelte:element>
 								{/if}
+								{#if schedule && references(item).length}
+									<p class="features__teacher">
+										<span data-so-text={so_text?.('referenceLabel')}>{referenceLabel}</span>
+										{#each references(item) as ref, j (j)}
+											<SoLink link={ref.link} appearance="plain" class="features__teacher-link">{ref.text}</SoLink>
+										{/each}
+									</p>
+								{/if}
 								{#if programme(item) && has(item.fact)}
 									<p data-so-text={so_text?.('items.fact', item.id)} class="features__date">{item.fact}</p>
 								{/if}
-								{#if (!programme(item) && has(item.fact)) || (has(item.note) && !promoted(item)) || has(item.duration) || has(item.fee)}
+								{#if !schedule && ((!programme(item) && has(item.fact)) || (has(item.note) && !promoted(item)) || has(item.duration) || has(item.fee))}
 									<div class="features__meta">
 										{#if !programme(item) && has(item.fact)}<span data-so-text={so_text?.('items.fact', item.id)} class="features__fact">{item.fact}</span>{/if}
 										{#if has(item.note) && !promoted(item)}<span data-so-text={so_text?.('items.note', item.id)} class="features__note">{item.note}</span>{/if}
@@ -215,30 +254,34 @@
 										{/if}
 									</div>
 								{/if}
-								{#if pictures && has(item.image)}
-									<div class={['features__frame', so_o?.cardFrame, so_oi?.[item.id]?.cardFrame]}>
-										<SoImage
-											image={item.image}
-											eager={so_eager && i === 0}
-											sizes={visual === 'marks' ? 'auto, 10rem' : variant_layout === 'default' || variant_layout === 'ledger' ? '9rem' : 'auto, (min-width: 768px) 50vw, 100vw'}
-											class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]}
-										/>
-									</div>
-								{:else if icons && !iconShortcuts && has(item.icon)}
-									<div class="features__mark">
-										<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
-									</div>
-								{/if}
+								{#if !schedule}{@render visualForRow()}{/if}
 							</div>
-							{#if described(item) || promoted(item)}
+							{#if schedule && (has(item.fact) || has(item.duration))}
+								{@const timing = sessionTime(item)}
+								<div class="features__when">
+									{#if has(item.fact)}
+										<p><SoIcon name="calendar" /><strong data-so-text={so_text?.('items.fact', item.id)}>{timing.date}</strong></p>
+									{/if}
+									{#if has(item.duration)}
+										<p><SoIcon name="clock" /><span><span data-so-text={so_text?.('items.duration', item.id)}>{item.duration}</span>{#if timing.time}{' '}{timePrefix} {timing.time}{/if}</span></p>
+									{/if}
+								</div>
+							{/if}
+							{#if schedule && has(item.fee)}<p data-so-text={so_text?.('items.fee', item.id)} class="features__fee">{item.fee}</p>{/if}
+							{#if described(item) || promoted(item) || (schedule && has(item.note))}
 								<div class="features__body">
 									{#if promoted(item)}
 										<p data-so-text={so_text?.('items.note', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{item.note}</p>
 									{/if}
-									{#if has(item.description)}
+									{#if schedule && (has(item.description) || has(item.note))}
+										<p class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>
+											{#if has(item.description)}<span data-so-text={so_text?.('items.description', item.id)}>{@render prose(item.description)}</span>{/if}
+											{#if has(item.note)} <span data-so-text={so_text?.('items.note', item.id)}>{item.note}</span>{#if !/[.!?。！？]$/u.test(item.note.trim())}.{/if}{/if}
+										</p>
+									{:else if has(item.description)}
 										<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>
 									{/if}
-									{#if references(item).length}
+									{#if !schedule && references(item).length}
 										<div class="features__references">
 											<span data-so-text={so_text?.('referenceLabel')}>{referenceLabel}</span>
 											{#each references(item) as ref, j (j)}
@@ -256,7 +299,7 @@
 				{/each}
 			</ul>
 		{/if}
-		{#if showMore}
+		{#if showMore && !schedule}
 			<SoLink link={moreLink} appearance="text" class="features__more" data-so-text={so_text?.('moreLabel')}>{moreLabel}</SoLink>
 		{/if}
 	</div>
@@ -327,7 +370,7 @@
 		font-size: var(--so-text-h3-size);
 		letter-spacing: var(--so-text-display-tracking);
 	}
-	:where(.features--labelled) .features__heading::before {
+	:where(.features--labelled, .features--schedule) .features__heading::before {
 		content: '';
 		flex: none;
 		width: 1em;
@@ -635,5 +678,97 @@
 		:where(.features--layout-three-columns.features--rates) :where(.features__card) + .features__card { padding-block-start: 2rem; border-block-start: 1px solid var(--so-color-border); }
 		:where(.features--layout-three-columns.features--rates) .features__text { max-width: 50ch; }
 		:where(.features--layout-three-columns.features--rates) .features__frame { width: min(100%, 25rem); margin-inline: auto; margin-block-end: var(--so-space-md); }
+	}
+
+	/* Course schedule. The linked title covers the row, except for the tutor’s own link. */
+	.features:where(.features--schedule) { padding-block: clamp(3rem,5vw,5.5rem) clamp(3.25rem,6vw,6.75rem); }
+	:where(.features--schedule) .features__inner {
+		display: grid;
+		grid-template-columns: minmax(0,1fr) fit-content(45%);
+		align-items: center;
+		gap: clamp(1.5rem,2.5cqw,2.5rem) var(--so-space-sm);
+	}
+	:where(.features--schedule) .features__intro:where(:not(:has(+ :global(.features__all)))) { grid-column: 1 / -1; }
+	:where(.features--schedule) .features__intro { grid-row: 1; margin: 0; }
+	:where(.features--schedule) .features__intro-split { display: block; }
+	:where(.features--schedule) .features__heading { display: flex; align-items: center; gap: .38em; font-size: var(--so-text-trade-size); }
+	:where(.features--schedule) .features__heading::before { width: .84em; height: .84em; }
+	:where(.features--schedule) :global(.features__all) { grid-area: 1 / 2; justify-self: end; }
+	:where(.features--schedule) .features__grid { grid-column: 1 / -1; }
+	:where(.features--schedule) .features__card {
+		display: grid;
+		--photo: 18%;
+		grid-template-columns: var(--photo) minmax(0,1fr) minmax(12rem,18%) fit-content(18%);
+		grid-template-areas: "photo name when fee" "photo info when fee";
+		grid-template-rows: auto 1fr;
+		gap: var(--so-space-md) clamp(1.5rem,3cqw,3.5rem);
+		align-items: start;
+		overflow-wrap: anywhere;
+	}
+	:where(.features--schedule) .features__card:where(:not(:first-child)) {
+		border-block-start: 1px solid var(--features-rule);
+		margin-block-start: clamp(1.75rem,2.75cqw,3rem);
+		padding-block-start: clamp(1.75rem,2.75cqw,3rem);
+	}
+	:where(.features--schedule) .features__name { grid-area: name; }
+	:where(.features--schedule) :is(.features__frame, .features__mark) { grid-area: photo; margin: 0; width: 100%; }
+	:where(.features--schedule.features--shape-default) .features__frame { aspect-ratio: 4/3; }
+	:where(.features--schedule) .features__title { font-size: clamp(1.39em,2.35cqw,2.26em); }
+	:where(.features--schedule) :global(.features__title-link) { display: inline; }
+	:where(.features--schedule) :global(.features__title-link)::after { content: ''; position: absolute; inset: 0; }
+	:where(.features--schedule) :global(.features__title-link:where(:focus-visible))::after { outline: 2px solid currentColor; outline-offset: 4px; }
+	.features__teacher { margin: .3em 0 0; }
+	:global(.features__teacher-link) { position: relative; padding-block: .4em; text-decoration: underline; text-underline-offset: .17em; text-decoration-thickness: 1px; }
+	@media (hover: hover) {
+		:where(.features--schedule) :global(.features__title-link:where(a:hover)), :global(.features__teacher-link:where(a:hover)) { color: var(--so-color-directory-hover, var(--so-color-brand-strong)); }
+		:global(.features__teacher-link:where(a:hover)) { text-decoration-thickness: 2px; }
+	}
+	:where(.features--schedule) .features__body { grid-area: info; }
+	:where(.features--schedule) .features__text { max-width: 53ch; }
+	.features__when { grid-area: when; display: grid; gap: .3em; padding-block-start: .18em; }
+	.features__when p { display: flex; gap: .5em; align-items: center; margin: 0; }
+	.features__when strong { font-weight: var(--so-text-button-weight); }
+	.features__when :global(svg) { display: block; flex: none; width: 1.05em; height: 1.05em; }
+	:where(.features--schedule) .features__text, .features__when span, .features__when :global(svg) { color: var(--so-color-muted); }
+	.features__fee {
+		grid-area: fee;
+		min-width: min(4rem, 100%);
+		text-align: end;
+		justify-self: end;
+		margin: 0;
+		font: var(--so-text-h3-weight) clamp(1.32em,2cqw,1.88em)/1.1 var(--so-font-display);
+		letter-spacing: var(--so-text-h3-tracking);
+		font-variant-numeric: tabular-nums;
+	}
+	@container (width <= 1050px) {
+		:where(.features--schedule) .features__card {
+			--photo: 21%;
+			grid-template-columns: var(--photo) minmax(0,1fr) fit-content(22%);
+			grid-template-areas: "photo name fee" "photo when fee" "photo info info";
+			grid-template-rows: auto auto 1fr;
+			gap: .82em var(--so-grid-gutter);
+		}
+		:where(.features--schedule.features--shape-default) .features__frame { aspect-ratio: 1; }
+		.features__when { display: flex; flex-wrap: wrap; column-gap: 1.25em; padding: 0; }
+	}
+	@container (width > 700px) {
+		:where(.features--schedule) .features__card:where(:not(:has(.features__frame, .features__mark))) { --photo: 0; grid-template-columns: minmax(0,1fr) auto auto; grid-template-areas: "name when fee" "info when fee"; }
+	}
+	@container (width <= 700px) {
+		:where(.features--schedule) .features__heading { font-size: 1.55em; }
+		:where(.features--schedule) .features__card {
+			grid-template-columns: minmax(0,1fr) fit-content(32%);
+			grid-template-areas: "name name" "when fee" "info info";
+			grid-template-rows: auto;
+			gap: var(--so-space-md);
+		}
+		:where(.features--schedule) .features__card:where(:has(.features__frame,.features__mark)) { grid-template-areas: "photo photo" "name name" "when fee" "info info"; }
+		:where(.features--schedule.features--shape-default) .features__frame { aspect-ratio: 2/1; }
+		.features__when { display: grid; }
+		.features__fee { align-self: center; }
+		:where(.features--schedule) .features__text { font-size: .94em; }
+	}
+	@media (width <= 700px) {
+		.features:where(.features--schedule) { padding-block: 2.25rem 3rem; }
 	}
 </style>
