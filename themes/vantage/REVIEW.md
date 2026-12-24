@@ -752,3 +752,8 @@ includes the second pottery session, which requires some hand-building experienc
 includes every published class in date order. Andrew approved five of twelve columns for
 “Before you come” so the last word stays clear of the first question. The last answer has
 the same space above the footer step as the section has above its heading.
+
+**R94. Wheel-throwing for beginners.** Andrew approved moving the level from above the title
+to the class details with the room, duration and tutor. The exercise and its download share
+the same text. Compare course dates ends the page in a separate row even without a sheet.
+On narrow phones the fee sits below the date.

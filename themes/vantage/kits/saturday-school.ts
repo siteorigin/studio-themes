@@ -32,11 +32,11 @@ const PEOPLE: KitCollection = {
 const SESSIONS = [
   {
     id: 'en_wheel', slug: 'wheel-throwing-for-beginners', title: 'Wheel-throwing for beginners',
-    showOnHome: true, level: 'No experience needed', when: '2027-01-16T10:00', place: 'Pottery room', duration: '3 hours', fee: '$85', tutor: 'en_eveford',
+    showOnHome: true, level: 'No experience needed', when: '2027-01-16T10:00', place: 'Pottery room, St Anne’s Hall', duration: '3 hours', fee: '$85', tutor: 'en_eveford',
     picture: 'saturday-bowl',
     excerpt: 'Throw a small bowl on the wheel. Clay, tools, glaze and firing are included.',
     body: 'Start by centring the clay with both hands. Open the centre and draw up the wall of your bowl. Choose a glaze before you leave. We’ll email when your fired bowl is ready to collect.',
-    sheet: 'At your next wheel session\n\n1. Brace your elbows and centre a small ball of clay. Look for a still outline as it turns.\n2. Open a hollow, leaving clay for the foot. Check the depth with your tutor.\n3. Lift the wall with both hands moving together. Smooth the rim with a damp sponge.\n\nSketch the profile of the bowl. Where would you change the curve?'
+    sheet: 'Practise making a bowl\n\n1. Brace your elbows and centre a small ball of clay. The clay is centred when it spins without wobbling.\n\n2. Open a hollow, leaving clay for the foot. Check the depth with your tutor.\n\n3. Lift the wall with both hands moving together. Smooth the rim with a damp sponge.\n\nSketch the profile of the bowl. Where would you change the curve?'
   },
   {
     id: 'en_landscape', slug: 'watercolour-landscapes', title: 'Watercolour landscapes',

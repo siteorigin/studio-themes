@@ -537,3 +537,31 @@ it('updates the featured Saturday School dates independently of the wording of p
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+it('keeps Saturday School course navigation separate from the optional practice sheet', async () => {
+  const initial = createStarterState('saturday-school', 'The Saturday School', true, 'vantage');
+  const { state } = applyOperations(initial, [
+    { type: 'entry.update', collectionId: 'courses', entryId: 'en_landscape', values: { sheet: '' } }
+  ]);
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), [
+    'src/routes/courses/wheel-throwing-for-beginners/+page.svelte',
+    'src/routes/courses/watercolour-landscapes/+page.svelte'
+  ]);
+  try {
+    const [wheel, landscape] = module.pages.map((page) => {
+      const html = module.render(page, { props: {} }).body.replace(/<!--.*?-->/g, '');
+      return html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
+    });
+    const facts = wheel.match(/<dl\b[^>]*>([\s\S]*?)<\/dl>/)?.[1] ?? '';
+    expect(facts).toMatch(/Where.*Pottery room.*Duration.*3 hours.*Tutor.*Eve Ford.*Level.*No experience needed/s);
+    expect(wheel.match(/No experience needed/g)).toHaveLength(1);
+    expect(wheel).toContain('Practise making a bowl');
+    expect(wheel).toContain('download="wheel-throwing-for-beginners.txt"');
+    expect(landscape).not.toMatch(/Take-home sheet|download=|Download sheet/);
+    for (const article of [wheel, landscape]) {
+      expect(article).toMatch(/href="\/courses\/"[^>]*>Compare course dates<\/a>\s*<\/div>\s*<\/div>\s*$/);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

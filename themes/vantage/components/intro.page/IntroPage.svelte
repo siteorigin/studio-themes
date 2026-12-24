@@ -208,6 +208,10 @@
 	.intro:where(.intro--inverse-edge)::after { background: var(--so-color-inverse); }
 	.intro__session { display: flex; flex-wrap: wrap; gap: var(--so-space-2xs) var(--so-space-xs); margin: var(--so-space-md) 0 0; font-weight: var(--so-text-h3-weight); font-variant-numeric: tabular-nums; }
 	.intro__fee:where(:not(:first-child))::before { content: '·' / ''; margin-inline-end: var(--so-space-xs); }
+	@container (width < 360px) {
+		.intro__session { flex-direction: column; }
+		.intro__fee::before { content: none; }
+	}
 	.intro__content { --intro-share: 7; display: grid; align-items: center; gap: clamp(var(--so-space-md), 2cqw, var(--so-space-lg)) 5%; min-width: 0; }
 	/* Only the two text boxes sit above the photograph. The open part of the grid stays selectable in Studio. */
 	.intro__title, .intro__description { min-width: 0; z-index: 1; }

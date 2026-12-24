@@ -319,17 +319,18 @@ export const COURSE_LAYOUT = collectionLayout(
   {
     id: 'course',
     name: 'Course or class',
-    description: 'One course with a date, fee, level and enquiry, then the tutor, description and practice sheet. Return to Courses for dates.',
+    description: 'A dated course with its fee and enquiry, then the class details and an optional practice sheet. Return to Courses for dates.',
     tags: ['course', 'class', 'lesson', 'workshop', 'school', 'offer'],
     target: 'entry',
     kind: 'structured'
   },
   (b) => {
-    const intro = b.place('intro.page', { session: { $entry: 'field.when' }, fee: { $entry: 'field.fee' }, pictureFit: { $entry: 'field.pictureFit' }, eyebrow: { $entry: 'field.level' }, heading: { $entry: 'title' }, turn: '', headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
+    const intro = b.place('intro.page', { session: { $entry: 'field.when' }, fee: { $entry: 'field.fee' }, pictureFit: { $entry: 'field.pictureFit' }, eyebrow: '', heading: { $entry: 'title' }, turn: '', headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
     const facts = b.el('facts', 'dl', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: '0px', borderBlockStart: tok('border.default'), customCss: 'margin: 0' } } }, [
       fact(b, 'place', 'Where', 'field.place'),
-      fact(b, 'duration', 'How long', 'field.duration'),
-      fact(b, 'tutor', 'Tutor and courses', 'field.tutor', true)
+      fact(b, 'duration', 'Duration', 'field.duration'),
+      fact(b, 'tutor', 'Tutor', 'field.tutor', true),
+      fact(b, 'level', 'Level', 'field.level')
     ]);
     const sheet = b.place('block.download', {
       heading: '', files: [], showSheet: false, sheetTitle: { $entry: 'title' }, sheet: { $entry: 'field.sheet' }
@@ -338,10 +339,10 @@ export const COURSE_LAYOUT = collectionLayout(
     const details = b.el('details', 'div', {
       name: 'Session details', collapseEmpty: true,
       styles: { base: { layout: 'stack', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.reading') } }
-    }, [facts, b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' } })]);
+    }, [facts, b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' }, styles: { customCss: 'text-wrap: pretty' } })]);
     const content = b.el('content', 'div', {
       name: 'Course information', collapseEmpty: true,
-      styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } }
+      styles: { base: { paddingBlockStart: 'clamp(3rem, 6vw, 6.75rem)', paddingBlockEnd: 'clamp(2rem, 4vw, 4rem)', paddingInline: tok('container.gutter') } }
     }, [
       b.el('measure', 'div', {
         name: 'Session and practice', collapseEmpty: true,
@@ -350,16 +351,24 @@ export const COURSE_LAYOUT = collectionLayout(
           tablet: { gridTemplate: 'minmax(0, 1fr)' }
         }
       }, [details, b.el('practice', 'div', {
-        name: 'Practice and dates',
-        styles: { base: { layout: 'stack', gap: tok('space.md'), borderBlockStart: tok('border.default'), paddingBlock: tok('space.lg') } }
+        name: 'Practice', when: { $entry: 'field.sheet' },
+        styles: { base: { layout: 'stack', gap: tok('space.md'), borderBlockStart: tok('border.default'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.md') } }
       }, [
-        b.text('sheet-title', 'h2', 'Take-home sheet', { name: 'Heading', when: { $entry: 'field.sheet' }, styles: { textStyle: tok('text.h3'), customCss: 'margin: 0' } }),
-        b.text('instructions', 'p', { $entry: 'field.sheet' }, { name: 'Practice', when: { $entry: 'field.sheet' }, styles: { textStyle: tok('text.body'), customCss: 'margin: 0; white-space: pre-line' } }),
-        b.el('download', 'div', { name: 'Download', when: { $entry: 'field.sheet' } }, [sheet]),
+        b.text('sheet-title', 'h2', 'Take-home sheet', { name: 'Heading', styles: { textStyle: tok('text.h3'), customCss: 'margin: 0' } }),
+        b.text('instructions', 'p', { $entry: 'field.sheet' }, { name: 'Practice', styles: { textStyle: tok('text.body'), customCss: 'margin: 0; white-space: pre-line; text-wrap: pretty' } }),
+        b.el('download', 'div', { name: 'Download' }, [sheet])
+      ])]),
+      b.el('return', 'div', {
+        name: 'Course navigation', collapseEmpty: true,
+        styles: { base: {
+          maxWidth: tok('container.content'), marginInline: 'auto', marginBlockStart: tok('space.lg'),
+          borderBlockStart: tok('border.default'), paddingBlockStart: tok('space.md')
+        } }
+      }, [
         b.link('compare-dates', pageLink('courses'), 'Compare course dates', 'text', {
           name: 'Compare course dates', styles: { base: { alignSelf: 'start', customCss: TAP_TARGET } }
         })
-      ])])
+      ])
     ]);
     return [b.el('course', 'article', { name: 'Course' }, [intro, content])];
   }
