@@ -552,7 +552,10 @@ it('keeps Saturday School course navigation separate from the optional practice 
       const html = module.render(page, { props: {} }).body.replace(/<!--.*?-->/g, '');
       return html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
     });
-    const facts = wheel.match(/<dl\b[^>]*>([\s\S]*?)<\/dl>/)?.[1] ?? '';
+    const lists = [...wheel.matchAll(/<dl\b[^>]*>([\s\S]*?)<\/dl>/g)];
+    expect(lists).toHaveLength(2);
+    const [session, facts] = lists.map((match) => match[1]);
+    expect(session.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()).toBe('When January 16, 2027 at 10:00 AM Fee $85 including materials');
     expect(facts).toMatch(/Where.*Pottery room.*Duration.*3 hours.*Tutor.*Eve Ford.*Level.*No experience needed/s);
     expect(wheel.match(/No experience needed/g)).toHaveLength(1);
     expect(wheel).toContain('Practise making a bowl');
@@ -561,6 +564,30 @@ it('keeps Saturday School course navigation separate from the optional practice 
     for (const article of [wheel, landscape]) {
       expect(article).toMatch(/href="\/courses\/"[^>]*>Compare course dates<\/a>\s*<\/div>\s*<\/div>\s*$/);
     }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('keeps the Saturday School fee note with the current price and the description below the enquiry', async () => {
+  const initial = createStarterState('saturday-school', 'The Saturday School', true, 'vantage');
+  const { state } = applyOperations(initial, [
+    { type: 'entry.update', collectionId: 'courses', entryId: 'en_landscape', values: { fee: '$52', feeNote: 'including brushes' } },
+    { type: 'entry.update', collectionId: 'courses', entryId: 'en_wheel', values: { fee: '' } }
+  ]);
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), [
+    'src/routes/courses/watercolour-landscapes/+page.svelte',
+    'src/routes/courses/wheel-throwing-for-beginners/+page.svelte'
+  ]);
+  try {
+    const [landscape, wheel] = module.pages.map((page) =>
+      module.render(page, { props: {} }).body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+    );
+    expect(landscape).toContain('When January 23, 2027 at 2:00 PM Fee $52 including brushes Ask about availability Where');
+    expect(landscape).toContain('No experience needed Paint a view across the fields in three washes.');
+    expect(landscape).not.toContain('$45');
+    expect(wheel).toContain('When January 16, 2027 at 10:00 AM Ask about availability Where');
+    expect(wheel).not.toContain('including materials');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

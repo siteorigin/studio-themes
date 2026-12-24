@@ -757,3 +757,9 @@ the same space above the footer step as the section has above its heading.
 to the class details with the room, duration and tutor. The exercise and its download share
 the same text. Compare course dates ends the page in a separate row even without a sheet.
 On narrow phones the fee sits below the date.
+
+**R99. Watercolour landscapes.** Andrew approved two aligned rows for When and Fee in
+the course opening. This replaces R94’s date and fee treatment. The class description
+and materials now sit with the course details. Keep the date and fee connected to the
+course and show the fee note only with a fee. “Ask about availability” opens an enquiry
+with the course and date. The school replies by email before anyone can book.

@@ -25,7 +25,7 @@ The author delegated the visual direction to the coordinator. **Cut** governs th
 | Common Tongue · `common-tongue` | Languages and services → pair → Request an interpreter | Translation → Rates → email a written quote request | Add a pair, withdraw one service and then restore it. |
 | Kestrel Event Hire · `kestrel-hire` | Hire → Sound → Check a date | Packages → Hall party → quote | Change a package price and the distance covered by delivery. |
 | Morrow Cycle Co. · `morrow-cycles` | Workshop → Standard service → Arrange a service | Bikes and Saturday rides | Change a repair price and take the list through four jobs. |
-| The Saturday School · `saturday-school` | Courses → dated adult class → Ask about a place | Tutors → teacher → class → practice sheet | Reschedule a course. Check tutor and room availability for the whole session. |
+| The Saturday School · `saturday-school` | Courses → dated adult class → Ask about availability | Tutors → teacher → class → practice sheet | Reschedule a course. Check tutor and room availability for the whole session. |
 
 ### What has to survive an edit
 

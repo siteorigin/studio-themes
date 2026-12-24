@@ -11,6 +11,8 @@
 		eyebrow = '',
 		carryTitle = false,
 		session = '',
+		sessionLabel = 'When',
+		feeLabel = 'Fee',
 		fee = '',
 		inverseEdge = false,
 		otherLabel = '',
@@ -124,10 +126,18 @@
 						{/if}
 						{@render slot_metadata?.()}
 						{#if has(session) || has(fee)}
-							<p class="intro__session">
-								{#if has(session)}<span data-so-text={so_text?.('session')}>{session}</span>{/if}
-								{#if has(fee)}<span data-so-text={so_text?.('fee')} class="intro__fee">{fee}</span>{/if}
-							</p>
+							<dl class="intro__session">
+								{#if has(session)}
+									<dt data-so-text={so_text?.('sessionLabel')}>{sessionLabel}</dt>
+									<dd data-so-text={so_text?.('session')}>{session}</dd>
+								{/if}
+								{#if has(fee)}
+									<dt data-so-text={so_text?.('feeLabel')}>{feeLabel}</dt>
+									<dd>
+										<span data-so-text={so_text?.('fee')}>{fee}</span>{#if has(priceBasis) && !(offer && has(terms))}{' '}<span data-so-text={so_text?.('priceBasis')}>{priceBasis}</span>{/if}
+									</dd>
+								{/if}
+							</dl>
 						{/if}
 						{#if offer && has(lead)}
 							<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>
@@ -206,11 +216,20 @@
 		clip-path: polygon(66% 0,100% 0,100% 100%,0 100%,0 66%,33% 66%,33% 33%,66% 33%);
 	}
 	.intro:where(.intro--inverse-edge)::after { background: var(--so-color-inverse); }
-	.intro__session { display: flex; flex-wrap: wrap; gap: var(--so-space-2xs) var(--so-space-xs); margin: var(--so-space-md) 0 0; font-weight: var(--so-text-h3-weight); font-variant-numeric: tabular-nums; }
-	.intro__fee:where(:not(:first-child))::before { content: '·' / ''; margin-inline-end: var(--so-space-xs); }
-	@container (width < 360px) {
-		.intro__session { flex-direction: column; }
-		.intro__fee::before { content: none; }
+	.intro__session {
+		display: grid;
+		grid-template-columns: fit-content(36%) minmax(0, 1fr);
+		gap: var(--so-space-xs) var(--so-space-lg);
+		margin: var(--so-space-lg) 0 0;
+		font-size: clamp(1rem, 1.3cqw, 1.125rem);
+		line-height: 1.42;
+		font-variant-numeric: tabular-nums;
+		overflow-wrap: anywhere;
+	}
+	.intro__session dt { font-weight: var(--so-text-button-weight); }
+	.intro__session dd { margin: 0; text-wrap: pretty; }
+	@container (width < 480px) {
+		.intro__session { column-gap: var(--so-space-md); margin-block-start: var(--so-space-md); }
 	}
 	.intro__content { --intro-share: 7; display: grid; align-items: center; gap: clamp(var(--so-space-md), 2cqw, var(--so-space-lg)) 5%; min-width: 0; }
 	/* Only the two text boxes sit above the photograph. The open part of the grid stays selectable in Studio. */

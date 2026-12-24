@@ -83,7 +83,8 @@ export const COURSE_FIELDS = {
   when: { type: 'date', time: true, label: 'When', description: 'Check the tutor and room are free for the whole session. Home, Courses and tutor pages list the earliest start first. Check the new order after a move.' },
   place: text('Where', 'The room or meeting point.'),
   duration: text('How long', 'Such as “3 hours”.'),
-  fee: text('Fee', 'The full session fee, including materials.'),
+  fee: text('Fee', 'The full session fee, shown on the course page and in the timetable.'),
+  feeNote: text('What the fee covers', 'Shown beside the fee on the course page, such as “including materials”.'),
   tutor: { type: 'reference', collection: 'tutors', label: 'Tutor', description: 'Choose a tutor. This course also appears on their page.' },
   sheet: { ...text('Take-home sheet', 'Practice notes shown on this course and saved as a text file. Leave blank to omit the sheet.'), multiline: true },
   ...next

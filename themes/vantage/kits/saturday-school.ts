@@ -9,9 +9,9 @@ import { connectList, offerCollection, TIMETABLE_ROW } from './offers';
 const EMAIL = 'hello@saturdayschool.example';
 const NONE = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
-const ASK = 'Ask about a place';
+const ASK = 'Ask about availability';
 const FAQ_INSET = 'clamp(3rem, 6vw, 6.75rem)';
-const EMPTY = 'No dates are listed yet. Tell us what you’d like to learn on the Ask about a place page.';
+const EMPTY = 'No dates are listed yet. Email the school to ask about upcoming courses.';
 
 // Courses choose a person by entry ID. The profile lists the courses that point back to it.
 const TUTORS = [
@@ -35,23 +35,23 @@ const SESSIONS = [
     showOnHome: true, level: 'No experience needed', when: '2027-01-16T10:00', place: 'Pottery room, St Anne’s Hall', duration: '3 hours', fee: '$85', tutor: 'en_eveford',
     picture: 'saturday-bowl',
     excerpt: 'Throw a small bowl on the wheel. Clay, tools, glaze and firing are included.',
-    body: 'Start by centring the clay with both hands. Open the centre and draw up the wall of your bowl. Choose a glaze before you leave. We’ll email when your fired bowl is ready to collect.',
+    body: 'Throw a small bowl on the wheel. Clay, tools, glaze and firing are included. Start by centring the clay with both hands. Open the centre and draw up the wall of your bowl. Choose a glaze before you leave. We’ll email when your fired bowl is ready to collect.',
     sheet: 'Practise making a bowl\n\n1. Brace your elbows and centre a small ball of clay. The clay is centred when it spins without wobbling.\n\n2. Open a hollow, leaving clay for the foot. Check the depth with your tutor.\n\n3. Lift the wall with both hands moving together. Smooth the rim with a damp sponge.\n\nSketch the profile of the bowl. Where would you change the curve?'
   },
   {
     id: 'en_landscape', slug: 'watercolour-landscapes', title: 'Watercolour landscapes',
-    showOnHome: true, level: 'No experience needed', when: '2027-01-23T14:00', place: 'Art room', duration: '2 hours', fee: '$45', tutor: 'en_nora',
+    showOnHome: true, level: 'No experience needed', when: '2027-01-23T14:00', place: 'Art room, St Anne’s Hall', duration: '2 hours', fee: '$45', tutor: 'en_nora',
     picture: 'saturday-painting', pictureFit: 'contain',
     excerpt: 'Paint a view across the fields in three washes. Paper, paints and brushes are included.',
-    body: 'Choose a view from the photographs on the table or bring one of your own. Paint the same scene twice, changing the light the second time.',
-    sheet: 'Try the same view in different weather\n\n1. Draw a low horizon on two rectangles of paper.\n2. Wet the first sky. Add a line of blue at the top and let it spread. Leave the second sky dry and paint around the clouds.\n3. Let both skies dry. Add distant hills in a pale wash and the nearest field in a stronger one.\n\nWhich sky feels further away?'
+    body: 'Paint a view across the fields in three washes. Choose a photograph from the table or bring your own. Paint the scene twice, changing the light the second time. We provide paper, paints and brushes.',
+    sheet: 'Try the same view in different weather\n\n1. Draw a low horizon on two rectangles of paper.\n\n2. Wet the first sky. Add a line of blue at the top and let it spread. Leave the second sky dry and paint around the clouds.\n\n3. Let both skies dry. Add distant hills in a pale wash and the nearest field in a stronger one.\n\nWhich sky feels further away?'
   },
   {
     id: 'en_pinch', slug: 'pinch-pots', title: 'Pinch pots with lids',
     showOnHome: false, level: 'You’ll need some experience making pots by hand', when: '2027-01-30T10:00', place: 'Pottery room', duration: '3 hours', fee: '$70', tutor: 'en_eveford',
     picture: 'saturday-pinch',
     excerpt: 'Make a lidded salt pot from two pinched bowls. Clay, tools and firing are included.',
-    body: 'Work on the two halves side by side, testing the fit while the rims are still soft. Mark the lid so it sits the same way each time you put it back.',
+    body: 'Make a lidded salt pot from two pinched bowls. Clay, tools and firing are included. Work on the two halves side by side, testing the fit while the rims are still soft. Mark the lid so it sits the same way each time you put it back.',
     sheet: 'Check the fit of a lid\n\n1. Roll two equal balls of clay. Pinch each into a low bowl, turning it between pinches.\n2. Trace the first rim on paper. Compare the second rim against the tracing.\n3. Rest the halves together. Mark the join with a thumbprint across both edges.\n\nDraw the lid in profile and mark where it rocks.'
   },
   {
@@ -59,7 +59,7 @@ const SESSIONS = [
     showOnHome: true, level: 'No experience needed', when: '2027-02-06T10:00', place: 'Garden behind the hall', duration: '2 hours', fee: '$35', tutor: 'en_nora',
     picture: 'saturday-garden',
     excerpt: 'Sow a tray of salad leaves to take home. Seeds, compost, labels and a tray are included.',
-    body: 'Compare seedlings in the raised beds before you sow. Try different spacings in each half of the tray and keep a record of what comes up.',
+    body: 'Sow a tray of salad leaves to take home. Seeds, compost, labels and a tray are included. Compare seedlings in the raised beds before you sow. Try different spacings in each half of the tray and keep a record of what comes up.',
     sheet: 'A windowsill growing log\n\nLabel each row with the variety and sowing date. Set the tray in a bright spot. Check the compost each morning and water gently when the surface feels dry.\n\nFirst shoots appeared on __________\nFirst true leaves appeared on __________\nThe row with more space looked __________\n\nWhich spacing will you try next?'
   }
 ];
@@ -71,7 +71,7 @@ const COURSES = offerCollection({
     entryId: s.id, title: s.title, slug: s.slug, draft: false, excerpt: s.excerpt, body: [s.body],
     ...(s.picture ? { featuredImage: sampleRef(s.picture) } : {}),
     values: {
-      pictureFit: s.pictureFit ?? 'auto', showOnHome: s.showOnHome, level: s.level, when: s.when, place: s.place, duration: s.duration, fee: s.fee, tutor: s.tutor, sheet: s.sheet,
+      pictureFit: s.pictureFit ?? 'auto', showOnHome: s.showOnHome, level: s.level, when: s.when, place: s.place, duration: s.duration, fee: s.fee, feeNote: 'including materials', tutor: s.tutor, sheet: s.sheet,
       carry: true, next: pageLink('contact'), nextLabel: ASK
     }
   }))
@@ -85,7 +85,7 @@ const rows = SESSIONS.map((s) => ({
 export const SATURDAY_KIT: SiteKit = siteKit(
   {
     id: 'saturday-school', name: 'The Saturday School',
-    description: 'Local Saturday courses for adults. Compare dates, materials and prerequisites, meet a tutor, download a practice sheet and ask about a place.',
+    description: 'Local Saturday courses for adults. Compare dates, materials and prerequisites, meet a tutor, download a practice sheet and ask about availability.',
     siteTypes: ['community', 'business'],
     tags: ['adult education', 'short courses', 'pottery', 'watercolour', 'gardening', 'workshops', 'tutors'],
     sampleSiteName: 'The Saturday School',
@@ -140,7 +140,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
         }), 'tutors', { title: 'title', description: 'excerpt', link: 'entryLink' }, { empty: 'No tutors are listed yet. See Courses for current dates.' })
       ]),
       kitPage({ key: 'contact', title: ASK, route: '/ask/', inMenu: false, description: 'Ask whether a course has space or get help choosing one.' }, (b) => [
-        intro(b, { heading: 'Ask about a place.', turn: '', lead: 'Tell us which class and date you have in mind. We’ll check for space and email you. Asking doesn’t reserve a place.' }),
+        intro(b, { heading: `${ASK}.`, turn: '', lead: 'Tell us which class and date you’re interested in. We’ll email you to let you know if there’s room. This form doesn’t reserve a spot.' }),
         b.place('contact.form', {
           enquiryField: 'course', sessionLabel: 'Date in your link',
           sessionLinkLabel: 'Check current courses', sessionLink: pageLink('courses'),
@@ -160,7 +160,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           privacyNotice: [{ type: 'p', spans: [{ text: 'We use these details to answer your enquiry.' }] }, { type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
         })
       ]),
-      ...visitorPages({ search: 'Search by course, tutor or a word from an exercise.', purpose: 'We use your course and date to check for a place and reply to your enquiry.', email: EMAIL })
+      ...visitorPages({ search: 'Search by course, tutor or a word from an exercise.', purpose: 'We use your course and date to check availability and reply to your enquiry.', email: EMAIL })
     ],
     collections: [PEOPLE, COURSES]
   },

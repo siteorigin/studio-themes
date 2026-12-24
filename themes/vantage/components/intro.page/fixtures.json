@@ -1,4 +1,14 @@
 {
+	"course-session": {
+		"props": {
+			"heading": "Watercolour landscapes",
+			"session": "January 23, 2027 at 2:00 PM",
+			"fee": "$45",
+			"priceBasis": "including materials",
+			"actionLabel": "Ask about availability",
+			"actionLink": { "type": "url", "target": "https://example.com/ask/" }
+		}
+	},
 	"offer-with-price": {
 		"props": {
 			"heading": "Standard service",

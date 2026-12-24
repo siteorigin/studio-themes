@@ -207,6 +207,16 @@
 			"label": "Cut into an inverse section",
 			"description": "Match the edge to the section below when its tone is Inverse."
 		},
+		"sessionLabel": {
+			"type": "string",
+			"default": "When",
+			"label": "Date label"
+		},
+		"feeLabel": {
+			"type": "string",
+			"default": "Fee",
+			"label": "Fee label"
+		},
 		"fee": {
 			"type": "string",
 			"default": "",
@@ -258,7 +268,7 @@
 			"label": "What the price covers",
 			"default": "",
 			"group": "Text",
-			"description": "A short qualification beside the price in the offer layout, such as labor per wheel."
+			"description": "A short note beside the session fee or offer price, such as “including materials” or “labor per wheel”."
 		},
 		"terms": {
 			"type": "string",
@@ -276,6 +286,8 @@
 		}
 	},
 	"copyFields": [
+		"sessionLabel",
+		"feeLabel",
 		"fee",
 		"eyebrow",
 		"turn",

@@ -325,7 +325,11 @@ export const COURSE_LAYOUT = collectionLayout(
     kind: 'structured'
   },
   (b) => {
-    const intro = b.place('intro.page', { session: { $entry: 'field.when' }, fee: { $entry: 'field.fee' }, pictureFit: { $entry: 'field.pictureFit' }, eyebrow: '', heading: { $entry: 'title' }, turn: '', headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
+    const intro = b.place('intro.page', {
+      session: { $entry: 'field.when' }, fee: { $entry: 'field.fee' }, priceBasis: { $entry: 'field.feeNote' },
+      pictureFit: { $entry: 'field.pictureFit' }, eyebrow: '', heading: { $entry: 'title' }, turn: '', headingLevel: 'h1',
+      lead: '', detail: { $entry: 'featuredImage' }, showBreadcrumbs: true, showRule: false, ...nextStep
+    } as never, { variant: { tone: 'muted', layout: 'split' } });
     const facts = b.el('facts', 'dl', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: '0px', borderBlockStart: tok('border.default'), customCss: 'margin: 0' } } }, [
       fact(b, 'place', 'Where', 'field.place'),
       fact(b, 'duration', 'Duration', 'field.duration'),
