@@ -1,4 +1,5 @@
 /** Adult short courses in Orchard. Dates, prerequisites, materials and sheets travel with the course. */
+import { tok } from '@catalogue/dsl';
 import { formatDateFieldValue } from '@shared/dates';
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
@@ -9,6 +10,7 @@ const EMAIL = 'hello@saturdayschool.example';
 const NONE = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
 const ASK = 'Ask about a place';
+const FAQ_INSET = 'clamp(3rem, 6vw, 6.75rem)';
 const EMPTY = 'No dates are listed yet. Tell us what you’d like to learn on the Ask about a place page.';
 
 // Courses choose a person by entry ID. The profile lists the courses that point back to it.
@@ -46,7 +48,7 @@ const SESSIONS = [
   },
   {
     id: 'en_pinch', slug: 'pinch-pots', title: 'Pinch pots with lids',
-    showOnHome: false, level: 'Bring basic hand-building skills', when: '2027-01-30T10:00', place: 'Pottery room', duration: '3 hours', fee: '$70', tutor: 'en_eveford',
+    showOnHome: false, level: 'You’ll need some experience making pots by hand', when: '2027-01-30T10:00', place: 'Pottery room', duration: '3 hours', fee: '$70', tutor: 'en_eveford',
     picture: 'saturday-pinch',
     excerpt: 'Make a lidded salt pot from two pinched bowls. Clay, tools and firing are included.',
     body: 'Work on the two halves side by side, testing the fit while the rims are still soft. Mark the lid so it sits the same way each time you put it back.',
@@ -107,12 +109,28 @@ export const SATURDAY_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'In the studio', turn: 'and the garden.', lead: 'Our tutors show you each step, then work alongside you as you practise.', primaryLabel: 'Meet the tutors', primaryLink: pageLink('tutors'), secondaryLabel: '', secondaryLink: NONE }, muted)
       ]),
       kitPage({ key: 'courses', title: 'Courses', route: '/courses/', description: 'Dates, what you’ll make, what’s supplied and what to know before you start.' }, (b) => [
-        intro(b, { eyebrow: 'Courses', detail: sampleImage('saturday-thumbprint'), heading: 'Courses for adults.', turn: 'What will you make?', lead: 'Tell us what you’d like to make. We can help you choose a level and check which materials and take-home exercises are included.', actionLabel: ASK, actionLink: pageLink('contact') }),
-        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: rows, visual: 'pictures', referenceLabel: 'Tutor' }, { variant: { layout: 'ledger' } }), 'courses', { ...TIMETABLE_ROW, related: 'field.tutor.links' }, { sortBy: 'field.when', empty: EMPTY }),
+        intro(b, {
+          detail: sampleImage('saturday-thumbprint'), heading: 'Courses for adults', turn: '',
+          lead: 'We meet on Saturdays at St Anne’s Hall. The fee covers all the materials you’ll use in class.',
+          actionLabel: ASK, actionLink: pageLink('contact')
+        }),
+        connectList(b, b.place('features.grid', {
+          eyebrow: '', heading: '', lead: '', items: rows, visual: 'pictures', referenceLabel: 'with', timePrefix: 'from'
+        }, { variant: { layout: 'schedule' } }), 'courses', { ...TIMETABLE_ROW, related: 'field.tutor.links' }, {
+          sortBy: 'field.when', empty: EMPTY
+        }),
         b.place('faq.list', { eyebrow: '', heading: 'Before you come', lead: '', items: faqs(
-          ['How do I pay?', 'We send payment details when we offer you a place. Check the course for the fee and what to bring.'],
-          ['Can I change dates?', 'Reply to your confirmation email. We’ll check whether the course runs again and whether there’s room to move.']
-        ) }, muted)
+          ['How do I pay?', 'We’ll email you payment details when we offer you a place.'],
+          ['Can I change dates?', 'Reply to your confirmation email. We’ll check whether we can move you to another date.']
+        ) }, {
+          ...muted,
+          overrides: {
+            // The top step of the footer extends 6vw into this section.
+            root: { base: { paddingBlockStart: FAQ_INSET, paddingBlockEnd: `calc(${FAQ_INSET} + 6vw)` } },
+            container: { base: { 'var:headingShare': 5 } },
+            intro: { phone: { marginBlockEnd: tok('space.lg') } }
+          }
+        })
       ]),
       kitPage({ key: 'tutors', title: 'Tutors', route: '/tutors/', description: 'How the tutors teach and which courses they lead.' }, (b) => [
         intro(b, { heading: 'Meet the tutors.', turn: 'How we teach.', lead: 'Ask about the way we teach or tell us what you’d like to learn.', actionLabel: 'All courses', actionLink: pageLink('courses') }),

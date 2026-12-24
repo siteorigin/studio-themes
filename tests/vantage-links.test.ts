@@ -565,3 +565,44 @@ it('spreads Morrow’s four icon links across the shop and pairs them on phones'
     rendered.dispose();
   }
 });
+
+it('keeps the Saturday School Courses heading clear of the questions and the last answer clear of the footer', { timeout: 120_000 }, async (ctx) => {
+  if (!browser) return ctx.skip();
+  const project = starterProject('vantage', 'saturday-school');
+  project.cases = project.cases.filter((c) => c.route === '/courses/');
+  const rendered = await renderCases(project, { shell: true });
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  try {
+    await page.setContent(rendered.html(0));
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    expect(await page.locator('.features--schedule .features__card').count()).toBe(4);
+    expect(await page.locator('.features__when svg').count()).toBe(8);
+    for (const width of [1440, 820, 768, 360]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const open of [false, true]) {
+        const gaps = await page.evaluate((expanded) => {
+          const faq = document.querySelector('.faq')!;
+          const heading = faq.querySelector('.faq__heading')!;
+          const range = document.createRange();
+          range.selectNodeContents(heading);
+          const questions = faq.querySelector('.faq__list')!;
+          const last = questions.querySelector<HTMLDetailsElement>('details:last-child')!;
+          last.open = expanded;
+          const footer = document.querySelector('footer')!;
+          return {
+            beside: questions.getBoundingClientRect().left - range.getBoundingClientRect().right,
+            stacked: questions.getBoundingClientRect().top - heading.getBoundingClientRect().bottom,
+            above: faq.querySelector('.faq__inner')!.getBoundingClientRect().top - faq.getBoundingClientRect().top,
+            below: footer.getBoundingClientRect().top - parseFloat(getComputedStyle(footer, '::before').height) - last.getBoundingClientRect().bottom
+          };
+        }, open);
+        if (width >= 768) expect(gaps.beside, String(width)).toBeGreaterThanOrEqual(48);
+        else expect(gaps.stacked).toBeCloseTo(24, 0);
+        expect(gaps.below).toBeGreaterThanOrEqual(gaps.above - 1);
+      }
+    }
+  } finally {
+    await page.close();
+    rendered.dispose();
+  }
+});

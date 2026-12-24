@@ -747,3 +747,8 @@ subject in the opening. Use Show on Home on the course entry to change the selec
 The date determines the order. The tutor’s name links to the profile under the course title.
 The calendar and clock group the date and time, and the fee aligns separately. All courses
 includes the second pottery session, which requires some hand-building experience.
+
+**R93. The Saturday School Courses.** The full schedule uses the same rows as Home and
+includes every published class in date order. Andrew approved five of twelve columns for
+“Before you come” so the last word stays clear of the first question. The last answer has
+the same space above the footer step as the section has above its heading.
