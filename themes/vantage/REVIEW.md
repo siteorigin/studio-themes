@@ -763,3 +763,7 @@ the course opening. This replaces R94’s date and fee treatment. The class desc
 and materials now sit with the course details. Keep the date and fee connected to the
 course and show the fee note only with a fee. “Ask about availability” opens an enquiry
 with the course and date. The school replies by email before anyone can book.
+
+**R102. Pinch pots with lids.** Andrew approved the full venue and the explanation of
+how the thumbprint helps line up the lid. The opening instruction ends with a period.
+The page and download leave a blank line between steps.

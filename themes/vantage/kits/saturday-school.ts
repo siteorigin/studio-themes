@@ -48,11 +48,11 @@ const SESSIONS = [
   },
   {
     id: 'en_pinch', slug: 'pinch-pots', title: 'Pinch pots with lids',
-    showOnHome: false, level: 'You’ll need some experience making pots by hand', when: '2027-01-30T10:00', place: 'Pottery room', duration: '3 hours', fee: '$70', tutor: 'en_eveford',
+    showOnHome: false, level: 'You’ll need some experience making pots by hand', when: '2027-01-30T10:00', place: 'Pottery room, St Anne’s Hall', duration: '3 hours', fee: '$70', tutor: 'en_eveford',
     picture: 'saturday-pinch',
     excerpt: 'Make a lidded salt pot from two pinched bowls. Clay, tools and firing are included.',
-    body: 'Make a lidded salt pot from two pinched bowls. Clay, tools and firing are included. Work on the two halves side by side, testing the fit while the rims are still soft. Mark the lid so it sits the same way each time you put it back.',
-    sheet: 'Check the fit of a lid\n\n1. Roll two equal balls of clay. Pinch each into a low bowl, turning it between pinches.\n2. Trace the first rim on paper. Compare the second rim against the tracing.\n3. Rest the halves together. Mark the join with a thumbprint across both edges.\n\nDraw the lid in profile and mark where it rocks.'
+    body: 'Make a salt pot from two pinched bowls. Turn one upside down to form the lid. While the clay is still soft, fit the rims together and press a thumbprint across the join so you can line them up again. Clay, tools and firing are included.',
+    sheet: 'Check the fit of a lid.\n\n1. Roll two equal balls of clay. Pinch each into a low bowl, turning it between pinches.\n\n2. Trace the first rim on paper. Compare the second rim against the tracing.\n\n3. Rest the halves together. Mark the join with a thumbprint across both edges.\n\nDraw the lid in profile and mark where it rocks.'
   },
   {
     id: 'en_salads', slug: 'salad-gardening', title: 'Salads on a windowsill',
