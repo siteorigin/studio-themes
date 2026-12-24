@@ -104,7 +104,7 @@ business in all five looks. Use the supplied focus and inverse pairs, including 
 | Common Tongue | Live type on mint | The two ways to engage someone, directions and scope in words |
 | Kestrel | The stage deck with crew and lighting | A hand at the mixing desk |
 | Morrow | A row of bikes in the workshop | A wheel being trued |
-| Saturday | Hands shaping clay | The marks left on a vessel and the different course outcomes |
+| Saturday | Hands shaping clay | The marks left on a vessel, the course outcomes and the tutors at work |
 
 Keep the subject identifiable at both widths. Give photographs useful alternative text. Every kit must
 also work with sample images disabled. Keep media provenance in [the notice](media/NOTICE.md).

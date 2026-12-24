@@ -21,8 +21,9 @@
 		class: className = ''
 	} = $props();
 
-	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	// Without a section heading, the names take its place in the outline.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
+	const profiles = $derived(variant_layout === 'profiles');
 </script>
 
 <section class={['team', 'so-section', `team--tone-${variant_tone}`, `team--layout-${variant_layout}`, `team--shape-${portraitShape}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
@@ -44,12 +45,14 @@
 							{#if has(item.portrait) || has(item.name) || has(item.role)}
 								<div class="team__id">
 								{#if has(item.portrait)}
-									<SoImage image={item.portrait} sizes={variant_layout === 'directory' || portraitShape === 'round' ? '10rem' : 'auto, (min-width: 1024px) 25vw, (min-width: 560px) 50vw, 100vw'} class={['team__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />
+									<SoImage image={item.portrait} sizes={variant_layout === 'directory' || portraitShape === 'round' ? '10rem' : profiles ? 'auto, (min-width: 640px) 50vw, 100vw' : 'auto, (min-width: 1024px) 25vw, (min-width: 560px) 50vw, 100vw'} class={['team__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />
 								{/if}
 								{#if has(item.name)}
 									<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[item.id]?.name]}>
 										{#if has(item.link)}
-											<SoLink data-so-text={so_text?.('people.name', item.id)} link={item.link} appearance="plain" class="team__link">{item.name}</SoLink>
+											<SoLink data-so-text={so_text?.('people.name', item.id)} link={item.link} appearance="plain" class="team__link">
+												{item.name}{#if profiles}<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>{/if}
+											</SoLink>
 										{:else}
 											<span data-so-text={so_text?.('people.name', item.id)}>{item.name}</span>
 										{/if}
@@ -133,9 +136,27 @@
 	}
 	:where(.team--layout-default, .team--layout-two-columns, .team--layout-four-columns) :global(.team__portrait) { margin-block-end: var(--so-space-md); }
 	:where(.team--shape-portrait:not(.team--layout-directory)) :global(.team__portrait) { aspect-ratio: 4 / 5; }
+	:where(.team--shape-landscape:not(.team--layout-directory)) :global(.team__portrait) { aspect-ratio: 3 / 2; object-position: 50% 30%; }
 	:where(.team--shape-square:not(.team--layout-directory)) :global(.team__portrait) { aspect-ratio: 1; }
 	:where(.team--shape-original:not(.team--layout-directory)) :global(.team__portrait) { height: auto; }
 	:where(.team--shape-round:not(.team--layout-directory)) :global(.team__portrait) { width: min(100%, 10rem); aspect-ratio: 1; border-radius: 50%; }
+	/* Linked profiles keep the subject directly under the name. */
+	.team:where(.team--layout-profiles) { padding-block: clamp(3rem, 5vw, 5.5rem); }
+	:where(.team--layout-profiles) .team__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-xl) var(--so-grid-gutter); }
+	@media (min-width: 640px) {
+		:where(.team--layout-profiles) .team__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--so-space-2xl); }
+	}
+	:where(.team--layout-profiles) .team__name { font-size: calc(var(--so-text-h3-size) * 1.375); letter-spacing: var(--so-text-h2-tracking); line-height: 1.1; }
+	:where(.team--layout-profiles) .team__role { font-size: var(--so-text-body-size); }
+	:where(.team--layout-profiles) :global(.team__portrait) { margin-block-end: clamp(1rem, 1.5vw, 1.5rem); }
+	:where(.team--layout-profiles) :global(.team__link) { position: static; color: inherit; }
+	:where(.team--layout-profiles) :global(.team__link:where(:focus-visible))::after { outline: 2px solid currentColor; outline-offset: 5px; }
+	.team__name svg { display: inline-block; width: 0.65em; height: 0.65em; margin-inline-start: 0.32em; vertical-align: 0.04em; }
+	@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+		.team__name svg { transition: transform 160ms ease; }
+		.team__id:where(:hover) svg { transform: translate(0.08em, -0.08em); }
+	}
+
 	/* Two columns: the portrait beside the words from tablet up. */
 	@media (min-width: 768px) {
 		:where(.team--layout-two-columns) .team__member { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--so-space-lg); align-content: start; }

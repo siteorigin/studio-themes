@@ -388,7 +388,7 @@ export const TUTOR_LAYOUT = collectionLayout(
   (b) => {
     const intro = b.place('intro.page', {
       eyebrow: 'Tutor', heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' },
-      detail: { $entry: 'featuredImage' }, showBreadcrumbs: true,
+      detail: { $entry: 'featuredImage' }, pictureFit: 'contain', showBreadcrumbs: true,
       actionLabel: 'All courses', actionLink: { type: 'page', target: '@page:courses' }
     }, { variant: { tone: 'muted', layout: 'split' } });
     const profile = column(b, [b.rich('body', { $entry: 'body' }, { name: 'About the tutor', when: { $entry: 'body' } })]);

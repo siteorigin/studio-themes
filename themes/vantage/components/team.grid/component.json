@@ -74,6 +74,10 @@
 					"label": "Portrait"
 				},
 				{
+					"value": "landscape",
+					"label": "Landscape"
+				},
+				{
 					"value": "square",
 					"label": "Square"
 				},
@@ -93,6 +97,13 @@
 						"equals": "directory"
 					},
 					"value": "round"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "profiles"
+					},
+					"value": "landscape"
 				}
 			],
 			"description": "Applies to the grids. The directory uses a square portrait."
@@ -448,6 +459,9 @@
 			"options": {
 				"default": {
 					"label": "Balanced grid"
+				},
+				"profiles": {
+					"label": "Two profiles across"
 				},
 				"two-columns": {
 					"label": "Two columns"

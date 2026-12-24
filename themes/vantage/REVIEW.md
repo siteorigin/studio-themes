@@ -771,3 +771,9 @@ The page and download leave a blank line between steps.
 **R105. Salads on a windowsill.** Andrew approved the two rows of seeds and the
 worksheet layout. Blank lines separate the instructions, dates and questions.
 The two dates stay together, as do the two questions, on the page and in the file.
+
+**R110. Meet the tutors.** Andrew approved two linked portraits, with Eve at her wheel and
+Nora beside her landscape painting. Show their names and subjects directly below the
+photographs. Keep the longer introductions on the profiles. Both the directory and
+the profile use the tutor’s featured image. Without photos, names and subjects still link
+to the profiles.

@@ -592,3 +592,28 @@ it('keeps the Saturday School fee note with the current price and the descriptio
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+it.each([true, false])('links Saturday School tutors by name and subject with sample photos set to %s', async (photos) => {
+  const initial = createStarterState('saturday-school', 'The Saturday School', photos, 'vantage');
+  const { state } = applyOperations(initial, [
+    { type: 'entry.update', collectionId: 'tutors', entryId: 'en_eveford', values: { subject: 'Wheel throwing' } }
+  ]);
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), [
+    'src/routes/tutors/+page.svelte',
+    'src/routes/tutors/eve-ford/+page.svelte'
+  ]);
+  try {
+    const html = module.render(module.pages[0], { props: {} }).body.replace(/<!--.*?-->/g, '');
+    const profiles = html.match(/<section[^>]*team--layout-profiles[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+    expect(profiles.match(/<h2\b/g)).toHaveLength(2);
+    expect(profiles).toMatch(/href="\/tutors\/eve-ford\/"[^>]*>\s*Eve Ford/);
+    expect(profiles).toMatch(/href="\/tutors\/nora-bell\/"[^>]*>\s*Nora Bell/);
+    expect(profiles).toContain('Wheel throwing');
+    expect(profiles).toContain('Watercolour and gardening');
+    expect(profiles.match(/<img\b/g) ?? []).toHaveLength(photos ? 2 : 0);
+    const profile = module.render(module.pages[1], { props: {} }).body;
+    expect(profile.includes('intro--whole')).toBe(photos);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

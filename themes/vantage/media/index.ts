@@ -34,6 +34,8 @@ export const VANTAGE_MEDIA: PackMediaSource[] = [
   photo('morrow-river-ride', 'River ride', 'Cyclists riding single file along a river in the Pacific Northwest.', 'webp'),
   photo('morrow-ride', 'Saturday ride', 'Five cyclists riding single file along a quiet country lane between hedgerows'),
   // The Saturday School: adult short courses
+  photo('saturday-eve', 'Eve Ford', 'Eve Ford at the pottery wheel with a freshly thrown bowl', 'webp'),
+  photo('saturday-nora', 'Nora Bell', 'Nora Bell beside a watercolour landscape on her studio easel', 'webp'),
   photo('saturday-horizon', 'Saturday class', 'Children and adults making pots and painting around a long table in a bright art room'),
   photo('saturday-thumbprint', 'Pinch pot', 'A small unglazed clay pinch pot with thumbprints pressed into its rim'),
   photo('saturday-bowl', 'Wheel-thrown bowl', 'A small amber bowl with throwing rings visible under the glaze and a low trimmed foot'),

@@ -1,56 +1,43 @@
 {
 	"saturday-tutors": {
 		"props": {
-			"eyebrow": "Tutors",
-			"heading": "Who teaches on Saturdays",
-			"lead": "Each course is taught by someone who makes the thing for a living.",
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
 			"people": [
 				{
 					"id": "p1",
 					"portrait": {
-						"assetId": "@media:saturday-thumbprint",
-						"alt": "Stand-in for a tutor’s portrait"
+						"assetId": "@media:saturday-eve",
+						"alt": "Eve Ford at the pottery wheel with a freshly thrown bowl"
 					},
-					"name": "Ana Ferreira",
-					"role": "Pottery and wheel-throwing",
-					"bio": "Runs the beginners’ wheel course and the glazing afternoons. Teaches in the clay room.",
+					"name": "Eve Ford",
+					"role": "Pottery",
+					"bio": "",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/tutors/ana"
+						"target": "https://example.com/tutors/eve"
 					}
 				},
 				{
 					"id": "p2",
 					"portrait": {
-						"assetId": "@media:saturday-painting",
-						"alt": "Stand-in for a tutor’s portrait"
+						"assetId": "@media:saturday-nora",
+						"alt": "Nora Bell beside a watercolour landscape on her studio easel"
 					},
-					"name": "Tom Ellery",
-					"role": "Watercolour",
-					"bio": "Takes the evening watercolour class and the summer landscape walks.",
+					"name": "Nora Bell",
+					"role": "Watercolour and gardening",
+					"bio": "",
 					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "p3",
-					"portrait": {
-						"assetId": null,
-						"alt": ""
-					},
-					"name": "Priya Natarajan",
-					"role": "Kitchen garden",
-					"bio": "Looks after the school garden and teaches the seasonal growing course.",
-					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.com/tutors/nora"
 					}
 				}
-			]
+			],
+			"portraitShape": "landscape"
 		},
 		"variants": {
-			"layout": "directory",
+			"layout": "profiles",
 			"tone": "default"
 		}
 	},

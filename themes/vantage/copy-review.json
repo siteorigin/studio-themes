@@ -85,5 +85,12 @@
     "reviewed": {
       "links.label": "The column setting groups the rows. The label is the visible link text and the destination comes from the separate link field."
     }
+  },
+  "team.grid": {
+    "source": "985574518e716ded4780c9d998f5d0586e4726bb6fb11845ba39791544d8d728",
+    "reviewed": {
+      "heading": "The heading is displayed as written. Its presence determines whether each name sits one level below it.",
+      "people.name": "The name is visible text in a heading. The separate link field supplies the profile destination."
+    }
   }
 }

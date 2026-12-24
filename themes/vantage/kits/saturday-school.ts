@@ -15,18 +15,21 @@ const EMPTY = 'No dates are listed yet. Email the school to ask about upcoming c
 
 // Courses choose a person by entry ID. The profile lists the courses that point back to it.
 const TUTORS = [
-  { entryId: 'en_eveford', title: 'Eve Ford', slug: 'eve-ford', excerpt: 'I demonstrate each movement slowly, then work alongside you. We stop halfway through to look at how the shape has changed.' },
-  { entryId: 'en_nora', title: 'Nora Bell', slug: 'nora-bell', excerpt: 'We start with a close look at something from the garden. I bring a work in progress so you can see the awkward middle stages too.' }
+  { entryId: 'en_eveford', title: 'Eve Ford', slug: 'eve-ford', subject: 'Pottery', portrait: 'saturday-eve', excerpt: 'I demonstrate each movement slowly, then work alongside you. We stop halfway through to look at how the shape has changed.' },
+  { entryId: 'en_nora', title: 'Nora Bell', slug: 'nora-bell', subject: 'Watercolour and gardening', portrait: 'saturday-nora', excerpt: 'We start with a close look at something from the garden. I bring a work in progress so you can see the awkward middle stages too.' }
 ];
 const PEOPLE: KitCollection = {
   key: 'tutors',
   settings: {
     name: 'Tutors', singularName: 'Tutor', route: '/tutors/', kind: 'structured',
-    description: 'Introduce each tutor in Excerpt. Set who teaches each course on the course itself.',
+    description: 'Use a landscape photo for each tutor. Write the profile introduction in Excerpt. Assign tutors on each course.',
+    fields: { subject: { type: 'string', label: 'Subjects taught', default: '', description: 'Shown beneath the tutor’s name on the Tutors page.' } },
     pages: { detail: true, archive: false }
   },
   entryLayout: 'tutor',
-  entries: TUTORS.map((t) => ({ ...t, publishedAt: '2026-11-01', draft: false }))
+  entries: TUTORS.map(({ subject, portrait, ...tutor }) => ({
+    ...tutor, featuredImage: sampleRef(portrait), values: { subject }, publishedAt: '2026-11-01', draft: false
+  }))
 };
 
 const SESSIONS = [
@@ -133,11 +136,26 @@ export const SATURDAY_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'tutors', title: 'Tutors', route: '/tutors/', description: 'How the tutors teach and which courses they lead.' }, (b) => [
-        intro(b, { heading: 'Meet the tutors.', turn: 'How we teach.', lead: 'Ask about the way we teach or tell us what you’d like to learn.', actionLabel: 'All courses', actionLink: pageLink('courses') }),
-        connectList(b, b.place('features.grid', {
-          eyebrow: '', heading: '', lead: '', visual: 'none',
-          items: TUTORS.map((t) => ({ id: t.slug, title: t.title, description: t.excerpt, link: { type: 'entry', target: t.entryId }, linkLabel: '' }))
-        }), 'tutors', { title: 'title', description: 'excerpt', link: 'entryLink' }, { empty: 'No tutors are listed yet. See Courses for current dates.' })
+        b.place('intro.page', {
+          eyebrow: '', heading: 'Meet the tutors', turn: '', lead: '', actionLabel: 'All courses', actionLink: pageLink('courses')
+        }, {
+          variant: { tone: 'muted', layout: 'split' },
+          overrides: {
+            container: {
+              base: { paddingBlockStart: 'min(4vw, 4.5rem)', paddingBlockEnd: 'calc(min(4vw, 4.5rem) + min(6vw, 6rem))' },
+              phone: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl') }
+            },
+            description: { base: { customCss: 'justify-self: end' }, phone: { customCss: 'justify-self: start' } }
+          }
+        }),
+        connectList(b, b.place('team.grid', {
+          eyebrow: '', heading: '', lead: '', portraitShape: 'landscape',
+          people: TUTORS.map((t) => ({
+            id: t.slug, name: t.title, role: t.subject, portrait: sampleImage(t.portrait), bio: '', link: { type: 'entry', target: t.entryId }
+          }))
+        }, { variant: { layout: 'profiles' } }), 'tutors', {
+          name: 'title', role: 'field.subject', portrait: 'featuredImage', link: 'entryLink'
+        }, { prop: 'people', empty: 'No tutors are listed yet. See Courses for current dates.' })
       ]),
       kitPage({ key: 'contact', title: ASK, route: '/ask/', inMenu: false, description: 'Ask whether a course has space or get help choosing one.' }, (b) => [
         intro(b, { heading: `${ASK}.`, turn: '', lead: 'Tell us which class and date you’re interested in. We’ll email you to let you know if there’s room. This form doesn’t reserve a spot.' }),
