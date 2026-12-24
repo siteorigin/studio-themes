@@ -767,3 +767,7 @@ with the course and date. The school replies by email before anyone can book.
 **R102. Pinch pots with lids.** Andrew approved the full venue and the explanation of
 how the thumbprint helps line up the lid. The opening instruction ends with a period.
 The page and download leave a blank line between steps.
+
+**R105. Salads on a windowsill.** Andrew approved the two rows of seeds and the
+worksheet layout. Blank lines separate the instructions, dates and questions.
+The two dates stay together, as do the two questions, on the page and in the file.

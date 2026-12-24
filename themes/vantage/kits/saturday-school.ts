@@ -56,11 +56,11 @@ const SESSIONS = [
   },
   {
     id: 'en_salads', slug: 'salad-gardening', title: 'Salads on a windowsill',
-    showOnHome: true, level: 'No experience needed', when: '2027-02-06T10:00', place: 'Garden behind the hall', duration: '2 hours', fee: '$35', tutor: 'en_nora',
+    showOnHome: true, level: 'No experience needed', when: '2027-02-06T10:00', place: 'Garden behind St Anne’s Hall', duration: '2 hours', fee: '$35', tutor: 'en_nora',
     picture: 'saturday-garden',
     excerpt: 'Sow a tray of salad leaves to take home. Seeds, compost, labels and a tray are included.',
-    body: 'Sow a tray of salad leaves to take home. Seeds, compost, labels and a tray are included. Compare seedlings in the raised beds before you sow. Try different spacings in each half of the tray and keep a record of what comes up.',
-    sheet: 'A windowsill growing log\n\nLabel each row with the variety and sowing date. Set the tray in a bright spot. Check the compost each morning and water gently when the surface feels dry.\n\nFirst shoots appeared on __________\nFirst true leaves appeared on __________\nThe row with more space looked __________\n\nWhich spacing will you try next?'
+    body: 'Compare the seedlings in the raised beds, then sow two rows of salad leaves in a tray to take home. Space the seeds further apart in one row so you can see how much room the leaves need. We provide seeds, compost, labels and a tray.',
+    sheet: 'Compare the two rows as they grow. Label each row with the variety and sowing date. Set the tray on a bright windowsill. Check the compost each morning and water gently when the surface feels dry.\n\nFirst shoots on __________\nFirst true leaves on __________\n\nWhich row grew larger leaves?\nWhich spacing will you try next?'
   }
 ];
 
