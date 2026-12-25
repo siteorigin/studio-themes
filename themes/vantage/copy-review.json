@@ -40,7 +40,7 @@
     }
   },
   "features.grid": {
-    "source": "a6e19c5bd1aba67864f348631804efb3a93c36685ad1acde929d8e679a7b0cae",
+    "source": "407b34023f95e28b8a7a5b8092794aa6d5128267edb6f0cd86908e52aefdfa51",
     "reviewed": {
       "items.description": "The description is plain text, also used when a group has no specific summary. In a standard row it determines whether to show a body and isolates clock ranges for reading direction.",
       "items.duration": "The duration appears as text alongside the fee. Its presence selects the session layout and rules out a title-only shortcut.",
@@ -53,7 +53,9 @@
       "items.scope": "The summary is plain text under a service heading or an entry in that group. The service link determines membership.",
       "items.secondScope": "The summary is plain text under the same entry in a second group. The second service link determines membership.",
       "serviceActions.instructions": "The instructions appear as a paragraph above the button. The service link determines its group.",
-      "serviceActions.label": "The label names the button. An empty label hides it. The destination comes from the link field."
+      "serviceActions.label": "The label names the button. An empty label hides it. The destination comes from the link field.",
+      "heading": "The main heading is display text. The filtered session count chooses which heading appears.",
+      "singleHeading": "The optional heading is shown verbatim for a schedule with one matching session. It does not filter the schedule."
     }
   },
   "hero.split": {

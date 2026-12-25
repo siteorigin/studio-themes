@@ -359,7 +359,8 @@
 	},
 	"by-tutor": {
 		"props": {
-			"heading": "Courses with this tutor",
+			"heading": "Upcoming courses",
+			"singleHeading": "Upcoming course",
 			"lead": "",
 			"relatedSlug": "nora-bell",
 			"items": [
@@ -402,6 +403,9 @@
 					]
 				}
 			]
+		},
+		"variants": {
+			"layout": "schedule"
 		}
 	},
 	"sparse": {

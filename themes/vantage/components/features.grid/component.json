@@ -28,6 +28,22 @@
 			"sampleDefault": true,
 			"maxLength": 180
 		},
+		"singleHeading": {
+			"type": "string",
+			"label": "Heading for one session",
+			"default": "",
+			"maxLength": 180,
+			"description": "Use this heading when the schedule shows one session. Leave blank to keep the main heading.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "schedule"
+					}
+				}
+			]
+		},
 		"headingLevel": {
 			"type": "enum",
 			"label": "Heading level",
@@ -468,6 +484,7 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
+		"singleHeading",
 		"items.description",
 		"items.fact",
 		"items.image",

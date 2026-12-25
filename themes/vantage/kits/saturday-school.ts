@@ -16,7 +16,8 @@ const EMPTY = 'No dates are listed yet. Email the school to ask about upcoming c
 // Courses choose a person by entry ID. The profile lists the courses that point back to it.
 const TUTORS = [
   { entryId: 'en_eveford', title: 'Eve Ford', slug: 'eve-ford', subject: 'Pottery', portrait: 'saturday-eve', excerpt: 'I took my first pottery class at St Anne’s Hall after work on a Tuesday night. Now I make tableware for local cafés. I teach here on Saturdays because I remember how hard it was to find a class that fit around a full-time job.' },
-  { entryId: 'en_nora', title: 'Nora Bell', slug: 'nora-bell', subject: 'Watercolour and gardening', portrait: 'saturday-nora', excerpt: 'We start with a close look at something from the garden. I bring a work in progress so you can see the awkward middle stages too.' }
+  { entryId: 'en_nora', title: 'Nora Bell', slug: 'nora-bell', subject: 'Watercolour', portrait: 'saturday-nora', excerpt: 'I’m a watercolour artist. Most of my landscapes start as sketches on walks along the river. One Saturday a few friends came along with their paints, and that was the start of my first class.' },
+  { entryId: 'en_bencarter', title: 'Ben Carter', slug: 'ben-carter', subject: 'Gardening', portrait: 'saturday-ben', excerpt: 'I run a plant nursery just outside town. Every spring, customers ask me what they can grow without a yard. I started teaching at St Anne’s Hall so we could try out a few ideas together.' }
 ];
 const PEOPLE: KitCollection = {
   key: 'tutors',
@@ -59,7 +60,7 @@ const SESSIONS = [
   },
   {
     id: 'en_salads', slug: 'salad-gardening', title: 'Salads on a windowsill',
-    showOnHome: true, level: 'No experience needed', when: '2027-02-06T10:00', place: 'Garden behind St Anne’s Hall', duration: '2 hours', fee: '$35', tutor: 'en_nora',
+    showOnHome: true, level: 'No experience needed', when: '2027-02-06T10:00', place: 'Garden behind St Anne’s Hall', duration: '2 hours', fee: '$35', tutor: 'en_bencarter',
     picture: 'saturday-garden',
     excerpt: 'Sow a tray of salad leaves to take home. Seeds, compost, labels and a tray are included.',
     body: 'Compare the seedlings in the raised beds, then sow two rows of salad leaves in a tray to take home. Space the seeds further apart in one row so you can see how much room the leaves need. We provide seeds, compost, labels and a tray.',

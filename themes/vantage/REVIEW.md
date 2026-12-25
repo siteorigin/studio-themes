@@ -782,3 +782,8 @@ to the profiles.
 started, what she makes and why she teaches. Keep instructions on the course
 pages. The tutor profile shows that tutor’s courses in date order, with All
 courses beside the timetable. The breadcrumb leads back to the tutors.
+
+**R114–115. Separate subjects.** Andrew approved Nora’s introduction as a
+watercolour artist and Ben Carter as the gardening tutor. Link Salads on a
+windowsill to Ben throughout the site. Profiles with one class show “Upcoming
+course”. Count the classes assigned to the tutor after filtering.

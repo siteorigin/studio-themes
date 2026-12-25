@@ -392,7 +392,7 @@ export const TUTOR_LAYOUT = collectionLayout(
     }, { variant: { tone: 'muted', layout: 'split' } });
     const profile = column(b, [b.rich('body', { $entry: 'body' }, { name: 'About the tutor', when: { $entry: 'body' } })]);
     const courses = connectList(b, b.place('features.grid', {
-      eyebrow: '', heading: 'Upcoming courses', lead: '', items: [], visual: 'pictures',
+      eyebrow: '', heading: 'Upcoming courses', singleHeading: 'Upcoming course', lead: '', items: [], visual: 'pictures',
       relatedSlug: { $entry: 'slug' }, timePrefix: 'from',
       moreLabel: 'All courses', moreLink: { type: 'page', target: '@page:courses' }
     }, { variant: { layout: 'schedule' } }), 'courses', { ...TIMETABLE_ROW, related: 'field.tutor.links' }, { sortBy: 'field.when', empty: 'No dates are listed yet.' });

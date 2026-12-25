@@ -26,11 +26,25 @@
 						"alt": "Nora Bell beside a watercolour landscape on her studio easel"
 					},
 					"name": "Nora Bell",
-					"role": "Watercolour and gardening",
+					"role": "Watercolour",
 					"bio": "",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/tutors/nora"
+					}
+				},
+				{
+					"id": "p3",
+					"portrait": {
+						"assetId": "@media:saturday-ben",
+						"alt": "Ben Carter beside a raised bed of salad greens at St Anne’s Hall"
+					},
+					"name": "Ben Carter",
+					"role": "Gardening",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tutors/ben-carter"
 					}
 				}
 			],

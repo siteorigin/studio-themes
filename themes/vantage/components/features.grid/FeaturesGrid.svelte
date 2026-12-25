@@ -7,6 +7,7 @@
 	let {
 		eyebrow = '',
 		heading = 'What we make, and how.',
+		singleHeading = '',
 		headingLevel = 'h2',
 		lead = 'Every job is quoted before anything is printed, and checked by hand before it leaves.',
 		items = [],
@@ -63,6 +64,8 @@
 	 */
 	const titleLinked = (item) => has(item.link) && !has(item.linkLabel) && !so_editing;
 	const schedule = $derived(variant_layout === 'schedule' && routeView !== 'index');
+	// Count only the sessions linked to this profile.
+	const useSingleHeading = $derived(schedule && has(singleHeading) && items.filter(inList).length === 1);
 	// Studio supplies a localised display string. Only split an explicit trailing “at 10:00 AM”.
 	// Preserve other date formats, free text and inline editing without parsing a date or shifting zones.
 	const sessionTime = (item) => {
@@ -156,7 +159,7 @@
 						<div class={['features__intro-title', so_o?.introHeading]}>
 							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="features__eyebrow">{eyebrow}</p>{/if}
 							{#if has(heading)}
-								<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
+								<svelte:element this={headingLevel} data-so-text={so_text?.(useSingleHeading ? 'singleHeading' : 'heading')} class={['features__heading', so_o?.heading]}>{useSingleHeading ? singleHeading : heading}</svelte:element>
 							{/if}
 						</div>
 					{/if}

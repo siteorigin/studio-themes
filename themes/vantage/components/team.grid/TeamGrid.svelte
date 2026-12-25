@@ -146,6 +146,9 @@
 	@media (min-width: 640px) {
 		:where(.team--layout-profiles) .team__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--so-space-2xl); }
 	}
+	@media (min-width: 768px) {
+		:where(.team--layout-profiles) .team__grid:where(:has(> :nth-child(3)):not(:has(> :nth-child(4):last-child))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	}
 	:where(.team--layout-profiles) .team__name { font-size: calc(var(--so-text-h3-size) * 1.375); letter-spacing: var(--so-text-h2-tracking); line-height: 1.1; }
 	:where(.team--layout-profiles) .team__role { font-size: var(--so-text-body-size); }
 	:where(.team--layout-profiles) :global(.team__portrait) { margin-block-end: clamp(1rem, 1.5vw, 1.5rem); }

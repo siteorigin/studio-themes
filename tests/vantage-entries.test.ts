@@ -507,6 +507,8 @@ it('features one Saturday School course per sample subject and keeps the full ti
     expect(home).toMatch(/href="\/courses\/"[^>]*>All courses/);
     const text = home.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     expect(text).toContain('Wheel-throwing for beginners with Eve Ford');
+    expect(text).toContain('Watercolour landscapes with Nora Bell');
+    expect(text).toContain('Salads on a windowsill with Ben Carter');
     expect(home).toContain('3 hours</span> from 10 am');
     expect(text).toContain('January 16, 2027 3 hours from 10 am $85');
     expect(text).toContain('February 6, 2027 2 hours from 10 am $35');
@@ -605,12 +607,15 @@ it.each([true, false])('links Saturday School tutors by name and subject with sa
   try {
     const html = module.render(module.pages[0], { props: {} }).body.replace(/<!--.*?-->/g, '');
     const profiles = html.match(/<section[^>]*team--layout-profiles[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
-    expect(profiles.match(/<h2\b/g)).toHaveLength(2);
+    expect(profiles.match(/<h2\b/g)).toHaveLength(3);
     expect(profiles).toMatch(/href="\/tutors\/eve-ford\/"[^>]*>\s*Eve Ford/);
     expect(profiles).toMatch(/href="\/tutors\/nora-bell\/"[^>]*>\s*Nora Bell/);
     expect(profiles).toContain('Wheel throwing');
-    expect(profiles).toContain('Watercolour and gardening');
-    expect(profiles.match(/<img\b/g) ?? []).toHaveLength(photos ? 2 : 0);
+    expect(profiles).toMatch(/href="\/tutors\/ben-carter\/"[^>]*>\s*Ben Carter/);
+    const names = profiles.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    expect(names).toContain('Nora Bell Watercolour');
+    expect(names).toContain('Ben Carter Gardening');
+    expect(profiles.match(/<img\b/g) ?? []).toHaveLength(photos ? 3 : 0);
     const profile = module.render(module.pages[1], { props: {} }).body;
     expect(profile.includes('intro--whole')).toBe(photos);
   } finally {
@@ -622,19 +627,22 @@ it('shows each Saturday School tutor’s own schedule and a link to all courses'
   const state = createStarterState('saturday-school', 'The Saturday School', true, 'vantage');
   const { module, dir } = await bundlePages(new Map(generateProject(state)), [
     'src/routes/tutors/eve-ford/+page.svelte',
-    'src/routes/tutors/nora-bell/+page.svelte'
+    'src/routes/tutors/nora-bell/+page.svelte',
+    'src/routes/tutors/ben-carter/+page.svelte'
   ]);
   try {
-    const schedules = module.pages.map((page) => {
+    const schedules = module.pages.map((page, index) => {
       const html = module.render(page, { props: {} }).body.replace(/<!--.*?-->/g, '');
       expect(html).not.toContain('so-entry-nav');
       const schedule = html.match(/<section[^>]*features--schedule[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
       expect(schedule).toContain('href="/courses/"');
+      expect(schedule).toContain(index === 0 ? '>Upcoming courses</h2>' : '>Upcoming course</h2>');
       return Array.from(schedule.matchAll(/href="\/courses\/([^/"]+)\/"/g), (match) => match[1]);
     });
     expect(schedules).toEqual([
       ['wheel-throwing-for-beginners', 'pinch-pots'],
-      ['watercolour-landscapes', 'salad-gardening']
+      ['watercolour-landscapes'],
+      ['salad-gardening']
     ]);
   } finally {
     rmSync(dir, { recursive: true, force: true });
