@@ -787,3 +787,7 @@ courses beside the timetable. The breadcrumb leads back to the tutors.
 watercolour artist and Ben Carter as the gardening tutor. Link Salads on a
 windowsill to Ben throughout the site. Profiles with one class show “Upcoming
 course”. Count the classes assigned to the tutor after filtering.
+
+**R116. Tutor introductions.** Andrew approved one sentence about each tutor’s
+work below their subject on the Tutors page. Edit that sentence in Short bio.
+The first-person introduction on the individual profile comes from Excerpt.

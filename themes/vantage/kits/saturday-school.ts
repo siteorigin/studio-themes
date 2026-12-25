@@ -15,21 +15,24 @@ const EMPTY = 'No dates are listed yet. Email the school to ask about upcoming c
 
 // Courses choose a person by entry ID. The profile lists the courses that point back to it.
 const TUTORS = [
-  { entryId: 'en_eveford', title: 'Eve Ford', slug: 'eve-ford', subject: 'Pottery', portrait: 'saturday-eve', excerpt: 'I took my first pottery class at St Anne’s Hall after work on a Tuesday night. Now I make tableware for local cafés. I teach here on Saturdays because I remember how hard it was to find a class that fit around a full-time job.' },
-  { entryId: 'en_nora', title: 'Nora Bell', slug: 'nora-bell', subject: 'Watercolour', portrait: 'saturday-nora', excerpt: 'I’m a watercolour artist. Most of my landscapes start as sketches on walks along the river. One Saturday a few friends came along with their paints, and that was the start of my first class.' },
-  { entryId: 'en_bencarter', title: 'Ben Carter', slug: 'ben-carter', subject: 'Gardening', portrait: 'saturday-ben', excerpt: 'I run a plant nursery just outside town. Every spring, customers ask me what they can grow without a yard. I started teaching at St Anne’s Hall so we could try out a few ideas together.' }
+  { entryId: 'en_eveford', title: 'Eve Ford', slug: 'eve-ford', subject: 'Pottery', bio: 'Eve learned to throw pots here and now makes tableware for local cafés.', portrait: 'saturday-eve', excerpt: 'I took my first pottery class at St Anne’s Hall after work on a Tuesday night. Now I make tableware for local cafés. I teach here on Saturdays because I remember how hard it was to find a class that fit around a full-time job.' },
+  { entryId: 'en_nora', title: 'Nora Bell', slug: 'nora-bell', subject: 'Watercolour', bio: 'Nora turns sketches from her walks along the river into landscape paintings.', portrait: 'saturday-nora', excerpt: 'I’m a watercolour artist. Most of my landscapes start as sketches on walks along the river. One Saturday a few friends came along with their paints, and that was the start of my first class.' },
+  { entryId: 'en_bencarter', title: 'Ben Carter', slug: 'ben-carter', subject: 'Gardening', bio: 'Ben runs a local nursery and teaches people how to grow food in small spaces.', portrait: 'saturday-ben', excerpt: 'I run a plant nursery just outside town. Every spring, customers ask me what they can grow without a yard. I started teaching at St Anne’s Hall so we could try out a few ideas together.' }
 ];
 const PEOPLE: KitCollection = {
   key: 'tutors',
   settings: {
     name: 'Tutors', singularName: 'Tutor', route: '/tutors/', kind: 'structured',
     description: 'Use a landscape photo for each tutor. Write the profile introduction in Excerpt. Assign tutors on each course.',
-    fields: { subject: { type: 'string', label: 'Subjects taught', default: '', description: 'Shown beneath the tutor’s name on the Tutors page.' } },
+    fields: {
+      subject: { type: 'string', label: 'Subjects taught', default: '', description: 'Shown beneath the tutor’s name on the Tutors page.' },
+      bio: { type: 'string', label: 'Short bio', default: '', description: 'One sentence about the tutor’s work for the Tutors page.' }
+    },
     pages: { detail: true, archive: false }
   },
   entryLayout: 'tutor',
-  entries: TUTORS.map(({ subject, portrait, ...tutor }) => ({
-    ...tutor, featuredImage: sampleRef(portrait), values: { subject }, publishedAt: '2026-11-01', draft: false
+  entries: TUTORS.map(({ subject, bio, portrait, ...tutor }) => ({
+    ...tutor, featuredImage: sampleRef(portrait), values: { subject, bio }, publishedAt: '2026-11-01', draft: false
   }))
 };
 
@@ -152,10 +155,10 @@ export const SATURDAY_KIT: SiteKit = siteKit(
         connectList(b, b.place('team.grid', {
           eyebrow: '', heading: '', lead: '', portraitShape: 'landscape',
           people: TUTORS.map((t) => ({
-            id: t.slug, name: t.title, role: t.subject, portrait: sampleImage(t.portrait), bio: '', link: { type: 'entry', target: t.entryId }
+            id: t.slug, name: t.title, role: t.subject, portrait: sampleImage(t.portrait), bio: t.bio, link: { type: 'entry', target: t.entryId }
           }))
         }, { variant: { layout: 'profiles' } }), 'tutors', {
-          name: 'title', role: 'field.subject', portrait: 'featuredImage', link: 'entryLink'
+          name: 'title', role: 'field.subject', bio: 'field.bio', portrait: 'featuredImage', link: 'entryLink'
         }, { prop: 'people', empty: 'No tutors are listed yet. See Courses for current dates.' })
       ]),
       kitPage({ key: 'contact', title: ASK, route: '/ask/', inMenu: false, description: 'Ask whether a course has space or get help choosing one.' }, (b) => [

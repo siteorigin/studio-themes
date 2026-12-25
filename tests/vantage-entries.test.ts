@@ -598,7 +598,7 @@ it('keeps the Saturday School fee note with the current price and the descriptio
 it.each([true, false])('links Saturday School tutors by name and subject with sample photos set to %s', async (photos) => {
   const initial = createStarterState('saturday-school', 'The Saturday School', photos, 'vantage');
   const { state } = applyOperations(initial, [
-    { type: 'entry.update', collectionId: 'tutors', entryId: 'en_eveford', values: { subject: 'Wheel throwing' } }
+    { type: 'entry.update', collectionId: 'tutors', entryId: 'en_eveford', values: { subject: 'Wheel throwing', bio: 'Eve makes bowls for local cafés.' } }
   ]);
   const { module, dir } = await bundlePages(new Map(generateProject(state)), [
     'src/routes/tutors/+page.svelte',
@@ -613,11 +613,14 @@ it.each([true, false])('links Saturday School tutors by name and subject with sa
     expect(profiles).toContain('Wheel throwing');
     expect(profiles).toMatch(/href="\/tutors\/ben-carter\/"[^>]*>\s*Ben Carter/);
     const names = profiles.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    expect(names).toContain('Eve Ford Wheel throwing Eve makes bowls for local cafés.');
     expect(names).toContain('Nora Bell Watercolour');
     expect(names).toContain('Ben Carter Gardening');
     expect(profiles.match(/<img\b/g) ?? []).toHaveLength(photos ? 3 : 0);
     const profile = module.render(module.pages[1], { props: {} }).body;
     expect(profile.includes('intro--whole')).toBe(photos);
+    expect(profile).toContain('I took my first pottery class');
+    expect(profile).not.toContain('Eve makes bowls for local cafés.');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

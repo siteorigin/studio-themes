@@ -13,7 +13,7 @@
 					},
 					"name": "Eve Ford",
 					"role": "Pottery",
-					"bio": "",
+					"bio": "Eve learned to throw pots here and now makes tableware for local cafés.",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/tutors/eve"
@@ -27,7 +27,7 @@
 					},
 					"name": "Nora Bell",
 					"role": "Watercolour",
-					"bio": "",
+					"bio": "Nora turns sketches from her walks along the river into landscape paintings.",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/tutors/nora"
@@ -41,7 +41,7 @@
 					},
 					"name": "Ben Carter",
 					"role": "Gardening",
-					"bio": "",
+					"bio": "Ben runs a local nursery and teaches people how to grow food in small spaces.",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/tutors/ben-carter"
