@@ -15,7 +15,7 @@ const EMPTY = 'No dates are listed yet. Email the school to ask about upcoming c
 
 // Courses choose a person by entry ID. The profile lists the courses that point back to it.
 const TUTORS = [
-  { entryId: 'en_eveford', title: 'Eve Ford', slug: 'eve-ford', subject: 'Pottery', portrait: 'saturday-eve', excerpt: 'I demonstrate each movement slowly, then work alongside you. We stop halfway through to look at how the shape has changed.' },
+  { entryId: 'en_eveford', title: 'Eve Ford', slug: 'eve-ford', subject: 'Pottery', portrait: 'saturday-eve', excerpt: 'I took my first pottery class at St Anne’s Hall after work on a Tuesday night. Now I make tableware for local cafés. I teach here on Saturdays because I remember how hard it was to find a class that fit around a full-time job.' },
   { entryId: 'en_nora', title: 'Nora Bell', slug: 'nora-bell', subject: 'Watercolour and gardening', portrait: 'saturday-nora', excerpt: 'We start with a close look at something from the garden. I bring a work in progress so you can see the awkward middle stages too.' }
 ];
 const PEOPLE: KitCollection = {

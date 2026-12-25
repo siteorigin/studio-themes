@@ -777,3 +777,8 @@ Nora beside her landscape painting. Show their names and subjects directly below
 photographs. Keep the longer introductions on the profiles. Both the directory and
 the profile use the tutor’s featured image. Without photos, names and subjects still link
 to the profiles.
+
+**R112. Eve Ford.** Andrew approved a first-person introduction about how Eve
+started, what she makes and why she teaches. Keep instructions on the course
+pages. The tutor profile shows that tutor’s courses in date order, with All
+courses beside the timetable. The breadcrumb leads back to the tutors.

@@ -387,15 +387,16 @@ export const TUTOR_LAYOUT = collectionLayout(
   },
   (b) => {
     const intro = b.place('intro.page', {
-      eyebrow: 'Tutor', heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' },
-      detail: { $entry: 'featuredImage' }, pictureFit: 'contain', showBreadcrumbs: true,
-      actionLabel: 'All courses', actionLink: { type: 'page', target: '@page:courses' }
+      eyebrow: '', heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' },
+      detail: { $entry: 'featuredImage' }, pictureFit: 'contain', showBreadcrumbs: true
     }, { variant: { tone: 'muted', layout: 'split' } });
     const profile = column(b, [b.rich('body', { $entry: 'body' }, { name: 'About the tutor', when: { $entry: 'body' } })]);
     const courses = connectList(b, b.place('features.grid', {
-      eyebrow: '', heading: 'Courses with this tutor', lead: '', items: [], visual: 'pictures', relatedSlug: { $entry: 'slug' }
-    }), 'courses', { ...TIMETABLE_ROW, related: 'field.tutor.links' }, { sortBy: 'field.when', empty: 'No dates are listed yet.' });
-    return [intro, profile, courses, neighbours(b, true)];
+      eyebrow: '', heading: 'Upcoming courses', lead: '', items: [], visual: 'pictures',
+      relatedSlug: { $entry: 'slug' }, timePrefix: 'from',
+      moreLabel: 'All courses', moreLink: { type: 'page', target: '@page:courses' }
+    }, { variant: { layout: 'schedule' } }), 'courses', { ...TIMETABLE_ROW, related: 'field.tutor.links' }, { sortBy: 'field.when', empty: 'No dates are listed yet.' });
+    return [intro, profile, courses];
   }
 );
 

@@ -617,3 +617,26 @@ it.each([true, false])('links Saturday School tutors by name and subject with sa
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+it('shows each Saturday School tutor’s own schedule and a link to all courses', async () => {
+  const state = createStarterState('saturday-school', 'The Saturday School', true, 'vantage');
+  const { module, dir } = await bundlePages(new Map(generateProject(state)), [
+    'src/routes/tutors/eve-ford/+page.svelte',
+    'src/routes/tutors/nora-bell/+page.svelte'
+  ]);
+  try {
+    const schedules = module.pages.map((page) => {
+      const html = module.render(page, { props: {} }).body.replace(/<!--.*?-->/g, '');
+      expect(html).not.toContain('so-entry-nav');
+      const schedule = html.match(/<section[^>]*features--schedule[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+      expect(schedule).toContain('href="/courses/"');
+      return Array.from(schedule.matchAll(/href="\/courses\/([^/"]+)\/"/g), (match) => match[1]);
+    });
+    expect(schedules).toEqual([
+      ['wheel-throwing-for-beginners', 'pinch-pots'],
+      ['watercolour-landscapes', 'salad-gardening']
+    ]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
