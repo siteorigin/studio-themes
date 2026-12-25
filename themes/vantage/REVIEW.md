@@ -791,3 +791,7 @@ course”. Count the classes assigned to the tutor after filtering.
 **R116. Tutor introductions.** Andrew approved one sentence about each tutor’s
 work below their subject on the Tutors page. Edit that sentence in Short bio.
 The first-person introduction on the individual profile comes from Excerpt.
+
+**R119–120. Tutor profiles.** Andrew approved third person for all three
+profiles, replacing the first-person choice in R112 and R116. Keep each
+tutor’s story in Excerpt and the shorter introduction in Short bio.

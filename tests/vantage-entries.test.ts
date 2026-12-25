@@ -619,7 +619,7 @@ it.each([true, false])('links Saturday School tutors by name and subject with sa
     expect(profiles.match(/<img\b/g) ?? []).toHaveLength(photos ? 3 : 0);
     const profile = module.render(module.pages[1], { props: {} }).body;
     expect(profile.includes('intro--whole')).toBe(photos);
-    expect(profile).toContain('I took my first pottery class');
+    expect(profile).toContain('Eve took her first pottery class');
     expect(profile).not.toContain('Eve makes bowls for local cafés.');
   } finally {
     rmSync(dir, { recursive: true, force: true });
