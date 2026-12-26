@@ -8,7 +8,7 @@
 	 * no such product or cannot be reached, it says so, with a button to try again. In Vantage's dress: the gallery
 	 * square-cornered on mist, thumbnails as small squares under it, and beside it the details: the vendor as a quiet
 	 * label, the name as a light Heading 1, the price in tabular figures, the options as 4 px squares, then the purchase
-	 * box, a mist panel with the stock, the quantity and the 48 px Add to cart. The description follows under a 2 px rule.
+	 * box, a mist panel with the stock, the quantity and the 48 px Add to cart. The description follows the purchase box.
 	 */
 	import { has } from '../runtime/util.js';
 	import ShopDescription from '../runtime/ShopDescription.svelte';
@@ -213,8 +213,6 @@
 		}
 		:scope :global(:where(.shop-description)) {
 			max-width: 38em;
-			padding-block-start: var(--so-space-md);
-			border-block-start: 2px solid currentColor;
 		}
 		:scope :global(:where(.shop-description > * + *)) {
 			margin-block-start: 1em;
