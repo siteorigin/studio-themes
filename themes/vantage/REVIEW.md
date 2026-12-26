@@ -842,3 +842,14 @@ page. Each bike and collection opens its own page. The sample catalog
 stays out of the five starters. Checked all six destinations at 1280,
 768 and 360. The sample shop audit completed with 142 interactions and
 no errors. Review the shared footer and phone touch targets separately.
+
+**R138. Keep the printer’s destinations in the browser showcase.** Retain
+Services, Guides, Quote and Privacy outside the component menu. “Prepare
+your PDF” opens Guides and “Get a quote” opens the form. Following the
+link from Book printing fills in the service. The shared showcase footer
+keeps its page and section lists without showing the printer’s contact
+details under unrelated examples. The five site footers stay as reviewed.
+
+Checked the 12 phone warnings from R137. The 11 link labels sit inside
+clickable cards with measured target heights of 141 to 246 px. The
+remaining input is the hidden spam trap, excluded from keyboard navigation.

@@ -144,6 +144,23 @@ describe('the showcase', () => {
     expect(JSON.stringify(props)).not.toContain('volunteer-form');
   });
 
+  it('keeps the printer’s links on the Vantage showcase Home and service pages and its contact details off the bike shop', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const files = new Map(generateProject(state, { shopSamples: true }));
+    const home = files.get('src/routes/+page.svelte');
+    expect(home).toContain('primaryLink={{"href":"/quote/"}}');
+    expect(home).toContain('"linkLabel":"Prepare your PDF","link":{"href":"/guides/"}');
+    expect(files.get('src/routes/services/book-printing/+page.svelte')).toContain('actionLink={{"href":"/quote/"}}');
+    expect(files.get('src/routes/quote/+page.svelte')).toContain('"href":"/privacy/"');
+    for (const route of ['/services/', '/guides/', '/quote/', '/privacy/']) {
+      expect(files.has('src/routes' + route + '+page.svelte')).toBe(true);
+      expect(menuTargets(state.site.shell.header!)).not.toContain(pageAt(state, route)!.id);
+    }
+    const footer = Object.values(state.site.shell.footer!.nodes).find((n) => n.kind === 'instance') as InstanceNode;
+    expect(footer.props).toMatchObject({ tagline: '', contact: [], linksHeading: 'Pages', links2Heading: 'Sections' });
+    expect(menuTargets(state.site.shell.footer!)).toEqual(expect.arrayContaining(menuTargets(state.site.shell.header!)));
+  });
+
   it('gives each Vantage showcase bike and collection a page without adding them to the menus', () => {
     const state = showcaseState({ site: 'vantage', packs, fixture });
     const shop = state.site.shopSamples!;
