@@ -194,7 +194,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
     collections: [PEOPLE, COURSES]
   },
   {
-    header: header('book', ASK, 'contact', { searchLast: true }),
+    header: header('book', ASK, 'contact', { searchLast: true, fullHeightMenu: true }),
     footer: footer({ mark: 'book', tagline: 'Browse courses', route: 'courses', linksHeading: 'The school', contactHeading: 'St Anne’s Hall', contact: [{ label: ASK, link: pageLink('contact') }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
   }
 );

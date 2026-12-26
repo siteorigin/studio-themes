@@ -817,3 +817,9 @@ School only. Studio #7051 still affects which tutor pages match.
 as the other sites. Ask the school to describe the details it collects,
 what it shares with tutors and how long it keeps enquiries. Leave the
 school’s email address in the contact section.
+
+**R132. Mobile menu spacing.** Andrew chose B for all five sites. Leave
+12px between the list and the action. Keep both tap targets 52px tall.
+Saturday School uses the full-height menu so the opening button stays
+covered on tablets. Keep the inset header rule, underline the current page
+and use peach on hover for the other links.

@@ -121,9 +121,44 @@ it('keeps the current mobile menu link aligned and the open toggle clear', { tim
   }
 });
 
-it('keeps Kestrel’s inset header rule and marks only the current link in the full-height menu', { timeout: 120_000 }, async (ctx) => {
+it.for(['foldwell-press', 'common-tongue', 'kestrel-hire', 'morrow-cycles', 'saturday-school'] as const)(
+  'leaves 12px before the %s mobile menu action without shrinking tap targets',
+  { timeout: 120_000 }, async (starter, ctx) => {
+    if (!browser) return ctx.skip();
+    const project = starterProject('vantage', starter);
+    project.cases = project.cases.filter((c) => c.route === '/');
+    const rendered = await renderCases(project, { shell: true });
+    const page = await browser.newPage({ reducedMotion: 'reduce' });
+    try {
+      await page.setContent(rendered.html(0));
+      await page.locator('.so-header__menu').evaluate((menu) => menu.removeAttribute('hidden'));
+      const toggle = page.locator('.so-header__toggle');
+      for (const width of [768, 360]) {
+        await page.setViewportSize({ width, height: 840 });
+        await toggle.click();
+        const menu = await page.locator('#so-site-nav').evaluate((nav) => {
+          const list = nav.querySelector('.so-header__list')!;
+          const action = nav.querySelector('.so-header__cta')!.getBoundingClientRect();
+          const last = list.querySelector('li:last-child > a')!.getBoundingClientRect();
+          return { gap: action.top - list.getBoundingClientRect().bottom, link: last.height, action: action.height };
+        });
+        expect(menu, String(width)).toEqual({ gap: 12, link: 52, action: 52 });
+        await toggle.click();
+      }
+    } finally {
+      await page.close();
+      rendered.dispose();
+    }
+  }
+);
+
+it.for([
+  ['kestrel-hire', '/hire/'],
+  ['morrow-cycles', '/bikes/'],
+  ['saturday-school', '/courses/']
+] as const)('keeps the %s inset header rule and marks only the current link in the full-height menu', { timeout: 120_000 }, async ([starter, route], ctx) => {
   if (!browser) return ctx.skip();
-  const project = starterProject('vantage', 'kestrel-hire');
+  const project = starterProject('vantage', starter);
   project.cases = project.cases.filter((c) => c.route === '/');
   const rendered = await renderCases(project, { shell: true });
   const page = await browser.newPage({ reducedMotion: 'reduce' });
@@ -133,7 +168,7 @@ it('keeps Kestrel’s inset header rule and marks only the current link in the f
     const toggle = page.locator('.so-header__toggle');
     const nav = page.locator('.so-header__nav');
     const current = nav.locator('a[aria-current="page"]');
-    const hire = nav.locator('a[href="/hire/"]');
+    const other = nav.locator(`a[href="${route}"]`);
     const rule = () => page.locator('.so-header__inner').evaluate((el) => {
       const { left, right } = el.getBoundingClientRect();
       return [left, innerWidth - right, getComputedStyle(el).borderBottom];
@@ -147,10 +182,10 @@ it('keeps Kestrel’s inset header rule and marks only the current link in the f
       expect(await rule()).toEqual(closed);
       expect(await nav.evaluate((el) => el.getBoundingClientRect().bottom)).toBe(840);
       expect(await nav.locator('li').evaluateAll((items) => items.every((el) => getComputedStyle(el).borderBottomWidth === '0px'))).toBe(true);
-      const before = await hire.evaluate((a) => getComputedStyle(a).color);
-      await hire.hover();
-      expect(await hire.evaluate((a) => getComputedStyle(a).color)).not.toBe(before);
-      expect(await hire.evaluate((a) => getComputedStyle(a).textDecorationLine)).toBe('none');
+      const before = await other.evaluate((a) => getComputedStyle(a).color);
+      await other.hover();
+      expect(await other.evaluate((a) => getComputedStyle(a).color)).not.toBe(before);
+      expect(await other.evaluate((a) => getComputedStyle(a).textDecorationLine)).toBe('none');
       expect(await current.evaluate((a) => getComputedStyle(a).textDecorationLine)).toBe('underline');
       await toggle.click();
     }
