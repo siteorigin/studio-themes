@@ -3,7 +3,7 @@
 	 * Collection grid: a heading and supporting copy, then the collections chosen (else the store's own list, up to the
 	 * number set), each with its picture and its title linked to its page. While the store is read, or when nothing is
 	 * found or it cannot be reached, it says so, with a button to try again. In Vantage's dress: a light Heading 2 over the
-	 * collections, each a square-cornered picture on mist with its name in Heading 3's face under a 2 px rule and a quiet
+	 * collections, each a square-cornered picture on mist with its name in Heading 3's face below it and a quiet
 	 * line about it; a collection with no picture is a mist panel of its name. Three to a row, two or four as chosen, or a
 	 * ruled directory of names.
 	 */
@@ -219,8 +219,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
-		padding-block-start: var(--so-space-sm);
-		border-block-start: 2px solid currentColor;
 	}
 	.collection-grid__title {
 		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
@@ -258,8 +256,8 @@
 		padding: var(--so-space-lg);
 		background: var(--collection-grid-mat);
 	}
-	:where(.collection-grid__card--type) .collection-grid__body {
-		border-block-start: 0;
+	:where(.collection-grid:not(.collection-grid--layout-list) .collection-grid__card--type) .collection-grid__body {
+		padding-block-start: var(--so-space-sm);
 	}
 	/* A directory: one collection a row under a hairline, its picture small at the start. */
 	:where(.collection-grid--layout-list) .collection-grid__card {
@@ -274,9 +272,5 @@
 	:where(.collection-grid--layout-list) .collection-grid__image {
 		flex: none;
 		width: min(30%, 8rem);
-	}
-	:where(.collection-grid--layout-list) .collection-grid__body {
-		padding-block-start: 0;
-		border-block-start: 0;
 	}
 </style>
