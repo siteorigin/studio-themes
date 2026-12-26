@@ -1,0 +1,626 @@
+{
+	"foldwell-news-featured": {
+		"props": {
+			"eyebrow": "News",
+			"heading": "From the workshop",
+			"lead": "New services, order dates and guides for preparing your files.",
+			"count": 4,
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/1"
+					},
+					"title": "New: lay-flat binding for photo books and menus",
+					"date": "2026-11-24",
+					"dateLabel": "24 November 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Pages that open flat to the gutter, sewn and cased in cloth or board. Send a PDF and we will send back a proof copy within a week.",
+					"image": {
+						"assetId": "@media:foldwell-sewing",
+						"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
+					},
+					"category": "Bindery"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/2"
+					},
+					"title": "Christmas card orders close on 5 December",
+					"date": "2026-11-10",
+					"dateLabel": "10 November 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Letterpress cards printed on cotton board, in runs from fifty. Order by the fifth for delivery before the holidays.",
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
+					},
+					"category": "Stationery"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/3"
+					},
+					"title": "How to prepare a book file for print",
+					"date": "2026-10-02",
+					"dateLabel": "2 October 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Bleed, margins, color and the spine width: a short guide to sending a file that prints the way it looks on screen.",
+					"image": {
+						"assetId": "@media:foldwell-spine",
+						"alt": "Close up of the kettle stitches sewn across the spine of a book block"
+					},
+					"category": "Guides"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/4"
+					},
+					"title": "Exhibition posters up to A0, printed the same week",
+					"date": "2026-09-15",
+					"dateLabel": "15 September 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Our wide-format printer handles matte and satin papers and mounting board for galleries, schools and events.",
+					"image": {
+						"assetId": "@media:foldwell-large-format",
+						"alt": "A wide-format printer feeding out a large blue and gray poster print"
+					},
+					"category": "Printing"
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"options": {
+		"props": {
+			"count": 6,
+			"columns": "2",
+			"imageShape": "1/1",
+			"showExcerpt": false,
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false,
+			"showReadMore": true,
+			"readMoreLabel": "Continue reading"
+		}
+	},
+	"four-columns": {
+		"props": {
+			"count": 8,
+			"columns": "4",
+			"imageShape": "3/4",
+			"showReadMore": true
+		}
+	},
+	"filtered": {
+		"props": {
+			"collection": "posts",
+			"category": "a-category",
+			"tag": "a-tag",
+			"count": 1
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"message": {
+		"props": {
+			"showEmpty": true,
+			"emptyMessage": "No posts yet."
+		}
+	},
+	"index": {
+		"props": {
+			"count": 4
+		},
+		"variants": {
+			"layout": "index"
+		}
+	},
+	"foldwell-news-grid": {
+		"props": {
+			"heading": "From the workshop",
+			"count": 3,
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/1"
+					},
+					"title": "New: lay-flat binding for photo books and menus",
+					"date": "2026-11-24",
+					"dateLabel": "24 November 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Pages that open flat to the gutter, sewn and cased in cloth or board. Send a PDF and we will send back a proof copy within a week.",
+					"image": {
+						"assetId": "@media:foldwell-sewing",
+						"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
+					},
+					"category": "Bindery"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/2"
+					},
+					"title": "Christmas card orders close on 5 December",
+					"date": "2026-11-10",
+					"dateLabel": "10 November 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Letterpress cards printed on cotton board, in runs from fifty. Order by the fifth for delivery before the holidays.",
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
+					},
+					"category": "Stationery"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/3"
+					},
+					"title": "How to prepare a book file for print",
+					"date": "2026-10-02",
+					"dateLabel": "2 October 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Bleed, margins, color and the spine width: a short guide to sending a file that prints the way it looks on screen.",
+					"image": {
+						"assetId": "@media:foldwell-spine",
+						"alt": "Close up of the kettle stitches sewn across the spine of a book block"
+					},
+					"category": "Guides"
+				}
+			]
+		}
+	},
+	"foldwell-index": {
+		"props": {
+			"heading": "News",
+			"count": 4,
+			"showExcerpt": false,
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/1"
+					},
+					"title": "New: lay-flat binding for photo books and menus",
+					"date": "2026-11-24",
+					"dateLabel": "24 November 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Pages that open flat to the gutter, sewn and cased in cloth or board. Send a PDF and we will send back a proof copy within a week.",
+					"image": {
+						"assetId": "@media:foldwell-sewing",
+						"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
+					},
+					"category": "Bindery"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/2"
+					},
+					"title": "Christmas card orders close on 5 December",
+					"date": "2026-11-10",
+					"dateLabel": "10 November 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Letterpress cards printed on cotton board, in runs from fifty. Order by the fifth for delivery before the holidays.",
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
+					},
+					"category": "Stationery"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/3"
+					},
+					"title": "How to prepare a book file for print",
+					"date": "2026-10-02",
+					"dateLabel": "2 October 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Bleed, margins, color and the spine width: a short guide to sending a file that prints the way it looks on screen.",
+					"image": {
+						"assetId": "@media:foldwell-spine",
+						"alt": "Close up of the kettle stitches sewn across the spine of a book block"
+					},
+					"category": "Guides"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/4"
+					},
+					"title": "Exhibition posters up to A0, printed the same week",
+					"date": "2026-09-15",
+					"dateLabel": "15 September 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Our wide-format printer handles matte and satin papers and mounting board for galleries, schools and events.",
+					"image": {
+						"assetId": "@media:foldwell-large-format",
+						"alt": "A wide-format printer feeding out a large blue and gray poster print"
+					},
+					"category": "Printing"
+				}
+			]
+		},
+		"variants": {
+			"layout": "index"
+		}
+	},
+	"no-pictures-muted": {
+		"props": {
+			"heading": "From the workshop",
+			"count": 4,
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/1"
+					},
+					"title": "New: lay-flat binding for photo books and menus",
+					"date": "2026-11-24",
+					"dateLabel": "24 November 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Pages that open flat to the gutter, sewn and cased in cloth or board. Send a PDF and we will send back a proof copy within a week.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Bindery"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/2"
+					},
+					"title": "Christmas card orders close on 5 December",
+					"date": "2026-11-10",
+					"dateLabel": "10 November 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Letterpress cards printed on cotton board, in runs from fifty. Order by the fifth for delivery before the holidays.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Stationery"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/3"
+					},
+					"title": "How to prepare a book file for print",
+					"date": "",
+					"dateLabel": "",
+					"byline": "Foldwell Press",
+					"excerpt": "Bleed, margins, color and the spine width: a short guide to sending a file that prints the way it looks on screen.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Guides"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/4"
+					},
+					"title": "Exhibition posters up to A0, printed the same week",
+					"date": "2026-09-15",
+					"dateLabel": "15 September 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Our wide-format printer handles matte and satin papers and mounting board for galleries, schools and events.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Printing"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"text-inverse": {
+		"props": {
+			"heading": "From the workshop",
+			"count": 4,
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/1"
+					},
+					"title": "New: lay-flat binding for photo books and menus",
+					"date": "2026-11-24",
+					"dateLabel": "24 November 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Pages that open flat to the gutter, sewn and cased in cloth or board. Send a PDF and we will send back a proof copy within a week.",
+					"image": {
+						"assetId": "@media:foldwell-sewing",
+						"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
+					},
+					"category": "Bindery"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/2"
+					},
+					"title": "Christmas card orders close on 5 December",
+					"date": "2026-11-10",
+					"dateLabel": "10 November 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Letterpress cards printed on cotton board, in runs from fifty. Order by the fifth for delivery before the holidays.",
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
+					},
+					"category": "Stationery"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/3"
+					},
+					"title": "How to prepare a book file for print",
+					"date": "2026-10-02",
+					"dateLabel": "2 October 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Bleed, margins, color and the spine width: a short guide to sending a file that prints the way it looks on screen.",
+					"image": {
+						"assetId": "@media:foldwell-spine",
+						"alt": "Close up of the kettle stitches sewn across the spine of a book block"
+					},
+					"category": "Guides"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/4"
+					},
+					"title": "Exhibition posters up to A0, printed the same week",
+					"date": "2026-09-15",
+					"dateLabel": "15 September 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Our wide-format printer handles matte and satin papers and mounting board for galleries, schools and events.",
+					"image": {
+						"assetId": "@media:foldwell-large-format",
+						"alt": "A wide-format printer feeding out a large blue and gray poster print"
+					},
+					"category": "Printing"
+				}
+			]
+		},
+		"variants": {
+			"layout": "text",
+			"tone": "inverse"
+		}
+	},
+	"alternating": {
+		"props": {
+			"heading": "Guides",
+			"count": 3,
+			"showReadMore": true,
+			"readMoreLabel": "Read the guide",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/1"
+					},
+					"title": "New: lay-flat binding for photo books and menus",
+					"date": "2026-11-24",
+					"dateLabel": "24 November 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Pages that open flat to the gutter, sewn and cased in cloth or board. Send a PDF and we will send back a proof copy within a week.",
+					"image": {
+						"assetId": "@media:foldwell-sewing",
+						"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
+					},
+					"category": "Bindery"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/2"
+					},
+					"title": "Christmas card orders close on 5 December",
+					"date": "2026-11-10",
+					"dateLabel": "10 November 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Letterpress cards printed on cotton board, in runs from fifty. Order by the fifth for delivery before the holidays.",
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
+					},
+					"category": "Stationery"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/3"
+					},
+					"title": "How to prepare a book file for print",
+					"date": "2026-10-02",
+					"dateLabel": "2 October 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Bleed, margins, color and the spine width: a short guide to sending a file that prints the way it looks on screen.",
+					"image": {
+						"assetId": "@media:foldwell-spine",
+						"alt": "Close up of the kettle stitches sewn across the spine of a book block"
+					},
+					"category": "Guides"
+				}
+			]
+		},
+		"variants": {
+			"layout": "alternating"
+		}
+	},
+	"standard": {
+		"props": {
+			"heading": "News",
+			"count": 2,
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/1"
+					},
+					"title": "New: lay-flat binding for photo books and menus",
+					"date": "2026-11-24",
+					"dateLabel": "24 November 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Pages that open flat to the gutter, sewn and cased in cloth or board. Send a PDF and we will send back a proof copy within a week.",
+					"image": {
+						"assetId": "@media:foldwell-sewing",
+						"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
+					},
+					"category": "Bindery"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/2"
+					},
+					"title": "Christmas card orders close on 5 December",
+					"date": "2026-11-10",
+					"dateLabel": "10 November 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Letterpress cards printed on cotton board, in runs from fifty. Order by the fifth for delivery before the holidays.",
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
+					},
+					"category": "Stationery"
+				}
+			]
+		},
+		"variants": {
+			"layout": "standard"
+		}
+	},
+	"masonry": {
+		"props": {
+			"heading": "News",
+			"count": 4,
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/1"
+					},
+					"title": "New: lay-flat binding for photo books and menus",
+					"date": "2026-11-24",
+					"dateLabel": "24 November 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Pages that open flat to the gutter, sewn and cased in cloth or board. Send a PDF and we will send back a proof copy within a week.",
+					"image": {
+						"assetId": "@media:foldwell-sewing",
+						"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
+					},
+					"category": "Bindery"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/2"
+					},
+					"title": "Christmas card orders close on 5 December",
+					"date": "2026-11-10",
+					"dateLabel": "10 November 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Letterpress cards printed on cotton board, in runs from fifty. Order by the fifth for delivery before the holidays.",
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
+					},
+					"category": "Stationery"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/3"
+					},
+					"title": "How to prepare a book file for print",
+					"date": "2026-10-02",
+					"dateLabel": "2 October 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Bleed, margins, color and the spine width: a short guide to sending a file that prints the way it looks on screen.",
+					"image": {
+						"assetId": "@media:foldwell-spine",
+						"alt": "Close up of the kettle stitches sewn across the spine of a book block"
+					},
+					"category": "Guides"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/4"
+					},
+					"title": "Exhibition posters up to A0, printed the same week",
+					"date": "2026-09-15",
+					"dateLabel": "15 September 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Our wide-format printer handles matte and satin papers and mounting board for galleries, schools and events.",
+					"image": {
+						"assetId": "@media:foldwell-large-format",
+						"alt": "A wide-format printer feeding out a large blue and gray poster print"
+					},
+					"category": "Printing"
+				}
+			]
+		},
+		"variants": {
+			"layout": "masonry"
+		}
+	}
+}

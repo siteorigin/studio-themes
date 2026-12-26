@@ -1,0 +1,112 @@
+{
+	"componentId": "shop.collection-filters",
+	"contractVersion": 1,
+	"name": "Collection filters",
+	"description": "Sorting and Shopify’s own filters, with their counts, for the Product grid section it is in.",
+	"category": "commerce",
+	"tags": [
+		"shop",
+		"shopify",
+		"filters",
+		"facets",
+		"sort",
+		"collection",
+		"ecommerce"
+	],
+	"icon": "sliders-horizontal",
+	"insertAs": "element",
+	"properties": {
+		"showSort": {
+			"type": "boolean",
+			"label": "Show sorting",
+			"default": true
+		},
+		"showFilters": {
+			"type": "boolean",
+			"label": "Show filters",
+			"default": true
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Filters",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"filters": {
+			"nodeId": "filters",
+			"label": "Filter groups",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Filter group",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"legend": {
+			"nodeId": "legend",
+			"label": "Filter heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"option": {
+			"nodeId": "option",
+			"label": "Filter value",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"minHeight"
+			]
+		},
+		"sort": {
+			"nodeId": "sort",
+			"label": "Sorting",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"clear": {
+			"nodeId": "clear",
+			"label": "Clear all button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "stacked",
+			"options": {
+				"stacked": {
+					"label": "Stack groups"
+				},
+				"row": {
+					"label": "Side by side"
+				}
+			}
+		}
+	}
+}

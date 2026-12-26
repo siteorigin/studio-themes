@@ -1,0 +1,113 @@
+{
+	"componentId": "shop.purchase",
+	"contractVersion": 1,
+	"name": "Add to cart",
+	"description": "Quantity and the Add to cart button for the options chosen in the Product details section around it.",
+	"category": "commerce",
+	"tags": [
+		"shop",
+		"shopify",
+		"product",
+		"add to cart",
+		"buy",
+		"quantity"
+	],
+	"icon": "shopping-cart",
+	"insertAs": "element",
+	"properties": {
+		"showQuantity": {
+			"type": "boolean",
+			"label": "Show quantity",
+			"default": true
+		},
+		"quantityLabel": {
+			"type": "string",
+			"label": "Quantity label",
+			"default": "",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 92,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showQuantity",
+						"equals": true
+					}
+				}
+			]
+		},
+		"buttonLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 76
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Purchase area",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"purchase": {
+			"nodeId": "purchase",
+			"label": "Stock and buttons",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"quantity": {
+			"nodeId": "quantity",
+			"label": "Quantity",
+			"styleControls": [
+				"border",
+				"radius"
+			]
+		},
+		"button": {
+			"nodeId": "button",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"stock": {
+			"nodeId": "stock",
+			"label": "Stock",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "inline",
+			"options": {
+				"inline": {
+					"label": "In a row"
+				},
+				"stacked": {
+					"label": "Button below"
+				}
+			}
+		}
+	}
+}

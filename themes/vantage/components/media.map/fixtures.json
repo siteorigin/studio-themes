@@ -1,0 +1,78 @@
+{
+	"morrow-workshop": {
+		"props": {
+			"eyebrow": "The workshop",
+			"heading": "Bring your bike to the shop",
+			"lead": "Drop-offs are at the workshop door on the side street. Book in first and we will have a stand ready for you.",
+			"provider": "openstreetmap",
+			"address": "Morrow Cycle Co., 14 Mill Lane, Hebden Bridge HX7 8AB",
+			"latitude": "53.7417",
+			"longitude": "-2.0119",
+			"title": "Morrow Cycle Co. on Mill Lane",
+			"caption": "Bike racks by the door. The nearest pay-and-display car park is on New Road, two minutes away.",
+			"align": "start"
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"address": "1 Example Street, A Much Longer Town Name, Example County, AB1 2CD",
+			"latitude": "0",
+			"longitude": "0",
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+		}
+	},
+	"google-maps": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"provider": "google",
+			"address": "1 Example Street, Example Town",
+			"title": "A title for the map"
+		}
+	},
+	"no-place": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"address": "",
+			"latitude": "",
+			"longitude": ""
+		}
+	},
+	"split": {
+		"props": {
+			"inset": true
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"media-first": {
+		"props": {
+			"align": "end"
+		},
+		"variants": {
+			"layout": "media-first"
+		}
+	},
+	"saturday-inverse": {
+		"props": {
+			"heading": "Finding the Saturday School",
+			"lead": "The art room is on the ground floor of the old library, through the garden gate.",
+			"provider": "google",
+			"address": "The Saturday School, Old Library, 3 Church Street, Frome BA11 1PW",
+			"title": "The Saturday School at the old library",
+			"caption": "Step-free entrance from the garden. Buses 3 and 58 stop outside.",
+			"inset": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

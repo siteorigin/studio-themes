@@ -1,0 +1,875 @@
+{
+	"foldwell-directory": {
+		"props": {
+			"eyebrow": "Services",
+			"heading": "What we print and bind",
+			"lead": "Every job starts with a conversation and ends with a proof you can hold.",
+			"showImages": true,
+			"showGroup": false,
+			"showFilters": false,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services/book-printing"
+					},
+					"title": "Book printing",
+					"description": "Short runs of sewn, cased or paperback books from your PDF, with a proof copy first.",
+					"image": {
+						"assetId": "@media:foldwell-spine",
+						"alt": "Close up of the kettle stitches sewn across the spine of a book block"
+					},
+					"group": "Printing"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services/letterpress"
+					},
+					"title": "Letterpress cards",
+					"description": "Wedding, business and greetings cards printed on cotton board from your artwork.",
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
+					},
+					"group": "Printing"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services/binding"
+					},
+					"title": "Binding and repairs",
+					"description": "Theses, logbooks and family bibles rebound or repaired by hand.",
+					"image": {
+						"assetId": "@media:foldwell-sewing",
+						"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
+					},
+					"group": "Bindery"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services/large-format"
+					},
+					"title": "Posters and large format",
+					"description": "Exhibition posters and plans up to A0, on matte, satin or mounting board.",
+					"image": {
+						"assetId": "@media:foldwell-large-format",
+						"alt": "A wide-format printer feeding out a large blue and gray poster print"
+					},
+					"group": "Printing"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/guides"
+					},
+					"title": "File preparation guides",
+					"description": "How to set bleed, margins and spine width before you send a file.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Guides"
+				}
+			]
+		},
+		"variants": {
+			"layout": "directory"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/first-page"
+					},
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/second-page"
+					},
+					"title": "Second page",
+					"description": "A sentence or two about the second page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/third-page"
+					},
+					"title": "Third page",
+					"description": "A sentence or two about the third page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fourth-page"
+					},
+					"title": "Fourth page",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fifth-page"
+					},
+					"title": "Fifth page",
+					"description": "A sentence or two about the fifth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/sixth-page"
+					},
+					"title": "Sixth page",
+					"description": "A sentence or two about the sixth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"categories": {
+		"props": {
+			"heading": "A heading for this section",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/first-page"
+					},
+					"title": "First page",
+					"description": "A sentence or two about the first page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "First category"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/second-page"
+					},
+					"title": "Second page",
+					"description": "A sentence or two about the second page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Second category"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/third-page"
+					},
+					"title": "Third page",
+					"description": "A sentence or two about the third page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "A third, longer category"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fourth-page"
+					},
+					"title": "Fourth page",
+					"description": "A sentence or two about the fourth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "First category"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fifth-page"
+					},
+					"title": "Fifth page",
+					"description": "A sentence or two about the fifth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Second category"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/sixth-page"
+					},
+					"title": "Sixth page",
+					"description": "A sentence or two about the sixth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "A third, longer category"
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"heading": "A heading for this section",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/first-page"
+					},
+					"title": "First page",
+					"description": "A sentence or two about the first page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "A heading for this section",
+			"items": []
+		}
+	},
+	"large-first": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/first-page"
+					},
+					"title": "First page",
+					"description": "A sentence or two about the first page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "First category"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/second-page"
+					},
+					"title": "Second page",
+					"description": "A sentence or two about the second page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Second category"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/third-page"
+					},
+					"title": "Third page",
+					"description": "A sentence or two about the third page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "A third, longer category"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fourth-page"
+					},
+					"title": "Fourth page",
+					"description": "A sentence or two about the fourth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "First category"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fifth-page"
+					},
+					"title": "Fifth page",
+					"description": "A sentence or two about the fifth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Second category"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/sixth-page"
+					},
+					"title": "Sixth page",
+					"description": "A sentence or two about the sixth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "A third, longer category"
+				}
+			],
+			"showCounts": true,
+			"showGroup": true,
+			"imageShape": "wide"
+		},
+		"variants": {
+			"layout": "feature"
+		}
+	},
+	"cards": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/first-page"
+					},
+					"title": "First page",
+					"description": "A sentence or two about the first page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "First category"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/second-page"
+					},
+					"title": "Second page",
+					"description": "A sentence or two about the second page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Second category"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/third-page"
+					},
+					"title": "Third page",
+					"description": "A sentence or two about the third page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "A third, longer category"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fourth-page"
+					},
+					"title": "Fourth page",
+					"description": "A sentence or two about the fourth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "First category"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fifth-page"
+					},
+					"title": "Fifth page",
+					"description": "A sentence or two about the fifth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Second category"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/sixth-page"
+					},
+					"title": "Sixth page",
+					"description": "A sentence or two about the sixth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "A third, longer category"
+				}
+			],
+			"imageShape": "portrait"
+		},
+		"variants": {
+			"layout": "four-columns",
+			"tone": "muted"
+		}
+	},
+	"links": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/first-page"
+					},
+					"title": "First page",
+					"description": "A sentence or two about the first page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "First category"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/second-page"
+					},
+					"title": "Second page",
+					"description": "A sentence or two about the second page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Second category"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/third-page"
+					},
+					"title": "Third page",
+					"description": "A sentence or two about the third page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "A third, longer category"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fourth-page"
+					},
+					"title": "Fourth page",
+					"description": "A sentence or two about the fourth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "First category"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fifth-page"
+					},
+					"title": "Fifth page",
+					"description": "A sentence or two about the fifth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Second category"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/sixth-page"
+					},
+					"title": "Sixth page",
+					"description": "A sentence or two about the sixth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "A third, longer category"
+				}
+			],
+			"showImages": false,
+			"wholeCard": false
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "inverse"
+		}
+	},
+	"list": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/first-page"
+					},
+					"title": "First page",
+					"description": "A sentence or two about the first page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "First category"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/second-page"
+					},
+					"title": "Second page",
+					"description": "A sentence or two about the second page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Second category"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/third-page"
+					},
+					"title": "Third page",
+					"description": "A sentence or two about the third page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "A third, longer category"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fourth-page"
+					},
+					"title": "Fourth page",
+					"description": "A sentence or two about the fourth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "First category"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fifth-page"
+					},
+					"title": "Fifth page",
+					"description": "A sentence or two about the fifth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Second category"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/sixth-page"
+					},
+					"title": "Sixth page",
+					"description": "A sentence or two about the sixth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "A third, longer category"
+				}
+			],
+			"showFilters": false
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"foldwell-directory-plain": {
+		"props": {
+			"heading": "What we print and bind",
+			"showImages": false,
+			"showGroup": true,
+			"showFilters": false,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services/book-printing"
+					},
+					"title": "Book printing",
+					"description": "Short runs of sewn, cased or paperback books from your PDF, with a proof copy first.",
+					"image": {
+						"assetId": "@media:foldwell-spine",
+						"alt": "Close up of the kettle stitches sewn across the spine of a book block"
+					},
+					"group": "Printing"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services/letterpress"
+					},
+					"title": "Letterpress cards",
+					"description": "Wedding, business and greetings cards printed on cotton board from your artwork.",
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
+					},
+					"group": "Printing"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services/binding"
+					},
+					"title": "Binding and repairs",
+					"description": "Theses, logbooks and family bibles rebound or repaired by hand.",
+					"image": {
+						"assetId": "@media:foldwell-sewing",
+						"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
+					},
+					"group": "Bindery"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services/large-format"
+					},
+					"title": "Posters and large format",
+					"description": "Exhibition posters and plans up to A0, on matte, satin or mounting board.",
+					"image": {
+						"assetId": "@media:foldwell-large-format",
+						"alt": "A wide-format printer feeding out a large blue and gray poster print"
+					},
+					"group": "Printing"
+				}
+			]
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "muted"
+		}
+	},
+	"saturday-courses-feature": {
+		"props": {
+			"heading": "Courses this term",
+			"lead": "Every course is for beginners unless it says otherwise.",
+			"showImages": true,
+			"showGroup": true,
+			"showFilters": true,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/courses/wheel-throwing"
+					},
+					"title": "Wheel-throwing for beginners",
+					"description": "Six Saturday mornings at the wheel, clay and firing included. No experience needed.",
+					"image": {
+						"assetId": "@media:saturday-thumbprint",
+						"alt": "A small unglazed clay pinch pot with thumbprints pressed into its rim"
+					},
+					"group": "Making"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/courses/watercolour"
+					},
+					"title": "Evening watercolor",
+					"description": "Landscapes in a few washes, for adults who have not painted since school.",
+					"image": {
+						"assetId": "@media:saturday-painting",
+						"alt": "Adults painting watercolor landscapes at easels under warm lamps"
+					},
+					"group": "Painting"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/courses/garden"
+					},
+					"title": "Growing food in small spaces",
+					"description": "Raised beds, pots and what grows in a north-facing yard, in the school garden.",
+					"image": {
+						"assetId": "@media:saturday-garden",
+						"alt": "Raised vegetable beds with watering cans and trowels in a school garden"
+					},
+					"group": "Growing"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/courses/family"
+					},
+					"title": "Saturday family studio",
+					"description": "Parents and children making together: clay one week, print the next.",
+					"image": {
+						"assetId": "@media:saturday-horizon",
+						"alt": "Children and adults making pots and painting around a long table in a bright art room"
+					},
+					"group": "Making"
+				}
+			]
+		},
+		"variants": {
+			"layout": "feature"
+		}
+	},
+	"kestrel-rows-inverse": {
+		"props": {
+			"heading": "Hire by the size of the room",
+			"showImages": true,
+			"showGroup": false,
+			"showFilters": false,
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/equipment/small"
+					},
+					"title": "Up to 80 people",
+					"description": "A pair of speakers, a small desk and two microphones, set up in under an hour.",
+					"image": {
+						"assetId": "@media:kestrel-horizon",
+						"alt": "Crew setting up a low stage under a lighting rig in a warehouse, flight cases on the floor"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/equipment/hall"
+					},
+					"title": "Halls and receptions",
+					"description": "Sound, festoon lighting and a dance floor for a village hall or function room.",
+					"image": {
+						"assetId": "@media:kestrel-hall",
+						"alt": "A village hall with long dressed tables, festoon lights and two speakers on stands at dusk"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/equipment/outdoor"
+					},
+					"title": "Marquees and fields",
+					"description": "Staging, truss and power for outdoor events, with crew to build and strike.",
+					"image": {
+						"assetId": "@media:kestrel-staging",
+						"alt": "Two crew members carrying a length of aluminum truss across a field beside a marquee at sunset"
+					},
+					"group": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		}
+	}
+}

@@ -1,0 +1,90 @@
+{
+	"foldwell": {
+		"props": {
+			"eyebrow": "Foldwell Press",
+			"heading": "Printers and bookbinders",
+			"turn": "on Mill Lane since 1987.",
+			"lead": "Short runs of books, stationery and posters, printed, sewn and bound in one workshop.",
+			"primaryLabel": "Get a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact#quote"
+			},
+			"secondaryLabel": "See our services",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			},
+			"note": "Quotes within three working days. Collection or delivery.",
+			"image": {
+				"assetId": "@media:foldwell-horizon",
+				"alt": "A row of cloth-bound books in muted colors on a workshop bench, a sewn book block, bone folder and thread beside them"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"primaryLabel": "An action",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			},
+			"turn": "and a turn that runs on to a second line as well."
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"note": "",
+			"turn": ""
+		}
+	},
+	"saturday-start-fact": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Learn something",
+			"turn": "on Saturday.",
+			"lead": "Short courses in clay, paint and the garden for adults and children, most of them for beginners.",
+			"primaryLabel": "Find a course",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/courses"
+			},
+			"note": "Materials included in every course fee.",
+			"image": {
+				"assetId": "@media:saturday-horizon",
+				"alt": "Children and adults making pots and painting around a long table in a bright art room"
+			}
+		},
+		"variants": {
+			"layout": "start",
+			"tone": "muted"
+		}
+	},
+	"kestrel-no-picture": {
+		"props": {
+			"eyebrow": "Kestrel Event Hire",
+			"heading": "What does the room",
+			"turn": "need?",
+			"lead": "Sound, light and staging for halls, marquees and fields, delivered and set up by our crew.",
+			"primaryLabel": "Check dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"note": "Hire rates are per day."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

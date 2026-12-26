@@ -1,0 +1,351 @@
+{
+	"componentId": "media.map",
+	"contractVersion": 1,
+	"name": "Map",
+	"description": "One place on an OpenStreetMap or Google Maps map, under an optional heading, with its address and a Get directions link. Visitors see a drawn placeholder with a Show map button naming the place and the provider; the map loads from the provider only when they press it. Use for a shop, clinic, restaurant or venue’s location.",
+	"category": "media",
+	"tags": [
+		"map",
+		"maps",
+		"location",
+		"directions",
+		"find us",
+		"address",
+		"visit",
+		"where",
+		"route",
+		"openstreetmap",
+		"google maps",
+		"contact",
+		"media"
+	],
+	"icon": "map-pin",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Introduction",
+			"maxLength": 100
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Find us",
+			"group": "Introduction",
+			"maxLength": 180
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Introduction"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true,
+			"group": "Introduction",
+			"maxLength": 520
+		},
+		"provider": {
+			"type": "enum",
+			"label": "Map from",
+			"default": "openstreetmap",
+			"options": [
+				{
+					"value": "openstreetmap",
+					"label": "OpenStreetMap"
+				},
+				{
+					"value": "google",
+					"label": "Google Maps"
+				}
+			],
+			"description": "Where visitors’ browsers load the map from when they press Show map. OpenStreetMap shows the place from its latitude and longitude; Google Maps finds it from the address.",
+			"group": "Map"
+		},
+		"address": {
+			"type": "string",
+			"label": "Address",
+			"default": "",
+			"maxLength": 300,
+			"description": "The place’s address on one line, such as “12 Harbour Street, Bristol BS1 4RN”. Visitors read it beside the map, and Google Maps finds the place from it.",
+			"group": "Map"
+		},
+		"latitude": {
+			"type": "string",
+			"label": "Latitude",
+			"default": "",
+			"maxLength": 24,
+			"description": "How far north or south the place is, such as 51.4545. OpenStreetMap needs it: on openstreetmap.org, right-click the place and choose Show address, or copy it from Google Maps.",
+			"group": "Map"
+		},
+		"longitude": {
+			"type": "string",
+			"label": "Longitude",
+			"default": "",
+			"maxLength": 24,
+			"description": "How far east or west the place is, such as -2.5879. OpenStreetMap needs it with the latitude.",
+			"group": "Map"
+		},
+		"title": {
+			"type": "string",
+			"label": "Map title",
+			"default": "",
+			"maxLength": 200,
+			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in.",
+			"group": "Map"
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"maxLength": 240,
+			"group": "Map",
+			"description": "A line in small print under the map: where to park, which door to use, the nearest stop."
+		},
+		"inset": {
+			"type": "boolean",
+			"label": "Padded frame",
+			"default": false,
+			"group": "Display"
+		},
+		"align": {
+			"type": "enum",
+			"label": "Text beside map",
+			"default": "center",
+			"options": [
+				{
+					"value": "start",
+					"label": "Top"
+				},
+				{
+					"value": "center",
+					"label": "Middle"
+				},
+				{
+					"value": "end",
+					"label": "Bottom"
+				}
+			],
+			"group": "Display",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "split"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-first"
+					}
+				}
+			]
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"caption"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Map section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"hidden",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--map-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many columns the introduction takes beside the map.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide map"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 5,
+							"label": "Wider text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Map frame",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Frame surround",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"radius",
+				"border"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Text above"
+				},
+				"centered": {
+					"label": "Centered introduction"
+				},
+				"reading": {
+					"label": "Reading width"
+				},
+				"split": {
+					"label": "Text beside map"
+				},
+				"media-first": {
+					"label": "Map beside text"
+				}
+			}
+		}
+	},
+	"fullListingOnly": true,
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and map",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"media"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
+}

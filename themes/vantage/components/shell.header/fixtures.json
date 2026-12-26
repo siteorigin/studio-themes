@@ -1,0 +1,594 @@
+{
+	"identity": {
+		"props": {
+			"siteName": "Foldwell Press",
+			"strapline": "Printers and bookbinders, 4 Mill Lane. Open weekdays 8 to 5.",
+			"ctaLabel": "Get a quote",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"showSearch": true,
+			"links": [
+				{
+					"id": "h1",
+					"label": "Home",
+					"link": {
+						"type": "page",
+						"target": "pg_capture16"
+					}
+				},
+				{
+					"id": "h2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "h3",
+					"label": "Book printing",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/printing"
+					},
+					"sub": true
+				},
+				{
+					"id": "h4",
+					"label": "Hand binding",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/binding"
+					},
+					"sub": true
+				},
+				{
+					"id": "h5",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				},
+				{
+					"id": "h6",
+					"label": "Guides",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guides"
+					}
+				},
+				{
+					"id": "h7",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "h8",
+					"label": "News",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/news"
+					}
+				},
+				{
+					"id": "h9",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
+	"menu": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "First service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/first"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Second service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/second"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Third service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/third"
+					},
+					"sub": true
+				},
+				{
+					"id": "n6",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			}
+		}
+	},
+	"submenu-without-a-page": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "A link with no page yet",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "n2",
+					"label": "First page under it",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/first"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Second page under it",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/second"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
+	"current-page": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "This page",
+					"link": {
+						"type": "page",
+						"target": "pg_capture3"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Another service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/another"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
+	"notice": {
+		"props": {
+			"notice": "A short notice shown on every page, such as a closure or new opening hours.",
+			"noticeLabel": "More details",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/notice"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			}
+		}
+	},
+	"notice-long": {
+		"props": {
+			"notice": "A longer notice that runs to the most the field allows, to show how the header holds two or three lines of it on a phone with its link after.",
+			"noticeLabel": "A longer link label for it",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/notice"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
+	"notice-without-a-link": {
+		"props": {
+			"notice": "A notice with no link of its own.",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
+	"search": {
+		"props": {
+			"showSearch": true,
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
+	"secondary-action": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"ctaStyle": "secondary"
+		}
+	},
+	"action-only": {
+		"props": {
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			}
+		}
+	},
+	"one-link": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"siteName": "A much longer site name that runs over two lines on a phone",
+			"links": [
+				{
+					"id": "n1",
+					"label": "A longer link label",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/one"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Another longer link label",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/two"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "A link label long enough to wrap inside its submenu on a phone",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/two/sub"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Third link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/three"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "Fourth link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/four"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "Fifth link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/five"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Sixth link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/six"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "Seventh link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/seven"
+					}
+				},
+				{
+					"id": "n9",
+					"label": "Eighth link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/eight"
+					}
+				},
+				{
+					"id": "n10",
+					"label": "Ninth link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nine"
+					}
+				},
+				{
+					"id": "n11",
+					"label": "Tenth link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ten"
+					}
+				}
+			],
+			"ctaLabel": "A longer action label",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			}
+		}
+	},
+	"subtle": {
+		"props": {
+			"surface": "subtle",
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			}
+		}
+	},
+	"inverse": {
+		"props": {
+			"surface": "inverse",
+			"notice": "A short notice on a dark header.",
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "First service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/first"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			}
+		}
+	},
+	"not-sticky": {
+		"props": {
+			"sticky": false,
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			]
+		}
+	},
+	"brand-only": {
+		"props": {
+			"links": []
+		}
+	},
+	"search-after-action": {
+		"props": {
+			"siteName": "Common Tongue",
+			"showSearch": true,
+			"searchLast": true,
+			"ctaLabel": "Request an interpreter",
+			"ctaLink": { "type": "url", "target": "https://example.com/request" }
+		}
+	}
+}

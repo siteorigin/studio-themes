@@ -1,0 +1,386 @@
+{
+	"morrow-services": {
+		"props": {
+			"eyebrow": "Workshop",
+			"heading": "Which service does your bike need?",
+			"lead": "Every service starts with a safety check. Parts are extra and we ask before fitting any.",
+			"planOne": {
+				"name": "Safety check",
+				"price": "£25",
+				"period": "about 30 min",
+				"actionLabel": "Book in",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/workshop"
+				}
+			},
+			"planTwo": {
+				"name": "Standard service",
+				"price": "£65",
+				"period": "same day",
+				"actionLabel": "Book in",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/workshop"
+				}
+			},
+			"planThree": {
+				"name": "Full overhaul",
+				"price": "£140",
+				"period": "two to three days",
+				"actionLabel": "Book in",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/workshop"
+				}
+			},
+			"planFour": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"highlightLabel": "Most bikes need this",
+			"features": [
+				{
+					"id": "row-1",
+					"feature": "Brakes and gears adjusted",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "row-2",
+					"feature": "Wheels trued",
+					"detail": "Lateral true in the stand",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "row-3",
+					"feature": "Drivetrain cleaned",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "Chain only",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "row-4",
+					"feature": "Bearings serviced",
+					"detail": "Hubs, headset and bottom bracket",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "row-5",
+					"feature": "Cables and housing replaced",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "Parts included",
+					"four": "text",
+					"fourNote": ""
+				}
+			],
+			"note": "Prices include labor only. Electric bikes add £15 to any service."
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"planOne": {
+				"name": "A plan with a longer name",
+				"price": "$1,250",
+				"period": "per month, billed every month",
+				"actionLabel": "Choose this plan",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/plan-one"
+				}
+			},
+			"planTwo": {
+				"name": "Plan two",
+				"price": "$40",
+				"period": "per month",
+				"actionLabel": "Choose this plan",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/plan-two"
+				}
+			},
+			"planThree": {
+				"name": "Plan three",
+				"price": "By quote",
+				"period": "after a first call",
+				"actionLabel": "Choose this plan",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/plan-three"
+				}
+			},
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"detail": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "Second feature",
+					"detail": "A short line on what this feature covers",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": ""
+				},
+				{
+					"id": "item-3",
+					"feature": "Third feature",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": ""
+				},
+				{
+					"id": "item-4",
+					"feature": "Fourth feature",
+					"detail": "",
+					"one": "text",
+					"oneNote": "Up to 5",
+					"two": "text",
+					"twoNote": "Up to 50",
+					"three": "text",
+					"threeNote": "No limit"
+				},
+				{
+					"id": "item-5",
+					"feature": "Fifth feature",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "A note that runs a little longer than the others",
+					"three": "included",
+					"threeNote": ""
+				},
+				{
+					"id": "item-6",
+					"feature": "Sixth feature",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": ""
+				},
+				{
+					"id": "item-7",
+					"feature": "Seventh feature",
+					"detail": "",
+					"one": "included",
+					"oneNote": "A note beside a check",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": ""
+				},
+				{
+					"id": "item-8",
+					"feature": "Eighth feature",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "On request"
+				}
+			]
+		}
+	},
+	"two-plans": {
+		"props": {
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			}
+		}
+	},
+	"one-item": {
+		"props": {
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "First feature",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": ""
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"features": [],
+			"note": ""
+		}
+	},
+	"four-plans": {
+		"props": {
+			"planOne": {
+				"name": "Plan one",
+				"price": "$10",
+				"period": "per month",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "Plan two",
+				"price": "$20",
+				"period": "per month",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "Plan three",
+				"price": "$40",
+				"period": "per month",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planFour": {
+				"name": "Plan four",
+				"price": "$80",
+				"period": "per month",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"features": [
+				{
+					"id": "f1",
+					"feature": "First feature",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "f2",
+					"feature": "Second feature",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "f3",
+					"feature": "Third feature",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "A short note",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "f4",
+					"feature": "Fourth feature",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "excluded",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "A short note"
+				}
+			]
+		},
+		"variants": {
+			"highlight": "four"
+		}
+	}
+}

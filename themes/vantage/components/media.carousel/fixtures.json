@@ -1,0 +1,238 @@
+{
+	"kestrel-jobs": {
+		"props": {
+			"eyebrow": "Recent jobs",
+			"heading": "Rooms we have set up this year",
+			"lead": "Sound, light and staging for halls, marquees and warehouses, delivered and run by our own crew.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:kestrel-horizon",
+						"alt": ""
+					},
+					"caption": "A warehouse launch: low stage, lighting rig and PA for 300",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:kestrel-hall",
+						"alt": ""
+					},
+					"caption": "A village hall wedding reception with festoon lights",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:kestrel-staging",
+						"alt": ""
+					},
+					"caption": "Truss going up beside a marquee for a summer fête",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:kestrel-faders",
+						"alt": ""
+					},
+					"caption": "Front-of-house desk for a charity concert",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A caption for the second slide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/second"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A caption for the fourth slide",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A caption for the fifth slide",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A caption for the sixth slide",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A caption for the seventh slide",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A caption for the eighth slide",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A caption for the first slide",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"slides": []
+		}
+	},
+	"saturday-one-inverse": {
+		"props": {
+			"heading": "A term at the Saturday School",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:saturday-horizon",
+						"alt": ""
+					},
+					"caption": "Saturday morning: pottery and painting for all ages around one long table",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:saturday-painting",
+						"alt": ""
+					},
+					"caption": "Evening watercolor for adults, Thursdays through the spring term",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:saturday-garden",
+						"alt": ""
+					},
+					"caption": "The school garden, where the summer drawing class meets",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "one-column",
+			"tone": "inverse"
+		}
+	}
+}

@@ -1,0 +1,792 @@
+{
+	"componentId": "contact.form",
+	"contractVersion": 1,
+	"name": "Contact form",
+	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"category": "conversion",
+	"tags": [
+		"contact",
+		"form",
+		"inquiry",
+		"inquiry",
+		"message",
+		"email",
+		"get in touch",
+		"formspree",
+		"netlify",
+		"web3forms"
+	],
+	"icon": "mail",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text",
+			"maxLength": 100
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Send us a message",
+			"group": "Text",
+			"maxLength": 180
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Tell us what the job is, how many copies and when you need it. We reply with a price within three working days.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 520,
+			"description": "A sentence on what to include in a message and how soon you reply."
+		},
+		"directHeading": {
+			"type": "string",
+			"label": "Direct contact heading",
+			"default": "",
+			"group": "Text",
+			"maxLength": 80,
+			"description": "A few words over the direct ways to reach you, such as “Write to us”."
+		},
+		"direct": {
+			"type": "list",
+			"label": "Direct contact",
+			"itemLabel": "Way to reach you",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Text shown",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 4,
+			"titleField": "label",
+			"group": "Text",
+			"description": "An email address or phone number beside the form. While the form is not connected to a form service these are its answer, shown large before the fields; once it is, a quiet line under the introduction."
+		},
+		"fields": {
+			"type": "list",
+			"label": "Fields",
+			"itemLabel": "Field",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Field",
+					"sampleDefault": true
+				},
+				"name": {
+					"type": "string",
+					"label": "Field name",
+					"default": "",
+					"description": "The name this answer is sent under. Changing the label keeps it; clear it to make a new one from the label."
+				},
+				"type": {
+					"type": "enum",
+					"label": "Type",
+					"default": "text",
+					"options": [
+						{
+							"value": "text",
+							"label": "Short text"
+						},
+						{
+							"value": "email",
+							"label": "Email address"
+						},
+						{
+							"value": "tel",
+							"label": "Telephone"
+						},
+						{
+							"value": "url",
+							"label": "Web address"
+						},
+						{
+							"value": "number",
+							"label": "Number"
+						},
+						{
+							"value": "textarea",
+							"label": "Long text"
+						},
+						{
+							"value": "date",
+							"label": "Date"
+						},
+						{
+							"value": "time",
+							"label": "Time"
+						},
+						{
+							"value": "choice",
+							"label": "Single choice"
+						},
+						{
+							"value": "checkboxes",
+							"label": "Multiple choice"
+						},
+						{
+							"value": "select",
+							"label": "Dropdown"
+						},
+						{
+							"value": "checkbox",
+							"label": "Checkbox"
+						},
+						{
+							"value": "file",
+							"label": "File upload"
+						},
+						{
+							"value": "hidden",
+							"label": "Hidden value"
+						}
+					]
+				},
+				"options": {
+					"type": "choices",
+					"label": "Choices",
+					"default": [],
+					"description": "The answers a visitor picks from. Each is sent as the label it was first given, so renaming it keeps its answers together."
+				},
+				"choiceImage": {
+					"type": "image",
+					"label": "Picture for choices",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "A wide picture for a single or multiple choice question. With two to four choices, each takes an equal slice of the picture, in order."
+				},
+				"required": {
+					"type": "boolean",
+					"label": "Required",
+					"default": false
+				},
+				"placeholder": {
+					"type": "string",
+					"label": "Placeholder",
+					"default": ""
+				},
+				"minDate": {
+					"type": "string",
+					"label": "Earliest date",
+					"default": "",
+					"description": "The first date a visitor can choose, written like 2026-03-14, or today for the day they fill in the form. Today needs JavaScript in the visitor’s browser. Empty: no earliest date."
+				},
+				"maxDate": {
+					"type": "string",
+					"label": "Latest date",
+					"default": "",
+					"format": "date",
+					"description": "The last date a visitor can choose. Empty: no latest date."
+				},
+				"minNumber": {
+					"type": "string",
+					"label": "Minimum",
+					"default": "",
+					"description": "The smallest number a visitor can enter, such as 1 or 0.5. Empty: no minimum."
+				},
+				"maxNumber": {
+					"type": "string",
+					"label": "Maximum",
+					"default": "",
+					"description": "The largest number a visitor can enter, such as 12. Empty: no maximum."
+				},
+				"accept": {
+					"type": "string",
+					"label": "Accepted files",
+					"default": "",
+					"description": "The kinds of file the chooser offers, such as .pdf, .docx or image/*. Empty: any file. Files need a form service that takes them, such as Netlify Forms, or a Formspree, Basin, Getform or Web3Forms plan with uploads."
+				},
+				"groupHeading": {
+					"type": "string",
+					"label": "Start a group",
+					"default": "",
+					"description": "A heading above this question, such as Delivery address. Leave it blank to continue the current group."
+				},
+				"hint": {
+					"type": "string",
+					"label": "Hint",
+					"default": "",
+					"description": "Shown under the field and read with it, such as “Weekdays only” or “We’ll text to confirm”. For a file, what it takes, such as “PDF or Word, up to 5 MB”: the form service sets the real limit."
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "",
+					"description": "Sent with every message and never shown. Leave it empty to send the path of the page the form was sent from, such as /properties/oak-house/."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "item-4",
+					"label": "Message",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"max": 12,
+			"titleField": "label"
+		},
+		"fieldStyle": {
+			"type": "enum",
+			"label": "Field edges",
+			"default": "boxed",
+			"options": [
+				{
+					"value": "boxed",
+					"label": "Box"
+				},
+				{
+					"value": "underline",
+					"label": "Underline"
+				}
+			],
+			"group": "Display"
+		},
+		"underlineDirect": {
+			"type": "boolean",
+			"label": "Underline direct contact links on hover",
+			"default": false,
+			"group": "Display"
+		},
+		"supportingIntro": {
+			"type": "boolean",
+			"label": "Show contact details after the fields on phones",
+			"description": "Give the introduction a smaller heading for supporting details such as a venue. In the side-by-side layouts it stays beside the form on wide screens.",
+			"default": false,
+			"group": "Display"
+		},
+		"compactIntro": {
+			"type": "boolean",
+			"label": "Keep the introduction short",
+			"description": "Group two contact links closely and put preparation notes after the fields on phones. The notes stay beside the fields on wide screens.",
+			"default": false,
+			"group": "Display"
+		},
+		"pairFields": {
+			"type": "boolean",
+			"label": "Pair short fields when they fit",
+			"default": true,
+			"group": "Display"
+		},
+		"messageRows": {
+			"type": "number",
+			"label": "Lines in long answers",
+			"group": "Display",
+			"default": 5,
+			"min": 2,
+			"max": 12,
+			"step": 1
+		},
+		"buttonAlign": {
+			"type": "enum",
+			"label": "Button position",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Automatic"
+				},
+				{
+					"value": "start",
+					"label": "Start"
+				},
+				{
+					"value": "center",
+					"label": "Center"
+				},
+				{
+					"value": "end",
+					"label": "End"
+				},
+				{
+					"value": "fill",
+					"label": "Full width"
+				}
+			],
+			"group": "Display"
+		},
+		"provider": {
+			"type": "enum",
+			"label": "Form service",
+			"default": "endpoint",
+			"options": [
+				{
+					"value": "endpoint",
+					"label": "Form endpoint (Formspree, Basin, Getform…)"
+				},
+				{
+					"value": "web3forms",
+					"label": "Web3Forms"
+				},
+				{
+					"value": "netlify",
+					"label": "Netlify Forms (Netlify hosting only)"
+				}
+			],
+			"group": "Sending"
+		},
+		"endpoint": {
+			"type": "string",
+			"label": "Form endpoint URL",
+			"default": "",
+			"description": "The HTTPS address your form service gives you, such as https://formspree.io/f/abc123, or one of the site’s own API endpoints, such as /api/contact, on a Node.js server.",
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "endpoint"
+					}
+				}
+			]
+		},
+		"accessKey": {
+			"type": "string",
+			"label": "Web3Forms access key",
+			"default": "",
+			"description": "Only used with Web3Forms.",
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "web3forms"
+					}
+				}
+			]
+		},
+		"formName": {
+			"type": "string",
+			"label": "Form name",
+			"default": "contact",
+			"description": "Names the form: the site’s analytics count its submissions by it, and Netlify Forms lists its messages under it. Give each form on the site its own.",
+			"group": "Sending"
+		},
+		"turnstileSiteKey": {
+			"type": "string",
+			"label": "Cloudflare Turnstile site key",
+			"maxLength": 32,
+			"default": "",
+			"description": "The public site key of a Cloudflare Turnstile widget, for a form that sends to a form service’s HTTPS endpoint or Web3Forms. Its secret key goes in the form service’s settings, never here. Empty: no check.",
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "provider",
+						"equals": "netlify"
+					}
+				}
+			]
+		},
+		"submitLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
+			"group": "Messages",
+			"maxLength": 96
+		},
+		"successMessage": {
+			"type": "string",
+			"label": "Sent message",
+			"default": "",
+			"multiline": true,
+			"description": "Empty: the sent message of the site’s visitor text, in the page’s language.",
+			"group": "Messages"
+		},
+		"errorMessage": {
+			"type": "string",
+			"label": "Error message",
+			"default": "",
+			"multiline": true,
+			"description": "Empty: the not-sent message of the site’s visitor text, in the page’s language.",
+			"group": "Messages"
+		},
+		"privacyNotice": {
+			"type": "richtext",
+			"label": "Privacy notice",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
+			"group": "Messages"
+		},
+		"redirect": {
+			"type": "link",
+			"label": "After sending, go to",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "A page of the site or a web address visitors go to once their message is sent, such as a thank-you page. It opens in the same tab. None: they stay and read the sent message.",
+			"group": "Messages"
+		},
+		"enquiryField": {
+			"type": "string",
+			"default": "",
+			"label": "Inquiry field name",
+			"description": "Submission name of a short text field to fill from an incoming inquiry link. Leave empty to start blank.",
+			"group": "Messages"
+		},
+		"sessionLabel": {
+			"type": "string",
+			"default": "",
+			"label": "Session reminder",
+			"description": "Text before the date from a session link, shown above the inquiry field. Leave empty to omit."
+		},
+		"sessionLinkLabel": {
+			"type": "string",
+			"label": "Current listing label",
+			"default": "",
+			"maxLength": 96
+		},
+		"sessionLink": {
+			"type": "link",
+			"label": "Current listing",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"detail": {
+			"type": "image",
+			"label": "Picture with the inquiry",
+			"default": { "assetId": null, "alt": "" },
+			"group": "Media",
+			"description": "A whole photograph under the notes on wide screens and after the form on phones. Leave it empty for a text brief."
+		},
+		"brief": {
+			"type": "list",
+			"label": "Inquiry notes",
+			"itemLabel": "Note",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Subject",
+					"default": ""
+				},
+				"detail": {
+					"type": "string",
+					"label": "Detail",
+					"default": ""
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Supporting link text",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 6,
+			"titleField": "label",
+			"group": "Text",
+			"description": "Short, practical notes beside the fields, such as what to include or where to meet."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Form section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--form-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths of the available width the introduction takes beside the form.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide form"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide introduction"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Form fields"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"direct": {
+			"nodeId": "direct",
+			"label": "Direct contact",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"form": {
+			"nodeId": "form",
+			"label": "Form",
+			"styleControls": [
+				"columnGap"
+			]
+		},
+		"pictureGroup": {
+			"nodeId": "pictureGroup",
+			"label": "Picture choices",
+			"styleControls": [
+				"marginInline"
+			]
+		},
+		"panorama": {
+			"nodeId": "panorama",
+			"label": "Choice picture",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"fieldRow": {
+			"nodeId": "fieldRow",
+			"label": "Field row",
+			"styleControls": [
+				"marginBlockEnd"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Field labels",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"field": {
+			"nodeId": "field",
+			"label": "Fields",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"submit": {
+			"nodeId": "submit",
+			"label": "Send button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"privacy": {
+			"nodeId": "privacy",
+			"label": "Privacy notice",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and form",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"body"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Text beside form"
+				},
+				"form-first": {
+					"label": "Form beside text"
+				},
+				"stacked": {
+					"label": "Stacked"
+				},
+				"centered": {
+					"label": "Centered introduction"
+				},
+				"wide": {
+					"label": "Wide stack"
+				}
+			}
+		}
+	}
+}

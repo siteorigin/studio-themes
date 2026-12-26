@@ -1,0 +1,484 @@
+{
+	"componentId": "contact.visit",
+	"contractVersion": 1,
+	"name": "Visit and opening hours",
+	"description": "An address with directions, an optional picture, opening hours, a notice and an action.",
+	"category": "conversion",
+	"tags": [
+		"opening",
+		"hours",
+		"schedule",
+		"store",
+		"showroom",
+		"directions",
+		"address",
+		"access",
+		"visit",
+		"location",
+		"contact",
+		"appointment"
+	],
+	"icon": "map-pin",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Introduction",
+			"maxLength": 80
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Visit the workshop",
+			"sampleDefault": true,
+			"group": "Introduction"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Introduction"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"group": "Introduction",
+			"multiline": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Picture",
+			"description": "The front of the building or the way in, so a visitor knows it when they arrive."
+		},
+		"address": {
+			"type": "string",
+			"label": "Street address",
+			"default": "4 Mill Lane\nRiverside",
+			"sampleDefault": true,
+			"group": "Location",
+			"multiline": true,
+			"description": "Use a new line for the town or ZIP code. Visitors can copy the address without opening a map."
+		},
+		"directionsLabel": {
+			"type": "string",
+			"label": "Directions label",
+			"default": "",
+			"group": "Location",
+			"maxLength": 96,
+			"description": "For example, “Get directions”. Set a link as well to show this beside the address."
+		},
+		"directionsLink": {
+			"type": "link",
+			"label": "Directions link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Location"
+		},
+		"access": {
+			"type": "string",
+			"label": "Arrival and access",
+			"default": "",
+			"group": "Location",
+			"multiline": true,
+			"description": "Describe the entrance, public transport, parking or accessible route."
+		},
+		"hoursHeading": {
+			"type": "string",
+			"label": "Hours heading",
+			"default": "Opening hours",
+			"group": "Hours"
+		},
+		"hours": {
+			"type": "list",
+			"label": "Hours",
+			"itemLabel": "Opening time",
+			"fields": {
+				"day": {
+					"type": "string",
+					"label": "Day or date",
+					"default": "Day",
+					"sampleDefault": true,
+					"maxLength": 100
+				},
+				"time": {
+					"type": "string",
+					"label": "Opening times",
+					"default": "Hours",
+					"sampleDefault": true,
+					"maxLength": 120
+				},
+				"note": {
+					"type": "string",
+					"label": "Note",
+					"default": "",
+					"multiline": true,
+					"description": "An extra line for a break, a last admission time or a change on this date."
+				}
+			},
+			"default": [
+				{
+					"id": "hours-1",
+					"day": "Monday to Friday",
+					"time": "8 am to 5 pm",
+					"note": ""
+				},
+				{
+					"id": "hours-2",
+					"day": "Saturday and Sunday",
+					"time": "Closed",
+					"note": ""
+				}
+			],
+			"max": 14,
+			"titleField": "day",
+			"sampleDefault": true,
+			"group": "Hours",
+			"description": "Group days that share the same hours. Add a second row for a split shift, or write “Closed” for a day off."
+		},
+		"notice": {
+			"type": "string",
+			"label": "Special opening note",
+			"default": "",
+			"group": "Hours",
+			"multiline": true,
+			"description": "Use for holiday closures or a temporary change in hours. Include the date."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Booking",
+			"maxLength": 100,
+			"description": "For example, “Arrange a visit”. Set a link as well to show the button."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Booking"
+		},
+		"density": {
+			"type": "enum",
+			"label": "Row spacing",
+			"default": "regular",
+			"options": [
+				{
+					"value": "regular",
+					"label": "Comfortable"
+				},
+				{
+					"value": "compact",
+					"label": "Close"
+				}
+			],
+			"group": "Display",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stack"
+					},
+					"value": "compact"
+				}
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Location first"
+				},
+				"hours-first": {
+					"label": "Hours first on wide screens"
+				},
+				"stack": {
+					"label": "One column"
+				}
+			}
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"locationShare": {
+					"css": "--visit-split",
+					"kind": "number",
+					"label": "Location width",
+					"description": "Share of the row for the address and map, in twelfths. The hours take the remaining space.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide hours"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide location"
+						},
+						{
+							"value": 8,
+							"label": "Widest location"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Lead",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"place": {
+			"nodeId": "place",
+			"label": "Location",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"address": {
+			"nodeId": "address",
+			"label": "Street address",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"directions": {
+			"nodeId": "directions",
+			"label": "Directions link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"access": {
+			"nodeId": "access",
+			"label": "Arrival and access",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"schedule": {
+			"nodeId": "schedule",
+			"label": "Opening hours",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"hoursHeading": {
+			"nodeId": "hoursHeading",
+			"label": "Hours heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Day and time",
+			"styleControls": [
+				"paddingBlock",
+				"gap"
+			]
+		},
+		"day": {
+			"nodeId": "day",
+			"label": "Day or date",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"time": {
+			"nodeId": "time",
+			"label": "Hours",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note under a time",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Special opening note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Booking button",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"image",
+		"address",
+		"directionsLabel",
+		"access",
+		"hoursHeading",
+		"hours.day",
+		"hours.time",
+		"hours.note",
+		"notice",
+		"actionLabel"
+	],
+	"slots": {
+		"location": {
+			"label": "Map or entrance",
+			"description": "Show the entrance or add a compact map. The address, hours and links work independently.",
+			"primitives": [
+				"image"
+			],
+			"componentIds": [
+				"block.map"
+			],
+			"max": 1
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Location and hours",
+			"part": "container",
+			"variable": "locationShare",
+			"between": [
+				"place",
+				"schedule"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"clippedPictures": [
+		"picture"
+	]
+}

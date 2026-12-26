@@ -1,0 +1,42 @@
+{
+	"morrow-bikes": {
+		"props": {
+			"headingLevel": "h2",
+			"imageShape": "landscape",
+			"imageFit": "contain"
+		}
+	},
+	"card-in-full": {
+		"props": {
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "A quick add label"
+		}
+	},
+	"featured-in-full": {
+		"props": {
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "A quick add label",
+			"headingLevel": "h2"
+		},
+		"variants": {
+			"layout": "featured"
+		}
+	},
+	"no-badge": {
+		"props": {
+			"showBadge": false
+		}
+	},
+	"own-messages": {
+		"props": {
+			"loadingMessage": "A loading message of your own",
+			"emptyMessage": "A message for when nothing is found",
+			"errorMessage": "A message for when the store cannot be reached",
+			"retryLabel": "Try once more"
+		}
+	}
+}

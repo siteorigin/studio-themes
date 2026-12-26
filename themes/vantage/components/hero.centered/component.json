@@ -1,0 +1,337 @@
+{
+	"componentId": "hero.centered",
+	"contractVersion": 1,
+	"name": "Centered hero",
+	"description": "A centered or start-aligned headline above a sentence, actions and an optional wide photograph.",
+	"category": "hero",
+	"tags": [
+		"banner",
+		"headline",
+		"hero",
+		"image",
+		"intro",
+		"landing",
+		"top"
+	],
+	"icon": "text-align-center",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Printers and bookbinders",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 100
+		},
+		"heading": {
+			"type": "string",
+			"label": "Headline",
+			"default": "Twenty-five copies,",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 120,
+			"description": "The statement, set in display type. Keep it short: the turn under it makes the point."
+		},
+		"turn": {
+			"type": "string",
+			"label": "Headline turn",
+			"default": "or a thousand.",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 80,
+			"description": "The headline's second part, set bold on a line of its own: what the statement comes to."
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"headingEntrance": {
+			"type": "enum",
+			"label": "Heading entrance",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "words",
+					"label": "Words"
+				}
+			],
+			"description": "Words brings the heading's words in one after another the first time the hero scrolls into view. Without scripts, in print and for visitors who ask for less motion, the heading simply shows.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Paperbacks, hardbacks and hand-sewn editions, printed from your file and checked by a person before a sheet is run.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 520,
+			"description": "Say in a sentence or two who it is for and what happens next."
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions",
+			"maxLength": 64
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Secondary button label",
+			"default": "",
+			"group": "Actions",
+			"maxLength": 64
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Secondary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "Every job is priced before anything is printed. Open weekdays 8 to 5.",
+			"description": "A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.",
+			"group": "Actions",
+			"sampleDefault": true,
+			"maxLength": 240
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "A wide photograph of the place or the work, across the window under the words."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"turn",
+		"lead",
+		"primaryLabel",
+		"secondaryLabel",
+		"note",
+		"image"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"backgroundImage",
+				"parallax",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"align"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Copy",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth",
+				"textAlign"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Actions",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
+			"label": "Secondary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"turn": {
+			"nodeId": "turn",
+			"label": "Headline turn",
+			"styleControls": [
+				"fontWeight",
+				"color"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Image container",
+			"styleControls": [
+				"aspectRatio",
+				"minHeight"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"parallax"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Centered"
+				},
+				"start": {
+					"label": "Start-aligned"
+				}
+			}
+		}
+	}
+}

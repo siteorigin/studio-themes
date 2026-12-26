@@ -1,0 +1,802 @@
+{
+	"directory": {
+		"props": {
+			"heading": "What we make, and how.",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"title": "Book printing",
+					"note": "From 25 copies",
+					"description": "Paperbacks and hardbacks printed from your file, checked by a person before a sheet is run.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/printing"
+					},
+					"image": {
+						"assetId": "@media:foldwell-spine",
+						"alt": "Kettle stitches on a book block"
+					}
+				},
+				{
+					"id": "b",
+					"title": "Hand binding",
+					"note": "Cloth, leather, Coptic",
+					"fact": "1 copy",
+					"description": "Single copies and small editions sewn and cased by hand: theses, journals, gifts, repairs.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/binding"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "c",
+					"title": "Letterpress stationery",
+					"note": "Cards and invitations",
+					"fact": "A6",
+					"description": "Business cards, wedding stationery and notecards printed on our platen press.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/letterpress"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "d",
+					"title": "Large format",
+					"note": "Posters to A0",
+					"fact": "A0",
+					"description": "Posters, plans and exhibition prints, on paper or canvas, ready the next working day.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/large"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Second card",
+					"description": "A sentence or two about the second card.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Third card",
+					"description": "A sentence or two about the third card.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Fourth card",
+					"description": "A sentence or two about the fourth card.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Fifth card",
+					"description": "A sentence or two about the fifth card.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Sixth card",
+					"description": "A sentence or two about the sixth card.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-7",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Seventh card",
+					"description": "A sentence or two about the first card.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-8",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Eighth card",
+					"description": "A sentence or two about the second card.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "First card",
+					"description": "A sentence or two about the first card.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"columns": {
+		"props": {
+			"visual": "pictures",
+			"imageShape": "wide",
+			"linkStyle": "secondary"
+		},
+		"variants": {
+			"layout": "four-columns"
+		}
+	},
+	"ledger": {
+		"props": {
+			"visual": "marks"
+		},
+		"variants": {
+			"layout": "ledger"
+		}
+	},
+	"type-only": {
+		"props": {
+			"visual": "none"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"icons": {
+		"props": {
+			"visual": "icons"
+		},
+		"variants": {
+			"layout": "sticky-split"
+		}
+	},
+	"cards": {
+		"props": {
+			"heading": "What we make",
+			"items": [
+				{
+					"id": "a",
+					"title": "Book printing",
+					"note": "From 25 copies",
+					"description": "Paperbacks and hardbacks printed from your file, checked by a person before a sheet is run.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/printing"
+					},
+					"image": {
+						"assetId": "@media:foldwell-spine",
+						"alt": "Kettle stitches on a book block"
+					}
+				},
+				{
+					"id": "b",
+					"title": "Hand binding",
+					"note": "Cloth, leather, Coptic",
+					"fact": "1 copy",
+					"description": "Single copies and small editions sewn and cased by hand: theses, journals, gifts, repairs.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/binding"
+					},
+					"image": {
+						"assetId": "@media:foldwell-sewing",
+						"alt": "Hands sewing sections onto tapes"
+					}
+				},
+				{
+					"id": "c",
+					"title": "Letterpress stationery",
+					"note": "Cards and invitations",
+					"fact": "A6",
+					"description": "Business cards, wedding stationery and notecards printed on our platen press.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/letterpress"
+					},
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": "A platen press beside printed cards"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "three-columns"
+		}
+	},
+	"directory-inverse": {
+		"props": {
+			"heading": "What we hire",
+			"items": [
+				{
+					"id": "a",
+					"title": "Staging",
+					"note": "Decks to 12 m",
+					"description": "Paperbacks and hardbacks printed from your file, checked by a person before a sheet is run.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/printing"
+					},
+					"image": {
+						"assetId": "@media:kestrel-faders",
+						"alt": "Faders"
+					}
+				},
+				{
+					"id": "b",
+					"title": "Sound",
+					"note": "PA and engineer",
+					"fact": "2 kW",
+					"description": "Single copies and small editions sewn and cased by hand: theses, journals, gifts, repairs.",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/binding"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"by-tutor": {
+		"props": {
+			"heading": "Upcoming courses",
+			"singleHeading": "Upcoming course",
+			"lead": "",
+			"relatedSlug": "nora-bell",
+			"items": [
+				{
+					"id": "nora-bell",
+					"title": "Watercolor landscapes",
+					"description": "Work from a photograph to paint a view in layers.",
+					"related": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Tutor",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/tutors/nora-bell/"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "eve-ford",
+					"title": "Hand-building",
+					"description": "Make a bowl without a wheel.",
+					"related": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Tutor",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/tutors/eve-ford/"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "schedule"
+		}
+	},
+	"sparse": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"visual": "pictures",
+			"items": [
+				{
+					"id": "alone",
+					"title": "Cards on handmade paper",
+					"description": ""
+				},
+				{
+					"id": "body",
+					"description": "Bring the paper and a sample of the finish you have in mind.",
+					"title": ""
+				},
+				{
+					"id": "note",
+					"title": "Restoration and conservation of eighteenth-century family albums",
+					"note": "By appointment",
+					"description": ""
+				},
+				{
+					"id": "full",
+					"title": "Throwing bowls",
+					"note": "No experience needed",
+					"fact": "16 Jan 2027, 10 am",
+					"description": "Make a small bowl. Clay and firing are included.",
+					"duration": "3 hours",
+					"fee": "$85"
+				}
+			]
+		}
+	},
+	"routes": {
+		"props": {
+			"heading": "Choose the work",
+			"lead": "",
+			"visual": "none",
+			"items": [
+				{
+					"id": "talk",
+					"kicker": "Meetings",
+					"title": "Interpreting",
+					"description": "Questions and answers in both languages."
+				},
+				{
+					"id": "text",
+					"kicker": "Documents",
+					"title": "Translation",
+					"description": "Editable text for your layout."
+				},
+				{
+					"id": "pair",
+					"title": "English and French",
+					"note": "Both directions",
+					"description": "Meetings and documents."
+				}
+			]
+		}
+	},
+	"pair-alone": {
+		"props": {
+			"heading": "A → B",
+			"lead": "",
+			"visual": "none",
+			"routeView": "starts",
+			"items": [
+				{
+					"id": "pair",
+					"title": "English and British Sign Language",
+					"note": "Both directions",
+					"description": "Interpreting for meetings and video calls."
+				}
+			]
+		}
+	},
+	"new-pair-first": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"visual": "none",
+			"routeView": "index",
+			"items": [
+				{
+					"id": "pair",
+					"kicker": "",
+					"title": "English and British Sign Language",
+					"note": "Both directions",
+					"description": "Interpreting for meetings.",
+					"scope": "Meetings",
+					"service": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pair"
+					}
+				},
+				{
+					"id": "written",
+					"title": "Italian to English",
+					"note": "Into English only",
+					"linkLabel": "Italian → English",
+					"scope": "Letters and reports",
+					"service": {
+						"type": "url",
+						"target": "https://example.com/document"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/italian"
+					}
+				},
+				{
+					"id": "meeting",
+					"kicker": "Meetings",
+					"title": "Interpreting",
+					"note": "In person or by video",
+					"description": "Allow time for both voices.",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					}
+				},
+				{
+					"id": "document",
+					"kicker": "Documents",
+					"title": "Translation",
+					"note": "Written work",
+					"description": "Send a word count.",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/document"
+					}
+				}
+			],
+			"serviceActions": [
+				{
+					"id": "request",
+					"service": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					},
+					"instructions": "Include the date and both languages.",
+					"label": "Request an interpreter",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/request"
+					}
+				},
+				{
+					"id": "quote",
+					"service": {
+						"type": "url",
+						"target": "https://example.com/document"
+					},
+					"instructions": "Include the word count and deadline.",
+					"label": "Get a translation quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rates"
+					}
+				}
+			]
+		}
+	},
+	"icon-shortcuts": {
+		"variants": {
+			"layout": "four-columns"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"visual": "icons",
+			"items": [
+				{
+					"id": "0",
+					"title": "Workshop",
+					"icon": "wrench",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"description": "",
+					"note": "",
+					"fact": "",
+					"linkLabel": "",
+					"kicker": ""
+				},
+				{
+					"id": "1",
+					"title": "Bikes",
+					"icon": "bike",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"description": "",
+					"note": "",
+					"fact": "",
+					"linkLabel": "",
+					"kicker": ""
+				},
+				{
+					"id": "2",
+					"title": "Saturday rides",
+					"icon": "route",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"description": "",
+					"note": "",
+					"fact": "",
+					"linkLabel": "",
+					"kicker": ""
+				},
+				{
+					"id": "3",
+					"title": "Opening hours",
+					"icon": "clock",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"description": "",
+					"note": "",
+					"fact": "",
+					"linkLabel": "",
+					"kicker": ""
+				}
+			]
+		}
+	},
+	"shortcuts": {
+		"variants": {
+			"layout": "three-columns"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"visual": "none",
+			"items": [
+				{
+					"id": "0",
+					"title": "Workshop",
+					"note": "",
+					"kicker": "",
+					"fact": "",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					}
+				},
+				{
+					"id": "1",
+					"title": "Bikes",
+					"note": "",
+					"kicker": "",
+					"fact": "",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "2",
+					"title": "Saturday rides",
+					"note": "",
+					"kicker": "",
+					"fact": "",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				}
+			]
+		}
+	},
+	"long-shortcuts": {
+		"variants": {
+			"layout": "three-columns"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"visual": "none",
+			"items": [
+				{
+					"id": "0",
+					"title": "Workshop repairs and servicing",
+					"note": "",
+					"kicker": "",
+					"fact": "",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					}
+				},
+				{
+					"id": "1",
+					"title": "Bikes for commuting and touring",
+					"note": "",
+					"kicker": "",
+					"fact": "",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "2",
+					"title": "Saturday rides and route changes",
+					"note": "",
+					"kicker": "",
+					"fact": "",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				}
+			]
+		}
+	},
+	"schedule": {
+		"variants": {
+			"layout": "schedule"
+		},
+		"props": {
+			"heading": "Courses",
+			"lead": "",
+			"eyebrow": "",
+			"visual": "pictures",
+			"timePrefix": "from",
+			"referenceLabel": "with",
+			"moreLabel": "All courses",
+			"moreLink": {
+				"type": "url",
+				"target": "https://example.com/courses/"
+			},
+			"items": [
+				{
+					"id": "wheel",
+					"title": "Wheel-throwing for beginners",
+					"description": "Throw a small bowl on the wheel. Clay, tools, glaze and firing are included.",
+					"note": "No experience needed",
+					"fact": "January 16, 2027 at 10:00 AM",
+					"duration": "3 hours",
+					"fee": "$85",
+					"image": {
+						"assetId": "@media:saturday-bowl",
+						"alt": "A glazed bowl"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wheel/"
+					}
+				},
+				{
+					"id": "painting",
+					"title": "Watercolor landscapes",
+					"fact": "February 6, 2027",
+					"duration": "2 hours",
+					"fee": "$45",
+					"linkLabel": "",
+					"description": "Paint a view across the fields in three washes."
+				}
+			]
+		}
+	}
+}

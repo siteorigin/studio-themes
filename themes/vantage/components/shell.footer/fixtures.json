@@ -1,0 +1,525 @@
+{
+	"foldwell": {
+		"props": {
+			"siteName": "Foldwell Press",
+			"tagline": "Prepare a print file",
+			"taglineLink": { "type": "url", "target": "https://example.com/file-preparation" },
+			"linksHeading": "What we make",
+			"links2Heading": "The workshop",
+			"links": [
+				{
+					"id": "a",
+					"label": "Book printing",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book-printing"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Hand binding",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hand-binding"
+					}
+				},
+				{
+					"id": "c",
+					"label": "Letterpress",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/letterpress"
+					}
+				},
+				{
+					"id": "d",
+					"label": "Large format",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/large-format"
+					}
+				},
+				{
+					"id": "e",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "2"
+				},
+				{
+					"id": "f",
+					"label": "Guides",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guides"
+					},
+					"column": "2"
+				},
+				{
+					"id": "g",
+					"label": "News",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/news"
+					},
+					"column": "2"
+				}
+			],
+			"contactHeading": "Visit",
+			"contact": [
+				{
+					"id": "c1",
+					"label": "4 Mill Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "hello@foldwell.example",
+					"link": {
+						"type": "email",
+						"target": "hello@foldwell.example"
+					}
+				}
+			],
+			"copyright": "\u00a9 {year} Foldwell Press",
+			"legal": [
+				{
+					"id": "l1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			]
+		}
+	},
+	"full": {
+		"props": {
+			"linksHeading": "Pages",
+			"links2Heading": "More pages",
+			"links3Heading": "Help",
+			"links4Heading": "Policies",
+			"links": [
+				{
+					"id": "l1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "News",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/news"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "Questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/questions"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l8",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "Street address, Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Site name on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.instagram.com/"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Site name on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://www.facebook.com/"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "linkedin",
+					"label": "Site name on LinkedIn",
+					"link": {
+						"type": "url",
+						"target": "https://www.linkedin.com/"
+					}
+				}
+			]
+		}
+	},
+	"light": {
+		"variants": {
+			"tone": "light"
+		},
+		"props": {
+			"links": [
+				{
+					"id": "l1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "l3",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				}
+			]
+		}
+	},
+	"one-row": {
+		"variants": {
+			"layout": "minimal"
+		},
+		"props": {
+			"linksHeading": "Pages",
+			"links2Heading": "More pages",
+			"links": [
+				{
+					"id": "l1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l3",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"column": "2"
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			]
+		}
+	},
+	"current-page": {
+		"props": {
+			"links": [
+				{
+					"id": "l1",
+					"label": "This page",
+					"link": {
+						"type": "page",
+						"target": "pg_capture6"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "Another page",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/another"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"siteName": "A much longer site name that runs over two lines on a phone",
+			"tagline": "A longer passage that runs to three or four sentences, to show how the footer holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"linksHeading": "A longer column heading that wraps",
+			"contactHeading": "A longer heading for the contact details",
+			"links": [
+				{
+					"id": "l1",
+					"label": "A longer link label that runs past the width of a narrow column",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/one"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "Another long link label, to show how two of them stack",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/two"
+					}
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "a-much-longer-address@an-example-domain.example.com",
+					"link": {
+						"type": "email",
+						"target": "a-much-longer-address@an-example-domain.example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "Building name, a longer street address, District, Town, ZIP code",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"copyright": "\u00a9 {year} A much longer site name that runs over two lines on a phone. All rights reserved.",
+			"legal": [
+				{
+					"id": "p1",
+					"label": "A longer policy link label",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy"
+					}
+				}
+			]
+		}
+	},
+	"one-of-each": {
+		"props": {
+			"links": [
+				{
+					"id": "l1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Site name on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.instagram.com/"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"tagline": "",
+			"linksHeading": "",
+			"contactHeading": "",
+			"links": [],
+			"contact": [],
+			"legal": [],
+			"social": []
+		}
+	},
+	"regular-links": {
+		"props": {
+			"siteName": "Common Tongue",
+			"emphasizeCurrent": false,
+			"linksHeading": "Languages and rates",
+			"links": [
+				{ "id": "home", "label": "Home", "link": { "type": "url", "target": "https://example.com/" } },
+				{ "id": "rates", "label": "Rates", "link": { "type": "url", "target": "https://example.com/rates" } }
+			]
+		}
+	}
+}

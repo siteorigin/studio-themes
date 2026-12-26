@@ -1,0 +1,63 @@
+{
+	"foldwell-files": {
+		"props": {
+			"icon": "info",
+			"eyebrow": "Before you send a file",
+			"heading": "Add 3 mm of bleed to every edge",
+			"text": "Anything printed to the edge of the page needs to run 3 mm past it, or a thin white line can show after trimming. Our guide shows how to set it in InDesign, Affinity and Word.",
+			"actionLabel": "Read the file guide",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/guides/bleed"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "720px"
+				}
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			}
+		}
+	},
+	"no-icon": {
+		"props": {
+			"icon": "",
+			"eyebrow": "Short label"
+		}
+	},
+	"empty": {
+		"props": {
+			"text": ""
+		}
+	},
+	"saturday-dark": {
+		"props": {
+			"icon": "",
+			"eyebrow": "",
+			"heading": "Places are held for 48 hours",
+			"text": "We keep a place for two days while you arrange payment. After that it goes back to the waiting list."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "720px"
+				}
+			}
+		}
+	}
+}

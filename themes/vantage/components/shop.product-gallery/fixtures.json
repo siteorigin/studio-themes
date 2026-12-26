@@ -1,0 +1,15 @@
+{
+	"no-thumbnails": {
+		"props": {
+			"showThumbnails": false
+		}
+	},
+	"beside-without-thumbnails": {
+		"props": {
+			"showThumbnails": false
+		},
+		"variants": {
+			"thumbnails": "beside"
+		}
+	}
+}

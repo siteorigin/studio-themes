@@ -1,0 +1,202 @@
+{
+	"foldwell-book": {
+		"props": {
+			"eyebrow": "Book printing",
+			"heading": "From your file to a finished book",
+			"markerStyle": "number",
+			"lead": "Most short runs of up to 200 copies are ready to collect in ten working days.",
+			"steps": [
+				{
+					"id": "s1",
+					"icon": "file-text",
+					"title": "Send us your file",
+					"timing": "Day 1",
+					"description": "A print-ready PDF, or the pages and cover as they are. We check the size, bleed and pictures and tell you what needs fixing.",
+					"linkLabel": "Preparing your file",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guides"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "eye",
+					"title": "Approve a printed proof",
+					"timing": "Days 2–3",
+					"description": "One copy printed and bound on the paper you chose, posted or ready to see at the bench."
+				},
+				{
+					"id": "s3",
+					"icon": "book",
+					"title": "Printing and binding",
+					"timing": "Days 4–9",
+					"description": "Sections printed, folded and sewn, then cased in cloth or bound in card."
+				},
+				{
+					"id": "s4",
+					"icon": "package",
+					"title": "Collect or delivery",
+					"timing": "Day 10",
+					"description": "Collect from the press on Mill Lane, or we post the run in boxes of twenty."
+				}
+			],
+			"actionLabel": "Get a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact#quote"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "circle-check",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"icon": "circle-check",
+					"title": "Second step",
+					"description": "A sentence or two about the second step."
+				},
+				{
+					"id": "item-3",
+					"icon": "circle-check",
+					"title": "Third step",
+					"description": "A sentence or two about the third step."
+				},
+				{
+					"id": "item-4",
+					"icon": "circle-check",
+					"title": "Fourth step",
+					"description": "A sentence or two about the fourth step."
+				},
+				{
+					"id": "item-5",
+					"icon": "circle-check",
+					"title": "Fifth step",
+					"description": "A sentence or two about the fifth step."
+				},
+				{
+					"id": "item-6",
+					"icon": "circle-check",
+					"title": "Sixth step",
+					"description": "A sentence or two about the sixth step."
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "circle-check",
+					"title": "First step",
+					"description": "A sentence or two about the first step."
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"steps": []
+		}
+	},
+	"morrow-repair-split": {
+		"props": {
+			"eyebrow": "Workshop",
+			"heading": "Booking in a repair",
+			"markerStyle": "number",
+			"lead": "Bring the bike in on the morning we agree; we call before doing anything that costs more than the quote.",
+			"steps": [
+				{
+					"id": "s1",
+					"icon": "calendar",
+					"title": "Ask for a day",
+					"timing": "",
+					"description": "Tell us what the bike is doing and the day that suits you. We reply within one working day."
+				},
+				{
+					"id": "s2",
+					"icon": "wrench",
+					"title": "Drop it off by 10:00",
+					"timing": "08:30–10:00",
+					"description": "We look it over with you and write the quote on the ticket."
+				},
+				{
+					"id": "s3",
+					"icon": "phone",
+					"title": "We call when it is ready",
+					"timing": "",
+					"description": "Usually the same week. Parts we have to order are agreed with you first."
+				}
+			],
+			"actionLabel": "Book in your bike",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/workshop#book"
+			},
+			"actionStyle": "secondary"
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "muted"
+		}
+	},
+	"kestrel-cards-inverse": {
+		"props": {
+			"eyebrow": "",
+			"heading": "How a hire works",
+			"lead": "",
+			"markerStyle": "number",
+			"steps": [
+				{
+					"id": "s1",
+					"icon": "mail",
+					"title": "Tell us the room and the date",
+					"description": "How many people, what happens on stage and when the doors open."
+				},
+				{
+					"id": "s2",
+					"icon": "list-checks",
+					"title": "We send a kit list and a price",
+					"description": "Equipment, crew and transport, priced per day."
+				},
+				{
+					"id": "s3",
+					"icon": "truck",
+					"title": "We deliver and set up",
+					"description": "The crew arrives with the kit, sets it up and checks it with you."
+				},
+				{
+					"id": "s4",
+					"icon": "package",
+					"title": "We take it away",
+					"description": "Collected the same night or the next morning."
+				},
+				{
+					"id": "s5",
+					"icon": "circle-check",
+					"title": "Settle the invoice",
+					"description": "Within fourteen days of the event."
+				}
+			]
+		},
+		"variants": {
+			"layout": "cards",
+			"tone": "inverse"
+		}
+	}
+}

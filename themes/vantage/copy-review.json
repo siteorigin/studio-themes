@@ -1,0 +1,100 @@
+{
+  "blog.posts": {
+    "source": "e1898e098f9e9b95b97ba8613154936d329dabc87386ad158b1ef7105c1e8f54",
+    "reviewed": {
+      "readMoreLabel": "The label repeats the post link in words. The title supplies the keyboard stop and both links use the stored page destination."
+    }
+  },
+  "contact.details": {
+    "source": "5e36ae4bd4941665f3a259f017f5f33e65865535a01dccfcffa905214947e7de",
+    "reviewed": {
+      "items.value": "The value is displayed as text. A word break before the at sign lets a long address wrap. The separate link field supplies the destination."
+    }
+  },
+  "contact.form": {
+    "source": "fb0f97e75ff3a3b87364ca28833d0bc913a5d22ec986f7e9f0734ff6d5b09abf",
+    "reviewed": {
+      "eyebrow": "The introduction prints this as plain text in its own paragraph. An empty value omits that paragraph.",
+      "heading": "All six heading levels display plain text. The form supplies the ID. A supporting heading or an empty one leaves the groups at the section level and the form unlabelled by that heading. The words never set an ID, field name or destination.",
+      "lead": "The same introduction prints this paragraph before or after the fields. Its position depends on the display setting, and an empty value hides the paragraph."
+    }
+  },
+  "contact.visit": {
+    "source": "7101e0738b91f4924cdd7b36996b08a57efe288799406688b4eae135ab2ba32f",
+    "reviewed": {
+      "hours.time": "The time is displayed as plain text. The bdi element isolates its reading direction from the surrounding day and note."
+    }
+  },
+  "content.service-guide": {
+    "source": "2a876d0aea76aae4d77da1cd8c3b5cf2f56e6b9f9e196bbbba1cd1d125bc45d3",
+    "reviewed": {
+      "items.intro": "The introduction is text before a choice’s page link. It has no effect on the destination or which choices appear.",
+      "items.title": "The name labels the choice. For an enquiry it also supplies the URL-encoded form value. The chosen page or form sets the destination and the service links decide membership.",
+      "returnLabel": "The label names the return link and its navigation landmark. The destination comes from the return page.",
+      "secondDetails": "The explanation describes the second service chosen by page. Withdrawing the first service leaves this description on the second.",
+      "serviceDetails": "The body describes the first service chosen by page, wherever that service comes in the list.",
+      "services.actionLabel": "The label names the button. The link and subject settings determine where the button leads.",
+      "services.rate": "The rate is shown as text with its unit. A blank rate hides the unit too.",
+      "services.summary": "The service description appears when the pair has no details for that service.",
+      "services.title": "The service name is a heading. Its presence determines whether the service is shown. The page link matches the selection and the button has its own link.",
+      "services.unit": "The unit follows the price with a lowercase initial. It is independent of the enquiry link.",
+      "unit": "The price unit is descriptive text. Its initial is lowercased after the price so the same words can stand alone on a rate card."
+    }
+  },
+  "features.grid": {
+    "source": "407b34023f95e28b8a7a5b8092794aa6d5128267edb6f0cd86908e52aefdfa51",
+    "reviewed": {
+      "items.description": "The description is plain text, also used when a group has no specific summary. In a standard row it determines whether to show a body and isolates clock ranges for reading direction.",
+      "items.duration": "The duration appears as text alongside the fee. Its presence selects the session layout and rules out a title-only shortcut.",
+      "items.fee": "The fee is displayed as text in the terms. Its presence selects the session layout and rules out a title-only shortcut.",
+      "items.fact": "The fact appears as text beside the name or as a session date. Presence affects the layout of the note and shortcuts.",
+      "items.image": "SoImage displays the picture. Passing a row to the list, layout and link helpers does not use its picture to choose the destination.",
+      "items.linkLabel": "The label names the link. In a grouped directory it supplies a short display name. A spaced direction arrow is drawn as an icon with the full entry name and note available to screen readers. In other lists it moves the link from the title to a separate action. The stored link supplies the destination.",
+      "items.note": "The note describes the entry. A short directory name keeps the note available to screen readers. A service heading uses the note when it has no summary.",
+      "items.title": "The title is plain text or the label of the stored link. Its length adjusts the layout. In a list of starting choices, the title takes the place of the route label when present. The route label still determines which entries appear.",
+      "items.scope": "The summary is plain text under a service heading or an entry in that group. The service link determines membership.",
+      "items.secondScope": "The summary is plain text under the same entry in a second group. The second service link determines membership.",
+      "serviceActions.instructions": "The instructions appear as a paragraph above the button. The service link determines its group.",
+      "serviceActions.label": "The label names the button. An empty label hides it. The destination comes from the link field.",
+      "heading": "The main heading is display text. The filtered session count chooses which heading appears.",
+      "singleHeading": "The optional heading is shown verbatim for a schedule with one matching session. It does not filter the schedule."
+    }
+  },
+  "hero.split": {
+    "source": "52e1ee94bd1d57f7ebe8e031b21ab86cd5210ef14b951f58d4a3dd2fe02a6c81",
+    "reviewed": {
+      "turn": "The second line is plain text. Its length contributes to the long title style. Only the first line can supply the enquiry.",
+      "image": "The picture goes to SoImage. Source presence and dimensions decide whether to show the frame and fit the whole picture."
+    }
+  },
+  "intro.page": {
+    "source": "752476d1f9014f0f778e5cbbb8181908925486059ba01fd39fec0f173260fdd1",
+    "reviewed": {
+      "turn": "The second line is plain text. Its length contributes to the long title style. It does not supply the enquiry.",
+      "eyebrow": "Checking for an eyebrow keeps the short action layout for introductions without text. The eyebrow itself is plain text.",
+      "lead": "The lead is plain text. Its presence rules out the short action layout.",
+      "detail": "Source presence and image proportions choose the frame and fit for the picture displayed by SoImage."
+    }
+  },
+  "pricing.menu": {
+    "source": "f2dcc703ef134066fcc7de5c5210f60fe45ac0ebfff7444d1713b60c56aaeb75",
+    "reviewed": {
+      "items.name": "The name keeps a nonempty row visible and labels its stored link or appears as plain text. Category alone groups the rows.",
+      "items.price": "The price is displayed as text in its own reading direction. The filter keeps a zero price visible and the category groups the rows.",
+      "items.description": "A description keeps the row visible and appears as a paragraph. The separate category groups rows."
+    }
+  },
+  "shell.footer": {
+    "source": "1ee74e6db67b9f70a9a7c457bd40eea35149b675218c4e9935eaa6a1f2db2aeb",
+    "reviewed": {
+      "links.label": "The column setting groups the rows. The label is the visible link text and the destination comes from the separate link field."
+    }
+  },
+  "team.grid": {
+    "source": "985574518e716ded4780c9d998f5d0586e4726bb6fb11845ba39791544d8d728",
+    "reviewed": {
+      "heading": "The heading is displayed as written. Its presence determines whether each name sits one level below it.",
+      "people.name": "The name is visible text in a heading. The separate link field supplies the profile destination."
+    }
+  }
+}

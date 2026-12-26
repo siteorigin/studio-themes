@@ -1,0 +1,51 @@
+{
+	"morrow-bikes": {
+		"props": {
+			"heading": "Find a bike",
+			"imageShape": "landscape",
+			"imageFit": "contain"
+		}
+	},
+	"kestrel-hire-search": {
+		"props": {
+			"heading": "Find kit to hire",
+			"lead": "Search the lighting, sound and staging we deliver across the region.",
+			"placeholder": "Uplighters, lecterns, PA…"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"own-labels": {
+		"props": {
+			"label": "A search box label",
+			"placeholder": "A placeholder"
+		}
+	},
+	"cards-in-full": {
+		"props": {
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "A quick add label",
+			"pageSize": 4
+		}
+	},
+	"own-messages": {
+		"props": {
+			"loadingMessage": "A loading message of your own",
+			"emptyMessage": "A message for when nothing is found",
+			"errorMessage": "A message for when the store cannot be reached",
+			"retryLabel": "Try once more"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": "",
+			"lead": ""
+		}
+	}
+}

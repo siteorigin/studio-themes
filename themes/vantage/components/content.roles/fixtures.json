@@ -1,0 +1,147 @@
+{
+	"foldwell-book": {
+		"props": {
+			"eyebrow": "Printing a book with us",
+			"heading": "Who does what, from file to finished copy",
+			"lead": "You know the book; we know the press. Each stage is shared, and nothing goes to print without your yes.",
+			"firstLabel": "You",
+			"secondLabel": "Foldwell Press",
+			"numbered": true,
+			"stages": [
+				{
+					"id": "stage-1",
+					"title": "Your file",
+					"first": "Send a print-ready PDF, or the Word file and pictures if you want us to set it.",
+					"second": "Check page size, margins, bleed and picture resolution, and tell you plainly what needs changing.",
+					"outcome": "A file we are both happy to print from"
+				},
+				{
+					"id": "stage-2",
+					"title": "Proof copy",
+					"first": "Read the proof copy, mark anything you want changed and sign it off.",
+					"second": "Print and sew one copy in the paper and cloth you chose, and post it within five working days.",
+					"outcome": "A signed proof"
+				},
+				{
+					"id": "stage-3",
+					"title": "The run",
+					"first": "Nothing, unless you want to visit the bench while your books are sewn.",
+					"second": "Print, sew, case and pack the run, and send tracking when it leaves.",
+					"outcome": "Your books, delivered"
+				}
+			],
+			"actionLabel": "Get a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact#quote"
+			}
+		}
+	},
+	"compact": {
+		"props": {
+			"stages": [
+				{
+					"title": "First stage",
+					"first": "First task",
+					"second": "Second task",
+					"outcome": "First result",
+					"id": "stage-1"
+				},
+				{
+					"title": "Next stage",
+					"first": "Another task",
+					"second": "A further task",
+					"outcome": "Next result",
+					"id": "stage-2"
+				}
+			],
+			"outcomeStyle": "line"
+		},
+		"variants": {
+			"layout": "compact",
+			"tone": "muted"
+		}
+	},
+	"stacked": {
+		"props": {
+			"stages": [
+				{
+					"title": "First stage",
+					"first": "First task",
+					"second": "Second task",
+					"outcome": "First result",
+					"id": "stage-1"
+				},
+				{
+					"title": "Next stage",
+					"first": "Another task",
+					"second": "A further task",
+					"outcome": "Next result",
+					"id": "stage-2"
+				}
+			],
+			"outcomeStyle": "plain",
+			"numbered": true
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		}
+	},
+	"one": {
+		"props": {
+			"stages": [
+				{
+					"title": "First stage",
+					"first": "First task",
+					"second": "Second task",
+					"outcome": "First result",
+					"id": "stage-1"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"stages": [],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"morrow-service-compact": {
+		"props": {
+			"heading": "Booking your bike in",
+			"lead": "",
+			"firstLabel": "You",
+			"secondLabel": "The workshop",
+			"stages": [
+				{
+					"id": "stage-1",
+					"title": "Drop off",
+					"first": "Bring the bike in before 10:00 and tell us what it is doing.",
+					"second": "Look it over with you and agree a price before any work starts.",
+					"outcome": "A ticket with the price and a ready date"
+				},
+				{
+					"id": "stage-2",
+					"title": "The work",
+					"first": "",
+					"second": "Service, true and adjust it, and ring if we find anything else.",
+					"outcome": ""
+				},
+				{
+					"id": "stage-3",
+					"title": "Collection",
+					"first": "Collect it between 16:30 and 18:00 on the agreed day.",
+					"second": "Show you what was done and set the saddle height with you.",
+					"outcome": "A bike that rides as it should"
+				}
+			]
+		},
+		"variants": {
+			"layout": "compact",
+			"tone": "muted"
+		}
+	}
+}

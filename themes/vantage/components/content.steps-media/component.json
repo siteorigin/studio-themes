@@ -1,0 +1,580 @@
+{
+	"componentId": "content.steps-media",
+	"contractVersion": 1,
+	"name": "Steps with pictures",
+	"description": "A process with a picture and an expandable explanation for each step.",
+	"category": "content",
+	"tags": [
+		"steps",
+		"process",
+		"how it works",
+		"accordion",
+		"tabs",
+		"tour",
+		"media",
+		"split",
+		"showcase"
+	],
+	"icon": "list-ordered",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text",
+			"maxLength": 100
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "How a hardback is sewn",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 180
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Three stages on the frame, each one by hand, so the finished book opens flat.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 520
+		},
+		"steps": {
+			"type": "list",
+			"label": "Steps",
+			"itemLabel": "Step",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Press overnight",
+					"sampleDefault": true,
+					"maxLength": 160,
+					"description": "A published step needs a title and either a description, a picture or a link."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "The cased book is left under the press overnight so its boards dry flat.",
+					"multiline": true,
+					"sampleDefault": true,
+					"maxLength": 900,
+					"description": "What happens at this step and what the client gets from it."
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": "A picture of this step"
+					}
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 80
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"title": "Fold and pierce",
+					"description": "The printed sheets are folded into sections and pierced along the fold, ready for the thread.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Sew on the frame",
+					"description": "Each section is sewn to the next with linen thread, tied at the head and foot with a kettle stitch.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Glue, line and case",
+					"description": "The spine is glued and lined, then cased in cloth or leather and pressed overnight.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 8,
+			"titleField": "title",
+			"sampleDefault": true,
+			"min": 1
+		},
+		"startStep": {
+			"type": "number",
+			"label": "Open first",
+			"default": 1,
+			"min": 1,
+			"max": 8,
+			"step": 1,
+			"group": "Display",
+			"description": "Step to show when the page opens. Numbers beyond the list open the last step."
+		},
+		"numbered": {
+			"type": "boolean",
+			"label": "Show step numbers",
+			"default": true,
+			"group": "Display"
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "landscape",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape (4:3)"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "original",
+					"label": "Original"
+				}
+			],
+			"group": "Pictures"
+		},
+		"stickyPicture": {
+			"type": "boolean",
+			"label": "Keep the picture in view",
+			"default": true,
+			"group": "Pictures",
+			"description": "When the picture sits beside the list and fits on screen."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"steps.title",
+		"steps.description",
+		"steps.image",
+		"steps.linkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "layout",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "list",
+									"tag": "ol",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-step",
+											"list": "steps",
+											"children": [
+												{
+													"kind": "element",
+													"id": "step",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "stepTitle",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"itemHeading": true,
+															"headingInMarkdownOnly": true
+														},
+														{
+															"kind": "element",
+															"id": "stepDetails",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "stepText",
+																	"tag": "p",
+																	"text": {
+																		"$item": "description"
+																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "stepLink",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "linkLabel"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "linkLabel"
+																	}
+																}
+															]
+														}
+													],
+													"when": {
+														"$item": "title"
+													}
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "stage",
+									"tag": "div",
+									"children": []
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"layout": {
+			"nodeId": "layout",
+			"label": "Steps and picture",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"stepsShare": {
+					"css": "--tour-split",
+					"kind": "number",
+					"label": "Steps width",
+					"description": "Share of the available space for the steps when every step has a picture and there is room for two columns.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide steps"
+						}
+					]
+				}
+			}
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Steps",
+			"styleControls": []
+		},
+		"step": {
+			"nodeId": "step",
+			"label": "Step",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"paddingBlockEnd"
+			],
+			"list": "steps"
+		},
+		"stepTitle": {
+			"nodeId": "stepTitle",
+			"label": "Step title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			],
+			"list": "steps"
+		},
+		"stepDetails": {
+			"nodeId": "stepDetails",
+			"label": "Step details",
+			"styleControls": [
+				"paddingInline"
+			],
+			"list": "steps"
+		},
+		"stepText": {
+			"nodeId": "stepText",
+			"label": "Step description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"inlinePicture": {
+			"nodeId": "inlinePicture",
+			"label": "Picture in the step",
+			"styleControls": [
+				"marginBlockStart"
+			],
+			"list": "steps"
+		},
+		"stage": {
+			"nodeId": "stage",
+			"label": "Picture column",
+			"styleControls": []
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"shadow"
+			],
+			"list": "steps"
+		},
+		"stepLink": {
+			"nodeId": "stepLink",
+			"label": "Step action",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Steps and picture",
+			"part": "layout",
+			"variable": "stepsShare",
+			"between": [
+				"list",
+				"stage"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Steps first"
+				},
+				"media-first": {
+					"label": "Picture first"
+				},
+				"inline": {
+					"label": "Picture in each step"
+				},
+				"expanded": {
+					"label": "All steps open"
+				}
+			}
+		}
+	},
+	"fullListingOnly": true,
+	"shownWhen": {
+		"steps.description": {
+			"has": [
+				"steps.title"
+			]
+		},
+		"steps.linkLabel": {
+			"has": [
+				"steps.title",
+				"steps.link"
+			]
+		}
+	}
+}

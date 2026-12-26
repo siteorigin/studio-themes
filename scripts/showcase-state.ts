@@ -4,6 +4,7 @@
  * from the script, which builds and serves the site, so the tests can make the same state.
  */
 import type { GraphNode, PageDoc, ProjectState } from '@shared/types';
+import { readShopSamples, type ShopSamples } from '@shared/shop-samples';
 import type { ThemePack } from '@catalogue/pack';
 import { catalogueEntries, findTheme } from '@catalogue/index';
 import { createStarterState, type StarterId } from '@catalogue/starters';
@@ -11,8 +12,17 @@ import { resolveRefs } from '@engine/theme-content';
 import { provisionalSamples } from '@pipeline/site-kits';
 import { installComponent, makeInstance } from '@engine/install';
 import { defFile } from '@shared/component-paths';
+import { VANTAGE_SHOWCASE } from '../themes/vantage/showcase';
 import { ADOPTED_COMPONENTS } from '../themes/index';
 import { loadFixtures } from '../shared/fixtures';
+
+/** Browser examples that a theme supplies in addition to its kit and component fixtures. */
+interface ShowcaseExamples {
+  shop?: ShopSamples;
+  kitRoutes?: string[];
+  footer?: Record<string, unknown>;
+}
+const EXAMPLES: Record<string, ShowcaseExamples> = { vantage: VANTAGE_SHOWCASE };
 
 /** A component's first review case: the props and variants it is placed with. */
 export type Fixture = { props: Record<string, unknown>; variants?: Record<string, string> };
@@ -108,7 +118,7 @@ export function mixedPlacements(site: string, chosen: readonly string[]): Placem
  * The showcase site for theme `site`: a page per group of its components, and with `mix` (two or more theme IDs, the
  * site theme among them or not) the Mixed page too. Every pack named must be registered.
  */
-export function showcaseState(opts: { site: string; packs: readonly ThemePack[]; fixture: (pack: string, componentId: string) => Fixture; opening?: (pack: string, page: string) => Fixture | undefined; mix?: readonly string[] }): ProjectState {
+export function showcaseState(opts: { site: string; packs: readonly ThemePack[]; fixture: (pack: string, componentId: string) => Fixture; opening?: (pack: string, page: string) => Fixture | undefined; mix?: readonly string[]; shopSamples?: boolean }): ProjectState {
   const { site, packs, fixture, opening, mix } = opts;
   const packOf = (id: string) => {
     const pack = packs.find((p) => p.id === id);
@@ -116,6 +126,7 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
     return pack;
   };
   const sitePack = packOf(site);
+  const examples = EXAMPLES[site];
   const state = createStarterState('blank', `${sitePack.name} showcase`, false, site);
   // Each theme's sample pictures, as a site kit records them; fixtures name them `@media:<id>`.
   for (const id of new Set([site, ...(mix ?? [])])) {
@@ -131,7 +142,7 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
   // reader would first see the theme (REVIEW.md D60), and the shared order below is for a theme with none.
   let kitHome: { page: PageDoc; routes: Map<string, string> } | undefined;
   let kitFooter: Record<string, unknown> | undefined;
-  let cataloguePages: PageDoc[] = [];
+  let kitPages: PageDoc[] = [];
   if (kitId && (kit?.collections?.length || kit?.shopSamples)) {
     // With its sample pictures, so the shop's products keep theirs: the site above already has every one of them.
     const made = createStarterState(kitId as StarterId, state.site.name, true, site);
@@ -141,10 +152,10 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
       state.themeLock.components[id] = made.themeLock.components[id];
     }
     state.collections = made.collections;
-    if (made.site.shopSamples !== undefined) {
-      state.site.shopSamples = made.site.shopSamples;
-      cataloguePages = made.site.pageOrder.map((id) => made.pages[id]).filter((page) => /^\/(products|collections)\//.test(page.route));
-    }
+    if (made.site.shopSamples !== undefined) state.site.shopSamples = made.site.shopSamples;
+    kitPages = made.site.pageOrder.map((id) => made.pages[id]).filter(({ route }) =>
+      examples?.kitRoutes?.includes(route) || (made.site.shopSamples !== undefined && /^\/(products|collections)\//.test(route))
+    );
     kitHome = { page: made.pages[made.site.homePageId], routes: new Map(Object.values(made.pages).map((p) => [p.id, p.route])) };
     const footer = Object.values(made.site.shell.footer?.nodes ?? {}).find((n) => n.kind === 'instance');
     if (footer?.kind === 'instance') kitFooter = footer.props;
@@ -200,7 +211,7 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
     // A link to one of the kit's other pages goes to the showcase's page at that route, else to Pricing, where the
     // showcase sells (the kit's Subscribe page is not one of the showcase's).
     const byRoute = new Map(state.site.pageOrder.map((id) => [state.pages[id].route, id]));
-    for (const page of cataloguePages) {
+    for (const page of kitPages) {
       if (byRoute.has(page.route)) continue;
       state.pages[page.id] = { ...page };
       state.site.pageOrder.push(page.id);
@@ -221,8 +232,29 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
       return o;
     };
     state.pages[home.id] = { ...state.pages[home.id], rootIds: [...kitHome.page.rootIds], nodes: relink(kitHome.page.nodes) as PageDoc['nodes'] };
-    for (const page of cataloguePages) {
+    for (const page of kitPages) {
       if (state.pages[page.id]) state.pages[page.id].nodes = relink(page.nodes) as PageDoc['nodes'];
+    }
+  }
+  // A showcase shop uses the same route-based bindings as a kit shop. Leave the individual
+  // destinations out of the menus and out of builds that run without sample products.
+  const shop = examples?.shop;
+  if (shop && opts.shopSamples !== false && !state.site.shopSamples) {
+    const read = readShopSamples(resolveRefs(state, sitePack, shop, {}));
+    if (!read.ok) throw new Error(`${site} showcase shop: ${read.problem}`);
+    state.site.shopSamples = read.samples;
+    const add = (route: string, title: string, component: string, props: Fixture['props']) => {
+      const id = `pg_catalogue${state.site.pageOrder.length}`;
+      const example = fixture(site, component);
+      const node = place(component, site, { ...example, props: { ...example.props, ...props } });
+      state.pages[id] = { ...structuredClone(home), id, title, route, rootIds: [node.id], nodes: { [node.id]: node } };
+      state.site.pageOrder.push(id);
+    };
+    for (const { handle, title } of read.samples.products ?? []) {
+      add(`/products/${handle}/`, title, 'shop.product-details', { headingLevel: 'h1' });
+    }
+    for (const { handle, title } of read.samples.collections ?? []) {
+      add(`/collections/${handle}/`, title, 'shop.product-grid', { heading: title, headingLevel: 'h1' });
     }
   }
   // The header links every page in a row. The footer is the theme's whole footer, as a site has it: its pages in two
@@ -240,7 +272,7 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
     if (grouped && 'links2Heading' in schema) Object.assign(n.props, { linksHeading: 'Pages', links2Heading: 'Sections' });
     for (const key of ['tagline', 'contactHeading', 'contact', 'copyright']) {
       if (!(key in schema)) continue;
-      const value = kitFooter?.[key] ?? (key === 'copyright' ? undefined : schema[key].default);
+      const value = examples?.footer?.[key] ?? kitFooter?.[key] ?? (key === 'copyright' ? undefined : schema[key].default);
       if (value !== undefined) n.props[key] = structuredClone(value);
     }
   }

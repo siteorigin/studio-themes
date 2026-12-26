@@ -1,0 +1,545 @@
+{
+	"componentId": "pricing.plans",
+	"contractVersion": 1,
+	"name": "Pricing",
+	"description": "Plans in open rows with prices, inclusions and an action beside each name.",
+	"category": "conversion",
+	"tags": [
+		"pricing",
+		"plans",
+		"packages",
+		"rates",
+		"fees",
+		"cost"
+	],
+	"icon": "tag",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Book printing",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "For a plain 120-page paperback, A5, on cream paper. Color, cloth and special papers are quoted.",
+			"multiline": true,
+			"sampleDefault": true,
+			"description": "A sentence or two that introduces the plans and says who they are for."
+		},
+		"plans": {
+			"type": "list",
+			"label": "Plans",
+			"itemLabel": "Plan",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Hardback",
+					"sampleDefault": true
+				},
+				"pricePrefix": {
+					"type": "string",
+					"label": "Before the price",
+					"default": "",
+					"description": "A word before the amount, such as From, for a price that starts there."
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "By quote",
+					"sampleDefault": true
+				},
+				"period": {
+					"type": "string",
+					"label": "Period",
+					"default": "",
+					"description": "What the price covers, such as per month or one visit."
+				},
+				"priceNote": {
+					"type": "string",
+					"label": "Price note",
+					"default": "",
+					"description": "A short qualifier after the period, such as plus GST or billed yearly."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"badge": {
+					"type": "string",
+					"label": "Badge",
+					"default": "",
+					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+				},
+				"features": {
+					"type": "richtext",
+					"label": "Features",
+					"default": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A printed proof"
+									}
+								]
+							]
+						}
+					],
+					"plainAs": "check",
+					"codeForm": "blocks",
+					"sampleDefault": true
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"name": "25 copies",
+					"price": "$9",
+					"period": "a copy",
+					"description": "For a family history, a memoir or a gift.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A printed proof"
+									}
+								],
+								[
+									{
+										"text": "Matte or gloss cover"
+									}
+								],
+								[
+									{
+										"text": "Collected or posted"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a quote",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					},
+					"pricePrefix": "from"
+				},
+				{
+					"id": "item-2",
+					"name": "100 copies",
+					"price": "$6",
+					"period": "a copy",
+					"description": "For a launch, a reading or a shop’s first order.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A printed proof"
+									}
+								],
+								[
+									{
+										"text": "Matte or gloss cover"
+									}
+								],
+								[
+									{
+										"text": "Shrink-wrapped in tens"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a quote",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					},
+					"pricePrefix": "from"
+				},
+				{
+					"id": "item-3",
+					"name": "500 copies",
+					"price": "$4",
+					"period": "a copy",
+					"description": "For a novel or a club’s handbook.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A printed proof"
+									}
+								],
+								[
+									{
+										"text": "Any cover finish"
+									}
+								],
+								[
+									{
+										"text": "Delivered on a pallet"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a quote",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					},
+					"pricePrefix": "from"
+				}
+			],
+			"max": 6,
+			"titleField": "name",
+			"sampleDefault": true
+		},
+		"priceColumn": {
+			"type": "boolean",
+			"label": "Emphasize prices",
+			"default": false,
+			"group": "Display",
+			"description": "Give amounts more weight and line them up in their own column on wide screens."
+		},
+		"carryTitle": {
+			"type": "boolean",
+			"default": false,
+			"label": "Pass plan name to inquiry",
+			"description": "Set each plan’s button link to the inquiry page and give it a label. Pass the name to suggest the plan in the form’s inquiry field."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"plans.name",
+		"plans.pricePrefix",
+		"plans.price",
+		"plans.period",
+		"plans.priceNote",
+		"plans.description",
+		"plans.features",
+		"plans.actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "grid",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-plans",
+							"list": "plans",
+							"children": [
+								{
+									"kind": "element",
+									"id": "plan",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-name",
+											"tag": "h3",
+											"text": {
+												"$item": "name"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "md-badge",
+											"tag": "span",
+											"text": {
+												"$item": "badge"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-description",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-price",
+											"tag": "p",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-prefix",
+													"tag": "span",
+													"text": {
+														"$item": "pricePrefix"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "price",
+													"tag": "span",
+													"text": {
+														"$item": "price"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-period",
+													"tag": "span",
+													"text": {
+														"$item": "period"
+													}
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "md-price-note",
+											"tag": "p",
+											"text": {
+												"$item": "priceNote"
+											}
+										},
+										{
+											"kind": "rich",
+											"id": "md-features",
+											"text": {
+												"$item": "features"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "md-action",
+											"link": {
+												"$item": "actionLink"
+											},
+											"label": {
+												"$item": "actionLabel"
+											},
+											"appearance": "secondary",
+											"when": {
+												"$item": "actionLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Grid",
+			"styleControls": [
+				"columns",
+				"gridTemplateRows",
+				"gridAutoFlow",
+				"gridAutoRows",
+				"gridAutoColumns"
+			]
+		},
+		"plan": {
+			"nodeId": "plan",
+			"label": "Plan card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"rowGap",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "plans"
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Plan button",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			],
+			"list": "plans"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

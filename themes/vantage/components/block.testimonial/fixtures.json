@@ -1,0 +1,65 @@
+{
+	"binder": {
+		"props": {
+			"quote": "A sewn book opens flat on the table and keeps its pages. That’s why every hardback here is sewn by hand, on a frame by the window.",
+			"name": "The binder",
+			"role": "Hand binding",
+			"initials": "B",
+			"disclosure": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"name": "A longer name for the person quoted",
+			"role": "A longer line on what they had done, running onto a second line on a phone",
+			"sourceLabel": "Where the quote first appeared",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/source"
+			},
+			"disclosure": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"no-initials": {
+		"props": {
+			"initials": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"role": "",
+			"disclosure": ""
+		}
+	},
+	"placeholder-portrait": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:foldwell-sewing",
+				"alt": "Hands sewing a book"
+			},
+			"sourceLabel": "Where the quote first appeared",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/source"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "560px"
+				}
+			}
+		}
+	},
+	"featured-muted": {
+		"props": {
+			"initials": "",
+			"role": ""
+		},
+		"variants": {
+			"size": "featured",
+			"tone": "muted"
+		}
+	}
+}

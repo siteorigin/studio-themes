@@ -1,0 +1,433 @@
+{
+	"foldwell-trade": {
+		"props": {
+			"eyebrow": "Trade accounts",
+			"heading": "Print for the studio, billed as you prefer",
+			"lead": "For designers and small publishers who send us work every month. Annual billing takes two months off.",
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Studio",
+					"description": "For a designer sending a few jobs a month.",
+					"badge": "",
+					"monthlyPrice": "£18",
+					"monthlyNote": "per month",
+					"annualPrice": "£180",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "8% off every print job"
+									}
+								],
+								[
+									{
+										"text": "Proofs posted the next day"
+									}
+								],
+								[
+									{
+										"text": "Files checked before printing"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Open an account",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Publisher",
+					"description": "For small presses with regular short runs.",
+					"badge": "Recommended",
+					"monthlyPrice": "£42",
+					"monthlyNote": "per month",
+					"annualPrice": "£420",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "12% off every print and binding job"
+									}
+								],
+								[
+									{
+										"text": "Proofs posted the next day"
+									}
+								],
+								[
+									{
+										"text": "Files checked before printing"
+									}
+								],
+								[
+									{
+										"text": "Storage for up to 500 copies"
+									}
+								],
+								[
+									{
+										"text": "Monthly invoice"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Open an account",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Bindery partner",
+					"description": "For studios that send us binding work for their own clients.",
+					"badge": "",
+					"monthlyPrice": "By quote",
+					"monthlyNote": "",
+					"annualPrice": "By quote",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Agreed prices for each binding"
+									}
+								],
+								[
+									{
+										"text": "A named binder for your work"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"monthlyLabel": "Pay every month",
+			"annualLabel": "Pay once a year",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"badge": "",
+					"monthlyPrice": "$10",
+					"monthlyNote": "per month",
+					"annualPrice": "$100",
+					"annualNote": "per year, paid in one payment at the start of the year",
+					"features": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							]
+						},
+						{
+							"type": "h3",
+							"spans": [
+								{
+									"text": "A subheading inside the text"
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point in a list"
+									}
+								],
+								[
+									{
+										"text": "A second point, a little longer than the first"
+									}
+								],
+								[
+									{
+										"text": "A third point with "
+									},
+									{
+										"text": "a link",
+										"link": {
+											"type": "url",
+											"target": "https://example.com/"
+										}
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Second plan",
+					"description": "A sentence or two about the second plan.",
+					"badge": "Recommended",
+					"monthlyPrice": "$20",
+					"monthlyNote": "per month",
+					"annualPrice": "$200",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Third plan",
+					"description": "A sentence or two about the third plan.",
+					"badge": "",
+					"monthlyPrice": "By quote",
+					"monthlyNote": "",
+					"annualPrice": "By quote",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Fourth plan",
+					"description": "A sentence or two about the fourth plan.",
+					"badge": "",
+					"monthlyPrice": "$40",
+					"monthlyNote": "per month",
+					"annualPrice": "$400",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Fifth plan",
+					"description": "A sentence or two about the fifth plan.",
+					"badge": "",
+					"monthlyPrice": "$50",
+					"monthlyNote": "per month",
+					"annualPrice": "$500",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Sixth plan",
+					"description": "A sentence or two about the sixth plan.",
+					"badge": "",
+					"monthlyPrice": "$60",
+					"monthlyNote": "per month",
+					"annualPrice": "$600",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "First plan",
+					"description": "A sentence or two about the first plan.",
+					"badge": "",
+					"monthlyPrice": "$10",
+					"monthlyNote": "per month",
+					"annualPrice": "$100",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"plans": []
+		}
+	}
+}

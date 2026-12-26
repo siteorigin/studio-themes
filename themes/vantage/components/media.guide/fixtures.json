@@ -1,0 +1,314 @@
+{
+	"kestrel-stage": {
+		"props": {
+			"eyebrow": "What arrives on the day",
+			"heading": "A small stage, set up",
+			"lead": "Our compact stage package for a hall or warehouse of up to 300 people.",
+			"image": {
+				"assetId": "@media:kestrel-horizon",
+				"alt": "Crew setting up a low stage under a lighting rig in a warehouse, flight cases on the floor"
+			},
+			"caption": "A launch for 300 in a converted warehouse.",
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 22,
+					"y": 30,
+					"title": "Lighting rig",
+					"description": "Eight moving heads and four washes on a 6 m truss, programmed before the doors open.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "note-2",
+					"x": 30,
+					"y": 62,
+					"title": "Stage decks",
+					"description": "Six 2 m × 1 m decks at 40 cm, with steps and a skirt in black or white.",
+					"actionLabel": "See staging hire",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/equipment/staging"
+					}
+				},
+				{
+					"id": "note-3",
+					"x": 72,
+					"y": 72,
+					"title": "Flight cases",
+					"description": "Everything travels in cases and leaves the same way: nothing is left in your room overnight.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"startNote": 2
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"notes": []
+		}
+	},
+	"one-item": {
+		"props": {
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 25,
+					"y": 40,
+					"title": "First detail",
+					"description": "Describe this part of the picture.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"max-items": {
+		"props": {
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 10,
+					"y": 10,
+					"title": "Point 1",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "note-2",
+					"x": 10,
+					"y": 10,
+					"title": "Point 2",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "note-3",
+					"x": 10,
+					"y": 10,
+					"title": "Point 3",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "note-4",
+					"x": 10,
+					"y": 10,
+					"title": "Point 4",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "note-5",
+					"x": 10,
+					"y": 10,
+					"title": "Point 5",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "note-6",
+					"x": 10,
+					"y": 10,
+					"title": "Point 6",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "note-7",
+					"x": 10,
+					"y": 10,
+					"title": "Point 7",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "note-8",
+					"x": 10,
+					"y": 10,
+					"title": "Point 8",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "note-9",
+					"x": 10,
+					"y": 10,
+					"title": "Point 9",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "note-10",
+					"x": 10,
+					"y": 10,
+					"title": "Point 10",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"end": {
+		"props": {
+			"startNote": 2
+		},
+		"variants": {
+			"layout": "end"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 10,
+					"y": 90,
+					"title": "The name of this detail in the picture",
+					"description": "A longer explanation of what to look for in this part of the photograph or drawing.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"below": {
+		"props": {
+			"placement": "below"
+		},
+		"variants": {
+			"layout": "stack"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "تفاصيل الرسم",
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 20,
+					"y": 80,
+					"title": "التفصيل الأول",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"foldwell-below-inverse": {
+		"props": {
+			"heading": "Parts of a sewn book",
+			"image": {
+				"assetId": "@media:foldwell-spine",
+				"alt": "Close up of the kettle stitches sewn across the spine of a book block"
+			},
+			"placement": "below",
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 50,
+					"y": 20,
+					"title": "Kettle stitch",
+					"description": "The knot at the head and tail that links each section to the next.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "note-2",
+					"x": 50,
+					"y": 50,
+					"title": "Sections",
+					"description": "Folded sheets of 16 or 32 pages, sewn through the fold.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "note-3",
+					"x": 20,
+					"y": 80,
+					"title": "Mull",
+					"description": "Open-weave cloth glued across the spine to hold it to the case.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "stack"
+		}
+	}
+}

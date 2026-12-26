@@ -1,0 +1,529 @@
+{
+	"foldwell-quote": {
+		"props": {
+			"eyebrow": "Quote request",
+			"heading": "Tell us about your book",
+			"lead": "We reply with a price and a proof date the same working day. Not ready to send a file? Call 01632 960 418.",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"groupHeading": "Your details",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-3",
+					"groupHeading": "The print run",
+					"label": "Number of copies",
+					"name": "copies",
+					"type": "number",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-4",
+					"label": "Pages in the book",
+					"name": "pages",
+					"type": "number",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-5",
+					"label": "Binding",
+					"name": "binding",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "c1",
+							"label": "Paperback",
+							"value": "paperback"
+						},
+						{
+							"id": "c2",
+							"label": "Sewn softcover",
+							"value": "sewn"
+						},
+						{
+							"id": "c3",
+							"label": "Not sure yet",
+							"value": "unsure"
+						}
+					]
+				},
+				{
+					"id": "field-6",
+					"label": "About your book",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": "Size, paper, when you need it"
+				}
+			],
+			"submitLabel": "Ask for a quote"
+		}
+	},
+	"connected": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample"
+		}
+	},
+	"short-answers": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-4",
+					"label": "Website",
+					"name": "website",
+					"type": "url",
+					"required": false,
+					"placeholder": "https://"
+				},
+				{
+					"id": "field-5",
+					"label": "A number",
+					"name": "number",
+					"type": "number",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-6",
+					"label": "A date",
+					"name": "date",
+					"type": "date",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-7",
+					"label": "A time",
+					"name": "time",
+					"type": "time",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-8",
+					"label": "Message",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": "A placeholder in the long text field"
+				}
+			]
+		}
+	},
+	"choices-and-files": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "A single choice",
+					"name": "single-choice",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						},
+						{
+							"id": "choice-3",
+							"label": "The third choice",
+							"value": "third"
+						}
+					]
+				},
+				{
+					"id": "field-2",
+					"label": "Any number of choices",
+					"name": "multiple-choice",
+					"type": "checkboxes",
+					"required": true,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						},
+						{
+							"id": "choice-3",
+							"label": "The third choice",
+							"value": "third"
+						}
+					]
+				},
+				{
+					"id": "field-3",
+					"label": "A dropdown",
+					"name": "dropdown",
+					"type": "select",
+					"required": false,
+					"placeholder": "Pick one",
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						}
+					]
+				},
+				{
+					"id": "field-4",
+					"label": "A file",
+					"name": "file",
+					"type": "file",
+					"required": false,
+					"accept": ".pdf,.docx",
+					"hint": "PDF or Word, up to 5 MB"
+				},
+				{
+					"id": "field-5",
+					"label": "A checkbox the visitor may tick",
+					"name": "optional-checkbox",
+					"type": "checkbox",
+					"required": false
+				},
+				{
+					"id": "field-6",
+					"label": "A checkbox the visitor must tick",
+					"name": "required-checkbox",
+					"type": "checkbox",
+					"required": true
+				},
+				{
+					"id": "field-7",
+					"label": "Page",
+					"name": "page",
+					"type": "hidden",
+					"value": ""
+				}
+			]
+		}
+	},
+	"privacy-notice": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A line on how the answers are used, with a link to the "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"submitLabel": "Send message",
+			"successMessage": "A sentence that says the message was sent and what happens next.",
+			"errorMessage": "A sentence that says the message was not sent and what to do instead."
+		}
+	},
+	"long-labels": {
+		"props": {
+			"eyebrow": "A short label that runs longer than most",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the form holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the form holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "A label long enough to wrap onto a second line beside a short field",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": "A placeholder long enough to run past the end of the field"
+				},
+				{
+					"id": "field-2",
+					"label": "The email address a reply should go to, written in full",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-3",
+					"label": "A question whose choices each run to a full sentence",
+					"name": "question",
+					"type": "choice",
+					"required": false,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "A first choice that runs long enough to wrap onto a second line on a phone",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "A second, shorter choice",
+							"value": "second"
+						}
+					]
+				},
+				{
+					"id": "field-4",
+					"label": "A file, with a hint under the chooser that runs longer than most",
+					"name": "file",
+					"type": "file",
+					"required": false,
+					"hint": "A hint on the kinds and sizes of file the form takes, long enough to wrap onto a second line"
+				},
+				{
+					"id": "field-5",
+					"label": "A long text field with a label that wraps onto a second line on a phone",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-6",
+					"label": "A checkbox whose label is a whole sentence, long enough to wrap onto a second line beside its box",
+					"name": "consent",
+					"type": "checkbox",
+					"required": true
+				}
+			],
+			"submitLabel": "A send button with a much longer label"
+		}
+	},
+	"sparse": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Message",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			]
+		}
+	},
+	"two-fields-one-name": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email again",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": ""
+				}
+			]
+		}
+	},
+	"question-without-choices": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "A question with nothing to choose",
+					"name": "question",
+					"type": "choice",
+					"required": true,
+					"options": []
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "",
+			"heading": "أرسل رسالة",
+			"lead": "",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "الاسم",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "البريد الإلكتروني",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "الرسالة",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			]
+		}
+	},
+	"centered": {
+		"props": {
+			"fieldStyle": "underline"
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"stacked": {
+		"props": {
+			"pairFields": false,
+			"buttonAlign": "fill",
+			"messageRows": 3
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"form-first": {
+		"variants": {
+			"layout": "form-first"
+		}
+	},
+	"wide": {
+		"variants": {
+			"layout": "wide"
+		}
+	},
+	"foldwell-not-connected-inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Tell us about your book",
+			"lead": "We reply the same working day.",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-6",
+					"label": "About your book",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": "Size, paper, when you need it"
+				}
+			],
+			"submitLabel": "Ask for a quote"
+		}
+	}
+}

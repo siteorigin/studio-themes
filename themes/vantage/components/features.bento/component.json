@@ -1,0 +1,738 @@
+{
+	"componentId": "features.bento",
+	"contractVersion": 1,
+	"name": "Feature bento",
+	"description": "A featured card with a large picture and smaller cards around it, each with a title, a description and an optional picture and link.",
+	"category": "content",
+	"tags": [
+		"bento",
+		"features",
+		"services",
+		"grid",
+		"mosaic",
+		"highlights",
+		"what we offer",
+		"facilities",
+		"asymmetric"
+	],
+	"icon": "layout-grid",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Introduction",
+			"maxLength": 100
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "From one copy to a pallet",
+			"group": "Introduction",
+			"sampleDefault": true,
+			"maxLength": 180
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Introduction"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Five ways in, from a single hand-sewn book to a run of five hundred paperbacks.",
+			"multiline": true,
+			"group": "Introduction",
+			"sampleDefault": true,
+			"maxLength": 520
+		},
+		"featured": {
+			"type": "object",
+			"label": "Featured card",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Book printing",
+					"sampleDefault": true,
+					"maxLength": 170
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "Paperbacks and hardbacks printed from your file, on cream or white paper with a matte or gloss cover.",
+					"multiline": true,
+					"sampleDefault": true,
+					"maxLength": 740
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 80,
+					"description": "Add a destination to publish this action."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": {
+				"title": "Book printing",
+				"description": "Paperbacks and hardbacks printed from your file, on cream or white paper with a matte or gloss cover. You hold a printed, bound proof before the run is made.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "",
+				"link": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"description": "Featured card can lead a row or stand alone. Clear all of its fields to show only the other cards."
+		},
+		"items": {
+			"type": "list",
+			"label": "Cards",
+			"itemLabel": "Card",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Proof copies",
+					"sampleDefault": true,
+					"maxLength": 170
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "One printed, bound copy to check before the run is made.",
+					"multiline": true,
+					"sampleDefault": true,
+					"maxLength": 740,
+					"description": "What this is and who it is for, in a sentence or two."
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 80,
+					"description": "Add a destination to publish this action."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"title": "Hand binding",
+					"description": "Single copies and small editions sewn and cased in cloth or leather.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Letterpress stationery",
+					"description": "Cards and invitations printed one sheet at a time on thick cotton card.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Large format",
+					"description": "Posters and plans up to A0, ready the next working day.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Book repairs",
+					"description": "Loose pages, broken spines and worn covers mended and resewn.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Paper samples",
+					"description": "A pack of the papers and cloths we use, sent with your quote.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 8,
+			"titleField": "title",
+			"min": 0,
+			"sampleDefault": true
+		},
+		"featuredTone": {
+			"type": "enum",
+			"label": "Featured background",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Match cards"
+				},
+				{
+					"value": "brand",
+					"label": "Dark"
+				}
+			],
+			"group": "Display",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "banner"
+					},
+					"value": "brand"
+				}
+			],
+			"description": "Dark sets the featured tile on the inverse ground (on a dark section, on the page's light ground)."
+		},
+		"picturePosition": {
+			"type": "enum",
+			"label": "Pictures",
+			"default": "after",
+			"options": [
+				{
+					"value": "after",
+					"label": "After the words"
+				},
+				{
+					"value": "before",
+					"label": "Before the words"
+				},
+				{
+					"value": "none",
+					"label": "Hide pictures"
+				}
+			],
+			"group": "Display",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "paired"
+					},
+					"value": "before"
+				}
+			]
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Small picture shape",
+			"default": "wide",
+			"options": [
+				{
+					"value": "wide",
+					"label": "Wide 16∶9"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape 4∶3"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait 4∶5"
+				}
+			],
+			"group": "Display",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "picturePosition",
+						"equals": "before"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"prop": "picturePosition",
+						"equals": "after"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "paired"
+					},
+					"value": "landscape"
+				}
+			]
+		},
+		"linkStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "text",
+			"options": [
+				{
+					"value": "text",
+					"label": "Text with arrow"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline button"
+				}
+			],
+			"group": "Display"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.title",
+		"items.description",
+		"items.image",
+		"items.linkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "grid",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "element",
+							"id": "featured",
+							"tag": "li",
+							"children": [
+								{
+									"kind": "text",
+									"id": "featuredTitle",
+									"tag": "h3",
+									"text": {
+										"$prop": "featured",
+										"field": "title"
+									},
+									"itemHeading": true
+								},
+								{
+									"kind": "text",
+									"id": "featuredText",
+									"tag": "p",
+									"text": {
+										"$prop": "featured",
+										"field": "description"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "featuredLink",
+									"link": {
+										"$prop": "featured",
+										"field": "link"
+									},
+									"label": {
+										"$prop": "featured",
+										"field": "linkLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "featured",
+										"field": "linkLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "card",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "cardTitle",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "cardText",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "cardLink",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Card grid",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"featured": {
+			"nodeId": "featured",
+			"label": "Featured card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing",
+				"minHeight"
+			]
+		},
+		"featuredBody": {
+			"nodeId": "featuredBody",
+			"label": "Featured card text",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"featuredText": {
+			"nodeId": "featuredText",
+			"label": "Featured text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"featuredImage": {
+			"nodeId": "featuredImage",
+			"label": "Featured picture",
+			"styleControls": [
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing",
+				"minHeight"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"cardBody": {
+			"nodeId": "cardBody",
+			"label": "Card text",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "items"
+		},
+		"cardTitle": {
+			"nodeId": "cardTitle",
+			"label": "Card title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Card text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"cardImage": {
+			"nodeId": "cardImage",
+			"label": "Card picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"featuredTitle": {
+			"nodeId": "featuredTitle",
+			"label": "Featured title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"featuredLink": {
+			"nodeId": "featuredLink",
+			"label": "Featured action",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardLink": {
+			"nodeId": "cardLink",
+			"label": "Card action",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Featured card first"
+				},
+				"featured-end": {
+					"label": "Featured card on the end side"
+				},
+				"banner": {
+					"label": "Featured band above"
+				},
+				"paired": {
+					"label": "Equal pairs"
+				}
+			}
+		}
+	}
+}

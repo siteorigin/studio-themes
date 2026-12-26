@@ -1,0 +1,110 @@
+{
+	"foldwell-quote": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Send us your file.",
+			"turn": "We'll send back a price.",
+			"lead": "Tell us the size, the paper and how many copies.",
+			"fact": "Quotes in three working days",
+			"primaryLabel": "Get a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact#quote"
+			},
+			"secondaryLabel": "How to prepare a file",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guides"
+			}
+		},
+		"after": [
+			{
+				"component": "content.text"
+			}
+		]
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"primaryLabel": "An action",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			},
+			"turn": "and a second part that is just as long, to see the turn wrap."
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"short-strip": {
+		"props": {
+			"primaryLabel": "Read more",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/about"
+			}
+		},
+		"variants": {
+			"layout": "compact"
+		}
+	},
+	"stacked": {
+		"props": {
+			"secondaryLabel": "Contact",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryStyle": "secondary",
+			"frame": "band"
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		}
+	},
+	"kestrel-dark": {
+		"props": {
+			"eyebrow": "Hire",
+			"heading": "Tell us the room and the date.",
+			"turn": "We'll bring the rest.",
+			"lead": "Sound, light and staging delivered, set up and taken away by our crew.",
+			"primaryLabel": "Check dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"morrow-panel": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Bike making a noise?",
+			"turn": "Book it in.",
+			"lead": "",
+			"fact": "45 min",
+			"primaryLabel": "Book in your bike",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/workshop"
+			},
+			"frame": "panel"
+		},
+		"variants": {
+			"layout": "start"
+		}
+	}
+}

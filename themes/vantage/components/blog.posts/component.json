@@ -1,0 +1,779 @@
+{
+	"componentId": "blog.posts",
+	"contractVersion": 1,
+	"name": "Posts",
+	"description": "Recent entries in a collection with dates, pictures and links.",
+	"category": "content",
+	"tags": [
+		"blog",
+		"posts",
+		"articles",
+		"latest",
+		"recent",
+		"news",
+		"journal",
+		"feed",
+		"collection",
+		"entries",
+		"case studies",
+		"related posts",
+		"latest articles",
+		"latest posts",
+		"recent posts",
+		"post grid",
+		"post list",
+		"grid",
+		"cards",
+		"list",
+		"compact",
+		"headlines",
+		"archive",
+		"masonry",
+		"featured first",
+		"text only"
+	],
+	"icon": "layout-grid",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"maxLength": 100
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Latest articles",
+			"maxLength": 180
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true,
+			"maxLength": 520
+		},
+		"collection": {
+			"type": "string",
+			"label": "Collection",
+			"default": "",
+			"description": "The collection’s ID, such as \"posts\". Empty: the blog, or on an entry’s page, that entry’s collection.",
+			"group": "Entries shown"
+		},
+		"category": {
+			"type": "string",
+			"label": "Category",
+			"default": "",
+			"description": "Only entries in this category, by its name or ID. Empty: every category.",
+			"group": "Entries shown"
+		},
+		"tag": {
+			"type": "string",
+			"label": "Tag",
+			"default": "",
+			"description": "Only entries with this tag, by its name or ID. Empty: every tag.",
+			"group": "Entries shown"
+		},
+		"count": {
+			"type": "number",
+			"label": "Number of entries",
+			"default": 3,
+			"min": 1,
+			"max": 24,
+			"description": "The most entries shown, newest first.",
+			"group": "Entries shown"
+		},
+		"columns": {
+			"type": "enum",
+			"label": "Columns",
+			"default": "3",
+			"options": [
+				{
+					"value": "2",
+					"label": "Two"
+				},
+				{
+					"value": "3",
+					"label": "Three"
+				},
+				{
+					"value": "4",
+					"label": "Four"
+				}
+			],
+			"description": "How many columns on a wide screen, for Grid, Masonry and Featured first. Fewer where the section is narrow.",
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "masonry"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "featured"
+					}
+				}
+			]
+		},
+		"thumbnails": {
+			"type": "boolean",
+			"label": "Thumbnails",
+			"default": true,
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "index"
+					}
+				}
+			]
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Layout default"
+				},
+				{
+					"value": "16/9",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "3/2",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "4/3",
+					"label": "Classic (4:3)"
+				},
+				{
+					"value": "1/1",
+					"label": "Square (1:1)"
+				},
+				{
+					"value": "3/4",
+					"label": "Portrait (3:4)"
+				},
+				{
+					"value": "original",
+					"label": "Uncropped"
+				}
+			],
+			"description": "The shape every featured image is cropped to. Layout default: wide for Standard, landscape for the others. Masonry keeps each picture's own shape, and Text only shows none.",
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "masonry"
+					}
+				}
+			]
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"label": "Excerpt",
+			"default": true,
+			"group": "Each entry shows",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "index"
+					},
+					"value": false
+				}
+			]
+		},
+		"showDate": {
+			"type": "boolean",
+			"label": "Date",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showAuthor": {
+			"type": "boolean",
+			"label": "Author",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showCategories": {
+			"type": "boolean",
+			"label": "Categories",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showReadMore": {
+			"type": "boolean",
+			"label": "Read more",
+			"default": false,
+			"description": "A “Read more” link under each entry, to the same page as its title.",
+			"group": "Each entry shows"
+		},
+		"readMoreLabel": {
+			"type": "string",
+			"label": "Read more wording",
+			"default": "Read more",
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showReadMore",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 80
+		},
+		"items": {
+			"type": "list",
+			"label": "Entries",
+			"itemLabel": "Entry",
+			"fields": {
+				"pageLink": {
+					"type": "link",
+					"label": "Entry",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": ""
+				},
+				"date": {
+					"type": "string",
+					"label": "Date",
+					"default": ""
+				},
+				"dateLabel": {
+					"type": "string",
+					"label": "Date as shown",
+					"default": ""
+				},
+				"byline": {
+					"type": "string",
+					"label": "Author",
+					"default": ""
+				},
+				"excerpt": {
+					"type": "string",
+					"label": "Excerpt",
+					"default": "",
+					"multiline": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Featured image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"category": {
+					"type": "string",
+					"label": "Category",
+					"default": ""
+				}
+			},
+			"default": [],
+			"max": 24,
+			"titleField": "title",
+			"min": 0,
+			"feed": "entries"
+		},
+		"showEmpty": {
+			"type": "boolean",
+			"label": "Keep section when empty",
+			"default": false,
+			"group": "Entries shown",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"prop": "headingLevel",
+						"equals": "h1"
+					},
+					"value": true
+				}
+			]
+		},
+		"emptyMessage": {
+			"type": "string",
+			"label": "Empty message",
+			"default": "There are no posts here yet.",
+			"group": "Entries shown",
+			"multiline": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showEmpty",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 300
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"readMoreLabel",
+		"emptyMessage"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-item",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "element",
+											"id": "card",
+											"tag": "article",
+											"when": {
+												"$item": "pageLink"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "cardCategory",
+													"tag": "p",
+													"text": {
+														"$item": "category"
+													},
+													"when": {
+														"$prop": "showCategories"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "cardTitle",
+													"link": {
+														"$item": "pageLink"
+													},
+													"label": {
+														"$item": "title"
+													},
+													"appearance": "plain",
+													"itemHeading": true
+												},
+												{
+													"kind": "element",
+													"id": "cardMeta",
+													"tag": "p",
+													"children": [
+														{
+															"kind": "text",
+															"id": "cardMeta-date",
+															"tag": "span",
+															"text": {
+																"$item": "dateLabel"
+															},
+															"when": {
+																"$prop": "showDate"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "cardMeta-byline",
+															"tag": "span",
+															"text": {
+																"$item": "byline"
+															},
+															"when": {
+																"$prop": "showAuthor"
+															}
+														}
+													]
+												},
+												{
+													"kind": "text",
+													"id": "cardText",
+													"tag": "p",
+													"text": {
+														"$item": "excerpt"
+													},
+													"when": {
+														"$prop": "showExcerpt"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"spread": {
+			"nodeId": "spread",
+			"label": "Opening spread",
+			"styleControls": [],
+			"variables": {
+				"featuredShare": {
+					"css": "--posts-split",
+					"kind": "number",
+					"label": "Featured width",
+					"description": "How many of twelve columns the lead story takes beside the index, where posts open a page in the Featured layout; the index takes the rest.",
+					"min": 6,
+					"max": 9,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 9,
+							"label": "Widest story"
+						}
+					]
+				}
+			}
+		},
+		"leadStory": {
+			"nodeId": "leadStory",
+			"label": "Lead story",
+			"styleControls": []
+		},
+		"indexSide": {
+			"nodeId": "indexSide",
+			"label": "Index side",
+			"styleControls": []
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Entries",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"gap",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--posts-card-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of ten columns each picture takes beside its text in the Image left, Image right and Alternating layouts; the text takes the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide text"
+						},
+						{
+							"value": 5,
+							"label": "Equal"
+						},
+						{
+							"value": 6,
+							"label": "Wide picture"
+						}
+					]
+				}
+			}
+		},
+		"cardImage": {
+			"nodeId": "cardImage",
+			"label": "Card image",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"cardBody": {
+			"nodeId": "cardBody",
+			"label": "Card text",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"cardCategory": {
+			"nodeId": "cardCategory",
+			"label": "Category",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardTitle": {
+			"nodeId": "cardTitle",
+			"label": "Card title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardMeta": {
+			"nodeId": "cardMeta",
+			"label": "Date and author",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Card excerpt",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"cardReadMore": {
+			"nodeId": "cardReadMore",
+			"label": "Read more",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Empty message",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Lead story and index",
+			"part": "spread",
+			"variable": "featuredShare",
+			"between": [
+				"leadStory",
+				"indexSide"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "grid",
+			"options": {
+				"standard": {
+					"label": "Standard"
+				},
+				"image-left": {
+					"label": "Image left"
+				},
+				"image-right": {
+					"label": "Image right"
+				},
+				"alternating": {
+					"label": "Alternating"
+				},
+				"grid": {
+					"label": "Grid"
+				},
+				"masonry": {
+					"label": "Masonry"
+				},
+				"featured": {
+					"label": "Featured first"
+				},
+				"text": {
+					"label": "Text only"
+				},
+				"index": {
+					"label": "Dated index"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,96 @@
+{
+	"foldwell-tour": {
+		"props": {
+			"eyebrow": "In the bindery",
+			"heading": "How a book is sewn",
+			"lead": "Folded sections, linen thread and a sewing frame: watch one of our binders sew a book block by hand before it goes into its case.",
+			"title": "Sewing a book block at Foldwell Press",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:foldwell-sewing",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "Filmed in the bindery at Foldwell Press. No sound, captions on."
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+		}
+	},
+	"video-file": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"title": "A short video",
+			"url": {
+				"url": "https://example.com/video.mp4"
+			}
+		}
+	},
+	"muted-loop": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"title": "A short video",
+			"url": {
+				"url": "https://example.com/video.mp4"
+			},
+			"playback": "loop"
+		}
+	},
+	"no-video": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"url": {
+				"url": ""
+			}
+		}
+	},
+	"split": {
+		"props": {
+			"inset": true
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"media-first": {
+		"props": {
+			"align": "end"
+		},
+		"variants": {
+			"layout": "media-first"
+		}
+	},
+	"kestrel-beside": {
+		"props": {
+			"eyebrow": "Before your event",
+			"heading": "Walk the room with us",
+			"lead": "We visit the hall a week before, mark where the stage, speakers and lights go, and check the power. This is what that visit looks like.",
+			"title": "A site visit with Kestrel Event Hire",
+			"url": {
+				"url": "https://vimeo.com/76979871"
+			},
+			"poster": {
+				"assetId": "@media:kestrel-hall",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "A village hall dressed for a reception.",
+			"inset": true,
+			"align": "start"
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "muted"
+		}
+	}
+}

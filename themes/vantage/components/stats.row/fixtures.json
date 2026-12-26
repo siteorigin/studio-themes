@@ -1,0 +1,190 @@
+{
+	"foldwell-figures": {
+		"props": {
+			"eyebrow": "Book printing",
+			"heading": "What a short run looks like",
+			"lead": "",
+			"items": [
+				{
+					"id": "f1",
+					"value": "1",
+					"unit": "copy",
+					"label": "Smallest order we bind",
+					"context": "A thesis, a journal or a gift"
+				},
+				{
+					"id": "f2",
+					"value": "10",
+					"unit": "working days",
+					"label": "Usual time for 100 books",
+					"context": "From an approved proof"
+				},
+				{
+					"id": "f3",
+					"value": "A6–A3",
+					"unit": "",
+					"label": "Page sizes",
+					"context": "Portrait or landscape"
+				},
+				{
+					"id": "f4",
+					"value": "24",
+					"unit": "hours",
+					"label": "To reply to a quote request",
+					"context": "Monday to Friday"
+				}
+			],
+			"note": "Times are for paperbacks and sewn hardbacks on papers we keep in stock."
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "",
+					"label": "First figure",
+					"context": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"value": "2",
+					"unit": "",
+					"label": "Second figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "3",
+					"unit": "",
+					"label": "Third figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "4",
+					"unit": "",
+					"label": "Fourth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-5",
+					"value": "5",
+					"unit": "",
+					"label": "Fifth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-6",
+					"value": "6",
+					"unit": "",
+					"label": "Sixth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-7",
+					"value": "7",
+					"unit": "",
+					"label": "Seventh figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-8",
+					"value": "8",
+					"unit": "",
+					"label": "Eighth figure",
+					"context": "When or how it was measured"
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "",
+					"label": "First figure",
+					"context": "When or how it was measured"
+				}
+			]
+		}
+	},
+	"units-and-context": {
+		"props": {
+			"lead": "A sentence that introduces the figures and says what they describe.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1,250",
+					"unit": "units",
+					"label": "A figure with a unit after it",
+					"context": "A line on when or how it was measured"
+				},
+				{
+					"id": "item-2",
+					"value": "48",
+					"unit": "hours",
+					"label": "A figure in hours",
+					"context": "A line on when or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "4.5",
+					"unit": "%",
+					"label": "A figure in per cent",
+					"context": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"kestrel-split-inverse": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Sizes of room we equip",
+			"lead": "Each PA package is set up and run by our own crew.",
+			"items": [
+				{
+					"id": "k1",
+					"value": "50",
+					"unit": "people",
+					"label": "Smallest package",
+					"context": "Two speakers and a mixer"
+				},
+				{
+					"id": "k2",
+					"value": "200",
+					"unit": "people",
+					"label": "Halls and marquees",
+					"context": "With monitors and a stage"
+				},
+				{
+					"id": "k3",
+					"value": "600",
+					"unit": "people",
+					"label": "Largest package",
+					"context": "Line array and two crew"
+				}
+			],
+			"note": ""
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "inverse"
+		}
+	}
+}

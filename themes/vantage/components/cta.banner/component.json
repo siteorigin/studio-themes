@@ -1,0 +1,321 @@
+{
+	"componentId": "cta.banner",
+	"contractVersion": 1,
+	"name": "Call to action",
+	"description": "Close with a statement, a practical fact and a clear next step.",
+	"category": "conversion",
+	"tags": [
+		"cta",
+		"call to action",
+		"banner",
+		"contact",
+		"sign up",
+		"book",
+		"conversion",
+		"closing"
+	],
+	"icon": "megaphone",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text",
+			"maxLength": 100
+		},
+		"heading": {
+			"type": "string",
+			"label": "Statement",
+			"default": "Not sure what you need?",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 120,
+			"description": "The first part of the sentence, set in display type."
+		},
+		"turn": {
+			"type": "string",
+			"label": "Turn",
+			"default": "Bring the file.",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 100,
+			"description": "The sentence's second part, set bold on a line of its own: what the statement comes to."
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Tell us what the book is for and who will read it. We’ll suggest a paper, a size and a binding, and price it before anything is printed.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 520,
+			"description": "A sentence on what happens when someone gets in touch."
+		},
+		"fact": {
+			"type": "string",
+			"label": "Practical fact",
+			"default": "",
+			"group": "Text",
+			"maxLength": 16,
+			"description": "A short fact such as a size, a level or a turnaround."
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Actions",
+			"maxLength": 92
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Second label",
+			"default": "",
+			"description": "Offer a quieter next step, such as looking at the work before booking a visit.",
+			"group": "Actions",
+			"maxLength": 92
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Second link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions",
+			"description": "Choose where the second action goes. Both a label and a destination are needed."
+		},
+		"secondaryStyle": {
+			"type": "enum",
+			"label": "Second action",
+			"default": "text",
+			"options": [
+				{
+					"value": "text",
+					"label": "Text with arrow"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline button"
+				}
+			],
+			"group": "Actions"
+		},
+		"frame": {
+			"type": "enum",
+			"label": "Frame",
+			"default": "band",
+			"options": [
+				{
+					"value": "panel",
+					"label": "Inset panel"
+				},
+				{
+					"value": "band",
+					"label": "Edge to edge"
+				}
+			],
+			"description": "Edge to edge runs the band across the window. Inset panel keeps it within the content's width."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"turn",
+		"lead",
+		"fact",
+		"primaryLabel",
+		"secondaryLabel"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Panel",
+			"styleControls": [
+				"background",
+				"backgroundImage",
+				"parallax",
+				"color",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"rowGap"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Copy",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Buttons",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color"
+			]
+		},
+		"turn": {
+			"nodeId": "turn",
+			"label": "Turn",
+			"styleControls": [
+				"fontWeight",
+				"color"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Practical fact",
+			"styleControls": [
+				"background",
+				"color",
+				"hidden"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "muted",
+			"options": {
+				"default": {
+					"label": "Page"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Statement beside"
+				},
+				"start": {
+					"label": "Actions beside"
+				},
+				"stacked": {
+					"label": "Actions below"
+				},
+				"compact": {
+					"label": "Compact strip"
+				}
+			}
+		}
+	}
+}

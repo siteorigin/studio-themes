@@ -1,0 +1,245 @@
+{
+	"foldwell-services": {
+		"props": {
+			"eyebrow": "What we make",
+			"heading": "Printed, sewn and finished in one workshop",
+			"lead": "Three kinds of work under one roof, so a book, its launch cards and the poster for the window can come from the same proof.",
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Book printing",
+					"title": "Short runs of real books, from your PDF",
+					"text": "Sewn or perfect bound, in cloth or card, from twenty copies. We check your file and send a printed proof before the run.",
+					"image": {
+						"assetId": "@media:foldwell-horizon",
+						"alt": "A row of cloth-bound books on a workshop bench"
+					},
+					"side": "auto",
+					"linkLabel": "Book printing",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/books"
+					},
+					"caption": ""
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Letterpress",
+					"title": "Cards and invitations you can feel",
+					"text": "Set and printed on our platen press, one color at a time, on heavy cotton board.",
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": "A cast-iron platen press beside a stack of printed cards"
+					},
+					"side": "auto",
+					"linkLabel": "Letterpress cards",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/letterpress"
+					},
+					"caption": ""
+				},
+				{
+					"id": "r3",
+					"eyebrow": "Large format",
+					"title": "Posters and banners for the window, the stand and the hall",
+					"text": "Printed while you wait for most sizes up to A0, on paper, vinyl or fabric.",
+					"image": {
+						"assetId": "@media:foldwell-large-format",
+						"alt": "A wide-format printer feeding out a large poster"
+					},
+					"side": "auto",
+					"linkLabel": "Large format",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/large-format"
+					},
+					"caption": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "alternate"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Short label",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Short label",
+					"title": "Second row",
+					"text": "A sentence or two about the second row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Short label",
+					"title": "Third row",
+					"text": "A sentence or two about the third row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"eyebrow": "Short label",
+					"title": "Fourth row",
+					"text": "A sentence or two about the fourth row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"eyebrow": "Short label",
+					"title": "Fifth row",
+					"text": "A sentence or two about the fifth row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-6",
+					"eyebrow": "Short label",
+					"title": "Sixth row",
+					"text": "A sentence or two about the sixth row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Short label",
+					"title": "First row",
+					"text": "A sentence or two about the first row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"saturday-courses-muted": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Three ways to spend a Saturday",
+			"lead": "",
+			"pictureFirst": true,
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Pottery",
+					"title": "Wheel-throwing for beginners",
+					"text": "Four Saturday mornings at the wheel, from centering the clay to a set of bowls you take home glazed. Clay and firing are included.",
+					"image": {
+						"assetId": "@media:saturday-horizon",
+						"alt": "Children and adults making pots around a long table"
+					},
+					"side": "auto",
+					"linkLabel": "Ask about a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/courses/wheel"
+					},
+					"caption": ""
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Painting",
+					"title": "Evening watercolor",
+					"text": "Six evenings of landscapes in watercolor, with paper and paints provided for the first session.",
+					"image": {
+						"assetId": "@media:saturday-painting",
+						"alt": "Adults painting watercolor landscapes at easels"
+					},
+					"side": "auto",
+					"linkLabel": "Evening watercolor",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/courses/watercolour"
+					},
+					"caption": "Spring term, Thursday evenings"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "end"
+		}
+	}
+}

@@ -1,0 +1,247 @@
+{
+	"componentId": "block.table",
+	"contractVersion": 1,
+	"name": "Table",
+	"description": "A table with named columns and an optional caption, such as a price list, a timetable or a comparison, with no heading or section of its own. Every cell keeps its column header, and a wide table scrolls sideways on a phone. A block: it goes inside a column, a grid cell or a component’s slot, or into a design that supplies the heading and spacing around it.",
+	"category": "content",
+	"tags": [
+		"table",
+		"data table",
+		"rows",
+		"columns",
+		"price list",
+		"timetable",
+		"schedule",
+		"comparison",
+		"specifications",
+		"block"
+	],
+	"icon": "table",
+	"properties": {
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"description": "A short title for the table, shown above it and read out before it. It also names the table’s scrolling area. Leave it empty when a heading beside the table already says what it is.",
+			"maxLength": 240,
+			"group": "Table"
+		},
+		"table": {
+			"type": "table",
+			"label": "Table",
+			"published": true,
+			"default": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Job"
+					},
+					{
+						"id": "col_when",
+						"label": "Ready"
+					},
+					{
+						"id": "col_price",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "25 paperbacks, A5"
+								}
+							],
+							"col_when": [
+								{
+									"text": "10 working days"
+								}
+							],
+							"col_price": [
+								{
+									"text": "From $9 a copy"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Cloth-bound thesis"
+								}
+							],
+							"col_when": [
+								{
+									"text": "A week"
+								}
+							],
+							"col_price": [
+								{
+									"text": "From $65"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_item": [
+								{
+									"text": "A1 poster"
+								}
+							],
+							"col_when": [
+								{
+									"text": "Next working day"
+								}
+							],
+							"col_price": [
+								{
+									"text": "From $18"
+								}
+							]
+						}
+					}
+				]
+			},
+			"sampleDefault": true,
+			"group": "Table"
+		},
+		"rowHeaders": {
+			"type": "boolean",
+			"label": "Use the first column as row headings",
+			"default": false,
+			"description": "Pin a name or date at the start as the other columns scroll past. Screen readers use it to identify the row.",
+			"group": "Table"
+		},
+		"shortLabels": {
+			"type": "boolean",
+			"label": "Narrow first column",
+			"default": false,
+			"description": "Use for short labels such as a day, size or week number. Up to three columns can share a narrow screen. Longer tables still scroll.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "rowHeaders",
+						"equals": true
+					}
+				}
+			],
+			"group": "Table"
+		},
+		"tableStyle": {
+			"type": "enum",
+			"label": "Dividers",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Ruled rows"
+				},
+				{
+					"value": "striped",
+					"label": "Striped rows"
+				},
+				{
+					"value": "grid",
+					"label": "Rows and columns"
+				}
+			],
+			"group": "Display"
+		},
+		"highlightLast": {
+			"type": "boolean",
+			"label": "Emphasize the final row",
+			"default": false,
+			"group": "Display",
+			"description": "Use this for the total or the final step. Group headings keep their own style."
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Table block",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"maxWidth"
+			]
+		},
+		"table": {
+			"nodeId": "table",
+			"label": "Table",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border"
+			]
+		},
+		"columnHead": {
+			"nodeId": "columnHead",
+			"label": "Column and group headings",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"rowHead": {
+			"nodeId": "rowHead",
+			"label": "Row heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"cell": {
+			"nodeId": "cell",
+			"label": "Cell",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		}
+	},
+	"variantAxes": {
+		"density": {
+			"label": "Cell spacing",
+			"prop": "variant_density",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
+				},
+				"relaxed": {
+					"label": "Roomy"
+				}
+			}
+		}
+	},
+	"insertAs": "element"
+}

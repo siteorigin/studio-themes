@@ -1,0 +1,13 @@
+{
+	"own-labels": {
+		"props": {
+			"quantityLabel": "A quantity label",
+			"buttonLabel": "A button label"
+		}
+	},
+	"no-quantity": {
+		"props": {
+			"showQuantity": false
+		}
+	}
+}

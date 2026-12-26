@@ -1,0 +1,172 @@
+{
+	"componentId": "block.audio",
+	"contractVersion": 1,
+	"name": "Compact audio",
+	"description": "One recording in the browser’s own audio player that fills the width it is given, with its title, an artist or subtitle, an optional transcript and an optional download link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"category": "media",
+	"tags": [
+		"audio",
+		"podcast",
+		"music",
+		"song",
+		"mp3",
+		"sound",
+		"recording",
+		"episode",
+		"player",
+		"listen",
+		"transcript",
+		"sermon",
+		"interview",
+		"pronunciation",
+		"voiceover",
+		"compact",
+		"block",
+		"column"
+	],
+	"icon": "audio-lines",
+	"insertAs": "element",
+	"properties": {
+		"title": {
+			"type": "string",
+			"label": "Title",
+			"default": "",
+			"maxLength": 200,
+			"description": "What the recording is, such as an episode’s number and name. Screen readers name the player with it."
+		},
+		"artist": {
+			"type": "string",
+			"label": "Artist or subtitle",
+			"default": "",
+			"maxLength": 200,
+			"description": "Who made it, or a line about it, such as the show’s or the album’s name."
+		},
+		"audio": {
+			"type": "audio",
+			"label": "Recording",
+			"default": {
+				"url": ""
+			},
+			"description": "A recording from Assets (MP3, M4A, Ogg, Opus or WAV), or the https:// address of one on the web. The player loads only its length until a visitor presses Play."
+		},
+		"transcript": {
+			"type": "richtext",
+			"label": "Transcript",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "What is said in the recording, for visitors who can’t listen or would rather read. It opens under the player."
+		},
+		"transcriptLabel": {
+			"type": "string",
+			"label": "Transcript button",
+			"default": "Transcript",
+			"maxLength": 60
+		},
+		"showDownload": {
+			"type": "boolean",
+			"label": "Offer a download",
+			"default": false,
+			"description": "Adds a link that saves the recording under its own file name. Only a recording from Assets can be downloaded."
+		},
+		"downloadLabel": {
+			"type": "string",
+			"label": "Download link",
+			"default": "Download",
+			"maxLength": 60
+		}
+	},
+	"copyFields": [
+		"artist",
+		"transcript"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Audio",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"color",
+				"radius",
+				"hidden",
+				"gap",
+				"maxWidth"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"artist": {
+			"nodeId": "artist",
+			"label": "Artist",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"player": {
+			"nodeId": "player",
+			"label": "Player",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"extras": {
+			"nodeId": "extras",
+			"label": "Transcript and download",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"transcriptLabel": {
+			"nodeId": "transcriptLabel",
+			"label": "Transcript label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"transcript": {
+			"nodeId": "transcript",
+			"label": "Transcript",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"download": {
+			"nodeId": "download",
+			"label": "Download link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Plain"
+				},
+				"card": {
+					"label": "Card"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

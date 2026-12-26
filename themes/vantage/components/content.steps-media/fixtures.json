@@ -1,0 +1,251 @@
+{
+	"kestrel-hire": {
+		"props": {
+			"eyebrow": "How hire works",
+			"heading": "From the first call to the last cable coiled",
+			"lead": "Tell us about the room and the day; we bring the kit, set it up and take it away again.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Tell us about the room",
+					"description": "Send the venue, the date and roughly how many people. We will ask about power, access and curfew, and suggest a package that fits.",
+					"image": {
+						"assetId": "@media:kestrel-hall",
+						"alt": "A village hall dressed for a reception, with speakers on stands"
+					},
+					"linkLabel": "Check dates",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "s2",
+					"title": "We build it the day before",
+					"description": "Our crew arrives with staging, truss and sound on one lorry and builds while the room is quiet, so you can rehearse on the stage.",
+					"image": {
+						"assetId": "@media:kestrel-staging",
+						"alt": "Two crew carrying truss across a field beside a marquee"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"title": "A technician runs the desk",
+					"description": "For any event with a band or speeches, one of our technicians stays to mix and look after the kit until the last song.",
+					"image": {
+						"assetId": "@media:kestrel-faders",
+						"alt": "A finger on a fader of a mixing desk"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"title": "We take it all away",
+					"description": "Everything is packed and out by the venue's curfew, and the floor is left as we found it.",
+					"image": {
+						"assetId": "@media:kestrel-horizon",
+						"alt": "Crew setting up a low stage under a lighting rig"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Second step",
+					"description": "A sentence or two about the second step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Third step",
+					"description": "A sentence or two about the third step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Fourth step",
+					"description": "A sentence or two about the fourth step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Fifth step",
+					"description": "A sentence or two about the fifth step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Sixth step",
+					"description": "A sentence or two about the sixth step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Seventh step",
+					"description": "A sentence or two about the seventh step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "Eighth step",
+					"description": "A sentence or two about the eighth step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "First step",
+					"description": "A sentence or two about the first step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"steps": []
+		}
+	},
+	"inline": {
+		"props": {
+			"numbered": true,
+			"startStep": 2
+		},
+		"variants": {
+			"layout": "inline"
+		}
+	},
+	"expanded": {
+		"props": {
+			"imageShape": "wide"
+		},
+		"variants": {
+			"layout": "expanded"
+		}
+	},
+	"steady": {
+		"props": {
+			"stickyPicture": false,
+			"imageShape": "original"
+		},
+		"variants": {
+			"layout": "media-first"
+		}
+	},
+	"morrow-service-inverse": {
+		"props": {
+			"eyebrow": "Workshop",
+			"heading": "What happens at a full service",
+			"lead": "",
+			"numbered": true,
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Check-over at the counter",
+					"description": "We look over the bike with you and write down anything you have noticed.",
+					"image": {
+						"assetId": "@media:morrow-horizon",
+						"alt": "Bicycles hanging along a white brick wall"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"title": "Strip, clean and true",
+					"description": "Drivetrain off and cleaned, wheels trued, bearings checked and regreased.",
+					"image": {
+						"assetId": "@media:morrow-workshop",
+						"alt": "A mechanic truing a wheel"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"title": "Road test and collect",
+					"description": "Every bike is ridden round the block before we call you to collect it.",
+					"image": {
+						"assetId": "@media:morrow-ride",
+						"alt": "Five cyclists riding single file along a lane"
+					},
+					"linkLabel": "Book in your bike",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "inverse"
+		}
+	}
+}

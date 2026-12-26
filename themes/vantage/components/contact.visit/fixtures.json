@@ -1,0 +1,227 @@
+{
+	"foldwell-visit": {
+		"props": {
+			"eyebrow": "Visit",
+			"heading": "Come and see the bindery",
+			"lead": "Bring your proofs, choose your paper in person, or collect an order from the shop counter.",
+			"image": {
+				"assetId": "@media:foldwell-letterpress",
+				"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
+			},
+			"address": "Unit 4, Tanner’s Yard\nKendal LA9 4HE",
+			"directionsLabel": "Get directions",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"access": "Five minutes’ walk from Kendal station. Step-free entrance from the yard; two parking spaces by the door.",
+			"hours": [
+				{
+					"id": "h1",
+					"day": "Monday to Friday",
+					"time": "9:00–17:30",
+					"note": ""
+				},
+				{
+					"id": "h2",
+					"day": "Saturday",
+					"time": "10:00–14:00",
+					"note": "Shop only; the bindery is closed"
+				},
+				{
+					"id": "h3",
+					"day": "Sunday",
+					"time": "Closed",
+					"note": ""
+				}
+			],
+			"notice": "Closed 24 December to 2 January.",
+			"actionLabel": "Book a paper consultation",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"access": "",
+			"address": "",
+			"hours": []
+		}
+	},
+	"one-item": {
+		"props": {
+			"hours": [
+				{
+					"id": "hours-1",
+					"day": "Weekdays",
+					"time": "By appointment",
+					"note": ""
+				}
+			]
+		}
+	},
+	"max-items": {
+		"props": {
+			"hours": [
+				{
+					"id": "hours-1",
+					"day": "Day 1",
+					"time": "Noon",
+					"note": ""
+				},
+				{
+					"id": "hours-2",
+					"day": "Day 2",
+					"time": "Noon",
+					"note": ""
+				},
+				{
+					"id": "hours-3",
+					"day": "Day 3",
+					"time": "Noon",
+					"note": ""
+				},
+				{
+					"id": "hours-4",
+					"day": "Day 4",
+					"time": "Noon",
+					"note": ""
+				},
+				{
+					"id": "hours-5",
+					"day": "Day 5",
+					"time": "Noon",
+					"note": ""
+				},
+				{
+					"id": "hours-6",
+					"day": "Day 6",
+					"time": "Noon",
+					"note": ""
+				},
+				{
+					"id": "hours-7",
+					"day": "Day 7",
+					"time": "Noon",
+					"note": ""
+				},
+				{
+					"id": "hours-8",
+					"day": "Day 8",
+					"time": "Noon",
+					"note": ""
+				},
+				{
+					"id": "hours-9",
+					"day": "Day 9",
+					"time": "Noon",
+					"note": ""
+				},
+				{
+					"id": "hours-10",
+					"day": "Day 10",
+					"time": "Noon",
+					"note": ""
+				},
+				{
+					"id": "hours-11",
+					"day": "Day 11",
+					"time": "Noon",
+					"note": ""
+				},
+				{
+					"id": "hours-12",
+					"day": "Day 12",
+					"time": "Noon",
+					"note": ""
+				},
+				{
+					"id": "hours-13",
+					"day": "Day 13",
+					"time": "Noon",
+					"note": ""
+				},
+				{
+					"id": "hours-14",
+					"day": "Day 14",
+					"time": "Noon",
+					"note": ""
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"access": "Describe how to arrive at this location from the closest public transport stop and how to find the accessible entrance."
+		}
+	},
+	"compact": {
+		"props": {
+			"density": "compact"
+		},
+		"variants": {
+			"layout": "stack"
+		}
+	},
+	"hours-first": {
+		"props": {
+			"notice": "A change to the schedule."
+		},
+		"variants": {
+			"layout": "hours-first"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "ساعات الزيارة",
+			"hours": [
+				{
+					"id": "hours-1",
+					"day": "الأحد",
+					"time": "مغلق",
+					"note": ""
+				}
+			]
+		}
+	},
+	"foldwell-detail-muted": {
+		"variants": {
+			"tone": "muted",
+			"layout": "hours-first"
+		},
+		"props": {
+			"heading": "Visit the shop",
+			"image": {
+				"assetId": "@media:foldwell-horizon",
+				"alt": "A row of cloth-bound books on a workshop bench"
+			},
+			"address": "Unit 4, Tanner’s Yard\nKendal LA9 4HE",
+			"hours": [
+				{
+					"id": "h1",
+					"day": "Monday to Friday",
+					"time": "9:00–17:30",
+					"note": ""
+				},
+				{
+					"id": "h2",
+					"day": "Saturday",
+					"time": "10:00–14:00",
+					"note": "Shop only; the bindery is closed"
+				},
+				{
+					"id": "h3",
+					"day": "Sunday",
+					"time": "Closed",
+					"note": ""
+				}
+			]
+		}
+	}
+}

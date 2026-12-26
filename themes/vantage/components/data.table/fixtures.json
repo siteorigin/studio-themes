@@ -1,0 +1,1046 @@
+{
+	"kestrel-rates": {
+		"props": {
+			"eyebrow": "Hire rates",
+			"heading": "What each piece costs to hire",
+			"lead": "Delivered, set up and collected within 30 miles. A weekend runs from Friday afternoon to Monday morning.",
+			"caption": "Hire rates, including VAT",
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Equipment"
+					},
+					{
+						"id": "col_room",
+						"label": "Suits"
+					},
+					{
+						"id": "col_day",
+						"label": "Per day",
+						"align": "end"
+					},
+					{
+						"id": "col_weekend",
+						"label": "Weekend",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "PA for 60 people"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Function rooms, talks"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£85"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£140"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_item": [
+								{
+									"text": "PA for 200 people"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Village halls, receptions"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£160"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£260"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Band PA and monitors"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Live music up to 400"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£340"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£560"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Uplighters, set of 8"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Any room"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£48"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£80"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Stage deck, 2 × 1 m"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Indoors or covered"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£18"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£30"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_6",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Engineer"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Evening, up to 6 hours"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£120"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "—"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"caption": "A caption that runs a little longer than most, to show how it wraps above the table",
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Item"
+					},
+					{
+						"id": "col_1",
+						"label": "Second column",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Third column"
+					},
+					{
+						"id": "col_3",
+						"label": "Fourth column",
+						"align": "end"
+					},
+					{
+						"id": "col_4",
+						"label": "Fifth column"
+					},
+					{
+						"id": "col_5",
+						"label": "Sixth column",
+						"align": "end"
+					},
+					{
+						"id": "col_6",
+						"label": "Seventh column"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$125"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$375"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$625"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Second row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$250"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Bold",
+									"strong": true
+								},
+								{
+									"text": ", "
+								},
+								{
+									"text": "italic",
+									"em": true
+								},
+								{
+									"text": " and "
+								},
+								{
+									"text": "a link",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/"
+									}
+								}
+							],
+							"col_3": [
+								{
+									"text": "$750"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$1,250"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Third row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$375"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,125"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							],
+							"col_5": [
+								{
+									"text": "$1,875"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fourth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$500"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,500"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$2,500"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fifth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$625"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,875"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$3,125"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"row-headings": {
+		"props": {
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Item"
+					},
+					{
+						"id": "col_1",
+						"label": "Second column",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Third column"
+					},
+					{
+						"id": "col_3",
+						"label": "Fourth column",
+						"align": "end"
+					},
+					{
+						"id": "col_4",
+						"label": "Fifth column"
+					},
+					{
+						"id": "col_5",
+						"label": "Sixth column",
+						"align": "end"
+					},
+					{
+						"id": "col_6",
+						"label": "Seventh column"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$125"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$375"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$625"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Second row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$250"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Bold",
+									"strong": true
+								},
+								{
+									"text": ", "
+								},
+								{
+									"text": "italic",
+									"em": true
+								},
+								{
+									"text": " and "
+								},
+								{
+									"text": "a link",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/"
+									}
+								}
+							],
+							"col_3": [
+								{
+									"text": "$750"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$1,250"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Third row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$375"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,125"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							],
+							"col_5": [
+								{
+									"text": "$1,875"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fourth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$500"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,500"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$2,500"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fifth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$625"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,875"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$3,125"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"one-row": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Item"
+					},
+					{
+						"id": "col_when",
+						"label": "When"
+					},
+					{
+						"id": "col_price",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "First item"
+								}
+							],
+							"col_when": [
+								{
+									"text": "Mondays"
+								}
+							],
+							"col_price": [
+								{
+									"text": "$10"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"table-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"caption": ""
+		}
+	},
+	"no-rows": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Item"
+					},
+					{
+						"id": "col_when",
+						"label": "When"
+					},
+					{
+						"id": "col_price",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": []
+			}
+		}
+	},
+	"split": {
+		"props": {
+			"tableStyle": "grid"
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"reading": {
+		"props": {
+			"highlightLast": true,
+			"density": "compact"
+		},
+		"variants": {
+			"layout": "reading"
+		}
+	},
+	"centered": {
+		"props": {
+			"tableStyle": "striped",
+			"density": "relaxed"
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"short": {
+		"props": {
+			"caption": "Sizes",
+			"rowHeaders": true,
+			"shortLabels": true,
+			"table": {
+				"columns": [
+					{
+						"id": "code",
+						"label": "Code"
+					},
+					{
+						"id": "size",
+						"label": "Size"
+					}
+				],
+				"rows": [
+					{
+						"id": "s",
+						"cells": {
+							"code": [
+								{
+									"text": "S"
+								}
+							],
+							"size": [
+								{
+									"text": "Small"
+								}
+							]
+						}
+					},
+					{
+						"id": "m",
+						"cells": {
+							"code": [
+								{
+									"text": "M"
+								}
+							],
+							"size": [
+								{
+									"text": "Medium"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"kestrel-split-muted": {
+		"variants": {
+			"layout": "split",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Hire rates",
+			"lead": "Delivered, set up and collected within 30 miles.",
+			"caption": "",
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Equipment"
+					},
+					{
+						"id": "col_room",
+						"label": "Suits"
+					},
+					{
+						"id": "col_day",
+						"label": "Per day",
+						"align": "end"
+					},
+					{
+						"id": "col_weekend",
+						"label": "Weekend",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "PA for 60 people"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Function rooms, talks"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£85"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£140"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_item": [
+								{
+									"text": "PA for 200 people"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Village halls, receptions"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£160"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£260"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Band PA and monitors"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Live music up to 400"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£340"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£560"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Uplighters, set of 8"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Any room"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£48"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£80"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Stage deck, 2 × 1 m"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Indoors or covered"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£18"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "£30"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_6",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Engineer"
+								}
+							],
+							"col_room": [
+								{
+									"text": "Evening, up to 6 hours"
+								}
+							],
+							"col_day": [
+								{
+									"text": "£120"
+								}
+							],
+							"col_weekend": [
+								{
+									"text": "—"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true,
+			"highlightLast": false
+		}
+	}
+}

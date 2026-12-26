@@ -603,3 +603,45 @@ Published, MIT-0. Brief: `themes/waypost/BRIEF.md`.
     their natural ratio.
   - `media`: a large first picture over a ruled mosaic, or beside its heading on a panel of colour.
   - `contact`, `booking`: an enquiry beside a panel of colour or a key column; a band saying a request is no booking.
+
+## Vantage (`vantage`)
+
+In progress, MIT-0. Brief: `themes/vantage/BRIEF.md`. The spiritual successor to SiteOrigin's Vantage WordPress theme.
+
+- **Audience:** small businesses that do several things at once: a printer that binds and sells, a hire firm with
+  packages, a bike shop with a workshop and rides, a school with classes and fees. The people who once chose a broad
+  WordPress theme and a page builder, who now want the same breadth calm and finished without a designer.
+- **Mood:** calm, credible and broad: a well-run high-street business, not a startup or a magazine.
+- **Signature:** a wide photograph of the work with one detail of it brought close in a circle that sits on the edge
+  between two grounds; the same circle recurs on a directory's edge holding a picture, a short fact, a price or a date.
+  Headings are light and turn bold for their second part ("Your PDF. **A real book.**").
+- **Fonts:** Libre Franklin for headings (light, with a heavy turn); DM Sans for reading; Inter for figures. Each look
+  brings its own display face.
+- **Colour:** white and mist grounds, charcoal for the navigation band, footer and discs, and one action colour to a
+  look (action blue in the theme's own).
+- **Surface model:** flat grounds and hairlines; directories with a mist name column; square-cornered pictures, 4 px
+  controls, true circles for details; no shadows on sections.
+- **Motion:** none by default; colour changes on controls.
+- **Kits:**
+  - Foldwell Press (printers and bookbinders, the default; the theme's own look): the bench of cloth-bound books with
+    the sewn spine in the circle; each trade its own section with prices.
+  - Common Tongue (evening language school; Copybook): no photographs; the levels taught in a disc on the opening's
+    edge, courses by level, the timetable with the fees.
+  - Kestrel Event Hire (staging, sound and lighting; After Hours): dark, the stage beside the words with the faders
+    in the circle; packages with prices in discs.
+  - Morrow Cycle Co. (bikes, workshop and rides; Spoke): the workshop wall with the hub in the circle; a price menu
+    and dated rides.
+  - The Saturday School (art and garden classes; Orchard): the art room's table with a thumbprinted pot; classes by
+    age, class times and a free first session.
+- **Looks:** its own (white, mist and action blue); Copybook (cream, Fraunces, teal); After Hours (dark, Space
+  Grotesk); Spoke (Plus Jakarta Sans, green); Orchard (Lora, clay).
+- **Layouts worth knowing:** Timetable and Events page layouts beside the six Studio asks for; entry layouts for an
+  article and an offer.
+- **Moves by family:**
+  - `shell`: an identity row with a practical line and one action over a charcoal band, the current page a white tab
+    and only the band pinned; one charcoal bar on phones; a charcoal directory footer signed off with a bold turn.
+  - `hero`, `intro`: the picture across the window (horizon) or beside the words, the detail circle on its edge; inner
+    titles on mist with an optional circle on the lower edge.
+  - `features`, `pricing`, `content`, `contact`, `team`: directories on a mist name column with a circle on the column
+    edge; prices, step numbers and dates in discs.
+  - `cta`: a statement band, light then bold, the action beside it.

@@ -1,0 +1,226 @@
+{
+	"componentId": "block.stat",
+	"contractVersion": 1,
+	"name": "Stat card",
+	"description": "One large figure with an optional unit, a short label and a footnote for its source or date. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"category": "social-proof",
+	"tags": [
+		"stat",
+		"statistic",
+		"number",
+		"figure",
+		"metric",
+		"result",
+		"fact",
+		"card",
+		"block"
+	],
+	"icon": "chart-no-axes-column",
+	"properties": {
+		"value": {
+			"type": "string",
+			"label": "Value",
+			"default": "3",
+			"sampleDefault": true
+		},
+		"unit": {
+			"type": "string",
+			"label": "Unit",
+			"default": "days"
+		},
+		"label": {
+			"type": "string",
+			"label": "Label",
+			"default": "To price a job",
+			"sampleDefault": true
+		},
+		"footnote": {
+			"type": "string",
+			"label": "Footnote",
+			"default": "Working days from the day we have the details.",
+			"multiline": true,
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"value",
+		"unit",
+		"label",
+		"footnote"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "div",
+			"children": [
+				{
+					"kind": "element",
+					"id": "md-figure",
+					"tag": "dl",
+					"when": {
+						"$prop": "label"
+					},
+					"children": [
+						{
+							"kind": "element",
+							"id": "label",
+							"tag": "dt",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-label",
+									"tag": "span",
+									"text": {
+										"$prop": "label"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-value-row",
+							"tag": "dd",
+							"children": [
+								{
+									"kind": "text",
+									"id": "value",
+									"tag": "span",
+									"text": {
+										"$prop": "value"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "unit",
+									"tag": "span",
+									"text": {
+										"$prop": "unit"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "md-reading",
+					"tag": "p",
+					"unless": {
+						"$prop": "label"
+					},
+					"children": [
+						{
+							"kind": "text",
+							"id": "md-value",
+							"tag": "span",
+							"text": {
+								"$prop": "value"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "md-unit",
+							"tag": "span",
+							"text": {
+								"$prop": "unit"
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "footnote",
+					"tag": "p",
+					"text": {
+						"$prop": "footnote"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing",
+				"gap",
+				"maxWidth",
+				"minHeight"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Figure and label",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Value",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"unit": {
+			"nodeId": "unit",
+			"label": "Unit",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"footnote": {
+			"nodeId": "footnote",
+			"label": "Footnote",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Card"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"insertAs": "element"
+}

@@ -1,0 +1,142 @@
+{
+	"foldwell": {
+		"props": {
+			"heading": "Your idea.",
+			"turn": "On paper.",
+			"lead": "Bring a file or a rough sketch to our workshop on Mill Lane.",
+			"primaryLabel": "Get a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"image": {
+				"assetId": "@media:foldwell-horizon",
+				"alt": "A row of cloth-bound books in muted colors on a workshop bench, a sewn book block, bone folder and thread beside them"
+			},
+			"eyebrow": "Printers and bookbinders"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"primaryLabel": "An action",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			},
+			"image": {
+				"assetId": "@media:foldwell-horizon",
+				"alt": "A row of cloth-bound books in muted colors on a workshop bench, a sewn book block, bone folder and thread beside them"
+			},
+			"titleSize": "compact"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"no-picture": {
+		"props": {
+			"heading": "Your PDF.",
+			"turn": "A real book.",
+			"lead": "We print, sew and bind short runs of books, from twenty-five copies of a family history to a thousand of a novel, in a workshop on Mill Lane.",
+			"primaryLabel": "Get a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"secondaryLabel": "See what we make",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"whole": {
+		"props": {
+			"heading": "Bikes, built and mended.",
+			"turn": "Ridden on Saturdays.",
+			"lead": "We print, sew and bind short runs of books, from twenty-five copies of a family history to a thousand of a novel, in a workshop on Mill Lane.",
+			"primaryLabel": "Get a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"secondaryLabel": "See what we make",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"image": {
+				"assetId": "@media:morrow-horizon",
+				"alt": "Bicycles hanging in a row along a white brick wall, a bike on a repair stand by a workbench"
+			},
+			"pictureFit": "contain",
+			"titleSize": "compact"
+		}
+	},
+	"whole-start-inverse": {
+		"props": {
+			"heading": "The stage, the sound, the light.",
+			"turn": "Set up by nine.",
+			"lead": "We print, sew and bind short runs of books, from twenty-five copies of a family history to a thousand of a novel, in a workshop on Mill Lane.",
+			"primaryLabel": "Get a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"secondaryLabel": "See what we make",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"image": {
+				"assetId": "@media:kestrel-horizon",
+				"alt": "Crew setting up a low stage under a lighting rig in a warehouse, flight cases on the floor"
+			},
+			"pictureFit": "contain",
+			"titleSize": "compact"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"replacement": {
+		"props": {
+			"heading": "Your PDF.",
+			"turn": "A real book.",
+			"lead": "We print, sew and bind short runs of books, from twenty-five copies of a family history to a thousand of a novel, in a workshop on Mill Lane.",
+			"primaryLabel": "Get a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"secondaryLabel": "See what we make",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"image": {
+				"assetId": "@media:kestrel-horizon",
+				"alt": "A stage"
+			}
+		}
+	}
+}

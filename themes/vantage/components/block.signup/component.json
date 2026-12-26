@@ -1,0 +1,551 @@
+{
+	"componentId": "block.signup",
+	"contractVersion": 1,
+	"name": "Signup form",
+	"description": "A compact signup card with a heading, a sentence and an email field, for a newsletter or a waiting list. It sends to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms) and cannot send until it is connected to one. A block: it goes inside a column, a grid cell or a component’s slot. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"category": "conversion",
+	"tags": [
+		"signup",
+		"sign up",
+		"newsletter",
+		"subscribe",
+		"email",
+		"waiting list",
+		"form",
+		"compact",
+		"block"
+	],
+	"icon": "mail-plus",
+	"insertAs": "element",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text",
+			"maxLength": 100
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Workshop news",
+			"group": "Text",
+			"maxLength": 180
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h3",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A short letter when there is a new guide or a new paper in the workshop, about once a month.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 520,
+			"description": "A sentence on what people receive when they sign up, and how often."
+		},
+		"fields": {
+			"type": "list",
+			"label": "Fields",
+			"itemLabel": "Field",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Field",
+					"sampleDefault": true
+				},
+				"name": {
+					"type": "string",
+					"label": "Field name",
+					"default": "",
+					"description": "The name this answer is sent under. Changing the label keeps it; clear it to make a new one from the label."
+				},
+				"type": {
+					"type": "enum",
+					"label": "Type",
+					"default": "text",
+					"options": [
+						{
+							"value": "text",
+							"label": "Short text"
+						},
+						{
+							"value": "email",
+							"label": "Email address"
+						},
+						{
+							"value": "tel",
+							"label": "Telephone"
+						},
+						{
+							"value": "url",
+							"label": "Web address"
+						},
+						{
+							"value": "number",
+							"label": "Number"
+						},
+						{
+							"value": "textarea",
+							"label": "Long text"
+						},
+						{
+							"value": "date",
+							"label": "Date"
+						},
+						{
+							"value": "time",
+							"label": "Time"
+						},
+						{
+							"value": "choice",
+							"label": "Single choice"
+						},
+						{
+							"value": "checkboxes",
+							"label": "Multiple choice"
+						},
+						{
+							"value": "select",
+							"label": "Dropdown"
+						},
+						{
+							"value": "checkbox",
+							"label": "Checkbox"
+						},
+						{
+							"value": "file",
+							"label": "File upload"
+						},
+						{
+							"value": "hidden",
+							"label": "Hidden value"
+						}
+					]
+				},
+				"options": {
+					"type": "choices",
+					"label": "Choices",
+					"default": [],
+					"description": "The answers a visitor picks from. Each is sent as the label it was first given, so renaming it keeps its answers together."
+				},
+				"required": {
+					"type": "boolean",
+					"label": "Required",
+					"default": false
+				},
+				"placeholder": {
+					"type": "string",
+					"label": "Placeholder",
+					"default": ""
+				},
+				"accept": {
+					"type": "string",
+					"label": "Accepted files",
+					"default": "",
+					"description": "The kinds of file the chooser offers, such as .pdf, .docx or image/*. Empty: any file. Files need a form service that takes them, such as Netlify Forms, or a Formspree, Basin, Getform or Web3Forms plan with uploads."
+				},
+				"hint": {
+					"type": "string",
+					"label": "Hint",
+					"default": "",
+					"description": "Shown under the file chooser, such as “PDF or Word, up to 5 MB”. The form service sets the real limit."
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "",
+					"description": "Sent with every message and never shown. Leave it empty to send the path of the page the form was sent from, such as /properties/oak-house/."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"max": 12,
+			"titleField": "label"
+		},
+		"fieldStyle": {
+			"type": "enum",
+			"label": "Field edges",
+			"default": "boxed",
+			"options": [
+				{
+					"value": "boxed",
+					"label": "Box"
+				},
+				{
+					"value": "underline",
+					"label": "Underline"
+				}
+			],
+			"group": "Display"
+		},
+		"pairFields": {
+			"type": "boolean",
+			"label": "Pair short fields when they fit",
+			"default": true,
+			"group": "Display"
+		},
+		"messageRows": {
+			"type": "number",
+			"label": "Lines in long answers",
+			"group": "Display",
+			"default": 5,
+			"min": 2,
+			"max": 12,
+			"step": 1
+		},
+		"buttonAlign": {
+			"type": "enum",
+			"label": "Button position",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Automatic"
+				},
+				{
+					"value": "start",
+					"label": "Start"
+				},
+				{
+					"value": "center",
+					"label": "Center"
+				},
+				{
+					"value": "end",
+					"label": "End"
+				},
+				{
+					"value": "fill",
+					"label": "Full width"
+				}
+			],
+			"group": "Display"
+		},
+		"provider": {
+			"type": "enum",
+			"label": "Form service",
+			"default": "endpoint",
+			"options": [
+				{
+					"value": "endpoint",
+					"label": "Form endpoint (Formspree, Basin, Getform…)"
+				},
+				{
+					"value": "web3forms",
+					"label": "Web3Forms"
+				},
+				{
+					"value": "netlify",
+					"label": "Netlify Forms (Netlify hosting only)"
+				}
+			],
+			"group": "Sending"
+		},
+		"endpoint": {
+			"type": "string",
+			"label": "Form endpoint URL",
+			"default": "",
+			"description": "The HTTPS address your form service gives you, such as https://formspree.io/f/abc123, or one of the site’s own API endpoints, such as /api/contact, on a Node.js server.",
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "endpoint"
+					}
+				}
+			]
+		},
+		"accessKey": {
+			"type": "string",
+			"label": "Web3Forms access key",
+			"default": "",
+			"description": "Only used with Web3Forms.",
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "web3forms"
+					}
+				}
+			]
+		},
+		"formName": {
+			"type": "string",
+			"label": "Form name",
+			"default": "newsletter",
+			"description": "Names the form: the site’s analytics count its submissions by it, and Netlify Forms lists its messages under it. Give each form on the site its own.",
+			"group": "Sending"
+		},
+		"turnstileSiteKey": {
+			"type": "string",
+			"label": "Cloudflare Turnstile site key",
+			"maxLength": 32,
+			"default": "",
+			"description": "The public site key of a Cloudflare Turnstile widget, for a form that sends to a form service’s HTTPS endpoint or Web3Forms. Its secret key goes in the form service’s settings, never here. Empty: no check.",
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "provider",
+						"equals": "netlify"
+					}
+				}
+			]
+		},
+		"submitLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "Sign up",
+			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
+			"group": "Messages",
+			"maxLength": 96
+		},
+		"successMessage": {
+			"type": "string",
+			"label": "Sent message",
+			"default": "",
+			"multiline": true,
+			"description": "Empty: the sent message of the site’s visitor text, in the page’s language.",
+			"group": "Messages"
+		},
+		"errorMessage": {
+			"type": "string",
+			"label": "Error message",
+			"default": "",
+			"multiline": true,
+			"description": "Empty: the not-sent message of the site’s visitor text, in the page’s language.",
+			"group": "Messages"
+		},
+		"privacyNotice": {
+			"type": "richtext",
+			"label": "Privacy notice",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
+			"group": "Messages"
+		},
+		"redirect": {
+			"type": "link",
+			"label": "After sending, go to",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "A page of the site or a web address visitors go to once their message is sent, such as a thank-you page. It opens in the same tab. None: they stay and read the sent message.",
+			"group": "Messages"
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Form card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"maxWidth"
+			]
+		},
+		"inner": {
+			"nodeId": "inner",
+			"label": "Card padding",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"gap",
+				"minHeight"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Form side",
+			"styleControls": [
+				"width"
+			]
+		},
+		"fieldRow": {
+			"nodeId": "fieldRow",
+			"label": "Field row",
+			"styleControls": [
+				"marginBlockEnd"
+			]
+		},
+		"oneRow": {
+			"nodeId": "oneRow",
+			"label": "Field and button",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Field labels",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"field": {
+			"nodeId": "field",
+			"label": "Fields",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"submit": {
+			"nodeId": "submit",
+			"label": "Send button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"privacy": {
+			"nodeId": "privacy",
+			"label": "Privacy notice",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Card"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"mat": {
+					"label": "Picture surround"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Automatic"
+				},
+				"stacked": {
+					"label": "Stacked"
+				},
+				"centered": {
+					"label": "Centered introduction"
+				}
+			}
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"lead"
+	]
+}

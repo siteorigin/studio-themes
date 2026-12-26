@@ -1,0 +1,478 @@
+{
+	"componentId": "team.grid",
+	"contractVersion": 1,
+	"name": "Team",
+	"description": "Portraits, names, roles and biographies in columns or a ruled directory.",
+	"category": "social-proof",
+	"tags": [
+		"team",
+		"people",
+		"staff",
+		"about",
+		"founders",
+		"employees"
+	],
+	"icon": "users",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Who makes your book",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Three people and one room: the book is printed, sewn and bound where you can see it being made.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"portraitShape": {
+			"type": "enum",
+			"label": "Portrait shape",
+			"default": "portrait",
+			"options": [
+				{
+					"value": "portrait",
+					"label": "Portrait"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "round",
+					"label": "Round"
+				},
+				{
+					"value": "original",
+					"label": "Original proportions"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "directory"
+					},
+					"value": "round"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "profiles"
+					},
+					"value": "landscape"
+				}
+			],
+			"description": "Applies to the grids. The directory uses a square portrait."
+		},
+		"people": {
+			"type": "list",
+			"label": "People",
+			"itemLabel": "Person",
+			"fields": {
+				"portrait": {
+					"type": "image",
+					"label": "Portrait",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Finisher",
+					"required": true,
+					"sampleDefault": true,
+					"maxLength": 128
+				},
+				"role": {
+					"type": "string",
+					"label": "Role",
+					"default": "",
+					"maxLength": 160
+				},
+				"bio": {
+					"type": "string",
+					"label": "Bio",
+					"default": "",
+					"multiline": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Profile link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Where the name goes when it is clicked: a profile page, a mailto: address or a professional profile. Leave it empty for a name that is not a link."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Printer",
+					"role": "Book printing and large format",
+					"bio": "Checks every file by hand before a sheet is run, and runs the digital press.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Binder",
+					"role": "Hand binding and repairs",
+					"bio": "Sews and cases each hardback on the frame by the window, and mends books that are falling apart.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Letterpress printer",
+					"role": "Cards and invitations",
+					"bio": "Prints stationery on the platen press, one sheet at a time.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 16,
+			"titleField": "name",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"people.name",
+		"people.role",
+		"people.bio",
+		"people.portrait"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "grid",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-people",
+							"list": "people",
+							"children": [
+								{
+									"kind": "element",
+									"id": "card",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "element",
+											"id": "name",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-name",
+													"tag": "h3",
+													"text": {
+														"$item": "name"
+													},
+													"unless": {
+														"$item": "link"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "link",
+													"id": "md-name-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "name"
+													},
+													"appearance": "plain",
+													"when": {
+														"$item": "link"
+													},
+													"itemHeading": true
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "role",
+											"tag": "p",
+											"text": {
+												"$item": "role"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "bio",
+											"tag": "p",
+											"text": {
+												"$item": "bio"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Grid",
+			"styleControls": [
+				"columns",
+				"gridTemplateRows",
+				"gridAutoFlow",
+				"gridAutoRows",
+				"gridAutoColumns",
+				"rowGap"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"gap",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "people"
+		},
+		"portrait": {
+			"nodeId": "portrait",
+			"label": "Portrait",
+			"styleControls": [
+				"aspectRatio",
+				"width",
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "people"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
+		},
+		"bio": {
+			"nodeId": "bio",
+			"label": "Biography",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Balanced grid"
+				},
+				"profiles": {
+					"label": "Linked profiles"
+				},
+				"two-columns": {
+					"label": "Two columns"
+				},
+				"four-columns": {
+					"label": "Four columns"
+				},
+				"directory": {
+					"label": "Ruled directory"
+				}
+			}
+		}
+	}
+}

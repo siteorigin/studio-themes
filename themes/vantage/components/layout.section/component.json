@@ -1,0 +1,151 @@
+{
+	"componentId": "layout.section",
+	"contractVersion": 1,
+	"name": "Section",
+	"description": "A flexible empty section with a content area. Add headings, text, images, buttons and components inside it. Choose its tone, its spacing (standard, compact, spacious or none), its width (content, reading or full), its height (its content, medium, tall or the screen) and where the content sits in a band taller than it (the top, the middle or the bottom), which a Min height in its styles also makes room for. Give it a background picture with a scrim in its styles.",
+	"category": "layout",
+	"tags": [
+		"section",
+		"container",
+		"empty",
+		"blank",
+		"layout",
+		"custom",
+		"band",
+		"wrapper"
+	],
+	"icon": "square-dashed",
+	"properties": {},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"backgroundImage",
+				"parallax",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"layout",
+				"columns",
+				"gridTemplate",
+				"gridTemplateRows",
+				"gridAutoFlow",
+				"gridAutoRows",
+				"gridAutoColumns",
+				"gap",
+				"rowGap",
+				"columnGap",
+				"align",
+				"justify",
+				"textAlign"
+			]
+		}
+	},
+	"slots": {
+		"content": {
+			"label": "Content",
+			"description": "Headings, text, images, buttons and components placed inside the section."
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand"
+				}
+			}
+		},
+		"spacing": {
+			"label": "Spacing",
+			"prop": "variant_spacing",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
+				},
+				"spacious": {
+					"label": "Spacious"
+				},
+				"none": {
+					"label": "None"
+				}
+			}
+		},
+		"width": {
+			"label": "Width",
+			"prop": "variant_width",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Content"
+				},
+				"reading": {
+					"label": "Reading"
+				},
+				"full": {
+					"label": "Full width"
+				}
+			}
+		},
+		"height": {
+			"label": "Height",
+			"prop": "variant_height",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Fits its content"
+				},
+				"medium": {
+					"label": "Medium"
+				},
+				"tall": {
+					"label": "Tall"
+				},
+				"screen": {
+					"label": "Fills the screen"
+				}
+			}
+		},
+		"position": {
+			"label": "Content position",
+			"prop": "variant_position",
+			"default": "start",
+			"options": {
+				"start": {
+					"label": "Top"
+				},
+				"center": {
+					"label": "Middle"
+				},
+				"end": {
+					"label": "Bottom"
+				}
+			}
+		}
+	}
+}

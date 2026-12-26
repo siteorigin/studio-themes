@@ -1,0 +1,779 @@
+{
+	"componentId": "content.service-guide",
+	"contractVersion": 1,
+	"name": "Service guide",
+	"description": "Help visitors compare options, prepare for a service and check the rate. Each choice opens its own page or fills in the inquiry form.",
+	"category": "content",
+	"tags": [
+		"service",
+		"options",
+		"appointment",
+		"inquiry",
+		"rate",
+		"price"
+	],
+	"icon": "book-open",
+	"properties": {
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"optionsHeading": {
+			"type": "string",
+			"label": "Choices heading",
+			"default": ""
+		},
+		"prompt": {
+			"type": "string",
+			"label": "Before the choices",
+			"default": ""
+		},
+		"note": {
+			"type": "string",
+			"label": "After the choices",
+			"default": ""
+		},
+		"linkChoices": {
+			"type": "boolean",
+			"label": "Open each choice’s page",
+			"default": false,
+			"description": "Use each choice’s introduction and link. Leave off to send the choice to the inquiry form."
+		},
+		"items": {
+			"type": "list",
+			"label": "Choices",
+			"itemLabel": "Choice",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Name",
+					"default": ""
+				},
+				"service": {
+					"type": "link",
+					"label": "Service page",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"secondService": {
+					"type": "link",
+					"label": "Second service page",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"intro": {
+					"type": "string",
+					"label": "Before this choice",
+					"default": "",
+					"description": "Begin the sentence that links to this choice’s page."
+				},
+				"link": {
+					"type": "link",
+					"label": "Choice page",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": []
+		},
+		"relatedSlug": {
+			"type": "string",
+			"label": "Limit to a service",
+			"default": "",
+			"description": "Bind to the entry slug to show only choices linked to this service. Leave blank for all choices."
+		},
+		"enquiryLink": {
+			"type": "link",
+			"label": "Inquiry form",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Link to a form on this site. Each choice passes its name to the inquiry field."
+		},
+		"services": {
+			"type": "list",
+			"label": "Services",
+			"itemLabel": "Service",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Name",
+					"default": ""
+				},
+				"summary": {
+					"type": "string",
+					"label": "Description",
+					"default": ""
+				},
+				"page": {
+					"type": "link",
+					"label": "Service page",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"rate": {
+					"type": "string",
+					"label": "Rate",
+					"default": ""
+				},
+				"unit": {
+					"type": "string",
+					"label": "Rate unit",
+					"default": ""
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Button label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Button link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"carry": {
+					"type": "boolean",
+					"label": "Pass the subject to the inquiry form",
+					"default": false
+				}
+			},
+			"default": []
+		},
+		"subject": {
+			"type": "string",
+			"label": "Inquiry subject",
+			"default": "",
+			"description": "Sent to local forms when the service passes the subject."
+		},
+		"selectedOnly": {
+			"type": "boolean",
+			"label": "Only show selected services",
+			"default": false,
+			"description": "Match services by page. Clear this to show every service in the list."
+		},
+		"servicePage": {
+			"type": "link",
+			"label": "First service page",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"serviceDetails": {
+			"type": "richtext",
+			"label": "First service details",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Replace the description of this service here."
+		},
+		"secondPage": {
+			"type": "link",
+			"label": "Second service page",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"secondDetails": {
+			"type": "string",
+			"label": "Second service details",
+			"default": "",
+			"description": "Replace the description of this service here."
+		},
+		"heading": {
+			"type": "string",
+			"label": "Details heading",
+			"default": "Preparing your book",
+			"sampleDefault": true
+		},
+		"body": {
+			"type": "richtext",
+			"label": "Details",
+			"default": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Send a PDF with the pages in reading order. Include the cover as a separate file so we can check the spine width."
+						}
+					]
+				}
+			],
+			"codeForm": "blocks",
+			"sampleDefault": true
+		},
+		"rateHeading": {
+			"type": "string",
+			"label": "Rate heading",
+			"default": ""
+		},
+		"rate": {
+			"type": "string",
+			"label": "Price",
+			"default": ""
+		},
+		"unit": {
+			"type": "string",
+			"label": "Price unit",
+			"default": ""
+		},
+		"terms": {
+			"type": "richtext",
+			"label": "Terms and inquiry instructions",
+			"default": [],
+			"codeForm": "blocks"
+		},
+		"returnLabel": {
+			"type": "string",
+			"label": "Return link label",
+			"default": ""
+		},
+		"returnLink": {
+			"type": "link",
+			"label": "Return page",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Content width",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"optionsHeading": {
+			"nodeId": "optionsHeading",
+			"label": "Choices heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"choices": {
+			"nodeId": "choices",
+			"label": "Choice sentence",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"choice": {
+			"nodeId": "choice",
+			"label": "Option link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"rateHeading": {
+			"nodeId": "rateHeading",
+			"label": "Rate heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"terms": {
+			"nodeId": "terms",
+			"label": "Terms",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"back": {
+			"nodeId": "back",
+			"label": "Return link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"services": {
+			"nodeId": "services",
+			"label": "Service columns",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"service": {
+			"nodeId": "service",
+			"label": "Service",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"serviceTitle": {
+			"nodeId": "serviceTitle",
+			"label": "Service name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Service button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background"
+			]
+		},
+		"servicePrice": {
+			"nodeId": "service-price",
+			"label": "Service price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [],
+	"copyFields": [
+		"optionsHeading",
+		"prompt",
+		"note",
+		"items.intro",
+		"items.title",
+		"heading",
+		"body",
+		"rateHeading",
+		"rate",
+		"unit",
+		"terms",
+		"returnLabel",
+		"services.title",
+		"services.summary",
+		"services.rate",
+		"services.unit",
+		"services.actionLabel",
+		"serviceDetails",
+		"secondDetails"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "options-row",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "optionsHeading",
+									"text": {
+										"$prop": "optionsHeading"
+									},
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"when": {
+										"$prop": "optionsHeading"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "choices",
+									"tag": "p",
+									"children": [
+										{
+											"kind": "text",
+											"id": "prompt",
+											"text": {
+												"$prop": "prompt"
+											},
+											"tag": "span",
+											"when": {
+												"$prop": "prompt"
+											}
+										},
+										{
+											"kind": "repeat",
+											"id": "options",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "choice-intro",
+													"tag": "span",
+													"when": {
+														"$prop": "linkChoices"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "intro",
+															"text": {
+																"$item": "intro"
+															},
+															"tag": "span",
+															"when": {
+																"$item": "intro"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "choice",
+													"tag": "span",
+													"children": [
+														{
+															"kind": "link",
+															"id": "page-link",
+															"label": {
+																"$item": "title"
+															},
+															"link": {
+																"$item": "link"
+															},
+															"appearance": "link",
+															"when": {
+																"$prop": "linkChoices"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "form-link",
+															"label": {
+																"$item": "title"
+															},
+															"link": {
+																"$prop": "enquiryLink"
+															},
+															"appearance": "link",
+															"unless": {
+																"$prop": "linkChoices"
+															}
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "note",
+											"text": {
+												"$prop": "note"
+											},
+											"tag": "span",
+											"when": {
+												"$prop": "note"
+											}
+										}
+									]
+								}
+							],
+							"when": {
+								"$prop": "items"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "services",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "service-list",
+									"list": "services",
+									"children": [
+										{
+											"kind": "element",
+											"id": "service",
+											"tag": "section",
+											"children": [
+												{
+													"kind": "text",
+													"id": "serviceTitle",
+													"text": {
+														"$item": "title"
+													},
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"when": {
+														"$item": "title"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "service-summary",
+													"text": {
+														"$item": "summary"
+													},
+													"tag": "p",
+													"when": {
+														"$item": "summary"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "service-price",
+													"tag": "p",
+													"children": [
+														{
+															"kind": "text",
+															"id": "amount",
+															"text": {
+																"$item": "rate"
+															},
+															"tag": "span",
+															"when": {
+																"$item": "rate"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "period",
+															"text": {
+																"$item": "unit"
+															},
+															"tag": "span",
+															"when": {
+																"$item": "unit"
+															}
+														}
+													],
+													"when": {
+														"$item": "rate"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "action",
+													"label": {
+														"$item": "actionLabel"
+													},
+													"link": {
+														"$item": "actionLink"
+													},
+													"appearance": "primary",
+													"when": {
+														"$item": "actionLabel"
+													}
+												}
+											]
+										}
+									]
+								}
+							],
+							"when": {
+								"$prop": "services"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "detail-row",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "heading",
+									"text": {
+										"$prop": "heading"
+									},
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "rich",
+									"id": "body",
+									"text": {
+										"$prop": "body"
+									}
+								}
+							],
+							"when": {
+								"$prop": "body"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "rate-row",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "rateHeading",
+									"text": {
+										"$prop": "rateHeading"
+									},
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"when": {
+										"$prop": "rateHeading"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "price",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "rate",
+											"text": {
+												"$prop": "rate"
+											},
+											"tag": "span",
+											"when": {
+												"$prop": "rate"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "unit",
+											"text": {
+												"$prop": "unit"
+											},
+											"tag": "span",
+											"when": {
+												"$prop": "unit"
+											}
+										}
+									],
+									"when": {
+										"$prop": "rate"
+									}
+								},
+								{
+									"kind": "rich",
+									"id": "terms",
+									"text": {
+										"$prop": "terms"
+									}
+								}
+							]
+						},
+						{
+							"kind": "link",
+							"id": "back",
+							"label": {
+								"$prop": "returnLabel"
+							},
+							"link": {
+								"$prop": "returnLink"
+							},
+							"appearance": "plain",
+							"when": {
+								"$prop": "returnLink"
+							}
+						}
+					]
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,562 @@
+{
+	"componentId": "media.guide",
+	"contractVersion": 1,
+	"name": "Picture notes",
+	"description": "Mark details in a photograph, plan or illustration. Each number opens a note with an optional link. The picture keeps its original proportions so the numbers stay in place.",
+	"category": "media",
+	"tags": [
+		"interactive",
+		"picture",
+		"image",
+		"photo",
+		"diagram",
+		"hotspots",
+		"annotations",
+		"numbered",
+		"notes",
+		"tour",
+		"details",
+		"work",
+		"portfolio",
+		"shop"
+	],
+	"icon": "target",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Introduction",
+			"maxLength": 80
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "The parts of a sewn book",
+			"sampleDefault": true,
+			"group": "Introduction"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Introduction"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"group": "Introduction",
+			"multiline": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Choose the final crop before placing the numbers. Without a picture the notes form a numbered list."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Picture caption",
+			"default": "",
+			"multiline": true
+		},
+		"notes": {
+			"type": "list",
+			"label": "Picture notes",
+			"itemLabel": "Note",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Endpaper",
+					"sampleDefault": true,
+					"required": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Note",
+					"default": "",
+					"multiline": true
+				},
+				"x": {
+					"type": "number",
+					"label": "From left (%)",
+					"default": 50,
+					"min": 0,
+					"max": 100,
+					"step": 1,
+					"description": "Distance from the left edge of the picture as a percentage. The center is 50."
+				},
+				"y": {
+					"type": "number",
+					"label": "From top (%)",
+					"default": 50,
+					"min": 0,
+					"max": 100,
+					"step": 1,
+					"description": "Distance from the top edge of the picture as a percentage. The center is 50."
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 100,
+					"description": "Set a destination as well to show the link."
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "note-1",
+					"x": 25,
+					"y": 40,
+					"title": "Kettle stitch",
+					"description": "The knot at the head and foot of each section that ties it to the next.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "note-2",
+					"x": 25,
+					"y": 40,
+					"title": "Headband",
+					"description": "The band at the top of the spine that covers the ends of the sections.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 10,
+			"titleField": "title",
+			"sampleDefault": true,
+			"description": "Each named note gets a number. Set its position from the left and top of the picture, even on a right-to-left page."
+		},
+		"controlsLabel": {
+			"type": "string",
+			"label": "Control label",
+			"default": "Picture details",
+			"maxLength": 128,
+			"group": "Display",
+			"description": "Name for the group of numbers, read by screen readers."
+		},
+		"placement": {
+			"type": "enum",
+			"label": "Numbers",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "On the picture when they fit"
+				},
+				{
+					"value": "below",
+					"label": "Below the picture"
+				}
+			],
+			"group": "Display",
+			"description": "If two numbers would touch, they move under the picture and one marker shows the selected spot."
+		},
+		"startNote": {
+			"type": "number",
+			"label": "Open first",
+			"default": 1,
+			"min": 1,
+			"max": 10,
+			"step": 1,
+			"group": "Display",
+			"description": "Number of the note to show first. If it is beyond the list, the last note opens."
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Picture first"
+				},
+				"end": {
+					"label": "Notes first on wide screens"
+				},
+				"stack": {
+					"label": "Notes below"
+				}
+			}
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Lead",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"spread": {
+			"nodeId": "spread",
+			"label": "Picture and notes",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--guide-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How much of the row the picture takes on wide screens, in twelfths.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide notes"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide picture"
+						},
+						{
+							"value": 8,
+							"label": "Widest picture"
+						}
+					]
+				}
+			}
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture and caption",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture corners",
+			"styleControls": [
+				"radius"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Picture caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"notebook": {
+			"nodeId": "notebook",
+			"label": "Notes",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "One note",
+			"styleControls": [
+				"gap",
+				"paddingBlock"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Note title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Note text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"image",
+		"caption"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "spread",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "picture",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "caption",
+											"tag": "p",
+											"text": {
+												"$prop": "caption"
+											},
+											"when": {
+												"$prop": "image"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "notebook",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-notes",
+											"list": "notes",
+											"children": [
+												{
+													"kind": "element",
+													"id": "note",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "title",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "description",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "action",
+															"label": {
+																"$item": "actionLabel"
+															},
+															"link": {
+																"$item": "actionLink"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "actionLink"
+															}
+														}
+													],
+													"when": {
+														"$item": "title"
+													},
+													"shownWhenChosen": true
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Picture and notes",
+			"part": "spread",
+			"variable": "pictureShare",
+			"between": [
+				"picture",
+				"notebook"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"shownWhen": {
+		"caption": {
+			"has": [
+				"image"
+			]
+		},
+		"notes.description": {
+			"has": [
+				"notes.title"
+			]
+		},
+		"notes.actionLabel": {
+			"has": [
+				"notes.title",
+				"notes.actionLink"
+			]
+		}
+	}
+}

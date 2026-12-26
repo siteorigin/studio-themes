@@ -1,0 +1,97 @@
+{
+	"foldwell-binding": {
+		"props": {
+			"image": {
+				"assetId": "@media:foldwell-sewing",
+				"alt": "Hands sewing folded sections onto tapes on a sewing frame"
+			},
+			"title": "Case binding",
+			"badge": "From 25 copies",
+			"description": "Sewn sections in a cloth or paper case, the way a library book is made. Lies flat and lasts for decades.",
+			"linkLabel": "See binding options",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/binding"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "400px"
+				}
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"badge": "A longer badge",
+			"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"linkLabel": "A text link",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		}
+	},
+	"no-badge": {
+		"props": {
+			"badge": "",
+			"linkLabel": "A text link",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"badge": "",
+			"description": ""
+		}
+	},
+	"kestrel-icon-muted": {
+		"props": {
+			"icon": "audio-lines",
+			"title": "Sound for 200 people",
+			"badge": "",
+			"description": "Two tops, two subs, a desk and a technician for the day. Delivered, set up and taken away.",
+			"linkLabel": "Check dates",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/dates"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "400px"
+				}
+			}
+		}
+	},
+	"morrow-dark-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:morrow-workshop",
+				"alt": "A mechanic truing a wheel in a truing stand"
+			},
+			"title": "Wheel truing",
+			"badge": "Ready in 2 days",
+			"description": "Spoke tension evened out and the rim brought true, while you wait if the shop is quiet."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "400px"
+				}
+			}
+		}
+	}
+}

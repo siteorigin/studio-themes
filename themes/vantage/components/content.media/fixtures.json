@@ -1,0 +1,222 @@
+{
+	"foldwell-bindery": {
+		"props": {
+			"eyebrow": "The bindery",
+			"heading": "Every book sewn by hand, in the room behind the shop",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We fold, sew and case each book at the bench, so a run of twenty gets the same care as a run of two hundred. Send us your PDF and we will tell you what it will make."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "p1",
+					"text": "Sewn bindings that open flat and last"
+				},
+				{
+					"id": "p2",
+					"text": "Cloth, paper or leather covers, foil-blocked on the spine"
+				},
+				{
+					"id": "p3",
+					"text": "Proof copy in your hand before the run"
+				}
+			],
+			"image": {
+				"assetId": "@media:foldwell-sewing",
+				"alt": "Hands sewing folded sections onto tapes on a sewing frame"
+			},
+			"actionLabel": "Get a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact#quote"
+			},
+			"linkLabel": "Preparing your file",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/guides"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A subheading inside the text"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A first point in a list"
+							}
+						],
+						[
+							{
+								"text": "A second point, a little longer than the first"
+							}
+						],
+						[
+							{
+								"text": "A third point with "
+							},
+							{
+								"text": "a link",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							}
+						]
+					]
+				}
+			],
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"linkLabel": "A text link",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"text": "Second point worth checking off"
+				},
+				{
+					"id": "item-3",
+					"text": "Third point worth checking off"
+				},
+				{
+					"id": "item-4",
+					"text": "Fourth point worth checking off"
+				},
+				{
+					"id": "item-5",
+					"text": "Fifth point worth checking off"
+				},
+				{
+					"id": "item-6",
+					"text": "Sixth point worth checking off"
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"points": [
+				{
+					"id": "item-1",
+					"text": "First point worth checking off"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"points": []
+		}
+	},
+	"morrow-workshop-end": {
+		"props": {
+			"pictureFrame": "bleed",
+			"eyebrow": "Workshop",
+			"heading": "Booked in on Monday, riding by Friday",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring your bike in for a full service and we will check it over with you at the counter, then call before we fit any part that is not on the ticket."
+						}
+					]
+				}
+			],
+			"marker": "number",
+			"points": [
+				{
+					"id": "p1",
+					"text": "Check-over at the counter while you wait"
+				},
+				{
+					"id": "p2",
+					"text": "A call before any extra part goes on"
+				},
+				{
+					"id": "p3",
+					"text": "Collect it cleaned, adjusted and road-tested"
+				}
+			],
+			"image": {
+				"assetId": "@media:morrow-workshop",
+				"alt": "A mechanic truing a wheel in a truing stand"
+			},
+			"actionLabel": "Book in your bike",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/workshop"
+			}
+		},
+		"variants": {
+			"layout": "media-end",
+			"tone": "muted"
+		}
+	},
+	"kestrel-stack": {
+		"props": {
+			"eyebrow": "Outdoor events",
+			"heading": "Staging and cover for a field, a barn or a village green",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We survey the ground, bring the truss and decking on one lorry and build the stage the day before, so you can rehearse on it."
+						}
+					]
+				}
+			],
+			"points": [],
+			"image": {
+				"assetId": "@media:kestrel-staging",
+				"alt": "Two crew carrying a length of truss across a field beside a marquee at sunset"
+			},
+			"linkLabel": "See outdoor packages",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/packages"
+			}
+		},
+		"variants": {
+			"layout": "stack",
+			"tone": "inverse"
+		}
+	}
+}

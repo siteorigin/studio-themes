@@ -1,0 +1,435 @@
+{
+	"componentId": "data.table",
+	"contractVersion": 1,
+	"name": "Data table",
+	"description": "A table with named columns: timetables, schedules, opening hours, price lists and side-by-side comparisons. Every cell keeps its column header, and a wide table scrolls sideways on a phone.",
+	"category": "content",
+	"tags": [
+		"table",
+		"data table",
+		"timetable",
+		"schedule",
+		"comparison",
+		"compare",
+		"side by side",
+		"rows",
+		"columns",
+		"opening hours",
+		"price list",
+		"specifications"
+	],
+	"icon": "list",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"maxLength": 100,
+			"group": "Introduction"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Prices and times",
+			"sampleDefault": true,
+			"maxLength": 180,
+			"group": "Introduction"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Introduction"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true,
+			"maxLength": 520,
+			"group": "Introduction"
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "Prices from, and how long each job takes",
+			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
+			"sampleDefault": true,
+			"maxLength": 240,
+			"group": "Table"
+		},
+		"table": {
+			"type": "table",
+			"label": "Table",
+			"published": true,
+			"default": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Job"
+					},
+					{
+						"id": "col_when",
+						"label": "Ready"
+					},
+					{
+						"id": "col_price",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "25 paperbacks, A5"
+								}
+							],
+							"col_when": [
+								{
+									"text": "10 working days"
+								}
+							],
+							"col_price": [
+								{
+									"text": "From $9 a copy"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Cloth-bound thesis"
+								}
+							],
+							"col_when": [
+								{
+									"text": "A week"
+								}
+							],
+							"col_price": [
+								{
+									"text": "From $65"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_item": [
+								{
+									"text": "A1 poster"
+								}
+							],
+							"col_when": [
+								{
+									"text": "Next working day"
+								}
+							],
+							"col_price": [
+								{
+									"text": "From $18"
+								}
+							]
+						}
+					}
+				]
+			},
+			"sampleDefault": true,
+			"group": "Table"
+		},
+		"rowHeaders": {
+			"type": "boolean",
+			"label": "Use the first column as row headings",
+			"default": false,
+			"group": "Table"
+		},
+		"tableStyle": {
+			"type": "enum",
+			"label": "Dividers",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Ruled rows"
+				},
+				{
+					"value": "striped",
+					"label": "Striped rows"
+				},
+				{
+					"value": "grid",
+					"label": "Rows and columns"
+				}
+			],
+			"group": "Display"
+		},
+		"density": {
+			"type": "enum",
+			"label": "Cell spacing",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Standard"
+				},
+				{
+					"value": "compact",
+					"label": "Compact"
+				},
+				{
+					"value": "relaxed",
+					"label": "Roomy"
+				}
+			],
+			"group": "Display",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "split"
+					},
+					"value": "compact"
+				}
+			]
+		},
+		"highlightLast": {
+			"type": "boolean",
+			"label": "Emphasize the final row",
+			"default": false,
+			"group": "Display"
+		},
+		"shortLabels": {
+			"type": "boolean",
+			"label": "Narrow first column",
+			"default": false,
+			"description": "Use for short labels such as a day, size or week number. Up to three columns can share a narrow screen. Longer tables still scroll.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "rowHeaders",
+						"equals": true
+					}
+				}
+			],
+			"group": "Table"
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Table section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"hidden",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--table-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many columns the introduction takes when it sits beside the table.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide table"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 5,
+							"label": "Wider text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"columnHead": {
+			"nodeId": "columnHead",
+			"label": "Column heading",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"rowHead": {
+			"nodeId": "rowHead",
+			"label": "Row heading",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"cell": {
+			"nodeId": "cell",
+			"label": "Cell",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Space around the table",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"groupHead": {
+			"nodeId": "groupHead",
+			"label": "Group heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"table": {
+			"nodeId": "table",
+			"label": "Table",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Full width"
+				},
+				"reading": {
+					"label": "Reading width"
+				},
+				"centered": {
+					"label": "Centered introduction"
+				},
+				"split": {
+					"label": "Text beside table"
+				}
+			}
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and table",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"body"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"copyFields": [
+		"eyebrow",
+		"lead"
+	]
+}

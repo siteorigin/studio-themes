@@ -1,0 +1,108 @@
+{
+	"morrow-wheel": {
+		"props": {
+			"eyebrow": "Workshop",
+			"heading": "A wheel before and after truing",
+			"lead": "Drag across the picture to compare. A full service includes truing both wheels and replacing worn spokes.",
+			"firstImage": {
+				"assetId": "@media:morrow-workshop",
+				"alt": "A wheel in the truing stand before it is trued"
+			},
+			"firstLabel": "Booked in",
+			"firstCaption": "A buckled rear wheel with two loose spokes.",
+			"secondImage": {
+				"assetId": "@media:morrow-hub",
+				"alt": "The same wheel's hub after the rebuild"
+			},
+			"secondLabel": "Collected",
+			"secondCaption": "Rebuilt on the original hub, trued and tensioned.",
+			"startPosition": 45
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"firstLabel": "",
+			"secondLabel": "",
+			"firstCaption": "",
+			"secondCaption": ""
+		}
+	},
+	"paired": {
+		"props": {
+			"firstLabel": "First",
+			"secondLabel": "Second"
+		},
+		"variants": {
+			"layout": "pair"
+		}
+	},
+	"stacked": {
+		"props": {
+			"shape": "wide"
+		},
+		"variants": {
+			"layout": "stack"
+		}
+	},
+	"slider-start": {
+		"props": {
+			"startPosition": 0
+		}
+	},
+	"slider-end": {
+		"props": {
+			"startPosition": 100
+		}
+	},
+	"one-item": {
+		"props": {
+			"secondCaption": "",
+			"secondLabel": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"firstCaption": "A longer passage for the first option, including the reason a visitor might choose this option and the details to consider before making a decision."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "صورتان",
+			"firstLabel": "الأولى",
+			"secondLabel": "الثانية"
+		}
+	},
+	"split": {
+		"props": {},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"foldwell-split-muted": {
+		"props": {
+			"eyebrow": "Restoration",
+			"heading": "An old ledger, rebound",
+			"lead": "We resew loose sections and recase the original boards where they can be saved.",
+			"firstImage": {
+				"assetId": "@media:foldwell-sewing",
+				"alt": "Sections being resewn on the frame"
+			},
+			"firstLabel": "In the bindery",
+			"firstCaption": "",
+			"secondImage": {
+				"assetId": "@media:foldwell-spine",
+				"alt": "The resewn spine with new kettle stitches"
+			},
+			"secondLabel": "Resewn",
+			"secondCaption": ""
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "muted"
+		}
+	}
+}

@@ -1,0 +1,94 @@
+{
+	"foldwell-guide": {
+		"props": {
+			"eyebrow": "File preparation",
+			"heading": "Set up your file",
+			"turn": "once, properly.",
+			"lead": "Our guide shows bleed, margins and spine width for every size we bind, with a template to download.",
+			"primaryLabel": "Read the guide",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/guides"
+			},
+			"secondaryLabel": "Get a quote",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact#quote"
+			},
+			"image": {
+				"assetId": "@media:foldwell-letterpress",
+				"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
+			},
+			"frameTitle": "Foldwell Press · Workshop",
+			"caption": "The platen press we use for cards and invitations."
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"frameTitle": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"primaryLabel": "An action",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			},
+			"turn": "and a turn long enough to run onto a second line."
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"caption": ""
+		}
+	},
+	"picture-first": {
+		"props": {
+			"captionPosition": "below",
+			"imageCrop": "natural"
+		},
+		"variants": {
+			"frame": "edge",
+			"layout": "below"
+		}
+	},
+	"stacked": {
+		"props": {
+			"captionPosition": "above",
+			"imageCrop": "square"
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"morrow-edge": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Saturday rides",
+			"turn": "for every pace.",
+			"lead": "Two routes every week from the shop: a gentle twenty miles and a faster forty, both back by lunch.",
+			"primaryLabel": "See the rides",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rides"
+			},
+			"image": {
+				"assetId": "@media:morrow-ride",
+				"alt": "Five cyclists riding single file along a quiet country lane between hedgerows"
+			},
+			"caption": "",
+			"imageCrop": "panorama"
+		},
+		"variants": {
+			"frame": "edge",
+			"tone": "muted"
+		}
+	}
+}

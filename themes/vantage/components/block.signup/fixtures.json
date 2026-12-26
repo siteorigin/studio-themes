@@ -1,0 +1,231 @@
+{
+	"morrow-rides-muted": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"eyebrow": "Saturday rides",
+			"heading": "Hear about the next ride",
+			"lead": "One email a month with the route, the pace and where we stop for coffee.",
+			"submitLabel": "Sign up"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"connected": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample"
+		}
+	},
+	"name-and-email": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "A checkbox the visitor may tick",
+					"name": "optional-checkbox",
+					"type": "checkbox",
+					"required": false
+				}
+			]
+		}
+	},
+	"choices": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Any number of choices",
+					"name": "topics",
+					"type": "checkboxes",
+					"required": false,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						}
+					]
+				},
+				{
+					"id": "field-3",
+					"label": "A dropdown",
+					"name": "dropdown",
+					"type": "select",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						}
+					]
+				},
+				{
+					"id": "field-4",
+					"label": "Page",
+					"name": "page",
+					"type": "hidden",
+					"value": ""
+				}
+			]
+		}
+	},
+	"privacy-notice": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A line on how the address is used, with a link to the "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"successMessage": "A sentence that says the signup went through and what happens next."
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A short label that runs longer than most",
+			"heading": "A much longer heading that runs over two or three lines in a narrow column, to show how the block holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "The email address the updates should go to, written in full",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "A placeholder long enough to run past the end of the field"
+				}
+			],
+			"submitLabel": "A send button with a much longer label"
+		}
+	},
+	"sparse": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"endpoint": "https://forms.example.com/f/sample"
+		}
+	},
+	"question-without-choices": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "A question with nothing to choose",
+					"name": "question",
+					"type": "choice",
+					"required": false,
+					"options": []
+				}
+			]
+		}
+	},
+	"centered": {
+		"props": {
+			"fieldStyle": "underline"
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"stacked": {
+		"props": {
+			"pairFields": false,
+			"buttonAlign": "fill",
+			"messageRows": 3
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"foldwell-dark-privacy": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "Paper and binding news",
+			"lead": "New papers, cloths and workshop dates, four times a year.",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your address for this list only. Unsubscribe from any email."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "560px"
+				}
+			}
+		}
+	}
+}

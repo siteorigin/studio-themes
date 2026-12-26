@@ -1,0 +1,511 @@
+{
+	"componentId": "hero.screenshot",
+	"contractVersion": 1,
+	"name": "Showcase hero",
+	"description": "An opening for a page that shows the product: a heading, supporting copy and up to two actions with a large framed picture, such as a screenshot, a sample page or a photograph of the work, in a window frame or a plain one.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"banner",
+		"screenshot",
+		"product",
+		"app",
+		"software",
+		"dashboard",
+		"preview",
+		"demo",
+		"intro",
+		"landing",
+		"photo",
+		"showcase",
+		"project"
+	],
+	"icon": "app-window",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Printed proofs",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 100
+		},
+		"heading": {
+			"type": "string",
+			"label": "Headline",
+			"default": "See the book,",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 120,
+			"description": "The statement, set light. Keep it short: the turn under it makes the point."
+		},
+		"turn": {
+			"type": "string",
+			"label": "Headline turn",
+			"default": "before the run is made.",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 80,
+			"description": "The headline's second part, set bold on a line of its own: what the statement comes to."
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"headingEntrance": {
+			"type": "enum",
+			"label": "Heading entrance",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "words",
+					"label": "Words"
+				}
+			],
+			"description": "Words brings the heading's words in one after another the first time the hero scrolls into view. Without scripts, in print and for visitors who ask for less motion, the heading simply shows.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Every book starts with one printed, bound copy for you to check: the paper, the margins and the cover, in your hands.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 520,
+			"description": "Say in a sentence or two who it is for and what they can do with it."
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions",
+			"maxLength": 64
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Secondary button label",
+			"default": "",
+			"group": "Actions",
+			"maxLength": 64
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Secondary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "A wide picture, about 16:10: a screenshot of the product, a sample page, or a photograph of the work. On a phone a taller part of it shows, around its Image focus.",
+			"group": "Picture"
+		},
+		"frameTitle": {
+			"type": "string",
+			"label": "Window title",
+			"default": "Proof, A5, 120 pages",
+			"description": "Shown with the picture when the frame is a window, such as the page or project name. Leave it empty for none.",
+			"group": "Picture",
+			"sampleDefault": true,
+			"maxLength": 128,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "frame",
+						"equals": "window"
+					}
+				}
+			]
+		},
+		"imageCrop": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "adaptive",
+			"options": [
+				{
+					"value": "adaptive",
+					"label": "Adapt to the screen"
+				},
+				{
+					"value": "natural",
+					"label": "Original proportions"
+				},
+				{
+					"value": "panorama",
+					"label": "Panorama"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				}
+			],
+			"group": "Picture",
+			"description": "Original proportions keeps diagrams and screenshots whole. Set the focal point for crops."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "A proof is printed on the paper you chose, from the file you sent.",
+			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
+			"group": "Picture",
+			"sampleDefault": true,
+			"maxLength": 320
+		},
+		"captionPosition": {
+			"type": "enum",
+			"label": "Caption location",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Follow the frame"
+				},
+				{
+					"value": "above",
+					"label": "Above the picture"
+				},
+				{
+					"value": "below",
+					"label": "Below the picture"
+				}
+			],
+			"group": "Picture",
+			"description": "Follow the frame puts a plain picture’s caption above it on wide screens. Other captions go underneath."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"turn",
+		"lead",
+		"primaryLabel",
+		"secondaryLabel",
+		"frameTitle",
+		"caption",
+		"image"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap",
+				"align"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Introduction",
+			"styleControls": [
+				"maxWidth",
+				"rowGap",
+				"align",
+				"columnSpan",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--hero-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the copy, from desktop up; the copy takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Widest copy"
+						},
+						{
+							"value": 5,
+							"label": "Wide copy"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						},
+						{
+							"value": 8,
+							"label": "Widest heading"
+						}
+					]
+				}
+			}
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Heading group",
+			"styleControls": []
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Copy and buttons",
+			"styleControls": []
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Actions",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
+			"label": "Secondary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture and caption",
+			"styleControls": [
+				"width",
+				"maxWidth",
+				"columnSpan",
+				"rowGap"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Frame",
+			"styleControls": [
+				"radius",
+				"shadow",
+				"border",
+				"background"
+			]
+		},
+		"chrome": {
+			"nodeId": "chrome",
+			"label": "Window bar",
+			"styleControls": [
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Picture crop",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"turn": {
+			"nodeId": "turn",
+			"label": "Headline turn",
+			"styleControls": [
+				"fontWeight",
+				"color"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and copy",
+			"part": "content",
+			"variable": "headingShare",
+			"between": [
+				"title",
+				"copy"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Split introduction"
+				},
+				"centered": {
+					"label": "Centered introduction"
+				},
+				"stacked": {
+					"label": "Stacked introduction"
+				},
+				"below": {
+					"label": "Picture first"
+				}
+			}
+		},
+		"frame": {
+			"label": "Frame",
+			"prop": "variant_frame",
+			"default": "window",
+			"options": {
+				"window": {
+					"label": "Window"
+				},
+				"plain": {
+					"label": "Plain picture"
+				},
+				"edge": {
+					"label": "Edge to edge"
+				}
+			}
+		}
+	}
+}

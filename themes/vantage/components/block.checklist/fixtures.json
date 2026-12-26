@@ -1,0 +1,261 @@
+{
+	"saturday-first-class": {
+		"props": {
+			"heading": "Before your first class",
+			"lead": "Bring these on the day; the studio has everything else.",
+			"items": [
+				{
+					"id": "t1",
+					"task": "Old clothes or an apron",
+					"note": "Clay comes out in the wash, but slowly."
+				},
+				{
+					"id": "t2",
+					"task": "Short fingernails",
+					"note": ""
+				},
+				{
+					"id": "t3",
+					"task": "A towel",
+					"note": "For drying hands between pots."
+				},
+				{
+					"id": "t4",
+					"task": "Lunch, or money for the café next door",
+					"note": "The class breaks from 12:30 to 13:15."
+				}
+			]
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "560px"
+				}
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "task-1",
+					"task": "The first task",
+					"note": "Describe what someone needs to do."
+				}
+			]
+		}
+	},
+	"max-items": {
+		"props": {
+			"items": [
+				{
+					"id": "task-1",
+					"task": "Item 1",
+					"note": ""
+				},
+				{
+					"id": "task-2",
+					"task": "Item 2",
+					"note": ""
+				},
+				{
+					"id": "task-3",
+					"task": "Item 3",
+					"note": ""
+				},
+				{
+					"id": "task-4",
+					"task": "Item 4",
+					"note": ""
+				},
+				{
+					"id": "task-5",
+					"task": "Item 5",
+					"note": ""
+				},
+				{
+					"id": "task-6",
+					"task": "Item 6",
+					"note": ""
+				},
+				{
+					"id": "task-7",
+					"task": "Item 7",
+					"note": ""
+				},
+				{
+					"id": "task-8",
+					"task": "Item 8",
+					"note": ""
+				},
+				{
+					"id": "task-9",
+					"task": "Item 9",
+					"note": ""
+				},
+				{
+					"id": "task-10",
+					"task": "Item 10",
+					"note": ""
+				},
+				{
+					"id": "task-11",
+					"task": "Item 11",
+					"note": ""
+				},
+				{
+					"id": "task-12",
+					"task": "Item 12",
+					"note": ""
+				},
+				{
+					"id": "task-13",
+					"task": "Item 13",
+					"note": ""
+				},
+				{
+					"id": "task-14",
+					"task": "Item 14",
+					"note": ""
+				},
+				{
+					"id": "task-15",
+					"task": "Item 15",
+					"note": ""
+				},
+				{
+					"id": "task-16",
+					"task": "Item 16",
+					"note": ""
+				},
+				{
+					"id": "task-17",
+					"task": "Item 17",
+					"note": ""
+				},
+				{
+					"id": "task-18",
+					"task": "Item 18",
+					"note": ""
+				},
+				{
+					"id": "task-19",
+					"task": "Item 19",
+					"note": ""
+				},
+				{
+					"id": "task-20",
+					"task": "Item 20",
+					"note": ""
+				},
+				{
+					"id": "task-21",
+					"task": "Item 21",
+					"note": ""
+				},
+				{
+					"id": "task-22",
+					"task": "Item 22",
+					"note": ""
+				},
+				{
+					"id": "task-23",
+					"task": "Item 23",
+					"note": ""
+				},
+				{
+					"id": "task-24",
+					"task": "Item 24",
+					"note": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"items": [
+				{
+					"id": "task-1",
+					"task": "A long instruction which wraps across several lines at a narrow screen size.",
+					"note": "Explain why it matters, or give an additional detail here."
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"compact": {
+		"props": {
+			"showProgress": false
+		},
+		"variants": {
+			"layout": "compact"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "المهام",
+			"items": [
+				{
+					"id": "task-1",
+					"task": "الخطوة الأولى",
+					"note": ""
+				}
+			]
+		}
+	},
+	"foldwell-columns-dark": {
+		"props": {
+			"heading": "Print-ready checklist",
+			"lead": "",
+			"items": [
+				{
+					"id": "p1",
+					"task": "3 mm bleed on every edge",
+					"note": ""
+				},
+				{
+					"id": "p2",
+					"task": "Fonts embedded or outlined",
+					"note": ""
+				},
+				{
+					"id": "p3",
+					"task": "Pictures at 300 ppi",
+					"note": ""
+				},
+				{
+					"id": "p4",
+					"task": "Colors in CMYK",
+					"note": ""
+				},
+				{
+					"id": "p5",
+					"task": "Page count divisible by 4",
+					"note": "For saddle stitching."
+				},
+				{
+					"id": "p6",
+					"task": "One PDF, pages in order",
+					"note": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "inverse"
+		}
+	}
+}

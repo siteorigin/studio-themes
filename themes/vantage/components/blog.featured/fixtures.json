@@ -1,0 +1,132 @@
+{
+	"foldwell-news": {
+		"props": {
+			"eyebrow": "News",
+			"heading": "From the workshop",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/lay-flat"
+					},
+					"title": "New: lay-flat binding for photo books and menus",
+					"date": "2026-11-24",
+					"dateLabel": "24 November 2026",
+					"byline": "Foldwell Press",
+					"excerpt": "Pages that open flat to the gutter, sewn and cased in cloth or board. Send a PDF and we will send back a proof copy within a week.",
+					"image": {
+						"assetId": "@media:foldwell-sewing",
+						"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
+					},
+					"category": "Bindery"
+				}
+			],
+			"showReadMore": true,
+			"readMoreLabel": "Read the news"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"filtered": {
+		"props": {
+			"heading": "A heading for this section",
+			"collection": "posts",
+			"category": "a-category",
+			"tag": "a-tag"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"message": {
+		"props": {
+			"showEmpty": true,
+			"emptyMessage": "No posts yet."
+		}
+	},
+	"right": {
+		"props": {
+			"imageShape": "1/1",
+			"showReadMore": true
+		},
+		"variants": {
+			"layout": "image-right"
+		}
+	},
+	"text": {
+		"props": {
+			"showDate": false,
+			"framed": false
+		},
+		"variants": {
+			"layout": "text"
+		}
+	},
+	"kestrel-standard-inverse": {
+		"props": {
+			"heading": "Latest from the crew",
+			"items": [
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/lay-flat"
+					},
+					"title": "What a 200-person room needs from a PA",
+					"date": "2026-10-08",
+					"dateLabel": "8 October 2026",
+					"byline": "Kestrel Event Hire",
+					"excerpt": "Speakers, a desk, a sound engineer and the hour you need to set up: a short guide to booking sound for a hall or marquee.",
+					"image": {
+						"assetId": "@media:kestrel-horizon",
+						"alt": "Crew setting up a low stage under a lighting rig in a warehouse, flight cases on the floor"
+					},
+					"category": "Guides"
+				}
+			]
+		},
+		"variants": {
+			"layout": "standard",
+			"tone": "inverse"
+		}
+	},
+	"saturday-text-framed": {
+		"props": {
+			"heading": "News",
+			"framed": true,
+			"items": [
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/news/lay-flat"
+					},
+					"title": "Spring courses open for booking inquiries",
+					"date": "2027-01-12",
+					"dateLabel": "12 January 2027",
+					"byline": "The Saturday School",
+					"excerpt": "Wheel-throwing, watercolor and the school garden return in March. Ask about a place and we will hold it for a week.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Courses"
+				}
+			]
+		},
+		"variants": {
+			"layout": "text",
+			"tone": "muted"
+		}
+	}
+}
