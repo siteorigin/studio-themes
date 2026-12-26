@@ -322,6 +322,13 @@
 			"default": false,
 			"group": "Display"
 		},
+		"supportingIntro": {
+			"type": "boolean",
+			"label": "Show contact details after the fields on phones",
+			"description": "Give the introduction a smaller heading for supporting details such as a venue. In the side-by-side layouts it stays beside the form on wide screens.",
+			"default": false,
+			"group": "Display"
+		},
 		"compactIntro": {
 			"type": "boolean",
 			"label": "Keep the introduction short",
@@ -501,7 +508,7 @@
 			"type": "string",
 			"default": "",
 			"label": "Session reminder",
-			"description": "Label for the date passed by a session link. Leave empty to omit."
+			"description": "Text before the date from a session link, shown above the enquiry field. Leave empty to omit."
 		},
 		"sessionLinkLabel": {
 			"type": "string",

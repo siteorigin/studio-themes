@@ -12,9 +12,11 @@
     }
   },
   "contact.form": {
-    "source": "883633ddf47f5694363be3369907c63609029dbe9fd36ffdcc4144012f3d4ad1",
+    "source": "fb0f97e75ff3a3b87364ca28833d0bc913a5d22ec986f7e9f0734ff6d5b09abf",
     "reviewed": {
-      "heading": "Each heading level displays the same plain text. The component supplies its own ID. An empty heading drops the label reference and promotes the field group headings one level. The words never set an ID, field name or destination."
+      "eyebrow": "The introduction prints this as plain text in its own paragraph. An empty value omits that paragraph.",
+      "heading": "All six heading levels display plain text. The form supplies the ID. A supporting heading or an empty one leaves the groups at the section level and the form unlabelled by that heading. The words never set an ID, field name or destination.",
+      "lead": "The same introduction prints this paragraph before or after the fields. Its position depends on the display setting, and an empty value hides the paragraph."
     }
   },
   "contact.visit": {

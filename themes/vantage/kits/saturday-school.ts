@@ -162,25 +162,24 @@ export const SATURDAY_KIT: SiteKit = siteKit(
         }, { prop: 'people', empty: 'No tutors are listed yet. See Courses for current dates.' })
       ]),
       kitPage({ key: 'contact', title: ASK, route: '/ask/', inMenu: false, description: 'Ask whether a course has space or get help choosing one.' }, (b) => [
-        intro(b, { heading: `${ASK}.`, turn: '', lead: 'Tell us which class and date you’re interested in. We’ll email you to let you know if there’s room. This form doesn’t reserve a spot.' }),
+        intro(b, { heading: ASK, turn: '', lead: 'We’ll email you to let you know if there’s room in the class and how to book.' }),
         b.place('contact.form', {
-          enquiryField: 'course', sessionLabel: 'Date in your link',
-          sessionLinkLabel: 'Check current courses', sessionLink: pageLink('courses'),
-          eyebrow: 'Where we meet', heading: 'St Anne’s Hall',
-          lead: 'Orchard Road. Step-free access to the hall and garden.',
+          enquiryField: 'course', sessionLabel: 'Listed for',
+          sessionLinkLabel: 'Check current dates', sessionLink: pageLink('courses'),
+          supportingIntro: true, heading: 'St Anne’s Hall',
+          lead: 'Orchard Road. The hall and garden both have step-free access.',
           directHeading: 'Email the school', direct: direct(EMAIL),
-          detail: sampleImage('saturday-bowl'),
-          fieldStyle: 'underline',
+          fieldStyle: 'boxed', messageRows: 3,
           fields: [
-            field('Course or subject', 'course', 'text', { groupHeading: 'Which class?', required: true }),
+            field('Course', 'course', 'text', { groupHeading: 'Course details', required: true }),
             field('Preferred date', 'date', 'date', { minDate: 'today' }),
-            field('What would you like to ask?', 'message', 'textarea', { hint: 'Tell us about your experience if you’re unsure where to start.' }),
-            field('Your name', 'name', 'text', { groupHeading: 'How can we reach you?', required: true }),
+            field('What would you like to ask?', 'message', 'textarea'),
+            field('Your name', 'name', 'text', { groupHeading: 'Your contact details', required: true }),
             field('Email', 'email', 'email', { required: true })
           ],
           submitLabel: 'Send enquiry', successMessage: '',
           privacyNotice: [{ type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
-        })
+        }, { overrides: { root: { phone: { paddingBlockStart: tok('space.2xl') } } } })
       ]),
       ...visitorPages({ search: 'Search by course, tutor or a word from an exercise.', purpose: 'We use your course and date to check availability and reply to your enquiry.', email: EMAIL })
     ],

@@ -640,3 +640,38 @@ it.for([
     rendered.dispose();
   }
 });
+
+it('puts Saturday School course questions before venue details on phones', { timeout: 120_000 }, async (ctx) => {
+  if (!browser) return ctx.skip();
+  const project = starterProject('vantage', 'saturday-school');
+  project.cases = project.cases.filter((c) => c.route === '/ask/');
+  const rendered = await renderCases(project, { shell: true });
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  try {
+    await page.setContent(rendered.html(0));
+    await page.evaluate(() => document.fonts.ready);
+    const form = page.locator('main form');
+    const venue = page.locator('main .so-form__intro');
+    expect(await form.locator('.so-form__group').allTextContents()).toEqual(['Course details', 'Your contact details']);
+    expect(await form.locator('textarea').getAttribute('rows')).toBe('3');
+    expect(await form.locator('input[name="date"]').inputValue()).toBe('');
+    expect(await page.locator('.so-form__session, .so-form__picture').count()).toBe(0);
+    expect(await venue.innerText()).toContain('St Anne’s Hall');
+    expect(await form.getAttribute('aria-label')).toBe('Send enquiry');
+    expect(await page.locator('main .so-form__inner :is(form, .so-form__intro)').first().evaluate((el) => el.tagName)).toBe('FORM');
+    for (const width of [1280, 768, 360]) {
+      await page.setViewportSize({ width, height: 800 });
+      const fields = (await form.boundingBox())!;
+      const details = (await venue.boundingBox())!;
+      if (width < 768) {
+        expect(details.y).toBeGreaterThan(fields.y + fields.height);
+      } else {
+        expect(details.x + details.width).toBeLessThan(fields.x);
+        expect(details.y).toBeCloseTo(fields.y);
+      }
+    }
+  } finally {
+    await page.close();
+    rendered.dispose();
+  }
+});

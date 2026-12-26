@@ -800,3 +800,9 @@ tutor’s story in Excerpt and the shorter introduction in Short bio.
 “How we use your details” with the contact fields. Leave 4px above the
 44px link target and 20px before the send button. Keep longer notices
 at the usual form spacing.
+
+**R124. Saturday School availability.** Andrew approved the shorter
+introduction and boxed fields. Keep the course and the date from its link
+together, with a way to check current dates. Leave Preferred date open as
+in R55. Show the venue beside the questions on wide screens and after
+them on phones. Leave out the pottery picture on this shared form.

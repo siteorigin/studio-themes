@@ -51,6 +51,7 @@
 		direct = [],
 		underlineDirect = false,
 		compactIntro = false,
+		supportingIntro = false,
 		brief = [],
 		detail = null,
 		fieldStyle = 'boxed',
@@ -84,8 +85,7 @@
 		if (type === 'enter' && ['back_forward', 'reload'].includes(performance.getEntriesByType('navigation')[0]?.type)) return;
 		const suggestion = to?.url.searchParams.get('enquiry');
 		if (!suggestion) return;
-		const index = names.findIndex((name, i) => name === enquiryField && fields[i].type === 'text');
-		const input = index >= 0 && controlOf(enquiryForm, index);
+		const input = enquiryIndex >= 0 && controlOf(enquiryForm, enquiryIndex);
 		if (input && !input.value) input.value = suggestion.slice(0, 180);
 	});
 	let status = $state('idle');
@@ -127,13 +127,14 @@
 	// The key each answer is sent under. Two answers under one key reach the service as one field twice.
 	// Netlify Forms keeps every answer to a group of checkboxes only under a list's name, which ends in [].
 	const names = $derived((fields ?? []).map((field, i) => fieldName(field, i) + (provider === 'netlify' && field?.type === 'checkboxes' ? '[]' : '')));
+	const enquiryIndex = $derived(enquiryField ? names.findIndex((name, i) => name === enquiryField && fields[i].type === 'text') : -1);
 	const ambiguous = $derived(new Set(names.map((name) => name.replace(/\[\]$/, ''))).size < names.length);
 	// A required question with no choices could not be answered, and an optional one asks nothing.
 	const unchoosable = $derived((fields ?? []).some((field) => ['choice', 'select', 'checkboxes'].includes(field?.type) && !choicesOf(field).length));
 	const ready = $derived(connected && !ambiguous && !unchoosable);
 	// A hidden field is sent with the answers and never shown.
 	const isHidden = (field) => field?.type === 'hidden';
-	const groupLevel = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
+	const groupLevel = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (!supportingIntro && has(heading) ? 1 : 0), 6)}`);
 	// Short answers (a name, an email address, a phone number) pair up side by side on a wide form. In a run of an odd
 	// number of them the first takes the whole row, so no field is left alone in half of one. A hidden field takes no
 	// place, so the fields either side of it pair as though it were not there.
@@ -159,7 +160,7 @@
 	const notes = $derived((Array.isArray(brief) ? brief : []).filter((item) => has(item?.detail)));
 	const directLinks = $derived((Array.isArray(direct) ? direct : []).filter((item) => has(item?.label)));
 	// Keep the keyboard path from the main contact links to the first question short.
-	const notesAfterFields = $derived(compactIntro && notes.length > 0 && (has(heading) || has(lead) || has(eyebrow) || reminder || (!ready && directLinks.length)));
+	const notesAfterFields = $derived(compactIntro && notes.length > 0 && (has(heading) || has(lead) || has(eyebrow) || (!ready && directLinks.length)));
 	// Prefer a break before @ when an address needs two lines.
 	const breakAt = (label) => {
 		const at = String(label).indexOf('@');
@@ -542,6 +543,30 @@
 	{/if}
 {/snippet}
 
+{#snippet introduction()}
+	{#if has(eyebrow) || has(heading) || has(lead) || directLinks.length || notes.length}
+		<div class={['so-form__intro', so_o?.intro]}>
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+			<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form. -->
+			{#if has(heading)}
+				{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
+				{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
+				{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
+				{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
+				{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
+				{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
+				{/if}
+			{/if}
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+			{#if !ready && directLinks.length}
+				{@render channels()}
+				<p class="so-form__status so-form__status--alternative" id={uid + '-setup'}>{notice}</p>
+			{/if}
+			{#if !notesAfterFields}{@render preparation()}{/if}
+		</div>
+	{/if}
+{/snippet}
+
 <section
 	class={[
 		'so-form', 'so-section',
@@ -550,6 +575,7 @@
 		`so-form--fields-${fieldStyle}`,
 		`so-form--button-${buttonAlign}`,
 		pairFields && 'so-form--pair',
+		supportingIntro && 'so-form--supporting',
 		so_o?.root,
 		className
 	]}
@@ -558,33 +584,7 @@
 	data-appear-stagger={so_stagger}
 >
 	<div class={['so-form__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead) || reminder || directLinks.length || notes.length}
-			<div class={['so-form__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
-				{#if has(heading)}
-					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
-					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
-					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
-					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
-					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
-					{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
-					{/if}
-				{/if}
-				{#if reminder}
-					<p class="so-form__lead"><strong data-so-text={so_text?.('sessionLabel')}>{sessionLabel}</strong> {reminder}</p>
-					{#if has(sessionLinkLabel) && has(sessionLink)}
-						<SoLink link={sessionLink} appearance="text" data-so-text={so_text?.('sessionLinkLabel')}>{sessionLinkLabel}</SoLink>
-					{/if}
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if !ready && directLinks.length}
-					{@render channels()}
-					<p class="so-form__status so-form__status--alternative" id={uid + '-setup'}>{notice}</p>
-				{/if}
-				{#if !notesAfterFields}{@render preparation()}{/if}
-			</div>
-		{/if}
+		{#if !supportingIntro}{@render introduction()}{/if}
 		<div class={['so-form__body', so_o?.body]}>
 			<!-- Without a direct alternative, keep the setup message above the fields. -->
 			{#if !ready && !directLinks.length}<p class="so-form__status so-form__status--setup" id={uid + '-setup'}>{notice}</p>{/if}
@@ -598,7 +598,8 @@
 				name={provider === 'netlify' ? netlifyName : undefined}
 				data-netlify={provider === 'netlify' ? 'true' : undefined}
 				netlify-honeypot={provider === 'netlify' ? honeypot : undefined}
-				aria-labelledby={has(heading) ? uid + '-heading' : undefined}
+				aria-label={supportingIntro ? submitLabel || text().formSubmit : undefined}
+				aria-labelledby={!supportingIntro && has(heading) ? uid + '-heading' : undefined}
 				aria-describedby={!ready ? uid + '-setup' : undefined}
 				aria-busy={status === 'sending'}
 				novalidate={live || undefined}
@@ -612,6 +613,14 @@
 				{#each fields as field, i (field.id)}
 					{#if !isHidden(field) && has(field.groupHeading)}
 						<svelte:element this={groupLevel} class="so-form__group" data-so-text={so_text?.('fields.groupHeading', field.id)}>{field.groupHeading}</svelte:element>
+					{/if}
+					{#if reminder && i === enquiryIndex}
+						<div class="so-form__session">
+							<p><span data-so-text={so_text?.('sessionLabel')}>{sessionLabel}</span> {reminder}</p>
+							{#if has(sessionLinkLabel) && has(sessionLink)}
+								<SoLink link={sessionLink} appearance="text" data-so-text={so_text?.('sessionLinkLabel')}>{sessionLinkLabel}</SoLink>
+							{/if}
+						</div>
 					{/if}
 					{#if field.type === 'choice' || field.type === 'checkboxes'}
 						{@const choices = choicesOf(field)}
@@ -701,6 +710,7 @@
 				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
 			</div>
 		</div>
+		{#if supportingIntro}{@render introduction()}{/if}
 		{#if notesAfterFields || detail?.src}
 			<div class="so-form__picture">
 				{#if notesAfterFields}
@@ -765,8 +775,18 @@
 	.so-form__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-trade-size, var(--so-text-h2-size)); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
 	.so-form__lead { margin: 0; max-width: 30em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
 
+	/* Supporting details follow the questions in reading order, with the same left column on wide screens. */
+	:where(.so-form--supporting) .so-form__heading { font-size: var(--so-text-h3-size); letter-spacing: var(--so-text-h3-tracking); }
+	@media (min-width: 768px) {
+		:where(.so-form--supporting.so-form--layout-default) .so-form__intro { order: -1; }
+	}
+	@media (max-width: 767px) {
+		:where(.so-form--supporting) .so-form__intro { margin-block-start: var(--so-space-lg); }
+	}
+
 	/* The direct ways in: a quiet line under the introduction, or, while the form cannot send, the answer itself. */
 	.so-form__direct { display: flex; flex-direction: column; gap: var(--so-space-2xs); margin-block-start: var(--so-space-sm); }
+	:where(.so-form--supporting) .so-form__direct { gap: 0; }
 	.so-form__direct:where(:not(:has(.so-form__direct-heading))) { margin-block-start: 0; }
 	.so-form__direct-heading { margin: 0; color: var(--form-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	.so-form__direct-list { display: flex; flex-direction: column; gap: var(--so-space-2xs); margin: 0; padding: 0; list-style: none; }
@@ -831,6 +851,10 @@
 		:where(.so-form--layout-default, .so-form--layout-form-first) .so-form__picture { grid-column: span var(--form-split); padding-inline-end: min(2cqw, var(--so-space-xl)); }
 		:where(.so-form--layout-form-first) .so-form__picture { order: 2; padding-inline: var(--so-space-xl) 0; }
 	}
+	.so-form__session { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--so-space-md); overflow-wrap: anywhere; }
+	:where(.so-form__group) + .so-form__session { margin-block-start: calc(-1 * var(--so-space-sm)); }
+	:where(.so-form__session) p { margin: 0; text-wrap: pretty; }
+	.so-form__session :global(a) { font-size: var(--so-text-small-size); }
 	.so-form__group {
 		margin: 0;
 		font: var(--so-text-h3-weight) var(--so-text-h3-size)/1.1 var(--so-font-display);
