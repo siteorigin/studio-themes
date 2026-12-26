@@ -606,3 +606,37 @@ it('keeps the Saturday School Courses heading clear of the questions and the las
     rendered.dispose();
   }
 });
+
+it.for([
+  ['foldwell-press', '/quote/'],
+  ['common-tongue', '/request/'],
+  ['kestrel-hire', '/quote/'],
+  ['morrow-cycles', '/workshop/'],
+  ['saturday-school', '/ask/']
+] as const)('groups the %s privacy link with the last form fields', { timeout: 120_000 }, async ([starter, route], ctx) => {
+  if (!browser) return ctx.skip();
+  const project = starterProject('vantage', starter);
+  project.cases = project.cases.filter((c) => c.route === route);
+  const rendered = await renderCases(project, { shell: true });
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  try {
+    await page.setContent(rendered.html(0));
+    await page.evaluate(() => document.fonts.ready);
+    const privacy = page.locator('main form .so-form__privacy a');
+    expect(await privacy.innerText()).toBe('How we use your details');
+    for (const width of [1280, 768, 360]) {
+      await page.setViewportSize({ width, height: 900 });
+      const gaps = await privacy.evaluate((link) => {
+        const form = link.closest('form')!;
+        const last = Array.from(form.querySelectorAll('.so-form__field')).filter((el) => el.getClientRects().length).at(-1)!;
+        const button = form.querySelector('button[type="submit"]')!;
+        const rect = link.getBoundingClientRect();
+        return [rect.top - last.getBoundingClientRect().bottom, rect.height, button.getBoundingClientRect().top - rect.bottom];
+      });
+      expect(gaps, `${width}px`).toEqual([4, 44, 20]);
+    }
+  } finally {
+    await page.close();
+    rendered.dispose();
+  }
+});

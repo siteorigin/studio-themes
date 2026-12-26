@@ -179,7 +179,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
             field('Email', 'email', 'email', { required: true })
           ],
           submitLabel: 'Send enquiry', successMessage: '',
-          privacyNotice: [{ type: 'p', spans: [{ text: 'We use these details to answer your enquiry.' }] }, { type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
+          privacyNotice: [{ type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
         })
       ]),
       ...visitorPages({ search: 'Search by course, tutor or a word from an exercise.', purpose: 'We use your course and date to check availability and reply to your enquiry.', email: EMAIL })

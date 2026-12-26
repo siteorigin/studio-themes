@@ -774,9 +774,9 @@
 	.so-form__direct:where(:has(.paired)):where(:has(.so-form__direct-heading)) { margin-block-start: var(--so-space-2xs); gap: 0; }
 	:where(.so-form__direct:has(.paired)) .so-form__direct-heading { line-height: 1.2; }
 	:where(.so-form__direct:has(.paired):has(.so-form__direct-heading)) + .so-form__status--alternative { margin-block-start: calc(-1 * var(--so-space-xs)); }
-	.so-form__direct-list.paired { gap: 0; margin-block-start: calc(-0.5 * var(--so-space-sm)); }
-	.so-form__direct-list.paired > li:first-child :global(.so-form__direct-link) { padding-block-start: var(--so-space-sm); }
-	.so-form__direct-list.paired > li:last-child :global(.so-form__direct-link) { padding-block-end: var(--so-space-sm); }
+	.so-form__direct-list:where(.paired) { gap: 0; margin-block-start: calc(-0.5 * var(--so-space-sm)); }
+	:where(.so-form__direct-list.paired > li:first-child) :global(.so-form__direct-link) { padding-block-start: var(--so-space-sm); }
+	:where(.so-form__direct-list.paired > li:last-child) :global(.so-form__direct-link) { padding-block-end: var(--so-space-sm); }
 	:global(.so-form__direct-link) {
 		display: inline-flex;
 		align-items: center;
@@ -817,9 +817,9 @@
 	/* Close on the work. With room for two columns, keep the photo under the notes. */
 	.so-form__picture { margin: 0; min-width: 0; }
 	.so-form__preparation { container: brief / inline-size; }
-	.so-form__preparation .so-form__notes { margin-block-start: 0; }
+	:where(.so-form__preparation) .so-form__notes { margin-block-start: 0; }
 	.so-form__figure { margin: 0; }
-	.so-form__preparation + .so-form__figure { margin-block-start: var(--so-space-lg); }
+	:where(.so-form__preparation) + .so-form__figure { margin-block-start: var(--so-space-lg); }
 	:global(.so-form__detail) { display: block; width: 100%; height: auto; }
 	@media (min-width: 768px) {
 		:where(.so-form--layout-default, .so-form--layout-form-first) .so-form__inner:where(:has(.so-form__picture)) {
@@ -945,8 +945,10 @@
 
 	/* The privacy notice, the send button and what the form says of itself. */
 	:where(.so-form__form) > :global(.so-form__privacy) { max-width: 40em; color: var(--form-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
-	:where(.so-form--fields-boxed) :global(.so-form__privacy:where(:has(> p:only-child > a:only-child))) {
-		margin-block: calc(-1 * var(--so-space-sm));
+	/* Bring a single privacy link closer to the fields without shrinking its tap target. */
+	:where(.so-form__form) > :global(.so-form__privacy:where(:has(> p:only-child > a:only-child))) {
+		margin-block-start: calc(var(--so-space-2xs) - var(--so-space-lg));
+		margin-block-end: calc(-1 * var(--so-space-2xs));
 	}
 	.so-form__actions { display: flex; justify-content: flex-start; }
 	:where(.so-form--button-center, .so-form--layout-centered.so-form--button-auto) .so-form__actions { justify-content: center; }

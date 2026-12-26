@@ -795,3 +795,8 @@ The first-person introduction on the individual profile comes from Excerpt.
 **R119–120. Tutor profiles.** Andrew approved third person for all three
 profiles, replacing the first-person choice in R112 and R116. Keep each
 tutor’s story in Excerpt and the shorter introduction in Short bio.
+
+**R122. Form privacy links.** Andrew chose B across the five sites. Group
+“How we use your details” with the contact fields. Leave 4px above the
+44px link target and 20px before the send button. Keep longer notices
+at the usual form spacing.
