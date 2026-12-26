@@ -812,3 +812,8 @@ result titles and a link to all courses when nothing matches. Prefer a
 matching sentence. When the match falls among labels such as room, time
 and tutor, use the short page description. This option is on for Saturday
 School only. Studio #7051 still affects which tutor pages match.
+
+**R128. Saturday School privacy.** Andrew approved the same three sections
+as the other sites. Ask the school to describe the details it collects,
+what it shares with tutors and how long it keeps enquiries. Leave the
+school’s email address in the contact section.

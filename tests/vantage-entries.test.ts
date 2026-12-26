@@ -90,7 +90,8 @@ it('opens the Foldwell quote with direct contact and clearly bounded print field
 it.each([
   ['foldwell-press', 'Foldwell Press', 'print files', 'hello@foldwell.example'],
   ['common-tongue', 'Common Tongue', 'interpreters and translators', 'hello@commontongue.example'],
-  ['kestrel-hire', 'Kestrel Event Hire', 'what you share with the crew', 'bookings@kestrelhire.example']
+  ['kestrel-hire', 'Kestrel Event Hire', 'what you share with the crew', 'bookings@kestrelhire.example'],
+  ['saturday-school', 'The Saturday School', 'what you share with tutors', 'hello@saturdayschool.example']
 ] as const)('asks %s owners to replace the sample text with their own privacy notice', async (starter, name, subject, email) => {
   const state = createStarterState(starter, name, false, 'vantage');
   const { module, dir } = await bundlePages(new Map(generateProject(state)), ['src/routes/privacy/+page.svelte']);

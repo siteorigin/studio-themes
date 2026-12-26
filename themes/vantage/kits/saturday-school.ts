@@ -3,7 +3,7 @@ import { tok } from '@catalogue/dsl';
 import { formatDateFieldValue } from '@shared/dates';
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { direct, faqs, field, footer, header, intro, muted, pageLink, sampleImage, searchPage, visitorPages } from './shared';
+import { direct, faqs, field, footer, header, intro, muted, pageLink, privacyPage, sampleImage, searchPage } from './shared';
 import { connectList, offerCollection, TIMETABLE_ROW } from './offers';
 
 const EMAIL = 'hello@saturdayschool.example';
@@ -181,13 +181,15 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           privacyNotice: [{ type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
         }, { overrides: { root: { phone: { paddingBlockStart: tok('space.2xl') } } } })
       ]),
-      ...visitorPages({
-        search: searchPage('Search by course or tutor name.', {
-          underlineResults: false, useDescriptionFallback: true,
-          browse: { label: 'Browse all courses', page: 'courses' }
-        }),
-        purpose: 'We use your course and date to check availability and reply to your enquiry.', email: EMAIL
-      })
+      searchPage('Search by course or tutor name.', {
+        underlineResults: false, useDescriptionFallback: true,
+        browse: { label: 'Browse all courses', page: 'courses' }
+      }),
+      privacyPage(EMAIL, {
+        collect: 'List the details you ask for on the enquiry form, including the student’s name, email address, course and preferred date.',
+        use: 'Explain how you answer questions about availability, what you share with tutors and how long you keep enquiries.',
+        contact: 'Give students an email address where they can ask to see, correct or delete their information.'
+      }, { base: 'clamp(4rem, 8vw, 8rem)', phone: '3rem' })
     ],
     collections: [PEOPLE, COURSES]
   },

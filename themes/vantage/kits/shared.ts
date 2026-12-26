@@ -102,21 +102,3 @@ export const privacyPage = (
       }
     }))
   ]);
-
-/** The search and privacy pages stay out of the main menu. */
-export const visitorPages = ({ search, purpose, email }: { search: ReturnType<typeof searchPage>; purpose: string; email: string }) => [
-  search,
-  kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'How we use the details you send.', inMenu: false }, (b) => [
-    intro(b, { lead: 'What happens to the details you send us, in plain words.' }),
-    b.place('content.text', {
-      eyebrow: '',
-      heading: 'How we use your details',
-      body: [
-        para(purpose),
-        para('Our form and email services deliver your message to us. We use your email address or phone number to reply. We don’t add you to a mailing list when you ask a question.'),
-        { type: 'p', spans: [{ text: 'Email us to ask what we have kept, correct it or have it deleted.' }] },
-        { type: 'p', spans: [{ text: email, link: { type: 'email', target: email } }] }
-      ]
-    }, { variant: { layout: 'reading' } })
-  ])
-];
