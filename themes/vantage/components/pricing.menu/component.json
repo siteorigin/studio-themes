@@ -170,7 +170,7 @@
 					"category": "Binding and print",
 					"name": "100 letterpress notecards",
 					"price": "From $140",
-					"description": "A6, one colour on thick cotton card, with the plate.",
+					"description": "A6, one color on thick cotton card, with the plate.",
 					"tags": "A6"
 				},
 				{
@@ -189,7 +189,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the list",
-			"default": "Colour pages, cloth covers and special papers are quoted with the job.",
+			"default": "Color pages, cloth covers and special papers are quoted with the job.",
 			"multiline": true,
 			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
 			"maxLength": 480

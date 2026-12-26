@@ -132,7 +132,7 @@ const REPAIR_LAYOUT = collectionLayout(
 const HIRE_LAYOUT = collectionLayout(
   {
     id: 'hire', name: 'Equipment hire', target: 'entry', kind: 'structured',
-    description: 'An enquiry beside the equipment, followed by practical details and a link to compare packages.',
+    description: 'An inquiry beside the equipment, followed by practical details and a link to compare packages.',
     tags: ['equipment', 'hire', 'rental']
   },
   (b) => {
@@ -203,8 +203,8 @@ const HIRE_LAYOUT = collectionLayout(
 const LANGUAGE_LAYOUT = collectionLayout(
   {
     id: 'language-service', name: 'Service and options', target: 'entry', kind: 'structured',
-    description: 'A guide to a service and its rate, with linked options to start an enquiry. Each option can have a shorter page.',
-    tags: ['service', 'language', 'options', 'enquiry']
+    description: 'A guide to a service and its rate, with linked options to start an inquiry. Each option can have a shorter page.',
+    tags: ['service', 'language', 'options', 'inquiry']
   },
   (b) => {
     const [short] = serviceEntry(b);
@@ -290,7 +290,7 @@ export const WORK_LAYOUT = collectionLayout(
       styles: { base: { width: 'fill', objectFit: 'contain', customCss: 'height: auto; max-height: 80svh; grid-column: 2; grid-row: 1 / span 2' } }
     });
     // Read the same action again after the proof and the complete picture.
-    const ask = b.el('enquire', 'div', { name: 'Enquiry after the work', when: { $entry: 'field.next' } }, [
+    const ask = b.el('enquire', 'div', { name: 'Inquiry after the work', when: { $entry: 'field.next' } }, [
       b.place('intro.page', {
         heading: '', subject: { $entry: 'title' }, headingLevel: 'h2', showRule: false,
         otherLabel: 'All services', otherLink: pageLink('services'), ...nextStep
@@ -303,7 +303,7 @@ export const WORK_LAYOUT = collectionLayout(
       tablet: { layout: 'stack', gap: tok('space.lg') }, phone: { layout: 'stack' }
     } }, [
       copy, picture,
-      b.el('making', 'div', { name: 'Process and enquiry', collapseEmpty: true, styles: {
+      b.el('making', 'div', { name: 'Process and inquiry', collapseEmpty: true, styles: {
         base: { layout: 'stack', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.reading'), customCss: 'min-width: 0' }
       } }, [
         b.rich('body', { $entry: 'body' }, { name: 'Process', when: { $entry: 'body' } }),
@@ -319,7 +319,7 @@ export const COURSE_LAYOUT = collectionLayout(
   {
     id: 'course',
     name: 'Course or class',
-    description: 'A dated course with its fee and enquiry, then the class details and an optional practice sheet. Return to Courses for dates.',
+    description: 'A dated course with its fee and inquiry, then the class details and an optional practice sheet. Return to Courses for dates.',
     tags: ['course', 'class', 'lesson', 'workshop', 'school', 'offer'],
     target: 'entry',
     kind: 'structured'

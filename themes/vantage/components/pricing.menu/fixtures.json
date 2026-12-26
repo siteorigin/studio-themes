@@ -8,14 +8,14 @@
 			"requestLabel": "Email for a quote",
 			"requestLink": { "type": "email", "target": "shop@morrowcycles.example" },
 			"requestDescription": "Include your bike’s make and model and describe the work you need.",
-			"lead": "Labour prices. We quote for parts before fitting anything, and most jobs are ready the same day.",
+			"lead": "Labor prices. We quote for parts before fitting anything, and most jobs are ready the same day.",
 			"items": [
 				{
 					"id": "item-1",
 					"category": "Servicing",
 					"name": "Safety check",
 					"price": "£25",
-					"description": "Brakes, gears, tyres and bolts checked and adjusted.",
+					"description": "Brakes, gears, tires and bolts checked and adjusted.",
 					"tags": "30 min",
 					"actionLabel": "",
 					"actionLink": {
@@ -51,7 +51,7 @@
 				},
 				{
 					"id": "item-4",
-					"category": "Wheels and tyres",
+					"category": "Wheels and tires",
 					"name": "Puncture repair",
 					"price": "£12",
 					"description": "Inner tube fitted while you wait; the tube is extra.",
@@ -64,7 +64,7 @@
 				},
 				{
 					"id": "item-5",
-					"category": "Wheels and tyres",
+					"category": "Wheels and tires",
 					"name": "Wheel true",
 					"price": "£18",
 					"description": "",
@@ -77,7 +77,7 @@
 				},
 				{
 					"id": "item-6",
-					"category": "Wheels and tyres",
+					"category": "Wheels and tires",
 					"name": "Tubeless set-up",
 					"price": "£30 per wheel",
 					"description": "Tape, valve and sealant included.",
@@ -268,7 +268,7 @@
 					"category": "Servicing",
 					"name": "Safety check",
 					"price": "£25",
-					"description": "Brakes, gears, tyres and bolts checked and adjusted.",
+					"description": "Brakes, gears, tires and bolts checked and adjusted.",
 					"tags": "30 min",
 					"actionLabel": "",
 					"actionLink": {
@@ -304,7 +304,7 @@
 				},
 				{
 					"id": "item-4",
-					"category": "Wheels and tyres",
+					"category": "Wheels and tires",
 					"name": "Puncture repair",
 					"price": "£12",
 					"description": "Inner tube fitted while you wait; the tube is extra.",
@@ -317,7 +317,7 @@
 				},
 				{
 					"id": "item-5",
-					"category": "Wheels and tyres",
+					"category": "Wheels and tires",
 					"name": "Wheel true",
 					"price": "£18",
 					"description": "",
@@ -330,7 +330,7 @@
 				},
 				{
 					"id": "item-6",
-					"category": "Wheels and tyres",
+					"category": "Wheels and tires",
 					"name": "Tubeless set-up",
 					"price": "£30 per wheel",
 					"description": "Tape, valve and sealant included.",
@@ -385,7 +385,7 @@
 					"category": "Servicing",
 					"name": "Safety check",
 					"price": "£25",
-					"description": "Brakes, gears, tyres and bolts checked and adjusted.",
+					"description": "Brakes, gears, tires and bolts checked and adjusted.",
 					"tags": "30 min",
 					"actionLabel": "",
 					"actionLink": {
@@ -427,7 +427,7 @@
 					"category": "Servicing",
 					"name": "Safety check",
 					"price": "£25",
-					"description": "Brakes, gears, tyres and bolts checked and adjusted.",
+					"description": "Brakes, gears, tires and bolts checked and adjusted.",
 					"tags": "30 min",
 					"actionLabel": "",
 					"actionLink": {

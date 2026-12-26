@@ -485,7 +485,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the comparison",
-			"default": "Prices are for 25 copies of an A5 book of 120 pages. Colour pages and special papers are quoted.",
+			"default": "Prices are for 25 copies of an A5 book of 120 pages. Color pages and special papers are quoted.",
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
 			"group": "Labels",

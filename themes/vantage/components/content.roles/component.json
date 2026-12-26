@@ -2,7 +2,7 @@
 	"componentId": "content.roles",
 	"contractVersion": 1,
 	"name": "Who does what",
-	"description": "Compare what two people or teams do at each stage, then show the result they work towards. Add a next step at the end.",
+	"description": "Compare what two people or teams do at each stage, then show the result they work toward. Add a next step at the end.",
 	"category": "content",
 	"tags": [
 		"process",
@@ -176,7 +176,7 @@
 			"options": [
 				{
 					"value": "band",
-					"label": "Colour band"
+					"label": "Color band"
 				},
 				{
 					"value": "line",

@@ -116,7 +116,7 @@
 					"min": 0,
 					"max": 100,
 					"step": 1,
-					"description": "Distance from the left edge of the picture as a percentage. The centre is 50."
+					"description": "Distance from the left edge of the picture as a percentage. The center is 50."
 				},
 				"y": {
 					"type": "number",
@@ -125,7 +125,7 @@
 					"min": 0,
 					"max": 100,
 					"step": 1,
-					"description": "Distance from the top edge of the picture as a percentage. The centre is 50."
+					"description": "Distance from the top edge of the picture as a percentage. The center is 50."
 				},
 				"actionLabel": {
 					"type": "string",

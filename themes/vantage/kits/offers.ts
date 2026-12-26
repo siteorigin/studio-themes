@@ -30,7 +30,7 @@ export const HIRE_TEXT_INTRO = {
 const NO_LINK: LinkValue = { type: 'none', target: '' };
 const text = (label: string, description: string) => ({ type: 'string', label, default: '', description });
 const next = {
-  carry: { type: 'boolean', label: 'Pass the title to the form', default: true, description: 'Pre-fill the enquiry with this name. Turn off for links to other pages.' },
+  carry: { type: 'boolean', label: 'Pass the title to the form', default: true, description: 'Pre-fill the inquiry with this name. Turn off for links to other pages.' },
   next: { type: 'link', label: 'Next step', default: NO_LINK, description: 'Where its page sends a visitor who wants it: a quote, a date or a place. Leave it empty and the page has no button.' },
   nextLabel: text('Next step’s words', 'The button’s words, such as “Ask about a binding”.')
 };

@@ -139,7 +139,7 @@ SERVICES.settings.fields = {
   rate: words('Rate', 'The price on Rates and on the service guide. Leave blank to omit this entry from Rates.'),
   unit: words('Rate unit', 'How the work is measured, such as Per hour.'),
   rateHeading: words('Rate heading', 'Introduce the price on the service guide.'),
-  rateDetails: { type: 'richtext', label: 'Quote details', default: [], description: 'Describe charges and link to the enquiry on the service guide.' },
+  rateDetails: { type: 'richtext', label: 'Quote details', default: [], description: 'Describe charges and link to the inquiry on the service guide.' },
   rateSummary: words('Rates summary', 'Explain how this rate works on the Rates page.'),
   rateLabel: words('Rates link label', 'Optional action beside the rate on Rates.'),
   rateLink: { type: 'link', label: 'Rates link', default: NONE },
@@ -150,7 +150,7 @@ SERVICES.settings.fields = {
   secondService: { type: 'link', label: 'Second service page', default: NONE, description: 'Choose another service if this pair belongs under both headings.' },
   secondScope: { type: 'string', label: 'Second service summary', default: '', description: 'What the second service covers for this pair, such as meeting minutes.' },
   next: { ...SERVICE_FIELDS.next, description: 'For interpreting choose Request an interpreter. For written work choose Rates. A pair with a guide uses each service’s own action.' },
-  carry: { ...SERVICE_FIELDS.carry, description: 'Pass the pair name to the languages field on a meeting request. Leave off for written work. The service page itself opens a general enquiry.' },
+  carry: { ...SERVICE_FIELDS.carry, description: 'Pass the pair name to the languages field on a meeting request. Leave off for written work. The service page itself opens a general inquiry.' },
   note: { ...SERVICE_FIELDS.note, description: 'Direction or format. In Cards and lists → Excerpt, say which work is available. Leave Service heading blank for a pair.' },
   price: { ...SERVICE_FIELDS.price, label: 'Service line', description: 'A short line under the name on a short entry. A guide shows its Short note here.' }
 } as typeof SERVICES.settings.fields;
@@ -227,7 +227,7 @@ export const COMMON_TONGUE_KIT: SiteKit = siteKit(
         intro(b, { heading: 'Request an interpreter.', turn: '', lead: 'We’ll check availability and send you a quote. Your booking is only final once we confirm it in writing.' }),
         b.place('contact.form', {
           enquiryField: 'languages',
-          eyebrow: '', heading: 'Interpreter enquiries', lead: '', direct: direct(EMAIL),
+          eyebrow: '', heading: 'Interpreter inquiries', lead: '', direct: direct(EMAIL),
           fieldStyle: 'boxed', messageRows: 3,
           fields: [
             field('Language pair', 'languages', 'text', { groupHeading: 'Languages and time', required: true, hint: 'Add a region or dialect if needed.' }),

@@ -24,7 +24,7 @@ const EMPTY = 'Nothing is listed for hire just now. Tell us the date on the Chec
  */
 const ITEMS = [
   {
-    id: 'en_staging', slug: 'staging', title: 'Staging', note: 'Decks from 2 by 1 m', fact: '', price: '', pictureFit: 'contain', image: 'kestrel-staging', alt: 'Two crew carrying aluminium truss across a field',
+    id: 'en_staging', slug: 'staging', title: 'Staging', note: 'Decks from 2 by 1 m', fact: '', price: '', pictureFit: 'contain', image: 'kestrel-staging', alt: 'Two crew carrying aluminum truss across a field',
     excerpt: 'Level, skirted stage decks with steps and handrails, built on any floor or field.',
     introduction: 'We build stages indoors and out, even on sloping ground. We charge per deck per day.',
     comparison: 'Stage size', option: 'Our smallest deck is 2 m by 1 m. Tell us how much space you have, including room for steps and handrails.',
@@ -40,12 +40,12 @@ const ITEMS = [
     body: ['Both systems include a mixing desk and two wireless microphones. For a band, tell us which instruments need mics and how much room there is beside the stage.']
   },
   {
-    id: 'en_lighting', slug: 'lighting', title: 'Lighting', note: 'Warm or coloured', fact: '', price: '', image: 'kestrel-hall', alt: 'A hall lit with festoon lights above long tables',
+    id: 'en_lighting', slug: 'lighting', title: 'Lighting', note: 'Warm or colored', fact: '', price: '', image: 'kestrel-hall', alt: 'A hall lit with festoon lights above long tables',
     excerpt: 'Festoon lights for a hall, wash lights for a stage, and a person to run them.',
     introduction: 'Hire lighting by the day. Our crew sets up the lights and runs them during your event.',
     comparison: 'In the hall', option: 'We hang strings of warm festoon lights above the tables. Send us the room dimensions and a rough seating plan.',
     bodyTitle: 'On stage',
-    body: ['A wash of colour lights the band while the rest of the room stays dark. Tell us the stage width and how many people will perform.']
+    body: ['A wash of color lights the band while the rest of the room stays dark. Tell us the stage width and how many people will perform.']
   },
   {
     id: 'en_power', slug: 'power', title: 'Power', note: 'Quiet generators', fact: '6 kW', price: '', image: '', alt: '',
@@ -248,7 +248,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
           fields: [
             field('Package or equipment', 'needs', 'text', { groupHeading: 'Event details' }),
             field('Event date', 'date', 'date', { required: true, minDate: 'today' }),
-            field('Venue', 'venue', 'text', { required: true, hint: 'Include the postcode.' }),
+            field('Venue', 'venue', 'text', { required: true, hint: 'Include the ZIP code.' }),
             field('Number of guests', 'guests', 'number', { required: true, minNumber: '1' }),
             field('Running order and access', 'message', 'textarea', { hint: 'Include soundcheck times, steps and narrow entrances.' }),
             field('Your name', 'name', 'text', { groupHeading: 'Your contact details', required: true }),
@@ -273,7 +273,7 @@ export const KESTREL_KIT: SiteKit = siteKit(
         underlineResults: false
       }),
       privacyPage(EMAIL, {
-        collect: 'List what you ask for on the enquiry form, including the customer’s name, the venue address and the number of guests.',
+        collect: 'List what you ask for on the inquiry form, including the customer’s name, the venue address and the number of guests.',
         use: 'Explain how you use the event details to prepare a quote, what you share with the crew and how long you keep booking records.',
         contact: 'Give customers an email address where they can ask to see, correct or delete their information.'
       }, HIRE_AFTER_STEP)

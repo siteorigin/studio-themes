@@ -26,7 +26,7 @@
 					"id": "r2",
 					"eyebrow": "Letterpress",
 					"title": "Cards and invitations you can feel",
-					"text": "Set and printed on our platen press, one colour at a time, on heavy cotton board.",
+					"text": "Set and printed on our platen press, one color at a time, on heavy cotton board.",
 					"image": {
 						"assetId": "@media:foldwell-letterpress",
 						"alt": "A cast-iron platen press beside a stack of printed cards"
@@ -205,7 +205,7 @@
 					"id": "r1",
 					"eyebrow": "Pottery",
 					"title": "Wheel-throwing for beginners",
-					"text": "Four Saturday mornings at the wheel, from centring the clay to a set of bowls you take home glazed. Clay and firing are included.",
+					"text": "Four Saturday mornings at the wheel, from centering the clay to a set of bowls you take home glazed. Clay and firing are included.",
 					"image": {
 						"assetId": "@media:saturday-horizon",
 						"alt": "Children and adults making pots around a long table"
@@ -221,14 +221,14 @@
 				{
 					"id": "r2",
 					"eyebrow": "Painting",
-					"title": "Evening watercolour",
-					"text": "Six evenings of landscapes in watercolour, with paper and paints provided for the first session.",
+					"title": "Evening watercolor",
+					"text": "Six evenings of landscapes in watercolor, with paper and paints provided for the first session.",
 					"image": {
 						"assetId": "@media:saturday-painting",
-						"alt": "Adults painting watercolour landscapes at easels"
+						"alt": "Adults painting watercolor landscapes at easels"
 					},
 					"side": "auto",
-					"linkLabel": "Evening watercolour",
+					"linkLabel": "Evening watercolor",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/courses/watercolour"

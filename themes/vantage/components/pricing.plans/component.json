@@ -60,7 +60,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "For a plain 120-page paperback, A5, on cream paper. Colour, cloth and special papers are quoted.",
+			"default": "For a plain 120-page paperback, A5, on cream paper. Color, cloth and special papers are quoted.",
 			"multiline": true,
 			"sampleDefault": true,
 			"description": "A sentence or two that introduces the plans and says who they are for."
@@ -261,7 +261,7 @@
 		},
 		"priceColumn": {
 			"type": "boolean",
-			"label": "Emphasise prices",
+			"label": "Emphasize prices",
 			"default": false,
 			"group": "Display",
 			"description": "Give amounts more weight and line them up in their own column on wide screens."
@@ -269,8 +269,8 @@
 		"carryTitle": {
 			"type": "boolean",
 			"default": false,
-			"label": "Pass plan name to enquiry",
-			"description": "Set each plan’s button link to the enquiry page and give it a label. Pass the name to suggest the plan in the form’s enquiry field."
+			"label": "Pass plan name to inquiry",
+			"description": "Set each plan’s button link to the inquiry page and give it a label. Pass the name to suggest the plan in the form’s inquiry field."
 		}
 	},
 	"copyFields": [

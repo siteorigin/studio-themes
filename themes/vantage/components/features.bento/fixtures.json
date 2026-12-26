@@ -288,7 +288,7 @@
 					"description": "Low stages and truss, built on the day and taken away the next.",
 					"image": {
 						"assetId": "@media:kestrel-staging",
-						"alt": "Two crew members carrying a length of aluminium truss across a field beside a marquee at sunset"
+						"alt": "Two crew members carrying a length of aluminum truss across a field beside a marquee at sunset"
 					},
 					"linkLabel": "",
 					"link": {
@@ -337,11 +337,11 @@
 			"items": [
 				{
 					"id": "item-1",
-					"title": "Watercolour evenings",
+					"title": "Watercolor evenings",
 					"description": "Landscapes at the easel, one evening a week.",
 					"image": {
 						"assetId": "@media:saturday-painting",
-						"alt": "Adults painting watercolour landscapes at easels under warm lamps"
+						"alt": "Adults painting watercolor landscapes at easels under warm lamps"
 					},
 					"linkLabel": "",
 					"link": {

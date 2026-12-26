@@ -22,10 +22,10 @@ export const VANTAGE = createPack({
     examples: VANTAGE_EXAMPLES,
     // How the site assistant should use the theme: its rhythm of tones, how pages begin and end, how long copy runs.
     guidance: [
-      'Open Home with hero.split. Write a short headline in two phrases. Choose one photograph of the work, set its focal point, and check the crop on desktop and phone. Show the whole picture for people or artwork. Without a picture the colour leads into the list.',
+      'Open Home with hero.split. Write a short headline in two phrases. Choose one photograph of the work, set its focal point, and check the crop on desktop and phone. Show the whole picture for people or artwork. Without a picture the color leads into the list.',
       'Use the site’s real business details, page links and photos. The starter kits are fictional. Replace their names, services, prices, dates and contact details, or leave a field empty to omit it. Never invent reviews, ratings, client logos, counts or years in business.',
       'List what the business offers in features.grid. Give each row a name, a practical fact such as a size or time, a short description and a link to its page. Keep prices in one place.',
-      'Use one colour pair, one strong action and quiet text links. Name the action for its destination. Keep forms, prices and tables rectangular.',
+      'Use one color pair, one strong action and quiet text links. Name the action for its destination. Keep forms, prices and tables rectangular.',
       'Give every page one h1. Use intro.page for the page name, a useful sentence and a next step. Choose the compact title size for longer lines. Keep prose to the reading width.'
     ]
   }

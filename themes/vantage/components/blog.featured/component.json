@@ -258,7 +258,7 @@
 		},
 		"framed": {
 			"type": "boolean",
-			"label": "Coloured surround",
+			"label": "Colored surround",
 			"default": true,
 			"group": "Layout options",
 			"conditionalDefaults": [

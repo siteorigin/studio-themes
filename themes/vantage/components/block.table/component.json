@@ -157,7 +157,7 @@
 		},
 		"highlightLast": {
 			"type": "boolean",
-			"label": "Emphasise the final row",
+			"label": "Emphasize the final row",
 			"default": false,
 			"group": "Display",
 			"description": "Use this for the total or the final step. Group headings keep their own style."

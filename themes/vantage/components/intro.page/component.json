@@ -106,7 +106,7 @@
 			"default": "",
 			"group": "Actions",
 			"maxLength": 92,
-			"description": "The page's next step, beside its description: the one thing a visitor who has read this far does next, such as “Check a date” or “Enrol”. Leave it empty for no button."
+			"description": "The page's next step, beside its description: the one thing a visitor who has read this far does next, such as “Check a date” or “Enroll”. Leave it empty for no button."
 		},
 		"actionLink": {
 			"type": "link",
@@ -180,7 +180,7 @@
 		"ruleColor": {
 			"type": "token",
 			"tokenGroup": "color",
-			"label": "Rule colour",
+			"label": "Rule color",
 			"group": "Display",
 			"default": {
 				"token": "color.accent"
@@ -198,8 +198,8 @@
 		"carryTitle": {
 			"type": "boolean",
 			"default": false,
-			"label": "Pass title to enquiry",
-			"description": "For a local form with an enquiry field. Visitors can edit the suggested subject."
+			"label": "Pass title to inquiry",
+			"description": "For a local form with an inquiry field. Visitors can edit the suggested subject."
 		},
 		"inverseEdge": {
 			"type": "boolean",
@@ -226,7 +226,7 @@
 			"type": "string",
 			"default": "",
 			"label": "Session date",
-			"description": "Shown below the title and passed with it as a reminder on the enquiry form."
+			"description": "Shown below the title and passed with it as a reminder on the inquiry form."
 		},
 		"otherLabel": {
 			"type": "string",
@@ -279,7 +279,7 @@
 		},
 		"subject": {
 			"type": "string",
-			"label": "Enquiry subject",
+			"label": "Inquiry subject",
 			"default": "",
 			"description": "When passing a title to the form, use this instead of the visible heading. Leave the heading and lead empty for a short repeat action.",
 			"group": "Action"
@@ -450,7 +450,7 @@
 					"label": "Default"
 				},
 				"muted": {
-					"label": "Company colour"
+					"label": "Company color"
 				},
 				"inverse": {
 					"label": "Dark"
@@ -466,7 +466,7 @@
 					"label": "At the start"
 				},
 				"centered": {
-					"label": "Centred"
+					"label": "Centered"
 				},
 				"reading": {
 					"label": "Reading column"

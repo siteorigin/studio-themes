@@ -26,7 +26,7 @@
 		features,
 		includedLabel = 'Included',
 		excludedLabel = 'Not included',
-		note = 'Prices are for 25 copies of an A5 book of 120 pages. Colour pages and special papers are quoted.',
+		note = 'Prices are for 25 copies of an A5 book of 120 pages. Color pages and special papers are quoted.',
 		variant_tone = 'default',
 		variant_highlight = 'two',
 		so_text,

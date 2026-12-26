@@ -41,7 +41,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Wedding stationery, business cards and small editions on our platen press, in one or two colours on heavy cotton board."
+									"text": "Wedding stationery, business cards and small editions on our platen press, in one or two colors on heavy cotton board."
 								}
 							]
 						}
@@ -67,7 +67,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Exhibition posters, plans and banners on matt or satin stock, printed the same day when the file arrives before ten."
+									"text": "Exhibition posters, plans and banners on matte or satin stock, printed the same day when the file arrives before ten."
 								}
 							]
 						}
@@ -79,7 +79,7 @@
 					},
 					"image": {
 						"assetId": "@media:foldwell-large-format",
-						"alt": "A wide-format printer feeding out a large blue and grey poster print"
+						"alt": "A wide-format printer feeding out a large blue and gray poster print"
 					},
 					"caption": ""
 				}
@@ -456,7 +456,7 @@
 					},
 					"image": {
 						"assetId": "@media:kestrel-staging",
-						"alt": "Two crew members carrying a length of aluminium truss across a field beside a marquee at sunset"
+						"alt": "Two crew members carrying a length of aluminum truss across a field beside a marquee at sunset"
 					},
 					"caption": ""
 				},

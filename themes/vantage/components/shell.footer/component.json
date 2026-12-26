@@ -246,7 +246,7 @@
 			"default": [],
 			"max": 12,
 			"titleField": "label",
-			"description": "Your profiles, as one-colour marks under the tagline."
+			"description": "Your profiles, as one-color marks under the tagline."
 		},
 		"mark": {
 			"type": "enum",

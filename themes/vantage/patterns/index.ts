@@ -16,7 +16,7 @@ const muted = { variant: { tone: 'muted' } };
 const row = (id: string, title: string, note: string, fact: string, description: string) => ({ id, icon: 'book-open', image: NO_IMAGE, title, note, fact, description, linkLabel: '', link: NONE });
 
 export const VANTAGE_PATTERNS: Pattern[] = [
-  pattern({ id: 'framing-comparison', name: 'Framing comparison', description: 'Start on Home. Create Moonlit garden, Round mirror and Commission first so the two projects and enquiry link up. Edit the rows to match your work.', category: 'content', tags: ['compare', 'framing', 'portfolio', 'projects'] }, (b) => [
+  pattern({ id: 'framing-comparison', name: 'Framing comparison', description: 'Start on Home. Create Moonlit garden, Round mirror and Commission first so the two projects and inquiry link up. Edit the rows to match your work.', category: 'content', tags: ['compare', 'framing', 'portfolio', 'projects'] }, (b) => [
     b.place('intro.page', {
       heading: 'Made to fit.', turn: 'Paper or glass?',
       lead: 'A mount keeps a print away from the glass. A mirror needs a deeper frame to take the weight. See how each sits in its frame.',
@@ -30,7 +30,7 @@ export const VANTAGE_PATTERNS: Pattern[] = [
       ]
     })
   ]),
-  pattern({ id: 'framing-project', name: 'Framing project', description: 'Show a complete work beside its title. Add the picture and describe the framing choice. Create Commission first to pass the title to the enquiry.', category: 'content', tags: ['work', 'detail', 'art', 'portfolio', 'framing'] }, (b) => [
+  pattern({ id: 'framing-project', name: 'Framing project', description: 'Show a complete work beside its title. Add the picture and describe the framing choice. Create Commission first to pass the title to the inquiry.', category: 'content', tags: ['work', 'detail', 'art', 'portfolio', 'framing'] }, (b) => [
     b.place('hero.split', {
       eyebrow: 'Frame study', heading: '{pageTitle}', turn: '',
       lead: 'The narrow frame leaves room for the print on a small wall. Mark out the outside edges with paper tape to check the size before you hang it.',
@@ -39,7 +39,7 @@ export const VANTAGE_PATTERNS: Pattern[] = [
       secondaryLabel: 'Compare frames', secondaryLink: pageLink('home')
     })
   ]),
-  pattern({ id: 'framing-enquiry', name: 'Framing enquiry', description: 'On Commission, collect the work, measurements and finish for a quote. Connect your form service before publishing.', category: 'conversion', tags: ['framing', 'quote', 'commission', 'form'] }, (b) => [
+  pattern({ id: 'framing-enquiry', name: 'Framing inquiry', description: 'On Commission, collect the work, measurements and finish for a quote. Connect your form service before publishing.', category: 'conversion', tags: ['framing', 'quote', 'commission', 'form'] }, (b) => [
     b.place('intro.page', { heading: 'Commission a frame.', turn: 'Start with the work.', lead: 'Give the measurements you know. If you’re unsure, ask for a measuring appointment.' }),
     b.place('contact.form', {
       eyebrow: '', heading: 'Request a quote', lead: 'Include the units and say where the frame will hang. We’ll discuss the finish and cost before cutting.',
@@ -73,7 +73,7 @@ export const VANTAGE_PATTERNS: Pattern[] = [
       eyebrow: '',
       heading: 'Prices',
       lead: '',
-      note: 'Prices are for labour. Parts are agreed with you first.',
+      note: 'Prices are for labor. Parts are agreed with you first.',
       items: [
         { id: 'm1', category: 'Services', name: 'Check-up', price: '$25', description: 'Everything checked and adjusted.', tags: 'While you wait', actionLabel: '', actionLink: NONE },
         { id: 'm2', category: 'Services', name: 'Full service', price: '$110', description: 'Taken apart, cleaned and rebuilt.', tags: 'Two days', actionLabel: '', actionLink: NONE },

@@ -9,7 +9,7 @@
 		priceColumn = false,
 		heading = 'Book printing',
 		headingLevel = 'h2',
-		lead = 'For a plain 120-page paperback, A5, on cream paper. Colour, cloth and special papers are quoted.',
+		lead = 'For a plain 120-page paperback, A5, on cream paper. Color, cloth and special papers are quoted.',
 		plans,
 		variant_tone = 'default',
 		so_text,

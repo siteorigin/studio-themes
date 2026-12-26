@@ -228,7 +228,7 @@
 		},
 		"highlightLast": {
 			"type": "boolean",
-			"label": "Emphasise the final row",
+			"label": "Emphasize the final row",
 			"default": false,
 			"group": "Display"
 		},
@@ -406,7 +406,7 @@
 					"label": "Reading width"
 				},
 				"centered": {
-					"label": "Centred introduction"
+					"label": "Centered introduction"
 				},
 				"split": {
 					"label": "Text beside table"

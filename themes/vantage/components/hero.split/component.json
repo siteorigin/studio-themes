@@ -168,8 +168,8 @@
 		"carryTitle": {
 			"type": "boolean",
 			"default": false,
-			"label": "Pass title to enquiry",
-			"description": "For a local form with an enquiry field. Visitors can edit the suggested subject.",
+			"label": "Pass title to inquiry",
+			"description": "For a local form with an inquiry field. Visitors can edit the suggested subject.",
 			"group": "Text"
 		},
 		"titleSize": {
@@ -412,7 +412,7 @@
 					"label": "Default"
 				},
 				"muted": {
-					"label": "Company colour"
+					"label": "Company color"
 				},
 				"inverse": {
 					"label": "Dark"

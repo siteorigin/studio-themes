@@ -2,13 +2,13 @@
 	"componentId": "content.service-guide",
 	"contractVersion": 1,
 	"name": "Service guide",
-	"description": "Help visitors compare options, prepare for a service and check the rate. Each choice opens its own page or fills in the enquiry form.",
+	"description": "Help visitors compare options, prepare for a service and check the rate. Each choice opens its own page or fills in the inquiry form.",
 	"category": "content",
 	"tags": [
 		"service",
 		"options",
 		"appointment",
-		"enquiry",
+		"inquiry",
 		"rate",
 		"price"
 	],
@@ -65,7 +65,7 @@
 			"type": "boolean",
 			"label": "Open each choice’s page",
 			"default": false,
-			"description": "Use each choice’s introduction and link. Leave off to send the choice to the enquiry form."
+			"description": "Use each choice’s introduction and link. Leave off to send the choice to the inquiry form."
 		},
 		"items": {
 			"type": "list",
@@ -118,12 +118,12 @@
 		},
 		"enquiryLink": {
 			"type": "link",
-			"label": "Enquiry form",
+			"label": "Inquiry form",
 			"default": {
 				"type": "none",
 				"target": ""
 			},
-			"description": "Link to a form on this site. Each choice passes its name to the enquiry field."
+			"description": "Link to a form on this site. Each choice passes its name to the inquiry field."
 		},
 		"services": {
 			"type": "list",
@@ -173,7 +173,7 @@
 				},
 				"carry": {
 					"type": "boolean",
-					"label": "Pass the subject to the enquiry form",
+					"label": "Pass the subject to the inquiry form",
 					"default": false
 				}
 			},
@@ -181,7 +181,7 @@
 		},
 		"subject": {
 			"type": "string",
-			"label": "Enquiry subject",
+			"label": "Inquiry subject",
 			"default": "",
 			"description": "Sent to local forms when the service passes the subject."
 		},
@@ -259,7 +259,7 @@
 		},
 		"terms": {
 			"type": "richtext",
-			"label": "Terms and enquiry instructions",
+			"label": "Terms and inquiry instructions",
 			"default": [],
 			"codeForm": "blocks"
 		},

@@ -2,7 +2,7 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "FAQ",
-	"description": "Questions as rows with a hairline between them, each opening to its answer at reading width with a plus in a small square (or a chevron). The heading beside the rows, over them, centred, in two columns, or the questions as headlines.",
+	"description": "Questions as rows with a hairline between them, each opening to its answer at reading width with a plus in a small square (or a chevron). The heading beside the rows, over them, centered, in two columns, or the questions as headlines.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -80,7 +80,7 @@
 				"question": {
 					"type": "string",
 					"label": "Question or title",
-					"default": "Do you print in colour?",
+					"default": "Do you print in color?",
 					"required": true,
 					"sampleDefault": true,
 					"maxLength": 260
@@ -93,7 +93,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Yes, on the same press. Colour pages are quoted with the job."
+									"text": "Yes, on the same press. Color pages are quoted with the job."
 								}
 							]
 						}
@@ -509,7 +509,7 @@
 					"label": "Reading width"
 				},
 				"centered": {
-					"label": "Centred heading"
+					"label": "Centered heading"
 				},
 				"columns": {
 					"label": "Two columns"

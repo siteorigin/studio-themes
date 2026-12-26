@@ -49,7 +49,7 @@ export const VANTAGE_CONTRAST_PAIRS: ContrastPair[] = [
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `control-edge-${bg.slice(6)}`, use: `Edges of filters and carousel steps on ${label}`, fg: 'color.text', bg, opacity: 0.56, state: 'rest', group: 'control-edge', fixable: false, min: 3 })),
   { id: 'dark-control-edge', use: 'Edges of carousel steps in dark sections', fg: 'color.accent', bg: 'color.inverse', opacity: 0.56, state: 'rest', group: 'control-edge', fixable: false, min: 3 },
   { id: 'dark-filter-edge', use: 'Edges of filters in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', opacity: 0.56, state: 'rest', group: 'control-edge', fixable: false, min: 3 },
-  { id: 'brand-control-edge', use: 'Edges of filters and carousel steps on the action colour', fg: 'color.on-brand', bg: 'color.brand', opacity: 0.56, state: 'rest', group: 'control-edge', fixable: false, min: 3 },
+  { id: 'brand-control-edge', use: 'Edges of filters and carousel steps on the action color', fg: 'color.on-brand', bg: 'color.brand', opacity: 0.56, state: 'rest', group: 'control-edge', fixable: false, min: 3 },
   { id: 'dark-field-edge-ground', use: 'Edges of fields and checkboxes in dark sections, against the section', fg: 'color.on-inverse', bg: 'color.inverse', opacity: 0.55, state: 'rest', group: 'field-edge', fixable: false, min: 3 },
   // A dark form's fields are the page's own fill boxed in light ink, or underlines drawn on the deep ink itself, whose
   // hints are the light ink at 80% and whose errors are the error colour for dark grounds (below).

@@ -23,10 +23,10 @@
 					"id": "p2",
 					"portrait": {
 						"assetId": "@media:saturday-nora",
-						"alt": "Nora Bell beside a watercolour landscape on her studio easel"
+						"alt": "Nora Bell beside a watercolor landscape on her studio easel"
 					},
 					"name": "Nora Bell",
-					"role": "Watercolour",
+					"role": "Watercolor",
 					"bio": "Nora turns sketches from her walks along the river into landscape paintings.",
 					"link": {
 						"type": "url",

@@ -351,7 +351,7 @@ it('keeps each Common Tongue rate with its own action and drops both when the ra
 it.each([
   { item: 'Staging', note: 'Decks from 2 by 1 m', rate: 'per deck per day', details: /Stage size[\s\S]*2 m by 1 m[\s\S]*Stage height[\s\S]*40 or 60 cm/ },
   { item: 'Sound', note: 'Seated or standing', rate: 'by the day', details: /Speakers[\s\S]*100 guests[\s\S]*200 seated guests[\s\S]*Microphones[\s\S]*two wireless microphones/ },
-  { item: 'Lighting', note: 'Warm or coloured', rate: 'by the day', details: /In the hall[\s\S]*festoon lights[\s\S]*seating plan[\s\S]*On stage[\s\S]*stage width/ },
+  { item: 'Lighting', note: 'Warm or colored', rate: 'by the day', details: /In the hall[\s\S]*festoon lights[\s\S]*seating plan[\s\S]*On stage[\s\S]*stage width/ },
   { item: 'Power', note: 'Quiet generators', rate: '6 kW generator by the day', details: /What’s included[\s\S]*fuel[\s\S]*What needs power[\s\S]*wattage/ }
 ])('keeps the $item note in Hire and links to packages after the equipment details', async ({ item, note, rate, details }) => {
   for (const withImages of [false, true]) {
@@ -561,7 +561,7 @@ it('keeps Saturday School course navigation separate from the optional practice 
     expect(session.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()).toBe('When January 16, 2027 at 10:00 AM Fee $85 including materials');
     expect(facts).toMatch(/Where.*Pottery room.*Duration.*3 hours.*Tutor.*Eve Ford.*Level.*No experience needed/s);
     expect(wheel.match(/No experience needed/g)).toHaveLength(1);
-    expect(wheel).toContain('Practise making a bowl');
+    expect(wheel).toContain('Practice making a bowl');
     expect(wheel).toContain('download="wheel-throwing-for-beginners.txt"');
     expect(landscape).not.toMatch(/Take-home sheet|download=|Download sheet/);
     for (const article of [wheel, landscape]) {

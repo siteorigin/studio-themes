@@ -85,7 +85,7 @@
 					"default": "Collected or posted.",
 					"sampleDefault": true,
 					"maxLength": 160,
-					"description": "Emphasised at the beginning of the sentence. Include any punctuation."
+					"description": "Emphasized at the beginning of the sentence. Include any punctuation."
 				},
 				"text": {
 					"type": "string",

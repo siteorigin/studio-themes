@@ -2,7 +2,7 @@
 	"componentId": "hero.centered",
 	"contractVersion": 1,
 	"name": "Centered hero",
-	"description": "A centred or start-aligned headline above a sentence, actions and an optional wide photograph.",
+	"description": "A centered or start-aligned headline above a sentence, actions and an optional wide photograph.",
 	"category": "hero",
 	"tags": [
 		"banner",
@@ -326,7 +326,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Centred"
+					"label": "Centered"
 				},
 				"start": {
 					"label": "Start-aligned"

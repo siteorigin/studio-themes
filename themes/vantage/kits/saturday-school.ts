@@ -42,8 +42,8 @@ const SESSIONS = [
     showOnHome: true, level: 'No experience needed', when: '2027-01-16T10:00', place: 'Pottery room, St Anne’s Hall', duration: '3 hours', fee: '$85', tutor: 'en_eveford',
     picture: 'saturday-bowl',
     excerpt: 'Throw a small bowl on the wheel. Clay, tools, glaze and firing are included.',
-    body: 'Throw a small bowl on the wheel. Clay, tools, glaze and firing are included. Start by centring the clay with both hands. Open the centre and draw up the wall of your bowl. Choose a glaze before you leave. We’ll email when your fired bowl is ready to collect.',
-    sheet: 'Practise making a bowl\n\n1. Brace your elbows and centre a small ball of clay. The clay is centred when it spins without wobbling.\n\n2. Open a hollow, leaving clay for the foot. Check the depth with your tutor.\n\n3. Lift the wall with both hands moving together. Smooth the rim with a damp sponge.\n\nSketch the profile of the bowl. Where would you change the curve?'
+    body: 'Throw a small bowl on the wheel. Clay, tools, glaze and firing are included. Start by centering the clay with both hands. Open the center and draw up the wall of your bowl. Choose a glaze before you leave. We’ll email when your fired bowl is ready to collect.',
+    sheet: 'Practice making a bowl\n\n1. Brace your elbows and center a small ball of clay. The clay is centered when it spins without wobbling.\n\n2. Open a hollow, leaving clay for the foot. Check the depth with your tutor.\n\n3. Lift the wall with both hands moving together. Smooth the rim with a damp sponge.\n\nSketch the profile of the bowl. Where would you change the curve?'
   },
   {
     id: 'en_landscape', slug: 'watercolour-landscapes', title: 'Watercolor landscapes',
@@ -113,7 +113,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'schedule' } }), 'courses', { ...TIMETABLE_ROW, related: 'field.tutor.links' }, {
           where: [{ field: 'field.showOnHome', op: 'eq', value: true }], sortBy: 'field.when', empty: 'See all courses for dates and fees.'
         }),
-        b.place('cta.banner', { eyebrow: '', heading: 'In the studio', turn: 'and the garden.', lead: 'Our tutors show you each step, then work alongside you as you practise.', primaryLabel: 'Meet the tutors', primaryLink: pageLink('tutors'), secondaryLabel: '', secondaryLink: NONE }, muted)
+        b.place('cta.banner', { eyebrow: '', heading: 'In the studio', turn: 'and the garden.', lead: 'Our tutors show you each step, then work alongside you as you practice.', primaryLabel: 'Meet the tutors', primaryLink: pageLink('tutors'), secondaryLabel: '', secondaryLink: NONE }, muted)
       ]),
       kitPage({ key: 'courses', title: 'Courses', route: '/courses/', description: 'Dates, what you’ll make, what’s supplied and what to know before you start.' }, (b) => [
         intro(b, {
@@ -177,7 +177,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
             field('Your name', 'name', 'text', { groupHeading: 'Your contact details', required: true }),
             field('Email', 'email', 'email', { required: true })
           ],
-          submitLabel: 'Send enquiry', successMessage: '',
+          submitLabel: 'Send inquiry', successMessage: '',
           privacyNotice: [{ type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
         }, { overrides: { root: { phone: { paddingBlockStart: tok('space.2xl') } } } })
       ]),
@@ -186,8 +186,8 @@ export const SATURDAY_KIT: SiteKit = siteKit(
         browse: { label: 'Browse all courses', page: 'courses' }
       }),
       privacyPage(EMAIL, {
-        collect: 'List the details you ask for on the enquiry form, including the student’s name, email address, course and preferred date.',
-        use: 'Explain how you answer questions about availability, what you share with tutors and how long you keep enquiries.',
+        collect: 'List the details you ask for on the inquiry form, including the student’s name, email address, course and preferred date.',
+        use: 'Explain how you answer questions about availability, what you share with tutors and how long you keep inquiries.',
         contact: 'Give students an email address where they can ask to see, correct or delete their information.'
       }, { base: 'clamp(4rem, 8vw, 8rem)', phone: '3rem' })
     ],

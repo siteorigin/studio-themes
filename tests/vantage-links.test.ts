@@ -692,7 +692,7 @@ it('puts Saturday School course questions before venue details on phones', { tim
     expect(await form.locator('input[name="date"]').inputValue()).toBe('');
     expect(await page.locator('.so-form__session, .so-form__picture').count()).toBe(0);
     expect(await venue.innerText()).toContain('St Anne’s Hall');
-    expect(await form.getAttribute('aria-label')).toBe('Send enquiry');
+    expect(await form.getAttribute('aria-label')).toBe('Send inquiry');
     expect(await page.locator('main .so-form__inner :is(form, .so-form__intro)').first().evaluate((el) => el.tagName)).toBe('FORM');
     for (const width of [1280, 768, 360]) {
       await page.setViewportSize({ width, height: 800 });

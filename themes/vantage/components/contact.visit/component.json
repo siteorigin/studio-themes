@@ -91,7 +91,7 @@
 			"sampleDefault": true,
 			"group": "Location",
 			"multiline": true,
-			"description": "Use a new line for the town or postcode. Visitors can copy the address without opening a map."
+			"description": "Use a new line for the town or ZIP code. Visitors can copy the address without opening a map."
 		},
 		"directionsLabel": {
 			"type": "string",

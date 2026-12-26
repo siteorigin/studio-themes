@@ -435,7 +435,7 @@
 				},
 				{
 					"id": "c2",
-					"label": "Building name, a longer street address, District, Town, Postcode",
+					"label": "Building name, a longer street address, District, Town, ZIP code",
 					"link": {
 						"type": "none",
 						"target": ""

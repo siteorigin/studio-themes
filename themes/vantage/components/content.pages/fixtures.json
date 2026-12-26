@@ -57,10 +57,10 @@
 						"target": "https://example.com/services/large-format"
 					},
 					"title": "Posters and large format",
-					"description": "Exhibition posters and plans up to A0, on matt, satin or mounting board.",
+					"description": "Exhibition posters and plans up to A0, on matte, satin or mounting board.",
 					"image": {
 						"assetId": "@media:foldwell-large-format",
-						"alt": "A wide-format printer feeding out a large blue and grey poster print"
+						"alt": "A wide-format printer feeding out a large blue and gray poster print"
 					},
 					"group": "Printing"
 				},
@@ -732,10 +732,10 @@
 						"target": "https://example.com/services/large-format"
 					},
 					"title": "Posters and large format",
-					"description": "Exhibition posters and plans up to A0, on matt, satin or mounting board.",
+					"description": "Exhibition posters and plans up to A0, on matte, satin or mounting board.",
 					"image": {
 						"assetId": "@media:foldwell-large-format",
-						"alt": "A wide-format printer feeding out a large blue and grey poster print"
+						"alt": "A wide-format printer feeding out a large blue and gray poster print"
 					},
 					"group": "Printing"
 				}
@@ -774,11 +774,11 @@
 						"type": "url",
 						"target": "https://example.com/courses/watercolour"
 					},
-					"title": "Evening watercolour",
+					"title": "Evening watercolor",
 					"description": "Landscapes in a few washes, for adults who have not painted since school.",
 					"image": {
 						"assetId": "@media:saturday-painting",
-						"alt": "Adults painting watercolour landscapes at easels under warm lamps"
+						"alt": "Adults painting watercolor landscapes at easels under warm lamps"
 					},
 					"group": "Painting"
 				},
@@ -861,7 +861,7 @@
 					"description": "Staging, truss and power for outdoor events, with crew to build and strike.",
 					"image": {
 						"assetId": "@media:kestrel-staging",
-						"alt": "Two crew members carrying a length of aluminium truss across a field beside a marquee at sunset"
+						"alt": "Two crew members carrying a length of aluminum truss across a field beside a marquee at sunset"
 					},
 					"group": ""
 				}

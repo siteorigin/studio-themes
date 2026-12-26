@@ -7,7 +7,7 @@
 	"tags": [
 		"contact",
 		"form",
-		"enquiry",
+		"inquiry",
 		"inquiry",
 		"message",
 		"email",
@@ -366,7 +366,7 @@
 				},
 				{
 					"value": "center",
-					"label": "Centre"
+					"label": "Center"
 				},
 				{
 					"value": "end",
@@ -500,15 +500,15 @@
 		"enquiryField": {
 			"type": "string",
 			"default": "",
-			"label": "Enquiry field name",
-			"description": "Submission name of a short text field to fill from an incoming enquiry link. Leave empty to start blank.",
+			"label": "Inquiry field name",
+			"description": "Submission name of a short text field to fill from an incoming inquiry link. Leave empty to start blank.",
 			"group": "Messages"
 		},
 		"sessionLabel": {
 			"type": "string",
 			"default": "",
 			"label": "Session reminder",
-			"description": "Text before the date from a session link, shown above the enquiry field. Leave empty to omit."
+			"description": "Text before the date from a session link, shown above the inquiry field. Leave empty to omit."
 		},
 		"sessionLinkLabel": {
 			"type": "string",
@@ -526,14 +526,14 @@
 		},
 		"detail": {
 			"type": "image",
-			"label": "Picture with the enquiry",
+			"label": "Picture with the inquiry",
 			"default": { "assetId": null, "alt": "" },
 			"group": "Media",
 			"description": "A whole photograph under the notes on wide screens and after the form on phones. Leave it empty for a text brief."
 		},
 		"brief": {
 			"type": "list",
-			"label": "Enquiry notes",
+			"label": "Inquiry notes",
 			"itemLabel": "Note",
 			"fields": {
 				"label": {
@@ -781,7 +781,7 @@
 					"label": "Stacked"
 				},
 				"centered": {
-					"label": "Centred introduction"
+					"label": "Centered introduction"
 				},
 				"wide": {
 					"label": "Wide stack"

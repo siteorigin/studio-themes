@@ -88,7 +88,7 @@
 					"id": "item-3",
 					"icon": "map-pin",
 					"label": "Address",
-					"value": "Second floor, a building with a long name, a street with a long name, a town, a region and a postcode",
+					"value": "Second floor, a building with a long name, a street with a long name, a town, a region and a ZIP code",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/map"

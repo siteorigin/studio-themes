@@ -31,7 +31,7 @@
 				},
 				{
 					"id": "w3",
-					"quote": "One colour on thick cotton card, one sheet at a time. You can feel the letters with a fingertip.",
+					"quote": "One color on thick cotton card, one sheet at a time. You can feel the letters with a fingertip.",
 					"name": "The letterpress printer",
 					"role": "Stationery",
 					"source": "",
@@ -65,7 +65,7 @@
 					"id": "item-1",
 					"quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"role": "Their role, organisation",
+					"role": "Their role, organization",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -77,7 +77,7 @@
 					"id": "item-2",
 					"quote": "A short quote from a client, in their own words.",
 					"name": "Second client",
-					"role": "Their role, organisation",
+					"role": "Their role, organization",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -89,7 +89,7 @@
 					"id": "item-3",
 					"quote": "A short quote from a client, in their own words.",
 					"name": "Third client",
-					"role": "Their role, organisation",
+					"role": "Their role, organization",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -101,7 +101,7 @@
 					"id": "item-4",
 					"quote": "A short quote from a client, in their own words.",
 					"name": "Fourth client",
-					"role": "Their role, organisation",
+					"role": "Their role, organization",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -113,7 +113,7 @@
 					"id": "item-5",
 					"quote": "A short quote from a client, in their own words.",
 					"name": "Fifth client",
-					"role": "Their role, organisation",
+					"role": "Their role, organization",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -125,7 +125,7 @@
 					"id": "item-6",
 					"quote": "A short quote from a client, in their own words.",
 					"name": "Sixth client",
-					"role": "Their role, organisation",
+					"role": "Their role, organization",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -137,7 +137,7 @@
 					"id": "item-7",
 					"quote": "A short quote from a client, in their own words.",
 					"name": "Seventh client",
-					"role": "Their role, organisation",
+					"role": "Their role, organization",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -149,7 +149,7 @@
 					"id": "item-8",
 					"quote": "A short quote from a client, in their own words.",
 					"name": "Eighth client",
-					"role": "Their role, organisation",
+					"role": "Their role, organization",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -167,7 +167,7 @@
 					"id": "item-1",
 					"quote": "A short quote from a client, in their own words.",
 					"name": "First client",
-					"role": "Their role, organisation",
+					"role": "Their role, organization",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -185,7 +185,7 @@
 					"id": "item-1",
 					"quote": "A short quote from a client, in their own words.",
 					"name": "First client",
-					"role": "Their role, organisation",
+					"role": "Their role, organization",
 					"source": "Where and when it was given",
 					"portrait": {
 						"assetId": null,
@@ -209,7 +209,7 @@
 					"id": "item-3",
 					"quote": "A short quote from a client, in their own words.",
 					"name": "Third client",
-					"role": "Their role, organisation",
+					"role": "Their role, organization",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -235,7 +235,7 @@
 					"id": "t1",
 					"quote": "A longer quote from a client, in their own words, set large across two columns so the section opens on it.",
 					"name": "Client name",
-					"role": "Their role, organisation",
+					"role": "Their role, organization",
 					"source": "Where and when it was given",
 					"portrait": {
 						"assetId": "@media:foldwell-spine",
@@ -247,7 +247,7 @@
 					"id": "t2",
 					"quote": "A short quote from a client, in their own words.",
 					"name": "Client name",
-					"role": "Their role, organisation",
+					"role": "Their role, organization",
 					"source": "",
 					"portrait": {
 						"assetId": "@media:morrow-hub",
@@ -271,7 +271,7 @@
 					"id": "t4",
 					"quote": "A short quote from a client, in their own words.",
 					"name": "Client name",
-					"role": "Their role, organisation",
+					"role": "Their role, organization",
 					"source": "",
 					"portrait": {
 						"assetId": "@media:saturday-thumbprint",
@@ -283,7 +283,7 @@
 					"id": "t5",
 					"quote": "A short quote from a client, in their own words.",
 					"name": "Client name",
-					"role": "Their role, organisation",
+					"role": "Their role, organization",
 					"source": "",
 					"portrait": {
 						"assetId": null,

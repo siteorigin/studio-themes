@@ -18,7 +18,7 @@
 		moreLink = null,
 		priceStyle = 'default',
 		leader = 'none',
-		note = 'Colour pages, cloth covers and special papers are quoted with the job.',
+		note = 'Color pages, cloth covers and special papers are quoted with the job.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,

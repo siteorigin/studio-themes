@@ -249,7 +249,7 @@
 				},
 				{
 					"value": "center",
-					"label": "Centre"
+					"label": "Center"
 				},
 				{
 					"value": "end",
@@ -539,7 +539,7 @@
 					"label": "Stacked"
 				},
 				"centered": {
-					"label": "Centred introduction"
+					"label": "Centered introduction"
 				}
 			}
 		}

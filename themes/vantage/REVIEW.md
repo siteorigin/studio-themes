@@ -828,3 +828,9 @@ and use peach on hover for the other links.
 for the course, Nora’s subject and the school’s copy. Keep the existing
 course address so links still work. Check that a search for “watercolor”
 finds the class first and that its name carries through to the form.
+
+**R136. US spelling across Vantage.** Andrew delegated the spelling pass.
+Use US spelling in the sample sites, showcase, worksheets and editable
+Studio text. Keep proper names, prices, units and addresses as written.
+The form still reads the `enquiry` parameter so existing links prefill
+the same field.

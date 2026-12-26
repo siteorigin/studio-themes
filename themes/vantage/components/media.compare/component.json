@@ -2,7 +2,7 @@
 	"componentId": "media.compare",
 	"contractVersion": 1,
 	"name": "Before and after",
-	"description": "Compare two pictures with a draggable divider or show two labelled views together. The captions also work without pictures.",
+	"description": "Compare two pictures with a draggable divider or show two labeled views together. The captions also work without pictures.",
 	"category": "media",
 	"tags": [
 		"before",
