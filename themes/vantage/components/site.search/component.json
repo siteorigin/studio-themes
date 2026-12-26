@@ -97,6 +97,13 @@
 			"description": "What screen readers call the button that empties the box once something is typed. Empty: the clear search button of the site’s visitor text, in the page’s language.",
 			"group": "Search box"
 		},
+		"useDescriptionFallback": {
+			"type": "boolean",
+			"label": "Use the page description when no sentence matches",
+			"description": "For local search results, show a description of up to 180 characters when the match falls in a list or a group of labels.",
+			"default": false,
+			"group": "Display"
+		},
 		"underlineResults": {
 			"type": "boolean",
 			"label": "Underline result titles on hover",

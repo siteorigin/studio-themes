@@ -25,10 +25,17 @@ const STUBS: Record<string, string> = {
   '$app/paths': `export const resolve = (route) => route;`,
   '../runtime/util.js': `export const has = (value) => String(value ?? '').trim() !== '';`,
   '../runtime/site-search.js': `export const searchWords = (words) => String(words).match(/[\\p{L}\\p{N}]+/gu) ?? [];
-    export async function loadPages() { throw new Error('Service results must keep their own passages'); }
-    export function searchPages() { throw new Error('Service results must keep their own order'); }
+    export async function loadPages() {
+      if (window.localPages) return window.localPages;
+      throw new Error('Service results must keep their own passages');
+    }
+    export function searchPages(candidates, words) {
+      if (window.localPages) return { results: candidates.filter(c => c.title.includes(words)).map(c => ({ title: [{ text: c.title }] })) };
+      throw new Error('Service results must keep their own order');
+    }
     export async function searchSite(words) {
       window.searched.push(words);
+      if (window.localPages) return { total: 1, results: [{ route: '/course/', title: [{ text: 'Landscapes' }], excerpt: [{ text: 'Room Hall Tutor Nora' }] }] };
       return { total: 1, results: [{ route: '/found/', title: [{ text: words }], excerpt: [], hash: '', lang: 'en', dir: 'ltr' }] };
     }`,
   '../runtime/search-history.js': `export function rememberSearch(control, search) { window.kept = search; return () => {}; }`,
@@ -322,6 +329,27 @@ it('keeps Vantage search labelled, with a clear icon and an underline on result 
   await clear.click();
   expect(await box.inputValue()).toBe('');
   expect(await box.evaluate((input) => document.activeElement === input)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+it.for([false, true])('keeps matching sentences with the Vantage description fallback set to %s', async (enabled, ctx) => {
+  if (!browser) return ctx.skip();
+  const { page, errors } = await open('vantage', '/search/', { useDescriptionFallback: enabled });
+  await page.evaluate(() => {
+    Object.assign(window, { localPages: [{
+      route: '/course/', language: 'en', description: 'Paint a landscape in three washes.',
+      text: 'Tutor Nora\nBring a sketch of a landscape to paint in class.'
+    }] });
+  });
+  const input = page.locator('input[type="search"]');
+  const excerpt = page.locator('.site-search__excerpt');
+  await input.fill('Nora');
+  await input.press('Enter');
+  expect(await excerpt.innerText()).toBe(enabled ? 'Paint a landscape in three washes.' : 'Room Hall Tutor Nora');
+  await input.fill('sketch');
+  await input.press('Enter');
+  await page.waitForFunction('window.searched.length === 2');
+  expect(await excerpt.innerText()).toBe('Bring a sketch of a landscape to paint in class.');
   expect(errors).toEqual([]);
 });
 

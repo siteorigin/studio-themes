@@ -64,9 +64,14 @@ export const footer = ({ mark, tagline, route, linksHeading, emphasizeCurrent = 
 
 type Browse = { label: string; page: string; advice?: string };
 
-export const searchPage = (lead: string, { browse, underlineResults = true }: { browse?: Browse; underlineResults?: boolean } = {}) =>
+type SearchOptions = { browse?: Browse; underlineResults?: boolean; useDescriptionFallback?: boolean };
+
+export const searchPage = (lead: string, { browse, underlineResults = true, useDescriptionFallback = false }: SearchOptions = {}) =>
   kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search this site.', inMenu: false }, (b) => [
-    b.place('site.search', { heading: 'Search this site', headingLevel: 'h1', lead, underlineResults, ...(browse ? { browseLabel: browse.label, browseLink: pageLink(browse.page), noResultsMessage: browse.advice ?? '' } : {}) })
+    b.place('site.search', {
+      heading: 'Search this site', headingLevel: 'h1', lead, underlineResults, useDescriptionFallback,
+      ...(browse ? { browseLabel: browse.label, browseLink: pageLink(browse.page), noResultsMessage: browse.advice ?? '' } : {})
+    })
   ]);
 
 export const privacyPage = (
@@ -99,8 +104,8 @@ export const privacyPage = (
   ]);
 
 /** The search and privacy pages stay out of the main menu. */
-export const visitorPages = ({ search, purpose, email }: { search: string; purpose: string; email: string }) => [
-  searchPage(search),
+export const visitorPages = ({ search, purpose, email }: { search: ReturnType<typeof searchPage>; purpose: string; email: string }) => [
+  search,
   kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'How we use the details you send.', inMenu: false }, (b) => [
     intro(b, { lead: 'What happens to the details you send us, in plain words.' }),
     b.place('content.text', {

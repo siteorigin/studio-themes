@@ -806,3 +806,9 @@ introduction and boxed fields. Keep the course and the date from its link
 together, with a way to check current dates. Leave Preferred date open as
 in R55. Show the venue beside the questions on wide screens and after
 them on phones. Leave out the pottery picture on this shared form.
+
+**R126. Saturday School search.** Andrew approved colour on hover for
+result titles and a link to all courses when nothing matches. Prefer a
+matching sentence. When the match falls among labels such as room, time
+and tutor, use the short page description. This option is on for Saturday
+School only. Studio #7051 still affects which tutor pages match.

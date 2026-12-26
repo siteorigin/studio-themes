@@ -3,7 +3,7 @@ import { tok } from '@catalogue/dsl';
 import { formatDateFieldValue } from '@shared/dates';
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { direct, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages } from './shared';
+import { direct, faqs, field, footer, header, intro, muted, pageLink, sampleImage, searchPage, visitorPages } from './shared';
 import { connectList, offerCollection, TIMETABLE_ROW } from './offers';
 
 const EMAIL = 'hello@saturdayschool.example';
@@ -181,7 +181,13 @@ export const SATURDAY_KIT: SiteKit = siteKit(
           privacyNotice: [{ type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
         }, { overrides: { root: { phone: { paddingBlockStart: tok('space.2xl') } } } })
       ]),
-      ...visitorPages({ search: 'Search by course, tutor or a word from an exercise.', purpose: 'We use your course and date to check availability and reply to your enquiry.', email: EMAIL })
+      ...visitorPages({
+        search: searchPage('Search by course or tutor name.', {
+          underlineResults: false, useDescriptionFallback: true,
+          browse: { label: 'Browse all courses', page: 'courses' }
+        }),
+        purpose: 'We use your course and date to check availability and reply to your enquiry.', email: EMAIL
+      })
     ],
     collections: [PEOPLE, COURSES]
   },

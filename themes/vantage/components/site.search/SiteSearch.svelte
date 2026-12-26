@@ -28,6 +28,7 @@
 		buttonLabel = '',
 		clearLabel = '',
 		underlineResults = true,
+		useDescriptionFallback = false,
 		emptyMessage = '',
 		noResultsMessage = '',
 		browseLabel = '',
@@ -91,13 +92,16 @@
 	// The index includes navigation and form labels, one block per line. Keep a matching passage together
 	// instead of joining unrelated blocks. Let the search runtime handle language, punctuation and marking.
 	function passage(item, result, words) {
-		if (item.description && item.description.length <= 180 && result.title.some((part) => part.mark)) return [{ text: item.description, mark: false }];
+		const description = item.description && item.description.length <= 180 ? [{ text: item.description, mark: false }] : null;
+		if (description && result.title.some((part) => part.mark)) return description;
 		const lines = (item.text || '').split('\n').filter((line) => line.length >= 36);
 		const sentences = Intl.Segmenter && new Intl.Segmenter(item.language || undefined, { granularity: 'sentence' });
 		const passages = lines.flatMap((line) => !sentences || line.length <= 180 ? [line] : Array.from(sentences.segment(line), (s) => s.segment.trim()));
 		// A title keeps all matching parts intact. The runtime would trim an excerpt around its first match.
 		const candidates = passages.filter((text) => text.length <= 180).map((title) => ({ route: item.route, title }));
-		return searchPages(candidates, words, 1).results[0]?.title ?? result.excerpt;
+		const match = searchPages(candidates, words, 1).results[0];
+		if (match) return match.title;
+		return useDescriptionFallback && description ? description : result.excerpt;
 	}
 
 	async function search(words = query.trim()) {
