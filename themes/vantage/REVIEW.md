@@ -42,6 +42,7 @@ visual prescriptions. D10 and the functional decisions still apply.
 | D22 | Give the current footer link the full text colour and a heavier weight. Keep the keyboard outline and the header underline. | Foldwell About, Guides and news, Search and Privacy, round 9. |
 | D23 | Use boxes for Foldwell’s quote fields. Put each instruction with its question and show how to reach the printer before the fields. | Get a quote, round 10. |
 | D24 | Put the field under the search heading, keep the default label for screen readers and group the count with the results. | Foldwell Search, round 13. |
+| D25 | Keep the inset masthead rule. Use a hairline between rows when it helps readers track related details across the page. Keep each picture with its title and each label with its control. | Service directories, workshop prices, shop cards and filters, R150. |
 
 ## Rounds 17 and 18 — Common Tongue Home, 21 December 2026
 
@@ -859,3 +860,25 @@ white behind the grid’s product photos on the default background.
 A photo shot on white and a transparent image can then sit together
 without a second frame. Keep the image size, padding and other tones.
 The individual product page is still under review.
+
+**R150. Horizontal rules.** Andrew approved keeping the earlier removals
+after a review of all five sites and the shop. Keep the 2 px inset line
+under the masthead where navigation and the headline share a color.
+Current-link underlines and keyboard focus outlines have their own jobs.
+
+Use a 1 px hairline between directory entries, FAQ rows or prices when
+it helps readers follow a row across columns. On Morrow’s workshop page
+a new category gets a line across the full group. Within the category,
+the shorter line spans just the jobs. Check the grouping again when
+columns stack on a phone.
+
+Use space to keep a photo and title together, as on collection cards.
+The purchase panel already has a distinct background. Leave out the
+extra line before its description. Foldwell’s short price list keeps
+each quantity beside its price. Boxed form fields keep their headings
+clear of extra lines.
+
+**R151. Collection filters.** Andrew chose B. Put one hairline between
+stacked groups, including between Sort by and Availability. Leave the
+first group clear even when sorting is hidden. Side-by-side controls
+use the column gap alone.

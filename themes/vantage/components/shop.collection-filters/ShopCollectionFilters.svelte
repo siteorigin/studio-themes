@@ -2,10 +2,9 @@
 	/**
 	 * Collection filters: the sorting and Shopify's own filters, with their counts, of the collection the Product grid
 	 * around it shows, each turned on or off on its own, and a button to clear what is chosen. Outside a grid of a
-	 * collection it tells the editor where it belongs and shows visitors nothing. In Vantage's dress: each group under a 2
-	 * px rule with its name in small semibold type, each choice a 4 px-cornered square that fills with the action colour
-	 * when on, its count in quiet tabular figures, a fingertip's height a row; the sort a 48 px select. Side by side, the
-	 * groups share a row and wrap.
+	 * collection it tells the editor where it belongs and shows visitors nothing. A hairline separates stacked groups.
+	 * Side by side, the groups share a row and wrap. Each has a small semibold label. Options have a square checkbox,
+	 * a count in tabular figures and a 44 px target. The sort select is 48 px tall.
 	 */
 	import ShopFilters from '../runtime/ShopFilters.svelte';
 	import ShopHint from '../runtime/ShopHint.svelte';
@@ -53,8 +52,10 @@
 		}
 		:scope :global(:where(.shop-filters__sort, .shop-filters__group)) {
 			gap: 0;
+		}
+		:scope:where(.collection-filters--layout-stacked) :global(:where(.shop-filters__group:not(:first-child))) {
 			padding-block-start: var(--so-space-sm);
-			border-block-start: 2px solid currentColor;
+			border-block-start: var(--so-border-default);
 		}
 		:scope :global(:where(.shop-filters__legend, .shop-filters__sort > label)) {
 			float: inline-start;
