@@ -4,10 +4,8 @@
 	 * it finds: products as the runtime's cards, or with Suggestions as you type, plain links to products and collections
 	 * after the box, so Tab reaches them. Escape clears the search, a search that is no longer the one typed is cancelled,
 	 * and coming back from a product brings the search back. While the store is read, or when nothing is found or it cannot
-	 * be reached, it says so, with a button to try again, and how many were found is announced. In Vantage's dress: a light
-	 * Heading 2, then the field and its button joined into one object, 48 px tall, and the products found as the grid's
-	 * cards (square-cornered pictures on mist, names in Heading 3's face, prices in tabular figures), or a ruled list of
-	 * suggestions.
+	 * be reached, it says so, with a button to try again, and how many were found is announced. In Vantage's dress: the field
+	 * and button sit above a list of horizontal product cards or a short list of suggested links.
 	 */
 	import { onMount } from 'svelte';
 	import { has } from '../runtime/util.js';
@@ -142,7 +140,7 @@
 										sample={found.sampled}
 										{showVendor}
 										{showBadge}
-										quickAddOn={quickAdd}
+										quickAddOn={quickAdd && (product.availableForSale || !showBadge)}
 										quickAddLabel={quickAddLabel?.trim()}
 										cardClass={so_o?.card}
 										imageClass={so_o?.cardImage}
@@ -167,7 +165,7 @@
 	.shop-search {
 		--shop-search-quiet: var(--so-color-muted);
 		--shop-search-rule: var(--so-color-border);
-		--shop-search-mat: var(--so-color-surface-alt);
+		--shop-search-mat: var(--so-color-product-image, var(--so-color-background));
 		container: shop / inline-size;
 		padding-block: var(--so-space-section);
 		background-color: var(--so-color-background);
@@ -195,7 +193,6 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	/* The opening: a light Heading 2, and a quiet lead under it. */
 	.shop-search__intro {
 		display: flex;
 		flex-direction: column;
@@ -225,7 +222,7 @@
 	/* The field and its button: one object, the field's end the button's start. */
 	.shop-search__form {
 		display: grid;
-		grid-template-columns: minmax(min(100%, 11rem), 1fr) minmax(0, auto);
+		grid-template-columns: minmax(0, 1fr) fit-content(50%);
 		max-width: 40rem;
 		margin: 0;
 	}
@@ -266,6 +263,9 @@
 		opacity: 1;
 	}
 	.shop-search__button {
+		min-width: 0;
+		white-space: normal;
+		overflow-wrap: anywhere;
 		height: 100%;
 		border-start-start-radius: 0;
 		border-end-start-radius: 0;
@@ -304,40 +304,47 @@
 			text-underline-offset: 0.2em;
 		}
 	}
-	/* Cards two to a row on a phone, three from a tablet, four when asked; one to a row as a list. */
+	/* Keep the query and its matches in one column, even on a wide page. */
+	.shop-search:where(.shop-search--layout-results) {
+		--shop-search-row-space: calc(var(--so-space-md) + var(--so-space-2xs));
+		padding-block-start: clamp(3rem, 5vw, 4.5rem);
+	}
+	:where(.shop-search--layout-results) .shop-search__inner {
+		max-width: calc(min(40rem, var(--so-container-content)) + 2 * var(--so-container-gutter));
+		gap: var(--shop-search-row-space);
+	}
+	:where(.shop-search--layout-results) .shop-search__heading {
+		font-size: clamp(1.88em, 3.4cqw, 2.82em);
+		letter-spacing: var(--so-text-trade-tracking, var(--so-text-h2-tracking));
+	}
+	:where(.shop-search--layout-results) .shop-search__field {
+		border-radius: 0;
+	}
+	:where(.shop-search--layout-results) .shop-search__field:where(:focus-visible) {
+		outline-offset: -2px;
+	}
+	:where(.shop-search--layout-results) .shop-search__found {
+		margin-block-start: var(--so-space-sm);
+	}
+
 	.shop-search__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--so-space-2xl) var(--so-grid-gutter);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	@container shop (min-width: 20rem) {
-		.shop-search__grid:where(:has(> :nth-child(2))) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			row-gap: var(--so-space-xl);
-		}
+	:where(.shop-search__grid) > li {
+		container: result / inline-size;
 	}
-	@container shop (min-width: 42rem) {
-		:where(.shop-search:not(.shop-search--layout-two-columns)) .shop-search__grid:where(:has(> :nth-child(3))) {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			row-gap: var(--so-space-2xl);
-		}
-	}
-	@container shop (min-width: 56rem) {
-		:where(.shop-search--layout-four-columns) .shop-search__grid:where(:has(> :nth-child(4))) {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
-	}
-	:where(.shop-search--layout-list) .shop-search__grid {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 0;
-		border-block-start: 2px solid currentColor;
+	:where(.shop-search__grid) > li + li {
+		margin-block-start: var(--shop-search-row-space);
+		padding-block-start: var(--shop-search-row-space);
+		border-block-start: 1px solid var(--shop-search-rule);
 	}
 
 	@scope (.shop-search) {
-		/* The picture: square-cornered, on mist where it does not fill its frame, in the shape chosen. */
+		/* Keep the chosen shape and fit for the thumbnail. */
 		:scope :global(:where(.shop-card__image)) {
 			border-radius: var(--so-radius-picture, 0);
 			background: var(--shop-search-mat);
@@ -361,37 +368,64 @@
 			object-fit: contain;
 			padding: 6%;
 		}
+		/* The thumbnail spans the details and the optional badge. Without a picture the text takes the row. */
 		:scope :global(:where(.shop-card)) {
 			position: relative;
 			isolation: isolate;
-			gap: var(--so-space-md);
-			height: 100%;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			align-items: center;
+			gap: 0.375em clamp(1rem, 2vw, 2rem);
+			min-height: 44px;
 			overflow-wrap: anywhere;
 		}
-		:scope :global(:where(.shop-card__body)) {
-			flex-grow: 1;
-			gap: var(--so-space-2xs);
+		:scope :global(:where(.shop-card:has(img))) {
+			grid-template-columns: min(28%, 9rem) minmax(0, 1fr);
 		}
-		/* No picture: the frame closes, and a sale or sold-out label stays in the text. */
-		:scope :global(:where(.shop-card__frame:not(:has(img, .shop-card__badge)), div.shop-card__image)) {
+		:scope :global(:where(.shop-card__frame)) {
+			display: contents;
+		}
+		:scope :global(:where(div.shop-card__image)) {
 			display: none;
 		}
-		:scope :global(:where(.shop-card__frame:not(:has(img)) .shop-card__badge)) {
-			position: static;
-			display: inline-block;
+		:scope :global(:where(img.shop-card__image)) {
+			grid-column: 1;
+			grid-row: 1 / 3;
 		}
-		/* Sold out or on sale: a small square-cornered label of charcoal in the picture's corner. */
+		:scope :global(:where(.shop-card__body)) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			grid-column: -2;
+			grid-row: 1 / 3;
+			gap: var(--so-space-2xs) var(--so-space-md);
+		}
+		:scope :global(:where(.shop-card:has(.shop-card__badge) .shop-card__body)) {
+			grid-row: 1;
+			align-self: end;
+		}
+		/* A badge on a small thumbnail can cover most of the product. Keep it with the name and price. */
 		:scope :global(:where(.shop-card__badge)) {
-			inset-block-start: 0;
-			inset-inline-start: 0;
+			position: static;
+			grid-column: -2;
+			grid-row: 2;
+			place-self: start;
 			max-width: 100%;
-			padding: var(--so-space-2xs) var(--so-space-xs);
+			padding: calc(var(--so-space-2xs) / 2) var(--so-space-xs);
 			border-radius: 0;
 			background: var(--so-color-inverse);
 			color: var(--so-color-on-inverse);
-			font-size: var(--so-text-eyebrow-size);
-			font-weight: var(--so-text-eyebrow-weight);
+			font-size: 0.765em;
+			font-weight: var(--so-text-button-weight);
 			letter-spacing: var(--so-text-eyebrow-tracking);
+		}
+		/* With Quick add, lead with the sale label so it stays clear of the button. */
+		:scope :global(:where(.shop-card:has(.shop-card__add) .shop-card__badge)) {
+			grid-row: 1;
+			align-self: end;
+		}
+		:scope :global(:where(.shop-card:has(.shop-card__badge) .shop-card__body:has(.shop-card__add))) {
+			grid-row: 2;
+			align-self: start;
 		}
 		:scope:where(.shop-search--tone-inverse) :global(:where(.shop-card__badge)) {
 			background: var(--so-color-on-inverse);
@@ -401,10 +435,23 @@
 			color: var(--shop-search-quiet);
 			font-size: var(--so-text-small-size);
 		}
-		/* The name in Heading 3's face, the price in tabular figures under it. */
+		/* The price shares the title line when there is room. Other controls get their own line. */
+		@container result (min-width: 30rem) {
+			:scope :global(:where(.shop-card__body)) {
+				grid-template-columns: minmax(0, 1fr) fit-content(38%);
+				align-items: baseline;
+			}
+			:scope :global(:where(.shop-card__body > :not(.shop-card__title, .shop-price))) {
+				grid-column: 1 / -1;
+			}
+			:scope :global(:where(.shop-price)) {
+				justify-content: end;
+				text-align: end;
+			}
+		}
 		:scope :global(:where(.shop-card__title)) {
 			font-family: var(--so-text-h3-family);
-			font-size: var(--so-text-h3-size);
+			font-size: clamp(1.13em, 3.85cqw, 1.51em);
 			font-weight: var(--so-text-h3-weight);
 			line-height: var(--so-text-h3-line-height);
 			letter-spacing: var(--so-text-h3-tracking);
@@ -414,12 +461,6 @@
 			transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 			display: block;
 			align-content: center;
-		}
-		/* A fingertip's height for the name on a phone, though the whole card answers to it. */
-		@media (max-width: 767.98px) {
-			:scope :global(:where(.shop-card__link)) {
-				min-height: 44px;
-			}
 		}
 		/* One keyboard stop for the name and its picture; Quick add keeps its own target above it. */
 		:scope :global(:where(.shop-card__link))::after {
@@ -441,13 +482,12 @@
 		:scope :global(:where(.shop-card__add)) {
 			position: relative;
 			z-index: 2;
-			margin-block-start: auto;
+			justify-self: start;
+			max-width: 100%;
 			white-space: normal;
-		}
-		:scope :global(:where(.shop-card__body:has(.shop-card__add) .shop-price)) {
-			padding-block-end: var(--so-space-xs);
 		}
 		:scope :global(:where(.shop-card__status)) {
 			color: var(--shop-search-quiet);
-		}	}
+		}
+	}
 </style>

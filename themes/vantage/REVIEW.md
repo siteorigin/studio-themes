@@ -886,3 +886,10 @@ use the column gap alone.
 **R152. Filtered products.** Andrew chose B. Use the configured column
 count for filtered collections, even when only one product matches.
 Leave unfiltered grids, handpicked products and list layouts as they are.
+
+**R157. Product search.** Andrew chose B. Keep the search field and
+its results in a single centered column, up to 640 px wide. Each
+horizontal card has a thumbnail, name and price. On narrow screens
+the price moves below the name. Keep the stock badge off the image
+and show “Sold out” once when Quick add is on. Use one hairline
+between matches. Suggestions as you type keeps its text links.
