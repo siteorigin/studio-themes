@@ -1,4 +1,12 @@
 {
+	"morrow-bikes": {
+		"props": {
+			"heading": "Bikes",
+			"headingLevel": "h1",
+			"imageShape": "landscape",
+			"imageFit": "contain"
+		}
+	},
 	"morrow-parts-four": {
 		"props": {
 			"heading": "Parts and accessories",

@@ -834,3 +834,11 @@ Use US spelling in the sample sites, showcase, worksheets and editable
 Studio text. Keep proper names, prices, units and addresses as written.
 The form still reads the `enquiry` parameter so existing links prefill
 the same field.
+
+**R137. Browser showcase shop.** R50’s seven missing destinations came from
+Studio’s generic sample catalog. The Vantage showcase now uses Morrow’s
+three bikes with the same pictures, descriptions and prices as its Bikes
+page. Each bike and collection opens its own page. The sample catalog
+stays out of the five starters. Checked all six destinations at 1280,
+768 and 360. The sample shop audit completed with 142 interactions and
+no errors. Review the shared footer and phone touch targets separately.

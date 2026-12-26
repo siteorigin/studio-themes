@@ -1,4 +1,11 @@
 {
+	"morrow-bikes": {
+		"props": {
+			"headingLevel": "h2",
+			"imageShape": "landscape",
+			"imageFit": "contain"
+		}
+	},
 	"card-in-full": {
 		"props": {
 			"showVendor": true,

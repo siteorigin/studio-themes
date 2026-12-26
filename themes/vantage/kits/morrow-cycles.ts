@@ -2,6 +2,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, siteKit } from '@catalogue/content-dsl';
 import { faqs, field, footer, header, intro, muted, pageLink, para, sampleImage, privacyPage, searchPage, direct } from './shared';
+import { BIKES } from './bikes';
 import { connectList, MENU_ROW, offerCollection, SERVICE_FIELDS } from './offers';
 
 const EMAIL = 'shop@morrowcycles.example';
@@ -182,11 +183,10 @@ export const MORROW_KIT: SiteKit = siteKit(
           heading: '',
           lead: '',
           showRates: true,
-          items: [
-            { id: 'b1', icon: 'bike', image: sampleImage('morrow-town'), title: 'Town bikes', note: '', fact: 'From $550', description: 'An upright riding position, fenders, a rear rack and dynamo lights for commuting.', linkLabel: '', link: NONE },
-            { id: 'b2', icon: 'bike', image: sampleImage('morrow-touring'), title: 'Touring bikes', note: '', fact: 'From $1,100', description: 'Low gears for long climbs and a steel frame with room for a week’s luggage.', linkLabel: '', link: NONE },
-            { id: 'b3', icon: 'bike', image: sampleImage('morrow-gravel'), title: 'Gravel bikes', note: '', fact: 'From $1,400', description: 'Wide tires and drop bars for rides that take you from pavement to gravel roads.', linkLabel: '', link: NONE }
-          ],
+          items: BIKES.map(({ handle, title, price, description }, i) => ({
+            id: `b${i + 1}`, icon: 'bike', image: sampleImage(`morrow-${handle}`), title: `${title}s`,
+            note: '', fact: `From $${price.toLocaleString('en-US')}`, description, linkLabel: '', link: NONE
+          })),
           visual: 'pictures'
         }, { variant: { layout: 'three-columns' } }),
         b.place('content.media', {

@@ -1,4 +1,11 @@
 {
+	"morrow-bikes": {
+		"props": {
+			"heading": "Find a bike",
+			"imageShape": "landscape",
+			"imageFit": "contain"
+		}
+	},
 	"kestrel-hire-search": {
 		"props": {
 			"heading": "Find kit to hire",

@@ -1,4 +1,10 @@
 {
+	"morrow-bikes": {
+		"props": {
+			"heading": "Bikes by use",
+			"imageFit": "contain"
+		}
+	},
 	"foldwell-papers-muted": {
 		"props": {
 			"heading": "Shop by paper",

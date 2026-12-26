@@ -144,6 +144,36 @@ describe('the showcase', () => {
     expect(JSON.stringify(props)).not.toContain('volunteer-form');
   });
 
+  it('gives each Vantage showcase bike and collection a page without adding them to the menus', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const shop = state.site.shopSamples!;
+    expect(shop?.products?.map((p) => p.handle)).toEqual(['town', 'touring', 'gravel']);
+    expect(shop.collections?.length).toBeGreaterThan(0);
+    const menu = [...menuTargets(state.site.shell.header!), ...menuTargets(state.site.shell.footer!)];
+    const files = new Map(generateProject(state, { shopSamples: true }));
+    const check = (route: string, title: string, component: string) => {
+      const page = pageAt(state, route)!;
+      expect(page.title).toBe(title);
+      expect(menu).not.toContain(page.id);
+      expect(sections(state, route)).toEqual(['vantage/' + component]);
+      expect(files.has('src/routes' + route + '+page.svelte')).toBe(true);
+    };
+    for (const product of shop.products!) {
+      check('/products/' + product.handle + '/', product.title, 'shop.product-details');
+      expect(product.images?.[0]).toMatchObject({ assetId: sampleAssetId('vantage', 'morrow-' + product.handle) });
+    }
+    for (const collection of shop.collections!) {
+      check('/collections/' + collection.handle + '/', collection.title, 'shop.product-grid');
+      expect(collection.products?.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('leaves the Vantage sample destinations out when auditing without a store', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture, shopSamples: false });
+    expect(state.site.shopSamples).toBeUndefined();
+    expect(showcasePages(state).filter((p) => /^\/(products|collections)\//.test(p.route))).toEqual([]);
+  });
+
   it('keeps the sample catalogue pages that Barrow’s showcase grids link to', () => {
     const state = showcaseState({ site: 'barrow', packs, fixture });
     expect(pageAt(state, '/products/field-overshirt/')).toBeDefined();

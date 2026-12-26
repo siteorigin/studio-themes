@@ -4,6 +4,8 @@
  * from the script, which builds and serves the site, so the tests can make the same state.
  */
 import type { GraphNode, PageDoc, ProjectState } from '@shared/types';
+import { readShopSamples, type ShopSamples } from '@shared/shop-samples';
+import { VANTAGE_SHOP } from '@themes/vantage/showcase';
 import type { ThemePack } from '@catalogue/pack';
 import { catalogueEntries, findTheme } from '@catalogue/index';
 import { createStarterState, type StarterId } from '@catalogue/starters';
@@ -13,6 +15,9 @@ import { installComponent, makeInstance } from '@engine/install';
 import { defFile } from '@shared/component-paths';
 import { ADOPTED_COMPONENTS } from '../themes/index';
 import { loadFixtures } from '../shared/fixtures';
+
+/** For themes whose default kit has no catalogue, used only by the browser showcase. */
+const SHOWCASE_SHOPS: Record<string, ShopSamples> = { vantage: VANTAGE_SHOP };
 
 /** A component's first review case: the props and variants it is placed with. */
 export type Fixture = { props: Record<string, unknown>; variants?: Record<string, string> };
@@ -108,7 +113,7 @@ export function mixedPlacements(site: string, chosen: readonly string[]): Placem
  * The showcase site for theme `site`: a page per group of its components, and with `mix` (two or more theme IDs, the
  * site theme among them or not) the Mixed page too. Every pack named must be registered.
  */
-export function showcaseState(opts: { site: string; packs: readonly ThemePack[]; fixture: (pack: string, componentId: string) => Fixture; opening?: (pack: string, page: string) => Fixture | undefined; mix?: readonly string[] }): ProjectState {
+export function showcaseState(opts: { site: string; packs: readonly ThemePack[]; fixture: (pack: string, componentId: string) => Fixture; opening?: (pack: string, page: string) => Fixture | undefined; mix?: readonly string[]; shopSamples?: boolean }): ProjectState {
   const { site, packs, fixture, opening, mix } = opts;
   const packOf = (id: string) => {
     const pack = packs.find((p) => p.id === id);
@@ -223,6 +228,27 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
     state.pages[home.id] = { ...state.pages[home.id], rootIds: [...kitHome.page.rootIds], nodes: relink(kitHome.page.nodes) as PageDoc['nodes'] };
     for (const page of cataloguePages) {
       if (state.pages[page.id]) state.pages[page.id].nodes = relink(page.nodes) as PageDoc['nodes'];
+    }
+  }
+  // A showcase shop uses the same route-based bindings as a kit shop. Leave the individual
+  // destinations out of the menus and out of builds that run without sample products.
+  const shop = SHOWCASE_SHOPS[site];
+  if (shop && opts.shopSamples !== false && !state.site.shopSamples) {
+    const read = readShopSamples(resolveRefs(state, sitePack, shop, {}));
+    if (!read.ok) throw new Error(`${site} showcase shop: ${read.problem}`);
+    state.site.shopSamples = read.samples;
+    const add = (route: string, title: string, component: string, props: Fixture['props']) => {
+      const id = `pg_catalogue${state.site.pageOrder.length}`;
+      const example = fixture(site, component);
+      const node = place(component, site, { ...example, props: { ...example.props, ...props } });
+      state.pages[id] = { ...structuredClone(home), id, title, route, rootIds: [node.id], nodes: { [node.id]: node } };
+      state.site.pageOrder.push(id);
+    };
+    for (const { handle, title } of read.samples.products ?? []) {
+      add(`/products/${handle}/`, title, 'shop.product-details', { headingLevel: 'h1' });
+    }
+    for (const { handle, title } of read.samples.collections ?? []) {
+      add(`/collections/${handle}/`, title, 'shop.product-grid', { heading: title, headingLevel: 'h1' });
     }
   }
   // The header links every page in a row. The footer is the theme's whole footer, as a site has it: its pages in two
