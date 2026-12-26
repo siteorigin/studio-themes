@@ -7,6 +7,7 @@ export const VANTAGE_TOKENS: TokenDef[] = [
   { id: 'color.background', label: 'Paper', group: 'color', value: '#fffef9' },
   { id: 'color.surface', label: 'Cards and panels', group: 'color', value: '#fffef9' },
   { id: 'color.surface-alt', label: 'Alternate paper', group: 'color', value: '#f4f3e9' },
+  { id: 'color.product-image', label: 'Product photo background', group: 'color', value: '#ffffff', description: 'Behind product photos in the shop grid on the default background.' },
   { id: 'color.text', label: 'Ink', group: 'color', value: '#171912' },
   { id: 'color.muted', label: 'Secondary text', group: 'color', value: '#48493f' },
   { id: 'color.brand', label: 'Action', group: 'color', value: '#171912' },

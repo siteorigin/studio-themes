@@ -4,7 +4,7 @@
 	 * each as the runtime's card, and a button to show more. The runtime reads the store and keeps a visitor's sort,
 	 * filters and place in the page's address; the Filters slot, shown only while the grid shows a collection, holds the
 	 * Collection filters block. While the store is read, or when nothing is found or it cannot be reached, it says so, with
-	 * a button to try again. In Vantage's dress: a light Heading 2 over the cards, each a square-cornered picture on mist,
+	 * a button to try again. In Vantage's dress: a light Heading 2 over the cards, each a square-cornered picture,
 	 * the name in Heading 3's face and the price in tabular figures; three to a row, two or four as chosen, or a ruled
 	 * list. Beside a wide grid the filters take a column at the start.
 	 */
@@ -126,7 +126,7 @@
 	.product-grid {
 		--product-grid-quiet: var(--so-color-muted);
 		--product-grid-rule: var(--so-color-border);
-		--product-grid-mat: var(--so-color-surface-alt);
+		--product-grid-mat: var(--so-color-product-image, var(--so-color-background));
 		container: shop / inline-size;
 		padding-block: var(--so-space-section);
 		background-color: var(--so-color-background);
@@ -252,7 +252,7 @@
 	}
 
 	@scope (.product-grid) {
-		/* The picture: square-cornered, on mist where it does not fill its frame, in the shape chosen. */
+		/* The picture: square-cornered, with a backdrop for transparent photos, in the shape chosen. */
 		:scope :global(:where(.shop-card__image)) {
 			border-radius: var(--so-radius-picture, 0);
 			background: var(--product-grid-mat);

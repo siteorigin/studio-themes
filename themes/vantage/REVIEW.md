@@ -853,3 +853,9 @@ details under unrelated examples. The five site footers stay as reviewed.
 Checked the 12 phone warnings from R137. The 11 link labels sit inside
 clickable cards with measured target heights of 141 to 246 px. The
 remaining input is the hidden spam trap, excluded from keyboard navigation.
+
+**R141. Product grid.** Andrew approved B for the shop archive. Use
+white behind the grid’s product photos on the default background.
+A photo shot on white and a transparent image can then sit together
+without a second frame. Keep the image size, padding and other tones.
+The individual product page is still under review.
