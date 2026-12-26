@@ -500,15 +500,15 @@ it('features one Saturday School course per sample subject and keeps the full ti
   const { module, dir } = await bundlePages(files, ['src/routes/+page.svelte', 'src/routes/courses/+page.svelte']);
   try {
     const [home, courses] = module.pages.map((page) => module.render(page, { props: {} }).body.replace(/<!--.*?-->/g, ''));
-    expect(home).toMatch(/Wheel-throwing for beginners.*Watercolour landscapes.*Salads on a windowsill/s);
+    expect(home).toMatch(/Wheel-throwing for beginners.*Watercolor landscapes.*Salads on a windowsill/s);
     expect(home).not.toContain('Pinch pots with lids');
-    expect(courses).toMatch(/Wheel-throwing for beginners.*Watercolour landscapes.*Pinch pots with lids.*Salads on a windowsill/s);
+    expect(courses).toMatch(/Wheel-throwing for beginners.*Watercolor landscapes.*Pinch pots with lids.*Salads on a windowsill/s);
     expect(home).toContain('href="/tutors/eve-ford/"');
     expect(home).toContain('href="/courses/salad-gardening/"');
     expect(home).toMatch(/href="\/courses\/"[^>]*>All courses/);
     const text = home.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     expect(text).toContain('Wheel-throwing for beginners with Eve Ford');
-    expect(text).toContain('Watercolour landscapes with Nora Bell');
+    expect(text).toContain('Watercolor landscapes with Nora Bell');
     expect(text).toContain('Salads on a windowsill with Ben Carter');
     expect(home).toContain('3 hours</span> from 10 am');
     expect(text).toContain('January 16, 2027 3 hours from 10 am $85');
@@ -533,7 +533,7 @@ it('updates the featured Saturday School dates independently of the wording of p
   try {
     const html = module.render(module.pages[0], { props: {} }).body.replace(/<!--.*?-->/g, '');
     const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-    expect(text).toMatch(/Salads on a windowsill.*January 9, 2027 2 hours from 3:30 pm.*Bring gloves\..*Watercolour landscapes.*Pinch pots with lids/);
+    expect(text).toMatch(/Salads on a windowsill.*January 9, 2027 2 hours from 3:30 pm.*Bring gloves\..*Watercolor landscapes.*Pinch pots with lids/);
     expect(text).not.toContain('Wheel-throwing for beginners');
     expect(text).not.toContain('Bring gloves..');
   } finally {
@@ -615,7 +615,7 @@ it.each([true, false])('links Saturday School tutors by name and subject with sa
     expect(profiles).toMatch(/href="\/tutors\/ben-carter\/"[^>]*>\s*Ben Carter/);
     const names = profiles.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     expect(names).toContain('Eve Ford Wheel throwing Eve makes bowls for local cafés.');
-    expect(names).toContain('Nora Bell Watercolour');
+    expect(names).toContain('Nora Bell Watercolor');
     expect(names).toContain('Ben Carter Gardening');
     expect(profiles.match(/<img\b/g) ?? []).toHaveLength(photos ? 3 : 0);
     const profile = module.render(module.pages[1], { props: {} }).body;

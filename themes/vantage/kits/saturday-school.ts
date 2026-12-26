@@ -16,7 +16,7 @@ const EMPTY = 'No dates are listed yet. Email the school to ask about upcoming c
 // Courses choose a person by entry ID. The profile lists the courses that point back to it.
 const TUTORS = [
   { entryId: 'en_eveford', title: 'Eve Ford', slug: 'eve-ford', subject: 'Pottery', bio: 'Eve learned to throw pots here and now makes tableware for local cafés.', portrait: 'saturday-eve', excerpt: 'Eve took her first pottery class at St Anne’s Hall after work one Tuesday evening. She now makes tableware for local cafés. She teaches on Saturdays because she remembers how hard it was to fit a class around a full-time job.' },
-  { entryId: 'en_nora', title: 'Nora Bell', slug: 'nora-bell', subject: 'Watercolour', bio: 'Nora turns sketches from her walks along the river into landscape paintings.', portrait: 'saturday-nora', excerpt: 'Nora paints watercolour landscapes from sketches she makes on walks along the river. One Saturday, a few friends brought their paints and asked to join her. That was Nora’s first class.' },
+  { entryId: 'en_nora', title: 'Nora Bell', slug: 'nora-bell', subject: 'Watercolor', bio: 'Nora turns sketches from her walks along the river into landscape paintings.', portrait: 'saturday-nora', excerpt: 'Nora paints watercolor landscapes from sketches she makes on walks along the river. One Saturday, a few friends brought their paints and asked to join her. That was Nora’s first class.' },
   { entryId: 'en_bencarter', title: 'Ben Carter', slug: 'ben-carter', subject: 'Gardening', bio: 'Ben runs a local nursery and teaches people how to grow food in small spaces.', portrait: 'saturday-ben', excerpt: 'Ben runs a plant nursery just outside town. Every spring, customers ask him what they can grow without a yard. Those conversations led him to start a Saturday class at St Anne’s Hall on growing food in small spaces.' }
 ];
 const PEOPLE: KitCollection = {
@@ -46,7 +46,7 @@ const SESSIONS = [
     sheet: 'Practise making a bowl\n\n1. Brace your elbows and centre a small ball of clay. The clay is centred when it spins without wobbling.\n\n2. Open a hollow, leaving clay for the foot. Check the depth with your tutor.\n\n3. Lift the wall with both hands moving together. Smooth the rim with a damp sponge.\n\nSketch the profile of the bowl. Where would you change the curve?'
   },
   {
-    id: 'en_landscape', slug: 'watercolour-landscapes', title: 'Watercolour landscapes',
+    id: 'en_landscape', slug: 'watercolour-landscapes', title: 'Watercolor landscapes',
     showOnHome: true, level: 'No experience needed', when: '2027-01-23T14:00', place: 'Art room, St Anne’s Hall', duration: '2 hours', fee: '$45', tutor: 'en_nora',
     picture: 'saturday-painting', pictureFit: 'contain',
     excerpt: 'Paint a view across the fields in three washes. Paper, paints and brushes are included.',
@@ -94,7 +94,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
     id: 'saturday-school', name: 'The Saturday School',
     description: 'Local Saturday courses for adults. Compare dates, materials and prerequisites, meet a tutor, download a practice sheet and ask about availability.',
     siteTypes: ['community', 'business'],
-    tags: ['adult education', 'short courses', 'pottery', 'watercolour', 'gardening', 'workshops', 'tutors'],
+    tags: ['adult education', 'short courses', 'pottery', 'watercolor', 'gardening', 'workshops', 'tutors'],
     sampleSiteName: 'The Saturday School',
     siteDescription: 'Hands-on Saturday courses for adults at St Anne’s Hall.',
     variation: 'orchard',
@@ -102,7 +102,7 @@ export const SATURDAY_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Choose a practical short course and see what you’ll make.' }, (b) => [
         b.place('hero.split', {
           eyebrow: 'Short courses for adults', heading: 'Learn something', turn: 'on Saturday.',
-          lead: 'Pottery, watercolour and gardening at St Anne’s Hall.',
+          lead: 'Pottery, watercolor and gardening at St Anne’s Hall.',
           primaryLabel: 'Find a course', primaryLink: pageLink('courses'), secondaryLabel: '', secondaryLink: NONE,
           image: sampleImage('saturday-pinch'), titleSize: 'compact'
         }),

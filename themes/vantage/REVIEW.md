@@ -823,3 +823,8 @@ school’s email address in the contact section.
 Saturday School uses the full-height menu so the opening button stays
 covered on tablets. Keep the inset header rule, underline the current page
 and use peach on hover for the other links.
+
+**R134. Saturday School course spelling.** Andrew approved “Watercolor”
+for the course, Nora’s subject and the school’s copy. Keep the existing
+course address so links still work. Check that a search for “watercolor”
+finds the class first and that its name carries through to the form.

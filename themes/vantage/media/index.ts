@@ -36,11 +36,11 @@ export const VANTAGE_MEDIA: PackMediaSource[] = [
   // The Saturday School: adult short courses
   photo('saturday-eve', 'Eve Ford', 'Eve Ford at the pottery wheel with a freshly thrown bowl', 'webp'),
   photo('saturday-ben', 'Ben Carter', 'Ben Carter beside a raised bed of salad greens at St Anne’s Hall', 'webp'),
-  photo('saturday-nora', 'Nora Bell', 'Nora Bell beside a watercolour landscape on her studio easel', 'webp'),
+  photo('saturday-nora', 'Nora Bell', 'Nora Bell beside a watercolor landscape on her studio easel', 'webp'),
   photo('saturday-horizon', 'Saturday class', 'Children and adults making pots and painting around a long table in a bright art room'),
   photo('saturday-thumbprint', 'Pinch pot', 'A small unglazed clay pinch pot with thumbprints pressed into its rim'),
   photo('saturday-bowl', 'Wheel-thrown bowl', 'A small amber bowl with throwing rings visible under the glaze and a low trimmed foot'),
   photo('saturday-pinch', 'Making a pinch pot', 'Two hands pressing a thumb into the wall of a small grey clay pinch pot'),
-  photo('saturday-painting', 'Evening watercolour', 'Adults painting watercolour landscapes at easels under warm lamps'),
+  photo('saturday-painting', 'Evening watercolor', 'Adults painting watercolor landscapes at easels under warm lamps'),
   photo('saturday-garden', 'School garden', 'Raised vegetable beds with watering cans and trowels in a school garden')
 ];
