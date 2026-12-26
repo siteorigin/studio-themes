@@ -882,3 +882,7 @@ clear of extra lines.
 stacked groups, including between Sort by and Availability. Leave the
 first group clear even when sorting is hidden. Side-by-side controls
 use the column gap alone.
+
+**R152. Filtered products.** Andrew chose B. Use the configured column
+count for filtered collections, even when only one product matches.
+Leave unfiltered grids, handpicked products and list layouts as they are.

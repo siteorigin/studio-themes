@@ -87,7 +87,7 @@
 				retryLabel={retryLabel?.trim()}
 			/>
 			{#if grid.products.length}
-				<ul class={['product-grid__grid', so_o?.grid]} aria-busy={grid.status === 'loading'}>
+				<ul class={['product-grid__grid', source === 'collection' && grid.view.filters.length > 0 && 'product-grid__grid--filtered', so_o?.grid]} aria-busy={grid.status === 'loading'}>
 					{#each grid.products as product (product.id)}
 						<li>
 							<ShopCard
@@ -207,7 +207,7 @@
 			grid-column: 1;
 		}
 	}
-	/* Cards two to a row on a phone, three from a tablet, four when asked; one to a row as a list. */
+	/* Keep the chosen column count when a filter leaves only a few matches. */
 	.product-grid__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -217,19 +217,19 @@
 		list-style: none;
 	}
 	@container shop (min-width: 20rem) {
-		.product-grid__grid:where(:has(> :nth-child(2))) {
+		.product-grid__grid:where(.product-grid__grid--filtered, :has(> :nth-child(2))) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			row-gap: var(--so-space-xl);
 		}
 	}
 	@container shop (min-width: 42rem) {
-		:where(.product-grid:not(.product-grid--layout-two-columns)) .product-grid__grid:where(:has(> :nth-child(3))) {
+		:where(.product-grid:not(.product-grid--layout-two-columns)) .product-grid__grid:where(.product-grid__grid--filtered, :has(> :nth-child(3))) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			row-gap: var(--so-space-2xl);
 		}
 	}
 	@container shop (min-width: 56rem) {
-		:where(.product-grid--layout-four-columns) .product-grid__grid:where(:has(> :nth-child(4))) {
+		:where(.product-grid--layout-four-columns) .product-grid__grid:where(.product-grid__grid--filtered, :has(> :nth-child(4))) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 	}
