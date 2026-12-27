@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Product search: a heading and supporting copy, then a search box that searches the store as a visitor types, and what
-	 * it finds: products as the runtime's cards, or with Suggestions as you type, plain links to products and collections
+	 * it finds: products as the runtime's cards, or with Suggestions as you type, thumbnail links to products and collections
 	 * after the box, so Tab reaches them. Escape clears the search, a search that is no longer the one typed is cancelled,
 	 * and coming back from a product brings the search back. While the store is read, or when nothing is found or it cannot
 	 * be reached, it says so, with a button to try again, and how many were found is announced. In Vantage's dress: the field
@@ -12,7 +12,7 @@
 	import ShopCard from '../runtime/ShopCard.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
 	import { rememberSearch } from '../runtime/search-history.js';
-	import { collectionHref, productHref, productSearch, shopOn } from '../runtime/shop.svelte.js';
+	import { collectionHref, picture, productHref, productSearch, shopOn } from '../runtime/shop.svelte.js';
 	import { fill, visitorText } from '../runtime/visitor-text.js';
 
 	let {
@@ -55,6 +55,7 @@
 	const products = $derived(found.value?.products ?? found.value?.nodes ?? []);
 	const links = $derived(found.value?.collections ?? []);
 	const total = $derived(products.length + links.length);
+	const emptySuggestions = $derived(suggest && !total && search.query.length >= 2 && (found.status === 'ready' || found.status === 'none'));
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), or at its level without one. */
 	const cardLevel = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 
@@ -72,9 +73,29 @@
 		// Escape while an input method is composing belongs to the input method.
 		if (event.isComposing || event.key !== 'Escape' || !search.typed) return;
 		event.preventDefault();
+		clear();
+	}
+
+	function clear() {
 		search.clear();
+		input?.focus();
 	}
 </script>
+
+{#snippet suggestion(item, collection)}
+	{@const photo = picture(collection ? item.image : item.featuredImage, '56px')}
+	<li>
+		<a href={collection ? collectionHref(item.handle) : productHref(item.handle)}>
+			{#if photo}
+				<img {...photo} alt="" class="shop-search__thumb" class:shop-search__thumb--collection={collection} decoding="async" onerror={(event) => { event.currentTarget.hidden = true; }} />
+			{/if}
+			<span class="shop-search__details">
+				<span class="shop-search__name">{item.title}</span>
+				{#if collection}<span class="shop-search__kind">{text().shopCollection}</span>{/if}
+			</span>
+		</a>
+	</li>
+{/snippet}
 
 {#if so_editing || shopOn}
 	<section
@@ -97,65 +118,82 @@
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
-			<form class="shop-search__form" role="search" aria-labelledby="{uid}-label" onsubmit={submit}>
-				<label class={['shop-search__label', !showLabel && 'so-visually-hidden', so_o?.label]} id="{uid}-label" for="{uid}-q">{has(label) ? label : text().searchLabel}</label>
-				<input
-					class={['shop-search__field', so_o?.field]}
-					id="{uid}-q"
-					type="search" minlength="2" maxlength="200" enterkeyhint="search"
-					autocomplete="off"
-					{placeholder}
-					bind:this={input}
-					bind:value={search.typed}
-					onkeydown={keydown}
-					aria-controls="{uid}-found"
-				/>
-				{#if showButton}
-					<button type="submit" class={['so-btn', 'so-btn--primary', 'shop-search__button', so_o?.button]}>{has(buttonLabel) ? buttonLabel : text().searchButton}</button>
-				{/if}
-			</form>
-			<div class="shop-search__found" id="{uid}-found">
-				{#if search.query.length >= 2}
-					<ShopNote
-						status={found.status} empty={!total}
-						sampled={found.unreached}
-						retry={found.retry}
-						loadingMessage={loadingMessage?.trim()}
-						emptyMessage={emptyMessage?.trim()}
-						errorMessage={errorMessage?.trim()}
-						retryLabel={retryLabel?.trim()}
-					/>
-					{#if suggest && total}
-						<ul class={['shop-search__suggestions', so_o?.suggestions]}>
-							{#each products as item (item.id)}<li><a href={productHref(item.handle)}>{item.title}</a></li>{/each}
-							{#each links as item (item.id)}<li><a href={collectionHref(item.handle)}>{item.title}</a></li>{/each}
-						</ul>
-					{:else if products.length}
-						<ul class={['shop-search__grid', so_o?.grid]}>
-							{#each products as product (product.id)}
-								<li>
-									<ShopCard
-										{product}
-										heading={cardLevel}
-										sample={found.sampled}
-										{showVendor}
-										{showBadge}
-										quickAddOn={quickAdd && (product.availableForSale || !showBadge)}
-										quickAddLabel={quickAddLabel?.trim()}
-										cardClass={so_o?.card}
-										imageClass={so_o?.cardImage}
-										titleClass={so_o?.cardTitle}
-										vendorClass={so_o?.cardVendor}
-										priceClass={so_o?.cardPrice}
-										badgeClass={so_o?.cardBadge}
-										actionClass={so_o?.cardAction}
-									/>
-								</li>
-							{/each}
-						</ul>
+			<div class="shop-search__lookup">
+				<form class="shop-search__form" role="search" aria-labelledby="{uid}-label" onsubmit={submit}>
+					<label class={['shop-search__label', !showLabel && 'so-visually-hidden', so_o?.label]} id="{uid}-label" for="{uid}-q">{has(label) ? label : text().searchLabel}</label>
+					<div class="shop-search__box">
+						<input
+							class={['shop-search__field', so_o?.field]}
+							id="{uid}-q"
+							type="search" minlength="2" maxlength="200" enterkeyhint="search"
+							autocomplete="off"
+							{placeholder}
+							bind:this={input}
+							bind:value={search.typed}
+							onkeydown={keydown}
+							aria-controls="{uid}-found"
+						/>
+						{#if search.typed}
+							<button class="shop-search__clear" type="button" aria-label={text().searchClear} onclick={clear}>
+								<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
+							</button>
+						{/if}
+					</div>
+					{#if showButton}
+						<button type="submit" class={['so-btn', 'so-btn--primary', 'shop-search__button', so_o?.button]}>{has(buttonLabel) ? buttonLabel : text().searchButton}</button>
 					{/if}
-					<p class="so-visually-hidden" role="status">{found.status === 'ready' && total ? fill(total === 1 ? text().browseOne : text().browseMany, { count: total }) : ''}</p>
-				{/if}
+				</form>
+				<div class="shop-search__found" class:shop-search__found--empty={emptySuggestions} id="{uid}-found">
+					{#if search.query.length >= 2}
+						<ShopNote
+							status={found.status} empty={!total}
+							sampled={found.unreached}
+							retry={found.retry}
+							loadingMessage={loadingMessage?.trim()}
+							emptyMessage={emptyMessage?.trim()}
+							errorMessage={errorMessage?.trim()}
+							retryLabel={retryLabel?.trim()}
+						/>
+						{#if suggest && total}
+							<div class={['shop-search__suggestions', so_o?.suggestions]}>
+								{#if products.length}
+									<ul aria-label={text().shopProduct}>
+										{#each products as item (item.id)}{@render suggestion(item, false)}{/each}
+									</ul>
+								{/if}
+								{#if links.length}
+									<ul aria-label={text().shopCollection}>
+										{#each links as item (item.id)}{@render suggestion(item, true)}{/each}
+									</ul>
+								{/if}
+							</div>
+						{:else if products.length}
+							<ul class={['shop-search__grid', so_o?.grid]}>
+								{#each products as product (product.id)}
+									<li>
+										<ShopCard
+											{product}
+											heading={cardLevel}
+											sample={found.sampled}
+											{showVendor}
+											{showBadge}
+											quickAddOn={quickAdd && (product.availableForSale || !showBadge)}
+											quickAddLabel={quickAddLabel?.trim()}
+											cardClass={so_o?.card}
+											imageClass={so_o?.cardImage}
+											titleClass={so_o?.cardTitle}
+											vendorClass={so_o?.cardVendor}
+											priceClass={so_o?.cardPrice}
+											badgeClass={so_o?.cardBadge}
+											actionClass={so_o?.cardAction}
+										/>
+									</li>
+								{/each}
+							</ul>
+						{/if}
+						<p class="so-visually-hidden" role="status">{found.status === 'ready' && total ? fill(total === 1 ? text().browseOne : text().browseMany, { count: total }) : ''}</p>
+					{/if}
+				</div>
 			</div>
 		</div>
 	</section>
@@ -166,8 +204,9 @@
 		--shop-search-quiet: var(--so-color-muted);
 		--shop-search-rule: var(--so-color-border);
 		--shop-search-mat: var(--so-color-product-image, var(--so-color-background));
+		--shop-search-row-space: calc(var(--so-space-md) + var(--so-space-2xs));
 		container: shop / inline-size;
-		padding-block: var(--so-space-section);
+		padding-block: clamp(3rem, 5vw, 4.5rem) var(--so-space-section);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 		/* With a minimum height taller than the content, the content sits in the middle. */
@@ -188,8 +227,8 @@
 	.shop-search__inner {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-xl);
-		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		gap: var(--shop-search-row-space);
+		max-width: calc(min(40rem, var(--so-container-content)) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
@@ -205,10 +244,10 @@
 	.shop-search__heading {
 		margin: 0;
 		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
+		font-size: clamp(1.88em, 3.4cqw, 2.82em);
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
-		letter-spacing: var(--so-text-h2-tracking);
+		letter-spacing: var(--so-text-trade-tracking, var(--so-text-h2-tracking));
 		text-wrap: balance;
 	}
 	.shop-search__lead {
@@ -219,11 +258,13 @@
 		line-height: var(--so-text-lead-line-height);
 		text-wrap: pretty;
 	}
-	/* The field and its button: one object, the field's end the button's start. */
+	/* Keep suggestions attached to the field even when the owner changes the container gap. */
+	:where(.shop-search--layout-results) .shop-search__lookup {
+		display: contents;
+	}
 	.shop-search__form {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) fit-content(50%);
-		max-width: 40rem;
 		margin: 0;
 	}
 	.shop-search__label {
@@ -241,7 +282,7 @@
 		padding-block: var(--so-space-xs);
 		padding-inline: var(--so-space-md);
 		border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
-		border-radius: var(--so-radius-md);
+		border-radius: 0;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 		font: inherit;
@@ -250,17 +291,50 @@
 		background: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
 		color: var(--so-color-on-inverse);
 	}
-	.shop-search__field:where(:has(+ .shop-search__button)) {
-		border-start-end-radius: 0;
-		border-end-end-radius: 0;
-	}
 	.shop-search__field:where(:focus-visible) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
-		outline-offset: 2px;
+		outline-offset: -2px;
 	}
 	.shop-search__field::placeholder {
 		color: var(--shop-search-quiet);
 		opacity: 1;
+	}
+	.shop-search__box {
+		display: grid;
+		min-width: 0;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.shop-search__box > * {
+		grid-area: 1 / 1;
+	}
+	.shop-search__field::-webkit-search-cancel-button {
+		appearance: none;
+	}
+	.shop-search__field:where(:has(+ .shop-search__clear)) {
+		padding-inline-end: 48px;
+	}
+	.shop-search__clear {
+		display: grid;
+		place-items: center;
+		place-self: center end;
+		width: 44px;
+		height: 44px;
+		margin-inline-end: 2px;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: inherit;
+		cursor: pointer;
+		z-index: 1;
+	}
+	.shop-search__clear:where(:focus-visible) {
+		outline-color: currentColor;
+		outline-offset: -4px;
+	}
+	@media (hover: hover) {
+		.shop-search__clear:where(:hover) svg {
+			stroke-width: 2.5;
+		}
 	}
 	.shop-search__button {
 		min-width: 0;
@@ -273,55 +347,84 @@
 	.shop-search__found {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-lg);
+		gap: var(--so-space-md);
 		min-width: 0;
 	}
 	.shop-search__found:where(:empty) {
 		display: none;
 	}
-	/* Suggestions: a ruled list of names, a fingertip's height apiece. */
+	/* Search suggestions share the field width. */
 	.shop-search__suggestions {
-		max-width: 40rem;
+		border: 1px solid var(--shop-search-rule);
+		border-block-start: 0;
+	}
+	:where(.shop-search__suggestions) ul {
+		list-style: none;
 		margin: 0;
 		padding: 0;
-		list-style: none;
-		border-block-start: 2px solid currentColor;
 	}
-	:where(.shop-search__suggestions) > li {
-		border-block-end: 1px solid var(--shop-search-rule);
+	:where(.shop-search__suggestions) ul + ul {
+		border-block-start: 1px solid var(--shop-search-rule);
 	}
 	:where(.shop-search__suggestions) a {
 		display: flex;
 		align-items: center;
-		min-height: 44px;
+		min-height: 48px;
+		padding: var(--so-space-xs) var(--so-space-md);
+		gap: var(--so-space-md);
 		color: inherit;
 		text-decoration: none;
 	}
+	:where(.shop-search__suggestions li:first-child) > a {
+		padding-block-start: var(--so-space-md);
+	}
+	:where(.shop-search__suggestions li:last-child) > a {
+		padding-block-end: var(--so-space-md);
+	}
+	.shop-search__thumb {
+		flex: none;
+		width: 56px;
+		height: 44px;
+		object-fit: contain;
+		background-color: var(--shop-search-mat);
+	}
+	.shop-search__thumb--collection {
+		object-fit: cover;
+	}
+	:where(.shop-search__suggestions ul:has(img:not([hidden]))) a:where(:not(:has(img:not([hidden])))) {
+		padding-inline-start: calc(56px + 2 * var(--so-space-md));
+	}
+	.shop-search__details {
+		overflow-wrap: anywhere;
+		min-width: 0;
+	}
+	.shop-search__name {
+		font-weight: calc((var(--so-text-body-weight) + var(--so-text-button-weight)) / 2);
+	}
+	.shop-search__kind {
+		display: block;
+		color: var(--shop-search-quiet);
+		font-size: var(--so-text-small-size);
+	}
+	:where(.shop-search__suggestions) a:where(:focus-visible) {
+		background: color-mix(in srgb, currentColor 7%, transparent);
+		outline-offset: -2px;
+	}
 	@media (hover: hover) {
 		:where(.shop-search__suggestions) a:where(:hover) {
-			color: var(--so-surface-ink, var(--so-color-brand));
-			text-decoration: underline;
-			text-underline-offset: 0.2em;
+			background: color-mix(in srgb, currentColor 7%, transparent);
+			text-decoration: none;
 		}
 	}
-	/* Keep the query and its matches in one column, even on a wide page. */
-	.shop-search:where(.shop-search--layout-results) {
-		--shop-search-row-space: calc(var(--so-space-md) + var(--so-space-2xs));
-		padding-block-start: clamp(3rem, 5vw, 4.5rem);
+	.shop-search__found:where(.shop-search__found--empty) {
+		padding: var(--so-space-md);
+		border: 1px solid var(--shop-search-rule);
+		border-block-start: 0;
+		overflow-wrap: anywhere;
+		text-wrap: balance;
 	}
-	:where(.shop-search--layout-results) .shop-search__inner {
-		max-width: calc(min(40rem, var(--so-container-content)) + 2 * var(--so-container-gutter));
-		gap: var(--shop-search-row-space);
-	}
-	:where(.shop-search--layout-results) .shop-search__heading {
-		font-size: clamp(1.88em, 3.4cqw, 2.82em);
-		letter-spacing: var(--so-text-trade-tracking, var(--so-text-h2-tracking));
-	}
-	:where(.shop-search--layout-results) .shop-search__field {
-		border-radius: 0;
-	}
-	:where(.shop-search--layout-results) .shop-search__field:where(:focus-visible) {
-		outline-offset: -2px;
+	:where(.shop-search--layout-suggestions) .shop-search__found:where(:not(.shop-search__found--empty, :has(.shop-search__suggestions), :empty)) {
+		margin-block-start: var(--shop-search-row-space);
 	}
 	:where(.shop-search--layout-results) .shop-search__found {
 		margin-block-start: var(--so-space-sm);

@@ -893,3 +893,12 @@ horizontal card has a thumbnail, name and price. On narrow screens
 the price moves below the name. Keep the stock badge off the image
 and show “Sold out” once when Quick add is on. Use one hairline
 between matches. Suggestions as you type keeps its text links.
+
+**R162. Search suggestions.** Andrew approved thumbnail links for
+Suggestions as you type. Keep products and collections in separate
+groups directly under the field. Each link fills its row to the edges,
+including the space above the first item and below the last. Label
+collections and leave products unlabelled. Both search layouts use
+the same clear button. The bike sample suggests “gravel” and “touring”
+when nothing matches. Other shops keep their own message or the
+translated default.

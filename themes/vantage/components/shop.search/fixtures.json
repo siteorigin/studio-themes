@@ -2,6 +2,7 @@
 	"morrow-bikes": {
 		"props": {
 			"heading": "Find a bike",
+			"emptyMessage": "No matches. Try “gravel” or “touring”.",
 			"imageShape": "landscape",
 			"imageFit": "contain"
 		}
