@@ -32,6 +32,7 @@
 
 <style>
 	.product-gallery {
+		container: product-gallery / inline-size;
 		min-width: 0;
 	}
 	@scope (.product-gallery) {
@@ -62,6 +63,24 @@
 			border-color: transparent;
 			border-radius: var(--so-radius-md);
 			background: var(--product-gallery-mat, var(--so-color-surface-alt));
+		}
+		/* Five 64px thumbnails with gaps take 352px. Beside a square photo, allow another 76px for the rail. */
+		@container product-gallery (width < 428px) {
+			:scope :global(:where(.shop-gallery--beside)) {
+				flex-direction: column;
+				align-items: stretch;
+			}
+			:scope :global(:where(.shop-gallery--beside .shop-gallery__frame)) {
+				flex: initial;
+			}
+			:scope :global(:where(.shop-gallery--beside .shop-gallery__thumbnails)) {
+				flex-direction: row;
+			}
+			:scope :global(:where(.shop-gallery__thumbnail)) {
+				width: clamp(44px, (100cqw - 4 * var(--so-space-xs)) / 5, 64px);
+				height: auto;
+				aspect-ratio: 1;
+			}
 		}
 		:scope :global(:where(.shop-gallery__thumbnail[aria-pressed='true'])) {
 			outline: 2px solid var(--so-surface-ink, var(--so-color-brand));

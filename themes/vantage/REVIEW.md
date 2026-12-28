@@ -908,3 +908,10 @@ photos on the default background. Keep the photo and name together
 without a line above the name in Featured and Reversed. When a badge
 already says “Sold out”, omit the disabled Quick add button. With
 badges off, keep the button so the shopper can still see the status.
+
+**R167. Product gallery.** Andrew chose B for the thumbnail layout.
+When the gallery has less than 428 px available, move side thumbnails
+below the photo. Fit five across where the space allows, keeping each
+at least 44 px square. Keep the 64 px thumbnails and the chosen position
+on wider galleries. Apply this to Product gallery and the gallery
+built into Product details.
