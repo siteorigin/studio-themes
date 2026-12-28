@@ -1,4 +1,10 @@
 {
+  "block.video": {
+    "source": "7cb57ff034a88d67b1f0f51cbde70bae49b5d2a17efc9baacfeeaef2e8d1a671",
+    "reviewed": {
+      "caption": "An uploaded video without a title takes its accessible name from the visible caption. The caption leaves the video source unchanged."
+    }
+  },
   "blog.posts": {
     "source": "e1898e098f9e9b95b97ba8613154936d329dabc87386ad158b1ef7105c1e8f54",
     "reviewed": {
@@ -20,9 +26,19 @@
     }
   },
   "contact.visit": {
-    "source": "7101e0738b91f4924cdd7b36996b08a57efe288799406688b4eae135ab2ba32f",
+    "source": "0ec9909fe4e432204b5ea6c3d7c26221b025050b55a5327eaeaae1022c668265",
     "reviewed": {
       "hours.time": "The time is displayed as plain text. The bdi element isolates its reading direction from the surrounding day and note."
+    }
+  },
+  "content.schedule": {
+    "source": "bad337531ee89bc975ba24d7e584514a7ef68346d24ca6d290eb3ecc50e2cfdb",
+    "reviewed": {
+      "items.day": "The day labels consecutive rows. Matching adjacent labels share a heading. The row IDs come from the stored items.",
+      "items.time": "The schedule skips empty rows. The time appears as text with its reading direction isolated, in the order the author chose.",
+      "items.title": "A title keeps the row visible and appears as its main text. The day groups the rows.",
+      "items.details": "These words keep a populated row visible and appear below the title. They do not determine grouping.",
+      "items.place": "A place keeps the row visible and prints as the location. It supplies no map or link destination."
     }
   },
   "content.service-guide": {
@@ -39,6 +55,21 @@
       "services.title": "The service name is a heading. Its presence determines whether the service is shown. The page link matches the selection and the button has its own link.",
       "services.unit": "The unit follows the price with a lowercase initial. It is independent of the enquiry link.",
       "unit": "The price unit is descriptive text. Its initial is lowercased after the price so the same words can stand alone on a rate card."
+    }
+  },
+  "content.steps-media": {
+    "source": "495902de1bda14ec7c60fbfe1706dbe1c1399564ab39adf10a86633008af495f",
+    "reviewed": {
+      "steps.title": "Each published step needs a title and something to reveal. Its summary shows the title while the toggle handler selects the stored step ID.",
+      "steps.description": "A description supplies content for the step. The paragraph preserves time ranges in reading order. The toggle uses the step ID.",
+      "steps.image": "A picture counts as step content. The layout shows pictures beside the steps when all have one, or inside each step otherwise. The ID selects the open step.",
+      "steps.linkLabel": "When a step has a link, its label gives the visitor words to click. The link field holds the destination and the step ID controls the disclosure."
+    }
+  },
+  "features.alternating": {
+    "source": "d6b4cebc92886ac8723bb6af9d3d2116420a8a9950dacc329ec8fc9a7473854b",
+    "reviewed": {
+      "items.image": "A picture can keep an otherwise empty row visible. Its presence reserves the image column and SoImage draws it."
     }
   },
   "features.grid": {
@@ -60,6 +91,18 @@
       "singleHeading": "The optional heading is shown verbatim for a schedule with one matching session. It does not filter the schedule."
     }
   },
+  "hero.centered": {
+    "source": "809a4a0291206b6d73ce60e55754229d87ec5773d7b0ba71d2c53f5f99b9541f",
+    "reviewed": {
+      "image": "The presence of a picture determines the layout. SoImage displays the selected asset."
+    }
+  },
+  "hero.screenshot": {
+    "source": "d705548f51724b54dd829d3559fce707cb414246093d48380280168fe3e06675",
+    "reviewed": {
+      "image": "The source check chooses between the framed picture and the empty image slot in the editor. SoImage displays the picture."
+    }
+  },
   "hero.split": {
     "source": "52e1ee94bd1d57f7ebe8e031b21ab86cd5210ef14b951f58d4a3dd2fe02a6c81",
     "reviewed": {
@@ -68,7 +111,7 @@
     }
   },
   "intro.page": {
-    "source": "752476d1f9014f0f778e5cbbb8181908925486059ba01fd39fec0f173260fdd1",
+    "source": "a4fca97d5d0dd144c808d4e467afb7b25fcf2811a9c3286f2b175f2a2fc6bca4",
     "reviewed": {
       "turn": "The second line is plain text. Its length contributes to the long title style. It does not supply the enquiry.",
       "eyebrow": "Checking for an eyebrow keeps the short action layout for introductions without text. The eyebrow itself is plain text.",
@@ -76,12 +119,25 @@
       "detail": "Source presence and image proportions choose the frame and fit for the picture displayed by SoImage."
     }
   },
+  "media.video": {
+    "source": "303842c831d64914f505c188fce4d90e7da88182e1d5f94dda4aa62b89272efd",
+    "reviewed": {
+      "heading": "When an uploaded video lacks a title, the player uses the visible heading as its accessible name. The URL field sets the source."
+    }
+  },
   "pricing.menu": {
-    "source": "f2dcc703ef134066fcc7de5c5210f60fe45ac0ebfff7444d1713b60c56aaeb75",
+    "source": "823de554873c010a71499ffdbda214f743197ab200092374e2a33ff8fdf52f71",
     "reviewed": {
       "items.name": "The name keeps a nonempty row visible and labels its stored link or appears as plain text. Category alone groups the rows.",
       "items.price": "The price is displayed as text in its own reading direction. The filter keeps a zero price visible and the category groups the rows.",
-      "items.description": "A description keeps the row visible and appears as a paragraph. The separate category groups rows."
+      "items.description": "A description keeps the row visible and appears as a paragraph. The separate category groups rows.",
+      "requestHeading": "The optional heading names the last group of services. Its presence sets the named group layout. A separate link supplies the request destination."
+    }
+  },
+  "pricing.plans": {
+    "source": "bc9f977fa2f851e966e037b5bd007bed35df5a2d39ce5e2ed3cf3b4f5a562f51",
+    "reviewed": {
+      "plans.price": "The price appears as text in a bdi element to preserve its reading direction. It supplies neither the inquiry subject nor a payment amount."
     }
   },
   "shell.footer": {
@@ -90,11 +146,29 @@
       "links.label": "The column setting groups the rows. The label is the visible link text and the destination comes from the separate link field."
     }
   },
+  "tabs.showcase": {
+    "source": "19cdcac87b269e105df3c22c4856a80d35f02d7ee7488145b59bbb104eff10cc",
+    "reviewed": {
+      "heading": "The heading also names the tab list for screen readers when the author omits a separate label.",
+      "tabs.label": "The label names the tab. A single panel repeats it above the heading only when they differ. The stored row ID connects the tab to the panel and controls selection.",
+      "tabs.heading": "A heading supplies panel content and can stand in for a missing tab label. The comparison avoids repeating the same words. IDs come from the stored row.",
+      "tabs.copy": "The rich text keeps the panel visible and appears in its body. The panel ID comes from the row ID.",
+      "tabs.actionLabel": "An action with both words and a destination counts as panel content. The label is the visible text and the separate link field sets the destination.",
+      "tabs.image": "A picture keeps the panel visible and determines whether the text gets the full panel. SoImage shows the picture in the panel identified by the row ID.",
+      "tabs.caption": "The caption appears under the picture as figcaption text. It neither selects the panel nor supplies its ID."
+    }
+  },
   "team.grid": {
     "source": "985574518e716ded4780c9d998f5d0586e4726bb6fb11845ba39791544d8d728",
     "reviewed": {
       "heading": "The heading is displayed as written. Its presence determines whether each name sits one level below it.",
       "people.name": "The name is visible text in a heading. The separate link field supplies the profile destination."
+    }
+  },
+  "testimonials.grid": {
+    "source": "89a815530465a452202c9006c1d2b8e1b8977dd8951e76f9d4847993188adb93",
+    "reviewed": {
+      "items.portrait": "A portrait adds space for the picture beside the quote. SoImage displays it and a separate setting marks the featured quote."
     }
   }
 }
