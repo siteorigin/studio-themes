@@ -949,3 +949,25 @@ In the services grid, keep individual styles on the stored rows,
 including each picture and frame. A language pair can appear in two
 service groups, so its repeated links use the shared styles. Use the
 host theme’s headings when Directory name or Company name is missing.
+
+**R178. Kestrel owner test and the two development packs.** In a
+disposable project on Studio `d6683c38`, change Hall party to $725,
+change both delivery distances, then move it after Wedding reception.
+Insert a Page list, drag its minimum height and undo that drag. Give
+it a long heading, link to Hire and select two columns. Revision 9
+reopened with the edits. All ten exported pages at 360, 768 and 1280
+were free of the old price and distances. The new price, order,
+distances, list layout and link survived export. Check a date still
+carried Hall party through to the inquiry.
+
+- Insert worked with Vantage in development and bundled Foundation.
+  With Foundation 0.5.0 also loaded from a development folder, opening
+  Insert threw in `SectionSketch` on the pin. Studio
+  [fixed the missing sketch ID](https://github.com/siteorigin/studio/commit/647c75f53d).
+  On `36f7dcbd69` the same two packs loaded, Insert offered Page list
+  from each and adding the Vantage one saved successfully.
+- On both builds the generated development search index left the
+  Packages body empty. Packages found the page. Hall party, Wedding
+  reception, Outdoor stage, $650, $1,200 and $2,400 did not. Keep this
+  open for Studio. Its development loader excludes section outlines
+  from search. This test does not establish what a signed release indexes.
