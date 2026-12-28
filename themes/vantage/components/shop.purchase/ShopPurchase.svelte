@@ -23,7 +23,7 @@
 	const shop = productAround();
 </script>
 
-<div class={['product-purchase', `product-purchase--layout-${variant_layout}`, so_o?.root, className]} id={so_id}>
+<div class={['product-purchase', `product-purchase--layout-${variant_layout}`, (shop?.state === 'sold-out' || shop?.state === 'missing') && 'product-purchase--unavailable', so_o?.root, className]} id={so_id}>
 	{#if shop}
 		<ShopPurchase {showQuantity} quantityLabel={quantityLabel?.trim()} buttonLabel={buttonLabel?.trim()} rootClass={so_o?.purchase} quantityClass={so_o?.quantity} buttonClass={so_o?.button} stockClass={so_o?.stock} />
 	{:else}
@@ -49,6 +49,10 @@
 		}
 	}
 	@scope (.product-purchase) {
+		/* Leave the live stock message in place when this combination cannot be bought. */
+		:scope:where(.product-purchase--unavailable) :global(:where(.shop-buy__row)) {
+			display: none;
+		}
 		:scope :global(:where(.shop-buy__stock)) {
 			font-size: var(--so-text-small-size);
 			font-weight: var(--so-text-button-weight);

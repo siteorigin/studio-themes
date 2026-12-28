@@ -61,7 +61,7 @@
 			border-color: color-mix(in srgb, currentColor 40%, transparent);
 			border-radius: var(--so-radius-md);
 		}
-		/* Keep short sizes square and let longer names and stock notes widen the button. */
+		/* Keep short sizes square and let longer names widen the button. */
 		:scope:where(.variant-selector--layout-wrap) :global(:where(.shop-options__value)) {
 			padding-inline: 0.875rem;
 		}
@@ -72,6 +72,33 @@
 		:scope :global(:where(.shop-options__value:has(input:focus-visible))) {
 			outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 			outline-offset: 2px;
+		}
+		/* Keep the stock note in the radio's accessible name without changing the size of the choice. */
+		:scope :global(:where(.shop-options__value--off .shop-options__note)) {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+		:scope :global(:where(.shop-options__value--off .shop-options__name)) {
+			text-decoration: none;
+		}
+		:scope :global(:where(.shop-options__value--off:not(:has(input:checked)) .shop-options__name)) {
+			color: color-mix(in srgb, currentColor 68%, transparent);
+		}
+		:scope :global(:where(.shop-options__value--off))::before {
+			content: '';
+			position: absolute;
+			inset: 1px;
+			pointer-events: none;
+			background: linear-gradient(to bottom right, transparent calc(50% - 0.65px), color-mix(in srgb, currentColor 30%, transparent) 50%, transparent calc(50% + 0.65px));
+		}
+		@media (forced-colors: active) {
+			:scope :global(:where(.shop-options__value--off .shop-options__name)) {
+				text-decoration: line-through;
+			}
 		}
 		/* A colour is a small square too: circles are kept for the detail. */
 		:scope :global(:where(.shop-options__swatch)) {

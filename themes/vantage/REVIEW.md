@@ -927,3 +927,11 @@ and the controls built into Product details.
 Heading 3 size for the current price and Lead for the crossed-out
 regular price. Keep Body, Lead and the built-in Product details price
 unchanged. Long amounts can still wrap onto separate lines.
+
+**R172–173. Stock and purchase controls.** Andrew chose B for both.
+For a sold-out or missing combination, keep the live stock message
+and hide the quantity and purchase controls. Keep the choices
+selectable so visitors can change one option at a time. Mark affected
+buttons with a diagonal so the sizes and colors stay aligned. Keep the
+exact stock note in each radio's accessible name and in dropdowns.
+Apply this to both the built-in controls and the separate blocks.
