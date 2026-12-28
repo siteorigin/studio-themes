@@ -101,7 +101,7 @@
 					"label": "Picture",
 					"default": {
 						"assetId": null,
-						"alt": "A picture of this step"
+						"alt": ""
 					}
 				},
 				"linkLabel": {

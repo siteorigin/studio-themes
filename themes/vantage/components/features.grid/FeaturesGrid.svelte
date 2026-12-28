@@ -87,6 +87,7 @@
 	const titlesOnly = $derived(!hasIntro &&
 		items?.every((item) => has(item.title) && !has(item.kicker) && !has(item.note) && !has(item.fact) && !has(item.fee) && !has(item.duration) && !described(item)));
 	const shortcuts = $derived(titlesOnly && variant_layout === 'three-columns' && visual === 'none');
+	const imageSizes = $derived(schedule ? 'auto, (max-width: 700px) 100vw, 21vw' : visual === 'marks' ? 'auto, 10rem' : variant_layout === 'default' || variant_layout === 'ledger' ? '9rem' : 'auto, (min-width: 768px) 50vw, 100vw');
 	const iconShortcuts = $derived(titlesOnly && variant_layout === 'four-columns' && visual === 'icons');
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
@@ -120,6 +121,7 @@
 	{/if}
 {/snippet}
 
+<!-- A language pair can appear in both columns. Style its repeated links together. -->
 {#snippet groupRows(group)}
 	{@const members = entries.filter((item) => group ? belongs(item, group) : !groups.some((choice) => belongs(item, choice)))}
 	{#if members.length}
@@ -127,13 +129,13 @@
 			{#each members as item (item.id)}
 				{@const field = group && group.link?.href !== item.service?.href ? 'secondScope' : 'scope'}
 				{@const detail = group && has(item[field]) ? field : 'description'}
-				<li class={['features__pair', so_o?.card, so_oi?.[item.id]?.card]}>
+				<li class={['features__pair', so_o?.card]}>
 					{#snippet words()}
-						<strong class={['features__pair-name', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>
+						<strong class={['features__pair-name', so_o?.cardTitle]}>
 							{@render pairName(item.linkLabel, item.title, so_text?.(has(item.linkLabel) ? 'items.linkLabel' : 'items.title', item.id))}
 						</strong>
 						{#if has(item.note)}<span class:so-visually-hidden={has(item.linkLabel)}>{item.note}</span>{/if}
-						{#if has(item[detail])}<span class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]} data-so-text={so_text?.('items.' + detail, item.id)}>{item[detail]}</span>{/if}
+						{#if has(item[detail])}<span class={['features__text', so_o?.cardText]} data-so-text={so_text?.('items.' + detail, item.id)}>{item[detail]}</span>{/if}
 					{/snippet}
 					{#if has(item.link) && !so_editing}
 						<SoLink link={item.link} appearance="plain" class="features__pair-link">{@render words()}</SoLink>
@@ -176,24 +178,26 @@
 		{/if}
 		{#if hasRows && routeView === 'index'}
 			<div class={['features__groups', so_o?.grid]}>
-				{#each groups as group (group.id)}
-					<div class={['features__group', so_o?.card, so_oi?.[group.id]?.card]}>
-						<p class="features__kicker so-visually-hidden">{group.kicker}</p>
-						<svelte:element this={itemHeading} class={['features__service', so_o?.cardTitle, so_oi?.[group.id]?.cardTitle]}>
-							{#if has(group.link) && !so_editing}
-								<SoLink link={group.link} appearance="plain" class="features__choice">
-									{group.linkLabel || group.title || group.kicker}<svg class="features__service-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20 20 4M5 4H20V19"/></svg>
-								</SoLink>
-							{:else}
-								<span data-so-text={so_text?.('items.title', group.id)}>{group.title || group.kicker}</span>
+				{#each items as group (group.id)}
+					{#if start(group) && matches(group)}
+						<div class={['features__group', so_o?.card, so_oi?.[group.id]?.card]}>
+							<p class="features__kicker so-visually-hidden">{group.kicker}</p>
+							<svelte:element this={itemHeading} class={['features__service', so_o?.cardTitle, so_oi?.[group.id]?.cardTitle]}>
+								{#if has(group.link) && !so_editing}
+									<SoLink link={group.link} appearance="plain" class="features__choice">
+										{group.linkLabel || group.title || group.kicker}<svg class="features__service-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20 20 4M5 4H20V19"/></svg>
+									</SoLink>
+								{:else}
+									<span data-so-text={so_text?.('items.title', group.id)}>{group.title || group.kicker}</span>
+								{/if}
+							</svelte:element>
+							{#if has(group.scope) || has(group.note)}
+								<p class={['features__summary', so_o?.cardText, so_oi?.[group.id]?.cardText]} data-so-text={so_text?.(has(group.scope) ? 'items.scope' : 'items.note', group.id)}>{group.scope || group.note}</p>
 							{/if}
-						</svelte:element>
-						{#if has(group.scope) || has(group.note)}
-							<p class={['features__summary', so_o?.cardText, so_oi?.[group.id]?.cardText]} data-so-text={so_text?.(has(group.scope) ? 'items.scope' : 'items.note', group.id)}>{group.scope || group.note}</p>
-						{/if}
-						{@render groupRows(group)}
-						{@render serviceButtons(group)}
-					</div>
+							{@render groupRows(group)}
+							{@render serviceButtons(group)}
+						</div>
+					{/if}
 				{/each}
 				{@render groupRows(null)}
 				{@render serviceButtons(null)}
@@ -203,13 +207,13 @@
 				{#each items as item, i (item.id)}
 					{#if inList(item) && (so_editing || has(item.title) || has(item.note) || has(item.fact) || has(item.description) || has(item.fee) || has(item.duration) || references(item).length || (pictures && has(item.image)) || (has(item.linkLabel) && has(item.link)))}
 						<li class={['features__card', programme(item) ? 'features__card--session' : item.title?.length > 32 && 'features__card--long', has(item.kicker) && 'features__card--start', so_o?.card, so_oi?.[item.id]?.card]}>
-							{#snippet visualForRow()}
+							{#if schedule}
 								{#if pictures && has(item.image)}
 									<div class={['features__frame', so_o?.cardFrame, so_oi?.[item.id]?.cardFrame]}>
 										<SoImage
 											image={item.image}
 											eager={so_eager && i === 0}
-											sizes={schedule ? 'auto, (max-width: 700px) 100vw, 21vw' : visual === 'marks' ? 'auto, 10rem' : variant_layout === 'default' || variant_layout === 'ledger' ? '9rem' : 'auto, (min-width: 768px) 50vw, 100vw'}
+											sizes={imageSizes}
 											class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]}
 										/>
 									</div>
@@ -218,8 +222,7 @@
 										<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 									</div>
 								{/if}
-							{/snippet}
-							{#if schedule}{@render visualForRow()}{/if}
+							{/if}
 							<div class="features__name">
 								{#if has(item.kicker) && (!startsOnly || !has(item.title))}<p data-so-text={so_text?.('items.kicker', item.id)} class="features__kicker">{item.kicker}</p>{/if}
 								{#if has(item.title)}
@@ -257,7 +260,22 @@
 										{/if}
 									</div>
 								{/if}
-								{#if !schedule}{@render visualForRow()}{/if}
+								{#if !schedule}
+									{#if pictures && has(item.image)}
+										<div class={['features__frame', so_o?.cardFrame, so_oi?.[item.id]?.cardFrame]}>
+											<SoImage
+												image={item.image}
+												eager={so_eager && i === 0}
+												sizes={imageSizes}
+												class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]}
+											/>
+										</div>
+									{:else if icons && !iconShortcuts && has(item.icon)}
+										<div class="features__mark">
+											<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+										</div>
+									{/if}
+								{/if}
 							</div>
 							{#if schedule && (has(item.fact) || has(item.duration))}
 								{@const timing = sessionTime(item)}
@@ -694,7 +712,7 @@
 	:where(.features--schedule) .features__intro:where(:not(:has(+ :global(.features__all)))) { grid-column: 1 / -1; }
 	:where(.features--schedule) .features__intro { grid-row: 1; margin: 0; }
 	:where(.features--schedule) .features__intro-split { display: block; }
-	:where(.features--schedule) .features__heading { display: flex; align-items: center; gap: .38em; font-size: var(--so-text-trade-size); }
+	:where(.features--schedule) .features__heading { display: flex; align-items: center; gap: .38em; font-size: var(--so-text-trade-size, var(--so-text-h2-size)); }
 	:where(.features--schedule) .features__heading::before { width: .84em; height: .84em; }
 	:where(.features--schedule) :global(.features__all) { grid-area: 1 / 2; justify-self: end; }
 	:where(.features--schedule) .features__grid { grid-column: 1 / -1; }

@@ -221,7 +221,7 @@
 		grid-template-columns: fit-content(36%) minmax(0, 1fr);
 		gap: var(--so-space-xs) var(--so-space-lg);
 		margin: var(--so-space-lg) 0 0;
-		font-size: clamp(1rem, 1.3cqw, 1.125rem);
+		font-size: clamp(var(--so-text-button-size), 1.3cqw, calc(var(--so-text-button-size) * 1.125));
 		line-height: 1.42;
 		font-variant-numeric: tabular-nums;
 		overflow-wrap: anywhere;

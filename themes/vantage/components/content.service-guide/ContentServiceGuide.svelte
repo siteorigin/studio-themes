@@ -10,7 +10,7 @@
 		items = [], linkChoices = false, relatedSlug = '', enquiryLink = null,
 		services = [], selectedOnly = false, subject = '',
 		servicePage = null, serviceDetails = [], secondPage = null, secondDetails = '',
-		heading = '', body = [],
+		heading, body = [],
 		rateHeading = '', rate = '', unit = '', terms = [],
 		returnLabel = '', returnLink = null,
 		variant_tone = 'default',
@@ -143,7 +143,7 @@
 	.guide__inner { max-width: var(--so-container-content); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--guide-space); }
 	.guide__row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--so-space-lg); align-items: start; }
 	.guide__row:where(:not(:first-child)), .guide__nav { border-block-start: var(--so-border-default); padding-block-start: var(--guide-space); }
-	.guide__heading { margin: 0; font: var(--so-text-trade-weight) var(--so-text-trade-size)/var(--so-text-trade-line-height) var(--so-text-trade-family); letter-spacing: var(--so-text-trade-tracking); }
+	.guide__heading { margin: 0; font: var(--so-text-trade-weight, var(--so-text-h2-weight)) var(--so-text-trade-size, var(--so-text-h2-size))/var(--so-text-trade-line-height, var(--so-text-h2-line-height)) var(--so-text-trade-family, var(--so-text-h2-family)); letter-spacing: var(--so-text-trade-tracking, var(--so-text-h2-tracking)); }
 	.guide__choices, :global(.guide__text), .guide__cost { grid-column: -2 / -1; max-width: 60ch; margin: 0; text-wrap: pretty; }
 	:global(.guide__choice) { display: inline; color: inherit; overflow-wrap: anywhere; }
 	/* Keep a short choice on one line. Longer names can wrap within the column. */

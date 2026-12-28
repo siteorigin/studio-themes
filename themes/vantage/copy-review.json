@@ -42,10 +42,9 @@
     }
   },
   "content.service-guide": {
-    "source": "2a876d0aea76aae4d77da1cd8c3b5cf2f56e6b9f9e196bbbba1cd1d125bc45d3",
+    "source": "8d5e3684c3cfa9bd6482d9a085a02e93924bba758be5500c9b6548c8d5a1bd07",
     "reviewed": {
       "items.intro": "The introduction is text before a choice’s page link. It has no effect on the destination or which choices appear.",
-      "items.title": "The name labels the choice. For an enquiry it also supplies the URL-encoded form value. The chosen page or form sets the destination and the service links decide membership.",
       "returnLabel": "The label names the return link and its navigation landmark. The destination comes from the return page.",
       "secondDetails": "The explanation describes the second service chosen by page. Withdrawing the first service leaves this description on the second.",
       "serviceDetails": "The body describes the first service chosen by page, wherever that service comes in the list.",
@@ -73,13 +72,13 @@
     }
   },
   "features.grid": {
-    "source": "407b34023f95e28b8a7a5b8092794aa6d5128267edb6f0cd86908e52aefdfa51",
+    "source": "dd40550835d1d192d17165281bdb474afd4577cd13fd82dc42be7f950c2d2ea2",
     "reviewed": {
       "items.description": "The description is plain text, also used when a group has no specific summary. In a standard row it determines whether to show a body and isolates clock ranges for reading direction.",
       "items.duration": "The duration appears as text alongside the fee. Its presence selects the session layout and rules out a title-only shortcut.",
       "items.fee": "The fee is displayed as text in the terms. Its presence selects the session layout and rules out a title-only shortcut.",
       "items.fact": "The fact appears as text beside the name or as a session date. Presence affects the layout of the note and shortcuts.",
-      "items.image": "SoImage displays the picture. Passing a row to the list, layout and link helpers does not use its picture to choose the destination.",
+      "items.image": "SoImage displays the picture beside a scheduled course or inside the name column for other layouts. The image changes the frame and leaves the link destination alone.",
       "items.linkLabel": "The label names the link. In a grouped directory it supplies a short display name. A spaced direction arrow is drawn as an icon with the full entry name and note available to screen readers. In other lists it moves the link from the title to a separate action. The stored link supplies the destination.",
       "items.note": "The note describes the entry. A short directory name keeps the note available to screen readers. A service heading uses the note when it has no summary.",
       "items.title": "The title is plain text or the label of the stored link. Its length adjusts the layout. In a list of starting choices, the title takes the place of the route label when present. The route label still determines which entries appear.",

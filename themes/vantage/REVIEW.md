@@ -941,3 +941,11 @@ above the controls and cap the inline purchase panel at 32rem. At
 the default text size that leaves up to 314 px for the button beside
 quantity, or 464 px when quantity is off. Use the same limit for the
 built-in controls. The stacked option keeps the full column width.
+
+**R177. Editor and import checks.** Plan names and service choice
+titles can supply the inquiry in a link. Leave them with the site
+owner. Guest copy editors can still change prices and descriptions.
+In the services grid, keep individual styles on the stored rows,
+including each picture and frame. A language pair can appear in two
+service groups, so its repeated links use the shared styles. Use the
+host theme’s headings when Directory name or Company name is missing.

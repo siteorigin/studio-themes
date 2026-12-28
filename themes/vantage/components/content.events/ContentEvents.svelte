@@ -225,6 +225,6 @@
 		}
 		:where(.events--layout-default.events--text) .events__time { margin: 0; }
 		:where(.events--layout-default.events--text) .events__event { row-gap: var(--so-space-sm); }
-		:where(.events--layout-default.events--text) .events__title { font-size: var(--so-text-wordmark-size); }
+		:where(.events--layout-default.events--text) .events__title { font-size: var(--so-text-wordmark-size, var(--so-text-h3-size)); }
 	}
 </style>

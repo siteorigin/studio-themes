@@ -283,7 +283,8 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
 			]
 		},
 		"heading": {
@@ -432,7 +433,6 @@
 		"prompt",
 		"note",
 		"items.intro",
-		"items.title",
 		"heading",
 		"body",
 		"rateHeading",
