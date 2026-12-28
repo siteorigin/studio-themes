@@ -3,9 +3,8 @@
 	 * Product card: one product from the store (the one chosen, else the one the page's address names) as the runtime's
 	 * card: its picture, a sold-out or sale badge, its vendor, its title linked to its page, its price and an optional
 	 * Quick add. While the store is read, or when it has no such product or cannot be reached, it says so, with a button to
-	 * try again. In Vantage's dress: a square-cornered picture on mist, the name in Heading 3's face (a light Heading 2
-	 * when featured) and the price in tabular figures. Featured sets the picture and the words side by side, Reversed with
-	 * the picture at the end; Framed sets the card on a white panel.
+	 * try again. The card uses Heading 3 for the name and tabular figures for the price. Featured uses Heading 2
+	 * and places the picture beside the name. Reversed puts the picture last. Framed adds a panel behind the card.
 	 */
 	import ShopCard from '../runtime/ShopCard.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
@@ -73,7 +72,7 @@
 					sample={card.sampled}
 					{showVendor}
 					{showBadge}
-					quickAddOn={quickAdd}
+					quickAddOn={quickAdd && (card.value.availableForSale || !showBadge)}
 					quickAddLabel={quickAddLabel?.trim()}
 					cardClass={[framed && 'so-surface', so_o?.card]}
 					imageClass={so_o?.cardImage}
@@ -91,8 +90,7 @@
 <style>
 	.product-feature {
 		--product-feature-quiet: var(--so-color-muted);
-		--product-feature-rule: var(--so-color-border);
-		--product-feature-mat: var(--so-color-surface-alt);
+		--product-feature-mat: var(--so-color-product-image, var(--so-color-background));
 		container: shop / inline-size;
 		padding-block: var(--so-space-section);
 		background-color: var(--so-color-background);
@@ -101,13 +99,11 @@
 		align-content: center;
 	}
 	.product-feature:where(.product-feature--tone-muted) {
-		--product-feature-rule: color-mix(in srgb, var(--so-color-text) 16%, transparent);
 		--product-feature-mat: var(--so-color-background);
 		background-color: var(--so-color-surface-alt);
 	}
 	.product-feature:where(.product-feature--tone-inverse) {
 		--product-feature-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
-		--product-feature-rule: color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent);
 		--product-feature-mat: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -135,7 +131,7 @@
 	}
 
 	@scope (.product-feature) {
-		/* The picture: square-cornered, on mist where it does not fill its frame, in the shape chosen. */
+		/* Keep the chosen image shape and fit. */
 		:scope :global(:where(.shop-card__image)) {
 			border-radius: var(--so-radius-picture, 0);
 			background: var(--product-feature-mat);
@@ -247,7 +243,8 @@
 		}
 		:scope :global(:where(.shop-card__status)) {
 			color: var(--product-feature-quiet);
-		}		:scope :global(:where(.shop-card.so-surface)) {
+		}
+		:scope :global(:where(.shop-card.so-surface)) {
 			padding: var(--so-space-lg);
 			background: var(--so-color-surface);
 			color: var(--so-color-text);
@@ -264,8 +261,6 @@
 		}
 		:scope :global(:where(.shop-card--featured .shop-card__body)) {
 			flex-grow: 0;
-			padding-block-start: var(--so-space-md);
-			border-block-start: 2px solid currentColor;
 		}
 		@media (min-width: 768px) {
 			:scope:where(.product-feature--layout-reversed) :global(:where(.shop-card--featured .shop-card__frame)) {

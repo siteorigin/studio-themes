@@ -902,3 +902,9 @@ collections and leave products unlabelled. Both search layouts use
 the same clear button. The bike sample suggests “gravel” and “touring”
 when nothing matches. Other shops keep their own message or the
 translated default.
+
+**R165. Standalone product card.** Andrew approved white behind product
+photos on the default background. Keep the photo and name together
+without a line above the name in Featured and Reversed. When a badge
+already says “Sold out”, omit the disabled Quick add button. With
+badges off, keep the button so the shopper can still see the status.
