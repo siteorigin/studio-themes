@@ -935,3 +935,9 @@ selectable so visitors can change one option at a time. Mark affected
 buttons with a diagonal so the sizes and colors stay aligned. Keep the
 exact stock note in each radio's accessible name and in dropdowns.
 Apply this to both the built-in controls and the separate blocks.
+
+**R175. Add to cart width.** Andrew chose the revised B. Keep stock
+above the controls and cap the inline purchase panel at 32rem. At
+the default text size that leaves up to 314 px for the button beside
+quantity, or 464 px when quantity is off. Use the same limit for the
+built-in controls. The stacked option keeps the full column width.

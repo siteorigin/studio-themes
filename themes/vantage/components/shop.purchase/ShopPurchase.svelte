@@ -36,6 +36,10 @@
 		min-width: 0;
 	}
 	@scope (.product-purchase) {
+		:scope:where(.product-purchase--layout-inline) :global(:where(.shop-buy)) {
+			box-sizing: border-box;
+			max-width: 32rem;
+		}
 		:scope:where(.product-purchase--layout-stacked) :global(:where(.shop-buy__row)) {
 			flex-direction: column;
 			align-items: stretch;

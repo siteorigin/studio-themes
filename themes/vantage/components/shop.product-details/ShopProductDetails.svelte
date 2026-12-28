@@ -362,6 +362,10 @@
 			padding: var(--so-space-lg);
 			background: var(--product-details-box, var(--so-color-surface-alt));
 		}
+		:scope :global(:where(.product-details__details > .shop-buy)) {
+			box-sizing: border-box;
+			max-width: 32rem;
+		}
 		/* Leave the live stock message in place when this combination cannot be bought. */
 		:scope:where(.product-details--unavailable) :global(:where(.shop-buy__row)) {
 			display: none;
