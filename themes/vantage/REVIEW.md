@@ -922,3 +922,8 @@ through 12 in 48 px squares while longer labels can grow. Leave stacked
 buttons alone. Use one 8 px gap between a dropdown and its label, with
 16 px between groups. Apply both changes to the standalone selector
 and the controls built into Product details.
+
+**R171. Product price.** Andrew chose B for the Heading option. Use the
+Heading 3 size for the current price and Lead for the crossed-out
+regular price. Keep Body, Lead and the built-in Product details price
+unchanged. Long amounts can still wrap onto separate lines.

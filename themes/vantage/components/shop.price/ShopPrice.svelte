@@ -37,9 +37,9 @@
 		line-height: var(--so-text-lead-line-height);
 	}
 	.product-price:where(.product-price--size-large) {
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		letter-spacing: var(--so-text-h2-tracking);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
 	}
 	@scope (.product-price) {
 		/* Figures to compare: Vantage's figures face, each digit the same width. */
@@ -49,6 +49,10 @@
 		}
 		:scope :global(:where(.shop-price__was)) {
 			color: var(--product-price-quiet, var(--so-color-muted));
+		}
+		:scope:where(.product-price--size-large) :global(:where(.shop-price__was)) {
+			font-size: var(--so-text-lead-size);
+			letter-spacing: var(--so-text-lead-tracking);
 		}
 	}
 </style>
