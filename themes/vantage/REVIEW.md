@@ -971,3 +971,24 @@ carried Hall party through to the inquiry.
   reception, Outdoor stage, $650, $1,200 and $2,400 did not. Keep this
   open for Studio. Its development loader excludes section outlines
   from search. This test does not establish what a signed release indexes.
+
+**R179. Owner edits in the other four sites.** On Studio `d6683c38`
+each disposable project was saved, reopened and exported locally.
+Checked the resulting pages at 360, 768 and 1280.
+
+- Foldwell, 16 pages. Change the 25-copy price from $9 to $11 and add
+  Foil stamping. Book printing showed the new price. Home and Services
+  both led to the new trade.
+- Common Tongue, 10 pages after withdrawing Italian to English and 12
+  after restoring it and adding Swedish to English. The withdrawn pair
+  left the directory and Translation. Both pairs appeared on return.
+  When duplicating an entry, edit the page address and the body as
+  well as the title and directory name. The test copy kept the old
+  language in its address and word count instructions.
+- Morrow, 11 pages. Change Standard service from $45 to $55 and move
+  Brake pads and Wheel build to drafts. The new price reached Home,
+  Workshop and the detail page. Home linked to all four remaining jobs.
+- Saturday School, 13 pages. Move Watercolor landscapes from January 23
+  to February 13 at 2 PM. Home, Courses, the course page and Nora’s
+  profile showed the new date. No page kept the old one. The owner
+  still checks tutor and room availability before committing to a date.
