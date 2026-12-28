@@ -992,3 +992,37 @@ Checked the resulting pages at 360, 768 and 1280.
   to February 13 at 2 PM. Home, Courses, the course page and Nora’s
   profile showed the new date. No page kept the old one. The owner
   still checks tutor and room availability before committing to a date.
+
+## Gate B checks, 28 December 2026
+
+Andrew reviewed the five sites and the shop components individually.
+Final sign-off on the set is still open. The changes through
+`52cbea86` keep the selected designs. R177 covers the editor repairs.
+R178 and R179 record the disposable projects used to check owner edits.
+
+| Check | Result |
+| --- | --- |
+| Browser audit | 1,698 interactions across the 26 variation and showcase cases, 236 in the four additional base looks and 167 with the sample shop. All 2,101 passed at 360, 768 and 1280 across 1,227 page and width combinations. |
+| Routes | Foldwell 15, Common Tongue 11, Kestrel 10, Morrow 13 and Saturday School 13. All 62 matched the Studio exports. The browser showcase opened 23 routes without the shop samples and 29 with them. All three collections and three products loaded. |
+| Phone targets | 105 warnings across repeated cases. They measure short link text inside larger clickable cards and one hidden spam field. In the shipping sites and plain showcase the smallest tested link hit area was 54 px tall. R138 covers the extra collection links. |
+| Studio on `d6683c38` | Vantage loaded from development with no refusals. With and without sample pictures, each run exported 324 pages across 26 cases. No errors. The 58 warnings per run covered form connections, missing public URLs and unconfigured showcase media. Studio’s generated showcase has 14 pages. |
+| Missing pages | Tested 404 responses in the five site exports and the Studio showcase with both picture settings at all three widths. All provided a route home without horizontal overflow. |
+| Build | 41 targeted tests, typecheck, fast build and required previews passed. Draft check at `a8a7022b` produced 433 previews, 280 covers and 280 captures. No capture was cut. Copy check cleared all 277 uses. Design lint reported 54 warnings and no errors. |
+| Services grid | 28 Vantage fixtures on each of Foundation and Broadsheet, plus 48 Foundation fixtures on Vantage, at three widths. No overflow or broken images. With touch enabled at tablet and desktop widths, the four short schedule titles had clickable areas 149–163 px tall. |
+
+### Remaining Studio findings
+
+- In Studio’s generated showcase with sample pictures, Features shows
+  bicycles for Book printing and Hand binding. Contact shows a pottery
+  bowl for the print workshop. Studio’s `src/catalogue/showcase.ts`
+  cycles through the pack’s pictures across businesses. Check the
+  subject of each assignment or leave unmatched slots empty. The
+  browser showcase and the five kits have their own picture choices.
+- R178 records the development search limitation and the Insert fix
+  available after the current Studio pin. Recheck search on a signed
+  install when available. No release was published for these checks.
+
+Local evidence is in `.tmp/new-theme/vantage/audit-177/`. See
+`variations`, the four `*-base` directories and `shop-samples` for
+browser reports, `plain` and `samples` for Studio, `owner-*` for
+editing sessions, and `pictures.log` for the preview directory.
