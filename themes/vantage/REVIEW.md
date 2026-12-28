@@ -915,3 +915,10 @@ below the photo. Fit five across where the space allows, keeping each
 at least 44 px square. Keep the 64 px thumbnails and the chosen position
 on wider galleries. Apply this to Product gallery and the gallery
 built into Product details.
+
+**R169. Variant selector.** Andrew chose B. Give wrapped choices 14 px
+of padding on each side at the default text size. This keeps sizes 4
+through 12 in 48 px squares while longer labels can grow. Leave stacked
+buttons alone. Use one 8 px gap between a dropdown and its label, with
+16 px between groups. Apply both changes to the standalone selector
+and the controls built into Product details.

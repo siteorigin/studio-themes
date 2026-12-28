@@ -47,6 +47,10 @@
 			font-size: var(--so-text-small-size);
 			font-weight: var(--so-text-button-weight);
 		}
+		/* Dropdown groups already supply the gap between label and field. */
+		:scope :global(:where(label.shop-options__legend)) {
+			margin-block-end: 0;
+		}
 		:scope :global(:where(.shop-options__chosen)) {
 			color: var(--variant-selector-quiet, var(--so-color-muted));
 		}
@@ -56,6 +60,10 @@
 			justify-content: center;
 			border-color: color-mix(in srgb, currentColor 40%, transparent);
 			border-radius: var(--so-radius-md);
+		}
+		/* Keep short sizes square and let longer names and stock notes widen the button. */
+		:scope:where(.variant-selector--layout-wrap) :global(:where(.shop-options__value)) {
+			padding-inline: 0.875rem;
 		}
 		:scope :global(:where(.shop-options__value:has(input:checked))) {
 			border-color: var(--so-surface-ink, var(--so-color-brand));
