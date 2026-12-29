@@ -1063,3 +1063,7 @@ Foldwell’s starting prices for 25 paperbacks, 100 letterpress cards
 and one poster. Each example pairs a photo with its quantity and
 links to the service page. At tablet widths the two smaller cards
 share a row below the books.
+
+**R188. Alternating workshop rows.** Andrew chose B. Follow a hardback
+through sewing, lining the spine and fitting the cover. Each photograph
+shows the stage beside it. The final row links to hand binding prices.

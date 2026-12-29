@@ -1,58 +1,58 @@
 {
 	"foldwell-services": {
 		"props": {
-			"eyebrow": "What we make",
-			"heading": "Printed, sewn and finished in one workshop",
-			"lead": "Three kinds of work under one roof, so a book, its launch cards and the poster for the window can come from the same proof.",
+			"eyebrow": "Foldwell Press",
+			"heading": "How we bind a hardback",
+			"lead": "",
 			"items": [
 				{
 					"id": "r1",
-					"eyebrow": "Book printing",
-					"title": "Short runs of real books, from your PDF",
-					"text": "Sewn or perfect bound, in cloth or card, from twenty copies. We check your file and send a printed proof before the run.",
+					"eyebrow": "",
+					"title": "Sewing the pages",
+					"text": "We fold the printed sheets into sections and stack them on the sewing frame. A length of linen thread joins each section to the next.",
 					"image": {
-						"assetId": "@media:foldwell-horizon",
-						"alt": "A row of cloth-bound books on a workshop bench"
+						"assetId": "@media:foldwell-sewing",
+						"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
 					},
 					"side": "auto",
-					"linkLabel": "Book printing",
+					"linkLabel": "",
 					"link": {
-						"type": "url",
-						"target": "https://example.com/services/books"
+						"type": "none",
+						"target": ""
 					},
 					"caption": ""
 				},
 				{
 					"id": "r2",
-					"eyebrow": "Letterpress",
-					"title": "Cards and invitations you can feel",
-					"text": "Set and printed on our platen press, one color at a time, on heavy cotton board.",
+					"eyebrow": "",
+					"title": "Lining the spine",
+					"text": "We glue a strip of cloth over the stitching to reinforce the spine. The book still opens flat, so you can read right up to the fold.",
 					"image": {
-						"assetId": "@media:foldwell-letterpress",
-						"alt": "A cast-iron platen press beside a stack of printed cards"
+						"assetId": "@media:foldwell-spine",
+						"alt": "Linen thread joins the folded sections across the spine of a book"
 					},
 					"side": "auto",
-					"linkLabel": "Letterpress cards",
+					"linkLabel": "",
 					"link": {
-						"type": "url",
-						"target": "https://example.com/services/letterpress"
+						"type": "none",
+						"target": ""
 					},
 					"caption": ""
 				},
 				{
 					"id": "r3",
-					"eyebrow": "Large format",
-					"title": "Posters and banners for the window, the stand and the hall",
-					"text": "Printed while you wait for most sizes up to A0, on paper, vinyl or fabric.",
+					"eyebrow": "",
+					"title": "Fitting the cover",
+					"text": "We wrap two boards in your choice of cloth or leather. Then we paste the endpapers to the inside of each board to hold the cover in place.",
 					"image": {
-						"assetId": "@media:foldwell-large-format",
-						"alt": "A wide-format printer feeding out a large poster"
+						"assetId": "@media:foldwell-horizon",
+						"alt": "A row of cloth-bound books on a workshop bench"
 					},
 					"side": "auto",
-					"linkLabel": "Large format",
+					"linkLabel": "Hand binding prices",
 					"link": {
-						"type": "url",
-						"target": "https://example.com/services/large-format"
+						"type": "entry",
+						"target": "en_handbinding"
 					},
 					"caption": ""
 				}

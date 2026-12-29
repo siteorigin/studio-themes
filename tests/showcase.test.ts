@@ -177,7 +177,8 @@ describe('the showcase', () => {
     for (const [label, slug] of [
       ['Compare print runs', 'book-printing'],
       ['Letterpress details', 'letterpress'],
-      ['Poster sizes and paper', 'large-format']
+      ['Poster sizes and paper', 'large-format'],
+      ['Hand binding prices', 'hand-binding']
     ]) {
       expect(features).toContain(`"linkLabel":"${label}","link":{"href":"/services/${slug}/"}`);
     }
