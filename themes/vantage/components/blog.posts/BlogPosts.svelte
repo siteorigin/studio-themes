@@ -302,6 +302,12 @@
 
 	.posts__meta { order: -1; font-weight: var(--so-text-button-weight); }
 	.posts__row { --posts-card-split: 4; display: flex; gap: var(--so-space-lg); position: relative; border-block-start: 2px solid; padding-block: var(--so-space-lg); }
+	/* Separate stories in reading order. Beside the lead photo, the first date starts level with it. */
+	:where(.posts__index-side) .posts__rows { display: grid; gap: var(--so-space-lg); }
+	:where(.posts__index-side) .posts__row { border-block-start: 1px solid var(--posts-rule); padding-block-end: 0; }
+	@media (min-width: 1024px) {
+		:where(.posts__index-side .posts__item:first-child) .posts__row { border-block-start: 0; padding-block-start: 0; }
+	}
 	.posts__date:where(:empty) { display: none; }
 	.posts__thumb { width: clamp(4rem, 12vw, 11rem); }
 	:global(.posts__thumb-image) { display: block; width: 100%; aspect-ratio: 1.2; object-fit: cover; }

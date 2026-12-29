@@ -1026,3 +1026,10 @@ Local evidence is in `.tmp/new-theme/vantage/audit-177/`. See
 `variations`, the four `*-base` directories and `shop-samples` for
 browser reports, `plain` and `samples` for Studio, `owner-*` for
 editing sessions, and `pictures.log` for the preview directory.
+
+**R181. Foldwell hero and From the workshop.** Andrew chose B. Align
+the visible left edge of the large split heading with the eyebrow and
+lead, keeping the same line breaks. In the featured posts layout, the
+first date starts level with the lead photo on desktop. Use a single
+1 px hairline between the stories alongside it. When the stories stack,
+the first date also needs a hairline to separate it from the lead story.

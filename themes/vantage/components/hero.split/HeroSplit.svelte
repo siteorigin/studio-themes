@@ -160,6 +160,11 @@
 	:where(.hero--whole) :global(.hero__media) { height: auto; max-height: min(46rem, 65svh); object-fit: contain; object-position: center; }
 	:where(.hero--whole) .hero__container { gap: var(--so-grid-gutter); padding-block: min(4cqw, 4rem) min(7cqw, 7rem); }
 	:where(.hero--size-large) .hero__heading { font-size: min(9.75cqw, 9.355em); line-height: 0.9; }
+	/* At display size the first letter’s side bearing visibly indents the title. Keep its wrapping width. */
+	:where(.hero--size-large:not(.hero--long)) .hero__heading { position: relative; inset-inline-start: -0.04em; }
+	@container (min-width: 1024px) {
+		:where(.hero--size-large:not(.hero--long)) .hero__heading { inset-inline-start: -0.05em; }
+	}
 	:where(.hero--long) .hero__heading { font-size: min(4.6cqw, 4.706em); line-height: 1; }
 	:where(.hero--long.hero--size-large) .hero__heading { font-size: min(5.2cqw, 5.177em); }
 	:where(.hero--long.hero--size-compact) .hero__heading { font-size: min(3.65cqw, 3.765em); font-variation-settings: 'wdth' 87; }

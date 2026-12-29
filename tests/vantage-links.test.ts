@@ -69,6 +69,39 @@ it('keeps the active Vantage menu underline steady and underlines phone and emai
   }
 });
 
+it('aligns Foldwell’s large hero type and separates workshop stories only where they meet', { timeout: 120_000 }, async (ctx) => {
+  if (!browser) return ctx.skip();
+  const project = starterProject('vantage', 'foldwell-press');
+  project.cases = project.cases.filter((c) => c.route === '/');
+  const rendered = await renderCases(project, { shell: true });
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  try {
+    await page.setContent(rendered.html(0));
+    for (const width of [1440, 1024, 1023, 768, 360]) {
+      await page.setViewportSize({ width, height: 900 });
+      const hero = await page.locator('.hero__title').evaluate((title) => {
+        const heading = title.querySelector('.hero__heading')!;
+        const eyebrow = title.querySelector('.hero__eyebrow')!;
+        const offset = eyebrow.getBoundingClientRect().left - heading.getBoundingClientRect().left;
+        return offset / parseFloat(getComputedStyle(heading).fontSize);
+      });
+      expect(hero).toBeCloseTo(width >= 1024 ? 0.05 : 0.04, 3);
+
+      const rules = await page.locator('.posts__spread .posts__row').evaluateAll((rows) =>
+        rows.map((row) => getComputedStyle(row).borderBlockStartWidth)
+      );
+      expect(rules).toEqual(width >= 1024 ? ['0px', '1px'] : ['1px', '1px']);
+      if (width >= 1024) {
+        const lead = await page.locator('.posts__lead-story').boundingBox();
+        const first = await page.locator('.posts__index-side .posts__body').first().boundingBox();
+        expect(first!.y).toBeCloseTo(lead!.y, 0);
+      }
+    }
+  } finally {
+    await page.close();
+  }
+});
+
 it('aligns the Vantage opening days with the hours heading', { timeout: 120_000 }, async (ctx) => {
   if (!browser) return ctx.skip();
   const project = starterProject('vantage', 'foldwell-press');
