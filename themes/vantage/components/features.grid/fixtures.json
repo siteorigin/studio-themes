@@ -1,70 +1,52 @@
 {
 	"directory": {
 		"props": {
-			"heading": "What we make, and how.",
+			"heading": "Services",
 			"lead": "",
+			"visual": "none",
 			"items": [
 				{
 					"id": "a",
 					"title": "Book printing",
 					"note": "From 25 copies",
-					"description": "Paperbacks and hardbacks printed from your file, checked by a person before a sheet is run.",
-					"linkLabel": "Details",
+					"description": "We check your PDF and bind a proof so you can see how your paperback or hardback will open.",
+					"linkLabel": "",
 					"link": {
-						"type": "url",
-						"target": "https://example.com/printing"
-					},
-					"image": {
-						"assetId": "@media:foldwell-spine",
-						"alt": "Kettle stitches on a book block"
+						"type": "entry",
+						"target": "en_bookprinting"
 					}
 				},
 				{
 					"id": "b",
 					"title": "Hand binding",
-					"note": "Cloth, leather, Coptic",
-					"fact": "1 copy",
-					"description": "Single copies and small editions sewn and cased by hand: theses, journals, gifts, repairs.",
-					"linkLabel": "Details",
+					"note": "From one copy",
+					"description": "We bind theses, journals and small editions by hand. We also repair worn books.",
+					"linkLabel": "",
 					"link": {
-						"type": "url",
-						"target": "https://example.com/binding"
-					},
-					"image": {
-						"assetId": null,
-						"alt": ""
+						"type": "entry",
+						"target": "en_handbinding"
 					}
 				},
 				{
 					"id": "c",
 					"title": "Letterpress stationery",
-					"note": "Cards and invitations",
-					"fact": "A6",
+					"note": "One or two colors",
 					"description": "Business cards, wedding stationery and notecards printed on our platen press.",
-					"linkLabel": "Details",
+					"linkLabel": "",
 					"link": {
-						"type": "url",
-						"target": "https://example.com/letterpress"
-					},
-					"image": {
-						"assetId": null,
-						"alt": ""
+						"type": "entry",
+						"target": "en_letterpress"
 					}
 				},
 				{
 					"id": "d",
 					"title": "Large format",
-					"note": "Posters to A0",
-					"fact": "A0",
-					"description": "Posters, plans and exhibition prints, on paper or canvas, ready the next working day.",
-					"linkLabel": "Details",
+					"note": "Up to A0",
+					"description": "We print posters, plans and exhibition artwork on paper or canvas.",
+					"linkLabel": "",
 					"link": {
-						"type": "url",
-						"target": "https://example.com/large"
-					},
-					"image": {
-						"assetId": null,
-						"alt": ""
+						"type": "entry",
+						"target": "en_largeformat"
 					}
 				}
 			]

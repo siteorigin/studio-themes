@@ -1048,3 +1048,12 @@ in the centered hero immediately above it.
 Show the two bindings without window chrome and use a 14 px caption below
 the picture to explain why the inside margin matters. The single action
 opens Foldwell’s guide to bleed, margins and the gutter.
+
+**R185. Course introduction.** Andrew passed the layout. Saturday School
+opens the inquiry with the course and date. The browser showcase still
+points to a placeholder for this action and has no school inquiry page.
+
+**R186. Features directory.** Andrew chose B. Link each service name to
+its Foldwell page and give it one practical detail. Leave out the mixed
+thumbnail and icons, the repeated “Details” links and the duplicate A0.
+Keep the hairlines between rows.

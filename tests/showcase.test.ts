@@ -163,12 +163,17 @@ describe('the showcase', () => {
     expect(heroes).toContain(sampleAssetId('vantage', 'foldwell-proofs'));
   });
 
-  it('keeps the printer’s links on the Vantage showcase Home and service pages and its contact details off the bike shop', () => {
+  it('keeps the printer’s links on the Vantage showcase Home, Features and service pages and its contact details off the bike shop', () => {
     const state = showcaseState({ site: 'vantage', packs, fixture });
     const files = new Map(generateProject(state, { shopSamples: true }));
     const home = files.get('src/routes/+page.svelte');
     expect(home).toContain('primaryLink={{"href":"/quote/"}}');
     expect(home).toContain('"linkLabel":"Prepare your PDF","link":{"href":"/guides/"}');
+    const features = files.get('src/routes/features/+page.svelte');
+    for (const slug of ['book-printing', 'hand-binding', 'letterpress', 'large-format']) {
+      expect(features).toContain(`"link":{"href":"/services/${slug}/"}`);
+      expect(files.has(`src/routes/services/${slug}/+page.svelte`)).toBe(true);
+    }
     expect(files.get('src/routes/services/book-printing/+page.svelte')).toContain('actionLink={{"href":"/quote/"}}');
     expect(files.get('src/routes/quote/+page.svelte')).toContain('"href":"/privacy/"');
     for (const route of ['/services/', '/guides/', '/quote/', '/privacy/']) {
