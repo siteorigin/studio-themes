@@ -3,7 +3,7 @@ import type { Browser } from 'playwright';
 import { listThemes, registerPacks } from '@catalogue/index';
 import { VANTAGE_PACK } from '@themes/vantage';
 import { VANTAGE_VARIATIONS } from '@themes/vantage/variations';
-import { renderCases, starterProject } from '../scripts/capture-project';
+import { componentProject, renderCases, starterProject } from '../scripts/capture-project';
 import { packOf } from '../shared/release';
 
 const previous = listThemes();
@@ -62,6 +62,46 @@ it('keeps the active Vantage menu underline steady and underlines phone and emai
         });
         expect(hovered).toEqual([resting, 'underline', '2px', resting]);
       }
+    }
+  } finally {
+    await page.close();
+    rendered.dispose();
+  }
+});
+
+it('keeps the centered Foldwell headline on two desktop lines and the quote note readable on phones', { timeout: 120_000 }, async (ctx) => {
+  if (!browser) return ctx.skip();
+  const { pack } = packOf(VANTAGE_PACK, process.cwd());
+  const project = componentProject(process.cwd(), pack, 'vantage', 'hero.centered', { only: ['foldwell'] });
+  const rendered = await renderCases(project);
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  try {
+    await page.setContent(rendered.html(0));
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [1440, 1280, 768, 360]) {
+      await page.setViewportSize({ width, height: 900 });
+      const detail = await page.locator('.hero__note').evaluate((note) => {
+        const heading = document.querySelector('.hero__heading')!;
+        const lines = (el: Element) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
+        return {
+          titleLines: lines(heading),
+          noteLines: lines(note),
+          size: getComputedStyle(note).fontSize,
+          overflow: document.documentElement.scrollWidth > innerWidth
+        };
+      });
+      expect(detail, String(width)).toEqual({
+        titleLines: width === 360 ? 4 : 2, noteLines: width === 360 ? 2 : 1, size: '14px', overflow: false
+      });
+    }
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    for (const width of [360, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      const fits = await page.locator('.hero__heading, .hero__note').evaluateAll((items) => items.map((item) => {
+        const box = item.getBoundingClientRect();
+        return box.left >= 0 && box.right <= innerWidth && item.scrollWidth <= item.clientWidth;
+      }));
+      expect(fits, String(width)).toEqual([true, true]);
     }
   } finally {
     await page.close();

@@ -94,8 +94,8 @@
 	.hero__container:where(.hero--pictured > *) { padding-block-end: var(--so-space-2xl); }
 
 	/* The words: centred on the page, or at its start edge. */
-	.hero__content { display: flex; flex-direction: column; align-items: center; max-width: 52rem; margin-inline: auto; text-align: center; }
-	:where(.hero--layout-start) .hero__content { align-items: flex-start; margin-inline: 0; text-align: start; }
+	.hero__content { display: flex; flex-direction: column; align-items: center; text-align: center; }
+	:where(.hero--layout-start) .hero__content { align-items: flex-start; max-width: 52rem; text-align: start; }
 	.hero__eyebrow {
 		margin: 0 0 var(--so-space-sm);
 		color: var(--so-surface-ink, var(--so-color-brand));
@@ -116,6 +116,10 @@
 		letter-spacing: var(--so-text-display-tracking);
 		text-wrap: balance;
 		overflow-wrap: break-word;
+	}
+	:where(.hero--layout-default) .hero__heading {
+		max-width: min(100%, 14em);
+		font-size: max(3rem, var(--so-text-display-size) * 0.8);
 	}
 	.hero__statement { display: block; }
 	.hero__turn { display: block; font-weight: var(--so-text-turn-weight, 750); }
@@ -139,11 +143,15 @@
 		line-height: var(--so-text-small-line-height);
 		text-wrap: pretty;
 	}
+	:where(.hero--layout-default) .hero__note { font-size: calc(var(--so-text-small-size) - 0.0625rem); }
 	:where(.hero--tone-inverse, .hero--tone-brand) .hero__note { color: color-mix(in srgb, currentColor 80%, transparent); }
 
 	/* The wide picture across the window, short enough to leave the words on the first screen. */
 	.hero__figure { position: relative; margin: 0; height: clamp(15rem, 34vw, min(32rem, 54vh)); }
 	:global(.hero__media) { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--so-radius-picture, 0); }
+	@media (max-width: 480px) {
+		:where(.hero--layout-default) .hero__note { max-width: 18em; }
+	}
 	@media (max-width: 767.98px) {
 		.hero__figure { height: auto; aspect-ratio: 4 / 3; }
 	}

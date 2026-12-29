@@ -1033,3 +1033,9 @@ lead, keeping the same line breaks. In the featured posts layout, the
 first date starts level with the lead photo on desktop. Use a single
 1 px hairline between the stories alongside it. When the stories stack,
 the first date also needs a hairline to separate it from the lead story.
+
+**R182. Centered hero.** Andrew chose C with the dark eyebrow and a
+14 px note. Give the headline room for two lines on desktop while
+keeping the lead at its own reading width. Keep the 48 px heading
+minimum on phones and narrow the note so the delivery sentence
+stays together. The start-aligned layout keeps its existing sizes.
