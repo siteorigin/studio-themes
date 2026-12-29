@@ -144,6 +144,17 @@ describe('the showcase', () => {
     expect(JSON.stringify(props)).not.toContain('volunteer-form');
   });
 
+  it('shows finished books and hand binding in the two Vantage hero examples', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const page = pageAt(state, '/heroes/')!;
+    const pictures = new Map(page.rootIds.map((id) => {
+      const node = page.nodes[id] as InstanceNode;
+      return [state.components[node.definitionId].componentId, node.props.image];
+    }));
+    expect(pictures.get('hero.centered')).toMatchObject({ assetId: sampleAssetId('vantage', 'foldwell-horizon') });
+    expect(pictures.get('hero.split')).toMatchObject({ assetId: sampleAssetId('vantage', 'foldwell-sewing') });
+  });
+
   it('keeps the printer’s links on the Vantage showcase Home and service pages and its contact details off the bike shop', () => {
     const state = showcaseState({ site: 'vantage', packs, fixture });
     const files = new Map(generateProject(state, { shopSamples: true }));

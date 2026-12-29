@@ -1039,3 +1039,7 @@ the first date also needs a hairline to separate it from the lead story.
 keeping the lead at its own reading width. Keep the 48 px heading
 minimum on phones and narrow the note so the delivery sentence
 stays together. The start-aligned layout keeps its existing sizes.
+
+**R183. Split hero sample.** Andrew chose B. Show the bookbinder
+sewing folded sections in the split hero. Keep the finished books
+in the centered hero immediately above it.
