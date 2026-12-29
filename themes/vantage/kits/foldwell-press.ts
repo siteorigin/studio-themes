@@ -79,6 +79,22 @@ const SERVICES = offerCollection({
   }))
 });
 
+/** The showcase hero links directly to this guide. */
+const FILE_GUIDE = {
+  entryId: 'en_fileguide',
+  title: 'How to prepare a file for printing: bleed, margins and the gutter',
+  slug: 'preparing-a-file',
+  publishedAt: '2026-12-02',
+  draft: false,
+  featuredImage: sampleRef('foldwell-proofs'),
+  excerpt: 'Check that pictures reach the edge of the page and words stay clear of the fold.',
+  body: [
+    'If a picture runs to the edge of the page, extend it 3 mm past the trim line. This extra strip is the bleed. It keeps a white edge from showing if the cut shifts slightly.',
+    'Keep text at least 12 mm from the trimmed edge. Leave more room at the inside margin, called the gutter. A sewn book opens flat, but the pages of a glued book curve into the spine and can hide the ends of lines.',
+    'Open your PDF in a two-page view. Check that the page numbers are clear of the trim and that no words disappear into the fold.'
+  ].join('\n\n')
+};
+
 export const FOLDWELL_KIT: SiteKit = siteKit(
   {
     id: 'foldwell-press',
@@ -254,19 +270,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
         entryLayout: 'article',
         inMenu: false,
         entries: [
-          {
-            title: 'How to prepare a file for printing: bleed, margins and the gutter',
-            slug: 'preparing-a-file',
-            publishedAt: '2026-12-02',
-            draft: false,
-            featuredImage: sampleRef('foldwell-proofs'),
-            excerpt: 'Check that pictures reach the edge of the page and words stay clear of the fold.',
-            body: [
-              'If a picture runs to the edge of the page, extend it 3 mm past the trim line. This extra strip is the bleed. It keeps a white edge from showing if the cut shifts slightly.',
-              'Keep text at least 12 mm from the trimmed edge. Leave more room at the inside margin, called the gutter. A sewn book opens flat, but the pages of a glued book curve into the spine and can hide the ends of lines.',
-              'Open your PDF in a two-page view. Check that the page numbers are clear of the trim and that no words disappear into the fold.'
-            ].join('\n\n')
-          },
+          FILE_GUIDE,
           {
             title: 'Choosing a paper for a photo book',
             slug: 'paper-for-photo-books',

@@ -155,6 +155,14 @@ describe('the showcase', () => {
     expect(pictures.get('hero.split')).toMatchObject({ assetId: sampleAssetId('vantage', 'foldwell-sewing') });
   });
 
+  it('links the Vantage proof comparison to Foldwell’s file preparation guide', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const files = new Map(generateProject(state));
+    const heroes = files.get('src/routes/heroes/+page.svelte');
+    expect(heroes).toContain('primaryLink={{"href":"/guides/preparing-a-file/"}}');
+    expect(heroes).toContain(sampleAssetId('vantage', 'foldwell-proofs'));
+  });
+
   it('keeps the printer’s links on the Vantage showcase Home and service pages and its contact details off the bike shop', () => {
     const state = showcaseState({ site: 'vantage', packs, fixture });
     const files = new Map(generateProject(state, { shopSamples: true }));

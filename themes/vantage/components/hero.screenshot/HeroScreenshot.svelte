@@ -204,7 +204,7 @@
 	.hero__caption {
 		max-width: 48em;
 		color: var(--so-color-muted);
-		font-size: var(--so-text-small-size);
+		font-size: calc(var(--so-text-small-size) - 0.0625rem);
 		line-height: var(--so-text-small-line-height);
 		text-wrap: pretty;
 	}

@@ -1043,3 +1043,8 @@ stays together. The start-aligned layout keeps its existing sizes.
 **R183. Split hero sample.** Andrew chose B. Show the bookbinder
 sewing folded sections in the split hero. Keep the finished books
 in the centered hero immediately above it.
+
+**R184. File preparation hero.** Andrew chose B in the caption comparison.
+Show the two bindings without window chrome and use a 14 px caption below
+the picture to explain why the inside margin matters. The single action
+opens Foldwell’s guide to bleed, margins and the gutter.

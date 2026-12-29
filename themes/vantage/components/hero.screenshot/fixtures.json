@@ -1,26 +1,25 @@
 {
 	"foldwell-guide": {
 		"props": {
-			"eyebrow": "File preparation",
-			"heading": "Set up your file",
-			"turn": "once, properly.",
-			"lead": "Our guide shows bleed, margins and spine width for every size we bind, with a template to download.",
+			"eyebrow": "Book printing",
+			"heading": "Prepare a PDF",
+			"turn": "for printing.",
+			"lead": "Check that pictures reach the edge of the page and words stay clear of the fold.",
 			"primaryLabel": "Read the guide",
 			"primaryLink": {
-				"type": "url",
-				"target": "https://example.com/guides"
-			},
-			"secondaryLabel": "Get a quote",
-			"secondaryLink": {
-				"type": "url",
-				"target": "https://example.com/contact#quote"
+				"type": "entry",
+				"target": "en_fileguide"
 			},
 			"image": {
-				"assetId": "@media:foldwell-letterpress",
-				"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
+				"assetId": "@media:foldwell-proofs",
+				"alt": "An open sewn book lies flat behind a glued book whose pages curve into the spine."
 			},
-			"frameTitle": "Foldwell Press · Workshop",
-			"caption": "The platen press we use for cards and invitations."
+			"frameTitle": "",
+			"caption": "The glued book in front needs more space at the fold.",
+			"captionPosition": "below"
+		},
+		"variants": {
+			"frame": "plain"
 		}
 	},
 	"long-copy": {
