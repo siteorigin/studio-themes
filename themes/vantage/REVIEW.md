@@ -1067,3 +1067,8 @@ share a row below the books.
 **R188. Alternating workshop rows.** Andrew chose B. Follow a hardback
 through sewing, lining the spine and fitting the cover. Each photograph
 shows the stage beside it. The final row links to hand binding prices.
+
+**R189. Paper guide tabs.** Andrew passed B. Books, Cards and Posters
+each explain a paper choice and link to that service’s prices. Start
+the first underline at the edge of the rule. Adjacent tabs touch and
+use the same thick underline for hover and selection, with no fill.

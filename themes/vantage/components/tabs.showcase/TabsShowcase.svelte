@@ -194,9 +194,8 @@
 		flex-wrap: wrap;
 		align-items: stretch;
 		align-content: flex-end;
-		gap: var(--so-space-2xs);
+		row-gap: var(--so-space-2xs);
 		padding-block-start: var(--so-space-xs);
-		padding-inline: var(--so-space-xs);
 	}
 	:where(.tabs__list) :global(.tabs__tab) {
 		display: flex;
@@ -212,10 +211,9 @@
 		line-height: 1.25;
 		text-align: start;
 		white-space: normal;
-		transition: background-color 140ms ease;
 	}
 	@media (hover: hover) {
-		:where(.tabs__list) :global(.tabs__tab:where(:hover:not([aria-selected='true']))) { background: color-mix(in srgb, currentColor 9%, transparent); }
+		:where(.tabs__list) :global(.tabs__tab:where(:hover)) { box-shadow: inset 0 -4px currentColor; }
 	}
 	:where(.tabs__list) :global(.tabs__tab:where([aria-selected='true'])) {
 		box-shadow: inset 0 -4px currentColor;

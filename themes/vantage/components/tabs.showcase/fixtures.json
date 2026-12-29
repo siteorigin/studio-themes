@@ -1,55 +1,56 @@
 {
 	"foldwell-work": {
 		"props": {
-			"eyebrow": "What we make",
-			"heading": "One press, three kinds of work",
-			"lead": "Bring a file, a box of letters or a wall to fill. We print, sew and finish everything in the same room.",
+			"eyebrow": "Foldwell Press",
+			"heading": "Choosing paper",
+			"lead": "",
+			"tabIcons": false,
 			"tabs": [
 				{
 					"id": "tab-1",
 					"label": "Books",
 					"icon": "book-open",
-					"heading": "Sewn and cased books from your PDF",
+					"heading": "Silk or uncoated paper",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Short runs from ten copies, sewn on tapes and cased in cloth or card. We check every file before it goes to press and send a proof copy first."
+									"text": "Ask us to print the same photo on both papers. Silk shows fine detail in the shadows. Uncoated paper softens the contrast."
 								}
 							]
 						}
 					],
-					"actionLabel": "Get a book quote",
+					"actionLabel": "Book printing prices",
 					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/contact#quote"
+						"type": "entry",
+						"target": "en_bookprinting"
 					},
 					"image": {
-						"assetId": "@media:foldwell-sewing",
-						"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
+						"assetId": "@media:foldwell-proofs",
+						"alt": "An open sewn book lies flat behind a glued book whose pages curve into the spine."
 					},
 					"caption": ""
 				},
 				{
 					"id": "tab-2",
-					"label": "Letterpress",
+					"label": "Cards",
 					"icon": "printer",
-					"heading": "Cards and invitations, pressed by hand",
+					"heading": "Cotton card",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Wedding stationery, business cards and small editions on our platen press, in one or two colors on heavy cotton board."
+									"text": "Choose thick cotton card if you want to feel the impression of the type on your invitation. We print in one or two colors."
 								}
 							]
 						}
 					],
-					"actionLabel": "See card papers",
+					"actionLabel": "Letterpress prices",
 					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/shop"
+						"type": "entry",
+						"target": "en_letterpress"
 					},
 					"image": {
 						"assetId": "@media:foldwell-letterpress",
@@ -59,23 +60,23 @@
 				},
 				{
 					"id": "tab-3",
-					"label": "Large format",
+					"label": "Posters",
 					"icon": "image",
-					"heading": "Posters and banners up to 1.1 m wide",
+					"heading": "Matte or satin paper",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Exhibition posters, plans and banners on matte or satin stock, printed the same day when the file arrives before ten."
+									"text": "Matte paper cuts glare under bright lights. Satin has a slight sheen that brings out the colors in photographs."
 								}
 							]
 						}
 					],
-					"actionLabel": "",
+					"actionLabel": "Poster printing prices",
 					"actionLink": {
-						"type": "none",
-						"target": ""
+						"type": "entry",
+						"target": "en_largeformat"
 					},
 					"image": {
 						"assetId": "@media:foldwell-large-format",

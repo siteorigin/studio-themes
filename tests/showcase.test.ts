@@ -182,6 +182,13 @@ describe('the showcase', () => {
     ]) {
       expect(features).toContain(`"linkLabel":"${label}","link":{"href":"/services/${slug}/"}`);
     }
+    for (const [label, slug] of [
+      ['Book printing prices', 'book-printing'],
+      ['Letterpress prices', 'letterpress'],
+      ['Poster printing prices', 'large-format']
+    ]) {
+      expect(features).toContain(`"actionLabel":"${label}","actionLink":{"href":"/services/${slug}/"}`);
+    }
     expect(files.get('src/routes/services/book-printing/+page.svelte')).toContain('actionLink={{"href":"/quote/"}}');
     expect(files.get('src/routes/quote/+page.svelte')).toContain('"href":"/privacy/"');
     for (const route of ['/services/', '/guides/', '/quote/', '/privacy/']) {
