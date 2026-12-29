@@ -2,90 +2,48 @@
 	"foldwell-press": {
 		"props": {
 			"eyebrow": "Foldwell Press",
-			"heading": "Everything printed and bound in one room",
-			"lead": "Books, cards, posters and repairs: bring the job and we will tell you plainly what it takes.",
+			"heading": "Printing prices",
+			"lead": "",
 			"featured": {
-				"title": "Short-run books from your PDF",
-				"description": "Sewn on tapes and cased in cloth or card, from ten copies. We check your file and send a proof copy before the run.",
+				"title": "Short-run books",
+				"description": "25 A5 paperbacks from $9 each for 120 pages on cream paper. We bind a proof for you to check before printing.",
 				"image": {
-					"assetId": "@media:foldwell-sewing",
-					"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
+					"assetId": "@media:foldwell-proofs",
+					"alt": "An open sewn book lies flat behind a glued book whose pages curve into the spine."
 				},
-				"linkLabel": "Get a quote",
+				"linkLabel": "Compare print runs",
 				"link": {
-					"type": "url",
-					"target": "https://example.com/contact#quote"
+					"type": "entry",
+					"target": "en_bookprinting"
 				}
 			},
 			"items": [
 				{
 					"id": "item-1",
 					"title": "Letterpress cards",
-					"description": "Wedding stationery and business cards pressed by hand on heavy cotton board.",
+					"description": "100 A6 cards from $140. The price includes the printing plate.",
 					"image": {
 						"assetId": "@media:foldwell-letterpress",
 						"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
 					},
-					"linkLabel": "See papers",
+					"linkLabel": "Letterpress details",
 					"link": {
-						"type": "url",
-						"target": "https://example.com/shop"
+						"type": "entry",
+						"target": "en_letterpress"
 					}
 				},
 				{
 					"id": "item-2",
-					"title": "Large format",
-					"description": "Posters, plans and banners up to 1.1 m wide, the same day for files in before ten.",
+					"title": "Posters",
+					"description": "One A1 poster from $18. Send your file by noon for pickup the next business day.",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:foldwell-large-format",
+						"alt": "A wide-format printer feeding out a large blue and gray poster print"
 					},
-					"linkLabel": "",
+					"linkLabel": "Poster sizes and paper",
 					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-3",
-					"title": "Book repairs",
-					"description": "Loose pages, broken spines and family bibles mended and rebound.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"title": "File preparation guide",
-					"description": "Margins, bleed and paper weights explained before you send anything.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "Read the guide",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/guides"
-					}
-				},
-				{
-					"id": "item-5",
-					"title": "Workshops",
-					"description": "Saturday mornings at the bench: sew a notebook and take it home.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
+						"type": "entry",
+						"target": "en_largeformat"
 					}
 				}
 			]

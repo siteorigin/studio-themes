@@ -171,8 +171,15 @@ describe('the showcase', () => {
     expect(home).toContain('"linkLabel":"Prepare your PDF","link":{"href":"/guides/"}');
     const features = files.get('src/routes/features/+page.svelte');
     for (const slug of ['book-printing', 'hand-binding', 'letterpress', 'large-format']) {
-      expect(features).toContain(`"link":{"href":"/services/${slug}/"}`);
+      expect(features).toContain(`"linkLabel":"","link":{"href":"/services/${slug}/"}`);
       expect(files.has(`src/routes/services/${slug}/+page.svelte`)).toBe(true);
+    }
+    for (const [label, slug] of [
+      ['Compare print runs', 'book-printing'],
+      ['Letterpress details', 'letterpress'],
+      ['Poster sizes and paper', 'large-format']
+    ]) {
+      expect(features).toContain(`"linkLabel":"${label}","link":{"href":"/services/${slug}/"}`);
     }
     expect(files.get('src/routes/services/book-printing/+page.svelte')).toContain('actionLink={{"href":"/quote/"}}');
     expect(files.get('src/routes/quote/+page.svelte')).toContain('"href":"/privacy/"');

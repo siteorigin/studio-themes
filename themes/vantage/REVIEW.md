@@ -1057,3 +1057,9 @@ points to a placeholder for this action and has no school inquiry page.
 its Foldwell page and give it one practical detail. Leave out the mixed
 thumbnail and icons, the repeated “Details” links and the duplicate A0.
 Keep the hairlines between rows.
+
+**R187. Printing prices.** Andrew chose B for the bento grid. Show
+Foldwell’s starting prices for 25 paperbacks, 100 letterpress cards
+and one poster. Each example pairs a photo with its quantity and
+links to the service page. At tablet widths the two smaller cards
+share a row below the books.
