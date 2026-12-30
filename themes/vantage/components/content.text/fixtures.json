@@ -3,15 +3,8 @@
 		"props": {
 			"eyebrow": "",
 			"heading": "Sewn hardbacks",
+			"opening": "We fold the printed sheets into sections. On the sewing frame, we stitch each section to the next with linen thread.",
 			"body": [
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "We fold the printed sheets into sections. On the sewing frame, we stitch each section to the next with linen thread."
-						}
-					]
-				},
 				{
 					"type": "p",
 					"spans": [
@@ -54,6 +47,9 @@
 				"type": "entry",
 				"target": "en_fileguide"
 			}
+		},
+		"variants": {
+			"tone": "muted"
 		}
 	},
 	"long-copy": {

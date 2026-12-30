@@ -1,28 +1,19 @@
 {
 	"kestrel-rates": {
 		"props": {
-			"eyebrow": "Hire rates",
-			"heading": "What each piece costs to hire",
-			"lead": "Delivered, set up and collected within 30 miles. A weekend runs from Friday afternoon to Monday morning.",
-			"caption": "Hire rates, including VAT",
+			"eyebrow": "Kestrel Event Hire",
+			"heading": "Daily rates",
+			"lead": "Every package includes a crew. We deliver up to 60 miles from Harrowfield. Delivery costs extra beyond 30 miles.",
+			"caption": "",
 			"table": {
 				"columns": [
 					{
 						"id": "col_item",
-						"label": "Equipment"
-					},
-					{
-						"id": "col_room",
-						"label": "Suits"
+						"label": "Package"
 					},
 					{
 						"id": "col_day",
-						"label": "Per day",
-						"align": "end"
-					},
-					{
-						"id": "col_weekend",
-						"label": "Weekend",
+						"label": "Starting price",
 						"align": "end"
 					}
 				],
@@ -32,22 +23,13 @@
 						"cells": {
 							"col_item": [
 								{
-									"text": "PA for 60 people"
-								}
-							],
-							"col_room": [
-								{
-									"text": "Function rooms, talks"
+									"text": "Hall party",
+									"strong": true
 								}
 							],
 							"col_day": [
 								{
-									"text": "£85"
-								}
-							],
-							"col_weekend": [
-								{
-									"text": "£140"
+									"text": "$650"
 								}
 							]
 						}
@@ -57,22 +39,13 @@
 						"cells": {
 							"col_item": [
 								{
-									"text": "PA for 200 people"
-								}
-							],
-							"col_room": [
-								{
-									"text": "Village halls, receptions"
+									"text": "Wedding reception",
+									"strong": true
 								}
 							],
 							"col_day": [
 								{
-									"text": "£160"
-								}
-							],
-							"col_weekend": [
-								{
-									"text": "£260"
+									"text": "$1,200"
 								}
 							]
 						}
@@ -82,104 +55,25 @@
 						"cells": {
 							"col_item": [
 								{
-									"text": "Band PA and monitors"
-								}
-							],
-							"col_room": [
-								{
-									"text": "Live music up to 400"
+									"text": "Outdoor stage",
+									"strong": true
 								}
 							],
 							"col_day": [
 								{
-									"text": "£340"
-								}
-							],
-							"col_weekend": [
-								{
-									"text": "£560"
-								}
-							]
-						}
-					},
-					{
-						"id": "row_4",
-						"cells": {
-							"col_item": [
-								{
-									"text": "Uplighters, set of 8"
-								}
-							],
-							"col_room": [
-								{
-									"text": "Any room"
-								}
-							],
-							"col_day": [
-								{
-									"text": "£48"
-								}
-							],
-							"col_weekend": [
-								{
-									"text": "£80"
-								}
-							]
-						}
-					},
-					{
-						"id": "row_5",
-						"cells": {
-							"col_item": [
-								{
-									"text": "Stage deck, 2 × 1 m"
-								}
-							],
-							"col_room": [
-								{
-									"text": "Indoors or covered"
-								}
-							],
-							"col_day": [
-								{
-									"text": "£18"
-								}
-							],
-							"col_weekend": [
-								{
-									"text": "£30"
-								}
-							]
-						}
-					},
-					{
-						"id": "row_6",
-						"cells": {
-							"col_item": [
-								{
-									"text": "Engineer"
-								}
-							],
-							"col_room": [
-								{
-									"text": "Evening, up to 6 hours"
-								}
-							],
-							"col_day": [
-								{
-									"text": "£120"
-								}
-							],
-							"col_weekend": [
-								{
-									"text": "—"
+									"text": "$2,400"
 								}
 							]
 						}
 					}
 				]
 			},
-			"rowHeaders": true
+			"rowHeaders": false,
+			"density": "default"
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "inverse"
 		}
 	},
 	"long-copy": {

@@ -1106,3 +1106,11 @@ give readers three checks for their proof and link to the file guide.
 **R195. Foldwell service links.** Andrew passed the fifth Content section.
 Show the four services with the picture above each title. Link each one
 to its service entry. The proof checklist already links to the file guide.
+
+**R196. Content sections together.** Andrew passed F Light. Pair the
+full-height sewing photo with a light tinted panel. Give the class
+schedule a white background and keep its smaller heading so the
+course names stand out. On the next tinted row, put the introduction
+under Sewn hardbacks. Keep the other four headings at full H2. Use
+the dark split table for Kestrel’s daily rates. Show each package and
+its starting price together, including on phones.

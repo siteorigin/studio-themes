@@ -176,6 +176,22 @@ describe('the showcase', () => {
     expect(content).not.toContain('https://example.com/courses');
   });
 
+  it('pairs each Kestrel package with its starting price in the Vantage showcase', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const page = pageAt(state, '/content/')!;
+    const rates = page.rootIds.map((id) => page.nodes[id] as InstanceNode)
+      .find((node) => state.components[node.definitionId].componentId === 'data.table');
+    expect(rates?.props.density).toBe('default');
+    expect(rates?.props.table).toMatchObject({
+      columns: [{ id: 'col_item', label: 'Package' }, { id: 'col_day', label: 'Starting price', align: 'end' }],
+      rows: [
+        { cells: { col_item: [{ text: 'Hall party' }], col_day: [{ text: '$650' }] } },
+        { cells: { col_item: [{ text: 'Wedding reception' }], col_day: [{ text: '$1,200' }] } },
+        { cells: { col_item: [{ text: 'Outdoor stage' }], col_day: [{ text: '$2,400' }] } }
+      ]
+    });
+  });
+
   it('keeps the printer’s links on the Vantage showcase Home, Content, Features and service pages and its contact details off the bike shop', () => {
     const state = showcaseState({ site: 'vantage', packs, fixture });
     const files = new Map(generateProject(state, { shopSamples: true }));

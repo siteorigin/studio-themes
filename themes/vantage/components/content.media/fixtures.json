@@ -40,7 +40,11 @@
 			"link": {
 				"type": "none",
 				"target": ""
-			}
+			},
+			"pictureFrame": "bleed"
+		},
+		"variants": {
+			"tone": "muted"
 		}
 	},
 	"long-copy": {
