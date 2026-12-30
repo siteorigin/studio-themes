@@ -192,6 +192,7 @@ describe('the showcase', () => {
     expect(features).toContain('actionLink={{"href":"/quote/"}}');
     expect(features).toContain('subject={"Book printing"}');
     for (const slug of ['book-printing', 'hand-binding', 'letterpress', 'large-format']) {
+      expect(content).toContain(`"pageLink":{"href":"/services/${slug}/"}`);
       expect(features).toContain(`"linkLabel":"","link":{"href":"/services/${slug}/"}`);
       expect(files.has(`src/routes/services/${slug}/+page.svelte`)).toBe(true);
     }

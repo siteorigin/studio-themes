@@ -1102,3 +1102,7 @@ sections together. Keep the full H2 for a section that stands on its own,
 even when the title wraps. A schedule can use a smaller heading to give
 the course names more prominence. Describe how Foldwell sews hardbacks,
 give readers three checks for their proof and link to the file guide.
+
+**R195. Foldwell service links.** Andrew passed the fifth Content section.
+Show the four services with the picture above each title. Link each one
+to its service entry. The proof checklist already links to the file guide.
