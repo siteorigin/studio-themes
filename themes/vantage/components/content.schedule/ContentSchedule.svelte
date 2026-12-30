@@ -119,16 +119,17 @@
 		padding-inline: var(--so-container-gutter);
 	}
 
-	/* The opening: the heading at the start, a sentence beside it at the end of the row. */
-	.schedule__intro { display: grid; gap: var(--so-space-md) var(--so-grid-gutter); align-items: end; margin-block-end: var(--so-space-2xl); }
+	/* Keep the introduction together. A heading on its own keeps the compact ride timetable size. */
+	.schedule__intro { display: grid; gap: var(--so-space-sm) var(--so-grid-gutter); margin-block-end: var(--so-space-xl); }
+	.schedule__intro:where(:has(.schedule__intro-title:only-child)) { margin-block-end: var(--so-space-2xl); }
 	.schedule__eyebrow { margin: 0 0 var(--so-space-xs); color: var(--so-surface-ink, var(--so-color-brand)); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
 	.schedule__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-trade-size, var(--so-text-h2-size)); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
-	.schedule__lead { margin: 0; max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
+	:where(.schedule__intro-title:not(:only-child)) .schedule__heading { font-size: max(2.375rem, calc(var(--so-text-h2-size) * 0.8)); }
+	.schedule__lead { margin: 0; max-width: 65ch; font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); text-wrap: pretty; }
 	@media (min-width: 768px) {
 		.schedule__intro { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-		.schedule__intro-title { grid-column: span 7; }
-		.schedule__lead { grid-column: span 5; }
-		:where(.schedule__intro) > .schedule__lead:where(:only-child) { grid-column: 1 / -1; }
+		.schedule__intro-title, .schedule__lead { grid-column: 1 / -1; }
+		.schedule__intro-title:only-child { grid-column: span 7; }
 	}
 
 	/* A single departure has its day and time together. A full programme shares a heading. */

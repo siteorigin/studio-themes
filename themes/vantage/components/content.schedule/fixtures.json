@@ -1,55 +1,47 @@
 {
 	"saturday-timetable": {
 		"props": {
-			"eyebrow": "Spring term",
-			"heading": "This month’s Saturdays",
-			"lead": "Sessions start on time; arrive ten minutes early on your first morning to find your table.",
+			"eyebrow": "Winter 2027",
+			"heading": "Saturday classes",
+			"lead": "Classes meet at St Anne’s Hall in Orchard. Fees include all materials.",
 			"items": [
 				{
 					"id": "item-1",
-					"day": "Saturday 14 March",
-					"time": "9:30–12:30",
+					"day": "",
+					"time": "Jan 16",
 					"title": "Wheel-throwing for beginners",
-					"details": "Centering, opening and pulling your first cylinders.",
-					"place": "Studio 1, ground floor"
+					"details": "10 AM to 1 PM with Eve Ford",
+					"place": "$85"
 				},
 				{
 					"id": "item-2",
-					"day": "Saturday 14 March",
-					"time": "10:00–13:00",
+					"day": "",
+					"time": "Jan 23",
 					"title": "Watercolor landscapes",
-					"details": "Washes, skies and a small finished painting to take home.",
-					"place": "Painting room"
+					"details": "2 PM to 4 PM with Nora Bell",
+					"place": "$45"
 				},
 				{
 					"id": "item-3",
-					"day": "Saturday 14 March",
-					"time": "14:00–16:30",
-					"title": "Linocut printing",
-					"details": "Cut and print a two-color card on the press.",
-					"place": "Print room, first floor"
+					"day": "",
+					"time": "Jan 30",
+					"title": "Pinch pots with lids",
+					"details": "10 AM to 1 PM with Eve Ford",
+					"place": "$70"
 				},
 				{
 					"id": "item-4",
-					"day": "Saturday 21 March",
-					"time": "9:30–12:30",
-					"title": "Wheel-throwing for beginners",
-					"details": "Trimming last week’s pots and adding handles.",
-					"place": "Studio 1, ground floor"
-				},
-				{
-					"id": "item-5",
-					"day": "Saturday 21 March",
-					"time": "13:30–16:00",
-					"title": "Raised-bed gardening",
-					"details": "Sowing, spacing and watering for a small plot.",
-					"place": "School garden"
+					"day": "",
+					"time": "Feb 6",
+					"title": "Salads on a windowsill",
+					"details": "10 AM to noon with Ben Carter",
+					"place": "$35"
 				}
 			],
-			"actionLabel": "Find a course",
+			"actionLabel": "Ask about availability",
 			"actionLink": {
-				"type": "url",
-				"target": "https://example.com/courses"
+				"type": "email",
+				"target": "hello@saturdayschool.example"
 			}
 		}
 	},

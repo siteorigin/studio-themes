@@ -1089,3 +1089,10 @@ four steps on tablets so the last step never sits in a row by itself.
 a short description of how Foldwell binds hardbacks. Name three jobs
 the workshop takes on and link directly to the hand binding service
 for options and the starting price.
+
+**R193. Saturday classes.** Andrew chose C. Stack the venue and materials
+note under the heading at body size. With that note, the heading uses
+80% of H2 with a 38 px minimum at the default font size. Keep Morrow’s
+compact heading when there’s no supporting text. Show the four winter
+classes with dates, times, tutors and fees. The showcase has no school
+inquiry page, so the button opens an email to Saturday School.

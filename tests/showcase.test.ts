@@ -169,6 +169,13 @@ describe('the showcase', () => {
     expect(features).toContain('"linkLabel":"Email the crew","link":{"href":"mailto:bookings@kestrelhire.example"}');
   });
 
+  it('directs Saturday class inquiries to the school from the Vantage showcase schedule', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const content = new Map(generateProject(state, { shopSamples: true })).get('src/routes/content/+page.svelte');
+    expect(content).toContain('actionLink={{"href":"mailto:hello@saturdayschool.example"}}');
+    expect(content).not.toContain('https://example.com/courses');
+  });
+
   it('keeps the printer’s links on the Vantage showcase Home, Content, Features and service pages and its contact details off the bike shop', () => {
     const state = showcaseState({ site: 'vantage', packs, fixture });
     const files = new Map(generateProject(state, { shopSamples: true }));
