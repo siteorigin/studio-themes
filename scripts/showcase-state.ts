@@ -160,10 +160,14 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
     const footer = Object.values(made.site.shell.footer?.nodes ?? {}).find((n) => n.kind === 'instance');
     if (footer?.kind === 'instance') kitFooter = footer.props;
   }
+  // Resolve @page links in examples before the kit pages join the showcase below.
+  const kitPageIds = new Map(kitPages
+    .filter((p) => !p.draft && !PAGES.some((page) => page.route === p.route))
+    .map((p) => [p.route.slice(1, -1), p.id]));
   const place = (componentId: string, packId = site, given?: Fixture) => {
     const def = state.components[installComponent(state, componentId, packId)];
     const { props, variants } = given ?? fixture(packId, componentId);
-    return makeInstance(def, resolveRefs(state, packOf(packId), props, {}) as Record<string, unknown>, variants);
+    return makeInstance(def, resolveRefs(state, packOf(packId), props, { pages: kitPageIds }) as Record<string, unknown>, variants);
   };
   const home = state.pages[state.site.homePageId];
   const byPage = new Map<string, GraphNode[]>(PAGES.map((p) => [p.route, []]));

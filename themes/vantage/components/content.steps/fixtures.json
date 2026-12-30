@@ -1,50 +1,51 @@
 {
 	"foldwell-book": {
 		"props": {
-			"eyebrow": "Book printing",
-			"heading": "From your file to a finished book",
+			"eyebrow": "Foldwell Press",
+			"heading": "Ordering books",
 			"markerStyle": "number",
-			"lead": "Most short runs of up to 200 copies are ready to collect in ten working days.",
+			"lead": "",
 			"steps": [
 				{
 					"id": "s1",
-					"icon": "file-text",
-					"title": "Send us your file",
-					"timing": "Day 1",
-					"description": "A print-ready PDF, or the pages and cover as they are. We check the size, bleed and pictures and tell you what needs fixing.",
-					"linkLabel": "Preparing your file",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/guides"
-					}
+					"icon": "message-circle",
+					"title": "Request a quote",
+					"timing": "",
+					"description": "Tell us the page count, finished size and number of copies. Include your deadline and the binding you’d like."
 				},
 				{
 					"id": "s2",
-					"icon": "eye",
-					"title": "Approve a printed proof",
-					"timing": "Days 2–3",
-					"description": "One copy printed and bound on the paper you chose, posted or ready to see at the bench."
+					"icon": "file-text",
+					"title": "Send your PDF",
+					"timing": "",
+					"description": "Once you accept the quote, send us your PDF. We’ll check the page size, margins and bleed.",
+					"linkLabel": "Prepare your PDF",
+					"link": {
+						"type": "entry",
+						"target": "en_fileguide"
+					}
 				},
 				{
 					"id": "s3",
-					"icon": "book",
-					"title": "Printing and binding",
-					"timing": "Days 4–9",
-					"description": "Sections printed, folded and sewn, then cased in cloth or bound in card."
+					"icon": "eye",
+					"title": "Check the proof",
+					"timing": "",
+					"description": "We’ll bind one copy. Check the page order and make sure you can read each line right up to the fold."
 				},
 				{
 					"id": "s4",
 					"icon": "package",
-					"title": "Collect or delivery",
-					"timing": "Day 10",
-					"description": "Collect from the press on Mill Lane, or we post the run in boxes of twenty."
+					"title": "Pickup or delivery",
+					"timing": "",
+					"description": "Once you approve the proof, we’ll print and bind your books. Pick them up at the workshop or ask us to ship them."
 				}
 			],
 			"actionLabel": "Get a quote",
 			"actionLink": {
-				"type": "url",
-				"target": "https://example.com/contact#quote"
-			}
+				"type": "page",
+				"target": "@page:quote"
+			},
+			"subject": "Book printing"
 		}
 	},
 	"long-copy": {

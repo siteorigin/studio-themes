@@ -1078,3 +1078,9 @@ for the heading and keep the step titles at H3. Align the steps and
 picture at the top so opening a shorter step leaves the first row in
 place. Kestrel’s example uses wide photos, links to the crew by email
 and allows pickup that night or the next morning.
+
+**R191. Ordering books.** Andrew chose B. Ask for a quote before
+sending the PDF. Link to the file guide at that step and carry
+“Book printing” to the quote form. Keep turnaround on the service
+page, where it starts at proof approval. In the default layout, pair
+four steps on tablets so the last step never sits in a row by itself.

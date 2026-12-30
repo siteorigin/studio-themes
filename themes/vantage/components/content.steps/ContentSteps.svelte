@@ -11,6 +11,7 @@
 		steps,
 		actionLabel = '',
 		actionLink = null,
+		subject = '',
 		markerStyle = 'number',
 		actionStyle = 'primary',
 		so_editing = false,
@@ -28,6 +29,14 @@
 	/** Each step's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+
+	const destination = $derived.by(() => {
+		if (!has(subject) || !actionLink?.href?.startsWith('/') || actionLink.href.startsWith('//')) return actionLink;
+		const [path, hash] = actionLink.href.split('#');
+		const query = (path.includes('?') ? '&' : '?') + 'enquiry=' + encodeURIComponent(subject.trim());
+		return { ...actionLink, href: path + query + (hash ? '#' + hash : '') };
+	});
+
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -86,7 +95,7 @@
 			</ol>
 		{/if}
 		{#if has(actionLabel) && (has(actionLink) || so_editing)}
-			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle} class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+			<SoLink data-so-text={so_text?.('actionLabel')} link={destination} appearance={actionStyle} class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
 		{/if}
 	</div>
 </section>
@@ -131,6 +140,10 @@
 	:where(.steps--layout-cards) .steps__step { padding: var(--so-space-lg); background: color-mix(in srgb,currentColor 5%,transparent); }
 	@media (min-width: 768px) {
 		:where(.steps--layout-default,.steps--layout-cards) .steps__list { grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); }
+	}
+	/* Keep four steps in pairs while only three columns would fit. */
+	@media (min-width: 768px) and (max-width: 1151px) {
+		:where(.steps--layout-default) .steps__list:where(:has(> :nth-child(4):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
 	.steps__title { margin: 0; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); text-wrap: balance; }
 	.steps__timing {

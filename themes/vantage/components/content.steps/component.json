@@ -192,6 +192,14 @@
 			},
 			"group": "Action"
 		},
+		"subject": {
+			"type": "string",
+			"label": "Inquiry subject",
+			"default": "",
+			"description": "Suggest a subject on the linked inquiry form, such as Book printing. Leave blank to open the page without a suggestion.",
+			"maxLength": 180,
+			"group": "Action"
+		},
 		"markerStyle": {
 			"type": "enum",
 			"label": "Step markers",
