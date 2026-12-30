@@ -1084,3 +1084,8 @@ sending the PDF. Link to the file guide at that step and carry
 “Book printing” to the quote form. Keep turnaround on the service
 page, where it starts at proof approval. In the default layout, pair
 four steps on tablets so the last step never sits in a row by itself.
+
+**R192. Hand binding.** Andrew chose B. Show the sewing frame beside
+a short description of how Foldwell binds hardbacks. Name three jobs
+the workshop takes on and link directly to the hand binding service
+for options and the starting price.

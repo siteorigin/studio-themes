@@ -1,14 +1,14 @@
 {
 	"foldwell-bindery": {
 		"props": {
-			"eyebrow": "The bindery",
-			"heading": "Every book sewn by hand, in the room behind the shop",
+			"eyebrow": "Foldwell Press",
+			"heading": "Hand binding",
 			"body": [
 				{
 					"type": "p",
 					"spans": [
 						{
-							"text": "We fold, sew and case each book at the bench, so a run of twenty gets the same care as a run of two hundred. Send us your PDF and we will tell you what it will make."
+							"text": "At our Riverside workshop, we sew hardbacks with linen thread so the pages open flat."
 						}
 					]
 				}
@@ -16,30 +16,30 @@
 			"points": [
 				{
 					"id": "p1",
-					"text": "Sewn bindings that open flat and last"
+					"text": "Theses in cloth or leather"
 				},
 				{
 					"id": "p2",
-					"text": "Cloth, paper or leather covers, foil-blocked on the spine"
+					"text": "Journals with exposed stitching"
 				},
 				{
 					"id": "p3",
-					"text": "Proof copy in your hand before the run"
+					"text": "Repairs to worn books"
 				}
 			],
 			"image": {
 				"assetId": "@media:foldwell-sewing",
 				"alt": "Hands sewing folded sections onto tapes on a sewing frame"
 			},
-			"actionLabel": "Get a quote",
+			"actionLabel": "See binding options",
 			"actionLink": {
-				"type": "url",
-				"target": "https://example.com/contact#quote"
+				"type": "entry",
+				"target": "en_handbinding"
 			},
-			"linkLabel": "Preparing your file",
+			"linkLabel": "",
 			"link": {
-				"type": "url",
-				"target": "https://example.com/guides"
+				"type": "none",
+				"target": ""
 			}
 		}
 	},

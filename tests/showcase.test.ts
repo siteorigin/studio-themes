@@ -169,12 +169,15 @@ describe('the showcase', () => {
     expect(features).toContain('"linkLabel":"Email the crew","link":{"href":"mailto:bookings@kestrelhire.example"}');
   });
 
-  it('keeps the printer’s links on the Vantage showcase Home, Features and service pages and its contact details off the bike shop', () => {
+  it('keeps the printer’s links on the Vantage showcase Home, Content, Features and service pages and its contact details off the bike shop', () => {
     const state = showcaseState({ site: 'vantage', packs, fixture });
     const files = new Map(generateProject(state, { shopSamples: true }));
     const home = files.get('src/routes/+page.svelte');
     expect(home).toContain('primaryLink={{"href":"/quote/"}}');
     expect(home).toContain('"linkLabel":"Prepare your PDF","link":{"href":"/guides/"}');
+    const content = files.get('src/routes/content/+page.svelte');
+    expect(content).toContain('actionLabel={"See binding options"}');
+    expect(content).toContain('actionLink={{"href":"/services/hand-binding/"}}');
     const features = files.get('src/routes/features/+page.svelte');
     expect(features).toContain('"linkLabel":"Prepare your PDF","link":{"href":"/guides/preparing-a-file/"}');
     expect(features).toContain('actionLink={{"href":"/quote/"}}');
