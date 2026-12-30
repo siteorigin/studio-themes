@@ -1096,3 +1096,9 @@ note under the heading at body size. With that note, the heading uses
 compact heading when there’s no supporting text. Show the four winter
 classes with dates, times, tutors and fees. The showcase has no school
 inquiry page, so the button opens an email to Saturday School.
+
+**R194. Sewn hardbacks.** Andrew chose B after comparing the five Content
+sections together. Keep the full H2 for a section that stands on its own,
+even when the title wraps. A schedule can use a smaller heading to give
+the course names more prominence. Describe how Foldwell sews hardbacks,
+give readers three checks for their proof and link to the file guide.

@@ -185,6 +185,8 @@ describe('the showcase', () => {
     const content = files.get('src/routes/content/+page.svelte');
     expect(content).toContain('actionLabel={"See binding options"}');
     expect(content).toContain('actionLink={{"href":"/services/hand-binding/"}}');
+    expect(content).toContain('actionLabel={"Read the file guide"}');
+    expect(content).toContain('actionLink={{"href":"/guides/preparing-a-file/"}}');
     const features = files.get('src/routes/features/+page.svelte');
     expect(features).toContain('"linkLabel":"Prepare your PDF","link":{"href":"/guides/preparing-a-file/"}');
     expect(features).toContain('actionLink={{"href":"/quote/"}}');

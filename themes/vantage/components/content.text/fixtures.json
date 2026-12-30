@@ -2,13 +2,13 @@
 	"foldwell-binding": {
 		"props": {
 			"eyebrow": "",
-			"heading": "How we bind a book",
+			"heading": "Sewn hardbacks",
 			"body": [
 				{
 					"type": "p",
 					"spans": [
 						{
-							"text": "Every book we bind is sewn. We fold the printed sheets into sections, sew them together through the fold with linen thread, and glue a cloth-covered case around the block."
+							"text": "We fold the printed sheets into sections. On the sewing frame, we stitch each section to the next with linen thread."
 						}
 					]
 				},
@@ -16,7 +16,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Sewn books open flat and last for decades. A run of fifty takes about two weeks from an approved proof; a single copy of a family history can be ready in five working days."
+							"text": "The stitching flexes as you turn the pages. You can read right up to the fold without pressing the book flat."
 						}
 					]
 				},
@@ -24,7 +24,7 @@
 					"type": "h3",
 					"spans": [
 						{
-							"text": "What you send us"
+							"text": "What to check in your proof"
 						}
 					]
 				},
@@ -33,17 +33,17 @@
 					"items": [
 						[
 							{
-								"text": "A print-ready PDF with 3 mm bleed"
+								"text": "Can you read every line near the fold?"
 							}
 						],
 						[
 							{
-								"text": "Your choice of cloth and endpaper, or ask us to suggest one"
+								"text": "Do full-page photos reach the edge of the paper?"
 							}
 						],
 						[
 							{
-								"text": "The wording for the spine"
+								"text": "Are the title and author’s name correct on the spine?"
 							}
 						]
 					]
@@ -51,8 +51,8 @@
 			],
 			"actionLabel": "Read the file guide",
 			"actionLink": {
-				"type": "url",
-				"target": "https://example.com/guides"
+				"type": "entry",
+				"target": "en_fileguide"
 			}
 		}
 	},
