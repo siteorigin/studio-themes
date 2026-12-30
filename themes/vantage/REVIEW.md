@@ -1072,3 +1072,9 @@ shows the stage beside it. The final row links to hand binding prices.
 each explain a paper choice and link to that service’s prices. Start
 the first underline at the edge of the rule. Adjacent tabs touch and
 use the same thick underline for hover and selection, with no fill.
+
+**R190. Steps with pictures.** Andrew chose F. Use 80% of the H2 size
+for the heading and keep the step titles at H3. Align the steps and
+picture at the top so opening a shorter step leaves the first row in
+place. Kestrel’s example uses wide photos, links to the crew by email
+and allows pickup that night or the next morning.

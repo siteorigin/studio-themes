@@ -1,31 +1,32 @@
 {
 	"kestrel-hire": {
 		"props": {
-			"eyebrow": "How hire works",
-			"heading": "From the first call to the last cable coiled",
-			"lead": "Tell us about the room and the day; we bring the kit, set it up and take it away again.",
+			"eyebrow": "Kestrel Event Hire",
+			"heading": "How it works",
+			"lead": "",
+			"imageShape": "wide",
 			"steps": [
 				{
 					"id": "s1",
-					"title": "Tell us about the room",
-					"description": "Send the venue, the date and roughly how many people. We will ask about power, access and curfew, and suggest a package that fits.",
+					"title": "Your quote",
+					"description": "Send us your date, venue and guest count. We’ll check availability and recommend a stage size and sound system.",
 					"image": {
 						"assetId": "@media:kestrel-hall",
-						"alt": "A village hall dressed for a reception, with speakers on stands"
+						"alt": "A reception hall with long tables and strings of lights"
 					},
-					"linkLabel": "Check dates",
+					"linkLabel": "Email the crew",
 					"link": {
-						"type": "url",
-						"target": "https://example.com/contact"
+						"type": "email",
+						"target": "bookings@kestrelhire.example"
 					}
 				},
 				{
 					"id": "s2",
-					"title": "We build it the day before",
-					"description": "Our crew arrives with staging, truss and sound on one lorry and builds while the room is quiet, so you can rehearse on the stage.",
+					"title": "Stage setup",
+					"description": "For an outdoor event, we walk the site with you first. Our crew levels the stage, fits the steps and sets up the lights.",
 					"image": {
-						"assetId": "@media:kestrel-staging",
-						"alt": "Two crew carrying truss across a field beside a marquee"
+						"assetId": "@media:kestrel-horizon",
+						"alt": "A crew fitting stage decks under a lighting rig"
 					},
 					"linkLabel": "",
 					"link": {
@@ -35,11 +36,11 @@
 				},
 				{
 					"id": "s3",
-					"title": "A technician runs the desk",
-					"description": "For any event with a band or speeches, one of our technicians stays to mix and look after the kit until the last song.",
+					"title": "Soundcheck",
+					"description": "Before guests arrive, our engineer tests the microphones and speakers. If you’ve booked a band, we’ll run a soundcheck with them.",
 					"image": {
 						"assetId": "@media:kestrel-faders",
-						"alt": "A finger on a fader of a mixing desk"
+						"alt": "A hand adjusting a fader on a mixing console"
 					},
 					"linkLabel": "",
 					"link": {
@@ -49,11 +50,11 @@
 				},
 				{
 					"id": "s4",
-					"title": "We take it all away",
-					"description": "Everything is packed and out by the venue's curfew, and the floor is left as we found it.",
+					"title": "Pickup",
+					"description": "We agree on a pickup time with you and the venue. Our crew takes everything down that night or first thing the next morning.",
 					"image": {
-						"assetId": "@media:kestrel-horizon",
-						"alt": "Crew setting up a low stage under a lighting rig"
+						"assetId": "@media:kestrel-staging",
+						"alt": "Two crew members carrying a section of truss across a field"
 					},
 					"linkLabel": "",
 					"link": {

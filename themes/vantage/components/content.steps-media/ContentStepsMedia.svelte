@@ -153,7 +153,7 @@
 	.tour__inner {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xl);
+		gap: var(--so-space-lg);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
@@ -176,7 +176,7 @@
 		margin: 0;
 		max-width: 18em;
 		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
+		font-size: calc(var(--so-text-h2-size) * 0.8);
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
@@ -240,7 +240,7 @@
 	.tour__figure { margin: 0; margin-inline: calc(-1 * var(--tour-edge)); }
 	.tour__stage:where(.tour--layout-media-first *) { order: -1; }
 	@container tour (min-width: 768px) {
-		.tour__layout:where(.tour__layout--staged) { flex-direction: row; align-items: center; column-gap: var(--so-space-2xl); }
+		.tour__layout:where(.tour__layout--staged) { flex-direction: row; align-items: flex-start; column-gap: var(--so-space-2xl); }
 		.tour__steps:where(.tour__layout--staged > *) { flex: var(--tour-split) 1 0; }
 		.tour__stage { flex: calc(12 - var(--tour-split)) 1 0; }
 		.tour__stage:where(.tour__stage--sticky) { position: sticky; inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-xl)); align-self: start; }

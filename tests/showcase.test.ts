@@ -163,6 +163,12 @@ describe('the showcase', () => {
     expect(heroes).toContain(sampleAssetId('vantage', 'foldwell-proofs'));
   });
 
+  it('directs the Kestrel event steps to the crew’s booking email in the Vantage showcase', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const features = new Map(generateProject(state, { shopSamples: true })).get('src/routes/features/+page.svelte');
+    expect(features).toContain('"linkLabel":"Email the crew","link":{"href":"mailto:bookings@kestrelhire.example"}');
+  });
+
   it('keeps the printer’s links on the Vantage showcase Home, Features and service pages and its contact details off the bike shop', () => {
     const state = showcaseState({ site: 'vantage', packs, fixture });
     const files = new Map(generateProject(state, { shopSamples: true }));
