@@ -166,6 +166,21 @@ describe('the showcase', () => {
     })));
   });
 
+  it('shows both complete bikes side by side in the Vantage media comparison', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const media = pageAt(state, '/media/')!;
+    const comparison = media.rootIds.map((id) => media.nodes[id] as InstanceNode)
+      .find((node) => state.components[node.definitionId].componentId === 'media.compare');
+    expect(comparison).toMatchObject({
+      variants: { layout: 'pair' },
+      props: {
+        shape: 'landscape', imageFit: 'contain',
+        firstImage: { assetId: sampleAssetId('vantage', 'morrow-touring') },
+        secondImage: { assetId: sampleAssetId('vantage', 'morrow-gravel') }
+      }
+    });
+  });
+
   it('links the Vantage proof comparison to Foldwell’s file preparation guide', () => {
     const state = showcaseState({ site: 'vantage', packs, fixture });
     const files = new Map(generateProject(state));

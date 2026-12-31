@@ -1119,3 +1119,9 @@ its starting price together, including on phones.
 journals beside two details of the same binding, the sewing frame and
 the uncovered spine. Keep the letterpress cards out of this gallery.
 Each picture opens in the gallery viewer.
+
+**R198. Morrow bike comparison.** Andrew chose B. Show the touring and
+gravel bikes side by side, stacked on phones. Fit each whole bike in a
+landscape frame at 90%, as on Morrow’s Bikes page. Keep each caption
+with its picture without a rule between them. Reserve the slider for
+pictures that line up when overlaid.

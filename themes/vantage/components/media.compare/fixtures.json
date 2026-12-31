@@ -1,22 +1,27 @@
 {
-	"morrow-wheel": {
+	"morrow-bikes": {
 		"props": {
-			"eyebrow": "Workshop",
-			"heading": "A wheel before and after truing",
-			"lead": "Drag across the picture to compare. A full service includes truing both wheels and replacing worn spokes.",
+			"eyebrow": "Morrow Cycles",
+			"heading": "Touring or gravel?",
+			"lead": "",
 			"firstImage": {
-				"assetId": "@media:morrow-workshop",
-				"alt": "A wheel in the truing stand before it is trued"
+				"assetId": "@media:morrow-touring",
+				"alt": "Orange touring bike with a rear rack and pannier"
 			},
-			"firstLabel": "Booked in",
-			"firstCaption": "A buckled rear wheel with two loose spokes.",
+			"firstLabel": "Touring bike",
+			"firstCaption": "Low gears make climbing easier with loaded panniers.",
 			"secondImage": {
-				"assetId": "@media:morrow-hub",
-				"alt": "The same wheel's hub after the rebuild"
+				"assetId": "@media:morrow-gravel",
+				"alt": "Green gravel bike with wide tires and drop bars"
 			},
-			"secondLabel": "Collected",
-			"secondCaption": "Rebuilt on the original hub, trued and tensioned.",
-			"startPosition": 45
+			"secondLabel": "Gravel bike",
+			"secondCaption": "Wide tires give you more grip on loose gravel.",
+			"shape": "landscape",
+			"imageFit": "contain"
+		},
+		"variants": {
+			"layout": "pair",
+			"tone": "muted"
 		}
 	},
 	"empty": {

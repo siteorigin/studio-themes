@@ -16,6 +16,7 @@
 		secondLabel = 'Sewn',
 		secondCaption = 'A sewn spine opens flat on the table and keeps its pages for a lifetime.',
 		shape = 'landscape',
+		imageFit = 'cover',
 		startPosition = 50,
 		dividerColor = 'var(--so-color-accent)',
 		sliderLabel = 'Show more of the first picture',
@@ -40,7 +41,7 @@
 	const sizes = $derived(variant_layout === 'stack' ? 'auto, (min-width: 1280px) 1200px, 100vw' : variant_layout === 'default' && reveal ? 'auto, (min-width: 1280px) 1200px, 100vw' : 'auto, (min-width: 768px) 50vw, 100vw');
 </script>
 
-<section class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--layout-${variant_layout}`, `compare--shape-${shape}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--layout-${variant_layout}`, `compare--shape-${shape}`, `compare--fit-${imageFit}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['compare__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['compare__intro', so_o?.intro]}>
@@ -175,8 +176,20 @@
 	:where(.compare--shape-portrait) .compare__frame { aspect-ratio: 4 / 5; }
 	:where(.compare__frame) :global(.compare__picture) { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-	/* Each view's note: its label in small bold print over a hairline, the caption under it. */
+	:where(.compare--fit-contain) .compare__frame {
+		display: grid;
+		place-items: center;
+		background: var(--so-color-product-image, var(--so-color-background));
+	}
+	:where(.compare--fit-contain .compare__frame) :global(.compare__picture) {
+		width: 90%;
+		height: 90%;
+		object-fit: contain;
+	}
+
+	/* In paired views the picture and its caption read together without a rule. */
 	.compare__note { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-2xs); max-width: 36em; padding-block-start: var(--so-space-md); border-block-start: 1px solid var(--compare-rule); }
+	:where(.compare--layout-pair .compare__frame) + .compare__note { padding-block-start: 0; border-block-start: 0; }
 	.compare__label { margin: 0; font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); line-height: var(--so-text-eyebrow-line-height); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
 	.compare__caption { margin: 0; color: var(--so-color-muted); text-wrap: pretty; }
 	:where(.compare--tone-inverse) .compare__caption { color: color-mix(in srgb, currentColor 78%, transparent); }

@@ -167,7 +167,24 @@
 					"value": "portrait"
 				}
 			],
-			"description": "Both pictures use the same crop. Adjust the focal point on each photo to keep the details aligned."
+			"description": "Both pictures use the same frame. When filling it, adjust each focal point to keep the details aligned."
+		},
+		"imageFit": {
+			"type": "enum",
+			"label": "Image fit",
+			"default": "cover",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Fit inside"
+				}
+			],
+			"group": "Display",
+			"description": "Fit inside shows both pictures in full with a margin on the product photo background."
 		},
 		"startPosition": {
 			"type": "number",
