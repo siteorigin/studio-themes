@@ -1,17 +1,17 @@
 {
 	"foldwell-bindery": {
 		"props": {
-			"eyebrow": "The bindery",
-			"heading": "From folded sheets to a finished book",
-			"lead": "Every book we bind is sewn by hand on the frame, cased in cloth and pressed overnight.",
+			"eyebrow": "Foldwell Press",
+			"heading": "Cloth-bound journals",
+			"lead": "We sew the pages by hand so the journal stays open while you write.",
 			"images": [
 				{
 					"id": "item-1",
 					"image": {
 						"assetId": "@media:foldwell-horizon",
-						"alt": ""
+						"alt": "A row of cloth-bound journals on the bindery bench"
 					},
-					"caption": "A run of cloth-bound notebooks, finished and pressed",
+					"caption": "Cloth covers in a range of colors",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -22,9 +22,9 @@
 					"id": "item-2",
 					"image": {
 						"assetId": "@media:foldwell-sewing",
-						"alt": ""
+						"alt": "Hands sewing folded pages on a wooden frame"
 					},
-					"caption": "Sewing sections onto tapes on the frame",
+					"caption": "Sewing the folded pages onto tapes",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -35,22 +35,9 @@
 					"id": "item-3",
 					"image": {
 						"assetId": "@media:foldwell-spine",
-						"alt": ""
+						"alt": "Linen thread joining the folded sections of a journal"
 					},
-					"caption": "Kettle stitches across the spine of a book block",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"image": {
-						"assetId": "@media:foldwell-letterpress",
-						"alt": ""
-					},
-					"caption": "Wedding cards on the platen press",
+					"caption": "The spine before the cover goes on",
 					"action": "image",
 					"link": {
 						"type": "none",

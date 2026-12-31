@@ -155,6 +155,17 @@ describe('the showcase', () => {
     expect(pictures.get('hero.split')).toMatchObject({ assetId: sampleAssetId('vantage', 'foldwell-sewing') });
   });
 
+  it('opens only the three journal photos in the Vantage showcase gallery', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const media = pageAt(state, '/media/')!;
+    const gallery = media.rootIds.map((id) => media.nodes[id] as InstanceNode)
+      .find((node) => state.components[node.definitionId].componentId === 'media.gallery');
+    expect(gallery?.props.images).toMatchObject(['foldwell-horizon', 'foldwell-sewing', 'foldwell-spine'].map((name) => ({
+      image: { assetId: sampleAssetId('vantage', name), alt: expect.stringMatching(/\S/) },
+      action: 'image'
+    })));
+  });
+
   it('links the Vantage proof comparison to Foldwell’s file preparation guide', () => {
     const state = showcaseState({ site: 'vantage', packs, fixture });
     const files = new Map(generateProject(state));

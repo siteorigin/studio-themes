@@ -1114,3 +1114,8 @@ course names stand out. On the next tinted row, put the introduction
 under Sewn hardbacks. Keep the other four headings at full H2. Use
 the dark split table for Kestrel’s daily rates. Show each package and
 its starting price together, including on phones.
+
+**R197. Bindery gallery.** Andrew chose B. Show the finished cloth-bound
+journals beside two details of the same binding, the sewing frame and
+the uncovered spine. Keep the letterpress cards out of this gallery.
+Each picture opens in the gallery viewer.
