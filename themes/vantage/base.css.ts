@@ -253,13 +253,15 @@ body .so-rich.so-article-body h2 { margin-top: 1.5em; font-size: calc(var(--so-t
 .so-overlay:where(.so-overlay--drawer-start, .so-overlay--drawer-end, .so-overlay--drawer-bottom) { border-radius: 0; }
 .so-overlay::backdrop { background: rgb(12 12 14 / 0.55); }
 
+:root { --so-media-nav-gap: 1.25rem; }
+
 /* The full-size image viewer: the whole screen, the image as large as it fits, and Close and the arrows in easy reach.
    The page behind it does not scroll while it is open. */
 html:has(.so-viewer[open]) { overflow: hidden; }
 .so-viewer {
   /* Close and the arrows keep a 44 px target but stop growing with the visitor's text size once the screen is small,
      and the padding stays put, so enlarged text leaves the photo its room. */
-  --so-viewer-control: max(44px, min(2.75rem, 12vmin)); --so-viewer-nav-gap: 1.25rem; --so-viewer-figure-gap: 0.75rem;
+  --so-viewer-control: max(44px, min(2.75rem, 12vmin)); --so-viewer-figure-gap: 0.75rem;
   width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: min(0.75rem, 12px);
   border: 0; background: rgb(12 12 14 / 0.94); color: #f4f4f5; font-family: var(--so-font-body);
 }
@@ -272,7 +274,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 }
 .so-viewer__close { justify-self: end; }
 @media (hover: hover) { .so-viewer__close:hover, .so-viewer__step:hover { background: rgb(255 255 255 / 0.24); } }
-.so-viewer svg { width: min(1.4rem, 28px); height: min(1.4rem, 28px); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.so-viewer svg, .so-section button.so-carousel__step svg { width: min(1.4rem, 28px); height: min(1.4rem, 28px); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .so-viewer :focus-visible { outline-color: #fff; }
 /* The caption takes at most half the figure and scrolls within it, so a long caption never squeezes the photo away. */
 .so-viewer__figure {
@@ -282,21 +284,23 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-viewer__img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
 .so-viewer__caption { align-self: stretch; max-width: min(60ch, 100%); max-height: 25vh; overflow-y: auto; text-align: center; font-size: 0.95rem; line-height: 1.5; color: rgb(244 244 245 / 0.86); }
 .so-viewer__caption:focus-visible { outline-offset: 2px; }
-.so-viewer__nav { display: flex; align-items: center; justify-content: center; gap: var(--so-viewer-nav-gap); }
+.so-viewer__nav { display: flex; align-items: center; justify-content: center; gap: var(--so-media-nav-gap); }
 .so-viewer__step { flex: none; }
 /* Previous sits at the start of the row: right to left, its arrow and Next's point the other way. */
 .so-viewer__step:dir(rtl) svg { transform: scaleX(-1); }
-.so-viewer__count { min-width: clamp(0px, calc(100% - 2 * (var(--so-viewer-control) + var(--so-viewer-nav-gap))), 4.5em); text-align: center; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.so-viewer__count { min-width: clamp(0px, calc(100% - 2 * (var(--so-viewer-control) + var(--so-media-nav-gap))), 4.5em); text-align: center; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 @media (min-width: 768px) { .so-viewer { padding: min(1.5rem, 24px); } }
 
-/* A carousel's count of the slides showing, and its Previous and Next buttons, in the colours of the ground they sit on. */
+/* Carousel and picture details share the viewer’s chevrons, sized for a 44 px control. */
 .so-carousel__status { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 .so-carousel__step {
   display: grid; place-items: center; width: max(44px, 2.75rem); height: max(44px, 2.75rem); padding: 0; border-radius: var(--so-radius-button);
-  border: 1px solid color-mix(in srgb, currentColor 56%, transparent); background: none; color: var(--so-surface-ink, currentColor);
-  transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+  border: 1px solid currentColor; background: none; color: var(--so-surface-ink, currentColor); cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
 }
-@media (hover: hover) { .so-carousel__step:not([aria-disabled='true']):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); } }
+.so-carousel__step[aria-disabled='true'] { cursor: default; opacity: 0.4; }
+.so-carousel__step:dir(rtl) svg { transform: scaleX(-1); }
+@media (hover: hover) { .so-carousel__step:not([aria-disabled='true']):hover { background: color-mix(in srgb, currentColor 8%, transparent); } }
 
 /* A list's category filter: a row of pills above its items, the one chosen filled in. Disabled until the page's script
    runs, they look the same, so nothing moves when they start working. */

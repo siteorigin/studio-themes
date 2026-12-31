@@ -189,6 +189,16 @@ describe('the showcase', () => {
     expect(heroes).toContain(sampleAssetId('vantage', 'foldwell-proofs'));
   });
 
+  it('links all three Kestrel stage details to the crew in the Vantage showcase', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const media = pageAt(state, '/media/')!;
+    const guide = media.rootIds.map((id) => media.nodes[id] as InstanceNode)
+      .find((node) => state.components[node.definitionId].componentId === 'media.guide');
+    expect(guide?.props.notes).toMatchObject(['Lighting', 'Stage decks', 'Equipment cases'].map((title) => ({
+      title, actionLabel: 'Email the crew', actionLink: { type: 'email', target: 'bookings@kestrelhire.example' }
+    })));
+  });
+
   it('directs the Kestrel event steps to the crew’s booking email in the Vantage showcase', () => {
     const state = showcaseState({ site: 'vantage', packs, fixture });
     const features = new Map(generateProject(state, { shopSamples: true })).get('src/routes/features/+page.svelte');

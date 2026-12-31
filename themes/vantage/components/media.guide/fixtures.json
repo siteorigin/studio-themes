@@ -1,53 +1,53 @@
 {
 	"kestrel-stage": {
 		"props": {
-			"eyebrow": "What arrives on the day",
-			"heading": "A small stage, set up",
-			"lead": "Our compact stage package for a hall or warehouse of up to 300 people.",
+			"eyebrow": "Kestrel Event Hire",
+			"heading": "Stage setup",
+			"lead": "",
 			"image": {
 				"assetId": "@media:kestrel-horizon",
 				"alt": "Crew setting up a low stage under a lighting rig in a warehouse, flight cases on the floor"
 			},
-			"caption": "A launch for 300 in a converted warehouse.",
+			"caption": "",
 			"notes": [
 				{
 					"id": "note-1",
 					"x": 22,
-					"y": 30,
-					"title": "Lighting rig",
-					"description": "Eight moving heads and four washes on a 6 m truss, programmed before the doors open.",
-					"actionLabel": "",
+					"y": 19,
+					"title": "Lighting",
+					"description": "Tell us where each performer will stand so we can aim the lights before sound check.",
+					"actionLabel": "Email the crew",
 					"actionLink": {
-						"type": "none",
-						"target": ""
+						"type": "email",
+						"target": "bookings@kestrelhire.example"
 					}
 				},
 				{
 					"id": "note-2",
-					"x": 30,
-					"y": 62,
+					"x": 44,
+					"y": 56,
 					"title": "Stage decks",
-					"description": "Six 2 m × 1 m decks at 40 cm, with steps and a skirt in black or white.",
-					"actionLabel": "See staging hire",
+					"description": "Our smallest deck measures 2 m by 1 m. Allow extra room for steps and handrails.",
+					"actionLabel": "Email the crew",
 					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/equipment/staging"
+						"type": "email",
+						"target": "bookings@kestrelhire.example"
 					}
 				},
 				{
 					"id": "note-3",
-					"x": 72,
-					"y": 72,
-					"title": "Flight cases",
-					"description": "Everything travels in cases and leaves the same way: nothing is left in your room overnight.",
-					"actionLabel": "",
+					"x": 69,
+					"y": 65,
+					"title": "Equipment cases",
+					"description": "Are there steps or narrow doors between the loading area and the stage? Let us know.",
+					"actionLabel": "Email the crew",
 					"actionLink": {
-						"type": "none",
-						"target": ""
+						"type": "email",
+						"target": "bookings@kestrelhire.example"
 					}
 				}
 			],
-			"startNote": 2
+			"startNote": 1
 		}
 	},
 	"empty": {

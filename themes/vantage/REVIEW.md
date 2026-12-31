@@ -1125,3 +1125,9 @@ gravel bikes side by side, stacked on phones. Fit each whole bike in a
 landscape frame at 90%, as on Morrow’s Bikes page. Keep each caption
 with its picture without a rule between them. Reserve the slider for
 pictures that line up when overlaid.
+
+**R199. Kestrel stage setup.** Andrew approved the shared controls. Use the
+gallery chevrons and the same outlined buttons for picture details and the
+carousel. Put the count between the buttons for one detail at a time.
+The active number takes the accent color. Keep the numbers readable over
+the photo and send questions about the equipment to Kestrel’s crew.

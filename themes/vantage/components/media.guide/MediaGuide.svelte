@@ -1,6 +1,7 @@
 <script>
 
-	import { activeItem, has, itemKey, tabKey } from '../runtime/util.js';
+	import { activeItem, has, itemKey, stepItem, tabKey } from '../runtime/util.js';
+	import { fill, visitorText } from '../runtime/visitor-text.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -29,6 +30,7 @@
 	} = $props();
 
 	const uid = $props.id();
+	const text = visitorText();
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const points = $derived((notes ?? []).filter((item) => has(item.title)));
 	const interactive = $derived(has(image) && points.length > 1);
@@ -41,7 +43,8 @@
 	// itself and stay physical on right-to-left pages.
 	let width = $state(0);
 	let height = $state(0);
-	const selected = $derived(points.find((item) => item.id === open));
+	const index = $derived(points.findIndex((item) => item.id === open));
+	const selected = $derived(points[index]);
 	const at = (percent, size) => Math.max(26, Math.min(size - 26, (size * percent) / 100));
 	const below = $derived.by(() => {
 		if (placement === 'below') return true;
@@ -104,6 +107,17 @@
 				{/if}
 				{#if points.length}
 					<div class={['guide__notebook', so_o?.notebook]}>
+						{#if interactive}
+							<div class="guide__controls">
+								<button type="button" class="so-carousel__step" aria-label={text().carouselPrevious} aria-disabled={index === 0} onclick={() => (chosen = stepItem(points, open, -1, false))}>
+									<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+								</button>
+								<span class="so-carousel__status" role="status">{fill(text().imageCount, { index: index + 1, count: points.length })}</span>
+								<button type="button" class="so-carousel__step" aria-label={text().carouselNext} aria-disabled={index === points.length - 1} onclick={() => (chosen = stepItem(points, open, 1, false))}>
+									<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+								</button>
+							</div>
+						{/if}
 						{#each points as item, i (item.id)}
 							<!-- svelte-ignore a11y_no_noninteractive_tabindex (Only a tabpanel is a focus stop, and only when it has a tab.) -->
 							<div
@@ -158,7 +172,7 @@
 	.guide__lead { margin: 0; max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
 
 	/* The picture and its notes: side by side from a tablet, the split the Picture and notes handle sets. */
-	.guide__spread { --guide-split: 7; display: flex; flex-direction: column; gap: var(--so-space-xl) var(--so-grid-gutter); }
+	.guide__spread { --guide-split: 7; display: flex; flex-direction: column; gap: var(--so-space-lg) var(--so-grid-gutter); }
 	@media (min-width: 768px) {
 		.guide__spread:where(.guide--layout-default *, .guide--layout-end *) { flex-direction: row; align-items: start; }
 		:where(.guide--layout-end) .guide__spread { flex-direction: row-reverse; }
@@ -178,14 +192,13 @@
 		min-width: 44px;
 		aspect-ratio: 1;
 		padding: 0;
-		border: 0;
-		border-radius: 0;
-		background: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
-		box-shadow: 0 0 0 3px var(--so-color-background);
+		border: 1px solid var(--so-color-inverse);
+		border-radius: var(--so-radius-button);
+		background: var(--so-color-on-inverse);
+		color: var(--so-color-inverse);
 		font-family: var(--so-font-figures, var(--so-font-body));
-		font-size: var(--so-text-small-size);
-		font-weight: var(--so-text-eyebrow-weight);
+		font-size: calc(1.25 * var(--so-text-button-size));
+		font-weight: var(--so-text-button-weight);
 		font-variant-numeric: tabular-nums;
 		line-height: 1;
 		cursor: pointer;
@@ -201,14 +214,10 @@
 		translate: -50% -50%;
 	}
 
-	:where(.guide__stage[data-below]) .guide__pin { box-shadow: none; }
-	:where(.guide--tone-inverse .guide__stage[data-below]) .guide__pin { background: color-mix(in srgb, var(--so-color-on-inverse) 14%, var(--so-color-inverse)); color: var(--so-color-on-inverse); }
-	.guide__pin:where([aria-selected='true']) { background: var(--so-color-brand); color: var(--so-color-on-brand); }
-	:where(.guide--tone-inverse) .guide__pin:where([aria-selected='true']) { background: var(--so-color-accent); color: var(--so-color-inverse); }
-	.guide__pin:where(:focus-visible) { outline: 2px solid var(--so-color-focus); outline-offset: 5px; }
-	:where(.guide--tone-inverse) .guide__pin:where(:focus-visible) { outline-color: var(--so-color-accent); }
+	.guide__pin:where([aria-selected='true']) { background: var(--so-color-accent); color: var(--so-color-sign-ink); }
+	.guide__pin:where(:focus-visible) { outline: 2px solid var(--so-color-on-inverse); outline-offset: 1px; box-shadow: 0 0 0 4px var(--so-color-inverse); }
 	@media (hover: hover) {
-		.guide__pin:where(:not([aria-selected='true']):hover) { background: var(--so-color-brand-strong); color: var(--so-color-on-brand); }
+		.guide__pin:where(:not([aria-selected='true']):hover) { background: var(--so-color-inverse); color: var(--so-color-on-inverse); border-color: currentColor; }
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.guide__pin { transition: none; }
@@ -222,15 +231,17 @@
 		aspect-ratio: 1;
 		translate: -50% -50%;
 		border-radius: 0;
-		background: var(--so-color-brand);
-		box-shadow: 0 0 0 3px var(--so-color-background);
+		background: var(--so-color-accent);
+		border: 1px solid var(--so-color-inverse);
 		pointer-events: none;
 	}
 	:where(:global(:root:not(.so-js))) .guide__point { display: none; }
 	.guide__caption { margin: 0; max-width: 40em; color: var(--so-color-muted); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); text-wrap: pretty; }
 	:where(.guide--tone-inverse) .guide__caption { color: color-mix(in srgb, currentColor 78%, transparent); }
 
-	/* The notes: each over a hairline, its number in figures, its name and its words. */
+	/* Only a single panel is visible on screen. Keep the numbers and rules when showing every detail. */
+	.guide__controls { display: none; }
+
 	.guide__notebook { display: grid; flex: calc(12 - var(--guide-split)) 1 0; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-md); min-width: min(100%, 17rem); width: 100%; }
 	.guide__notebook:where(:only-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); column-gap: var(--so-grid-gutter); }
 	.guide__note { display: flex; flex-direction: column; align-items: start; gap: var(--so-space-xs); padding-block: var(--so-space-md) var(--so-space-xs); border-block-start: 1px solid var(--guide-rule); break-inside: avoid; }
@@ -239,6 +250,12 @@
 	.guide__title { margin: 0; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); text-wrap: balance; }
 	.guide__description { margin: 0; max-width: 36em; white-space: pre-line; text-wrap: pretty; }
 	:where(.guide__note) :global(.guide__action) { min-height: 44px; max-width: 100%; }
+	@media screen {
+		:where(:global(.so-js)) .guide__controls { display: flex; align-items: center; gap: var(--so-media-nav-gap); font-variant-numeric: tabular-nums; }
+		:where(:global(.so-js)) .guide__notebook:where(:has(.guide__controls)) { gap: var(--so-space-lg); }
+		:where(:global(.so-js)) .guide__note:where([role='tabpanel']) { border: 0; padding-block-start: 0; gap: var(--so-space-sm); }
+		:where(:global(.so-js) .guide__note[role='tabpanel']) .guide__number { display: none; }
+	}
 	@media (forced-colors: active) {
 		.guide__pin:where([aria-selected='true']) { outline: 3px solid Highlight; text-decoration: underline; }
 		.guide__point { background: Highlight; }
