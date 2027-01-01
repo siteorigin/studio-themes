@@ -1131,3 +1131,9 @@ gallery chevrons and the same outlined buttons for picture details and the
 carousel. Put the count between the buttons for one detail at a time.
 The active number takes the accent color. Keep the numbers readable over
 the photo and send questions about the equipment to Kestrel’s crew.
+
+**R200. Kestrel carousel.** Andrew chose C. Show four different photos
+of event lighting and sound on a tinted row. Put the chevrons beside the
+heading, or center them below the photos on narrow screens. Keep the
+count available to screen readers. Leave the captions clear of the count
+and scrolling bar. Visitors can swipe, use the keyboard or use the buttons.

@@ -199,6 +199,23 @@ describe('the showcase', () => {
     })));
   });
 
+  it('shows four different Kestrel jobs after the Vantage stage setup', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const media = pageAt(state, '/media/')!;
+    const carousel = media.rootIds.map((id) => media.nodes[id] as InstanceNode)
+      .find((node) => state.components[node.definitionId].componentId === 'media.carousel');
+    expect(carousel).toMatchObject({
+      variants: { tone: 'muted' },
+      props: {
+        heading: 'Event lighting and sound',
+        slides: ['hall', 'faders', 'staging', 'lamp'].map((name) => ({
+          image: { assetId: sampleAssetId('vantage', `kestrel-${name}`), alt: expect.stringMatching(/\S/) },
+          caption: expect.stringMatching(/\S/)
+        }))
+      }
+    });
+  });
+
   it('directs the Kestrel event steps to the crew’s booking email in the Vantage showcase', () => {
     const state = showcaseState({ site: 'vantage', packs, fixture });
     const features = new Map(generateProject(state, { shopSamples: true })).get('src/routes/features/+page.svelte');

@@ -1,17 +1,17 @@
 {
 	"kestrel-jobs": {
 		"props": {
-			"eyebrow": "Recent jobs",
-			"heading": "Rooms we have set up this year",
-			"lead": "Sound, light and staging for halls, marquees and warehouses, delivered and run by our own crew.",
+			"eyebrow": "",
+			"heading": "Event lighting and sound",
+			"lead": "",
 			"slides": [
 				{
 					"id": "item-1",
 					"image": {
-						"assetId": "@media:kestrel-horizon",
-						"alt": ""
+						"assetId": "@media:kestrel-hall",
+						"alt": "Warm lights over long tables and a dance floor between two speakers"
 					},
-					"caption": "A warehouse launch: low stage, lighting rig and PA for 300",
+					"caption": "String lights for a wedding reception",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -20,10 +20,10 @@
 				{
 					"id": "item-2",
 					"image": {
-						"assetId": "@media:kestrel-hall",
-						"alt": ""
+						"assetId": "@media:kestrel-faders",
+						"alt": "A hand adjusting a fader on a mixing console"
 					},
-					"caption": "A village hall wedding reception with festoon lights",
+					"caption": "Sound check for a benefit concert",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -33,9 +33,9 @@
 					"id": "item-3",
 					"image": {
 						"assetId": "@media:kestrel-staging",
-						"alt": ""
+						"alt": "Two crew members carrying a section of truss across a field beside a tent"
 					},
-					"caption": "Truss going up beside a marquee for a summer fête",
+					"caption": "Lighting truss for an outdoor stage",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -44,16 +44,19 @@
 				{
 					"id": "item-4",
 					"image": {
-						"assetId": "@media:kestrel-faders",
-						"alt": ""
+						"assetId": "@media:kestrel-lamp",
+						"alt": "A gloved hand tightening the clamp on a stage light"
 					},
-					"caption": "Front-of-house desk for a charity concert",
+					"caption": "Mounting a light on the truss",
 					"link": {
 						"type": "none",
 						"target": ""
 					}
 				}
 			]
+		},
+		"variants": {
+			"tone": "muted"
 		}
 	},
 	"long-copy": {

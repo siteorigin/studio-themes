@@ -1,12 +1,8 @@
 <script>
 	/**
-	 * Vantage's carousel: a row of square-cornered pictures that moves a slide at a time, by swiping or with the
-	 * Previous and Next buttons under it, a caption in small print under each picture. Three, two or one show at once
-	 * from a laptop; on a phone most of one shows with the next peeking in. Nothing moves on its own. An empty frame
-	 * shows mist, so the row keeps its rhythm while pictures are chosen.
-	 *
-	 * The site's runtime Carousel draws the list that scrolls sideways, its Previous and Next buttons (the base
-	 * stylesheet's 4 px squares), the count of the slides showing and the keyboard; the list is named by the heading.
+	 * A caption stays with its picture. The controls sit beside the heading when there is room,
+	 * or below the pictures in a narrow column or without a heading. The runtime handles touch,
+	 * keyboard navigation and announcements of which pictures are in view.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoCarousel from '../runtime/Carousel.svelte';
@@ -42,7 +38,7 @@
 	class={['carousel', 'so-section', `carousel--tone-${variant_tone}`, `carousel--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['carousel__inner', so_o?.container]}>
+	<div class={['carousel__inner', has(heading) && 'carousel__inner--headed', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['carousel__intro', so_o?.intro]}>
 				{#if has(eyebrow) || has(heading)}
@@ -78,6 +74,7 @@
 <style>
 	/* Each tone paints its ground; an empty frame is a step away from it. */
 	.carousel {
+		container: carousel / inline-size;
 		--carousel-empty: var(--so-color-surface-alt);
 		--carousel-gap: var(--so-grid-gutter);
 		background-color: var(--so-color-background);
@@ -91,27 +88,50 @@
 		color: var(--so-color-on-inverse);
 	}
 	.carousel__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
 
 	/* The opening: the heading at the start, a sentence beside it at the end of the row. */
-	.carousel__intro { display: grid; gap: var(--so-space-md) var(--so-grid-gutter); align-items: end; margin-block-end: var(--so-space-2xl); }
+	.carousel__intro { display: grid; gap: var(--so-space-md) var(--so-grid-gutter); align-items: end; }
 	.carousel__eyebrow { margin: 0 0 var(--so-space-xs); color: var(--so-color-brand); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform); }
 	:where(.carousel--tone-inverse) .carousel__eyebrow { color: var(--so-color-accent); }
 	.carousel__heading { margin: 0; max-width: 18em; font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
 	.carousel__lead { margin: 0; max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
-	@media (min-width: 768px) {
+	@container carousel (min-width: 768px) {
+		.carousel__inner { row-gap: var(--so-space-2xl); }
 		.carousel__intro { grid-template-columns: repeat(12, minmax(0, 1fr)); }
 		:where(.carousel__intro) > .carousel__intro-title { grid-column: span 7; }
 		:where(.carousel__intro) > .carousel__lead { grid-column: span 5; }
 		:where(.carousel__intro) > :only-child { grid-column: 1 / -1; }
 	}
 
+	/* Keep the runtime's live count for screen readers. Only the captions sit under individual photos. */
+	:where(.carousel__inner) :global(.so-carousel__status) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	.carousel__inner > :global(div:where(.so-carousel)) { gap: var(--so-space-lg); }
+	:where(.carousel__inner) :global(.so-carousel__controls) { justify-content: center; }
+	@container carousel (min-width: 30rem) {
+		.carousel__inner--headed:where(:has(:global(.so-carousel__controls))) { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--so-space-md); align-items: center; }
+		.carousel__inner--headed > :global(div:where(.so-carousel)) { display: contents; }
+		:where(.carousel__inner--headed) :global(.so-carousel__controls) { grid-area: 1 / 2; }
+		:where(.carousel__inner--headed) :global(.carousel__track) { grid-column: 1 / -1; min-width: 0; }
+	}
+
 	/* The row: most of a slide on a phone with the next peeking in, two on a tablet, the layout's three, two or one
 	   from a laptop. */
-	:where(.carousel__inner) :global(.carousel__track) { gap: var(--carousel-gap); margin: 0; padding: 0; list-style: none; }
+	:where(.carousel__inner) :global(.carousel__track) { gap: var(--carousel-gap); scrollbar-width: none; margin: 0; padding: 0; list-style: none; }
 	.carousel__slide { position: relative; width: 84%; }
 	:where(.carousel__slide) :global(.carousel__card) { display: flex; flex-direction: column; height: 100%; }
 	.carousel__figure { display: flex; flex-direction: column; gap: var(--so-space-xs); margin: 0; }
