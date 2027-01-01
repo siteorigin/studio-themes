@@ -1142,3 +1142,10 @@ and scrolling bar. Visitors can swipe, use the keyboard or use the buttons.
 beside the player and credit the Victoria and Albert Museum for the
 film. On phones, introduce the film above the player. Omit the caption
 that claimed Foldwell filmed it in the bindery.
+
+**R202. Saturday School audio.** Andrew approved the Whitney Museum
+recording of Arlene Shechet for the pottery class. Link to the sculpture
+and transcript at the museum. Keep the title at H3 and the museum credit
+in small type. Use the H4 size and weight for the disclosure and body
+type for its contents. Leave 16 px after the player and 8 px inside the
+open disclosure. The panel groups the controls without a dividing line.

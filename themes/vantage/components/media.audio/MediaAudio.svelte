@@ -137,8 +137,8 @@
 	.audio__player { display: block; width: 100%; min-height: 48px; }
 	.audio__extras { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0 var(--so-space-lg); }
 	.audio__transcript { flex: 1 1 16rem; min-width: 0; }
-	.audio__summary { display: inline-flex; align-items: center; gap: var(--so-space-xs); min-height: 44px; color: var(--audio-mark); font-weight: var(--so-text-eyebrow-weight); }
+	.audio__summary { display: inline-flex; align-items: center; gap: var(--so-space-xs); min-height: 44px; color: var(--audio-mark); font-size: var(--so-text-h4-size, 1em); font-weight: var(--so-text-h4-weight, var(--so-text-button-weight)); }
 	:global(.audio__toggle-icon) { width: 1.1em; height: 1.1em; }
-	:global(.audio__transcript-text) { max-width: var(--so-container-reading); padding-block-start: var(--so-space-md); }
+	:global(.audio__transcript-text) { max-width: var(--so-container-reading); padding-block-start: var(--so-space-xs); }
 	:global(.audio__download) { display: inline-flex; align-items: center; min-height: 44px; }
 </style>

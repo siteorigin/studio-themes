@@ -230,6 +230,14 @@ describe('the showcase', () => {
     });
   });
 
+  it('gives the Vantage pottery class a playable Whitney recording and links to the artwork and transcript', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const media = new Map(generateProject(state)).get('src/routes/media/+page.svelte');
+    expect(media).toContain('"src":"https://whitneymedia.org/assets/audio/2508/ENG_650_Shechet_EDITED_2.mp3"');
+    expect(media).toContain('"href":"https://whitney.org/collection/works/32990"');
+    expect(media).toContain('"href":"https://whitney.org/media/45736"');
+  });
+
   it('directs the Kestrel event steps to the crew’s booking email in the Vantage showcase', () => {
     const state = showcaseState({ site: 'vantage', packs, fixture });
     const features = new Map(generateProject(state, { shopSamples: true })).get('src/routes/features/+page.svelte');

@@ -1,35 +1,47 @@
 {
 	"saturday-episode": {
 		"props": {
-			"eyebrow": "From the studio",
-			"heading": "A morning on the wheel",
-			"lead": "Our pottery tutor's account of a beginners' class, from wedging the clay to the first pot that stays upright. The transcript is below; the recording is added once it is edited.",
-			"title": "Wheel-throwing for beginners, start to finish",
-			"artist": "The Saturday School · Recorded in the art room",
+			"eyebrow": "",
+			"heading": "Before pottery class",
+			"lead": "Arlene Shechet talks about glazing clay and shaping the space inside a hollow sculpture.",
+			"title": "A Night Out and Y Wabi N",
+			"artist": "Whitney Museum of American Art",
 			"audio": {
-				"url": ""
+				"url": "https://whitneymedia.org/assets/audio/2508/ENG_650_Shechet_EDITED_2.mp3"
 			},
 			"transcript": [
 				{
 					"type": "p",
 					"spans": [
 						{
-							"text": "We start every class by wedging the clay, pressing and turning it on the bench until there are no air bubbles left. Then each of you centers a ball on the wheel. It takes most people three or four tries, and that is fine."
-						}
-					]
-				},
-				{
-					"type": "p",
-					"spans": [
+							"text": "See the sculpture Y Wabi N",
+							"link": {
+								"type": "url",
+								"target": "https://whitney.org/collection/works/32990"
+							}
+						},
 						{
-							"text": "By the end of the morning you will have opened, pulled and trimmed one pot. We fire it in the kiln that week, and you collect it the Saturday after."
+							"text": " or "
+						},
+						{
+							"text": "read the transcript",
+							"link": {
+								"type": "url",
+								"target": "https://whitney.org/media/45736"
+							}
+						},
+						{
+							"text": " on the Whitney’s website."
 						}
 					]
 				}
 			],
-			"transcriptLabel": "Read the transcript",
+			"transcriptLabel": "Artwork and transcript",
 			"showDownload": false,
 			"downloadLabel": "Download the recording"
+		},
+		"variants": {
+			"tone": "muted"
 		}
 	},
 	"long-copy": {
