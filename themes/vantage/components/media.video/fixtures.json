@@ -1,19 +1,22 @@
 {
 	"foldwell-tour": {
 		"props": {
-			"eyebrow": "In the bindery",
-			"heading": "How a book is sewn",
-			"lead": "Folded sections, linen thread and a sewing frame: watch one of our binders sew a book block by hand before it goes into its case.",
-			"title": "Sewing a book block at Foldwell Press",
+			"eyebrow": "",
+			"heading": "How a book is made",
+			"lead": "The Victoria and Albert Museum shows how printers set type by hand and binders sew the pages together.",
+			"title": "Printing and binding a book",
 			"url": {
-				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+				"url": "https://www.youtube.com/watch?v=k4j_McrUmqM"
 			},
 			"poster": {
 				"assetId": "@media:foldwell-sewing",
 				"alt": "",
 				"decorative": true
 			},
-			"caption": "Filmed in the bindery at Foldwell Press. No sound, captions on."
+			"caption": ""
+		},
+		"variants": {
+			"layout": "split"
 		}
 	},
 	"long-copy": {

@@ -1137,3 +1137,8 @@ of event lighting and sound on a tinted row. Put the chevrons beside the
 heading, or center them below the photos on narrow screens. Keep the
 count available to screen readers. Leave the captions clear of the count
 and scrolling bar. Visitors can swipe, use the keyboard or use the buttons.
+
+**R201. Foldwell video.** Andrew approved B. Place the introduction
+beside the player and credit the Victoria and Albert Museum for the
+film. On phones, introduce the film above the player. Omit the caption
+that claimed Foldwell filmed it in the bindery.

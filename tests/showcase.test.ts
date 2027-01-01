@@ -216,6 +216,20 @@ describe('the showcase', () => {
     });
   });
 
+  it('credits the museum and embeds its bookbinding film in the Vantage showcase', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const media = pageAt(state, '/media/')!;
+    const video = media.rootIds.map((id) => media.nodes[id] as InstanceNode)
+      .find((node) => state.components[node.definitionId].componentId === 'media.video');
+    expect(video).toMatchObject({
+      variants: { layout: 'split' },
+      props: {
+        lead: expect.stringContaining('Victoria and Albert Museum'),
+        url: { url: 'https://www.youtube.com/watch?v=k4j_McrUmqM' }
+      }
+    });
+  });
+
   it('directs the Kestrel event steps to the crew’s booking email in the Vantage showcase', () => {
     const state = showcaseState({ site: 'vantage', packs, fixture });
     const features = new Map(generateProject(state, { shopSamples: true })).get('src/routes/features/+page.svelte');
