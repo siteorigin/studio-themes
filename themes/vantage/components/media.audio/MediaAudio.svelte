@@ -2,7 +2,7 @@
 	/**
 	 * Vantage's audio player: the heading and a sentence at the start of the row, the recording beside them on a plain
 	 * square-cornered panel of mist (white on a mist section): its title, who made it in small print, the browser's own
-	 * player across the panel, then under a hairline the transcript to open and the download link. With no introduction
+	 * player across the panel, followed by the transcript and download link. With no introduction
 	 * the panel keeps to the reading width.
 	 *
 	 * The player loads only the recording's length until a visitor presses Play (preload="metadata"). A library
@@ -91,7 +91,6 @@
 		--audio-panel: var(--so-color-surface-alt);
 		--audio-quiet: var(--so-color-muted);
 		--audio-mark: var(--so-color-brand);
-		--audio-rule: var(--so-color-border);
 		background-color: var(--audio-ground);
 		color: var(--so-color-text);
 		padding-block: var(--so-space-section);
@@ -102,7 +101,6 @@
 		--audio-panel: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
 		--audio-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
 		--audio-mark: var(--so-color-accent);
-		--audio-rule: color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent);
 		color: var(--so-color-on-inverse);
 	}
 	.audio__inner {
@@ -128,7 +126,7 @@
 	.audio__lead { margin: var(--so-space-md) 0 0; max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
 	.audio__lead:where(:first-child) { margin-block-start: 0; }
 
-	/* The recording: a plain panel, its title, the player across it, then the transcript and download under a hairline. */
+	/* The panel gap keeps the transcript and download with the recording. */
 	.audio__recording { display: flex; flex-direction: column; gap: var(--so-space-md); min-width: 0; margin: 0; padding: var(--so-space-lg); background: var(--audio-panel); }
 	@media (min-width: 768px) {
 		.audio__recording { padding: var(--so-space-xl); }
@@ -137,10 +135,10 @@
 	.audio__title { margin: 0; max-width: 30em; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); text-wrap: balance; }
 	.audio__artist { margin: 0; color: var(--audio-quiet); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	.audio__player { display: block; width: 100%; min-height: 48px; }
-	.audio__extras { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0 var(--so-space-lg); padding-block-start: var(--so-space-xs); border-block-start: 1px solid var(--audio-rule); }
+	.audio__extras { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0 var(--so-space-lg); }
 	.audio__transcript { flex: 1 1 16rem; min-width: 0; }
 	.audio__summary { display: inline-flex; align-items: center; gap: var(--so-space-xs); min-height: 44px; color: var(--audio-mark); font-weight: var(--so-text-eyebrow-weight); }
 	:global(.audio__toggle-icon) { width: 1.1em; height: 1.1em; }
-	:global(.audio__transcript-text) { max-width: var(--so-container-reading); padding-block-end: var(--so-space-sm); }
+	:global(.audio__transcript-text) { max-width: var(--so-container-reading); padding-block-start: var(--so-space-md); }
 	:global(.audio__download) { display: inline-flex; align-items: center; min-height: 44px; }
 </style>
