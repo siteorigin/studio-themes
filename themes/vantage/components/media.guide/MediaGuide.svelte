@@ -214,7 +214,7 @@
 		translate: -50% -50%;
 	}
 
-	.guide__pin:where([aria-selected='true']) { background: var(--so-color-accent); color: var(--so-color-sign-ink); }
+	.guide__pin:where([aria-selected='true']) { background: var(--so-color-accent); color: var(--so-color-sign-ink, var(--so-color-inverse)); }
 	.guide__pin:where(:focus-visible) { outline: 2px solid var(--so-color-on-inverse); outline-offset: 1px; box-shadow: 0 0 0 4px var(--so-color-inverse); }
 	@media (hover: hover) {
 		.guide__pin:where(:not([aria-selected='true']):hover) { background: var(--so-color-inverse); color: var(--so-color-on-inverse); border-color: currentColor; }
@@ -251,7 +251,7 @@
 	.guide__description { margin: 0; max-width: 36em; white-space: pre-line; text-wrap: pretty; }
 	:where(.guide__note) :global(.guide__action) { min-height: 44px; max-width: 100%; }
 	@media screen {
-		:where(:global(.so-js)) .guide__controls { display: flex; align-items: center; gap: var(--so-media-nav-gap); font-variant-numeric: tabular-nums; }
+		:where(:global(.so-js)) .guide__controls { display: flex; align-items: center; gap: var(--so-media-nav-gap, 1.25rem); font-variant-numeric: tabular-nums; }
 		:where(:global(.so-js)) .guide__notebook:where(:has(.guide__controls)) { gap: var(--so-space-lg); }
 		:where(:global(.so-js)) .guide__note:where([role='tabpanel']) { border: 0; padding-block-start: 0; gap: var(--so-space-sm); }
 		:where(:global(.so-js) .guide__note[role='tabpanel']) .guide__number { display: none; }
