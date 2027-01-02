@@ -1,15 +1,15 @@
 {
-	"morrow-workshop": {
+	"morrow-ride": {
 		"props": {
-			"eyebrow": "The workshop",
-			"heading": "Bring your bike to the shop",
-			"lead": "Drop-offs are at the workshop door on the side street. Book in first and we will have a stand ready for you.",
+			"eyebrow": "Free to join",
+			"heading": "Wednesday ride",
+			"lead": "We leave Morrow Cycle Co. at 6:30 pm. Our first stop is Salmon Street Springs, where we regroup by the fountain.",
 			"provider": "openstreetmap",
-			"address": "Morrow Cycle Co., 14 Mill Lane, Hebden Bridge HX7 8AB",
-			"latitude": "53.7417",
-			"longitude": "-2.0119",
-			"title": "Morrow Cycle Co. on Mill Lane",
-			"caption": "Bike racks by the door. The nearest pay-and-display car park is on New Road, two minutes away.",
+			"address": "Tom McCall Waterfront Park, Portland, OR",
+			"latitude": "45.51537",
+			"longitude": "-122.67331",
+			"title": "Salmon Street Springs",
+			"caption": "",
 			"align": "start"
 		},
 		"variants": {

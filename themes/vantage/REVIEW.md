@@ -1149,3 +1149,9 @@ and transcript at the museum. Keep the title at H3 and the museum credit
 in small type. Use the H4 size and weight for the disclosure and body
 type for its contents. Leave 16 px after the player and 8 px inside the
 open disclosure. The panel groups the controls without a dividing line.
+
+**R203. Morrow ride map.** Andrew chose C. Lead with “Free to join”
+and the Wednesday ride on the left, level with the top of the map.
+The ride leaves from the shop. The pin and directions point to the first
+stop at Salmon Street Springs in Portland. Let the text column grow up
+to half the row to keep “Wednesday” intact on wide screens.

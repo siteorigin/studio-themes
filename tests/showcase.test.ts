@@ -238,6 +238,22 @@ describe('the showcase', () => {
     expect(media).toContain('"href":"https://whitney.org/media/45736"');
   });
 
+  it('maps the first stop of Morrow’s Wednesday ride in the Vantage showcase', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const media = pageAt(state, '/media/')!;
+    const map = media.rootIds.map((id) => media.nodes[id] as InstanceNode)
+      .find((node) => state.components[node.definitionId].componentId === 'media.map');
+    expect(map).toMatchObject({
+      variants: { layout: 'split' },
+      props: {
+        align: 'start', eyebrow: 'Free to join', heading: 'Wednesday ride',
+        lead: expect.stringContaining('Our first stop is Salmon Street Springs'),
+        title: 'Salmon Street Springs', address: expect.stringContaining('Portland, OR'),
+        provider: 'openstreetmap', latitude: '45.51537', longitude: '-122.67331'
+      }
+    });
+  });
+
   it('directs the Kestrel event steps to the crew’s booking email in the Vantage showcase', () => {
     const state = showcaseState({ site: 'vantage', packs, fixture });
     const features = new Map(generateProject(state, { shopSamples: true })).get('src/routes/features/+page.svelte');

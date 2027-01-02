@@ -133,7 +133,9 @@
 		:where(.map-section--layout-split, .map-section--layout-media-first) .map-section__inner { display: flex; align-items: center; gap: var(--so-space-2xl); }
 		:where(.map-section--align-start) .map-section__inner { align-items: flex-start; }
 		:where(.map-section--align-end) .map-section__inner { align-items: flex-end; }
-		:where(.map-section--layout-split, .map-section--layout-media-first) .map-section__intro { flex: var(--map-split) 1 0; min-width: 0; margin-block-end: 0; }
+		/* Let a whole heading word widen the text column up to half the row. Longer words can still break. */
+		:where(.map-section--layout-split, .map-section--layout-media-first) .map-section__heading { overflow-wrap: break-word; }
+		:where(.map-section--layout-split, .map-section--layout-media-first) .map-section__intro { flex: var(--map-split) 1 0; max-width: 50%; margin-block-end: 0; }
 		:where(.map-section--layout-split, .map-section--layout-media-first) .map-section__media { flex: calc(12 - var(--map-split)) 1 0; }
 		:where(.map-section--layout-media-first) .map-section__intro { order: 1; }
 	}
