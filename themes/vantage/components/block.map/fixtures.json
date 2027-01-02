@@ -1,0 +1,42 @@
+{
+	"morrow-shop": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "Morrow Cycle Co., 14 Canal Street, Manchester",
+			"title": "Morrow Cycle Co. on Canal Street",
+			"caption": "Park on Canal Street after 18:00; bikes can be left in the yard behind the shop.",
+			"latitude": "53.4776",
+			"longitude": "-2.2374"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"titled-empty": {
+		"props": {
+			"title": "A short title for the map",
+			"caption": "A caption that says what the map shows."
+		}
+	},
+	"address": {
+		"props": {
+			"provider": "google",
+			"address": "1 Example Street, Example Town",
+			"title": "A short title for the map",
+			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"caption-above": {
+		"props": {
+			"captionAlign": "center"
+		},
+		"variants": {
+			"layout": "above"
+		}
+	},
+	"caption-beside": {
+		"variants": {
+			"layout": "beside"
+		}
+	}
+}

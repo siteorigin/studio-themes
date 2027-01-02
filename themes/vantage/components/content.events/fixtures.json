@@ -1,0 +1,762 @@
+{
+	"morrow-rides": {
+		"props": {
+			"eyebrow": "Rides and classes",
+			"heading": "Coming up at Morrow",
+			"lead": "Rides leave from the shop and come back to it. Classes are small, so ask before you come.",
+			"events": [
+				{
+					"id": "ride-1",
+					"date": "Saturday 7 March",
+					"time": "8:30",
+					"title": "Café loop",
+					"group": "Group ride",
+					"summary": "A steady 40 km through the lanes to the farm café and back. No one is dropped.",
+					"place": "Meets at the shop",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:morrow-ride",
+						"alt": "Five cyclists riding single file along a quiet country lane"
+					},
+					"actionLabel": "Join this ride",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/rides"
+					}
+				},
+				{
+					"id": "ride-2",
+					"date": "Wednesday 11 March",
+					"time": "18:30",
+					"title": "Fix your own puncture",
+					"group": "Workshop class",
+					"summary": "Take a wheel out, find the hole, patch the tube and seat the tire. Bring your own bike.",
+					"place": "Morrow workshop",
+					"cost": "£15",
+					"image": {
+						"assetId": "@media:morrow-workshop",
+						"alt": "A mechanic in a canvas apron truing a wheel in a truing stand"
+					},
+					"actionLabel": "Ask about a place",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/rides"
+					}
+				},
+				{
+					"id": "ride-3",
+					"date": "Sunday 22 March",
+					"time": "9:00",
+					"title": "Hill reps for beginners",
+					"group": "Group ride",
+					"summary": "Three climbs on Beacon Lane at your own pace, with a coffee at the top.",
+					"place": "Meets at the shop",
+					"cost": "Free",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "Join this ride",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/rides"
+					}
+				},
+				{
+					"id": "ride-4",
+					"date": "Every Thursday",
+					"time": "19:00",
+					"title": "Open workshop night",
+					"group": "Workshop class",
+					"summary": "Use the stands and tools with a mechanic on hand.",
+					"place": "Morrow workshop",
+					"cost": "£5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"events": []
+		}
+	},
+	"one-item": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "Monday",
+					"time": "1pm",
+					"title": "First event",
+					"group": "Class",
+					"place": "Location",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"max-items": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "Day 1",
+					"time": "",
+					"title": "Event 1",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-2",
+					"date": "Day 2",
+					"time": "",
+					"title": "Event 2",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-3",
+					"date": "Day 3",
+					"time": "",
+					"title": "Event 3",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-4",
+					"date": "Day 4",
+					"time": "",
+					"title": "Event 4",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-5",
+					"date": "Day 5",
+					"time": "",
+					"title": "Event 5",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-6",
+					"date": "Day 6",
+					"time": "",
+					"title": "Event 6",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-7",
+					"date": "Day 7",
+					"time": "",
+					"title": "Event 7",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-8",
+					"date": "Day 8",
+					"time": "",
+					"title": "Event 8",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-9",
+					"date": "Day 9",
+					"time": "",
+					"title": "Event 9",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-10",
+					"date": "Day 10",
+					"time": "",
+					"title": "Event 10",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-11",
+					"date": "Day 11",
+					"time": "",
+					"title": "Event 11",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-12",
+					"date": "Day 12",
+					"time": "",
+					"title": "Event 12",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-13",
+					"date": "Day 13",
+					"time": "",
+					"title": "Event 13",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-14",
+					"date": "Day 14",
+					"time": "",
+					"title": "Event 14",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-15",
+					"date": "Day 15",
+					"time": "",
+					"title": "Event 15",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-16",
+					"date": "Day 16",
+					"time": "",
+					"title": "Event 16",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-17",
+					"date": "Day 17",
+					"time": "",
+					"title": "Event 17",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-18",
+					"date": "Day 18",
+					"time": "",
+					"title": "Event 18",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-19",
+					"date": "Day 19",
+					"time": "",
+					"title": "Event 19",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-20",
+					"date": "Day 20",
+					"time": "",
+					"title": "Event 20",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-21",
+					"date": "Day 21",
+					"time": "",
+					"title": "Event 21",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-22",
+					"date": "Day 22",
+					"time": "",
+					"title": "Event 22",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-23",
+					"date": "Day 23",
+					"time": "",
+					"title": "Event 23",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-24",
+					"date": "Day 24",
+					"time": "",
+					"title": "Event 24",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"posters": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "Monday",
+					"time": "1pm",
+					"title": "First event",
+					"group": "Class",
+					"place": "Location",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-2",
+					"date": "Friday",
+					"time": "Noon",
+					"title": "Second event",
+					"group": "Meeting",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "posters"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"events": [
+				{
+					"id": "event-1",
+					"date": "In the morning",
+					"time": "",
+					"title": "A longer title for the first item to check the line breaks on narrow screens",
+					"group": "",
+					"place": "",
+					"summary": "An explanation of the event, who can join and what they need to bring.",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"compact": {
+		"props": {
+			"showFilters": false
+		},
+		"variants": {
+			"layout": "compact"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "الفعاليات",
+			"events": [
+				{
+					"id": "event-1",
+					"date": "الخميس",
+					"time": "",
+					"title": "لقاء",
+					"group": "",
+					"place": "",
+					"summary": "",
+					"cost": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"morrow-posters": {
+		"variants": {
+			"layout": "posters"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Coming up at Morrow",
+			"lead": "",
+			"events": [
+				{
+					"id": "ride-1",
+					"date": "Saturday 7 March",
+					"time": "8:30",
+					"title": "Café loop",
+					"group": "Group ride",
+					"summary": "A steady 40 km through the lanes to the farm café and back. No one is dropped.",
+					"place": "Meets at the shop",
+					"cost": "Free",
+					"image": {
+						"assetId": "@media:morrow-ride",
+						"alt": "Five cyclists riding single file along a quiet country lane"
+					},
+					"actionLabel": "Join this ride",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/rides"
+					}
+				},
+				{
+					"id": "ride-2",
+					"date": "Wednesday 11 March",
+					"time": "18:30",
+					"title": "Fix your own puncture",
+					"group": "Workshop class",
+					"summary": "Take a wheel out, find the hole, patch the tube and seat the tire. Bring your own bike.",
+					"place": "Morrow workshop",
+					"cost": "£15",
+					"image": {
+						"assetId": "@media:morrow-workshop",
+						"alt": "A mechanic in a canvas apron truing a wheel in a truing stand"
+					},
+					"actionLabel": "Ask about a place",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/rides"
+					}
+				},
+				{
+					"id": "ride-3",
+					"date": "Sunday 22 March",
+					"time": "9:00",
+					"title": "Hill reps for beginners",
+					"group": "Group ride",
+					"summary": "Three climbs on Beacon Lane at your own pace, with a coffee at the top.",
+					"place": "Meets at the shop",
+					"cost": "Free",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "Join this ride",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/rides"
+					}
+				}
+			],
+			"imageShape": "landscape"
+		}
+	}
+}

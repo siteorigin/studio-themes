@@ -1,0 +1,890 @@
+{
+	"componentId": "features.grid",
+	"contractVersion": 1,
+	"name": "Services grid",
+	"description": "A directory of services with names, practical facts, short descriptions and links. Choose columns for larger pictures.",
+	"category": "content",
+	"tags": [
+		"services",
+		"features",
+		"cards",
+		"grid",
+		"benefits",
+		"offerings",
+		"what we do"
+	],
+	"icon": "layout-grid",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"maxLength": 100
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What we make, and how.",
+			"sampleDefault": true,
+			"maxLength": 180
+		},
+		"singleHeading": {
+			"type": "string",
+			"label": "Heading for one session",
+			"default": "",
+			"maxLength": 180,
+			"description": "Use this heading when the schedule shows one session. Leave blank to keep the main heading.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "schedule"
+					}
+				}
+			]
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Every job is quoted before anything is printed, and checked by hand before it leaves.",
+			"multiline": true,
+			"sampleDefault": true,
+			"maxLength": 520
+		},
+		"items": {
+			"type": "list",
+			"label": "Cards",
+			"itemLabel": "Card",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "book"
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "A photograph normally fills the column. Choose Small marks for logos or artwork that should keep its whole shape."
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Book repairs",
+					"sampleDefault": true,
+					"maxLength": 150
+				},
+				"note": {
+					"type": "string",
+					"label": "Note",
+					"default": "",
+					"maxLength": 60,
+					"description": "A short line under the name: from what price, how long, for whom."
+				},
+				"fact": {
+					"type": "string",
+					"label": "Practical fact",
+					"default": "",
+					"maxLength": 60,
+					"description": "A short fact such as a size, a level or a turnaround."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "Loose pages, broken spines and worn covers mended and resewn.",
+					"multiline": true,
+					"sampleDefault": true,
+					"maxLength": 600,
+					"description": "What this includes and who it is for."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 80,
+					"description": "Name the page or action. The link appears once it has a label and destination."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"related": {
+					"type": "richtext",
+					"label": "Linked references",
+					"default": [],
+					"description": "Connect to a reference field’s links when limiting the directory to one profile.",
+					"codeForm": "blocks"
+				},
+				"duration": {
+					"type": "string",
+					"label": "Duration",
+					"default": ""
+				},
+				"fee": {
+					"type": "string",
+					"label": "Fee",
+					"default": ""
+				},
+				"kicker": {
+					"type": "string",
+					"default": "",
+					"label": "Route label",
+					"description": "Mark a starting choice such as Meetings or Documents. In the grouped directory this choice heads a column."
+				},
+				"service": {
+					"type": "link",
+					"label": "Service page",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "In the grouped directory, choose the page of a starting choice to list this item under it."
+				},
+				"scope": {
+					"type": "string",
+					"label": "Service summary",
+					"default": "",
+					"description": "A short description of this item under that service."
+				},
+				"secondService": {
+					"type": "link",
+					"label": "Second service page",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "In the grouped directory, choose the page of a starting choice to list this item under it."
+				},
+				"secondScope": {
+					"type": "string",
+					"label": "Second service summary",
+					"default": "",
+					"description": "A short description of this item under that service."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"icon": "book-open",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Book printing",
+					"description": "Paperbacks and hardbacks printed from your file, checked by a person before a sheet is run.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"note": "From 25 copies",
+					"fact": ""
+				},
+				{
+					"id": "item-2",
+					"icon": "book",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hand binding",
+					"description": "Single copies and small editions sewn and cased by hand: theses, journals, gifts and repairs.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"note": "Cloth, leather, Coptic",
+					"fact": "1 copy"
+				},
+				{
+					"id": "item-3",
+					"icon": "mail",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Letterpress stationery",
+					"description": "Business cards, wedding stationery and notecards printed on a platen press, one sheet at a time.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"note": "Cards and invitations",
+					"fact": "A6"
+				},
+				{
+					"id": "item-4",
+					"icon": "image",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Large format",
+					"description": "Posters, plans and exhibition prints on paper or canvas, ready the next working day.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"note": "Posters to A0",
+					"fact": ""
+				}
+			],
+			"max": 12,
+			"titleField": "title",
+			"sampleDefault": true
+		},
+		"visual": {
+			"type": "enum",
+			"label": "Card pictures",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Picture or icon"
+				},
+				{
+					"value": "pictures",
+					"label": "Pictures only"
+				},
+				{
+					"value": "marks",
+					"label": "Small marks"
+				},
+				{
+					"value": "icons",
+					"label": "Icons only"
+				},
+				{
+					"value": "none",
+					"label": "Text only"
+				}
+			],
+			"description": "Picture or icon uses the icon wherever a picture is missing. Small marks fit the whole picture at a common height."
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Landscape 4∶3"
+				},
+				{
+					"value": "wide",
+					"label": "Wide 16∶9"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait 4∶5"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "visual",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"prop": "visual",
+						"equals": "pictures"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "ledger"
+					},
+					"value": "square"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "four-columns"
+					},
+					"value": "square"
+				}
+			]
+		},
+		"linkStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "text",
+			"options": [
+				{
+					"value": "text",
+					"label": "Text with arrow"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline button"
+				}
+			]
+		},
+		"relatedSlug": {
+			"type": "string",
+			"label": "Limit to a related entry",
+			"default": "",
+			"description": "On a profile page, bind to its slug and connect each row’s linked references. Leave blank for the full directory."
+		},
+		"referenceLabel": {
+			"type": "string",
+			"default": "",
+			"label": "Reference label",
+			"description": "Introduce related links, for example “with” before the tutor’s name. Leave blank to hide."
+		},
+		"timePrefix": {
+			"type": "string",
+			"default": "",
+			"label": "Before the start time",
+			"description": "In a schedule, join the duration and start time, for example “3 hours from 10 am”. Leave blank to keep the time with the date.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "schedule"
+					}
+				}
+			]
+		},
+		"routeView": {
+			"type": "enum",
+			"label": "Starting choices",
+			"default": "all",
+			"description": "A route label marks a starting choice. Keep those choices first even when new entries arrive.",
+			"options": [
+				{
+					"value": "all",
+					"label": "Show all in list order"
+				},
+				{
+					"value": "starts",
+					"label": "Starting choices, or all if none are marked"
+				},
+				{
+					"value": "index",
+					"label": "Group entries under their services"
+				}
+			]
+		},
+		"showRates": {
+			"type": "boolean",
+			"label": "Show rates",
+			"default": false,
+			"description": "Set the practical fact as a price and the short note as its unit.",
+			"group": "Display"
+		},
+		"moreLabel": {
+			"type": "string",
+			"label": "Full list label",
+			"default": "",
+			"maxLength": 96
+		},
+		"moreLink": {
+			"type": "link",
+			"label": "Full list destination",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"serviceActions": {
+			"type": "list",
+			"label": "Service buttons",
+			"itemLabel": "Button",
+			"description": "In a grouped directory, choose the service page to put this button below its entries. Buttons without a matching service follow the directory.",
+			"fields": {
+				"service": {
+					"type": "link",
+					"label": "Service page",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"instructions": {
+					"type": "string",
+					"label": "Instructions",
+					"default": "",
+					"multiline": true,
+					"maxLength": 320
+				},
+				"label": {
+					"type": "string",
+					"label": "Button label",
+					"default": "",
+					"maxLength": 96
+				},
+				"link": {
+					"type": "link",
+					"label": "Button destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": []
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"singleHeading",
+		"items.description",
+		"items.fact",
+		"items.image",
+		"items.linkLabel",
+		"items.note",
+		"items.title",
+		"lead",
+		"moreLabel",
+		"items.duration",
+		"items.fee",
+		"items.scope",
+		"items.secondScope",
+		"serviceActions.instructions",
+		"serviceActions.label"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "introSplit",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "introHeading",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "introCopy",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "grid",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"unless": {
+								"$prop": "relatedSlug"
+							},
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "card",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "cardTitle",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "md-description",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "cardLink",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--features-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "Width out of twelve columns for a pinned heading or the start of a ruled row. A single service also uses these proportions.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wider cards"
+						},
+						{
+							"value": 5,
+							"label": "Wide cards"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": []
+		},
+		"introSplit": {
+			"nodeId": "introSplit",
+			"label": "Heading and supporting text",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"introHeadingShare": {
+					"css": "--features-intro-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the supporting text above the cards, from desktop up; the text takes the rest. The sticky split keeps them stacked.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"introHeading": {
+			"nodeId": "introHeading",
+			"label": "Heading side",
+			"styleControls": []
+		},
+		"introCopy": {
+			"nodeId": "introCopy",
+			"label": "Supporting text side",
+			"styleControls": []
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Card grid",
+			"styleControls": [
+				"columns",
+				"gridTemplateRows",
+				"gridAutoFlow",
+				"gridAutoRows",
+				"gridAutoColumns",
+				"rowGap"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"cardTitle": {
+			"nodeId": "cardTitle",
+			"label": "Card title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Card text",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"cardImage": {
+			"nodeId": "cardImage",
+			"label": "Card picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"cardIcon": {
+			"nodeId": "cardIcon",
+			"label": "Card icon",
+			"styleControls": [
+				"color",
+				"background",
+				"width",
+				"height"
+			]
+		},
+		"cardFrame": {
+			"nodeId": "cardFrame",
+			"label": "Card picture frame",
+			"styleControls": [
+				"radius"
+			],
+			"list": "items"
+		},
+		"cardLink": {
+			"nodeId": "cardLink",
+			"label": "Card action",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and cards",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"grid"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Heading and supporting text",
+			"part": "introSplit",
+			"variable": "introHeadingShare",
+			"between": [
+				"introHeading",
+				"introCopy"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Directory"
+				},
+				"three-columns": {
+					"label": "Three columns"
+				},
+				"two-columns": {
+					"label": "Two columns"
+				},
+				"four-columns": {
+					"label": "Four columns"
+				},
+				"sticky-split": {
+					"label": "Heading pinned beside cards",
+					"fullListingOnly": true
+				},
+				"schedule": {
+					"label": "Course schedule"
+				},
+				"ledger": {
+					"label": "Ruled list"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,294 @@
+{
+	"foldwell-contact": {
+		"props": {
+			"eyebrow": "Contact",
+			"heading": "Talk to the people who print it",
+			"lead": "Send your file or a question about paper and bindings. We reply the same working day.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "01632 960 418",
+					"link": {
+						"type": "tel",
+						"target": "+441632960418"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "print@foldwellpress.example",
+					"link": {
+						"type": "email",
+						"target": "print@foldwellpress.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Bindery and shop",
+					"value": "Unit 4, Tanner’s Yard, Kendal LA9 4HE",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Open",
+					"value": "Monday to Friday, 9:00–17:30",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Ask for a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			}
+		}
+	},
+	"long-values": {
+		"props": {
+			"eyebrow": "A short label that runs longer than most",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"actionLabel": "An action with a longer label",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Email for general questions and anything else",
+					"value": "a.long.mailbox.name@a-much-longer-domain-name.example.com",
+					"link": {
+						"type": "email",
+						"target": "a.long.mailbox.name@a-much-longer-domain-name.example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134 extension 2025",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "Second floor, a building with a long name, a street with a long name, a town, a region and a ZIP code",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Weekdays, 9am to 5pm, and the first weekend of each month by arrangement",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"full-list": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "phone",
+					"label": "Second phone",
+					"value": "+1 555 0178",
+					"link": {
+						"type": "tel",
+						"target": "+15550178"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "Street address, Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "map-pin",
+					"label": "Second address",
+					"value": "Another street, Another town",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Weekdays, 9am to 5pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"icon": "mail",
+					"label": "Second email",
+					"value": "info@example.com",
+					"link": {
+						"type": "email",
+						"target": "info@example.com"
+					}
+				},
+				{
+					"id": "item-8",
+					"icon": "link",
+					"label": "Website",
+					"value": "example.com",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"list-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"no-methods": {
+		"props": {
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"items": []
+		}
+	},
+	"details-first": {
+		"variants": {
+			"layout": "details-first"
+		}
+	},
+	"stacked": {
+		"props": {
+			"iconPlacement": "hidden"
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"columns": {
+		"props": {
+			"showRules": false,
+			"actionStyle": "link"
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"foldwell-columns-inverse": {
+		"variants": {
+			"layout": "columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Talk to the people who print it",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "01632 960 418",
+					"link": {
+						"type": "tel",
+						"target": "+441632960418"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "print@foldwellpress.example",
+					"link": {
+						"type": "email",
+						"target": "print@foldwellpress.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Bindery and shop",
+					"value": "Unit 4, Tanner’s Yard, Kendal LA9 4HE",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			]
+		}
+	}
+}

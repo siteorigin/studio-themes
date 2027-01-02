@@ -1,0 +1,45 @@
+{
+	"foldwell-visit": {
+		"props": {
+			"url": "https://cal.com/foldwell-press/workshop-visit",
+			"title": "Book a half-hour visit to the workshop",
+			"size": "fixed",
+			"height": 560,
+			"caption": "Come and handle the papers and bindings before you order. Visits are on weekdays between 8 and 5."
+		}
+	},
+	"titled-empty": {
+		"props": {
+			"title": "A short title for the embedded content",
+			"caption": "A caption that says what the embedded content is."
+		}
+	},
+	"click-to-load": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "A short title for the embedded content",
+			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"fixed-height": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "A short title for the embedded content",
+			"size": "fixed",
+			"height": 320
+		}
+	},
+	"caption-above": {
+		"props": {
+			"captionAlign": "center"
+		},
+		"variants": {
+			"layout": "above"
+		}
+	},
+	"caption-beside": {
+		"variants": {
+			"layout": "beside"
+		}
+	}
+}

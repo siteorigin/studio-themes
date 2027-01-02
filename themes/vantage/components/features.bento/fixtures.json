@@ -1,0 +1,345 @@
+{
+	"foldwell-press": {
+		"props": {
+			"eyebrow": "Foldwell Press",
+			"heading": "Printing prices",
+			"lead": "",
+			"featured": {
+				"title": "Short-run books",
+				"description": "25 A5 paperbacks from $9 each for 120 pages on cream paper. We bind a proof for you to check before printing.",
+				"image": {
+					"assetId": "@media:foldwell-proofs",
+					"alt": "An open sewn book lies flat behind a glued book whose pages curve into the spine."
+				},
+				"linkLabel": "Compare print runs",
+				"link": {
+					"type": "entry",
+					"target": "en_bookprinting"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Letterpress cards",
+					"description": "100 A6 cards from $140. The price includes the printing plate.",
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
+					},
+					"linkLabel": "Letterpress details",
+					"link": {
+						"type": "entry",
+						"target": "en_letterpress"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Posters",
+					"description": "One A1 poster from $18. Send your file by noon for pickup the next business day.",
+					"image": {
+						"assetId": "@media:foldwell-large-format",
+						"alt": "A wide-format printer feeding out a large blue and gray poster print"
+					},
+					"linkLabel": "Poster sizes and paper",
+					"link": {
+						"type": "entry",
+						"target": "en_largeformat"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Second card",
+					"description": "A sentence or two about the second card.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Third card",
+					"description": "A sentence or two about the third card.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Fourth card",
+					"description": "A sentence or two about the fourth card.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Fifth card",
+					"description": "A sentence or two about the fifth card.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Sixth card",
+					"description": "A sentence or two about the sixth card.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Seventh card",
+					"description": "A sentence or two about the seventh card.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "Eighth card",
+					"description": "A sentence or two about the eighth card.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			],
+			"featured": {
+				"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+				"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "A text link",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/link"
+				}
+			}
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "First card",
+					"description": "A sentence or two about the first card.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"kestrel-banner-dark": {
+		"props": {
+			"heading": "What we bring to the room",
+			"lead": "",
+			"featured": {
+				"title": "A crew who set up and stay",
+				"description": "Every hire over 80 guests comes with an engineer who runs the evening and packs down after the last song.",
+				"image": {
+					"assetId": "@media:kestrel-horizon",
+					"alt": "Crew setting up a low stage under a lighting rig in a warehouse, flight cases on the floor"
+				},
+				"linkLabel": "Check dates",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Sound",
+					"description": "Speakers, desks and microphones for halls, marquees and fields.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Staging",
+					"description": "Low stages and truss, built on the day and taken away the next.",
+					"image": {
+						"assetId": "@media:kestrel-staging",
+						"alt": "Two crew members carrying a length of aluminum truss across a field beside a marquee at sunset"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Lighting",
+					"description": "Festoons, washes and a small rig for a band.",
+					"image": {
+						"assetId": "@media:kestrel-hall",
+						"alt": "A village hall with long dressed tables, festoon lights and two speakers on stands at dusk"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "banner",
+			"tone": "muted"
+		}
+	},
+	"saturday-end-inverse": {
+		"props": {
+			"heading": "Something for every Saturday",
+			"lead": "",
+			"featured": {
+				"title": "Clay for beginners",
+				"description": "Six Saturday mornings at the wheel, with clay, glazes and firing included.",
+				"image": {
+					"assetId": "@media:saturday-thumbprint",
+					"alt": "A small unglazed clay pinch pot with thumbprints pressed into its rim"
+				},
+				"linkLabel": "",
+				"link": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Watercolor evenings",
+					"description": "Landscapes at the easel, one evening a week.",
+					"image": {
+						"assetId": "@media:saturday-painting",
+						"alt": "Adults painting watercolor landscapes at easels under warm lamps"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Growing food",
+					"description": "A season in the school garden, from seed to supper.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Bookbinding",
+					"description": "Fold, sew and cover a notebook in a morning.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured-end",
+			"tone": "inverse"
+		}
+	}
+}

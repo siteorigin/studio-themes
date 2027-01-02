@@ -1,0 +1,61 @@
+{
+	"morrow-bikes": {
+		"props": {
+			"heading": "Bikes",
+			"headingLevel": "h1",
+			"imageShape": "landscape",
+			"imageFit": "contain"
+		}
+	},
+	"morrow-parts-four": {
+		"props": {
+			"heading": "Parts and accessories",
+			"lead": "Tubes, chains, lights and locks we fit in the workshop every week, ready to collect from the Ancoats shop."
+		},
+		"variants": {
+			"layout": "four-columns"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"cards-in-full": {
+		"props": {
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "A quick add label",
+			"pageSize": 4,
+			"moreLabel": "A show more label"
+		}
+	},
+	"with-filters": {
+		"props": {
+			"lead": "A sentence or two on what this collection holds."
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters"
+				}
+			]
+		}
+	},
+	"own-messages": {
+		"props": {
+			"loadingMessage": "A loading message of your own",
+			"emptyMessage": "A message for when nothing is found",
+			"errorMessage": "A message for when the store cannot be reached",
+			"retryLabel": "Try once more"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": "",
+			"lead": ""
+		}
+	}
+}

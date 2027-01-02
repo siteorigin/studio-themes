@@ -1,0 +1,353 @@
+{
+	"componentId": "shop.product-card",
+	"contractVersion": 1,
+	"name": "Product card",
+	"description": "One product from your Shopify store with its picture, price and availability, linked to its page: as a card, or large as a featured product.",
+	"category": "commerce",
+	"tags": [
+		"shop",
+		"shopify",
+		"product",
+		"featured product",
+		"store",
+		"ecommerce",
+		"card"
+	],
+	"icon": "tag",
+	"properties": {
+		"product": {
+			"type": "shopify",
+			"label": "Product",
+			"bindingKind": "product",
+			"default": null,
+			"description": "Empty: the product the page’s address names."
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h3",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"showVendor": {
+			"type": "boolean",
+			"label": "Show vendor",
+			"default": false,
+			"group": "Product cards"
+		},
+		"showBadge": {
+			"type": "boolean",
+			"label": "Show sold-out and sale badges",
+			"default": true,
+			"group": "Product cards"
+		},
+		"quickAdd": {
+			"type": "boolean",
+			"label": "Quick add button",
+			"default": false,
+			"group": "Product cards",
+			"description": "Adds a product that has one variant to the cart; one with options opens its page."
+		},
+		"quickAddLabel": {
+			"type": "string",
+			"label": "Quick add label",
+			"default": "",
+			"group": "Product cards",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 76,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "quickAdd",
+						"equals": true
+					}
+				}
+			]
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "portrait",
+			"options": [
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape (4:3)"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "original",
+					"label": "Uncropped"
+				}
+			],
+			"group": "Pictures"
+		},
+		"imageFit": {
+			"type": "enum",
+			"label": "Image fit",
+			"default": "cover",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Fit inside"
+				}
+			],
+			"group": "Pictures",
+			"rules": [
+				{
+					"when": {
+						"prop": "imageShape",
+						"equals": "original"
+					},
+					"effect": "hide"
+				}
+			]
+		},
+		"emptyMessage": {
+			"type": "string",
+			"label": "Nothing found message",
+			"default": "",
+			"group": "Messages",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 320
+		},
+		"loadingMessage": {
+			"type": "string",
+			"label": "Loading message",
+			"default": "",
+			"group": "Messages",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 200
+		},
+		"errorMessage": {
+			"type": "string",
+			"label": "Could not load message",
+			"default": "",
+			"group": "Messages",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 320
+		},
+		"retryLabel": {
+			"type": "string",
+			"label": "Try again button",
+			"default": "",
+			"group": "Messages",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 72
+		},
+		"framed": {
+			"type": "boolean",
+			"label": "Colored surround",
+			"default": false,
+			"group": "Presentation",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "featured"
+					},
+					"value": true
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "reversed"
+					},
+					"value": true
+				}
+			]
+		},
+		"align": {
+			"type": "enum",
+			"label": "Card position",
+			"default": "center",
+			"options": [
+				{
+					"value": "start",
+					"label": "Start"
+				},
+				{
+					"value": "center",
+					"label": "Center"
+				},
+				{
+					"value": "end",
+					"label": "End"
+				}
+			],
+			"group": "Presentation",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "card"
+					},
+					"effect": "show"
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Product card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"gap",
+				"maxWidth"
+			]
+		},
+		"cardImage": {
+			"nodeId": "cardImage",
+			"label": "Product image",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"background"
+			]
+		},
+		"cardTitle": {
+			"nodeId": "cardTitle",
+			"label": "Product title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardVendor": {
+			"nodeId": "cardVendor",
+			"label": "Vendor",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardPrice": {
+			"nodeId": "cardPrice",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardBadge": {
+			"nodeId": "cardBadge",
+			"label": "Badge",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"radius"
+			]
+		},
+		"cardAction": {
+			"nodeId": "cardAction",
+			"label": "Quick add button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "card",
+			"options": {
+				"card": {
+					"label": "Card"
+				},
+				"featured": {
+					"label": "Featured"
+				},
+				"reversed": {
+					"label": "Featured, picture last"
+				}
+			}
+		}
+	}
+}

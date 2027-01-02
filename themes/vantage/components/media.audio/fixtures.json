@@ -1,0 +1,160 @@
+{
+	"saturday-episode": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Before pottery class",
+			"lead": "Arlene Shechet talks about glazing clay and shaping the space inside a hollow sculpture.",
+			"title": "A Night Out and Y Wabi N",
+			"artist": "Whitney Museum of American Art",
+			"audio": {
+				"url": "https://whitneymedia.org/assets/audio/2508/ENG_650_Shechet_EDITED_2.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "See the sculpture Y Wabi N",
+							"link": {
+								"type": "url",
+								"target": "https://whitney.org/collection/works/32990"
+							}
+						},
+						{
+							"text": " or "
+						},
+						{
+							"text": "read the transcript",
+							"link": {
+								"type": "url",
+								"target": "https://whitney.org/media/45736"
+							}
+						},
+						{
+							"text": " on the Whitney’s website."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "Artwork and transcript",
+			"showDownload": false,
+			"downloadLabel": "Download the recording"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"artist": "A longer line about the recording, such as the name of the series it belongs to",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A subheading inside the text"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A first point in a list"
+							}
+						],
+						[
+							{
+								"text": "A second point, a little longer than the first"
+							}
+						],
+						[
+							{
+								"text": "A third point with "
+							},
+							{
+								"text": "a link",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							}
+						]
+					]
+				}
+			]
+		}
+	},
+	"recording": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"title": "A title for the recording",
+			"artist": "Who made it",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence or two of what is said in the recording."
+						}
+					]
+				}
+			],
+			"showDownload": true
+		}
+	},
+	"no-recording": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"title": "",
+			"artist": "",
+			"audio": {
+				"url": ""
+			},
+			"transcript": []
+		}
+	},
+	"foldwell-inverse": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"title": "How we choose paper for a book",
+			"artist": "Foldwell Press",
+			"audio": {
+				"url": "https://example.com/foldwell/choosing-paper.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A book's paper decides how it opens, how the type looks and how long it lasts. We usually suggest an uncoated 100 gsm stock for text, and a heavier coated stock where there are photographs."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

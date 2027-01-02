@@ -224,7 +224,7 @@ try {
     try {
       const state =
         t.starter === 'showcase'
-          ? showcaseState({ site: themeId, packs: registered, fixture: (p, id) => firstFixture(root, p, id) })
+          ? showcaseState({ site: themeId, packs: registered, shopSamples, fixture: (p, id) => firstFixture(root, p, id) })
           : createStarterState(t.starter, sampleSiteName(themeId, t.starter), true, themeId, t.variation);
       const buildDir = await buildSite(workDir, sharedModulesDir, state, currentRelease.files, releases);
       const pages = discoverRoutes(buildDir, showcasePages(state));

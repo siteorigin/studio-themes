@@ -1,0 +1,111 @@
+{
+	"componentId": "shop.variant-selector",
+	"contractVersion": 1,
+	"name": "Variant selector",
+	"description": "The options of the product in the Product details section around it, as buttons, dropdowns or swatches. Sold-out and unavailable choices say so.",
+	"category": "commerce",
+	"tags": [
+		"shop",
+		"shopify",
+		"product",
+		"variants",
+		"options",
+		"swatches",
+		"size",
+		"color"
+	],
+	"icon": "list-checks",
+	"insertAs": "element",
+	"properties": {},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Options",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"options": {
+			"nodeId": "options",
+			"label": "Option groups",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Option",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"legend": {
+			"nodeId": "legend",
+			"label": "Option name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"option": {
+			"nodeId": "option",
+			"label": "Option value",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"swatch": {
+			"nodeId": "swatch",
+			"label": "Swatch",
+			"styleControls": [
+				"radius",
+				"border",
+				"width",
+				"height"
+			]
+		}
+	},
+	"variantAxes": {
+		"presentation": {
+			"label": "Options as",
+			"prop": "variant_presentation",
+			"default": "buttons",
+			"options": {
+				"buttons": {
+					"label": "Buttons"
+				},
+				"dropdowns": {
+					"label": "Dropdowns"
+				},
+				"swatches": {
+					"label": "Swatches"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "wrap",
+			"options": {
+				"wrap": {
+					"label": "Wrap choices"
+				},
+				"stacked": {
+					"label": "One per line"
+				}
+			}
+		}
+	}
+}

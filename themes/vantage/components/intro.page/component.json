@@ -1,0 +1,497 @@
+{
+	"componentId": "intro.page",
+	"contractVersion": 1,
+	"name": "Page introduction",
+	"description": "Introduce a page with a title, a useful fact, a route back and an optional photograph of the work.",
+	"category": "hero",
+	"tags": [
+		"intro",
+		"title",
+		"page header",
+		"heading",
+		"inner page",
+		"breadcrumb",
+		"breadcrumbs",
+		"sign"
+	],
+	"icon": "heading-1",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"maxLength": 100,
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Page title",
+			"sampleDefault": true,
+			"maxLength": 180,
+			"group": "Text",
+			"description": "Set one clear promise. Choose Compact for longer lines."
+		},
+		"turn": {
+			"type": "string",
+			"label": "Title turn",
+			"default": "",
+			"group": "Text",
+			"maxLength": 80,
+			"description": "Optional second phrase to finish the thought."
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Description",
+			"default": "",
+			"multiline": true,
+			"maxLength": 520,
+			"group": "Text",
+			"description": "A sentence that says what this page covers."
+		},
+		"detail": {
+			"type": "image",
+			"label": "Opening photograph",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "Set the focal position on Image and check both screens. Choose Show whole picture to protect people or lettering."
+		},
+		"detailFact": {
+			"type": "string",
+			"label": "Practical fact",
+			"default": "",
+			"group": "Media",
+			"maxLength": 60,
+			"description": "A short fact under the title, such as a size or turnaround."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Actions",
+			"maxLength": 92,
+			"description": "The page's next step, beside its description: the one thing a visitor who has read this far does next, such as “Check a date” or “Enroll”. Leave it empty for no button."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"titleSize": {
+			"type": "enum",
+			"label": "Title size",
+			"default": "regular",
+			"options": [
+				{
+					"value": "compact",
+					"label": "Compact"
+				},
+				{
+					"value": "regular",
+					"label": "Page title"
+				},
+				{
+					"value": "large",
+					"label": "Large"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "centered"
+					},
+					"value": "large"
+				}
+			],
+			"description": "Controls the size on the page. The heading level sets its place in the document.",
+			"group": "Display"
+		},
+		"headingEntrance": {
+			"type": "enum",
+			"label": "Heading entrance",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "words",
+					"label": "Words"
+				}
+			],
+			"description": "Reveal the title word by word. It appears in full for people who prefer reduced motion.",
+			"group": "Display"
+		},
+		"showBreadcrumbs": {
+			"type": "boolean",
+			"label": "Show breadcrumb",
+			"default": false,
+			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home.",
+			"group": "Display"
+		},
+		"showRule": {
+			"type": "boolean",
+			"label": "Rule below the introduction",
+			"default": false,
+			"group": "Display"
+		},
+		"ruleColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Rule color",
+			"group": "Display",
+			"default": {
+				"token": "color.accent"
+			},
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showRule",
+						"equals": true
+					}
+				}
+			]
+		},
+		"carryTitle": {
+			"type": "boolean",
+			"default": false,
+			"label": "Pass title to inquiry",
+			"description": "For a local form with an inquiry field. Visitors can edit the suggested subject."
+		},
+		"inverseEdge": {
+			"type": "boolean",
+			"default": false,
+			"label": "Cut into an inverse section",
+			"description": "Match the edge to the section below when its tone is Inverse."
+		},
+		"sessionLabel": {
+			"type": "string",
+			"default": "When",
+			"label": "Date label"
+		},
+		"feeLabel": {
+			"type": "string",
+			"default": "Fee",
+			"label": "Fee label"
+		},
+		"fee": {
+			"type": "string",
+			"default": "",
+			"label": "Session fee"
+		},
+		"session": {
+			"type": "string",
+			"default": "",
+			"label": "Session date",
+			"description": "Shown below the title and passed with it as a reminder on the inquiry form."
+		},
+		"otherLabel": {
+			"type": "string",
+			"default": "",
+			"label": "Second link label",
+			"description": "A different route, such as a written quote alongside a meeting request."
+		},
+		"otherLink": {
+			"type": "link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"label": "Second link"
+		},
+		"pictureFit": {
+			"type": "enum",
+			"label": "Picture crop",
+			"default": "auto",
+			"group": "Media",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Automatic"
+				},
+				{
+					"value": "contain",
+					"label": "Show whole picture"
+				},
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				}
+			],
+			"description": "Automatic keeps portraits and panoramas whole. Choose Show whole picture for a group near either edge or to protect lettering."
+		},
+		"priceBasis": {
+			"type": "string",
+			"label": "What the price covers",
+			"default": "",
+			"group": "Text",
+			"description": "A short note beside the session fee or offer price, such as “including materials” or “labor per wheel”."
+		},
+		"terms": {
+			"type": "string",
+			"label": "Price or terms",
+			"default": "",
+			"group": "Text",
+			"description": "A separate line below the heading, alongside any practical fact."
+		},
+		"subject": {
+			"type": "string",
+			"label": "Inquiry subject",
+			"default": "",
+			"description": "When passing a title to the form, use this instead of the visible heading. Leave the heading and lead empty for a short repeat action.",
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"sessionLabel",
+		"feeLabel",
+		"fee",
+		"eyebrow",
+		"turn",
+		"terms",
+		"priceBasis",
+		"lead",
+		"detail",
+		"detailFact",
+		"actionLabel",
+		"otherLabel"
+	],
+	"slots": {
+		"metadata": {
+			"label": "Below the title",
+			"description": "A publication date or byline that belongs with the heading.",
+			"primitives": ["text"],
+			"max": 1
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight",
+				"color"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Copy",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"titleShare": {
+					"css": "--intro-share",
+					"kind": "number",
+					"label": "Title width",
+					"description": "Columns for the title beside a description on a wide screen. The title takes all the space when there is no description.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide description"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide title"
+						},
+						{
+							"value": 8,
+							"label": "Widest title"
+						}
+					]
+				}
+			}
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title group",
+			"styleControls": []
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description column",
+			"styleControls": [
+				"paddingInline"
+			]
+		},
+		"breadcrumb": {
+			"nodeId": "breadcrumb",
+			"label": "Breadcrumbs",
+			"styleControls": [
+				"color"
+			]
+		},
+		"turn": {
+			"nodeId": "turn",
+			"label": "Title turn",
+			"styleControls": [
+				"fontWeight",
+				"color"
+			]
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Image",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"hidden"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "muted",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Company color"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "At the start"
+				},
+				"centered": {
+					"label": "Centered"
+				},
+				"reading": {
+					"label": "Reading column"
+				},
+				"split": {
+					"label": "Title beside description"
+				},
+				"offer": {
+					"label": "Price and action beside description"
+				}
+			}
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Title and description",
+			"part": "content",
+			"variable": "titleShare",
+			"between": [
+				"title",
+				"description"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	]
+}

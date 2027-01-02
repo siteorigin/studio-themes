@@ -1,0 +1,252 @@
+{
+	"kestrel-hire": {
+		"props": {
+			"eyebrow": "Kestrel Event Hire",
+			"heading": "How it works",
+			"lead": "",
+			"imageShape": "wide",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Your quote",
+					"description": "Send us your date, venue and guest count. We’ll check availability and recommend a stage size and sound system.",
+					"image": {
+						"assetId": "@media:kestrel-hall",
+						"alt": "A reception hall with long tables and strings of lights"
+					},
+					"linkLabel": "Email the crew",
+					"link": {
+						"type": "email",
+						"target": "bookings@kestrelhire.example"
+					}
+				},
+				{
+					"id": "s2",
+					"title": "Stage setup",
+					"description": "For an outdoor event, we walk the site with you first. Our crew levels the stage, fits the steps and sets up the lights.",
+					"image": {
+						"assetId": "@media:kestrel-horizon",
+						"alt": "A crew fitting stage decks under a lighting rig"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"title": "Soundcheck",
+					"description": "Before guests arrive, our engineer tests the microphones and speakers. If you’ve booked a band, we’ll run a soundcheck with them.",
+					"image": {
+						"assetId": "@media:kestrel-faders",
+						"alt": "A hand adjusting a fader on a mixing console"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"title": "Pickup",
+					"description": "We agree on a pickup time with you and the venue. Our crew takes everything down that night or first thing the next morning.",
+					"image": {
+						"assetId": "@media:kestrel-staging",
+						"alt": "Two crew members carrying a section of truss across a field"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Second step",
+					"description": "A sentence or two about the second step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Third step",
+					"description": "A sentence or two about the third step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Fourth step",
+					"description": "A sentence or two about the fourth step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Fifth step",
+					"description": "A sentence or two about the fifth step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Sixth step",
+					"description": "A sentence or two about the sixth step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Seventh step",
+					"description": "A sentence or two about the seventh step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "Eighth step",
+					"description": "A sentence or two about the eighth step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "First step",
+					"description": "A sentence or two about the first step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"steps": []
+		}
+	},
+	"inline": {
+		"props": {
+			"numbered": true,
+			"startStep": 2
+		},
+		"variants": {
+			"layout": "inline"
+		}
+	},
+	"expanded": {
+		"props": {
+			"imageShape": "wide"
+		},
+		"variants": {
+			"layout": "expanded"
+		}
+	},
+	"steady": {
+		"props": {
+			"stickyPicture": false,
+			"imageShape": "original"
+		},
+		"variants": {
+			"layout": "media-first"
+		}
+	},
+	"morrow-service-inverse": {
+		"props": {
+			"eyebrow": "Workshop",
+			"heading": "What happens at a full service",
+			"lead": "",
+			"numbered": true,
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Check-over at the counter",
+					"description": "We look over the bike with you and write down anything you have noticed.",
+					"image": {
+						"assetId": "@media:morrow-horizon",
+						"alt": "Bicycles hanging along a white brick wall"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"title": "Strip, clean and true",
+					"description": "Drivetrain off and cleaned, wheels trued, bearings checked and regreased.",
+					"image": {
+						"assetId": "@media:morrow-workshop",
+						"alt": "A mechanic truing a wheel"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"title": "Road test and collect",
+					"description": "Every bike is ridden round the block before we call you to collect it.",
+					"image": {
+						"assetId": "@media:morrow-ride",
+						"alt": "Five cyclists riding single file along a lane"
+					},
+					"linkLabel": "Book in your bike",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "inverse"
+		}
+	}
+}

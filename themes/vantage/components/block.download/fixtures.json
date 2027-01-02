@@ -1,0 +1,130 @@
+{
+	"foldwell-guides": {
+		"props": {
+			"heading": "File preparation guides",
+			"files": [
+				{
+					"id": "f1",
+					"title": "Setting up a book for print",
+					"format": "PDF",
+					"size": "1.2 MB",
+					"description": "Page sizes, margins, bleed and how to export a print-ready PDF.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/book-setup.pdf"
+					}
+				},
+				{
+					"id": "f2",
+					"title": "Cover template, 148 × 210 mm",
+					"format": "INDD",
+					"size": "640 KB",
+					"description": "With guides for a spine of 6 to 24 mm.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/cover.indd"
+					}
+				},
+				{
+					"id": "f3",
+					"title": "Paper and cloth samples list",
+					"format": "XLSX",
+					"size": "48 KB",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "640px"
+				}
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"files": [
+				{
+					"id": "item-1",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/first-file.pdf"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Second file",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "A sentence or two about the second file.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Third file",
+					"format": "ZIP",
+					"size": "2.4 MB",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-file": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "The only file",
+					"format": "",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"files": []
+		}
+	},
+	"saturday-dark": {
+		"props": {
+			"heading": "Take-home sheet",
+			"files": [],
+			"sheetTitle": "Watercolor landscapes",
+			"sheet": "1. Paint a strip of sky in clean water.\n2. Touch one edge with blue and tilt the paper.\n3. Let it dry before adding the hills."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "560px"
+				}
+			}
+		}
+	}
+}

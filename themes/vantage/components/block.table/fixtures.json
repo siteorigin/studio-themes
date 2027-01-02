@@ -1,0 +1,306 @@
+{
+	"kestrel-rates": {
+		"props": {
+			"caption": "Day hire rates",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "kit",
+						"label": "Equipment"
+					},
+					{
+						"id": "room",
+						"label": "Room size"
+					},
+					{
+						"id": "day",
+						"label": "Per day",
+						"align": "end"
+					},
+					{
+						"id": "extra",
+						"label": "Extra day",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"kit": [
+								{
+									"text": "Small PA"
+								}
+							],
+							"room": [
+								{
+									"text": "Up to 80 people"
+								}
+							],
+							"day": [
+								{
+									"text": "£95.00"
+								}
+							],
+							"extra": [
+								{
+									"text": "£45.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"kit": [
+								{
+									"text": "Medium PA with subs"
+								}
+							],
+							"room": [
+								{
+									"text": "Up to 200 people"
+								}
+							],
+							"day": [
+								{
+									"text": "£220.00"
+								}
+							],
+							"extra": [
+								{
+									"text": "£110.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"kit": [
+								{
+									"text": "Stage, 4 × 3 m"
+								}
+							],
+							"room": [
+								{
+									"text": "Any hall"
+								}
+							],
+							"day": [
+								{
+									"text": "£180.00"
+								}
+							],
+							"extra": [
+								{
+									"text": "£90.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"kit": [
+								{
+									"text": "Wash lights, set of 8"
+								}
+							],
+							"room": [
+								{
+									"text": "Up to 300 people"
+								}
+							],
+							"day": [
+								{
+									"text": "£140.00"
+								}
+							],
+							"extra": [
+								{
+									"text": "£70.00"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"density": "default"
+		}
+	},
+	"short": {
+		"props": {
+			"caption": "Sizes",
+			"rowHeaders": true,
+			"shortLabels": true,
+			"table": {
+				"columns": [
+					{
+						"id": "code",
+						"label": "Code"
+					},
+					{
+						"id": "size",
+						"label": "Size"
+					}
+				],
+				"rows": [
+					{
+						"id": "s",
+						"cells": {
+							"code": [
+								{
+									"text": "S"
+								}
+							],
+							"size": [
+								{
+									"text": "Small"
+								}
+							]
+						}
+					},
+					{
+						"id": "m",
+						"cells": {
+							"code": [
+								{
+									"text": "M"
+								}
+							],
+							"size": [
+								{
+									"text": "Medium"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"density": "relaxed"
+		}
+	},
+	"morrow-service-striped": {
+		"props": {
+			"caption": "",
+			"rowHeaders": true,
+			"tableStyle": "striped",
+			"highlightLast": true,
+			"table": {
+				"columns": [
+					{
+						"id": "job",
+						"label": "Service"
+					},
+					{
+						"id": "time",
+						"label": "Time",
+						"align": "end"
+					},
+					{
+						"id": "price",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "a",
+						"cells": {
+							"job": [
+								{
+									"text": "Safety check"
+								}
+							],
+							"time": [
+								{
+									"text": "30 min"
+								}
+							],
+							"price": [
+								{
+									"text": "£25"
+								}
+							]
+						}
+					},
+					{
+						"id": "b",
+						"cells": {
+							"job": [
+								{
+									"text": "Basic service"
+								}
+							],
+							"time": [
+								{
+									"text": "1 h 30"
+								}
+							],
+							"price": [
+								{
+									"text": "£45"
+								}
+							]
+						}
+					},
+					{
+						"id": "c",
+						"cells": {
+							"job": [
+								{
+									"text": "Full strip and rebuild"
+								}
+							],
+							"time": [
+								{
+									"text": "1 day"
+								}
+							],
+							"price": [
+								{
+									"text": "£160"
+								}
+							]
+						}
+					},
+					{
+						"id": "d",
+						"cells": {
+							"job": [
+								{
+									"text": "Basic service with chain and cassette"
+								}
+							],
+							"time": [
+								{
+									"text": "2 h"
+								}
+							],
+							"price": [
+								{
+									"text": "£95"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"density": "compact"
+		}
+	},
+	"grid-style": {
+		"props": {
+			"tableStyle": "grid",
+			"rowHeaders": true
+		}
+	}
+}

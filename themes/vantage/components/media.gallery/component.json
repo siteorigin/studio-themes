@@ -1,0 +1,362 @@
+{
+	"componentId": "media.gallery",
+	"contractVersion": 1,
+	"name": "Gallery",
+	"description": "A responsive grid of images with optional captions. Each image can do nothing when clicked, open full size, or link to a page such as a case study, and the images can settle in as they scroll into view.",
+	"category": "media",
+	"tags": [
+		"gallery",
+		"images",
+		"photos",
+		"portfolio",
+		"work",
+		"grid"
+	],
+	"icon": "images",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": ""
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"images": {
+			"type": "list",
+			"label": "Images",
+			"itemLabel": "Image",
+			"fields": {
+				"image": {
+					"type": "image",
+					"label": "Image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"caption": {
+					"type": "string",
+					"label": "Caption",
+					"default": ""
+				},
+				"action": {
+					"type": "enum",
+					"label": "When clicked",
+					"default": "image",
+					"options": [
+						{
+							"value": "none",
+							"label": "Nothing"
+						},
+						{
+							"value": "image",
+							"label": "Show full image"
+						},
+						{
+							"value": "link",
+							"label": "Follow link"
+						}
+					]
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 24,
+			"titleField": "caption"
+		},
+		"imageEntrance": {
+			"type": "enum",
+			"label": "Image entrance",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "settle",
+					"label": "Settle in"
+				}
+			],
+			"description": "How the images come in the first time they scroll into view. Settle in brings each one in, one after another when several come into view together. Images already on screen when the page opens simply show."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "grid",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-images",
+							"list": "images",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-image",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "element",
+											"id": "item",
+											"tag": "figure",
+											"link": {
+												"$item": "link"
+											},
+											"action": {
+												"$item": "action"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "caption",
+													"tag": "figcaption",
+													"text": {
+														"$item": "caption"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Lead",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Grid",
+			"styleControls": [
+				"columns",
+				"gridTemplateRows",
+				"gridAutoFlow",
+				"gridAutoRows",
+				"gridAutoColumns",
+				"rowGap"
+			],
+			"variables": {
+				"featuredShare": {
+					"css": "--gallery-split",
+					"kind": "number",
+					"label": "Featured width",
+					"description": "How many of twelve columns the large picture takes beside the smaller ones in a set of two, three or four, on a wide screen; the smaller ones take the rest.",
+					"min": 6,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Widest picture"
+						}
+					]
+				}
+			}
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Item",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing",
+				"gap"
+			],
+			"list": "images"
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Image",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "images"
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,342 @@
+{
+	"componentId": "block.checklist",
+	"contractVersion": 1,
+	"name": "Checklist",
+	"description": "A list people can tick off and print, with optional notes, a progress count and a reset button. Ticks stay on this page and are never submitted.",
+	"category": "content",
+	"tags": [
+		"checklist",
+		"list",
+		"tasks",
+		"prepare",
+		"appointment",
+		"what to bring",
+		"print",
+		"block"
+	],
+	"icon": "list-checks",
+	"insertAs": "element",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Before you send a file",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h3",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Introduction",
+			"default": "",
+			"multiline": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Tasks",
+			"itemLabel": "Task",
+			"fields": {
+				"task": {
+					"type": "string",
+					"label": "Task",
+					"default": "Export a print-ready PDF",
+					"sampleDefault": true
+				},
+				"note": {
+					"type": "string",
+					"label": "Note",
+					"default": "",
+					"multiline": true
+				}
+			},
+			"default": [
+				{
+					"id": "task-1",
+					"task": "Add 3 mm of bleed on every side",
+					"note": "So nothing white shows when the pages are trimmed."
+				},
+				{
+					"id": "task-2",
+					"task": "Embed the fonts",
+					"note": ""
+				},
+				{
+					"id": "task-3",
+					"task": "Leave 12 mm margins, more on the inside",
+					"note": ""
+				}
+			],
+			"max": 24,
+			"titleField": "task",
+			"sampleDefault": true,
+			"description": "One task per row. The note is part of the checkbox label. A completely blank row stays off the page."
+		},
+		"showProgress": {
+			"type": "boolean",
+			"label": "Show progress and reset",
+			"default": true,
+			"group": "Progress",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "compact"
+					},
+					"value": false
+				}
+			],
+			"description": "Display the number ticked and a button to start over when scripts are available. The boxes also work without scripts."
+		},
+		"progressLabel": {
+			"type": "string",
+			"label": "Progress label",
+			"default": "Completed",
+			"group": "Progress",
+			"maxLength": 88,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showProgress",
+						"equals": true
+					}
+				}
+			]
+		},
+		"completeLabel": {
+			"type": "string",
+			"label": "All tasks done",
+			"default": "All done",
+			"group": "Progress",
+			"maxLength": 88,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showProgress",
+						"equals": true
+					}
+				}
+			]
+		},
+		"resetLabel": {
+			"type": "string",
+			"label": "Reset button",
+			"default": "Clear checks",
+			"group": "Progress",
+			"maxLength": 88,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showProgress",
+						"equals": true
+					}
+				}
+			],
+			"description": "Clear the label to remove the reset button. People can still untick individual boxes."
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Card"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "One list"
+				},
+				"columns": {
+					"label": "Two columns"
+				},
+				"compact": {
+					"label": "Close rows"
+				}
+			}
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"gap",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Introduction",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Task row",
+			"styleControls": [
+				"paddingBlock",
+				"gap"
+			]
+		},
+		"task": {
+			"nodeId": "task",
+			"label": "Task",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Task note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"progress": {
+			"nodeId": "progress",
+			"label": "Progress",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "div",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "row",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "task",
+											"tag": "span",
+											"text": {
+												"$item": "task"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "note",
+											"tag": "span",
+											"text": {
+												"$item": "note"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	}
+}

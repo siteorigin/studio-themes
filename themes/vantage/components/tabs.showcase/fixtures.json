@@ -1,0 +1,561 @@
+{
+	"foldwell-work": {
+		"props": {
+			"eyebrow": "Foldwell Press",
+			"heading": "Choosing paper",
+			"lead": "",
+			"tabIcons": false,
+			"tabs": [
+				{
+					"id": "tab-1",
+					"label": "Books",
+					"icon": "book-open",
+					"heading": "Silk or uncoated paper",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Ask us to print the same photo on both papers. Silk shows fine detail in the shadows. Uncoated paper softens the contrast."
+								}
+							]
+						}
+					],
+					"actionLabel": "Book printing prices",
+					"actionLink": {
+						"type": "entry",
+						"target": "en_bookprinting"
+					},
+					"image": {
+						"assetId": "@media:foldwell-proofs",
+						"alt": "An open sewn book lies flat behind a glued book whose pages curve into the spine."
+					},
+					"caption": ""
+				},
+				{
+					"id": "tab-2",
+					"label": "Cards",
+					"icon": "printer",
+					"heading": "Cotton card",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Choose thick cotton card if you want to feel the impression of the type on your invitation. We print in one or two colors."
+								}
+							]
+						}
+					],
+					"actionLabel": "Letterpress prices",
+					"actionLink": {
+						"type": "entry",
+						"target": "en_letterpress"
+					},
+					"image": {
+						"assetId": "@media:foldwell-letterpress",
+						"alt": "A small cast-iron letterpress platen beside a stack of freshly printed cream cards"
+					},
+					"caption": ""
+				},
+				{
+					"id": "tab-3",
+					"label": "Posters",
+					"icon": "image",
+					"heading": "Matte or satin paper",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Matte paper cuts glare under bright lights. Satin has a slight sheen that brings out the colors in photographs."
+								}
+							]
+						}
+					],
+					"actionLabel": "Poster printing prices",
+					"actionLink": {
+						"type": "entry",
+						"target": "en_largeformat"
+					},
+					"image": {
+						"assetId": "@media:foldwell-large-format",
+						"alt": "A wide-format printer feeding out a large blue and gray poster print"
+					},
+					"caption": ""
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "First tab",
+					"icon": "pen-tool",
+					"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							]
+						},
+						{
+							"type": "h3",
+							"spans": [
+								{
+									"text": "A subheading inside the text"
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point in a list"
+									}
+								],
+								[
+									{
+										"text": "A second point, a little longer than the first"
+									}
+								],
+								[
+									{
+										"text": "A third point with "
+									},
+									{
+										"text": "a link",
+										"link": {
+											"type": "url",
+											"target": "https://example.com/"
+										}
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "An action",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Second tab",
+					"icon": "hammer",
+					"heading": "What the second tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the second tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "An action",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Third tab",
+					"icon": "shield-check",
+					"heading": "What the third tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the third tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "An action",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Fourth tab",
+					"icon": "pen-tool",
+					"heading": "What the fourth tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the fourth tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "An action",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Fifth tab",
+					"icon": "hammer",
+					"heading": "What the fifth tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the fifth tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "An action",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Sixth tab",
+					"icon": "shield-check",
+					"heading": "What the sixth tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the sixth tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "An action",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "First tab",
+					"icon": "pen-tool",
+					"heading": "What the first tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the first tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"no-icons": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "First tab",
+					"icon": "",
+					"heading": "What the first tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the first tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Second tab",
+					"icon": "",
+					"heading": "What the second tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the second tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "An action",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"icons-off": {
+		"props": {
+			"tabIcons": false
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"tabs": []
+		}
+	},
+	"index": {
+		"props": {
+			"startTab": 2
+		},
+		"variants": {
+			"layout": "index"
+		}
+	},
+	"stacked": {
+		"props": {
+			"imageShape": "wide",
+			"tabListLabel": "Examples"
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"reverse": {
+		"props": {
+			"frameStyle": "plain",
+			"actionStyle": "secondary"
+		},
+		"variants": {
+			"layout": "media-first"
+		}
+	},
+	"kestrel-index-muted": {
+		"props": {
+			"heading": "Hire by the size of the room",
+			"lead": "",
+			"tabs": [
+				{
+					"id": "tab-1",
+					"label": "Up to 80 guests",
+					"icon": "users",
+					"heading": "A village hall or a long room",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Two speakers on stands, a small mixer and festoon lighting. Delivered, set up and collected by one of our crew."
+								}
+							]
+						}
+					],
+					"actionLabel": "Check dates",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"image": {
+						"assetId": "@media:kestrel-hall",
+						"alt": "A village hall with long dressed tables, festoon lights and two speakers on stands at dusk"
+					},
+					"caption": ""
+				},
+				{
+					"id": "tab-2",
+					"label": "80 to 300 guests",
+					"icon": "mic",
+					"heading": "A marquee or a warehouse floor",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A low stage, a lighting rig on truss and a desk with an engineer for the evening. We visit the site first."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:kestrel-staging",
+						"alt": "Two crew members carrying a length of aluminum truss across a field beside a marquee at sunset"
+					},
+					"caption": ""
+				},
+				{
+					"id": "tab-3",
+					"label": "Talks and readings",
+					"icon": "mic",
+					"heading": "A speaker and a microphone that works",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A lectern microphone, one speaker and a hearing loop, with no pictures needed."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "index",
+			"tone": "muted"
+		}
+	},
+	"morrow-inverse-stacked": {
+		"props": {
+			"heading": "Three ways in",
+			"lead": "",
+			"tabs": [
+				{
+					"id": "tab-1",
+					"label": "Workshop",
+					"icon": "wrench",
+					"heading": "Servicing and repairs",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Book your bike in for a service, a wheel true or a new chain. Most jobs are ready in two days."
+								}
+							]
+						}
+					],
+					"actionLabel": "Book in your bike",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/workshop"
+					},
+					"image": {
+						"assetId": "@media:morrow-workshop",
+						"alt": "A mechanic in a canvas apron truing a wheel in a truing stand"
+					},
+					"caption": ""
+				},
+				{
+					"id": "tab-2",
+					"label": "Group rides",
+					"icon": "bike",
+					"heading": "Saturday rides from the shop",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A steady ride on quiet lanes, with a café stop halfway. Everyone is welcome; no one is dropped."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:morrow-ride",
+						"alt": "Five cyclists riding single file along a quiet country lane between hedgerows"
+					},
+					"caption": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		}
+	}
+}

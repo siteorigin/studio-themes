@@ -1,0 +1,241 @@
+{
+	"componentId": "block.testimonial",
+	"contractVersion": 1,
+	"name": "Testimonial card",
+	"description": "One quote from a client with their name, what they had done and a portrait or their initials, plus an optional link to where the quote first appeared and a disclosure. Set as a card for a grid or as a large featured quote. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"category": "social-proof",
+	"tags": [
+		"testimonial",
+		"quote",
+		"review",
+		"client",
+		"feedback",
+		"card",
+		"block"
+	],
+	"icon": "message-square-quote",
+	"properties": {
+		"quote": {
+			"type": "string",
+			"label": "Quote",
+			"default": "A sewn book opens flat on the table and keeps its pages. That’s why every hardback here is sewn by hand.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"name": {
+			"type": "string",
+			"label": "Name",
+			"default": "The binder",
+			"sampleDefault": true
+		},
+		"role": {
+			"type": "string",
+			"label": "Role or project",
+			"default": "Hand binding",
+			"sampleDefault": true
+		},
+		"portrait": {
+			"type": "image",
+			"label": "Portrait",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"initials": {
+			"type": "string",
+			"label": "Initials",
+			"default": "B",
+			"description": "Shown in place of the portrait when there is none.",
+			"sampleDefault": true
+		},
+		"sourceLabel": {
+			"type": "string",
+			"label": "Source link label",
+			"default": "",
+			"description": "Where the quote first appeared, such as a review or a case study."
+		},
+		"sourceLink": {
+			"type": "link",
+			"label": "Source link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"disclosure": {
+			"type": "string",
+			"label": "Disclosure",
+			"default": "",
+			"multiline": true,
+			"description": "A line under the quote, such as saying it is shared with the client’s permission."
+		}
+	},
+	"copyFields": [
+		"quote",
+		"name",
+		"role",
+		"initials",
+		"sourceLabel",
+		"disclosure",
+		"portrait"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "figure",
+			"children": [
+				{
+					"kind": "element",
+					"id": "md-quote",
+					"tag": "blockquote",
+					"children": [
+						{
+							"kind": "text",
+							"id": "quote",
+							"tag": "p",
+							"text": {
+								"$prop": "quote"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "attribution",
+					"tag": "figcaption",
+					"children": [
+						{
+							"kind": "text",
+							"id": "md-name",
+							"tag": "p",
+							"text": {
+								"$prop": "name"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "md-role",
+							"tag": "p",
+							"text": {
+								"$prop": "role"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "source",
+							"link": {
+								"$prop": "sourceLink"
+							},
+							"label": {
+								"$prop": "sourceLabel"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "sourceLabel"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "md-disclosure",
+							"tag": "p",
+							"text": {
+								"$prop": "disclosure"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing",
+				"gap",
+				"maxWidth",
+				"minHeight"
+			]
+		},
+		"quote": {
+			"nodeId": "quote",
+			"label": "Quote",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"attribution": {
+			"nodeId": "attribution",
+			"label": "Attribution",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"portrait": {
+			"nodeId": "portrait",
+			"label": "Portrait",
+			"styleControls": [
+				"width",
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing",
+				"aspectRatio"
+			]
+		},
+		"source": {
+			"nodeId": "source",
+			"label": "Source link"
+		}
+	},
+	"variantAxes": {
+		"size": {
+			"label": "Size",
+			"prop": "variant_size",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Card"
+				},
+				"featured": {
+					"label": "Featured quote"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Card"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"insertAs": "element"
+}

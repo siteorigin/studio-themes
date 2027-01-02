@@ -1,0 +1,171 @@
+{
+	"componentId": "block.map",
+	"contractVersion": 1,
+	"name": "Compact map",
+	"description": "One place on an OpenStreetMap or Google Maps map with its address, a Get directions link and an optional caption, sized to its column. The map loads from the provider only when a visitor presses Show map. Use beside contact details or opening hours.",
+	"category": "media",
+	"tags": [
+		"map",
+		"maps",
+		"location",
+		"directions",
+		"find us",
+		"address",
+		"visit",
+		"where",
+		"route",
+		"openstreetmap",
+		"google maps",
+		"contact",
+		"media"
+	],
+	"icon": "map-pin",
+	"insertAs": "element",
+	"properties": {
+		"provider": {
+			"type": "enum",
+			"label": "Map from",
+			"default": "openstreetmap",
+			"options": [
+				{
+					"value": "openstreetmap",
+					"label": "OpenStreetMap"
+				},
+				{
+					"value": "google",
+					"label": "Google Maps"
+				}
+			],
+			"description": "Where visitors’ browsers load the map from when they press Show map. OpenStreetMap shows the place from its latitude and longitude; Google Maps finds it from the address.",
+			"group": "Map"
+		},
+		"address": {
+			"type": "string",
+			"label": "Address",
+			"default": "",
+			"maxLength": 300,
+			"description": "The place’s address on one line, such as “12 Harbour Street, Bristol BS1 4RN”. Visitors read it beside the map, and Google Maps finds the place from it.",
+			"group": "Map"
+		},
+		"latitude": {
+			"type": "string",
+			"label": "Latitude",
+			"default": "",
+			"maxLength": 24,
+			"description": "How far north or south the place is, such as 51.4545. OpenStreetMap needs it: on openstreetmap.org, right-click the place and choose Show address, or copy it from Google Maps.",
+			"group": "Map"
+		},
+		"longitude": {
+			"type": "string",
+			"label": "Longitude",
+			"default": "",
+			"maxLength": 24,
+			"description": "How far east or west the place is, such as -2.5879. OpenStreetMap needs it with the latitude.",
+			"group": "Map"
+		},
+		"title": {
+			"type": "string",
+			"label": "Map title",
+			"default": "",
+			"maxLength": 200,
+			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in.",
+			"group": "Map"
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"maxLength": 300,
+			"group": "Caption"
+		},
+		"captionAlign": {
+			"type": "enum",
+			"label": "Caption alignment",
+			"default": "start",
+			"options": [
+				{
+					"value": "start",
+					"label": "Start"
+				},
+				{
+					"value": "center",
+					"label": "Center"
+				},
+				{
+					"value": "end",
+					"label": "End"
+				}
+			],
+			"group": "Caption"
+		}
+	},
+	"copyFields": [
+		"caption"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Map",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"color",
+				"radius",
+				"hidden",
+				"gap",
+				"maxWidth"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Map frame",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Plain"
+				},
+				"card": {
+					"label": "Card"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Caption below"
+				},
+				"above": {
+					"label": "Caption above"
+				},
+				"beside": {
+					"label": "Caption beside"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,92 @@
+{
+	"morrow-bikes": {
+		"props": {
+			"headingLevel": "h2",
+			"imageShape": "landscape",
+			"imageFit": "contain"
+		}
+	},
+	"in-full": {
+		"props": {
+			"showVendor": true,
+			"optionStyle": "swatches",
+			"buttonLabel": "A button label"
+		}
+	},
+	"dropdowns-and-no-extras": {
+		"props": {
+			"optionStyle": "dropdowns",
+			"showThumbnails": false,
+			"showQuantity": false,
+			"showDescription": false
+		}
+	},
+	"details-after-controls": {
+		"slots": {
+			"details": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A sentence of your own after the built-in controls, such as how an order is sent."
+				}
+			]
+		}
+	},
+	"own-gallery": {
+		"variants": {
+			"content": "own-gallery"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery",
+					"variants": {
+						"thumbnails": "beside"
+					}
+				}
+			]
+		}
+	},
+	"own-blocks": {
+		"variants": {
+			"content": "blocks"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery"
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price"
+				},
+				{
+					"component": "shop.variant-selector",
+					"variants": {
+						"presentation": "dropdowns"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"buttonLabel": "A button label"
+					}
+				}
+			]
+		}
+	},
+	"own-messages": {
+		"props": {
+			"loadingMessage": "A loading message of your own",
+			"emptyMessage": "A message for when nothing is found",
+			"errorMessage": "A message for when the store cannot be reached",
+			"retryLabel": "Try once more",
+			"headingLevel": "h2"
+		}
+	},
+	"reversed": {
+		"props": { "thumbnailPosition": "beside", "descriptionPosition": "before" },
+		"variants": { "layout": "reversed" }
+	}
+}

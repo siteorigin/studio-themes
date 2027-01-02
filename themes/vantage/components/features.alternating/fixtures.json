@@ -1,0 +1,245 @@
+{
+	"foldwell-services": {
+		"props": {
+			"eyebrow": "Foldwell Press",
+			"heading": "How we bind a hardback",
+			"lead": "",
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "",
+					"title": "Sewing the pages",
+					"text": "We fold the printed sheets into sections and stack them on the sewing frame. A length of linen thread joins each section to the next.",
+					"image": {
+						"assetId": "@media:foldwell-sewing",
+						"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
+					},
+					"side": "auto",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"caption": ""
+				},
+				{
+					"id": "r2",
+					"eyebrow": "",
+					"title": "Lining the spine",
+					"text": "We glue a strip of cloth over the stitching to reinforce the spine. The book still opens flat, so you can read right up to the fold.",
+					"image": {
+						"assetId": "@media:foldwell-spine",
+						"alt": "Linen thread joins the folded sections across the spine of a book"
+					},
+					"side": "auto",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"caption": ""
+				},
+				{
+					"id": "r3",
+					"eyebrow": "",
+					"title": "Fitting the cover",
+					"text": "We wrap two boards in your choice of cloth or leather. Then we paste the endpapers to the inside of each board to hold the cover in place.",
+					"image": {
+						"assetId": "@media:foldwell-horizon",
+						"alt": "A row of cloth-bound books on a workshop bench"
+					},
+					"side": "auto",
+					"linkLabel": "Hand binding prices",
+					"link": {
+						"type": "entry",
+						"target": "en_handbinding"
+					},
+					"caption": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "alternate"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Short label",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Short label",
+					"title": "Second row",
+					"text": "A sentence or two about the second row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Short label",
+					"title": "Third row",
+					"text": "A sentence or two about the third row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"eyebrow": "Short label",
+					"title": "Fourth row",
+					"text": "A sentence or two about the fourth row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"eyebrow": "Short label",
+					"title": "Fifth row",
+					"text": "A sentence or two about the fifth row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-6",
+					"eyebrow": "Short label",
+					"title": "Sixth row",
+					"text": "A sentence or two about the sixth row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Short label",
+					"title": "First row",
+					"text": "A sentence or two about the first row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"saturday-courses-muted": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Three ways to spend a Saturday",
+			"lead": "",
+			"pictureFirst": true,
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Pottery",
+					"title": "Wheel-throwing for beginners",
+					"text": "Four Saturday mornings at the wheel, from centering the clay to a set of bowls you take home glazed. Clay and firing are included.",
+					"image": {
+						"assetId": "@media:saturday-horizon",
+						"alt": "Children and adults making pots around a long table"
+					},
+					"side": "auto",
+					"linkLabel": "Ask about a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/courses/wheel"
+					},
+					"caption": ""
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Painting",
+					"title": "Evening watercolor",
+					"text": "Six evenings of landscapes in watercolor, with paper and paints provided for the first session.",
+					"image": {
+						"assetId": "@media:saturday-painting",
+						"alt": "Adults painting watercolor landscapes at easels"
+					},
+					"side": "auto",
+					"linkLabel": "Evening watercolor",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/courses/watercolour"
+					},
+					"caption": "Spring term, Thursday evenings"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "end"
+		}
+	}
+}

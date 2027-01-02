@@ -1,0 +1,68 @@
+{
+	"language-search": {
+		"props": {
+			"heading": "Search this site",
+			"headingLevel": "h1",
+			"lead": "Search for a language or service by name. For prices, see Rates.",
+			"underlineResults": false
+		}
+	},
+	"morrow-workshop": {
+		"props": {
+			"eyebrow": "Morrow Cycle Co.",
+			"heading": "Search the workshop guides",
+			"lead": "Find a service, a part or a ride by name.",
+			"placeholder": "Brake bleed, tubeless, Saturday ride"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"own-words": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A heading for this search",
+			"lead": "A sentence that says what this search finds.",
+			"label": "Words to look for",
+			"placeholder": "A word or phrase",
+			"buttonLabel": "Find",
+			"clearLabel": "Empty the box",
+			"emptyMessage": "Type something to search for first.",
+			"noResultsMessage": "Try another word, or a shorter one."
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A longer label that runs on past a few words",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"label": "A longer label for the search box that names what the visitor can type into it",
+			"placeholder": "A longer placeholder that may not fit the box on a phone",
+			"buttonLabel": "A longer button label"
+		}
+	},
+	"page-title": {
+		"props": {
+			"heading": "Search",
+			"headingLevel": "h1",
+			"lead": ""
+		}
+	},
+	"box-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

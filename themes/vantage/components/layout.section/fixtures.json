@@ -1,0 +1,64 @@
+{
+	"foldwell-note": {
+		"variants": { "tone": "muted" },
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Visiting the workshop",
+					"styles": { "base": { "textStyle": { "token": "text.eyebrow" }, "color": { "token": "color.brand" } } }
+				},
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Bring your proof, and we'll show you the papers",
+					"styles": { "base": { "textStyle": { "token": "text.h2" }, "maxWidth": "760px" } }
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The workshop on Mill Lane is open Tuesday to Saturday. Bring a printed proof and we will lay out cloths, boards and papers to try against it.",
+					"styles": { "base": { "textStyle": { "token": "text.lead" }, "maxWidth": "34em" } }
+				},
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": { "base": { "layout": "row", "gap": { "token": "space.sm" }, "wrap": true, "align": "center" } },
+					"children": [
+						{ "kind": "link", "link": { "type": "url", "target": "https://example.com/contact" }, "label": "Plan a visit", "appearance": "primary" }
+					]
+				}
+			]
+		}
+	},
+	"kestrel-dark-reading": {
+		"variants": { "tone": "inverse", "width": "reading", "spacing": "compact" },
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Hire rates are per day, crew included",
+					"styles": { "base": { "textStyle": { "token": "text.h2" } } }
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Delivery, set-up and collection are quoted with the equipment, so the price you see is the price for the day.",
+					"styles": { "base": { "textStyle": { "token": "text.body" } } }
+				}
+			]
+		}
+	},
+	"same-tone-neighbours": {
+		"variants": { "tone": "muted" },
+		"slots": {
+			"content": [
+				{ "kind": "text", "tag": "h2", "text": "Opening hours", "styles": { "base": { "textStyle": { "token": "text.h2" } } } },
+				{ "kind": "text", "tag": "p", "text": "Tuesday to Saturday, 9am to 5pm. Closed on bank holidays.", "styles": { "base": { "textStyle": { "token": "text.body" } } } }
+			]
+		},
+		"after": [{ "component": "layout.section", "variants": { "tone": "muted" } }]
+	}
+}

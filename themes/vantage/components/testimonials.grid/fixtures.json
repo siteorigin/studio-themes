@@ -1,0 +1,300 @@
+{
+	"workshop": {
+		"props": {
+			"eyebrow": "From the bench",
+			"heading": "Why it’s done this way",
+			"lead": "",
+			"items": [
+				{
+					"id": "w1",
+					"quote": "Send the file as it is if you’re not sure. Every one is checked by hand before a sheet is run, and we’ll tell you what to change.",
+					"name": "The printer",
+					"role": "Book printing",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "w2",
+					"quote": "A sewn book opens flat on the table and keeps its pages. That’s why every hardback here is sewn.",
+					"name": "The binder",
+					"role": "Hand binding",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "w3",
+					"quote": "One color on thick cotton card, one sheet at a time. You can feel the letters with a fingertip.",
+					"name": "The letterpress printer",
+					"role": "Stationery",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "w4",
+					"quote": "A poster sent by noon is on the rack the next working day, rolled and ready to collect.",
+					"name": "The printer",
+					"role": "Large format",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"role": "Their role, organization",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Second client",
+					"role": "Their role, organization",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Third client",
+					"role": "Their role, organization",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-4",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Fourth client",
+					"role": "Their role, organization",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-5",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Fifth client",
+					"role": "Their role, organization",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-6",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Sixth client",
+					"role": "Their role, organization",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-7",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Seventh client",
+					"role": "Their role, organization",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-8",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Eighth client",
+					"role": "Their role, organization",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "First client",
+					"role": "Their role, organization",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				}
+			]
+		}
+	},
+	"none-featured": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "First client",
+					"role": "Their role, organization",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Second client",
+					"role": "",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Third client",
+					"role": "Their role, organization",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"portraits-inverse": {
+		"props": {
+			"eyebrow": "Clients",
+			"heading": "What clients say",
+			"items": [
+				{
+					"id": "t1",
+					"quote": "A longer quote from a client, in their own words, set large across two columns so the section opens on it.",
+					"name": "Client name",
+					"role": "Their role, organization",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": "@media:foldwell-spine",
+						"alt": "Stand-in for a client’s portrait"
+					},
+					"featured": true
+				},
+				{
+					"id": "t2",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Client name",
+					"role": "Their role, organization",
+					"source": "",
+					"portrait": {
+						"assetId": "@media:morrow-hub",
+						"alt": "Stand-in for a client’s portrait"
+					},
+					"featured": false
+				},
+				{
+					"id": "t3",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Client name",
+					"role": "",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "t4",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Client name",
+					"role": "Their role, organization",
+					"source": "",
+					"portrait": {
+						"assetId": "@media:saturday-thumbprint",
+						"alt": "Stand-in for a client’s portrait"
+					},
+					"featured": false
+				},
+				{
+					"id": "t5",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Client name",
+					"role": "Their role, organization",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

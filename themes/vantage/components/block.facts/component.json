@@ -1,0 +1,342 @@
+{
+	"componentId": "block.facts",
+	"contractVersion": 1,
+	"name": "Key facts",
+	"description": "Labels and their values as a list, such as opening hours, a course’s details or what a service includes, each value optionally a link. Set with the labels beside the values, above them, or as a grid of pairs. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"category": "content",
+	"tags": [
+		"facts",
+		"details",
+		"hours",
+		"opening hours",
+		"specification",
+		"key value",
+		"at a glance",
+		"summary",
+		"list",
+		"block"
+	],
+	"icon": "list",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Book printing at a glance"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h3",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"items": {
+			"type": "list",
+			"label": "Facts",
+			"itemLabel": "Fact",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Proof",
+					"required": true,
+					"sampleDefault": true
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "One printed, bound copy",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Makes the value a link, such as a telephone number or a map."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "Smallest run",
+					"value": "25 copies",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Ready",
+					"value": "Ten working days after you approve the proof",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Paper",
+					"value": "Cream or white, matte or gloss cover",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Price",
+					"value": "$9 a copy for 25, $4 a copy for 500",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 16,
+			"titleField": "label",
+			"min": 1,
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"items.label",
+		"items.value"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "div",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "dl",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "row",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "label",
+											"tag": "dt",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-label",
+													"tag": "span",
+													"text": {
+														"$item": "label"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "md-value",
+											"tag": "dd",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-none",
+													"tag": "span",
+													"text": "—",
+													"unless": {
+														"$item": "value"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-shown",
+													"tag": "span",
+													"when": {
+														"$item": "value"
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "value"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "value",
+															"tag": "span",
+															"text": {
+																"$item": "value"
+															},
+															"unless": {
+																"$item": "link"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"gap",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Facts",
+			"styleControls": [
+				"columnGap"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Fact",
+			"styleControls": [
+				"gridTemplate",
+				"paddingBlock",
+				"border",
+				"gap"
+			],
+			"list": "items"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Value",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Card"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Labels beside values"
+				},
+				"stacked": {
+					"label": "Labels above values"
+				},
+				"grid": {
+					"label": "Grid of pairs"
+				}
+			}
+		}
+	},
+	"insertAs": "element"
+}

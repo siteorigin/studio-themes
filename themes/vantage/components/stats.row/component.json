@@ -1,0 +1,429 @@
+{
+	"componentId": "stats.row",
+	"contractVersion": 1,
+	"name": "Statistics",
+	"description": "Large figures, each with what it measures and an optional line saying when or how, under an optional heading, with an optional note on where the figures come from.",
+	"category": "social-proof",
+	"tags": [
+		"stats",
+		"numbers",
+		"figures",
+		"metrics",
+		"results",
+		"facts"
+	],
+	"icon": "chart-line",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Before you ask",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Short runs, quick answers",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Figures",
+			"itemLabel": "Figure",
+			"fields": {
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "A0",
+					"sampleDefault": true
+				},
+				"unit": {
+					"type": "string",
+					"label": "Unit",
+					"default": ""
+				},
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "The largest poster we print",
+					"sampleDefault": true
+				},
+				"context": {
+					"type": "string",
+					"label": "Context",
+					"default": ""
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"value": "25",
+					"unit": "copies",
+					"label": "The smallest run of printed books",
+					"context": "Hand binding starts at one"
+				},
+				{
+					"id": "item-2",
+					"value": "3",
+					"unit": "days",
+					"label": "To price a job",
+					"context": "Working days from your description"
+				},
+				{
+					"id": "item-3",
+					"value": "10",
+					"unit": "days",
+					"label": "For most paperback runs",
+					"context": "Working days after you approve the proof"
+				},
+				{
+					"id": "item-4",
+					"value": "1",
+					"unit": "day",
+					"label": "For a large format print",
+					"context": "Send the file by noon"
+				}
+			],
+			"max": 8,
+			"titleField": "label",
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Source note",
+			"default": "Times are working days, counted from when we have what we need.",
+			"multiline": true,
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"note",
+		"items.value",
+		"items.unit",
+		"items.label",
+		"items.context"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "grid",
+					"tag": "dl",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-figure",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "label",
+											"tag": "dt",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-label",
+													"tag": "span",
+													"text": {
+														"$item": "label"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "md-value-row",
+											"tag": "dd",
+											"children": [
+												{
+													"kind": "text",
+													"id": "value",
+													"tag": "span",
+													"text": {
+														"$item": "value"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-unit",
+													"tag": "span",
+													"text": {
+														"$item": "unit"
+													}
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "md-context",
+											"tag": "dd",
+											"text": {
+												"$item": "context"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "md-note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--stats-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the figures in the Heading beside figures layout, from desktop up; the figures take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Widest figures"
+						},
+						{
+							"value": 4,
+							"label": "Wide figures"
+						},
+						{
+							"value": 5,
+							"label": "Figures a little wider"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": []
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Figures and note",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Grid",
+			"styleControls": [
+				"columns",
+				"gridTemplateRows",
+				"gridAutoFlow",
+				"gridAutoRows",
+				"gridAutoColumns"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Figure",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"list": "items"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Value",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and figures",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"body"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Four across"
+				},
+				"three-columns": {
+					"label": "Three across"
+				},
+				"split": {
+					"label": "Heading beside figures"
+				}
+			}
+		}
+	}
+}

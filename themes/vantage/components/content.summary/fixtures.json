@@ -1,0 +1,394 @@
+{
+	"foldwell-hanging": {
+		"props": {
+			"heading": "Before you send a file",
+			"numbered": true,
+			"showRules": true,
+			"points": [
+				{
+					"id": "f1",
+					"title": "Add 3 mm of bleed.",
+					"text": "Anything that runs off the edge of the page needs to carry on past it, so the trim never leaves a white line.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"title": "Keep text 10 mm inside the trim.",
+					"text": "Sewn books lose a little at the gutter; the margin keeps every line readable.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f3",
+					"title": "Export a PDF.",
+					"text": "With fonts embedded and images at 300 ppi.",
+					"linkLabel": "Read the file guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guides"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"points": [],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		}
+	},
+	"one": {
+		"props": {
+			"points": [
+				{
+					"title": "First point",
+					"text": "A sentence with the details.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "point-1"
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		}
+	},
+	"maximum": {
+		"props": {
+			"points": [
+				{
+					"title": "Opening 1",
+					"text": "More detail about this point.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Opening 2",
+					"text": "More detail about this point.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Opening 3",
+					"text": "More detail about this point.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Opening 4",
+					"text": "More detail about this point.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Opening 5",
+					"text": "More detail about this point.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Opening 6",
+					"text": "More detail about this point.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Opening 7",
+					"text": "More detail about this point.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Opening 8",
+					"text": "More detail about this point.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Opening 9",
+					"text": "More detail about this point.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Opening 10",
+					"text": "More detail about this point.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Opening 11",
+					"text": "More detail about this point.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Opening 12",
+					"text": "More detail about this point.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Opening 13",
+					"text": "More detail about this point.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Opening 14",
+					"text": "More detail about this point.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Opening 15",
+					"text": "More detail about this point.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Opening 16",
+					"text": "More detail about this point.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "default"
+		}
+	},
+	"ruled": {
+		"props": {
+			"points": [
+				{
+					"title": "First point",
+					"text": "A sentence with the details.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "point-1"
+				},
+				{
+					"title": "Second point",
+					"text": "A little more detail about this point.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "point-2"
+				}
+			],
+			"numbered": true,
+			"showRules": true,
+			"ruleStyle": "strong"
+		},
+		"variants": {
+			"layout": "ledger",
+			"tone": "inverse"
+		}
+	},
+	"link": {
+		"props": {
+			"points": [
+				{
+					"title": "An opening phrase",
+					"text": "and more details.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"points": [
+				{
+					"title": "This is a long opening phrase",
+					"text": "with more than one line of detail that should wrap beside the opening words on a phone or in a narrow column.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		}
+	},
+	"kestrel-ledger": {
+		"props": {
+			"eyebrow": "",
+			"heading": "What a day's hire includes",
+			"lead": "",
+			"numbered": false,
+			"points": [
+				{
+					"id": "k1",
+					"title": "Delivery and collection.",
+					"text": "Within forty miles of the yard, at times that suit the venue.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "k2",
+					"title": "Set-up by our crew.",
+					"text": "Two technicians rig, test and stay for the sound check; they come back to take everything down.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "k3",
+					"title": "Spare cables and a backup microphone.",
+					"text": "Packed with every system, so a fault on the day doesn't stop the evening.",
+					"linkLabel": "See what's in each kit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/equipment"
+					}
+				},
+				{
+					"id": "k4",
+					"title": "Insurance while it's with you.",
+					"text": "Accidental damage is covered; we'll ask for the venue's details when you book in.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ledger"
+		}
+	},
+	"saturday-numbered-ledger": {
+		"props": {
+			"eyebrow": "How it works",
+			"heading": "Joining a course",
+			"numbered": true,
+			"points": [
+				{
+					"id": "s1",
+					"title": "Choose a course.",
+					"text": "Each one lists its dates, what you'll make and whether it's for beginners.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"title": "Ask about a place.",
+					"text": "Send the form and we'll reply within two days to say whether there is room.",
+					"linkLabel": "Ask about a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "s3",
+					"title": "Come on Saturday.",
+					"text": "Doors open at 9.45; materials and aprons are ready on the table.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ledger",
+			"tone": "muted"
+		}
+	}
+}

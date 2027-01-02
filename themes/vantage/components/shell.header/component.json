@@ -1,0 +1,358 @@
+{
+	"componentId": "shell.header",
+	"contractVersion": 1,
+	"name": "Header",
+	"description": "One line for identity, navigation, search and an invitation. The current page is underlined. On smaller screens Menu opens the links.",
+	"category": "shell",
+	"tags": [
+		"header",
+		"navigation",
+		"menu",
+		"nav",
+		"logo",
+		"notice",
+		"announcement",
+		"search"
+	],
+	"icon": "panel-top",
+	"properties": {
+		"siteName": {
+			"type": "string",
+			"label": "Site name",
+			"default": "Site name",
+			"sampleDefault": true
+		},
+		"logo": {
+			"type": "image",
+			"label": "Logo",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"showSiteName": {
+			"type": "boolean",
+			"label": "Show site name",
+			"default": true,
+			"description": "With a logo, turn this off to show the logo alone."
+		},
+		"strapline": {
+			"type": "string",
+			"label": "Practical line",
+			"default": "",
+			"description": "Optional short line for a wide header.",
+			"placeholder": "Printers and bookbinders, 4 Mill Lane. Open weekdays 8 to 5."
+		},
+		"logoSize": {
+			"type": "enum",
+			"label": "Logo size",
+			"default": "medium",
+			"options": [
+				{
+					"value": "small",
+					"label": "Small"
+				},
+				{
+					"value": "medium",
+					"label": "Medium"
+				},
+				{
+					"value": "large",
+					"label": "Large"
+				}
+			],
+			"description": "How tall the logo shows: small for a wide wordmark, large for a compact mark."
+		},
+		"links": {
+			"type": "list",
+			"label": "Navigation",
+			"itemLabel": "Link",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Page",
+					"sampleDefault": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"sub": {
+					"type": "boolean",
+					"label": "Show under the link above",
+					"default": false,
+					"description": "In the submenu of the nearest top-level link above."
+				}
+			},
+			"default": [],
+			"max": 40,
+			"maxTopLevel": 10,
+			"titleField": "label"
+		},
+		"ctaLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action"
+		},
+		"ctaLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
+		"ctaStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "plain",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Filled button"
+				},
+				{
+					"value": "secondary",
+					"label": "Outlined button"
+				},
+				{
+					"value": "plain",
+					"label": "Text and arrow"
+				}
+			],
+			"group": "Action"
+		},
+		"fullHeightMenu": {
+			"type": "boolean",
+			"label": "Full-height mobile menu",
+			"default": false,
+			"description": "Fill the screen below the header. Leave out the dividers and underline only the current page."
+		},
+		"searchLast": {
+			"type": "boolean",
+			"label": "Place search after the action on wide screens",
+			"default": false
+		},
+		"showSearch": {
+			"type": "boolean",
+			"label": "Show search",
+			"default": false,
+			"description": "A link in the header to the site's search page, also opened with Cmd+K or Ctrl+K. It shows once a page of the site has a Site search section."
+		},
+		"notice": {
+			"type": "string",
+			"label": "Notice text",
+			"default": "",
+			"maxLength": 160,
+			"description": "A sentence or two, shown in a bar above the header on every page that shows the header. Clear it to remove the notice and its link.",
+			"group": "Notice"
+		},
+		"noticeLabel": {
+			"type": "string",
+			"label": "Notice link label",
+			"default": "",
+			"maxLength": 40,
+			"group": "Notice"
+		},
+		"noticeLink": {
+			"type": "link",
+			"label": "Notice link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Notice"
+		},
+		"noticeEndDate": {
+			"type": "string",
+			"label": "End date",
+			"default": "",
+			"format": "date",
+			"description": "The notice's last day, as a reminder: once it has passed, Project health and the export say so, so you can update or clear the notice. The website keeps showing it until you do. Leave it empty for a notice that stays.",
+			"group": "Notice"
+		},
+		"surface": {
+			"type": "enum",
+			"label": "Background",
+			"default": "background",
+			"options": [
+				{
+					"value": "background",
+					"label": "Sign color"
+				},
+				{
+					"value": "surface",
+					"label": "Cards and panels"
+				},
+				{
+					"value": "subtle",
+					"label": "Alternate background"
+				},
+				{
+					"value": "inverse",
+					"label": "Dark"
+				}
+			]
+		},
+		"sticky": {
+			"type": "boolean",
+			"label": "Stick to top while scrolling",
+			"default": true
+		},
+		"mark": {
+			"type": "enum",
+			"default": "none",
+			"label": "Symbol without logo",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "sheets",
+					"label": "Sheets"
+				},
+				{
+					"value": "speech",
+					"label": "Speech"
+				},
+				{
+					"value": "wing",
+					"label": "Wing"
+				},
+				{
+					"value": "motion",
+					"label": "Motion"
+				},
+				{
+					"value": "book",
+					"label": "Book"
+				}
+			],
+			"description": "Choose a small symbol beside the name. Uploading a logo replaces it."
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Header",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"border",
+				"shadow",
+				"backdropBlur",
+				"hidden",
+				"minHeight"
+			]
+		},
+		"noticeInner": {
+			"nodeId": "noticeInner",
+			"label": "Notice",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"maxWidth"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Header row",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"maxWidth"
+			]
+		},
+		"brand": {
+			"nodeId": "brand",
+			"label": "Site name",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color"
+			]
+		},
+		"navList": {
+			"nodeId": "navList",
+			"label": "Menu links",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Menu links",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color",
+				"background",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"linkCurrent": {
+			"nodeId": "linkCurrent",
+			"label": "Current page link",
+			"styleControls": [
+				"fontWeight",
+				"color",
+				"background"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action button",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color",
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"strapline": {
+			"nodeId": "strapline",
+			"label": "Practical line",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"color",
+				"hidden"
+			]
+		}
+	}
+}

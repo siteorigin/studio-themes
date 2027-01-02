@@ -1,0 +1,349 @@
+{
+	"componentId": "content.schedule",
+	"contractVersion": 1,
+	"name": "Schedule",
+	"description": "A timetable with a heading for each day and aligned times and descriptions.",
+	"category": "content",
+	"tags": [
+		"schedule",
+		"agenda",
+		"itinerary",
+		"timeline",
+		"program",
+		"program",
+		"running order",
+		"order of the day",
+		"event",
+		"conference",
+		"wedding",
+		"festival",
+		"workshop",
+		"times"
+	],
+	"icon": "calendar-clock",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "A day of bookbinding",
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A one-day class at the bench in the workshop: you leave with a sewn notebook of your own.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true,
+			"description": "A sentence on what the schedule covers and where it happens."
+		},
+		"items": {
+			"type": "list",
+			"label": "Items",
+			"itemLabel": "Item",
+			"fields": {
+				"day": {
+					"type": "string",
+					"label": "Day",
+					"default": "",
+					"description": "Each run of items in a row with the same day is listed under it as a heading, in the order the items are in. Items without one are listed without a heading."
+				},
+				"time": {
+					"type": "string",
+					"label": "Time or time range",
+					"default": "09:00",
+					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening.",
+					"sampleDefault": true,
+					"required": true
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Tea break",
+					"required": true,
+					"sampleDefault": true
+				},
+				"details": {
+					"type": "string",
+					"label": "Details",
+					"default": "",
+					"multiline": true
+				},
+				"place": {
+					"type": "string",
+					"label": "Place or detail",
+					"default": "",
+					"description": "A meeting point, distance or duration. Leave blank to omit it."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"day": "Morning",
+					"time": "10:00",
+					"title": "Fold and pierce",
+					"details": "Fold the sections and mark where the thread goes.",
+					"place": "At the bench"
+				},
+				{
+					"id": "item-2",
+					"day": "Morning",
+					"time": "11:00–12:30",
+					"title": "Sew on the frame",
+					"details": "Linen thread, one section at a time.",
+					"place": ""
+				},
+				{
+					"id": "item-3",
+					"day": "Afternoon",
+					"time": "13:30",
+					"title": "Glue and line the spine",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-4",
+					"day": "Afternoon",
+					"time": "14:30–15:30",
+					"title": "Case in cloth",
+					"details": "Choose a cloth, cover the boards and fit the book into them.",
+					"place": "At the bench"
+				},
+				{
+					"id": "item-5",
+					"day": "Afternoon",
+					"time": "16:00",
+					"title": "Press and take home",
+					"details": "",
+					"place": ""
+				}
+			],
+			"max": 80,
+			"titleField": "title",
+			"sampleDefault": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"items.day",
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.time",
+		"items.title",
+		"items.details",
+		"items.place",
+		"actionLabel"
+	],
+	"outline": {
+		"buttonsOnly": true,
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "md-body",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Schedule",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"day": {
+			"nodeId": "day",
+			"label": "Day headings",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Items",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"time": {
+			"nodeId": "time",
+			"label": "Times",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Item titles",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

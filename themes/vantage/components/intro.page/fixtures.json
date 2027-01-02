@@ -1,0 +1,90 @@
+{
+	"course-session": {
+		"props": {
+			"heading": "Watercolor landscapes",
+			"session": "January 23, 2027 at 2:00 PM",
+			"fee": "$45",
+			"priceBasis": "including materials",
+			"actionLabel": "Ask about availability",
+			"actionLink": { "type": "url", "target": "https://example.com/ask/" }
+		}
+	},
+	"offer-with-price": {
+		"props": {
+			"heading": "Standard service",
+			"lead": "We adjust the gears and brakes, true both wheels, then clean and lubricate your bike.",
+			"terms": "$45",
+			"priceBasis": "labor only",
+			"detailFact": "Same day Tue–Fri",
+			"actionLabel": "Arrange a service",
+			"actionLink": { "type": "url", "target": "https://example.com/workshop/" }
+		},
+		"variants": { "layout": "offer" }
+	},
+	"foldwell-binding": {
+		"props": {
+			"heading": "Book printing",
+			"turn": "and hand binding.",
+			"lead": "Short runs of sewn, cloth-bound books, from twenty-five copies of a family history to a thousand of a novel.",
+			"detail": {
+				"assetId": "@media:foldwell-sewing",
+				"alt": "Hands sewing folded sections onto tapes on a bookbinder’s sewing frame"
+			}
+		},
+		"after": [{ "component": "content.text" }]
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": ""
+		}
+	},
+	"reading": {
+		"props": { "titleSize": "compact" },
+		"variants": { "layout": "reading" }
+	},
+	"centred": {
+		"props": { "showRule": true },
+		"variants": { "layout": "centered" }
+	},
+	"columns": {
+		"props": { "showBreadcrumbs": true },
+		"variants": { "layout": "split" }
+	},
+	"kestrel-fact": {
+		"props": {
+			"eyebrow": "Equipment",
+			"heading": "Sound, light and staging",
+			"turn": "for rooms of every size.",
+			"lead": "Hire by the day, delivered and set up by our crew, from a village hall to a marquee in a field.",
+			"detailFact": "1 day"
+		},
+		"variants": { "layout": "split" },
+		"after": [{ "component": "content.text" }]
+	},
+	"morrow-white": {
+		"props": {
+			"heading": "The workshop",
+			"lead": "Services, repairs and wheel builds, usually back with you within the week.",
+			"detail": {
+				"assetId": "@media:morrow-hub",
+				"alt": "Close up of a polished wheel hub with its spokes laced around it"
+			}
+		},
+		"variants": { "tone": "default" }
+	},
+	"saturday-dark-centred": {
+		"props": {
+			"heading": "Learn something",
+			"turn": "on Saturday.",
+			"lead": "Short courses for adults and children in clay, paint and the garden.",
+			"detailFact": "3 hrs"
+		},
+		"variants": { "tone": "inverse", "layout": "centered" }
+	}
+}

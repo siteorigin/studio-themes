@@ -1,0 +1,195 @@
+{
+	"foldwell-article-rail": {
+		"variants": {
+			"divider": "line",
+			"sticky": "pin-secondary"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Choosing a paper for your book",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Most of the novels we bind are printed on an 80 gsm cream bookwove: thick enough not to show the next page through, light enough to open flat. Picture books and photography need a coated stock, and we keep three weights of it in the workshop."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "If you are not sure, ask for a sample pack. We post a dozen sheets of each paper we stock, cut to A5, with the weight and finish written on the back."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "In this guide",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.eyebrow"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Setting up your file · Paper and cloth · Spine width · Sending your file"
+				},
+				{
+					"kind": "element",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/contact"
+							},
+							"label": "Ask for a sample pack",
+							"appearance": "secondary"
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 8
+				}
+			}
+		}
+	},
+	"text-and-callout": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A heading for the wider column"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A paragraph or two of the main content goes here, written by the author for this page."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A second paragraph, to show how the column holds more than one."
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.callout"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 8
+				}
+			}
+		}
+	},
+	"pinned-divider": {
+		"variants": {
+			"divider": "line",
+			"sticky": "pin-secondary"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.facts"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 7
+				}
+			}
+		}
+	},
+	"long-copy": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A heading for the second column"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				}
+			]
+		}
+	},
+	"one-side": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Only the first column has content"
+				}
+			],
+			"secondary": []
+		}
+	}
+}

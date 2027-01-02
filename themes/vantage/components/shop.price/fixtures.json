@@ -1,0 +1,7 @@
+{
+	"regular-price-hidden": {
+		"props": {
+			"showCompareAt": false
+		}
+	}
+}

@@ -1,0 +1,226 @@
+{
+	"foldwell-bindery": {
+		"props": {
+			"eyebrow": "Foldwell Press",
+			"heading": "Hand binding",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "At our Riverside workshop, we sew hardbacks with linen thread so the pages open flat."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "p1",
+					"text": "Theses in cloth or leather"
+				},
+				{
+					"id": "p2",
+					"text": "Journals with exposed stitching"
+				},
+				{
+					"id": "p3",
+					"text": "Repairs to worn books"
+				}
+			],
+			"image": {
+				"assetId": "@media:foldwell-sewing",
+				"alt": "Hands sewing folded sections onto tapes on a sewing frame"
+			},
+			"actionLabel": "See binding options",
+			"actionLink": {
+				"type": "entry",
+				"target": "en_handbinding"
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			},
+			"pictureFrame": "bleed"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A subheading inside the text"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A first point in a list"
+							}
+						],
+						[
+							{
+								"text": "A second point, a little longer than the first"
+							}
+						],
+						[
+							{
+								"text": "A third point with "
+							},
+							{
+								"text": "a link",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							}
+						]
+					]
+				}
+			],
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"linkLabel": "A text link",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"text": "Second point worth checking off"
+				},
+				{
+					"id": "item-3",
+					"text": "Third point worth checking off"
+				},
+				{
+					"id": "item-4",
+					"text": "Fourth point worth checking off"
+				},
+				{
+					"id": "item-5",
+					"text": "Fifth point worth checking off"
+				},
+				{
+					"id": "item-6",
+					"text": "Sixth point worth checking off"
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"points": [
+				{
+					"id": "item-1",
+					"text": "First point worth checking off"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"points": []
+		}
+	},
+	"morrow-workshop-end": {
+		"props": {
+			"pictureFrame": "bleed",
+			"eyebrow": "Workshop",
+			"heading": "Booked in on Monday, riding by Friday",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring your bike in for a full service and we will check it over with you at the counter, then call before we fit any part that is not on the ticket."
+						}
+					]
+				}
+			],
+			"marker": "number",
+			"points": [
+				{
+					"id": "p1",
+					"text": "Check-over at the counter while you wait"
+				},
+				{
+					"id": "p2",
+					"text": "A call before any extra part goes on"
+				},
+				{
+					"id": "p3",
+					"text": "Collect it cleaned, adjusted and road-tested"
+				}
+			],
+			"image": {
+				"assetId": "@media:morrow-workshop",
+				"alt": "A mechanic truing a wheel in a truing stand"
+			},
+			"actionLabel": "Book in your bike",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/workshop"
+			}
+		},
+		"variants": {
+			"layout": "media-end",
+			"tone": "muted"
+		}
+	},
+	"kestrel-stack": {
+		"props": {
+			"eyebrow": "Outdoor events",
+			"heading": "Staging and cover for a field, a barn or a village green",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We survey the ground, bring the truss and decking on one lorry and build the stage the day before, so you can rehearse on it."
+						}
+					]
+				}
+			],
+			"points": [],
+			"image": {
+				"assetId": "@media:kestrel-staging",
+				"alt": "Two crew carrying a length of truss across a field beside a marquee at sunset"
+			},
+			"linkLabel": "See outdoor packages",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/packages"
+			}
+		},
+		"variants": {
+			"layout": "stack",
+			"tone": "inverse"
+		}
+	}
+}

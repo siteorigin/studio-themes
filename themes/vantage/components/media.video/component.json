@@ -1,0 +1,348 @@
+{
+	"componentId": "media.video",
+	"contractVersion": 1,
+	"name": "Video",
+	"description": "One video in a widescreen frame that fits every screen, under an optional heading: a YouTube or Vimeo video, whose player loads only when a visitor presses Play, or an MP4 or WebM file from Assets or the web. Use for a studio tour, a product demo or a talk.",
+	"category": "media",
+	"tags": [
+		"video",
+		"youtube",
+		"vimeo",
+		"embed",
+		"film",
+		"movie",
+		"clip",
+		"player",
+		"watch",
+		"tour",
+		"studio tour",
+		"demo",
+		"media",
+		"mp4",
+		"webm"
+	],
+	"icon": "video",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Introduction",
+			"maxLength": 100
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "",
+			"group": "Introduction",
+			"maxLength": 180
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Introduction"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true,
+			"group": "Introduction",
+			"maxLength": 520
+		},
+		"title": {
+			"type": "string",
+			"label": "Video title",
+			"default": "",
+			"maxLength": 200,
+			"description": "What the video is, in a few words. Screen readers announce it, and the Play button shows it.",
+			"group": "Video"
+		},
+		"url": {
+			"type": "video",
+			"label": "Video",
+			"default": {
+				"url": ""
+			},
+			"description": "A video from Assets (an MP4 or WebM file), or the address of one YouTube or Vimeo video or of an MP4 or WebM file on the web, such as https://www.youtube.com/watch?v=… or https://media.example.com/tour.mp4. A YouTube or Vimeo player loads from that site only when a visitor presses Play.",
+			"group": "Video"
+		},
+		"poster": {
+			"type": "image",
+			"label": "Poster",
+			"default": {
+				"assetId": null,
+				"alt": "",
+				"decorative": true
+			},
+			"description": "An optional picture shown before the video plays: behind the Play button of a YouTube or Vimeo video, and in a video file’s frame until it starts. The video’s title names it for screen readers, so the poster needs no description of its own.",
+			"group": "Video"
+		},
+		"playback": {
+			"type": "enum",
+			"label": "File playback",
+			"default": "controls",
+			"options": [
+				{
+					"value": "controls",
+					"label": "With controls"
+				},
+				{
+					"value": "loop",
+					"label": "Muted loop"
+				}
+			],
+			"description": "How a video file plays. With controls, visitors start it and use the browser’s own controls. A muted loop plays silently on repeat by itself, for a short product or interface clip, with a button to pause it; it waits to be played for visitors who ask their device for reduced motion. A YouTube or Vimeo video always plays in its host’s player.",
+			"group": "Video"
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"maxLength": 240,
+			"group": "Video",
+			"description": "A line in small print under the video: what it shows, how long it runs or who made it."
+		},
+		"inset": {
+			"type": "boolean",
+			"label": "Padded frame",
+			"default": false,
+			"group": "Display"
+		},
+		"align": {
+			"type": "enum",
+			"label": "Text beside video",
+			"default": "center",
+			"options": [
+				{
+					"value": "start",
+					"label": "Top"
+				},
+				{
+					"value": "center",
+					"label": "Middle"
+				},
+				{
+					"value": "end",
+					"label": "Bottom"
+				}
+			],
+			"group": "Display",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "split"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-first"
+					}
+				}
+			]
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"caption"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Video section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"hidden",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--video-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many columns the introduction takes beside the video.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide video"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 5,
+							"label": "Wider text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"player": {
+			"nodeId": "player",
+			"label": "Player",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Frame surround",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"radius",
+				"border"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Text above"
+				},
+				"centered": {
+					"label": "Centered introduction"
+				},
+				"reading": {
+					"label": "Reading width"
+				},
+				"split": {
+					"label": "Text beside video"
+				},
+				"media-first": {
+					"label": "Video beside text"
+				}
+			}
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and video",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"media"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
+}

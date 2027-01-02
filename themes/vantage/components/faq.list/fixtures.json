@@ -1,0 +1,481 @@
+{
+	"saturday-questions": {
+		"props": {
+			"eyebrow": "Before you book",
+			"heading": "Questions people ask first",
+			"lead": "Anything else, ask us at the front desk or by email.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Do I need any experience?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. Every beginners’ course starts from the first step, and the tutor shows each one at the table before you try it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "What should I bring?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Clothes you don’t mind getting clay or paint on. Materials, tools and aprons are included in the fee unless the course page says otherwise."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Can I bring my own work home?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Pots are fired between sessions and ready to collect two weeks after the last class; paintings and prints go home on the day."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "What if I miss a Saturday?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Tell us before the morning and we will offer you a place in the same session of the next run, if there is room."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Is the building accessible?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The ground-floor studio has step-free access from the car park and an accessible toilet. The print room is up one flight of stairs."
+								}
+							]
+						}
+					]
+				}
+			],
+			"startOpen": "first"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							]
+						},
+						{
+							"type": "h3",
+							"spans": [
+								{
+									"text": "A subheading inside the text"
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point in a list"
+									}
+								],
+								[
+									{
+										"text": "A second point, a little longer than the first"
+									}
+								],
+								[
+									{
+										"text": "A third point with "
+									},
+									{
+										"text": "a link",
+										"link": {
+											"type": "url",
+											"target": "https://example.com/"
+										}
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Second question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the second question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Third question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the third question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Fourth question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the fourth question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Fifth question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the fifth question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-6",
+					"question": "Sixth question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the sixth question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-7",
+					"question": "Seventh question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the seventh question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-8",
+					"question": "Eighth question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the eighth question."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"not-questions": {
+		"props": {
+			"structuredData": false,
+			"items": [
+				{
+					"id": "item-1",
+					"question": "First part",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two on what the first part covers."
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point"
+									}
+								],
+								[
+									{
+										"text": "A second point"
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Second part",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two on what the second part covers."
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point"
+									}
+								],
+								[
+									{
+										"text": "A second point"
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Third part",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two on what the third part covers."
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point"
+									}
+								],
+								[
+									{
+										"text": "A second point"
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Fourth part",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two on what the fourth part covers."
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point"
+									}
+								],
+								[
+									{
+										"text": "A second point"
+									}
+								]
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "First question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the first question."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"first-answer": {
+		"props": {
+			"startOpen": "first"
+		},
+		"variants": {
+			"layout": "reading"
+		}
+	},
+	"one-at-a-time": {
+		"props": {
+			"oneAtATime": true,
+			"marker": "chevron"
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "inverse"
+		}
+	},
+	"all-answers": {
+		"props": {
+			"startOpen": "all",
+			"density": "roomy"
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "muted"
+		}
+	},
+	"headline": {
+		"props": {
+			"marker": "chevron"
+		},
+		"variants": {
+			"layout": "headlines"
+		}
+	},
+	"saturday-headlines-muted": {
+		"variants": {
+			"layout": "headlines",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Before you book",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Do I need any experience?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. Every beginners’ course starts from the first step, and the tutor shows each one at the table before you try it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "What should I bring?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Clothes you don’t mind getting clay or paint on. Materials, tools and aprons are included in the fee unless the course page says otherwise."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Can I bring my own work home?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Pots are fired between sessions and ready to collect two weeks after the last class; paintings and prints go home on the day."
+								}
+							]
+						}
+					]
+				}
+			],
+			"marker": "chevron",
+			"startOpen": "first"
+		}
+	}
+}

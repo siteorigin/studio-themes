@@ -144,6 +144,221 @@ describe('the showcase', () => {
     expect(JSON.stringify(props)).not.toContain('volunteer-form');
   });
 
+  it('shows finished books and hand binding in the two Vantage hero examples', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const page = pageAt(state, '/heroes/')!;
+    const pictures = new Map(page.rootIds.map((id) => {
+      const node = page.nodes[id] as InstanceNode;
+      return [state.components[node.definitionId].componentId, node.props.image];
+    }));
+    expect(pictures.get('hero.centered')).toMatchObject({ assetId: sampleAssetId('vantage', 'foldwell-horizon') });
+    expect(pictures.get('hero.split')).toMatchObject({ assetId: sampleAssetId('vantage', 'foldwell-sewing') });
+  });
+
+  it('opens only the three journal photos in the Vantage showcase gallery', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const media = pageAt(state, '/media/')!;
+    const gallery = media.rootIds.map((id) => media.nodes[id] as InstanceNode)
+      .find((node) => state.components[node.definitionId].componentId === 'media.gallery');
+    expect(gallery?.props.images).toMatchObject(['foldwell-horizon', 'foldwell-sewing', 'foldwell-spine'].map((name) => ({
+      image: { assetId: sampleAssetId('vantage', name), alt: expect.stringMatching(/\S/) },
+      action: 'image'
+    })));
+  });
+
+  it('shows both complete bikes side by side in the Vantage media comparison', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const media = pageAt(state, '/media/')!;
+    const comparison = media.rootIds.map((id) => media.nodes[id] as InstanceNode)
+      .find((node) => state.components[node.definitionId].componentId === 'media.compare');
+    expect(comparison).toMatchObject({
+      variants: { layout: 'pair' },
+      props: {
+        shape: 'landscape', imageFit: 'contain',
+        firstImage: { assetId: sampleAssetId('vantage', 'morrow-touring') },
+        secondImage: { assetId: sampleAssetId('vantage', 'morrow-gravel') }
+      }
+    });
+  });
+
+  it('links the Vantage proof comparison to Foldwell’s file preparation guide', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const files = new Map(generateProject(state));
+    const heroes = files.get('src/routes/heroes/+page.svelte');
+    expect(heroes).toContain('primaryLink={{"href":"/guides/preparing-a-file/"}}');
+    expect(heroes).toContain(sampleAssetId('vantage', 'foldwell-proofs'));
+  });
+
+  it('links all three Kestrel stage details to the crew in the Vantage showcase', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const media = pageAt(state, '/media/')!;
+    const guide = media.rootIds.map((id) => media.nodes[id] as InstanceNode)
+      .find((node) => state.components[node.definitionId].componentId === 'media.guide');
+    expect(guide?.props.notes).toMatchObject(['Lighting', 'Stage decks', 'Equipment cases'].map((title) => ({
+      title, actionLabel: 'Email the crew', actionLink: { type: 'email', target: 'bookings@kestrelhire.example' }
+    })));
+  });
+
+  it('shows four different Kestrel jobs after the Vantage stage setup', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const media = pageAt(state, '/media/')!;
+    const carousel = media.rootIds.map((id) => media.nodes[id] as InstanceNode)
+      .find((node) => state.components[node.definitionId].componentId === 'media.carousel');
+    expect(carousel).toMatchObject({
+      variants: { tone: 'muted' },
+      props: {
+        heading: 'Event lighting and sound',
+        slides: ['hall', 'faders', 'staging', 'lamp'].map((name) => ({
+          image: { assetId: sampleAssetId('vantage', `kestrel-${name}`), alt: expect.stringMatching(/\S/) },
+          caption: expect.stringMatching(/\S/)
+        }))
+      }
+    });
+  });
+
+  it('credits the museum and embeds its bookbinding film in the Vantage showcase', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const media = pageAt(state, '/media/')!;
+    const video = media.rootIds.map((id) => media.nodes[id] as InstanceNode)
+      .find((node) => state.components[node.definitionId].componentId === 'media.video');
+    expect(video).toMatchObject({
+      variants: { layout: 'split' },
+      props: {
+        lead: expect.stringContaining('Victoria and Albert Museum'),
+        url: { url: 'https://www.youtube.com/watch?v=k4j_McrUmqM' }
+      }
+    });
+  });
+
+  it('gives the Vantage pottery class a playable Whitney recording and links to the artwork and transcript', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const media = new Map(generateProject(state)).get('src/routes/media/+page.svelte');
+    expect(media).toContain('"src":"https://whitneymedia.org/assets/audio/2508/ENG_650_Shechet_EDITED_2.mp3"');
+    expect(media).toContain('"href":"https://whitney.org/collection/works/32990"');
+    expect(media).toContain('"href":"https://whitney.org/media/45736"');
+  });
+
+  it('maps the first stop of Morrow’s Wednesday ride in the Vantage showcase', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const media = pageAt(state, '/media/')!;
+    const map = media.rootIds.map((id) => media.nodes[id] as InstanceNode)
+      .find((node) => state.components[node.definitionId].componentId === 'media.map');
+    expect(map).toMatchObject({
+      variants: { layout: 'split' },
+      props: {
+        align: 'start', eyebrow: 'Free to join', heading: 'Wednesday ride',
+        lead: expect.stringContaining('Our first stop is Salmon Street Springs'),
+        title: 'Salmon Street Springs', address: expect.stringContaining('Portland, OR'),
+        provider: 'openstreetmap', latitude: '45.51537', longitude: '-122.67331'
+      }
+    });
+  });
+
+  it('directs the Kestrel event steps to the crew’s booking email in the Vantage showcase', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const features = new Map(generateProject(state, { shopSamples: true })).get('src/routes/features/+page.svelte');
+    expect(features).toContain('"linkLabel":"Email the crew","link":{"href":"mailto:bookings@kestrelhire.example"}');
+  });
+
+  it('directs Saturday class inquiries to the school from the Vantage showcase schedule', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const content = new Map(generateProject(state, { shopSamples: true })).get('src/routes/content/+page.svelte');
+    expect(content).toContain('actionLink={{"href":"mailto:hello@saturdayschool.example"}}');
+    expect(content).not.toContain('https://example.com/courses');
+  });
+
+  it('pairs each Kestrel package with its starting price in the Vantage showcase', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const page = pageAt(state, '/content/')!;
+    const rates = page.rootIds.map((id) => page.nodes[id] as InstanceNode)
+      .find((node) => state.components[node.definitionId].componentId === 'data.table');
+    expect(rates?.props.density).toBe('default');
+    expect(rates?.props.table).toMatchObject({
+      columns: [{ id: 'col_item', label: 'Package' }, { id: 'col_day', label: 'Starting price', align: 'end' }],
+      rows: [
+        { cells: { col_item: [{ text: 'Hall party' }], col_day: [{ text: '$650' }] } },
+        { cells: { col_item: [{ text: 'Wedding reception' }], col_day: [{ text: '$1,200' }] } },
+        { cells: { col_item: [{ text: 'Outdoor stage' }], col_day: [{ text: '$2,400' }] } }
+      ]
+    });
+  });
+
+  it('keeps the printer’s links on the Vantage showcase Home, Content, Features and service pages and its contact details off the bike shop', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const files = new Map(generateProject(state, { shopSamples: true }));
+    const home = files.get('src/routes/+page.svelte');
+    expect(home).toContain('primaryLink={{"href":"/quote/"}}');
+    expect(home).toContain('"linkLabel":"Prepare your PDF","link":{"href":"/guides/"}');
+    const content = files.get('src/routes/content/+page.svelte');
+    expect(content).toContain('actionLabel={"See binding options"}');
+    expect(content).toContain('actionLink={{"href":"/services/hand-binding/"}}');
+    expect(content).toContain('actionLabel={"Read the file guide"}');
+    expect(content).toContain('actionLink={{"href":"/guides/preparing-a-file/"}}');
+    const features = files.get('src/routes/features/+page.svelte');
+    expect(features).toContain('"linkLabel":"Prepare your PDF","link":{"href":"/guides/preparing-a-file/"}');
+    expect(features).toContain('actionLink={{"href":"/quote/"}}');
+    expect(features).toContain('subject={"Book printing"}');
+    for (const slug of ['book-printing', 'hand-binding', 'letterpress', 'large-format']) {
+      expect(content).toContain(`"pageLink":{"href":"/services/${slug}/"}`);
+      expect(features).toContain(`"linkLabel":"","link":{"href":"/services/${slug}/"}`);
+      expect(files.has(`src/routes/services/${slug}/+page.svelte`)).toBe(true);
+    }
+    for (const [label, slug] of [
+      ['Compare print runs', 'book-printing'],
+      ['Letterpress details', 'letterpress'],
+      ['Poster sizes and paper', 'large-format'],
+      ['Hand binding prices', 'hand-binding']
+    ]) {
+      expect(features).toContain(`"linkLabel":"${label}","link":{"href":"/services/${slug}/"}`);
+    }
+    for (const [label, slug] of [
+      ['Book printing prices', 'book-printing'],
+      ['Letterpress prices', 'letterpress'],
+      ['Poster printing prices', 'large-format']
+    ]) {
+      expect(features).toContain(`"actionLabel":"${label}","actionLink":{"href":"/services/${slug}/"}`);
+    }
+    expect(files.get('src/routes/services/book-printing/+page.svelte')).toContain('actionLink={{"href":"/quote/"}}');
+    expect(files.get('src/routes/quote/+page.svelte')).toContain('"href":"/privacy/"');
+    for (const route of ['/services/', '/guides/', '/quote/', '/privacy/']) {
+      expect(files.has('src/routes' + route + '+page.svelte')).toBe(true);
+      expect(menuTargets(state.site.shell.header!)).not.toContain(pageAt(state, route)!.id);
+    }
+    const footer = Object.values(state.site.shell.footer!.nodes).find((n) => n.kind === 'instance') as InstanceNode;
+    expect(footer.props).toMatchObject({ tagline: '', contact: [], linksHeading: 'Pages', links2Heading: 'Sections' });
+    expect(menuTargets(state.site.shell.footer!)).toEqual(expect.arrayContaining(menuTargets(state.site.shell.header!)));
+  });
+
+  it('gives each Vantage showcase bike and collection a page without adding them to the menus', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture });
+    const shop = state.site.shopSamples!;
+    expect(shop?.products?.map((p) => p.handle)).toEqual(['town', 'touring', 'gravel']);
+    expect(shop.collections?.length).toBeGreaterThan(0);
+    const menu = [...menuTargets(state.site.shell.header!), ...menuTargets(state.site.shell.footer!)];
+    const files = new Map(generateProject(state, { shopSamples: true }));
+    const check = (route: string, title: string, component: string) => {
+      const page = pageAt(state, route)!;
+      expect(page.title).toBe(title);
+      expect(menu).not.toContain(page.id);
+      expect(sections(state, route)).toEqual(['vantage/' + component]);
+      expect(files.has('src/routes' + route + '+page.svelte')).toBe(true);
+    };
+    for (const product of shop.products!) {
+      check('/products/' + product.handle + '/', product.title, 'shop.product-details');
+      expect(product.images?.[0]).toMatchObject({ assetId: sampleAssetId('vantage', 'morrow-' + product.handle) });
+    }
+    for (const collection of shop.collections!) {
+      check('/collections/' + collection.handle + '/', collection.title, 'shop.product-grid');
+      expect(collection.products?.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('leaves the Vantage sample destinations out when auditing without a store', () => {
+    const state = showcaseState({ site: 'vantage', packs, fixture, shopSamples: false });
+    expect(state.site.shopSamples).toBeUndefined();
+    expect(showcasePages(state).filter((p) => /^\/(products|collections)\//.test(p.route))).toEqual([]);
+  });
+
   it('keeps the sample catalogue pages that Barrow’s showcase grids link to', () => {
     const state = showcaseState({ site: 'barrow', packs, fixture });
     expect(pageAt(state, '/products/field-overshirt/')).toBeDefined();

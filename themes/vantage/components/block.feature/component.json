@@ -1,0 +1,271 @@
+{
+	"componentId": "block.feature",
+	"contractVersion": 1,
+	"name": "Feature card",
+	"description": "One card with an icon or a picture, a title with an optional badge, a short description and an optional link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"category": "content",
+	"tags": [
+		"feature",
+		"service",
+		"benefit",
+		"card",
+		"icon",
+		"image",
+		"badge",
+		"block",
+		"column"
+	],
+	"icon": "square-star",
+	"properties": {
+		"icon": {
+			"type": "icon",
+			"label": "Icon",
+			"default": "book"
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"title": {
+			"type": "string",
+			"label": "Title",
+			"default": "Hand binding",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h3",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"badge": {
+			"type": "string",
+			"label": "Badge",
+			"default": "From 1 copy",
+			"sampleDefault": true
+		},
+		"description": {
+			"type": "string",
+			"label": "Description",
+			"default": "Single copies and small editions sewn and cased by hand: theses, journals, gifts and repairs.",
+			"multiline": true,
+			"sampleDefault": true,
+			"description": "What this is and who it is for, in a sentence or two."
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": ""
+		},
+		"link": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"copyFields": [
+		"title",
+		"badge",
+		"description",
+		"image",
+		"linkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "div",
+			"children": [
+				{
+					"kind": "text",
+					"id": "title",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "title"
+					},
+					"when": {
+						"$prop": "title"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "md-badge",
+					"tag": "p",
+					"children": [
+						{
+							"kind": "text",
+							"id": "badge",
+							"tag": "span",
+							"text": {
+								"$prop": "badge"
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "description",
+					"tag": "p",
+					"text": {
+						"$prop": "description"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "md-foot",
+					"tag": "div",
+					"when": {
+						"$prop": "link"
+					},
+					"children": [
+						{
+							"kind": "link",
+							"id": "link",
+							"link": {
+								"$prop": "link"
+							},
+							"label": {
+								"$prop": "linkLabel"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "linkLabel"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing",
+				"gap",
+				"maxWidth",
+				"minHeight"
+			]
+		},
+		"icon": {
+			"nodeId": "icon",
+			"label": "Icon",
+			"styleControls": [
+				"color",
+				"width",
+				"height"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Badge",
+			"styleControls": [
+				"color",
+				"background",
+				"border",
+				"paddingInline"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Link"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Card"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"insertAs": "element"
+}

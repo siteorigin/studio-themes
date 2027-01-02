@@ -1,0 +1,50 @@
+{
+	"morrow-bikes": {
+		"props": {
+			"heading": "Bikes by use",
+			"imageFit": "contain"
+		}
+	},
+	"foldwell-papers-muted": {
+		"props": {
+			"heading": "Shop by paper",
+			"lead": "Cover stocks, text weights and envelopes we keep in the bindery for short runs."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"two-collections": {
+		"props": {
+			"count": 2
+		}
+	},
+	"own-messages": {
+		"props": {
+			"loadingMessage": "A loading message of your own",
+			"emptyMessage": "A message for when nothing is found",
+			"errorMessage": "A message for when the store cannot be reached",
+			"retryLabel": "Try once more"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"directory": {
+		"props": {
+			"showDescriptions": true
+		},
+		"variants": {
+			"layout": "list"
+		}
+	}
+}

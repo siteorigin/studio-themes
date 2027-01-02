@@ -1,0 +1,59 @@
+{
+	"componentId": "shop.price",
+	"contractVersion": 1,
+	"name": "Product price",
+	"description": "The price of the options chosen in the Product details section around it, with the regular price struck through on sale.",
+	"category": "commerce",
+	"tags": [
+		"shop",
+		"shopify",
+		"product",
+		"price",
+		"sale"
+	],
+	"icon": "badge-dollar-sign",
+	"insertAs": "element",
+	"properties": {
+		"showCompareAt": {
+			"type": "boolean",
+			"label": "Show the regular price on sale",
+			"default": true
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"compare": {
+			"nodeId": "compare",
+			"label": "Regular price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"size": {
+			"label": "Size",
+			"prop": "variant_size",
+			"default": "body",
+			"options": {
+				"body": {
+					"label": "Body"
+				},
+				"lead": {
+					"label": "Lead"
+				},
+				"large": {
+					"label": "Heading"
+				}
+			}
+		}
+	}
+}

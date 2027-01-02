@@ -1,0 +1,170 @@
+{
+	"morrow-workshop": {
+		"props": {
+			"heading": "Workshop hours",
+			"items": [
+				{
+					"id": "h1",
+					"label": "Monday to Friday",
+					"value": "08:30–18:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "h2",
+					"label": "Saturday",
+					"value": "09:00–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "h3",
+					"label": "Sunday",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "h4",
+					"label": "Phone",
+					"value": "0161 496 0732",
+					"link": {
+						"type": "url",
+						"target": "tel:01614960732"
+					}
+				},
+				{
+					"id": "h5",
+					"label": "Basic service",
+					"value": "£45",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "480px"
+				}
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "A longer label that runs onto a second line",
+					"value": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Linked fact",
+					"value": "A value that links somewhere",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fact"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Empty fact",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Only fact",
+					"value": "Only value",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"items": []
+		}
+	},
+	"saturday-course-grid": {
+		"props": {
+			"heading": "Wheel-throwing for beginners",
+			"items": [
+				{
+					"id": "c1",
+					"label": "Next date",
+					"value": "Sat 14 March",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"label": "Duration",
+					"value": "10:00–16:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"label": "Fee",
+					"value": "£85",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c4",
+					"label": "Level",
+					"value": "Beginners",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "760px"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,74 @@
+{
+	"common-tongue-card": {
+		"props": {
+			"title": "A sample of our French interpreting",
+			"artist": "Common Tongue, recorded at a trade fair",
+			"audio": {
+				"src": ""
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Interpreter: Good morning, and welcome to the stand."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"titled-empty": {
+		"props": {
+			"title": "A short title for the recording",
+			"artist": "Who made it, or a subtitle",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A first paragraph of the transcript."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A second paragraph of the transcript."
+						}
+					]
+				}
+			],
+			"showDownload": true
+		}
+	},
+	"long-copy": {
+		"props": {
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"artist": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "Read the transcript"
+		}
+	}
+}

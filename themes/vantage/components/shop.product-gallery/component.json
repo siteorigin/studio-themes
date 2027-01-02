@@ -1,0 +1,136 @@
+{
+	"componentId": "shop.product-gallery",
+	"contractVersion": 1,
+	"name": "Product gallery",
+	"description": "The pictures of the product in the Product details section around it. The main one follows the options chosen.",
+	"category": "commerce",
+	"tags": [
+		"shop",
+		"shopify",
+		"product",
+		"gallery",
+		"images"
+	],
+	"icon": "images",
+	"insertAs": "element",
+	"properties": {
+		"showThumbnails": {
+			"type": "boolean",
+			"label": "Show thumbnails",
+			"default": true
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "square",
+			"options": [
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape (4:3)"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "original",
+					"label": "Uncropped"
+				}
+			]
+		},
+		"imageFit": {
+			"type": "enum",
+			"label": "Image fit",
+			"default": "cover",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Fit inside"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"prop": "imageShape",
+						"equals": "original"
+					},
+					"effect": "hide"
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Gallery",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"gallery": {
+			"nodeId": "gallery",
+			"label": "Picture and thumbnails",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Main image",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"background"
+			]
+		},
+		"thumbnails": {
+			"nodeId": "thumbnails",
+			"label": "Thumbnails",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"thumbnail": {
+			"nodeId": "thumbnail",
+			"label": "Thumbnail",
+			"styleControls": [
+				"border",
+				"radius",
+				"width",
+				"height"
+			]
+		}
+	},
+	"variantAxes": {
+		"thumbnails": {
+			"label": "Thumbnails",
+			"prop": "variant_thumbnails",
+			"default": "below",
+			"options": {
+				"below": {
+					"label": "Below"
+				},
+				"beside": {
+					"label": "Beside"
+				}
+			}
+		}
+	}
+}

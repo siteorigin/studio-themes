@@ -1,0 +1,80 @@
+{
+	"kestrel-calendar": {
+		"props": {
+			"eyebrow": "Check dates",
+			"heading": "See which dates are free",
+			"lead": "Our hire calendar shows the weekends already taken. Choose a free date to send an inquiry about equipment and crew.",
+			"url": "https://cal.com/kestrel-event-hire/site-visit",
+			"title": "Kestrel Event Hire availability calendar",
+			"size": "fixed",
+			"height": 640,
+			"caption": "Prefer to talk it through? Ring the yard on 01632 960 482, Monday to Friday."
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"url": "https://example.com/embed",
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+		}
+	},
+	"fixed-height": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"url": "https://example.com/embed",
+			"title": "A title for the content",
+			"size": "fixed",
+			"height": 640
+		}
+	},
+	"square": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"url": "https://example.com/embed",
+			"title": "A title for the content",
+			"size": "1:1"
+		}
+	},
+	"no-address": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"url": ""
+		}
+	},
+	"split": {
+		"props": {
+			"inset": true
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"media-first": {
+		"props": {
+			"align": "end"
+		},
+		"variants": {
+			"layout": "media-first"
+		}
+	},
+	"saturday-newsletter": {
+		"props": {
+			"heading": "Hear about new courses",
+			"lead": "One email a term with the new dates, before they go on the noticeboard.",
+			"url": "https://saturdayschool.substack.com/embed",
+			"title": "The Saturday School newsletter sign-up",
+			"size": "4:3",
+			"caption": "Sent by Substack. You can leave at any time from the foot of each email.",
+			"inset": true
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "muted"
+		}
+	}
+}

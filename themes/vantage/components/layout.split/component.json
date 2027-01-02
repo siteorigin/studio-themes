@@ -1,0 +1,181 @@
+{
+	"componentId": "layout.split",
+	"contractVersion": 1,
+	"name": "Split layout",
+	"description": "A section with two side-by-side areas, Primary and Secondary, optionally parted by a hairline. Add headings, text, images, buttons and components to each, such as an article beside a newsletter sign-up or callout. Primary takes a share of twelve columns on wider screens (half by default, from a quarter to three quarters; drag the divider between the two or set Primary width) and Secondary the rest, whichever side Primary takes: the first column, or the second. Secondary can stay in view while a longer Primary scrolls. Phones always show Primary above Secondary, so alternating rows of picture and text read the same way on a phone.",
+	"category": "layout",
+	"tags": [
+		"split",
+		"side by side",
+		"aside",
+		"layout",
+		"container",
+		"slots"
+	],
+	"icon": "columns-2",
+	"properties": {},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Columns",
+			"styleControls": [
+				"maxWidth",
+				"rowGap",
+				"align"
+			],
+			"variables": {
+				"primaryShare": {
+					"css": "--split-share",
+					"kind": "number",
+					"label": "Primary width",
+					"description": "How many of twelve columns Primary takes beside Secondary, from tablet up; Secondary takes the rest.",
+					"min": 3,
+					"max": 9,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wider Secondary"
+						},
+						{
+							"value": 5,
+							"label": "Wide Secondary"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide Primary"
+						},
+						{
+							"value": 8,
+							"label": "Wider Primary"
+						}
+					]
+				}
+			}
+		},
+		"primary": {
+			"nodeId": "primary",
+			"label": "Primary column",
+			"styleControls": [
+				"gap",
+				"background",
+				"color",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"secondary": {
+			"nodeId": "secondary",
+			"label": "Secondary column",
+			"styleControls": [
+				"gap",
+				"background",
+				"color",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Primary and Secondary",
+			"part": "container",
+			"variable": "primaryShare",
+			"between": [
+				"primary",
+				"secondary"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"slots": {
+		"primary": {
+			"label": "Primary",
+			"description": "The first column, or the second when Primary column says so, and on top on phones."
+		},
+		"secondary": {
+			"label": "Secondary",
+			"description": "The other column, and underneath on phones."
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"divider": {
+			"label": "Divider",
+			"prop": "variant_divider",
+			"default": "none",
+			"options": {
+				"none": {
+					"label": "None"
+				},
+				"line": {
+					"label": "Hairline between"
+				}
+			}
+		},
+		"sticky": {
+			"label": "Secondary column",
+			"prop": "variant_sticky",
+			"default": "flow",
+			"options": {
+				"flow": {
+					"label": "Scrolls with the page"
+				},
+				"pin-secondary": {
+					"label": "Stays in view (sticky)"
+				}
+			}
+		},
+		"side": {
+			"label": "Primary column",
+			"prop": "variant_side",
+			"default": "start",
+			"options": {
+				"start": {
+					"label": "First on wide screens"
+				},
+				"end": {
+					"label": "Second on wide screens"
+				}
+			}
+		}
+	},
+	"fullListingOnly": true
+}

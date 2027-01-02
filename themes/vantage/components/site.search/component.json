@@ -1,0 +1,319 @@
+{
+	"componentId": "site.search",
+	"contractVersion": 1,
+	"name": "Site search",
+	"description": "A search box that finds pages of this site by their title and the words they show, and lists them as links with a passage of each page. Works in the exported website on any static host. Pages set to Hide from site search are never listed.",
+	"category": "content",
+	"tags": [
+		"search",
+		"site search",
+		"find",
+		"search box",
+		"lookup",
+		"index",
+		"portfolio",
+		"projects",
+		"directory",
+		"pages"
+	],
+	"icon": "search",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Search this site",
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Find a page by its title, or by words you remember from it.",
+			"multiline": true,
+			"group": "Text"
+		},
+		"label": {
+			"type": "string",
+			"label": "Search box label",
+			"default": "",
+			"description": "Empty: the search box label of the site’s visitor text, in the page’s language.",
+			"group": "Search box"
+		},
+		"placeholder": {
+			"type": "string",
+			"label": "Placeholder",
+			"default": "",
+			"group": "Search box"
+		},
+		"buttonLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"description": "The words on the button that sends the search. Empty: the search button of the site’s visitor text, in the page’s language.",
+			"group": "Search box"
+		},
+		"clearLabel": {
+			"type": "string",
+			"label": "Clear button name",
+			"default": "",
+			"description": "What screen readers call the button that empties the box once something is typed. Empty: the clear search button of the site’s visitor text, in the page’s language.",
+			"group": "Search box"
+		},
+		"useDescriptionFallback": {
+			"type": "boolean",
+			"label": "Use the page description when no sentence matches",
+			"description": "For local search results, show a description of up to 180 characters when the match falls in a list or a group of labels.",
+			"default": false,
+			"group": "Display"
+		},
+		"underlineResults": {
+			"type": "boolean",
+			"label": "Underline result titles on hover",
+			"default": true,
+			"group": "Display"
+		},
+		"emptyMessage": {
+			"type": "string",
+			"label": "Message for an empty search",
+			"default": "",
+			"multiline": true,
+			"description": "Empty: the empty-search message of the site’s visitor text, in the page’s language.",
+			"group": "Messages"
+		},
+		"noResultsMessage": {
+			"type": "string",
+			"label": "Advice when nothing matches",
+			"default": "",
+			"multiline": true,
+			"description": "Empty: the no-results advice of the site’s visitor text, in the page’s language.",
+			"group": "Messages"
+		},
+		"browseLabel": {
+			"type": "string",
+			"label": "Link when nothing matches",
+			"default": "",
+			"maxLength": 96
+		},
+		"browseLink": {
+			"type": "link",
+			"label": "Where to browse",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"lead"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Search section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Search box label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"field": {
+			"nodeId": "field",
+			"label": "Search box",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"gap",
+				"minHeight"
+			]
+		},
+		"query": {
+			"nodeId": "query",
+			"label": "Search text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"submit": {
+			"nodeId": "submit",
+			"label": "Search button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"results": {
+			"nodeId": "results",
+			"label": "Results",
+			"styleControls": []
+		},
+		"result": {
+			"nodeId": "result",
+			"label": "Result",
+			"styleControls": [
+				"paddingBlockEnd"
+			]
+		},
+		"excerpt": {
+			"nodeId": "excerpt",
+			"label": "Result excerpt",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

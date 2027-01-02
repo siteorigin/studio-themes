@@ -1,0 +1,585 @@
+{
+	"componentId": "shop.product-details",
+	"contractVersion": 1,
+	"name": "Product details",
+	"description": "One product’s own section: gallery, options, price, quantity, add to cart and description, which follow the options a visitor chooses. Use the built-in arrangement, or your own blocks in its two columns.",
+	"category": "commerce",
+	"tags": [
+		"shop",
+		"shopify",
+		"product",
+		"product page",
+		"variants",
+		"add to cart",
+		"ecommerce"
+	],
+	"icon": "package",
+	"properties": {
+		"product": {
+			"type": "shopify",
+			"label": "Product",
+			"bindingKind": "product",
+			"default": null,
+			"description": "Empty: the product the page’s address names."
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"optionStyle": {
+			"type": "enum",
+			"label": "Options as",
+			"default": "buttons",
+			"options": [
+				{
+					"value": "buttons",
+					"label": "Buttons"
+				},
+				{
+					"value": "dropdowns",
+					"label": "Dropdowns"
+				},
+				{
+					"value": "swatches",
+					"label": "Swatches"
+				}
+			],
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					},
+					"effect": "hide"
+				}
+			]
+		},
+		"showVendor": {
+			"type": "boolean",
+			"label": "Show vendor",
+			"default": false
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "square",
+			"options": [
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape (4:3)"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "original",
+					"label": "Uncropped"
+				}
+			],
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"imageFit": {
+			"type": "enum",
+			"label": "Image fit",
+			"default": "cover",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Fit inside"
+				}
+			],
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					},
+					"effect": "show"
+				},
+				{
+					"when": {
+						"prop": "imageShape",
+						"equals": "original"
+					},
+					"effect": "hide"
+				}
+			]
+		},
+		"showThumbnails": {
+			"type": "boolean",
+			"label": "Show thumbnails",
+			"default": true,
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"thumbnailPosition": {
+			"type": "enum",
+			"label": "Thumbnails",
+			"default": "below",
+			"options": [
+				{
+					"value": "below",
+					"label": "Below"
+				},
+				{
+					"value": "beside",
+					"label": "Beside"
+				}
+			],
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					},
+					"effect": "show"
+				},
+				{
+					"when": {
+						"prop": "showThumbnails",
+						"equals": false
+					},
+					"effect": "hide"
+				}
+			]
+		},
+		"showCompareAt": {
+			"type": "boolean",
+			"label": "Show the regular price on sale",
+			"default": true,
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					},
+					"effect": "hide"
+				}
+			]
+		},
+		"showQuantity": {
+			"type": "boolean",
+			"label": "Show quantity",
+			"default": true,
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					},
+					"effect": "hide"
+				}
+			]
+		},
+		"quantityLabel": {
+			"type": "string",
+			"label": "Quantity label",
+			"default": "",
+			"group": "Built-in arrangement",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 92,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showQuantity",
+						"equals": true
+					}
+				},
+				{
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					},
+					"effect": "hide"
+				}
+			]
+		},
+		"showDescription": {
+			"type": "boolean",
+			"label": "Show description",
+			"default": true
+		},
+		"descriptionPosition": {
+			"type": "enum",
+			"label": "Description",
+			"default": "after",
+			"options": [
+				{
+					"value": "after",
+					"label": "After the controls"
+				},
+				{
+					"value": "before",
+					"label": "Below the title"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showDescription",
+						"equals": true
+					}
+				}
+			]
+		},
+		"buttonLabel": {
+			"type": "string",
+			"label": "Add to cart label",
+			"default": "",
+			"group": "Built-in arrangement",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 76,
+			"rules": [
+				{
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					},
+					"effect": "hide"
+				}
+			]
+		},
+		"emptyMessage": {
+			"type": "string",
+			"label": "Nothing found message",
+			"default": "",
+			"group": "Messages",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 320
+		},
+		"loadingMessage": {
+			"type": "string",
+			"label": "Loading message",
+			"default": "",
+			"group": "Messages",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 200
+		},
+		"errorMessage": {
+			"type": "string",
+			"label": "Could not load message",
+			"default": "",
+			"group": "Messages",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 320
+		},
+		"retryLabel": {
+			"type": "string",
+			"label": "Try again button",
+			"default": "",
+			"group": "Messages",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 72
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"columns": {
+			"nodeId": "columns",
+			"label": "Columns",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"galleryShare": {
+					"css": "--product-split",
+					"kind": "number",
+					"label": "Gallery width",
+					"description": "The gallery’s share of twelve columns beside the details. Narrow sections stack.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide details"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide gallery"
+						}
+					]
+				}
+			}
+		},
+		"gallery": {
+			"nodeId": "gallery",
+			"label": "Gallery",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Main image",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"background"
+			]
+		},
+		"thumbnails": {
+			"nodeId": "thumbnails",
+			"label": "Thumbnails",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"thumbnail": {
+			"nodeId": "thumbnail",
+			"label": "Thumbnail",
+			"styleControls": [
+				"border",
+				"radius",
+				"width",
+				"height"
+			]
+		},
+		"galleryColumn": {
+			"nodeId": "galleryColumn",
+			"label": "Gallery column",
+			"styleControls": []
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Details column",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"vendor": {
+			"nodeId": "vendor",
+			"label": "Vendor",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"options": {
+			"nodeId": "options",
+			"label": "Options",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"option": {
+			"nodeId": "option",
+			"label": "Option value",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"purchase": {
+			"nodeId": "purchase",
+			"label": "Purchase area",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"button": {
+			"nodeId": "button",
+			"label": "Add to cart button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Gallery and details",
+			"part": "columns",
+			"variable": "galleryShare",
+			"between": [
+				"galleryColumn",
+				"details"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"slots": {
+		"gallery": {
+			"label": "Gallery column",
+			"description": "Shown with your own gallery or your own blocks."
+		},
+		"details": {
+			"label": "Details column",
+			"description": "Between the title and the description: after the built-in controls, or in place of them with your own blocks."
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"content": {
+			"label": "Arrangement",
+			"prop": "variant_content",
+			"default": "built-in",
+			"options": {
+				"built-in": {
+					"label": "Built in"
+				},
+				"own-gallery": {
+					"label": "Your own gallery"
+				},
+				"blocks": {
+					"label": "Your own blocks"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "split",
+			"options": {
+				"split": {
+					"label": "Side by side"
+				},
+				"stacked": {
+					"label": "Stacked"
+				},
+				"reversed": {
+					"label": "Details first"
+				}
+			}
+		}
+	}
+}

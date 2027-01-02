@@ -1,0 +1,385 @@
+{
+	"componentId": "shop.collection-grid",
+	"contractVersion": 1,
+	"name": "Collection grid",
+	"description": "Collections from your Shopify store as cards linked to their pages: ones you choose, or the store’s own list.",
+	"category": "commerce",
+	"tags": [
+		"shop",
+		"shopify",
+		"collections",
+		"categories",
+		"store",
+		"ecommerce",
+		"grid"
+	],
+	"icon": "layout-grid",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Collections",
+			"maxLength": 180
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true,
+			"maxLength": 520
+		},
+		"collections": {
+			"type": "list",
+			"label": "Collections",
+			"itemLabel": "Collection",
+			"fields": {
+				"collection": {
+					"type": "shopify",
+					"label": "Collection",
+					"bindingKind": "collection",
+					"default": null
+				}
+			},
+			"default": [],
+			"max": 48,
+			"min": 0,
+			"description": "Empty: the store’s collections."
+		},
+		"count": {
+			"type": "number",
+			"label": "Number of collections",
+			"default": 6,
+			"min": 1,
+			"max": 48,
+			"description": "When none is chosen."
+		},
+		"showDescriptions": {
+			"type": "boolean",
+			"label": "Collection descriptions",
+			"default": false,
+			"group": "Cards",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "list"
+					},
+					"value": true
+				}
+			]
+		},
+		"showImages": {
+			"type": "boolean",
+			"label": "Show pictures",
+			"default": true,
+			"group": "Pictures"
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "landscape",
+			"options": [
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape (4:3)"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "original",
+					"label": "Uncropped"
+				}
+			],
+			"group": "Pictures",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showImages",
+						"equals": true
+					}
+				}
+			]
+		},
+		"imageFit": {
+			"type": "enum",
+			"label": "Image fit",
+			"default": "cover",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Fit inside"
+				}
+			],
+			"group": "Pictures",
+			"rules": [
+				{
+					"when": {
+						"prop": "imageShape",
+						"equals": "original"
+					},
+					"effect": "hide"
+				},
+				{
+					"when": {
+						"prop": "showImages",
+						"equals": false
+					},
+					"effect": "hide"
+				}
+			]
+		},
+		"emptyMessage": {
+			"type": "string",
+			"label": "Nothing found message",
+			"default": "",
+			"group": "Messages",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 320
+		},
+		"loadingMessage": {
+			"type": "string",
+			"label": "Loading message",
+			"default": "",
+			"group": "Messages",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 200
+		},
+		"errorMessage": {
+			"type": "string",
+			"label": "Could not load message",
+			"default": "",
+			"group": "Messages",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 320
+		},
+		"retryLabel": {
+			"type": "string",
+			"label": "Try again button",
+			"default": "",
+			"group": "Messages",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 72
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Collection grid",
+			"styleControls": [
+				"columns",
+				"gridTemplateRows",
+				"gridAutoFlow",
+				"gridAutoRows",
+				"gridAutoColumns",
+				"rowGap"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Collection card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"gap"
+			]
+		},
+		"cardImage": {
+			"nodeId": "cardImage",
+			"label": "Collection image",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"background"
+			]
+		},
+		"cardTitle": {
+			"nodeId": "cardTitle",
+			"label": "Collection title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Collection description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Three columns"
+				},
+				"two-columns": {
+					"label": "Two columns"
+				},
+				"four-columns": {
+					"label": "Four columns"
+				},
+				"list": {
+					"label": "Directory"
+				}
+			}
+		}
+	}
+}

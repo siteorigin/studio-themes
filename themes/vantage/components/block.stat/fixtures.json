@@ -1,0 +1,55 @@
+{
+	"foldwell-turnaround": {
+		"props": {
+			"value": "5",
+			"unit": "working days",
+			"label": "Usual turnaround for a run of 50 case-bound books",
+			"footnote": "From approved proof to collection, spring 2026."
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "320px"
+				}
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"value": "1,250",
+			"unit": "units",
+			"label": "A longer label for what this figure measures, running onto a second line",
+			"footnote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"range": {
+		"props": {
+			"value": "10–20",
+			"unit": "units"
+		}
+	},
+	"empty": {
+		"props": {
+			"label": "",
+			"footnote": ""
+		}
+	},
+	"saturday-muted": {
+		"props": {
+			"value": "12",
+			"unit": "places",
+			"label": "Largest class size",
+			"footnote": ""
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "320px"
+				}
+			}
+		}
+	}
+}

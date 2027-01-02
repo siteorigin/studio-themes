@@ -1,0 +1,398 @@
+{
+	"componentId": "block.download",
+	"contractVersion": 1,
+	"name": "Downloads",
+	"description": "Files to download, such as a menu, a price list or a form, each a row with the file’s format, name and size and an optional line on what is in it. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"category": "content",
+	"tags": [
+		"download",
+		"file",
+		"document",
+		"pdf",
+		"brochure",
+		"menu",
+		"price list",
+		"form",
+		"block"
+	],
+	"icon": "file-down",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Guides and templates"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h3",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"files": {
+			"type": "list",
+			"label": "Files",
+			"itemLabel": "File",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Name",
+					"default": "Paper samples list",
+					"required": true,
+					"sampleDefault": true
+				},
+				"format": {
+					"type": "string",
+					"label": "Format",
+					"default": "PDF",
+					"description": "The file’s format, such as PDF, DOCX or ZIP."
+				},
+				"size": {
+					"type": "string",
+					"label": "Size",
+					"default": "",
+					"description": "As it should read, such as 240 KB or 2.4 MB."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"file": {
+					"type": "link",
+					"label": "File",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Choose a document from the library, so it downloads under its own file name."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"title": "Preparing a file for print",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Bleed, margins and the gutter, and how to check them before you send a file.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "A5 book templates",
+					"format": "ZIP",
+					"size": "2.4 MB",
+					"description": "Page and cover templates with the bleed and margins already set.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Price list",
+					"format": "PDF",
+					"size": "64 KB",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 12,
+			"titleField": "title",
+			"min": 0,
+			"sampleDefault": true
+		},
+		"sheetTitle": {
+			"type": "string",
+			"label": "Sheet name",
+			"default": "",
+			"description": "The first line of the text file and the basis for its filename."
+		},
+		"sheet": {
+			"type": "string",
+			"label": "Sheet text",
+			"default": "",
+			"multiline": true,
+			"description": "Write a sheet to read here and save as a text file. Leave blank for library files alone."
+		},
+		"saveLabel": {
+			"type": "string",
+			"label": "Save sheet label",
+			"default": "Download sheet (TXT)",
+			"description": "Leave blank to show the sheet without a download link."
+		},
+		"showSheet": {
+			"type": "boolean",
+			"default": true,
+			"label": "Show sheet text",
+			"description": "Turn off when the same instructions already appear beside the download."
+		}
+	},
+	"copyFields": [
+		"heading",
+		"files.title",
+		"files.format",
+		"files.size",
+		"files.description"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "div",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "sheet",
+					"tag": "div",
+					"when": {
+						"$prop": "sheet"
+					},
+					"children": [
+						{
+							"kind": "text",
+							"id": "sheet-copy",
+							"tag": "p",
+							"text": {
+								"$prop": "sheet"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "save-label",
+							"tag": "span",
+							"text": {
+								"$prop": "saveLabel"
+							},
+							"when": {
+								"$prop": "saveLabel"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-files",
+							"list": "files",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-file",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-card",
+											"tag": "div",
+											"link": {
+												"$item": "file"
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "fileRow",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "title",
+															"tag": "p",
+															"text": {
+																"$item": "title"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "tile",
+															"tag": "p",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-format",
+																	"tag": "span",
+																	"text": {
+																		"$item": "format"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "text",
+															"id": "md-size",
+															"tag": "p",
+															"text": {
+																"$item": "size"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "description",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing",
+				"gap",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Files",
+			"styleControls": []
+		},
+		"fileRow": {
+			"nodeId": "fileRow",
+			"label": "File",
+			"styleControls": [
+				"paddingBlock",
+				"minHeight",
+				"maxWidth",
+				"columnGap"
+			]
+		},
+		"tile": {
+			"nodeId": "tile",
+			"label": "File tile",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing",
+				"width",
+				"height"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "File name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "File description",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Card"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"insertAs": "element"
+}

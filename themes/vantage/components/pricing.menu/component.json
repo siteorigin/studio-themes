@@ -1,0 +1,509 @@
+{
+	"componentId": "pricing.menu",
+	"contractVersion": 1,
+	"name": "Menu / price list",
+	"description": "A ruled price list grouped by category, with descriptions and prices aligned for comparison.",
+	"category": "conversion",
+	"tags": [
+		"menu",
+		"price list",
+		"dishes",
+		"services",
+		"food",
+		"drinks",
+		"restaurant",
+		"cafe",
+		"bakery",
+		"salon",
+		"spa",
+		"clinic",
+		"treatments",
+		"rates"
+	],
+	"icon": "list",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"maxLength": 100
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Prices from",
+			"maxLength": 180
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Each price is for the plainest version. Your job is quoted before anything is printed.",
+			"multiline": true,
+			"sampleDefault": true,
+			"maxLength": 520,
+			"description": "A sentence on how prices are set and what they include."
+		},
+		"items": {
+			"type": "list",
+			"label": "Items",
+			"itemLabel": "Item",
+			"fields": {
+				"category": {
+					"type": "string",
+					"label": "Course or category",
+					"default": "",
+					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first.",
+					"maxLength": 100
+				},
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Book repair",
+					"required": true,
+					"sampleDefault": true,
+					"maxLength": 160
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "",
+					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none.",
+					"maxLength": 80
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true,
+					"maxLength": 520
+				},
+				"tags": {
+					"type": "string",
+					"label": "Badges",
+					"default": "",
+					"description": "Short labels such as GF, Vegan or 45 min, separated by commas.",
+					"maxLength": 200
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 96,
+					"description": "For example, “Meet the tutor”. Choose a destination to show the link."
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Link destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"category": "Book printing",
+					"name": "25 paperbacks",
+					"price": "From $9 a copy",
+					"description": "A5, 120 pages, on cream paper with a matte or gloss cover.",
+					"tags": "Printed proof"
+				},
+				{
+					"id": "item-2",
+					"category": "Book printing",
+					"name": "100 paperbacks",
+					"price": "From $6 a copy",
+					"description": "The same book, shrink-wrapped in tens.",
+					"tags": ""
+				},
+				{
+					"id": "item-3",
+					"category": "Book printing",
+					"name": "500 paperbacks",
+					"price": "From $4 a copy",
+					"description": "Any cover finish, delivered on a pallet.",
+					"tags": ""
+				},
+				{
+					"id": "item-4",
+					"category": "Binding and print",
+					"name": "Cloth-bound thesis",
+					"price": "From $65",
+					"description": "Sewn and cased in cloth, ready in a week.",
+					"tags": "1 copy"
+				},
+				{
+					"id": "item-5",
+					"category": "Binding and print",
+					"name": "100 letterpress notecards",
+					"price": "From $140",
+					"description": "A6, one color on thick cotton card, with the plate.",
+					"tags": "A6"
+				},
+				{
+					"id": "item-6",
+					"category": "Binding and print",
+					"name": "A1 poster",
+					"price": "From $18",
+					"description": "Matte or satin paper. Send the file by noon, collect it the next working day.",
+					"tags": "Next day"
+				}
+			],
+			"max": 100,
+			"titleField": "name",
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note under the list",
+			"default": "Color pages, cloth covers and special papers are quoted with the job.",
+			"multiline": true,
+			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
+			"maxLength": 480
+		},
+		"priceStyle": {
+			"type": "enum",
+			"label": "Price list style",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Standard"
+				},
+				{
+					"value": "display",
+					"label": "Large names and prices"
+				},
+				{
+					"value": "compact",
+					"label": "Tight rows"
+				}
+			]
+		},
+		"leader": {
+			"type": "enum",
+			"label": "Line to price",
+			"default": "none",
+			"options": [
+				{
+					"value": "default",
+					"label": "Dots"
+				},
+				{
+					"value": "solid",
+					"label": "Solid"
+				},
+				{
+					"value": "none",
+					"label": "None"
+				}
+			]
+		},
+		"requestHeading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "",
+			"group": "Custom work"
+		},
+		"requestLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"group": "Custom work",
+			"description": "Offer a quote after the last group of prices. Leave blank to omit this row."
+		},
+		"requestLink": {
+			"type": "link",
+			"label": "Destination",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Custom work"
+		},
+		"requestDescription": {
+			"type": "string",
+			"label": "Instructions",
+			"default": "",
+			"group": "Custom work",
+			"multiline": true
+		},
+		"previewCount": {
+			"type": "number",
+			"label": "Items in a preview",
+			"default": 0,
+			"min": 0,
+			"max": 100,
+			"step": 1,
+			"description": "Zero shows every item. Choose a label and destination below to shorten the list. Leave the connected list unlimited."
+		},
+		"moreLabel": {
+			"type": "string",
+			"label": "Full list label",
+			"default": "",
+			"maxLength": 96
+		},
+		"moreLink": {
+			"type": "link",
+			"label": "Full list destination",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"note",
+		"requestHeading",
+		"requestLabel",
+		"requestDescription",
+		"items.name",
+		"items.price",
+		"items.description"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"ledger": {
+			"nodeId": "ledger",
+			"label": "Introduction and prices",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--menu-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the introduction takes beside one list of prices with no category, when there is room. The prices take the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide prices"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"introSide": {
+			"nodeId": "introSide",
+			"label": "Introduction side",
+			"styleControls": []
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"rates": {
+			"nodeId": "rates",
+			"label": "Prices",
+			"styleControls": [],
+			"variables": {
+				"categoryShare": {
+					"css": "--menu-category-split",
+					"kind": "number",
+					"label": "Category width",
+					"description": "How many of twelve columns each category’s name takes beside its items in the Default layout, from tablet up; the items take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide items"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"category": {
+			"nodeId": "category",
+			"label": "Category headings",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Items",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Item names",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Prices",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Item descriptions",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Item links",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and prices",
+			"part": "ledger",
+			"variable": "headingShare",
+			"between": [
+				"introSide",
+				"rates"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "One column, categories beside"
+				},
+				"columns": {
+					"label": "Two columns"
+				},
+				"reading": {
+					"label": "Centered list, categories above"
+				}
+			}
+		}
+	}
+}

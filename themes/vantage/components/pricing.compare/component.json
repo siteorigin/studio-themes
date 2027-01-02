@@ -1,0 +1,765 @@
+{
+	"componentId": "pricing.compare",
+	"contractVersion": 1,
+	"name": "Pricing comparison",
+	"description": "Two to four plans compared feature by feature: each row a check, a dash or a short note per plan, with the recommended plan highlighted. There is no checkout.",
+	"category": "conversion",
+	"tags": [
+		"pricing",
+		"plans",
+		"packages",
+		"compare",
+		"comparison",
+		"table",
+		"matrix",
+		"features",
+		"tiers",
+		"membership"
+	],
+	"icon": "table",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Which binding?",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Every binding comes with a printed proof and is checked by hand before it leaves.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"planOne": {
+			"type": "object",
+			"label": "First plan",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Paperback",
+					"sampleDefault": true
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "From $9",
+					"sampleDefault": true
+				},
+				"period": {
+					"type": "string",
+					"label": "Period",
+					"default": "a copy",
+					"sampleDefault": true
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": {
+				"name": "Paperback",
+				"price": "From $9",
+				"period": "a copy",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"description": "Always shown.",
+			"group": "Plans"
+		},
+		"planTwo": {
+			"type": "object",
+			"label": "Second plan",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Sewn paperback",
+					"sampleDefault": true
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "By quote",
+					"sampleDefault": true
+				},
+				"period": {
+					"type": "string",
+					"label": "Period",
+					"default": ""
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": {
+				"name": "Sewn paperback",
+				"price": "By quote",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"description": "Always shown.",
+			"group": "Plans"
+		},
+		"planThree": {
+			"type": "object",
+			"label": "Third plan",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Cloth hardback",
+					"sampleDefault": true
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "From $65"
+				},
+				"period": {
+					"type": "string",
+					"label": "Period",
+					"default": "a copy",
+					"sampleDefault": true
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": {
+				"name": "Cloth hardback",
+				"price": "From $65",
+				"period": "a copy",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"group": "Plans"
+		},
+		"planFour": {
+			"type": "object",
+			"label": "Fourth plan",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": ""
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": ""
+				},
+				"period": {
+					"type": "string",
+					"label": "Period",
+					"default": ""
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"group": "Plans"
+		},
+		"highlightLabel": {
+			"type": "string",
+			"label": "Recommended label",
+			"default": "Recommended",
+			"description": "Shown above the recommended plan’s name. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
+			"group": "Plans"
+		},
+		"features": {
+			"type": "list",
+			"label": "Features",
+			"itemLabel": "Feature",
+			"fields": {
+				"feature": {
+					"type": "string",
+					"label": "Feature",
+					"default": "Head and tail bands",
+					"required": true,
+					"sampleDefault": true
+				},
+				"detail": {
+					"type": "string",
+					"label": "Detail",
+					"default": ""
+				},
+				"one": {
+					"type": "enum",
+					"label": "First plan",
+					"default": "included",
+					"options": [
+						{
+							"value": "included",
+							"label": "Included"
+						},
+						{
+							"value": "excluded",
+							"label": "Not included"
+						},
+						{
+							"value": "text",
+							"label": "Note only"
+						}
+					]
+				},
+				"oneNote": {
+					"type": "string",
+					"label": "First plan note",
+					"default": ""
+				},
+				"two": {
+					"type": "enum",
+					"label": "Second plan",
+					"default": "included",
+					"options": [
+						{
+							"value": "included",
+							"label": "Included"
+						},
+						{
+							"value": "excluded",
+							"label": "Not included"
+						},
+						{
+							"value": "text",
+							"label": "Note only"
+						}
+					]
+				},
+				"twoNote": {
+					"type": "string",
+					"label": "Second plan note",
+					"default": ""
+				},
+				"three": {
+					"type": "enum",
+					"label": "Third plan",
+					"default": "included",
+					"options": [
+						{
+							"value": "included",
+							"label": "Included"
+						},
+						{
+							"value": "excluded",
+							"label": "Not included"
+						},
+						{
+							"value": "text",
+							"label": "Note only"
+						}
+					]
+				},
+				"threeNote": {
+					"type": "string",
+					"label": "Third plan note",
+					"default": ""
+				},
+				"four": {
+					"type": "enum",
+					"label": "Fourth plan",
+					"default": "text",
+					"options": [
+						{
+							"value": "included",
+							"label": "Included"
+						},
+						{
+							"value": "excluded",
+							"label": "Not included"
+						},
+						{
+							"value": "text",
+							"label": "Note only"
+						}
+					]
+				},
+				"fourNote": {
+					"type": "string",
+					"label": "Fourth plan note",
+					"default": ""
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"feature": "A printed proof",
+					"detail": "One bound copy before the run",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "Matte or gloss cover",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "excluded",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-3",
+					"feature": "Sewn sections",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-4",
+					"feature": "Opens flat",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-5",
+					"feature": "Cloth or leather cover",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-6",
+					"feature": "Title on the spine",
+					"detail": "",
+					"one": "text",
+					"oneNote": "Printed",
+					"two": "text",
+					"twoNote": "Printed",
+					"three": "text",
+					"threeNote": "Blocked in foil",
+					"four": "text",
+					"fourNote": ""
+				}
+			],
+			"max": 30,
+			"titleField": "feature",
+			"sampleDefault": true
+		},
+		"includedLabel": {
+			"type": "string",
+			"label": "Included, for screen readers",
+			"default": "Included",
+			"description": "What screen readers say for a check.",
+			"group": "Labels"
+		},
+		"excludedLabel": {
+			"type": "string",
+			"label": "Not included, for screen readers",
+			"default": "Not included",
+			"description": "What screen readers say for a dash.",
+			"group": "Labels"
+		},
+		"note": {
+			"type": "string",
+			"label": "Note under the comparison",
+			"default": "Prices are for 25 copies of an A5 book of 120 pages. Color pages and special papers are quoted.",
+			"multiline": true,
+			"description": "A short line under the comparison, such as what the prices include.",
+			"group": "Labels",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"note"
+	],
+	"outline": {
+		"buttonsOnly": true,
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "md-actions",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "md-planOne",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "md-planOne-action",
+									"link": {
+										"$prop": "planOne",
+										"field": "actionLink"
+									},
+									"label": {
+										"$prop": "planOne",
+										"field": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "planOne",
+										"field": "actionLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-planTwo",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "md-planTwo-action",
+									"link": {
+										"$prop": "planTwo",
+										"field": "actionLink"
+									},
+									"label": {
+										"$prop": "planTwo",
+										"field": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "planTwo",
+										"field": "actionLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-planThree",
+							"tag": "div",
+							"when": {
+								"$prop": "planThree",
+								"field": "name"
+							},
+							"children": [
+								{
+									"kind": "link",
+									"id": "md-planThree-action",
+									"link": {
+										"$prop": "planThree",
+										"field": "actionLink"
+									},
+									"label": {
+										"$prop": "planThree",
+										"field": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "planThree",
+										"field": "actionLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-planFour",
+							"tag": "div",
+							"when": {
+								"$prop": "planFour",
+								"field": "name"
+							},
+							"children": [
+								{
+									"kind": "link",
+									"id": "md-planFour-action",
+									"link": {
+										"$prop": "planFour",
+										"field": "actionLink"
+									},
+									"label": {
+										"$prop": "planFour",
+										"field": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "planFour",
+										"field": "actionLabel"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"plans": {
+			"nodeId": "plans",
+			"label": "Plans row",
+			"styleControls": [
+				"background"
+			]
+		},
+		"plan": {
+			"nodeId": "plan",
+			"label": "Plan heading",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"feature": {
+			"nodeId": "feature",
+			"label": "Feature name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "features"
+		},
+		"cell": {
+			"nodeId": "cell",
+			"label": "Value cell",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Prices",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Plan button",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"highlight": {
+			"label": "Recommended plan",
+			"prop": "variant_highlight",
+			"default": "two",
+			"options": {
+				"none": {
+					"label": "None"
+				},
+				"one": {
+					"label": "First plan"
+				},
+				"two": {
+					"label": "Second plan"
+				},
+				"three": {
+					"label": "Third plan"
+				},
+				"four": {
+					"label": "Fourth plan"
+				}
+			}
+		}
+	},
+	"fullListingOnly": true
+}

@@ -1,0 +1,531 @@
+{
+	"componentId": "shop.product-grid",
+	"contractVersion": 1,
+	"name": "Product grid",
+	"description": "Products from your Shopify store as cards: a collection, or ones you choose. Visitors can show more, and sort and filter a collection with the Collection filters block. On a collection’s own page it shows that collection.",
+	"category": "commerce",
+	"tags": [
+		"shop",
+		"shopify",
+		"products",
+		"store",
+		"collection",
+		"catalog",
+		"ecommerce",
+		"grid"
+	],
+	"icon": "shopping-bag",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Shop our products",
+			"maxLength": 180
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true,
+			"maxLength": 520
+		},
+		"source": {
+			"type": "enum",
+			"label": "Products from",
+			"default": "collection",
+			"options": [
+				{
+					"value": "collection",
+					"label": "A collection"
+				},
+				{
+					"value": "manual",
+					"label": "Products I choose"
+				}
+			],
+			"group": "Products"
+		},
+		"collection": {
+			"type": "shopify",
+			"label": "Collection",
+			"bindingKind": "collection",
+			"default": null,
+			"group": "Products",
+			"description": "Empty: the collection the page’s address names.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					}
+				}
+			]
+		},
+		"products": {
+			"type": "list",
+			"label": "Products",
+			"itemLabel": "Product",
+			"fields": {
+				"product": {
+					"type": "shopify",
+					"label": "Product",
+					"bindingKind": "product",
+					"default": null
+				}
+			},
+			"default": [],
+			"max": 48,
+			"min": 0,
+			"group": "Products",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "source",
+						"equals": "manual"
+					}
+				}
+			]
+		},
+		"pageSize": {
+			"type": "number",
+			"label": "Products at a time",
+			"default": 12,
+			"min": 1,
+			"max": 48,
+			"group": "Products"
+		},
+		"sort": {
+			"type": "enum",
+			"label": "Order",
+			"default": "featured",
+			"options": [
+				{
+					"value": "featured",
+					"label": "Featured"
+				},
+				{
+					"value": "best-selling",
+					"label": "Best selling"
+				},
+				{
+					"value": "newest",
+					"label": "Newest first"
+				},
+				{
+					"value": "price-up",
+					"label": "Price, low to high"
+				},
+				{
+					"value": "price-down",
+					"label": "Price, high to low"
+				},
+				{
+					"value": "title-up",
+					"label": "Title, A to Z"
+				},
+				{
+					"value": "title-down",
+					"label": "Title, Z to A"
+				}
+			],
+			"group": "Products",
+			"description": "The order visitors see first, for a collection.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					}
+				}
+			]
+		},
+		"moreLabel": {
+			"type": "string",
+			"label": "Show more label",
+			"default": "",
+			"group": "Messages",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 76
+		},
+		"showVendor": {
+			"type": "boolean",
+			"label": "Show vendor",
+			"default": false,
+			"group": "Product cards"
+		},
+		"showBadge": {
+			"type": "boolean",
+			"label": "Show sold-out and sale badges",
+			"default": true,
+			"group": "Product cards"
+		},
+		"quickAdd": {
+			"type": "boolean",
+			"label": "Quick add button",
+			"default": false,
+			"group": "Product cards",
+			"description": "Adds a product that has one variant to the cart; one with options opens its page."
+		},
+		"quickAddLabel": {
+			"type": "string",
+			"label": "Quick add label",
+			"default": "",
+			"group": "Product cards",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 76,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "quickAdd",
+						"equals": true
+					}
+				}
+			]
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "portrait",
+			"options": [
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape (4:3)"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "original",
+					"label": "Uncropped"
+				}
+			],
+			"group": "Pictures"
+		},
+		"imageFit": {
+			"type": "enum",
+			"label": "Image fit",
+			"default": "cover",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Fit inside"
+				}
+			],
+			"group": "Pictures",
+			"rules": [
+				{
+					"when": {
+						"prop": "imageShape",
+						"equals": "original"
+					},
+					"effect": "hide"
+				}
+			]
+		},
+		"filterPosition": {
+			"type": "enum",
+			"label": "Filter position",
+			"default": "side",
+			"options": [
+				{
+					"value": "side",
+					"label": "Beside the products"
+				},
+				{
+					"value": "top",
+					"label": "Above the products"
+				}
+			],
+			"group": "Products",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					}
+				}
+			],
+			"description": "Add the Collection filters block to the Filters slot to show controls."
+		},
+		"emptyMessage": {
+			"type": "string",
+			"label": "Nothing found message",
+			"default": "",
+			"group": "Messages",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 320
+		},
+		"loadingMessage": {
+			"type": "string",
+			"label": "Loading message",
+			"default": "",
+			"group": "Messages",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 200
+		},
+		"errorMessage": {
+			"type": "string",
+			"label": "Could not load message",
+			"default": "",
+			"group": "Messages",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 320
+		},
+		"retryLabel": {
+			"type": "string",
+			"label": "Try again button",
+			"default": "",
+			"group": "Messages",
+			"description": "Leave blank to use the site’s translation.",
+			"maxLength": 72
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"filters": {
+			"nodeId": "filters",
+			"label": "Filters",
+			"styleControls": [
+				"width"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Product grid",
+			"styleControls": [
+				"columns",
+				"gridTemplateRows",
+				"gridAutoFlow",
+				"gridAutoRows",
+				"gridAutoColumns",
+				"rowGap"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Product card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"gap"
+			]
+		},
+		"cardImage": {
+			"nodeId": "cardImage",
+			"label": "Product image",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"background"
+			]
+		},
+		"cardTitle": {
+			"nodeId": "cardTitle",
+			"label": "Product title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardVendor": {
+			"nodeId": "cardVendor",
+			"label": "Vendor",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardPrice": {
+			"nodeId": "cardPrice",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardBadge": {
+			"nodeId": "cardBadge",
+			"label": "Badge",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"radius"
+			]
+		},
+		"cardAction": {
+			"nodeId": "cardAction",
+			"label": "Quick add button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"more": {
+			"nodeId": "more",
+			"label": "Show more button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"slots": {
+		"filters": {
+			"label": "Filters",
+			"description": "For the Collection filters block, above the products or beside them on wider screens.",
+			"componentIds": [
+				"shop.collection-filters"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Three columns"
+				},
+				"two-columns": {
+					"label": "Two columns"
+				},
+				"four-columns": {
+					"label": "Four columns"
+				},
+				"list": {
+					"label": "List with pictures"
+				}
+			}
+		}
+	}
+}
